@@ -527,7 +527,14 @@ function ContactSection() {
 function InquiryForm() {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
-  const [formData, setFormData] = useState({ name: '', email: '', company: '', message: '' })
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    message: '',
+    consent: false,
+    website: '', // honeypot: hidden from humans, bots fill it
+  })
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -569,6 +576,19 @@ function InquiryForm() {
 
   return (
     <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
+                {/* Honeypot: visually hidden and excluded from the tab order */}
+                <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="studio-website">Website</label>
+                  <input
+                    id="studio-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, website: e.target.value }))}
+                  />
+                </div>
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-1.5">
                     Name
@@ -629,6 +649,18 @@ function InquiryForm() {
                     placeholder="Describe your AI challenge or project..."
                   />
                 </div>
+                <label className="flex items-start gap-3 text-sm leading-6 text-slate-400">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    checked={formData.consent}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, consent: e.target.checked }))}
+                    disabled={formState === 'submitting'}
+                    className="mt-1 h-4 w-4 rounded border-white/30 bg-transparent text-[#AB47C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+                  />
+                  <span>I consent to FrankX processing this message to review and respond to my inquiry.</span>
+                </label>
                 {formState === 'error' && (
                   <p className="text-sm text-rose-400" role="alert">
                     {errorMessage}

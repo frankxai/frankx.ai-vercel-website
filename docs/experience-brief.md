@@ -23,8 +23,8 @@ GTM.md asks for one primary conversion. The homepage does not name one today.
 
 - **Primary: an application or inquiry to work with Frank** (Founders Circle, Foundry, Studio, Architect Residency).
   - Founders Circle (`/api/founders-circle/apply`) and Foundry (`/api/foundry/apply`) go through `processIntake`, which handles Resend, Notion "Inquiries" and Slack.
-  - Studio (`/work-with-me` → `/api/studio-inquiry`) and the Architect Residency (`/coaching` → `/api/coaching-apply`) only send a Resend email. Nothing is recorded in Notion and nothing reaches Slack.
-  - Move those two onto `processIntake` before any funnel work treats every inquiry as recorded and observable.
+  - Studio (`/work-with-me` → `/api/studio-inquiry`) and the Architect Residency (`/coaching` → `/api/coaching-apply`) go through `processIntake` too, as of 2026-11-12. Both forms ask for consent, and the residency form no longer adds applicants to the newsletter audience.
+  - Whether a Notion row and a Slack ping appear depends on `NOTION_TOKEN`, `NOTION_INQUIRIES_DB_ID` and `SLACK_WEBHOOK_URL` being set in production. Without them the pipeline still sends the operator email and the acknowledgement.
 - Secondary: the newsletter, `/api/subscribe` (Resend audience plus Supabase `growth-capture`).
 - Activation for creators: open GenCreator or ACOS from the Signal Router.
 

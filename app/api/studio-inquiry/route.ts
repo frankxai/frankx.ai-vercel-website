@@ -1,118 +1,120 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const RESEND_API_KEY = process.env.RESEND_API_KEY
-const FROM_EMAIL = 'Frank <frank@mail.frankx.ai>'
-// frank@mail.frankx.ai is the Resend SEND-ONLY subdomain — does NOT receive mail.
-// Notification recipient: OPERATOR_EMAIL override → monitored default. Same
-// routing rule as app/api/coaching-apply/route.ts (fixed 2026-05-22).
-const NOTIFY_EMAIL = process.env.OPERATOR_EMAIL || 'frank@frankx.ai'
+import { processIntake } from '@/lib/contact-intake'
+import { getClientIdentifier, leadRatelimit } from '@/lib/ratelimit'
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
+// Studio inquiries run through the shared intake pipeline (lib/contact-intake.ts)
+// so each one is recorded in the Notion "Inquiries" database and pinged to Slack,
+// the same as Foundry and Founders Circle. Before this, the inquiry existed only
+// as one notification email.
+const FIELD_LIMITS = {
+  name: 200,
+  email: 200,
+  company: 200,
+  // The pipeline schema caps the stored message at 4000 characters and this
+  // route prepends a short header, so the visitor's text stops below that.
+  message: 3800,
+} as const
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, company, message } = await request.json()
+    try {
+      const { success } = await leadRatelimit.limit(getClientIdentifier(request))
+      if (!success) {
+        return NextResponse.json(
+          { error: 'Too many submissions. Please try again later.' },
+          { status: 429 },
+        )
+      }
+    } catch (error) {
+      console.error('Studio inquiry rate-limit check failed:', error)
+      return NextResponse.json(
+        {
+          error:
+            'The inquiry form is temporarily unavailable. Please try again shortly or email frank@frankx.ai.',
+        },
+        { status: 503 },
+      )
+    }
 
-    if (!name || typeof name !== 'string' || name.trim().length < 2) {
+    const body = await request.json()
+    // Honeypot: humans never see this field. Pretend success and record nothing.
+    if (typeof body.website === 'string' && body.website.trim() !== '') {
+      return NextResponse.json({ success: true })
+    }
+
+    const rawInput = {
+      name: String(body.name ?? ''),
+      email: String(body.email ?? ''),
+      company: String(body.company ?? ''),
+      message: String(body.message ?? ''),
+    }
+    const oversizedField = Object.entries(FIELD_LIMITS).find(
+      ([key, limit]) => rawInput[key as keyof typeof rawInput].length > limit,
+    )
+    if (oversizedField) {
+      return NextResponse.json(
+        {
+          error: `The ${oversizedField[0]} field is too long. Please shorten it and submit again.`,
+        },
+        { status: 400 },
+      )
+    }
+    const input = Object.fromEntries(
+      Object.entries(rawInput).map(([key, value]) => [key, value.trim()]),
+    ) as typeof rawInput
+
+    if (input.name.length < 2) {
       return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 })
     }
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
     }
-
-    if (!message || typeof message !== 'string' || message.trim().length < 20) {
+    if (input.message.length < 20) {
       return NextResponse.json(
         { error: 'Please describe your challenge in a few sentences so the reply can be specific.' },
-        { status: 400 }
+        { status: 400 },
       )
     }
-
-    if (company !== undefined && typeof company !== 'string') {
-      return NextResponse.json({ error: 'Invalid company field.' }, { status: 400 })
-    }
-
-    if (!RESEND_API_KEY) {
-      console.error('RESEND_API_KEY not configured')
+    if (body.consent !== true) {
       return NextResponse.json(
-        { error: 'Email service not configured. Please email frank@frankx.ai directly.' },
-        { status: 500 }
+        { error: 'Please confirm consent so Frank can review and respond.' },
+        { status: 400 },
       )
     }
 
-    const safeName = escapeHtml(name.trim())
-    const safeEmail = escapeHtml(email.trim())
-    const safeCompany = escapeHtml((company || '').trim())
-    const safeMessage = escapeHtml(message.trim()).replace(/\n/g, '<br/>')
-
-    const inquiryHtml = `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0b; color: #e2e8f0; padding: 40px 20px;">
-  <div style="max-width: 560px; margin: 0 auto; background: #1a1a1b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px;">
-    <h1 style="font-size: 24px; margin: 0 0 24px; color: #ffffff;">New Studio Inquiry</h1>
-    <table style="width: 100%; border-collapse: collapse;">
-      <tr>
-        <td style="padding: 8px 0; color: #94a3b8; width: 120px; vertical-align: top;">Name</td>
-        <td style="padding: 8px 0; color: #ffffff;">${safeName}</td>
-      </tr>
-      <tr>
-        <td style="padding: 8px 0; color: #94a3b8; vertical-align: top;">Email</td>
-        <td style="padding: 8px 0; color: #ffffff;"><a href="mailto:${safeEmail}" style="color: #AB47C7;">${safeEmail}</a></td>
-      </tr>
-      ${safeCompany ? `<tr>
-        <td style="padding: 8px 0; color: #94a3b8; vertical-align: top;">Company</td>
-        <td style="padding: 8px 0; color: #ffffff;">${safeCompany}</td>
-      </tr>` : ''}
-      <tr>
-        <td style="padding: 8px 0; color: #94a3b8; vertical-align: top;">Message</td>
-        <td style="padding: 8px 0; color: #ffffff;">${safeMessage}</td>
-      </tr>
-    </table>
-    <p style="margin: 24px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b; font-size: 13px;">
-      Sent from the /work-with-me inquiry form on frankx.ai
-    </p>
-  </div>
-</body>
-</html>`
-
-    const sendResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
+    const result = await processIntake(
+      {
+        intent: 'advisory',
+        name: input.name,
+        email: input.email,
+        company: input.company,
+        message: ['STUDIO INQUIRY', '', input.message].join('\n'),
+        source: '/work-with-me',
+        consent: true,
       },
-      body: JSON.stringify({
-        from: FROM_EMAIL,
-        to: NOTIFY_EMAIL,
-        reply_to: email.trim(),
-        subject: `Studio inquiry — ${name.trim()}${company ? ` (${company.trim()})` : ''}`,
-        html: inquiryHtml,
-      }),
-    })
+      {
+        referrer: request.headers.get('referer'),
+        userAgent: request.headers.get('user-agent'),
+      },
+    )
 
-    if (!sendResponse.ok) {
-      const errorData = await sendResponse.json()
-      console.error('Resend send error:', errorData)
+    if (!result.ok) {
       return NextResponse.json(
         { error: 'Failed to send your message. Please email frank@frankx.ai directly.' },
-        { status: 500 }
+        { status: 500 },
       )
     }
 
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ success: true, ackSent: result.entry.ack === 'sent' })
   } catch (error) {
     console.error('Studio inquiry error:', error)
     return NextResponse.json(
       { error: 'Something went wrong. Please email frank@frankx.ai directly.' },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

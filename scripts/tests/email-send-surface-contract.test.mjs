@@ -138,3 +138,31 @@ test('application contracts fail closed, preserve assembled messages, and align 
   assert.match(circle, /setAckSent\(data\.ackSent === true\)/)
   assert.match(circle, /\{ackSent[\s\S]{0,500}?no confirmation email was sent/)
 })
+
+test('Studio and Residency inquiries are recorded through the shared intake pipeline', async () => {
+  for (const { route, form, source } of [
+    { route: 'app/api/studio-inquiry/route.ts', form: 'app/work-with-me/StudioClient.tsx', source: '/work-with-me' },
+    { route: 'app/api/coaching-apply/route.ts', form: 'app/coaching/page.tsx', source: '/coaching' },
+  ]) {
+    const handler = await readFile(repoFile(route), 'utf8')
+    const rateLimit = handler.indexOf('leadRatelimit.limit(')
+    const honeypot = handler.indexOf("body.website.trim() !== ''")
+    const consentGuard = handler.indexOf('body.consent !== true')
+    const intake = handler.indexOf('await processIntake(')
+
+    assert.match(handler, /import \{ processIntake \} from '@\/lib\/contact-intake'/, route)
+    assert.ok(rateLimit >= 0, `${route} must rate-limit before doing any work`)
+    assert.ok(honeypot > rateLimit, `${route} must drop honeypot submissions after the rate limit`)
+    assert.ok(consentGuard > honeypot, `${route} must require explicit consent`)
+    assert.ok(intake > consentGuard, `${route} must reach the pipeline only after the consent guard`)
+    assert.match(handler, new RegExp(`source: '${source}'`), `${route} must attribute its source`)
+    // One pipeline owns provider calls. A direct Resend call here would bring back the
+    // email-only record, and an audience call would enroll applicants without an opt-in.
+    assert.doesNotMatch(handler, /api\.resend\.com|RESEND_API_KEY|audiences/i, route)
+
+    const client = await readFile(repoFile(form), 'utf8')
+    assert.match(client, /name="consent"\s+required/, `${form} must ask for consent`)
+    assert.match(client, /name="website"/, `${form} must carry the honeypot field`)
+    assert.match(client, /consent: false/, `${form} must not pre-tick consent`)
+  }
+})
