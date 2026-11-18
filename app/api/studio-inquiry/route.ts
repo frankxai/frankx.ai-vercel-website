@@ -100,6 +100,7 @@ export async function POST(request: NextRequest) {
         referrer: request.headers.get('referer'),
         userAgent: request.headers.get('user-agent'),
       },
+      { label: 'Studio inquiry' },
     )
 
     if (!result.ok) {

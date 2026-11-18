@@ -81,6 +81,18 @@ export interface IntakeMeta {
   userAgent: string | null
 }
 
+export interface IntakeOptions {
+  /**
+   * Names the submission where a person reads it: the operator subject line,
+   * the Slack ping and the requester's acknowledgement. Use it when the intent
+   * label is broader than the form, e.g. "Architect Residency application"
+   * filed under the advisory intent. Set by the calling route, never by the
+   * requester. The Notion Intent column keeps the intent label so the CRM
+   * taxonomy stays fixed.
+   */
+  label?: string
+}
+
 export type StageStatus = 'sent' | 'failed' | 'skipped' | 'added' | 'duplicate'
 
 export interface IntakeLogEntry {
@@ -154,12 +166,13 @@ async function fetchWithTimeout(
 async function sendOperatorNotification(
   payload: IntakePayload,
   meta: IntakeMeta,
+  label: string,
 ): Promise<StageStatus> {
   if (!RESEND_API_KEY) return 'skipped'
 
-  const subject = `Inquiry · ${INTENT_LABEL[payload.intent]} · ${payload.name}`
+  const subject = `Inquiry · ${label} · ${payload.name}`
   const lines = [
-    `New ${INTENT_LABEL[payload.intent]} inquiry.`,
+    `New inquiry: ${label}.`,
     '',
     `Name:    ${payload.name}`,
     `Email:   ${payload.email}`,
@@ -216,7 +229,7 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;')
 }
 
-function buildAckBody(payload: IntakePayload): { text: string; html: string } {
+function buildAckBody(payload: IntakePayload, label: string): { text: string; html: string } {
   const firstNameRaw = payload.name.split(' ')[0]
   // Plain-text body has no injection vector; the HTML body does.
   const firstNameText = firstNameRaw
@@ -230,7 +243,7 @@ function buildAckBody(payload: IntakePayload): { text: string; html: string } {
     'confirmation so you know it landed; a real reply follows after Frank',
     'reviews the request.',
     '',
-    `What you sent: ${INTENT_LABEL[payload.intent]}`,
+    `What you sent: ${label}`,
     '',
     commercial
       ? `If it's faster to just talk, grab a 20-minute intro slot: ${BOOKING_URL}`
@@ -245,7 +258,7 @@ function buildAckBody(payload: IntakePayload): { text: string; html: string } {
   <p>Hi ${firstNameHtml},</p>
   <p>Thanks — your message reached Frank directly. This is an automatic confirmation so you know it landed; a real reply follows after Frank reviews the request.</p>
   <p style="background:#f1f5f9;border-radius:8px;padding:12px 16px;font-size:14px;color:#475569">
-    <strong>What you sent:</strong> ${INTENT_LABEL[payload.intent]}
+    <strong>What you sent:</strong> ${escapeHtml(label)}
   </p>
   <p>${
     commercial
@@ -258,10 +271,10 @@ function buildAckBody(payload: IntakePayload): { text: string; html: string } {
   return { text: textLines.join('\n'), html }
 }
 
-async function sendRequesterAck(payload: IntakePayload): Promise<StageStatus> {
+async function sendRequesterAck(payload: IntakePayload, label: string): Promise<StageStatus> {
   if (!RESEND_API_KEY) return 'skipped'
 
-  const { text, html } = buildAckBody(payload)
+  const { text, html } = buildAckBody(payload, label)
   try {
     const res = await fetchWithTimeout('https://api.resend.com/emails', {
       method: 'POST',
@@ -355,7 +368,7 @@ async function appendIntakeLog(entry: IntakeLogEntry): Promise<boolean> {
 
 // ── Stage 5: Slack ping ──────────────────────────────────────────────────────
 
-async function pingSlack(payload: IntakePayload): Promise<StageStatus> {
+async function pingSlack(payload: IntakePayload, label: string): Promise<StageStatus> {
   if (!SLACK_WEBHOOK_URL) return 'skipped'
 
   try {
@@ -363,7 +376,7 @@ async function pingSlack(payload: IntakePayload): Promise<StageStatus> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        text: `*New inquiry · ${INTENT_LABEL[payload.intent]}*\n*${payload.name}*${
+        text: `*New inquiry · ${label}*\n*${payload.name}*${
           payload.company ? ` · ${payload.company}` : ''
         } — ${payload.email}\n> ${payload.message.slice(0, 280)}`,
       }),
@@ -410,12 +423,14 @@ export interface IntakeResult {
 export async function processIntake(
   payload: IntakePayload,
   meta: IntakeMeta,
+  options: IntakeOptions = {},
 ): Promise<IntakeResult> {
+  const label = options.label?.trim() || INTENT_LABEL[payload.intent]
   const [notify, ack, notion, slack, audience] = await Promise.all([
-    sendOperatorNotification(payload, meta),
-    sendRequesterAck(payload),
+    sendOperatorNotification(payload, meta, label),
+    sendRequesterAck(payload, label),
     writeToNotion(payload, meta),
-    pingSlack(payload),
+    pingSlack(payload, label),
     addToAudience(payload),
   ])
 

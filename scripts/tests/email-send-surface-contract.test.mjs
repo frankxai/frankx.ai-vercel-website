@@ -140,9 +140,9 @@ test('application contracts fail closed, preserve assembled messages, and align 
 })
 
 test('Studio and Residency inquiries are recorded through the shared intake pipeline', async () => {
-  for (const { route, form, source } of [
-    { route: 'app/api/studio-inquiry/route.ts', form: 'app/work-with-me/StudioClient.tsx', source: '/work-with-me' },
-    { route: 'app/api/coaching-apply/route.ts', form: 'app/coaching/page.tsx', source: '/coaching' },
+  for (const { route, form, source, label } of [
+    { route: 'app/api/studio-inquiry/route.ts', form: 'app/work-with-me/StudioClient.tsx', source: '/work-with-me', label: 'Studio inquiry' },
+    { route: 'app/api/coaching-apply/route.ts', form: 'app/coaching/page.tsx', source: '/coaching', label: 'Architect Residency application' },
   ]) {
     const handler = await readFile(repoFile(route), 'utf8')
     const rateLimit = handler.indexOf('leadRatelimit.limit(')
@@ -156,6 +156,7 @@ test('Studio and Residency inquiries are recorded through the shared intake pipe
     assert.ok(consentGuard > honeypot, `${route} must require explicit consent`)
     assert.ok(intake > consentGuard, `${route} must reach the pipeline only after the consent guard`)
     assert.match(handler, new RegExp(`source: '${source}'`), `${route} must attribute its source`)
+    assert.match(handler, new RegExp(`\\{ label: '${label}' \\}`), `${route} must name the submission for the operator and the applicant`)
     // One pipeline owns provider calls. A direct Resend call here would bring back the
     // email-only record, and an audience call would enroll applicants without an opt-in.
     assert.doesNotMatch(handler, /api\.resend\.com|RESEND_API_KEY|audiences/i, route)
@@ -164,5 +165,27 @@ test('Studio and Residency inquiries are recorded through the shared intake pipe
     assert.match(client, /name="consent"\s+required/, `${form} must ask for consent`)
     assert.match(client, /name="website"/, `${form} must carry the honeypot field`)
     assert.match(client, /consent: false/, `${form} must not pre-tick consent`)
+  }
+})
+
+test('intake callers can name a submission without widening the public schema or the CRM taxonomy', async () => {
+  const source = await readFile(repoFile('lib/contact-intake.ts'), 'utf8')
+  const schema = source.slice(source.indexOf('export const IntakeSchema'), source.indexOf('export type IntakePayload'))
+
+  // The label is a server-side option. A requester must not be able to set it.
+  assert.doesNotMatch(schema, /label/)
+  assert.match(source, /options: IntakeOptions = \{\}/)
+  assert.match(source, /const label = options\.label\?\.trim\(\) \|\| INTENT_LABEL\[payload\.intent\]/)
+  // The acknowledgement is HTML, so the label is escaped like the requester's name.
+  assert.match(source, /<strong>What you sent:<\/strong> \$\{escapeHtml\(label\)\}/)
+  // Notion keeps the intent label, so the Inquiries database gains no new select options.
+  assert.match(source, /Intent: \{ select: \{ name: INTENT_LABEL\[payload\.intent\] \} \}/)
+
+  for (const [route, label] of [
+    ['app/api/foundry/apply/route.ts', 'Foundry application'],
+    ['app/api/founders-circle/apply/route.ts', 'Founders Circle application'],
+  ]) {
+    const handler = await readFile(repoFile(route), 'utf8')
+    assert.match(handler, new RegExp(`\\{ label: '${label}' \\}`), route)
   }
 })

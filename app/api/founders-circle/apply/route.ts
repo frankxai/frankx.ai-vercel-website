@@ -162,6 +162,7 @@ export async function POST(request: NextRequest) {
         referrer: request.headers.get('referer'),
         userAgent: request.headers.get('user-agent'),
       },
+      { label: 'Founders Circle application' },
     )
 
     if (!result.ok) {

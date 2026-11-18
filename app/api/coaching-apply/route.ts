@@ -125,6 +125,7 @@ export async function POST(request: NextRequest) {
         referrer: request.headers.get('referer'),
         userAgent: request.headers.get('user-agent'),
       },
+      { label: 'Architect Residency application' },
     )
 
     if (!result.ok) {
