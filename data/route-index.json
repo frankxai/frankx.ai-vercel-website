@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1085,
+    "total": 1089,
     "aliases": 61,
     "byType": {
       "core": 24,
@@ -9,13 +9,13 @@
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 281,
+      "blog": 284,
       "research": 23,
       "guide": 46,
       "library": 89,
       "newsletter": 1,
       "os": 11,
-      "partnership": 7,
+      "partnership": 8,
       "product": 33,
       "video": 3,
       "workshop": 9
@@ -2737,6 +2737,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/how-my-agents-get-the-web",
+      "title": "How My Agents Get the Web",
+      "description": "The web-data stack behind my agent work: plain fetch first, then Firecrawl, Apify and Bright Data over MCP, and one rule that keeps the bill flat.",
+      "tags": [
+        "Agents",
+        "MCP",
+        "Web Data",
+        "Apify"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/how-to-build-your-soul-md",
       "title": "How to Build Your soul.md — A Creator's Operating File",
       "description": "soul.md is your personal configuration file as a creator. Learn how to build one across 7 dimensions and use it as your creative compass.",
@@ -3965,6 +3977,17 @@
       "type": "blog"
     },
     {
+      "href": "/blog/the-context-boundary",
+      "title": "The Context Boundary: Why My Agents Never Read the Data",
+      "description": "A design rule for agent systems: the model sees status, a count and a small sample, and the data moves between systems outside the context window.",
+      "tags": [
+        "Agents",
+        "AI Architecture",
+        "Context Engineering"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/the-creative-os",
       "title": "The Creative OS: A Guide to Building Your Creative Operating System",
       "description": "Learn how to design and build your own Creative Operating System (Creative OS) to enhance your creativity, productivity, and impact.",
@@ -4055,6 +4078,18 @@
         "sovereign ai",
         "ai architecture",
         "mcp servers"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/turn-an-internal-tool-into-an-apify-actor",
+      "title": "Turning an Internal Tool Into an Apify Actor",
+      "description": "How a script you run for yourself becomes a paid tool other people's agents call: Apify's pricing models, the 80 percent share, and payouts.",
+      "tags": [
+        "Agents",
+        "Creator Economy",
+        "Apify",
+        "Monetization"
       ],
       "type": "blog"
     },
@@ -9099,6 +9134,12 @@
         "partnership",
         "nvidia"
       ],
+      "type": "partnership"
+    },
+    {
+      "href": "/partnerships/universities",
+      "title": "University Collaborations",
+      "description": "Applied AI research, guest lectures and student challenges with Frank Riemer",
       "type": "partnership"
     },
     {
