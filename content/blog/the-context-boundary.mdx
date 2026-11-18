@@ -1,11 +1,14 @@
 ---
 title: 'The Context Boundary: Why My Agents Never Read the Data'
 description: >-
-  A design rule for agent systems: the model sees job status, counts and a
-  small sample, and the data itself moves between systems without passing
-  through the context window.
+  A design rule for agent systems: the model sees status, a count and a small
+  sample, and the data moves between systems outside the context window.
 date: '2026-11-12'
-lastModified: '2026-11-12'
+lastModified: '2026-11-18'
+image: /images/blog/agent-web-data/the-context-boundary-hero.webp
+coverAlt: >-
+  Diagram of a horizontal line labelled context boundary: status, count, sample
+  and pointer sit above it, and rows move from a scraper to storage below it
 author: Frank
 tags:
   - Agents
@@ -18,6 +21,7 @@ keywords:
   - context engineering
 category: Intelligence Dispatches
 featured: false
+faqSource: body
 readingGoal: >-
   Apply one architectural rule that keeps agent jobs cheap, fast and reviewable
   as the data grows.
@@ -36,13 +40,13 @@ Above the line is everything the model reads: the instruction, the plan, tool re
 
 The rule is that data stays below the line.
 
-## Why the line exists
+## Why does the line exist?
 
 A language model pays for every token that passes through its context, and it can only hold so many. An agent that reads every row it touches gets slower and more expensive as the job grows, and at some size it stops working entirely because the rows no longer fit.
 
 The work the agent actually needs to do is small. It needs to know whether the job ran, whether it returned roughly what was expected, and whether the output looks right. None of that requires reading the whole thing.
 
-## What crosses the line
+## What crosses the line?
 
 Four things go up to the model:
 
@@ -61,8 +65,30 @@ I harvested my own music catalog with an agent. The first version had the agent 
 
 The five-row sample does a second job. It is the cheapest possible human check. A person can look at five rows in a few seconds and say "wrong field" or "looks right" before anything acts on the data. Put the review there, at the boundary, and you get oversight that does not slow the system down.
 
-## Where it applies
+## Where does it apply?
 
 Any agent job that handles more data than it reasons about: scraping, exports, migrations, log analysis, inbox triage, research pulls. The more the data grows relative to the decision, the more the boundary pays.
 
 I applied it to web data in [how my agents get the web](/blog/how-my-agents-get-the-web). The builder's version, with the step-by-step sequence and a diagram, is on Agentic Passive Income: [when Apify is the right layer](https://www.agenticpassiveincome.com/blog/apify-agent-web-layer).
+
+## FAQ
+
+### What is the context boundary?
+
+The line between what the model reads and what it handles without reading. The instruction, the plan and tool results sit above it. Rows, files and records stay below.
+
+### Why should an agent avoid reading all the data?
+
+Every token in context costs money and time, and the context has a size limit. An agent that reads every row gets slower and more expensive as the job grows, and at some size the rows no longer fit.
+
+### What should the model see?
+
+Four things: status, a count, a sample of about five items, and a pointer such as a dataset ID or a file path.
+
+### How big should the sample be?
+
+About five items. That is enough to see whether the right field was captured, and a person can check it in a few seconds.
+
+### Which jobs need this rule?
+
+Any job that handles more data than it reasons about: scraping, exports, migrations, log analysis, inbox triage and research pulls.

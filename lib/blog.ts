@@ -43,6 +43,8 @@ export interface BlogPost {
   category: string
   tags: string[]
   image?: string
+  /** Describes the cover image for readers who cannot see it. Falls back to the title. */
+  coverAlt?: string
   ogImage?: string
   readingTime: string
   keywords?: string[]

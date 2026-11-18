@@ -1,11 +1,14 @@
 ---
 title: 'How My Agents Get the Web'
 description: >-
-  The web-data stack behind my agent work: plain fetch first, Firecrawl, Apify
-  and Bright Data over MCP when fetch fails, and one rule that keeps the bill
-  flat.
+  The web-data stack behind my agent work: plain fetch first, then Firecrawl,
+  Apify and Bright Data over MCP, and one rule that keeps the bill flat.
 date: '2026-11-12'
-lastModified: '2026-11-12'
+lastModified: '2026-11-18'
+image: /images/blog/agent-web-data/how-my-agents-get-the-web-hero.webp
+coverAlt: >-
+  Diagram of four web-data layers tried in order: plain fetch, Firecrawl, Apify
+  Actors and Bright Data, with a remote browser kept in reserve
 author: Frank
 tags:
   - Agents
@@ -20,6 +23,7 @@ keywords:
   - agent web data
 category: Intelligence Dispatches
 featured: false
+faqSource: body
 readingGoal: >-
   Pick the right web-data layer for an agent job and keep scraped data out of
   the model's context.
@@ -34,21 +38,21 @@ tldr: >-
 
 Most of what I ask agents to do touches the web somewhere. Pull a competitor's pricing page. Read the last fifty reviews of a tool before I recommend it. Gather the public talks of someone I want to work with. The model is good at the reasoning. Getting clean data into reach is where agent work breaks.
 
-This is the stack I run, and why each piece is there. Disclosure first: I'm an Apify affiliate. That changes nothing below, and Apify sits third in the order, after two free or cheaper options.
+This is the stack I run, and why each piece is there. Disclosure first: I'm an Apify affiliate. The order below is the order I try things in, and Apify comes third.
 
-## The order I try things in
+## Which tool do I try first?
 
 **1. Plain fetch.** Claude Code and most agent harnesses can read a public page out of the box. For documentation, an article, or anything I need once, that is the whole answer. I start here every time, and for me most jobs end here.
 
 **2. Firecrawl, when the sites vary.** If I need the same shape of output from twenty different sites, a general extractor beats twenty custom parsers. Firecrawl's MCP server turns a URL into markdown, or into JSON that matches a schema I hand it, and it can crawl a site to the end.
 
-**3. Apify, when the job repeats on one kind of site.** Apify packages scrapers as Actors, each built for one kind of site and maintained by its publisher. The agent calls them through Apify's hosted MCP server at `mcp.apify.com`. I reach for it when a job will run again next week, because someone else keeps the scraper working when the site changes. The store is huge, which means the work is finding an Actor that is actively maintained. I check the last update before I build on one.
+**3. Apify, when the job repeats on one kind of site.** Apify packages scrapers as Actors, each built for one kind of site and maintained by its publisher. The agent calls them through Apify's [hosted MCP server](https://docs.apify.com/mcp) at `mcp.apify.com`. I reach for it when a job will run again next week, because someone else keeps the scraper working when the site changes. The store is huge, which means the work is finding an Actor that is actively maintained. I check the last update before I build on one.
 
 **4. Bright Data, when a site refuses automation.** Some sites block agents outright. Bright Data's MCP server handles search and page fetches through its own infrastructure, with browser control tools on by default. Getting past a block never settles whether I'm allowed to collect the data. That decision stays with me, every time.
 
 I keep a fifth layer, a remote browser, for pages that only show data after clicks or a login. I use it least.
 
-## The rule that matters more than the tools
+## What matters more than the tools?
 
 The costliest mistake I made in agent data work was letting the model read the data.
 
@@ -64,8 +68,30 @@ The same pattern now runs through everything:
 
 Five sample rows are also where I check the work. If the scraper grabbed the wrong field, five rows show it in seconds.
 
-## What I would set up first
+## What should you set up first?
 
 If you are starting from zero, connect nothing new yet. Use plain fetch for a week and write down every time it failed you and why. The failures pick the layer: varied sites point to an extraction API, a repeated pull from one site points to a marketplace Actor, a block points to an unblocking service. Then add one server, run one job by hand, and compare the result with what you see in your browser before you schedule anything.
 
 I wrote the longer, evidence-labeled version of this for builders on Agentic Passive Income: [when Apify is the right layer, and when it is not](https://www.agenticpassiveincome.com/blog/apify-agent-web-layer), with a [weekly price-watch workflow](https://www.agenticpassiveincome.com/blog/apify-price-watch-workflow) built on it.
+
+## FAQ
+
+### Do I need an MCP server to give an agent web access?
+
+No. Claude Code and most agent harnesses can read a public page without one. I add a server only after plain fetch has failed on a real job.
+
+### When is Firecrawl a better fit than Apify?
+
+When the sites vary. If I need the same shape of output from twenty different sites, one general extractor is less work than twenty site-specific scrapers. Apify fits when the job repeats on one kind of site.
+
+### How do I pick an Apify Actor I can rely on?
+
+I check the last update before I build on one. The store is large, and an Actor only helps if its publisher still maintains it.
+
+### Does getting past a block mean I may collect the data?
+
+No. An unblocking service answers a technical question. Whether I'm allowed to collect the data is a separate decision, and it stays with me.
+
+### How much of the scraped data should the model read?
+
+Status, a row count and about five sample rows. The full dataset moves from API to storage without passing through the model. I wrote that rule up on its own in [the context boundary](/blog/the-context-boundary).
