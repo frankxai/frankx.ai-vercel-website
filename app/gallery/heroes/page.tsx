@@ -563,17 +563,17 @@ export default function HeroGalleryPage() {
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((hero) => {
-              const globalIndex = heroes.findIndex((h) => h.id === hero.id)
+              const globalIndex = heroes.indexOf(hero)
               const isScored = hero.score !== null
               return isScored ? (
                 <ScoredHeroCard
-                  key={hero.id}
+                  key={hero.id + ':' + hero.image}
                   hero={hero}
                   onClick={() => setSelectedIndex(globalIndex)}
                 />
               ) : (
                 <UnscoredHeroCard
-                  key={hero.id}
+                  key={hero.id + ':' + hero.image}
                   hero={hero}
                   onClick={() => setSelectedIndex(globalIndex)}
                 />

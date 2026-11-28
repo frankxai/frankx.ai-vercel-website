@@ -52,6 +52,9 @@ export default function VisualCatalogPage() {
   // Map raw data and inject creator / agent info
   const processedHeroes = useMemo(() => {
     return (blogHeroesData.heroes || []).map((hero: any) => {
+      if (hero.sourceKind === 'article-cover') {
+        return { ...hero, creator: null, prompt: '', peerReview: null }
+      }
       const isAgy = ANTIGRAVITY_SLUGS.has(hero.id) || hero.id.includes('antigravity')
       let creator = 'Grok'
       let badgeColor = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -135,7 +138,8 @@ export default function VisualCatalogPage() {
     const grokCount = processedHeroes.filter(h => h.creator === 'Grok').length
     const agyCount = processedHeroes.filter(h => h.creator === 'Antigravity').length
     const priorCount = processedHeroes.filter(h => h.creator === 'Codex/Prior').length
-    const averageScore = (processedHeroes.reduce((sum, h) => sum + (h.proScore || h.score || 8), 0) / total).toFixed(1)
+    const scored = processedHeroes.filter(h => h.proScore != null || h.score != null)
+    const averageScore = scored.length ? (scored.reduce((sum, h) => sum + (h.proScore ?? h.score), 0) / scored.length).toFixed(1) : '—'
     
     return {
       total,
@@ -350,7 +354,7 @@ export default function VisualCatalogPage() {
             
             return (
               <div 
-                key={hero.id}
+                key={hero.id + ':' + hero.image}
                 onClick={() => setSelectedAsset(hero)}
                 className="group bg-slate-950/30 border border-white/5 hover:border-violet-500/30 rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-300 ease-out flex flex-col cursor-pointer shadow-lg hover:shadow-violet-500/5"
               >
@@ -364,21 +368,25 @@ export default function VisualCatalogPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-85" />
                   
-                  {/* Creator Badge */}
-                  <span className={`absolute top-4 left-4 border px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider backdrop-blur-md ${hero.badgeColor}`}>
-                    {hero.creator}
-                  </span>
+                  {hero.sourceKind !== 'article-cover' && (
+                    <>
 
-                  {/* Version Badge */}
-                  <span className="absolute top-4 right-4 bg-white/5 border border-white/10 text-white/80 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                    v{hero.proImage ? (hero.proImage.includes('-v') ? hero.proImage.split('-v')[1].split('.')[0] : '8') : '5'}
-                  </span>
+                      <span className={`absolute top-4 left-4 border px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider backdrop-blur-md ${hero.badgeColor}`}>
+                        {hero.creator}
+                      </span>
 
-                  {/* Quality Score Tally */}
-                  <div className="absolute bottom-4 left-4 flex items-center gap-1 bg-black/60 border border-white/10 px-2 py-1 rounded-xl text-xs backdrop-blur-md">
-                    <Award className="w-3.5 h-3.5 text-cyan-400" />
-                    <span className="font-semibold text-white">{displayScore}/10</span>
-                  </div>
+
+                      <span className="absolute top-4 right-4 bg-white/5 border border-white/10 text-white/80 px-2 py-0.5 rounded-full text-[10px] font-mono">
+                        v{hero.proImage ? (hero.proImage.includes('-v') ? hero.proImage.split('-v')[1].split('.')[0] : '8') : '5'}
+                      </span>
+
+
+                      <div className="absolute bottom-4 left-4 flex items-center gap-1 bg-black/60 border border-white/10 px-2 py-1 rounded-xl text-xs backdrop-blur-md">
+                        <Award className="w-3.5 h-3.5 text-cyan-400" />
+                        <span className="font-semibold text-white">{displayScore}/10</span>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 {/* Details Section */}
@@ -452,7 +460,7 @@ export default function VisualCatalogPage() {
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
                   <span className={`border px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${selectedAsset.badgeColor}`}>
-                    {selectedAsset.creator}
+                    {selectedAsset.sourceKind === 'article-cover' ? 'Published article cover' : selectedAsset.creator}
                   </span>
                   <button 
                     onClick={() => setSelectedAsset(null)}
@@ -470,73 +478,77 @@ export default function VisualCatalogPage() {
                 </h2>
                 <p className="text-xs text-zinc-500 font-mono mb-6">{selectedAsset.id}</p>
 
-                {/* Score */}
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-white/[0.02] border border-white/5 p-3.5 rounded-2xl">
-                    <span className="text-[10px] text-zinc-500 block mb-1">Quality Score</span>
-                    <div className="flex items-center gap-1.5">
-                      <Award className="w-4 h-4 text-cyan-400" />
-                      <span className="text-lg font-bold text-white">{selectedAsset.proScore || selectedAsset.score || 8}/10</span>
+                {selectedAsset.sourceKind !== 'article-cover' && (
+                  <>
+                    {/* Score */}
+                    <div className="grid grid-cols-2 gap-4 mb-6">
+                      <div className="bg-white/[0.02] border border-white/5 p-3.5 rounded-2xl">
+                        <span className="text-[10px] text-zinc-500 block mb-1">Quality Score</span>
+                        <div className="flex items-center gap-1.5">
+                          <Award className="w-4 h-4 text-cyan-400" />
+                          <span className="text-lg font-bold text-white">{selectedAsset.proScore || selectedAsset.score || 8}/10</span>
+                        </div>
+                      </div>
+                      <div className="bg-white/[0.02] border border-white/5 p-3.5 rounded-2xl">
+                        <span className="text-[10px] text-zinc-500 block mb-1">Visual Style</span>
+                        <span className="text-xs font-bold text-white uppercase tracking-wider">{selectedAsset.style || 'filmic-grain'}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="bg-white/[0.02] border border-white/5 p-3.5 rounded-2xl">
-                    <span className="text-[10px] text-zinc-500 block mb-1">Visual Style</span>
-                    <span className="text-xs font-bold text-white uppercase tracking-wider">{selectedAsset.style || 'filmic-grain'}</span>
-                  </div>
-                </div>
 
-                {/* Prompt Section with One-Click Copy */}
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-zinc-400">Image Generation Prompt</span>
-                    <button
-                      onClick={() => copyToClipboard(selectedAsset.prompt)}
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-violet-400 hover:text-violet-300"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Copy Prompt
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <div className="bg-slate-900 border border-white/5 p-4 rounded-2xl text-xs text-zinc-300 leading-relaxed font-mono whitespace-pre-line max-h-[160px] overflow-y-auto">
-                    {selectedAsset.prompt}
-                  </div>
-                </div>
+                    {/* Prompt Section with One-Click Copy */}
+                    <div className="mb-6">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-semibold text-zinc-400">Image Generation Prompt</span>
+                        <button
+                          onClick={() => copyToClipboard(selectedAsset.prompt)}
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold text-violet-400 hover:text-violet-300"
+                        >
+                          {copied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              Copy Prompt
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <div className="bg-slate-900 border border-white/5 p-4 rounded-2xl text-xs text-zinc-300 leading-relaxed font-mono whitespace-pre-line max-h-[160px] overflow-y-auto">
+                        {selectedAsset.prompt}
+                      </div>
+                    </div>
 
-                {/* Alignment checklist */}
-                <div className="mb-6 bg-white/[0.01] border border-white/5 p-4 rounded-2xl">
-                  <span className="text-xs font-semibold text-zinc-400 block mb-3">Guardian Brand Alignment Checklist</span>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-zinc-500">Hex Lock check (Hex color constraints met)</span>
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    {/* Alignment checklist */}
+                    <div className="mb-6 bg-white/[0.01] border border-white/5 p-4 rounded-2xl">
+                      <span className="text-xs font-semibold text-zinc-400 block mb-3">Guardian Brand Alignment Checklist</span>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-zinc-500">Hex Lock check (Hex color constraints met)</span>
+                          <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-zinc-500">Font Lock check (Inter/Poppins lock)</span>
+                          <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-zinc-500">Aesthetic Restraint check (No slop geometry)</span>
+                          <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-zinc-500">Font Lock check (Inter/Poppins lock)</span>
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-zinc-500">Aesthetic Restraint check (No slop geometry)</span>
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                    </div>
-                  </div>
-                </div>
 
-                {/* Peer Review notes */}
-                <div className="mb-6">
-                  <span className="text-xs font-semibold text-zinc-400 block mb-2">Evaluator Peer Review Notes</span>
-                  <div className="p-3 bg-[#0a0a0b] border-l-2 border-violet-500 rounded-r-xl text-xs text-zinc-400 italic leading-relaxed">
-                    {selectedAsset.peerReview}
-                  </div>
-                </div>
+                    {/* Peer Review notes */}
+                    <div className="mb-6">
+                      <span className="text-xs font-semibold text-zinc-400 block mb-2">Evaluator Peer Review Notes</span>
+                      <div className="p-3 bg-[#0a0a0b] border-l-2 border-violet-500 rounded-r-xl text-xs text-zinc-400 italic leading-relaxed">
+                        {selectedAsset.peerReview}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Bottom Target Link */}
