@@ -1,0 +1,75 @@
+{
+  "commit": "4a113b7645037bbbdb08db74ff2fefcd8cde0ba9",
+  "base": "https://www.frankx.ai",
+  "chromium": "158.0.8127.0",
+  "checks": [
+    {
+      "src": "/images/blog/intelligence-atlas-governance.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "Governance maturity model highlighting leadership level practices and roadmap tie-ins",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": false,
+      "dimensions": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 17,
+        "y": 289.890625,
+        "width": 356,
+        "height": 186.890625
+      },
+      "parsererror": 1,
+      "labels": [
+        ""
+      ],
+      "sha256": "7735a9b4469128c45863ea8cfd3e4eaba74e863a706e237937e7ece7fb3576ab",
+      "bytes": 1916,
+      "viewport": [
+        390,
+        844
+      ],
+      "asset": "governance",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": false,
+      "native_error": "not well-formed (invalid token): line 18, column 27"
+    },
+    {
+      "src": "/images/blog/intelligence-atlas-workflow.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "Agentic workflow blueprint illustrating perception, reasoning, action, and evaluation loops",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": false,
+      "dimensions": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 17,
+        "y": 289.90625,
+        "width": 356,
+        "height": 186.890625
+      },
+      "parsererror": 1,
+      "labels": [
+        "Agentic Workflow Blueprint",
+        "Perception \u00b7 Reasoning \u00b7 Action \u00b7 Evaluation",
+        "Signals",
+        "Reason",
+        "Act",
+        "Evaluate",
+        ""
+      ],
+      "sha256": "dfee56741859cab656e700f89d0cdc5d71a0baabfdc325feafac7df1d4945299",
+      "bytes": 2778,
+      "viewport": [
+        390,
+        844
+      ],
+      "asset": "workflow",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": false,
+      "native_error": "not well-formed (invalid token): line 36, column 57"
+    }
+  ]
+}

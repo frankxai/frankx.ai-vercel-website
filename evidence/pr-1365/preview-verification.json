@@ -1,0 +1,155 @@
+{
+  "commit": "b8acc35186aafedbd4782f4f5575865f656c5d58",
+  "base": "https://frankx-ai-vercel-website-90zseyk2k-starlight-intelligence.vercel.app",
+  "chromium": "158.0.8127.0",
+  "checks": [
+    {
+      "src": "/images/blog/intelligence-atlas-governance.svg?dpl=dpl_EuSYeoDTP4N261aDWyUCLkvy62Ry",
+      "alt": "Governance maturity model highlighting leadership level practices and roadmap tie-ins",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": true,
+      "dimensions": [
+        1200,
+        630
+      ],
+      "box": {
+        "x": 17,
+        "y": 289.890625,
+        "width": 356,
+        "height": 186.890625
+      },
+      "parsererror": 0,
+      "labels": [
+        "Governance Maturity & Trust Stack",
+        "Policy Codex \u00b7 Evaluation Harness \u00b7 Transparency Rituals",
+        "Level 4 \u2014 Leadership",
+        "Publish transparency reports \u00b7 contribute to standards \u00b7 invite community oversight.",
+        "Integrate C2PA, bias audits, and changelog rituals into every release.",
+        "Atlas Action: Pair each launch with governance notes and Roadmap hub updates."
+      ],
+      "sha256": "6d4c11e3efa41e5ee0b052bf67c91b85b8b065be00581709aeab9c86cc912da0",
+      "bytes": 1920,
+      "viewport": [
+        390,
+        844
+      ],
+      "asset": "governance",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": true
+    },
+    {
+      "src": "/images/blog/intelligence-atlas-workflow.svg?dpl=dpl_EuSYeoDTP4N261aDWyUCLkvy62Ry",
+      "alt": "Agentic workflow blueprint illustrating perception, reasoning, action, and evaluation loops",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": true,
+      "dimensions": [
+        1200,
+        630
+      ],
+      "box": {
+        "x": 17,
+        "y": 289.90625,
+        "width": 356,
+        "height": 186.890625
+      },
+      "parsererror": 0,
+      "labels": [
+        "Agentic Workflow Blueprint",
+        "Perception \u00b7 Reasoning \u00b7 Action \u00b7 Evaluation",
+        "Signals",
+        "Reason",
+        "Act",
+        "Evaluate",
+        "Data ingestion & research",
+        "Multi-model orchestration",
+        "Automation & co-creation",
+        "Human + automated QA"
+      ],
+      "sha256": "1223844903031f96617ab428c07723f3f47959ef8094e868146e97ebcb1bdfac",
+      "bytes": 2786,
+      "viewport": [
+        390,
+        844
+      ],
+      "asset": "workflow",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": true
+    },
+    {
+      "src": "/images/blog/intelligence-atlas-governance.svg?dpl=dpl_EuSYeoDTP4N261aDWyUCLkvy62Ry",
+      "alt": "Governance maturity model highlighting leadership level practices and roadmap tie-ins",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": true,
+      "dimensions": [
+        1200,
+        630
+      ],
+      "box": {
+        "x": 177,
+        "y": 214.359375,
+        "width": 750,
+        "height": 393.75
+      },
+      "parsererror": 0,
+      "labels": [
+        "Governance Maturity & Trust Stack",
+        "Policy Codex \u00b7 Evaluation Harness \u00b7 Transparency Rituals",
+        "Level 4 \u2014 Leadership",
+        "Publish transparency reports \u00b7 contribute to standards \u00b7 invite community oversight.",
+        "Integrate C2PA, bias audits, and changelog rituals into every release.",
+        "Atlas Action: Pair each launch with governance notes and Roadmap hub updates."
+      ],
+      "sha256": "6d4c11e3efa41e5ee0b052bf67c91b85b8b065be00581709aeab9c86cc912da0",
+      "bytes": 1920,
+      "viewport": [
+        1440,
+        900
+      ],
+      "asset": "governance",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": true
+    },
+    {
+      "src": "/images/blog/intelligence-atlas-workflow.svg?dpl=dpl_EuSYeoDTP4N261aDWyUCLkvy62Ry",
+      "alt": "Agentic workflow blueprint illustrating perception, reasoning, action, and evaluation loops",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "decoded": true,
+      "dimensions": [
+        1200,
+        630
+      ],
+      "box": {
+        "x": 177,
+        "y": 213.84375,
+        "width": 750,
+        "height": 393.75
+      },
+      "parsererror": 0,
+      "labels": [
+        "Agentic Workflow Blueprint",
+        "Perception \u00b7 Reasoning \u00b7 Action \u00b7 Evaluation",
+        "Signals",
+        "Reason",
+        "Act",
+        "Evaluate",
+        "Data ingestion & research",
+        "Multi-model orchestration",
+        "Automation & co-creation",
+        "Human + automated QA"
+      ],
+      "sha256": "1223844903031f96617ab428c07723f3f47959ef8094e868146e97ebcb1bdfac",
+      "bytes": 2786,
+      "viewport": [
+        1440,
+        900
+      ],
+      "asset": "workflow",
+      "route": "/blog/frankx-intelligence-atlas-volume-1",
+      "native_xml": true
+    }
+  ]
+}
