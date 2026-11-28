@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import {
   ArrowUpRight,
   Check,
@@ -12,6 +12,7 @@ import {
   ShieldAlert,
   CheckCircle2,
 } from 'lucide-react'
+import { trackPrivacySafeAnalyticsEvent } from '@/lib/privacy-safe-analytics-client'
 import type { InspectableFileEntry, ProductPreviewManifest } from '@/lib/products/preview-manifests'
 
 function FileKindIcon({ kind }: { kind: InspectableFileEntry['kind'] }) {
@@ -70,6 +71,14 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
   }
 
   const canOpen = isVerified && (activeFile.kind === 'route' || activeFile.kind === 'markdown')
+  const recordSectionOpen = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!activeFile.sectionId || event.defaultPrevented) return
+    if (event.button !== (event.type === 'auxclick' ? 1 : 0)) return
+    trackPrivacySafeAnalyticsEvent('product_preview_opened', {
+      product: manifest.slug,
+      section: activeFile.sectionId,
+    })
+  }
   const lines = activeFile.excerpt.split('\n')
 
   return (
@@ -220,6 +229,8 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
                 {canOpen && (
                   <a
                     href={activeFile.path}
+                    onClick={recordSectionOpen}
+                    onAuxClick={recordSectionOpen}
                     className="mt-1 inline-flex min-h-11 items-center gap-1 rounded text-sm font-medium text-cyan-300 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
                     {activeFile.kind === 'markdown' ? 'Read chapter' : 'Open page'}

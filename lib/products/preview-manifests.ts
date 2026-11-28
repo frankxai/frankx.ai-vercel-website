@@ -5,6 +5,7 @@ export type ProductLane = 'systems' | 'creative' | 'wealth' | 'books'
 export type PreviewEvidenceKind = 'verified-delivery' | 'planned-outline'
 
 export interface InspectableFileEntry {
+  sectionId?: string
   title?: string
   path: string
   kind: 'markdown' | 'pdf' | 'route' | 'outline'
@@ -194,6 +195,7 @@ function buildVerifiedBookEntries(p: any): InspectableFileEntry[] {
     }
     entries.push({
       title: normalizePunctuation(ch.title),
+      sectionId: ch.slug,
       path: `/books/${p.slug}/${ch.slug}`,
       kind: 'markdown',
       sizeLabel: ch.readingTime,
@@ -214,6 +216,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
     return [
       {
         title: 'Quick start',
+        sectionId: 'quick-start',
         path: '/products/vibe-os/docs#quick-start',
         kind: 'route',
         sizeLabel: 'Live guide',
@@ -231,6 +234,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
       },
       {
         title: 'Creative states and energy tracking',
+        sectionId: 'core-concepts',
         path: '/products/vibe-os/docs#core-concepts',
         kind: 'route',
         sizeLabel: 'Live guide',

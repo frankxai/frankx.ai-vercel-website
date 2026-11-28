@@ -31,3 +31,33 @@ test('selecting a planned module never exposes a delivery link', async ({ page }
   await expect(contents.getByRole('tabpanel')).toBeVisible()
   await expect(contents.getByRole('tabpanel').getByRole('link')).toHaveCount(0)
 })
+
+for (const input of ['pointer', 'keyboard'] as const) {
+  test(`opening a published section records its public identifiers once by ${input}`, async ({ page }) => {
+    await page.route('**/_vercel/insights/**', route => route.abort())
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'va', {
+        configurable: true,
+        value: (command: string, event: { name?: string; data?: unknown }) => {
+          if (command !== 'event' || event?.name !== 'product_preview_opened') return
+          const calls = JSON.parse(sessionStorage.getItem('sample-opens') || '[]')
+          calls.push(event.data)
+          sessionStorage.setItem('sample-opens', JSON.stringify(calls))
+        },
+      })
+    })
+
+    await page.goto('/products/vibe-os')
+    const contents = page.locator('#inspect-files')
+    await contents.getByRole('tab').nth(1).click()
+    const link = contents.getByRole('link', { name: /creative states and energy tracking/i })
+    await link.focus()
+    expect(await page.evaluate(() => sessionStorage.getItem('sample-opens'))).toBeNull()
+    if (input === 'keyboard') await link.press('Enter')
+    else await link.click()
+    await expect(page).toHaveURL(/\/products\/vibe-os\/docs#core-concepts$/)
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('sample-opens') || '[]'))).toEqual([
+      { product: 'vibe-os', section: 'core-concepts' },
+    ])
+  })
+}
