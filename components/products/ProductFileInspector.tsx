@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react'
 import {
+  ArrowUpRight,
   Check,
   Copy,
   FileText,
@@ -68,6 +69,7 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
     }
   }
 
+  const canOpen = isVerified && (activeFile.kind === 'route' || activeFile.kind === 'markdown')
   const lines = activeFile.excerpt.split('\n')
 
   return (
@@ -79,20 +81,20 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs tracking-[0.14em] text-cyan-300">
-            {isVerified ? 'Verified public contents' : 'Planned scope preview'}
+            {manifest.name}
           </p>
           <h2
             id={`inspector-heading-${manifest.slug}`}
             className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
           >
             {isVerified
-              ? 'Published chapters, routes, and registered files'
+              ? 'Explore the published contents'
               : 'Planned module outline (illustrative preview)'}
           </h2>
           <p className="mt-1 text-sm text-slate-400">
             {isVerified ? (
               <>
-                Inspect the live routes, published chapters, and registered files served from{' '}
+                Browse the entries published at{' '}
                 <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-slate-200">
                   {manifest.archiveName}
                 </code>
@@ -139,15 +141,15 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
 
       {/* Two-Pane Workbench (Cycle 618b2107 + Flow 1694 pattern) */}
       <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0d1017] shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
-        <div className="grid lg:grid-cols-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Inspector Rail */}
-          <div className="border-b border-white/[0.08] bg-[#0b0d13] p-4 lg:col-span-5 lg:border-b-0 lg:border-r">
-            <div className="mb-3 flex items-center justify-between px-2">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-slate-300">
-                <FolderTree className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-                {manifest.archiveName}
+          <div className="min-w-0 border-b border-white/[0.08] bg-[#0b0d13] p-4 lg:col-span-5 lg:border-b-0 lg:border-r">
+            <div className="mb-3 flex items-center justify-between gap-3 px-2">
+              <span className="inline-flex min-w-0 items-center gap-2 font-mono text-xs font-semibold text-slate-300">
+                <FolderTree className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+                <span className="[overflow-wrap:anywhere]">{manifest.archiveName}</span>
               </span>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="shrink-0 font-mono text-[11px] text-slate-400">
                 {manifest.files.length} {manifest.files.length === 1 ? 'item' : 'items'}
               </span>
             </div>
@@ -161,7 +163,7 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
               {manifest.files.map((file, idx) => {
                 const selected = idx === selectedIndex
                 const tabId = `file-tab-${manifest.slug}-${idx}`
-                const panelId = `file-panel-${manifest.slug}-${idx}`
+                const panelId = `file-panel-${manifest.slug}`
                 return (
                   <button
                     key={file.path}
@@ -184,7 +186,7 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <FileKindIcon kind={file.kind} />
-                      <span className="truncate font-mono text-xs">{file.path}</span>
+                      <span className="text-sm leading-snug [overflow-wrap:anywhere]">{file.title ?? file.path}</span>
                     </span>
                     <span className="shrink-0 rounded bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] tabular-nums text-slate-400">
                       {file.sizeLabel}
@@ -197,14 +199,15 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
 
           {/* Right Preview Pane */}
           <div
-            id={`file-panel-${manifest.slug}-${selectedIndex}`}
+            id={`file-panel-${manifest.slug}`}
             role="tabpanel"
             aria-labelledby={`file-tab-${manifest.slug}-${selectedIndex}`}
-            className="flex flex-col justify-between bg-[#07090e] lg:col-span-7"
+            tabIndex={0}
+            className="flex min-w-0 flex-col justify-between bg-[#07090e] focus-visible:outline-cyan-400 lg:col-span-7"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b0e15] px-5 py-3.5">
-                <span className="font-mono text-xs font-semibold text-slate-200">
+                <span className="min-w-0 font-mono text-xs font-semibold text-slate-200 [overflow-wrap:anywhere]">
                   {activeFile.path}
                 </span>
                 <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-400">
@@ -212,18 +215,28 @@ export default function ProductFileInspector({ manifest }: { manifest: ProductPr
                 </span>
               </div>
 
-              <p className="border-b border-white/[0.06] px-5 py-3 text-xs leading-relaxed text-slate-400">
-                {activeFile.summary}
-              </p>
+              <div className="border-b border-white/[0.06] px-5 py-3">
+                <p className="text-sm leading-relaxed text-slate-300">{activeFile.summary}</p>
+                {canOpen && (
+                  <a
+                    href={activeFile.path}
+                    className="mt-1 inline-flex min-h-11 items-center gap-1 rounded text-sm font-medium text-cyan-300 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    {activeFile.kind === 'markdown' ? 'Read chapter' : 'Open page'}
+                    <span className="sr-only">, {activeFile.title ?? activeFile.path}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
 
-              <pre className="overflow-x-auto p-5 font-mono text-xs leading-6 text-slate-200">
+              <pre className="p-5 font-mono text-xs leading-6 text-slate-200">
                 <code>
                   {lines.map((line, lineIdx) => (
-                    <span key={lineIdx} className="table-row">
-                      <span className="table-cell select-none pr-4 text-right text-[11px] tabular-nums text-slate-600">
+                    <span key={lineIdx} className="grid grid-cols-[3ch_minmax(0,1fr)] gap-2">
+                      <span aria-hidden="true" className="select-none text-right text-[11px] tabular-nums text-slate-500">
                         {lineIdx + 1}
                       </span>
-                      <span className="table-cell whitespace-pre-wrap break-words">{line}</span>
+                      <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{line}</span>
                     </span>
                   ))}
                 </code>
