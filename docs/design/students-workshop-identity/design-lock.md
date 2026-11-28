@@ -11,7 +11,7 @@ A student opens the worksheet, navigates to Ikigai, fills the exercise and resum
 
 ## Browser evidence
 
-[390 px](screens/workshop-390.jpg) · [768 px](screens/workshop-768.jpg) · [1440 px](screens/workshop-1440.jpg). All three local captures used Chromium, DPR 1, reduced motion and the normal static entry point. Each exercised prefill, editing, save and reload. See [measurements](checks.json). At 390 px an independent visual inspection of the initial capture found the obstructed first action.
+[390 px](screens/workshop-390.jpg) · [768 px](screens/workshop-768.jpg) · [1440 px](screens/workshop-1440.jpg). All three local captures used Chromium, DPR 1, reduced motion and the normal static entry point. Each exercised prefill, editing, save and reload. See [measurements](checks.json). At 390 px an independent visual inspection of the initial capture found the obstructed first action. A second independent inspection of the revised 390 px capture confirmed that the Signal copy and both primary actions are fully visible.
 
 ## Release
 
