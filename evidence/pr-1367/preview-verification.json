@@ -1,0 +1,172 @@
+{
+  "host": "https://frankx-ai-vercel-website-cjun6fjzs-starlight-intelligence.vercel.app",
+  "head": "2ce1685ba05ece8278ba839608220c27d446d958",
+  "reducedMotion": "reduce",
+  "checks": [
+    {
+      "src": "/images/diagrams/embodied-creator-os-protocol.svg?dpl=dpl_Ch6AMsMq38Sycd8xjvL1mddtEbdg",
+      "alt": "The Embodied Creator OS Daily Protocol \u2014 eight steps treating sleep, nervous system, training, creative mode, music, deep work, reflection, and memory update as cognitive infrastructure",
+      "status": 200,
+      "bytes": 4202,
+      "mime": "image/svg+xml",
+      "dimensions": [
+        600,
+        692
+      ],
+      "declared": [
+        600,
+        692
+      ],
+      "cssBox": [
+        356,
+        410.578125
+      ],
+      "decoded": true,
+      "name": "embodied",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/blog/embodied-creator-os",
+      "sha256": "267522151d180179b9780115591243932d39b5a43d8ca7f6b916ace526a7e957",
+      "stages": [
+        "Sleep score",
+        "Nervous system check",
+        "Training state",
+        "Creative mode",
+        "Music protocol",
+        "Deep work block",
+        "Reflection",
+        "Memory update"
+      ],
+      "minStageCssPx": 17.8,
+      "minAnnotationCssPx": 13.05,
+      "externalReferences": false,
+      "keyboard": "Enter opened existing viewer, Escape closed",
+      "chromium": "141.0.7390.0",
+      "screenshotSha256": "db51f37953a5f01fd0cd6dce8aea71e6a514e20fc25361de31c519a4496bcda6"
+    },
+    {
+      "src": "/images/diagrams/meaning-os-pipeline.svg?dpl=dpl_Ch6AMsMq38Sycd8xjvL1mddtEbdg",
+      "alt": "The 4-Layer Meaning OS Pipeline \u2014 information retrieval, relevance realization, meaning construction, and wise action; the two middle layers most stacks skip",
+      "status": 200,
+      "bytes": 2286,
+      "mime": "image/svg+xml",
+      "dimensions": [
+        600,
+        488
+      ],
+      "declared": [
+        600,
+        488
+      ],
+      "cssBox": [
+        356,
+        289.53125
+      ],
+      "decoded": true,
+      "name": "meaning",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/blog/meaning-as-operating-system",
+      "sha256": "c63f1cf11d8eb83213ab514325e664e6c773b2a03645865d4daa2ab56de3e3b0",
+      "stages": [
+        "Information Retrieval",
+        "Relevance Realization",
+        "Meaning Construction",
+        "Wise Action"
+      ],
+      "minStageCssPx": 17.8,
+      "minAnnotationCssPx": 14.24,
+      "externalReferences": false,
+      "keyboard": "Enter opened existing viewer, Escape closed",
+      "chromium": "141.0.7390.0",
+      "screenshotSha256": "18c40ca9fa2c34461ce95b1683c47faf423fbe509d2bdf3fb8fe1aa7a6af4914"
+    },
+    {
+      "src": "/images/diagrams/embodied-creator-os-protocol.svg?dpl=dpl_Ch6AMsMq38Sycd8xjvL1mddtEbdg",
+      "alt": "The Embodied Creator OS Daily Protocol \u2014 eight steps treating sleep, nervous system, training, creative mode, music, deep work, reflection, and memory update as cognitive infrastructure",
+      "status": 200,
+      "bytes": 4202,
+      "mime": "image/svg+xml",
+      "dimensions": [
+        600,
+        692
+      ],
+      "declared": [
+        600,
+        692
+      ],
+      "cssBox": [
+        750,
+        865
+      ],
+      "decoded": true,
+      "name": "embodied",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/blog/embodied-creator-os",
+      "sha256": "267522151d180179b9780115591243932d39b5a43d8ca7f6b916ace526a7e957",
+      "stages": [
+        "Sleep score",
+        "Nervous system check",
+        "Training state",
+        "Creative mode",
+        "Music protocol",
+        "Deep work block",
+        "Reflection",
+        "Memory update"
+      ],
+      "minStageCssPx": 37.5,
+      "minAnnotationCssPx": 27.5,
+      "externalReferences": false,
+      "keyboard": "Enter opened existing viewer, Escape closed",
+      "chromium": "141.0.7390.0",
+      "screenshotSha256": "94b6d7d422ea10c2eb19b685bcd27817b83a6fb6be47fa044b872bdd2c0e4cf4"
+    },
+    {
+      "src": "/images/diagrams/meaning-os-pipeline.svg?dpl=dpl_Ch6AMsMq38Sycd8xjvL1mddtEbdg",
+      "alt": "The 4-Layer Meaning OS Pipeline \u2014 information retrieval, relevance realization, meaning construction, and wise action; the two middle layers most stacks skip",
+      "status": 200,
+      "bytes": 2286,
+      "mime": "image/svg+xml",
+      "dimensions": [
+        600,
+        488
+      ],
+      "declared": [
+        600,
+        488
+      ],
+      "cssBox": [
+        750,
+        610
+      ],
+      "decoded": true,
+      "name": "meaning",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/blog/meaning-as-operating-system",
+      "sha256": "c63f1cf11d8eb83213ab514325e664e6c773b2a03645865d4daa2ab56de3e3b0",
+      "stages": [
+        "Information Retrieval",
+        "Relevance Realization",
+        "Meaning Construction",
+        "Wise Action"
+      ],
+      "minStageCssPx": 37.5,
+      "minAnnotationCssPx": 30.0,
+      "externalReferences": false,
+      "keyboard": "Enter opened existing viewer, Escape closed",
+      "chromium": "158.0.8127.0",
+      "screenshotSha256": "0225be347f5c8ab4c7092b7d027a170dbac8d4cd5247fbb4b6cf74d5ffe03460"
+    }
+  ],
+  "captureScope": "Article route and its surrounding text, linked diagram, site styles, font and interactions; offscreen article/social artwork and unrelated media were suppressed on the final preview and desktop baseline runs to fit the capture host. Phone production captures used normal loading."
+}

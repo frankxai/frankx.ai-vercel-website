@@ -1,0 +1,124 @@
+{
+  "host": "https://www.frankx.ai",
+  "head": "4a113b7645037bbbdb08db74ff2fefcd8cde0ba9",
+  "reducedMotion": "reduce",
+  "checks": [
+    {
+      "src": "/images/diagrams/embodied-creator-os-protocol.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "The Embodied Creator OS Daily Protocol \u2014 eight steps treating sleep, nervous system, training, creative mode, music, deep work, reflection, and memory update as cognitive infrastructure",
+      "status": 404,
+      "bytes": 50967,
+      "mime": "text/html; charset=utf-8",
+      "dimensions": [
+        0,
+        0
+      ],
+      "declared": [
+        1200,
+        675
+      ],
+      "cssBox": [
+        356,
+        200.25
+      ],
+      "decoded": false,
+      "name": "embodied",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/blog/embodied-creator-os",
+      "sha256": "7bf6d4aac11974203623f5db4652f9d2c5eb1e011af774c941fbfc1f7329c217",
+      "chromium": "141.0.7390.0",
+      "screenshotSha256": "d10d0dab8a54c095d97ac2e4d75a75cd43840df7ebd29684070b0d4386b4ccbd"
+    },
+    {
+      "src": "/images/diagrams/meaning-os-pipeline.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "The 4-Layer Meaning OS Pipeline \u2014 information retrieval, relevance realization, meaning construction, and wise action; the two middle layers most stacks skip",
+      "status": 404,
+      "bytes": 50877,
+      "mime": "text/html; charset=utf-8",
+      "dimensions": [
+        0,
+        0
+      ],
+      "declared": [
+        1200,
+        675
+      ],
+      "cssBox": [
+        356,
+        200.25
+      ],
+      "decoded": false,
+      "name": "meaning",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/blog/meaning-as-operating-system",
+      "sha256": "4bc0e8d44a1d1810bf971d5f3be4d3fa9ad6ce664f0442bc39b03605ffce1de5",
+      "chromium": "141.0.7390.0",
+      "screenshotSha256": "f9218735e951bc79c0822a991267854bda4960c97fe3b5bfe6aca65f18d08075"
+    },
+    {
+      "src": "/images/diagrams/embodied-creator-os-protocol.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "The Embodied Creator OS Daily Protocol \u2014 eight steps treating sleep, nervous system, training, creative mode, music, deep work, reflection, and memory update as cognitive infrastructure",
+      "status": 404,
+      "bytes": 50967,
+      "mime": "text/html; charset=utf-8",
+      "dimensions": [
+        0,
+        0
+      ],
+      "declared": [
+        1200,
+        675
+      ],
+      "cssBox": [
+        750,
+        421.875
+      ],
+      "decoded": false,
+      "name": "embodied",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/blog/embodied-creator-os",
+      "sha256": "7bf6d4aac11974203623f5db4652f9d2c5eb1e011af774c941fbfc1f7329c217",
+      "chromium": "158.0.8127.0",
+      "screenshotSha256": "dd5ab6d0287bf01a8c9c5f91b30a78d199e494fa495e930b59cb47759e9152c2"
+    },
+    {
+      "src": "/images/diagrams/meaning-os-pipeline.svg?dpl=dpl_HSoz6Sg3iPqu1K6e8RJ8Rkw7CWcx",
+      "alt": "The 4-Layer Meaning OS Pipeline \u2014 information retrieval, relevance realization, meaning construction, and wise action; the two middle layers most stacks skip",
+      "status": 404,
+      "bytes": 50877,
+      "mime": "text/html; charset=utf-8",
+      "dimensions": [
+        0,
+        0
+      ],
+      "declared": [
+        1200,
+        675
+      ],
+      "cssBox": [
+        750,
+        421.875
+      ],
+      "decoded": false,
+      "name": "meaning",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "/blog/meaning-as-operating-system",
+      "sha256": "4bc0e8d44a1d1810bf971d5f3be4d3fa9ad6ce664f0442bc39b03605ffce1de5",
+      "chromium": "158.0.8127.0",
+      "screenshotSha256": "e411bcaeb31fa26c20af21acb6195b2149cc5a98cea58c9f119f2e9c30bd3592"
+    }
+  ],
+  "captureScope": "Article route and its surrounding text, linked diagram, site styles, font and interactions; offscreen article/social artwork and unrelated media were suppressed on the final preview and desktop baseline runs to fit the capture host. Phone production captures used normal loading."
+}
