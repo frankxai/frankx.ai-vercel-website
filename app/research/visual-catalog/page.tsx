@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ExternalLink, ShieldCheck, Activity, Award, Search, Filter, Sparkles, Image, CheckCircle, AlertCircle, Info, Copy, Check } from 'lucide-react'
 import blogHeroesData from '@/data/blog-heroes.json'
@@ -48,6 +48,17 @@ export default function VisualCatalogPage() {
   const [selectedScore, setSelectedScore] = useState('')
   const [selectedAsset, setSelectedAsset] = useState<any>(null)
   const [copied, setCopied] = useState(false)
+
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (selectedAsset && dialogRef.current && !dialogRef.current.open) {
+      dialogRef.current.showModal()
+      closeRef.current?.focus()
+    }
+  }, [selectedAsset])
 
   // Map raw data and inject creator / agent info
   const processedHeroes = useMemo(() => {
@@ -355,8 +366,7 @@ export default function VisualCatalogPage() {
             return (
               <div 
                 key={hero.id + ':' + hero.image}
-                onClick={() => setSelectedAsset(hero)}
-                className="group bg-slate-950/30 border border-white/5 hover:border-violet-500/30 rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-300 ease-out flex flex-col cursor-pointer shadow-lg hover:shadow-violet-500/5"
+                className="group relative focus-within:ring-2 focus-within:ring-violet-400 bg-slate-950/30 border border-white/5 hover:border-violet-500/30 rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-300 ease-out flex flex-col cursor-pointer shadow-lg hover:shadow-violet-500/5"
               >
                 {/* Image Wrapper [16:9] */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
@@ -396,7 +406,17 @@ export default function VisualCatalogPage() {
                       {hero.category || 'Visual Asset'}
                     </span>
                     <h3 className="text-base font-bold text-white group-hover:text-violet-400 transition-colors line-clamp-1 mb-2">
-                      {hero.title}
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="text-left after:absolute after:inset-0 focus-visible:outline-none"
+                        onClick={event => {
+                          triggerRef.current = event.currentTarget
+                          setSelectedAsset(hero)
+                        }}
+                      >
+                        {hero.title}
+                      </button>
                     </h3>
                     <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
                       {hero.prompt}
@@ -406,10 +426,10 @@ export default function VisualCatalogPage() {
                   <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
                     <span className="font-mono text-[10px] text-zinc-500">{hero.id}</span>
                     {hasBlogLink ? (
-                      <span className="text-emerald-400 inline-flex items-center gap-1 group-hover:underline">
+                      <Link href={hero.blog} aria-label={`Read ${hero.title}`} className="relative z-10 text-emerald-400 inline-flex items-center gap-1 hover:underline focus-visible:outline">
                         Active in Blog
                         <ExternalLink className="w-3 h-3" />
-                      </span>
+                      </Link>
                     ) : (
                       <span className="text-zinc-500">Global Asset</span>
                     )}
@@ -431,11 +451,16 @@ export default function VisualCatalogPage() {
 
       {/* Lightbox / Details Modal */}
       {selectedAsset && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-opacity">
-          <div 
-            className="relative w-full max-w-5xl bg-slate-950 border border-white/10 rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[90vh] shadow-2xl animate-scale-up"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="catalog-artwork-title"
+          className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-5xl max-h-[90dvh] overflow-hidden rounded-3xl bg-transparent p-0 text-white shadow-2xl backdrop:bg-black/90 backdrop:backdrop-blur-md"
+          onClose={() => {
+            setSelectedAsset(null)
+            triggerRef.current?.focus()
+          }}
+        >
+          <div className="relative w-full bg-slate-950 border border-white/10 rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[90dvh] motion-safe:animate-scale-up">
             {/* Image Preview Block [16:9 Container] */}
             <div className="flex-1 bg-black flex flex-col justify-center relative border-b md:border-b-0 md:border-r border-white/10">
               <img
@@ -463,7 +488,9 @@ export default function VisualCatalogPage() {
                     {selectedAsset.sourceKind === 'article-cover' ? 'Published article cover' : selectedAsset.creator}
                   </span>
                   <button 
-                    onClick={() => setSelectedAsset(null)}
+                    type="button"
+                    ref={closeRef}
+                    onClick={() => dialogRef.current?.close()}
                     className="text-zinc-400 hover:text-white text-xs font-semibold hover:bg-white/5 px-2.5 py-1 rounded-lg border border-white/10"
                   >
                     Close
@@ -473,7 +500,7 @@ export default function VisualCatalogPage() {
                 <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">
                   {selectedAsset.category || 'Visual Asset'}
                 </span>
-                <h2 className="text-xl font-bold text-white mb-2 leading-snug">
+                <h2 id="catalog-artwork-title" className="text-xl font-bold text-white mb-2 leading-snug">
                   {selectedAsset.title}
                 </h2>
                 <p className="text-xs text-zinc-500 font-mono mb-6">{selectedAsset.id}</p>
@@ -569,7 +596,7 @@ export default function VisualCatalogPage() {
               </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </main>
   )
