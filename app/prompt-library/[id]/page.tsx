@@ -79,7 +79,7 @@ export default async function PromptDetailPage(props: {
 
   const [snapshot, variants] = await Promise.all([
     getLivePatterns(),
-    tab === 'pattern' ? getLivePatternVariants(id) : Promise.resolve([]),
+    getLivePatternVariants(id),
   ])
   const featured = featuredPrompts.find((item) => item.id === id)
   const siblingsByLane = snapshot.patterns
@@ -183,9 +183,9 @@ export default async function PromptDetailPage(props: {
 
         {/* Tab content */}
         <section className="mb-16">
-          {tab === 'pattern' && (
+          <div hidden={tab !== 'pattern'}>
             <PromptWorkbench key={id} body={pattern.body} variants={variants} exampleInput={featured?.input} />
-          )}
+          </div>
           {tab === 'examples' && (
             <div className="space-y-5">
               {featured && (
