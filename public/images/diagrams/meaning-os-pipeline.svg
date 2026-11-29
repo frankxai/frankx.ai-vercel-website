@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="488" viewBox="0 0 600 488" role="img" aria-labelledby="title description">
+  <title id="title">The four-layer Meaning OS pipeline</title>
+  <desc id="description">Read downward from information retrieval through relevance realization and meaning construction to wise action. The bracket marks the two middle layers the article says are often skipped.</desc>
+  <style>
+    text { font-family: Inter, system-ui, sans-serif; }
+    .title { font-family: Poppins, Inter, system-ui, sans-serif; font-weight: 650; fill: #f8fafc; }
+    .stage { font-weight: 650; fill: #f8fafc; }
+    .note { fill: #cbd5e1; }
+    .index { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .index { fill: #6ee7b7; }
+  </style>
+  <rect width="600" height="488" fill="#0a0a0b"/>
+  <text class="title" x="30" y="56" font-size="40">Meaning OS</text>
+  <text class="note" x="32" y="91" font-size="24">From information to action</text>
+  <path d="M32 115H568" stroke="#10b981" stroke-width="2"/>
+  <rect x="18" y="211" width="564" height="167" rx="15" fill="#11251f"/>
+  <path d="M81 224H71V364H81" fill="none" stroke="#34d399" stroke-width="3"/>
+  <g transform="translate(0 162)">
+    <text class="index" x="30" y="0" font-size="21">01</text>
+    <text class="stage" x="96" y="0" font-size="30">Information Retrieval</text>
+    <text class="note" x="96" y="31" font-size="24">What information is available?</text>
+  </g>
+  <g transform="translate(0 246)">
+    <text class="index" x="30" y="0" font-size="21">02</text>
+    <text class="stage" x="96" y="0" font-size="30">Relevance Realization</text>
+    <text class="note" x="96" y="31" font-size="24">What matters in this context?</text>
+  </g>
+  <g transform="translate(0 330)">
+    <text class="index" x="30" y="0" font-size="21">03</text>
+    <text class="stage" x="96" y="0" font-size="30">Meaning Construction</text>
+    <text class="note" x="96" y="31" font-size="24">How does it fit what I value?</text>
+  </g>
+  <g transform="translate(0 414)">
+    <text class="index" x="30" y="0" font-size="21">04</text>
+    <text class="stage" x="96" y="0" font-size="30">Wise Action</text>
+    <text class="note" x="96" y="31" font-size="24">Which small action is worth taking?</text>
+  </g>
+</svg>
