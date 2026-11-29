@@ -199,25 +199,31 @@ ${effectiveModules.map((m) => `- **${m.name}:** ${m.ruleText}`).join('\n')}
     2,
   )
 
-  const installFiles = ['AGENTS.md', 'CLAUDE.md', 'skills-manifest.json']
-  if (input.includeMcp && harness.mcpConfigPath) {
-    installFiles.push(harness.mcpConfigPath)
-  }
-  const shFiles = installFiles.map((file) => `'${file}'`).join(' ')
-  const psFiles = installFiles.map((file) => `'${file}'`).join(', ')
+  // The installers copy the instruction contracts only. The MCP config is already
+  // written to the path the harness loads, so moving it into .ai-stack/ would
+  // duplicate it somewhere nothing reads, and a cp of a nested path fails on a
+  // checkout that never had that directory.
+  const mcpNoteSh =
+    input.includeMcp && harness.mcpConfigPath
+      ? `echo "MCP config is already at ${harness.mcpConfigPath}, where ${harness.label} loads it."\n`
+      : ''
+  const mcpNotePs1 =
+    input.includeMcp && harness.mcpConfigPath
+      ? `Write-Output "MCP config is already at ${harness.mcpConfigPath}, where ${harness.label} loads it."\n`
+      : ''
 
   const installSh = `#!/usr/bin/env sh
 set -eu
 mkdir -p .ai-stack
-cp ${shFiles} .ai-stack/
+cp AGENTS.md CLAUDE.md skills-manifest.json .ai-stack/
 echo "Installed ${effectiveModules.length} skill contracts into .ai-stack/ for ${harness.label}."
-`
+${mcpNoteSh}`
 
   const installPs1 = `$ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path ".ai-stack" | Out-Null
-Copy-Item ${psFiles} -Destination ".ai-stack" -Force
+Copy-Item AGENTS.md, CLAUDE.md, skills-manifest.json -Destination ".ai-stack" -Force
 Write-Output "Installed ${effectiveModules.length} skill contracts into .ai-stack/ for ${harness.label}."
-`
+${mcpNotePs1}`
 
   const files: { path: string; purpose: string; content: string }[] = [
     { path: 'AGENTS.md', purpose: 'Cross-harness operating constitution and guardrails.', content: agentsMd },
