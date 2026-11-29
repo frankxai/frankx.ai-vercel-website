@@ -10,25 +10,27 @@
  *   ?q=<substring>
  *   ?page=<1+>
  */
-import { defaultOpenGraphImages } from '@/lib/seo'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { EmailSignup } from '@/components/email-signup'
 
 import { getLivePatterns } from '@/lib/prompt-hub/fetch-library'
+import { featuredPrompts, promptLibraryFaqs } from '@/lib/prompt-hub/featured'
 import type { Category, Lane, Pattern } from '@/lib/prompt-hub/types'
 
+const artwork = '/images/blog/prompt-engineering-mastery-workshop-hero-v8.jpg'
+const description = 'Browse the FrankX AI prompt library. Customize reusable prompts for Claude, GPT, Gemini and open-source models, and inspect examples, licenses and evaluation status.'
+
 export const metadata: Metadata = {
-  title: 'Prompt Library — 130+ patterns evaluated, attributed, lab-tagged',
-  description:
-    'Live OSS prompt corpus. Every pattern in the frankxai/prompt-library repo, ranked, attributed, and lab-tagged. Filter by Claude / GPT / Gemini / OSS lane, by category, or search across titles.',
+  title: 'AI Prompt Library — Reusable Prompts for Claude, GPT and Gemini',
+  description,
   alternates: { canonical: 'https://www.frankx.ai/prompt-library' },
   openGraph: {
-    images: defaultOpenGraphImages,
-    title: 'Prompt Library — FrankX',
-    description:
-      'Every pattern in the frankxai/prompt-library corpus, ranked, attributed, lab-tagged, red-teamed. Open source.',
+    images: [{ url: artwork, alt: 'FrankX prompt engineering studio' }],
+    title: 'AI Prompt Library — FrankX',
+    description,
     url: 'https://www.frankx.ai/prompt-library',
     type: 'website',
   },
@@ -70,21 +72,27 @@ const LANE_COLORS: Record<Lane, string> = {
   'cross-lab': 'border-slate-500/40 bg-slate-500/10 text-slate-300',
 }
 
-type SearchParams = Promise<{
-  lane?: string
-  category?: string
-  q?: string
-  page?: string
-}>
+type SearchParams = Promise<Record<string, string | string[] | undefined>>
+
+function first(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value
+}
 
 export default async function PromptLibraryPage(props: {
   searchParams: SearchParams
 }) {
-  const params = await props.searchParams
+  const raw = await props.searchParams
+  const params = {
+    lane: first(raw.lane),
+    category: first(raw.category),
+    q: first(raw.q),
+    page: first(raw.page),
+  }
   const lane = normalizeLane(params.lane)
   const category = normalizeCategory(params.category)
   const query = (params.q ?? '').trim()
-  const requestedPage = Math.max(1, Number(params.page ?? 1) || 1)
+  const requested = Number(params.page)
+  const requestedPage = Number.isSafeInteger(requested) ? Math.max(1, requested) : 1
 
   const snapshot = await getLivePatterns()
   const allPatterns = snapshot.patterns
@@ -105,70 +113,80 @@ export default async function PromptLibraryPage(props: {
   const pageStart = (page - 1) * PAGE_SIZE
   const pageItems = filtered.slice(pageStart, pageStart + PAGE_SIZE)
 
-  const jsonLd = buildJsonLd(filtered.slice(0, 50))
+  const jsonLd = buildJsonLd(pageItems)
+  const availableFeatured = featuredPrompts.filter((item) => allPatterns.some((pattern) => pattern.frontmatter.id === item.id))
   const filtersActive = lane !== 'all' || category !== 'all' || query.length > 0
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-50">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <article className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        {/* Header */}
-        <header className="mb-12">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400/80">
-            Live corpus · {snapshot.patterns.length}{' '}
-            {snapshot.patterns.length === 1 ? 'pattern' : 'patterns'} · cached 1h
-          </p>
-          <h1 className="mb-6 text-4xl font-semibold tracking-tight text-white md:text-5xl">
-            The Prompt Library
-          </h1>
-          <p className="max-w-3xl text-lg leading-relaxed text-slate-300">
-            Every pattern in the{' '}
-            <a
-              href={snapshot.repoUrl}
-              className="text-emerald-400 hover:text-emerald-300"
-              rel="noreferrer noopener"
-            >
-              frankxai/prompt-library
-            </a>{' '}
-            corpus. Reads live from GitHub. Filter by lane, by category, or search across titles, descriptions, and tags.
-          </p>
-          <p className="mt-3 text-sm text-slate-500">
-            Last refreshed: {formatTimestamp(snapshot.fetchedAt)} ·{' '}
-            <Link href="/prompts" className="text-emerald-400 hover:text-emerald-300">
-              How the Hub works →
-            </Link>
-          </p>
-
-          {!snapshot.live && (
-            <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-200">
-              Live data unavailable; check back shortly. The GitHub API may have
-              rate-limited this region (60 req/hr unauthenticated) — the next
-              cache refresh will retry automatically.
+        <header className="relative mb-12 isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0b]">
+          <div className="relative aspect-[16/7] sm:absolute sm:inset-y-0 sm:right-0 sm:aspect-auto sm:w-3/5">
+            <Image src={artwork} alt="" fill fetchPriority="high" sizes="(min-width: 640px) 60vw, 100vw" className="object-cover object-[70%_48%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] to-transparent sm:bg-gradient-to-r" />
+          </div>
+          <div className="relative p-6 pt-2 sm:min-h-[24rem] sm:p-12 lg:p-14">
+            <div className="max-w-xl">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                FrankX · Open-source library
+              </p>
+              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">AI Prompt Library</h1>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
+                Start with a reusable prompt for your task. Add your own input, see exactly what you are sending, and check the example, source, and evaluation.
+              </p>
+              <a href="#browse-prompts" className="mt-6 inline-flex rounded-full bg-emerald-300 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">
+                Browse prompts
+              </a>
             </div>
-          )}
+          </div>
         </header>
 
-        {/* Filters */}
-        <section className="mb-10 space-y-5">
-          <FilterRow label="Lane" options={LANE_OPTIONS} activeId={lane} param="lane" current={params} />
-          <FilterRow label="Category" options={CATEGORY_OPTIONS} activeId={category} param="category" current={params} />
-          <SearchForm currentQuery={query} currentLane={lane} currentCategory={category} />
-          {filtersActive && (
-            <div className="text-sm text-slate-500">
-              Showing <span className="text-emerald-400">{filtered.length}</span> of {snapshot.patterns.length} patterns.{' '}
-              <Link href="/prompt-library" className="text-emerald-400 hover:text-emerald-300">
-                Reset filters
-              </Link>
+        {!filtersActive && page === 1 && availableFeatured.length > 0 && (
+          <section aria-labelledby="start-with-a-task" className="mb-14">
+            <h2 id="start-with-a-task" className="text-2xl font-semibold tracking-tight text-white">Start with a task</h2>
+            <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-slate-700 bg-slate-700 sm:grid-cols-2">
+              {availableFeatured.map((item) => (
+                <div key={item.id} className="bg-slate-900 p-5 sm:p-6">
+                  <h3 className="text-lg font-semibold text-white">
+                    <Link href={`/prompt-library/${item.id}`} className="hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">{item.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-300">{item.task}</p>
+                  <p className="mt-4 border-l border-emerald-400/60 pl-3 text-sm leading-relaxed text-slate-300">{item.input}</p>
+                  <Link href={`/prompt-library/${item.id}?tab=examples`} className="mt-4 inline-block text-sm font-medium text-emerald-300 underline underline-offset-4 hover:text-emerald-200">See worked example</Link>
+                </div>
+              ))}
             </div>
+          </section>
+        )}
+
+        <section id="browse-prompts" aria-labelledby="browse-heading" className="mb-8 scroll-mt-24 space-y-5">
+          <div>
+            <h2 id="browse-heading" className="text-2xl font-semibold tracking-tight text-white">Browse by model family or task</h2>
+            {snapshot.live && (
+              <p className="mt-2 text-sm text-slate-300">
+                {filtered.length} of {allPatterns.length} {allPatterns.length === 1 ? 'pattern' : 'patterns'} shown. Evaluation status appears on each pattern.
+              </p>
+            )}
+          </div>
+          <SearchForm currentQuery={query} currentLane={lane} currentCategory={category} />
+          <FilterRow label="Model family" options={LANE_OPTIONS} activeId={lane} param="lane" current={params} />
+          <FilterRow label="Task" options={CATEGORY_OPTIONS} activeId={category} param="category" current={params} />
+          {filtersActive && (
+            <Link href="/prompt-library#browse-prompts" className="inline-block text-sm text-emerald-300 hover:text-emerald-200">Reset filters</Link>
           )}
         </section>
 
         {/* Grid */}
-        {pageItems.length === 0 ? (
+        {!snapshot.live ? (
+          <p className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-amber-200">
+            The catalog is temporarily unavailable. <a href={snapshot.repoUrl} className="underline underline-offset-4">Browse the source repository</a>.
+          </p>
+        ) : pageItems.length === 0 ? (
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center">
             <p className="mb-3 text-base text-slate-300">No patterns match the current filters.</p>
             <Link href="/prompt-library" className="text-sm font-medium text-emerald-400 hover:text-emerald-300">
@@ -197,7 +215,7 @@ export default async function PromptLibraryPage(props: {
                 ← Previous
               </Link>
             )}
-            <span className="px-3 py-2 text-slate-500">
+            <span className="px-3 py-2 text-slate-400">
               Page {page} of {totalPages}
             </span>
             {page < totalPages && (
@@ -211,12 +229,34 @@ export default async function PromptLibraryPage(props: {
           </nav>
         )}
 
+        <section aria-labelledby="prompt-faq" className="mt-16 grid gap-8 border-t border-slate-700 pt-10 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 id="prompt-faq" className="text-2xl font-semibold tracking-tight text-white">Using the library</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">Go deeper with the <Link href="/blog/claude-fable-5-prompting-guide" className="text-emerald-300 underline underline-offset-4">FrankX prompting field guide</Link> or see <Link href="/prompts" className="text-emerald-300 underline underline-offset-4">how the Prompt Hub works</Link>.</p>
+          </div>
+          <div className="divide-y divide-slate-700">
+            {promptLibraryFaqs.map((faq) => (
+              <details key={faq.question} className="py-4 first:pt-0">
+                <summary className="cursor-pointer text-sm font-semibold text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">{faq.question}</summary>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="creator-vault" className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-700 bg-slate-900/50 p-5 sm:p-6">
+          <div>
+            <h2 id="creator-vault" className="text-lg font-semibold text-white">Creator Prompt Vault</h2>
+            <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-300">Preview the planned collection for writing, music, and AI architecture. The launch list is free.</p>
+          </div>
+          <Link href="/products/prompt-vault" className="text-sm font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Preview the collection</Link>
+        </section>
+
         {/* Capture */}
         <section className="mt-20 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
           <h2 className="text-xl font-bold text-white">New patterns land here first</h2>
           <p className="mt-2 max-w-xl text-sm text-slate-400">
-            The corpus grows every week. One email when a meaningful batch ships &mdash; what
-            was added, what changed, and the lab notes behind it. No schedule padding.
+            Get FrankX updates on reusable prompts, new examples, and practical AI workflows.
           </p>
           <EmailSignup
             listType="newsletter"
@@ -228,7 +268,7 @@ export default async function PromptLibraryPage(props: {
         </section>
 
         {/* Footer */}
-        <footer className="mt-20 border-t border-slate-800 pt-10 text-sm text-slate-500">
+        <footer className="mt-20 border-t border-slate-800 pt-10 text-sm text-slate-400">
           <p className="mb-2">
             Corpus repo:{' '}
             <a
@@ -246,7 +286,7 @@ export default async function PromptLibraryPage(props: {
           </p>
           <p>
             Inspired by Fabric (Daniel Miessler, MIT) · awesome-claude-prompts (MIT) ·
-            awesome-chatgpt-prompts (CC0). Evaluated via promptfoo.
+            awesome-chatgpt-prompts (CC0). Evaluation results are shown where recorded.
           </p>
         </footer>
       </article>
@@ -331,21 +371,11 @@ function ProvenanceBadge({ pattern }: { pattern: Pattern }) {
 
 function RedTeamDot({ pattern }: { pattern: Pattern }) {
   const rt = pattern.frontmatter.red_team
-  let color = 'bg-slate-600' // unknown / needs-audit
-  let title = 'Red team: needs audit'
-  if (rt) {
-    if (rt.status === 'pass') {
-      color = 'bg-emerald-400'
-      title = 'Red team: pass'
-    } else if (rt.status === 'warn') {
-      const isNeedsAudit = rt.notes?.toLowerCase().includes('needs-audit') ?? false
-      color = isNeedsAudit ? 'bg-slate-500' : 'bg-amber-400'
-      title = isNeedsAudit ? 'Red team: needs audit' : 'Red team: warn'
-    } else if (rt.status === 'fail') {
-      color = 'bg-rose-500'
-      title = 'Red team: fail'
-    }
-  }
+  const colors = { pass: 'bg-emerald-400', warn: 'bg-amber-400', fail: 'bg-rose-500', pending: 'bg-slate-500' }
+  const status = rt?.status ?? 'pending'
+  const color = colors[status]
+  const scope = rt?.probes_static ? 'Static review' : 'Red team'
+  const title = `${scope}: ${status}`
   return (
     <span
       title={title}
@@ -359,8 +389,8 @@ function EvalBar({ pattern }: { pattern: Pattern }) {
   const ev = pattern.frontmatter.eval
   if (!ev) {
     return (
-      <p className="text-[11px] uppercase tracking-wider text-slate-600">
-        Not yet evaluated
+      <p className="text-[11px] uppercase tracking-wider text-slate-400">
+        No model evaluation recorded
       </p>
     )
   }
@@ -368,7 +398,7 @@ function EvalBar({ pattern }: { pattern: Pattern }) {
   return (
     <div>
       <div className="mb-1 flex items-center justify-between text-[11px] uppercase tracking-wider">
-        <span className="text-slate-500">Eval score</span>
+        <span className="text-slate-400">Eval score</span>
         <span className="font-mono text-emerald-300">{ev.score.toFixed(1)} / 5</span>
       </div>
       <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
@@ -397,7 +427,7 @@ function FilterRow<T extends string>({
 }) {
   return (
     <div>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
         {label}
       </div>
       <div className="flex flex-wrap gap-2">
@@ -445,7 +475,7 @@ function SearchForm({
       <div className="flex-1">
         <label
           htmlFor="prompt-search"
-          className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+          className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400"
         >
           Search
         </label>
@@ -455,7 +485,7 @@ function SearchForm({
           type="search"
           defaultValue={currentQuery}
           placeholder="e.g. extract_wisdom, summarize, claude"
-          className="w-full rounded-md border border-slate-800 bg-slate-900/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-emerald-500/60 focus:outline-none"
+          className="w-full rounded-md border border-slate-800 bg-slate-900/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus:border-emerald-500/60 focus:outline-none"
         />
       </div>
       {currentLane !== 'all' && <input type="hidden" name="lane" value={currentLane} />}
@@ -516,25 +546,15 @@ function buildPageUrl(params: Record<string, string | undefined>): string {
     if (v && v.length > 0) usp.set(k, v)
   }
   const qs = usp.toString()
-  return qs ? `/prompt-library?${qs}` : '/prompt-library'
-}
-
-function formatTimestamp(iso: string): string {
-  try {
-    const d = new Date(iso)
-    return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
-  } catch {
-    return iso
-  }
+  return qs ? `/prompt-library?${qs}#browse-prompts` : '/prompt-library#browse-prompts'
 }
 
 function buildJsonLd(patterns: Pattern[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'FrankX Prompt Library',
-    description:
-      'Live OSS prompt corpus. Every pattern in frankxai/prompt-library, ranked, attributed, lab-tagged.',
+    name: 'FrankX AI Prompt Library',
+    description,
     url: 'https://www.frankx.ai/prompt-library',
     isPartOf: {
       '@type': 'WebSite',

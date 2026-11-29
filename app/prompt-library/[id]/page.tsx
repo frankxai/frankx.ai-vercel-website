@@ -3,7 +3,7 @@
  * and renders the body + companion files (examples.md, README.md) under a
  * server-side tab toggle (?tab=pattern|examples|provenance|eval).
  *
- * No client-side data fetching. Small client island only for copy buttons.
+ * Customization and clipboard actions run in the browser.
  */
 import { defaultOpenGraphImages } from '@/lib/seo'
 import type { Metadata } from 'next'
@@ -11,8 +11,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CopyButton } from '@/components/prompt-library/CopyButton'
+import { PromptWorkbench } from '@/components/prompt-library/PromptWorkbench'
+import { featuredPrompts } from '@/lib/prompt-hub/featured'
 import {
   getLivePatternById,
+  getLivePatternVariants,
   getLivePatterns,
 } from '@/lib/prompt-hub/fetch-library'
 import type { Lane, Pattern, PatternFrontmatter } from '@/lib/prompt-hub/types'
@@ -26,6 +29,12 @@ const LANE_COLORS: Record<Lane, string> = {
   gemini: 'border-blue-500/40 bg-blue-500/10 text-blue-300',
   oss: 'border-violet-500/40 bg-violet-500/10 text-violet-300',
   'cross-lab': 'border-slate-500/40 bg-slate-500/10 text-slate-300',
+}
+
+const LICENSE_URLS: Partial<Record<PatternFrontmatter['provenance']['license'], string>> = {
+  MIT: 'https://spdx.org/licenses/MIT.html',
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'Apache-2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
 }
 
 const TABS = ['pattern', 'examples', 'provenance', 'eval'] as const
@@ -68,7 +77,11 @@ export default async function PromptDetailPage(props: {
     ? (tabParam as TabId)
     : 'pattern'
 
-  const snapshot = await getLivePatterns()
+  const [snapshot, variants] = await Promise.all([
+    getLivePatterns(),
+    tab === 'pattern' ? getLivePatternVariants(id) : Promise.resolve([]),
+  ])
+  const featured = featuredPrompts.find((item) => item.id === id)
   const siblingsByLane = snapshot.patterns
     .filter(
       (p) =>
@@ -89,13 +102,12 @@ export default async function PromptDetailPage(props: {
   const fm = pattern.frontmatter
 
   const frontmatterJson = JSON.stringify(fm, null, 2)
-  const rawMarkdown = pattern.body
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-50">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <article className="mx-auto max-w-4xl px-6 py-16 md:py-20">
@@ -109,7 +121,7 @@ export default async function PromptDetailPage(props: {
 
         {/* Header */}
         <header className="mb-8">
-          <p className="mb-3 font-mono text-xs text-slate-500">
+          <p className="mb-3 font-mono text-xs text-slate-400">
             {fm.id} · v{fm.version}
           </p>
           <h1 className="mb-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -130,23 +142,23 @@ export default async function PromptDetailPage(props: {
               </Badge>
             ))}
             {fm.tags.map((t) => (
-              <Badge key={t} className="border-slate-800 bg-transparent text-slate-500">
+              <Badge key={t} className="border-slate-800 bg-transparent text-slate-400">
                 #{t}
               </Badge>
             ))}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <CopyButton text={rawMarkdown} label="Copy as Markdown" />
             <CopyButton text={frontmatterJson} label="Copy as JSON frontmatter" />
           </div>
         </header>
 
         {/* Tabs */}
-        <nav className="mb-8 flex flex-wrap gap-2 border-b border-slate-800 pb-2">
+        <nav aria-label="Prompt sections" className="mb-8 flex flex-wrap gap-2 border-b border-slate-800 pb-2">
           {TABS.map((t) => (
             <Link
               key={t}
+              aria-current={tab === t ? 'page' : undefined}
               href={
                 t === 'pattern'
                   ? `/prompt-library/${fm.id}`
@@ -164,19 +176,30 @@ export default async function PromptDetailPage(props: {
                 ? 'Examples'
                 : t === 'provenance'
                 ? 'Provenance'
-                : 'Eval'}
+                : 'Evaluation'}
             </Link>
           ))}
         </nav>
 
         {/* Tab content */}
         <section className="mb-16">
-          {tab === 'pattern' && <PatternBodyPanel body={pattern.body} />}
+          {tab === 'pattern' && (
+            <PromptWorkbench key={id} body={pattern.body} variants={variants} exampleInput={featured?.input} />
+          )}
           {tab === 'examples' && (
-            <RawMarkdownPanel
-              body={pattern.examples_md ?? ''}
-              emptyLabel="No examples yet. Open a PR to add input/output samples."
-            />
+            <div className="space-y-5">
+              {featured && (
+                <div className="rounded-2xl border border-slate-700 bg-slate-900/50 p-5 sm:p-6">
+                  <h2 className="text-lg font-semibold text-white">Worked example</h2>
+                  <p className="mt-3 break-words text-slate-200">{featured.input}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{featured.review}</p>
+                </div>
+              )}
+              <RawMarkdownPanel
+                body={pattern.examples_md ?? ''}
+                emptyLabel="No corpus examples have been published."
+              />
+            </div>
           )}
           {tab === 'provenance' && <ProvenancePanel pattern={pattern} />}
           {tab === 'eval' && <EvalPanel pattern={pattern} />}
@@ -187,7 +210,7 @@ export default async function PromptDetailPage(props: {
           <footer className="border-t border-slate-800 pt-10">
             {siblingsByLane.length > 0 && (
               <div className="mb-8">
-                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Other patterns in {fm.lane}
                 </h2>
                 <ul className="grid gap-2 sm:grid-cols-2">
@@ -199,7 +222,7 @@ export default async function PromptDetailPage(props: {
             )}
             {siblingsByCategory.length > 0 && (
               <div>
-                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Other {fm.category} patterns
                 </h2>
                 <ul className="grid gap-2 sm:grid-cols-2">
@@ -219,16 +242,6 @@ export default async function PromptDetailPage(props: {
 // ---------------------------------------------------------------------------
 // Panels
 // ---------------------------------------------------------------------------
-
-function PatternBodyPanel({ body }: { body: string }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40">
-      <pre className="overflow-x-auto whitespace-pre-wrap break-words p-6 font-mono text-[13px] leading-relaxed text-slate-200">
-        {body || 'No pattern body found.'}
-      </pre>
-    </div>
-  )
-}
 
 function RawMarkdownPanel({
   body,
@@ -258,13 +271,13 @@ function ProvenancePanel({ pattern }: { pattern: Pattern }) {
   return (
     <dl className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-6 text-sm sm:grid-cols-2">
       <Field label="Source">{p.source}</Field>
-      <Field label="License">{p.license}</Field>
+      <Field label="License">{p.license === 'unknown' ? 'Unrecorded' : p.license}</Field>
       {p.attribution && <Field label="Attribution">{p.attribution}</Field>}
       {p.source_url && (
         <Field label="Source URL">
           <a
             href={p.source_url}
-            className="text-emerald-400 hover:text-emerald-300"
+            className="break-all text-emerald-400 hover:text-emerald-300"
             rel="noreferrer noopener"
           >
             {p.source_url}
@@ -283,7 +296,7 @@ function EvalPanel({ pattern }: { pattern: Pattern }) {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Promptfoo eval
         </h3>
         {ev ? (
@@ -297,19 +310,19 @@ function EvalPanel({ pattern }: { pattern: Pattern }) {
           </dl>
         ) : (
           <p className="text-sm text-slate-400">
-            Not yet evaluated. Pattern is in the corpus but the promptfoo
-            harness has not run against it. Eval contributions welcome.
+            No model evaluation result is recorded for this version.
           </p>
         )}
       </div>
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Red team probe
         </h3>
         {rt ? (
           <dl className="grid gap-4 sm:grid-cols-2">
             <Field label="Status">{rt.status}</Field>
+            <Field label="Scope">{rt.probes_static ? 'Static prompt review' : rt.status === 'pending' ? 'Awaiting audit' : 'See audit notes'}</Field>
             <Field label="Audited">{rt.audited || '—'}</Field>
             {typeof rt.probes_run === 'number' && (
               <Field label="Probes run">{String(rt.probes_run)}</Field>
@@ -319,7 +332,7 @@ function EvalPanel({ pattern }: { pattern: Pattern }) {
             )}
             {rt.notes && (
               <div className="sm:col-span-2">
-                <dt className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <dt className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Notes
                 </dt>
                 <dd className="text-sm text-slate-300">{rt.notes}</dd>
@@ -343,7 +356,7 @@ function Field({
 }) {
   return (
     <div>
-      <dt className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <dt className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
         {label}
       </dt>
       <dd className="text-sm text-slate-200">{children}</dd>
@@ -377,7 +390,7 @@ function SiblingRow({ pattern }: { pattern: Pattern }) {
         <span className="truncate text-sm text-slate-200">
           {pattern.frontmatter.title}
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400">
           {pattern.frontmatter.category}
         </span>
       </Link>
@@ -427,9 +440,8 @@ function buildJsonLd(pattern: Pattern) {
         dateCreated: fm.created || undefined,
         dateModified: fm.updated || undefined,
         keywords: [fm.lane, fm.category, ...fm.tags].join(', '),
-        license: fm.provenance.license,
+        license: Object.hasOwn(LICENSE_URLS, fm.provenance.license) ? LICENSE_URLS[fm.provenance.license] : undefined,
         isBasedOn: fm.provenance.source_url ?? undefined,
-        creator: fm.provenance.attribution ?? undefined,
         isPartOf: {
           '@type': 'WebSite',
           name: 'FrankX',

@@ -3,15 +3,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Prompt Hub — Every prompt evaluated, attributed, lab-tagged, red-teamed',
+  title: 'Prompt Hub — How the FrankX Prompt Library Works',
   description:
-    'The FrankX Prompt Hub: a 13-agent team that designs, optimizes, evaluates, and red-teams elite prompts across Claude, GPT, Gemini, and open-source models. Plus a Psyche Cartographer for IFS-based introspection. Open source.',
+    'Explore the open-source architecture behind FrankX prompt design, model adaptations, provenance, and evaluation.',
   alternates: { canonical: 'https://www.frankx.ai/prompts' },
   openGraph: {
     images: defaultOpenGraphImages,
     title: 'Prompt Hub — FrankX',
     description:
-      'Every prompt evaluated, attributed, lab-tagged, red-teamed. Designed by a 13-agent team. Open source.',
+      'See how FrankX sources, versions, and evaluates reusable AI prompts.',
     url: 'https://www.frankx.ai/prompts',
     type: 'website',
   },
@@ -71,12 +71,12 @@ const FLOWS = [
 
 const COMMITMENTS = [
   {
-    title: 'Every published prompt walks the same gate',
-    body: 'Designed by the architect, shaped by the lab specialist, optimized for token economy, red-teamed against jailbreaks and prompt injection, evaluated against declarative test cases via promptfoo. Score, verdict, and probe count live in each pattern\'s frontmatter. No vibes.',
+    title: 'Evidence appears on each pattern',
+    body: 'The library records model evaluations and static reviews separately. Open a pattern to see its version, source, and available results. A worked example shows expected behavior.',
   },
   {
     title: 'Every contributor uses the same schema',
-    body: 'Frontmatter is the contract: id (verb_topic), version (semver), lane (Claude / GPT / Gemini / OSS / cross-lab), category (analyze / create / extract / ...), provenance (source, URL, attribution, license), eval score, red-team status. Fabric-style folder-per-pattern, promptfoo evals colocated. Bulk imports from awesome-chatgpt-prompts (CC0) and awesome-claude-prompts (MIT) follow the same rules — full attribution, license verified, quality-gated.',
+    body: 'Frontmatter is the contract: id (verb_topic), version (semver), lane (Claude / GPT / Gemini / OSS / cross-lab), category (analyze / create / extract / ...), provenance (source, URL, attribution, license), eval score, red-team status. Fabric-style folder-per-pattern, promptfoo evals colocated. Bulk imports from awesome-chatgpt-prompts (CC0) and awesome-claude-prompts (MIT) must declare their source, attribution and license.',
   },
   {
     title: 'Every user can map their own patterns',
@@ -108,18 +108,16 @@ export default function PromptHubPage() {
         {/* Hero */}
         <header className="mb-20">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400/80">
-            Horizontal substrate · 13 agents · 2 OSS repos · 8 flows
+            FrankX · Open-source architecture
           </p>
           <h1 className="mb-6 text-5xl font-semibold tracking-tight text-white md:text-6xl">
             The Prompt Hub
           </h1>
           <p className="max-w-3xl text-xl leading-relaxed text-slate-300">
-            Every prompt evaluated, attributed, lab-tagged, red-teamed.
-            A 13-agent team handling design, optimization, evaluation, harvest, curation, introspection,
-            and psychometric profiling across Claude, GPT, Gemini, and open-source models.
+            How FrankX sources, versions, and evaluates reusable prompts across Claude, GPT, Gemini, and open-source models.
           </p>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-400">
-            Built on the same Personal AI CoE framework as ACOS. Open source. No vibes. No clinical drift.
+            The open-source design uses the same Personal AI Center of Excellence framework as ACOS.
           </p>
         </header>
 
@@ -143,7 +141,7 @@ export default function PromptHubPage() {
         <section className="mb-20">
           <h2 className="mb-2 text-2xl font-semibold text-white">The 13-agent team</h2>
           <p className="mb-8 max-w-3xl text-sm text-slate-400">
-            One top-level Opus composer routes every ask to 2-5 specialists.
+            The design gives a lead agent responsibility for routing work to specialist roles.
             Lab quirks (Claude XML, GPT Structured Outputs, Gemini grounding, OSS chat templates) each get their own home.
           </p>
 
@@ -154,8 +152,8 @@ export default function PromptHubPage() {
               </h3>
               <ul className="space-y-2">
                 {cluster.agents.map((a) => (
-                  <li key={a.name} className="flex items-start gap-4 rounded-lg border border-slate-800/60 bg-slate-900/30 px-4 py-3">
-                    <code className="shrink-0 font-mono text-sm text-emerald-300">{a.name}</code>
+                  <li key={a.name} className="flex flex-col items-start gap-2 rounded-lg sm:flex-row sm:gap-4 border border-slate-800/60 bg-slate-900/30 px-4 py-3">
+                    <code className="break-all font-mono text-sm text-emerald-300">{a.name}</code>
                     <span className="text-sm text-slate-300">{a.role}</span>
                   </li>
                 ))}
@@ -167,7 +165,7 @@ export default function PromptHubPage() {
         {/* Flows */}
         <section className="mb-20">
           <h2 className="mb-8 text-2xl font-semibold text-white">The 8 canonical flows</h2>
-          <div className="overflow-hidden rounded-2xl border border-slate-800">
+          <div className="overflow-x-auto rounded-2xl border border-slate-800">
             <table className="w-full text-sm">
               <thead className="bg-slate-900/60">
                 <tr>
@@ -199,7 +197,7 @@ export default function PromptHubPage() {
                 className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6"
               >
                 <h3 className="mb-1 font-mono text-base text-emerald-300">frankxai/{r.name}</h3>
-                <p className="mb-3 text-xs uppercase tracking-wider text-slate-500">
+                <p className="mb-3 text-xs uppercase tracking-wider text-slate-400">
                   {r.license} · {r.status}
                 </p>
                 <p className="mb-4 text-sm leading-relaxed text-slate-300">{r.description}</p>
@@ -277,7 +275,7 @@ export default function PromptHubPage() {
           <p className="mb-2">
             Types: <code className="font-mono">lib/prompt-hub/types.ts</code>
           </p>
-          <p>Inspired by Fabric (Daniel Miessler, MIT) · evaluated via promptfoo (MIT).</p>
+          <p>Inspired by Fabric (Daniel Miessler, MIT). The evaluation harness uses promptfoo.</p>
         </footer>
       </article>
     </main>

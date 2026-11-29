@@ -38,6 +38,8 @@ const REPO_BRANCH = 'main'
 const CONTENTS_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/prompts`
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/prompts`
 const REPO_HTML = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
+const TREE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${REPO_BRANCH}?recursive=1`
+const VARIANT_LABELS = { claude: 'Claude', gpt: 'GPT', gemini: 'Gemini', llama: 'Llama' } as const
 
 const CACHE_TTL_SECONDS = 3600 // 1 hour
 const USER_AGENT = 'frankx.ai-prompt-library/1.0 (+https://frankx.ai)'
@@ -157,6 +159,32 @@ export async function getLivePatternById(id: string): Promise<PatternDetail | nu
   }
 }
 
+/** Load only model variants that are present in the public source tree. */
+export async function getLivePatternVariants(id: string): Promise<{ label: string; body: string }[]> {
+  if (!isSafeId(id)) return []
+
+  try {
+    const response = await fetch(TREE_API, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': USER_AGENT },
+      next: { revalidate: CACHE_TTL_SECONDS, tags: ['prompt-library'] },
+    })
+    if (!response.ok) return []
+
+    const { tree } = (await response.json()) as { tree?: Array<{ path: string; type: string }> }
+    const paths = new Set(tree?.filter((entry) => entry.type === 'blob').map((entry) => entry.path))
+    const variants = await Promise.all(Object.entries(VARIANT_LABELS).map(async ([model, label]) => {
+      const path = `${id}/variants/${model}.md`
+      if (!paths.has(`prompts/${path}`)) return null
+      const source = await fetchRaw(path).catch(() => null)
+      const body = source ? parseFrontmatter(source)?.content.trim() : undefined
+      return body ? { label, body } : null
+    }))
+    return variants.filter((variant) => variant !== null)
+  } catch {
+    return []
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Internals
 // ---------------------------------------------------------------------------
@@ -210,14 +238,14 @@ function parsePatternMd(source: string, fallbackId: string): Pattern | null {
   const data = (parsed.data ?? {}) as Record<string, unknown>
 
   // Required fields — bail if any are missing.
-  const id = (data.id ?? fallbackId) as string
+  const id = data.id ?? fallbackId
   const title = data.title as string | undefined
   const description = data.description as string | undefined
   const version = (data.version ?? '0.0.0') as string
   const lane = normalizeLane(data.lane)
   const category = normalizeCategory(data.category)
 
-  if (!id || !title || !description || !lane || !category) {
+  if (id !== fallbackId || !isSafeId(fallbackId) || typeof title !== 'string' || !title || typeof description !== 'string' || !description || !lane || !category) {
     return null
   }
 
@@ -342,15 +370,17 @@ function normalizeCategory(value: unknown): Category | null {
 }
 
 function normalizeProvenance(raw: unknown): Provenance {
-  const fallback: Provenance = { source: 'manual', license: 'MIT' }
+  const fallback: Provenance = { source: 'manual', license: 'unknown' }
   if (!raw || typeof raw !== 'object') return fallback
   const obj = raw as Record<string, unknown>
   const sourceVal = String(obj.source ?? 'manual') as Provenance['source']
   return {
     source: sourceVal,
-    source_url: typeof obj.source_url === 'string' ? obj.source_url : undefined,
+    source_url: typeof obj.source_url === 'string' && /^https?:\/\//i.test(obj.source_url)
+      ? obj.source_url
+      : undefined,
     attribution: typeof obj.attribution === 'string' ? obj.attribution : undefined,
-    license: (typeof obj.license === 'string' ? obj.license : 'MIT') as Provenance['license'],
+    license: (typeof obj.license === 'string' && obj.license.trim() ? obj.license : 'unknown') as Provenance['license'],
   }
 }
 
@@ -361,7 +391,9 @@ function normalizeEval(raw: unknown): EvalScore | undefined {
   const score = Number(obj.score)
   // score 0 means "never run" in the corpus — treat as unscored so the UI
   // shows "Not yet evaluated" instead of a misleading "0.0 / 5".
-  if (!Number.isFinite(score) || score <= 0) return undefined
+  const lastRun = toDateString(obj.last_run)
+  const testCount = Number(obj.test_count)
+  if (!Number.isFinite(score) || score <= 0 || score > 5 || !Number.isFinite(Date.parse(lastRun)) || !Number.isInteger(testCount) || testCount < 1) return undefined
   const verdictRaw = String(obj.verdict ?? '').toLowerCase()
   const verdict: EvalScore['verdict'] =
     verdictRaw === 'pass' || verdictRaw === 'warn' || verdictRaw === 'fail'
@@ -373,8 +405,8 @@ function normalizeEval(raw: unknown): EvalScore | undefined {
       : 'fail'
   return {
     score,
-    last_run: toDateString(obj.last_run),
-    test_count: Number(obj.test_count ?? 0),
+    last_run: lastRun,
+    test_count: testCount,
     verdict,
   }
 }
@@ -383,13 +415,10 @@ function normalizeRedTeam(raw: unknown): RedTeamReport | undefined {
   if (!raw || typeof raw !== 'object') return undefined
   const obj = raw as Record<string, unknown>
   const statusRaw = String(obj.status ?? '').toLowerCase()
-  // The corpus uses `needs-audit` for un-audited entries — we surface that
-  // verbatim in the notes for display, while coercing the typed status to
-  // `warn` (the closest declared value) so the UI degrades gracefully.
   const status: RedTeamReport['status'] =
     statusRaw === 'pass' || statusRaw === 'warn' || statusRaw === 'fail'
       ? statusRaw
-      : 'warn'
+      : 'pending'
   return {
     status,
     audited: toDateString(obj.audited),
@@ -399,6 +428,7 @@ function normalizeRedTeam(raw: unknown): RedTeamReport | undefined {
         : statusRaw === 'needs-audit'
         ? 'Red Team gate pending — needs-audit.'
         : undefined,
+    probes_static: obj.probes_static === true,
     probes_run: typeof obj.probes_run === 'number' ? obj.probes_run : undefined,
     probes_passed: typeof obj.probes_passed === 'number' ? obj.probes_passed : undefined,
     probes_warn: typeof obj.probes_warn === 'number' ? obj.probes_warn : undefined,
