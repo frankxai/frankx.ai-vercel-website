@@ -55,7 +55,7 @@ export default function VisualCreationLoopPage() {
               <TrackedLink href={guide} eventName="product_cta_click" eventProperties={{ productId, location: 'hero', target: 'guide', href: guide }} className={`inline-flex min-h-11 items-center rounded-md bg-emerald-200 px-4 font-semibold text-zinc-950 hover:bg-emerald-100 ${linkFocus}`}>
                 Use the free campaign brief
               </TrackedLink>
-              <TrackedLink href={waitlist} eventName="product_cta_click" eventProperties={{ productId, location: 'hero', target: 'primary', href: waitlist, label: 'join-waitlist' }} className={`inline-flex min-h-11 items-center text-sm text-zinc-100 underline decoration-zinc-500 underline-offset-4 hover:decoration-white ${linkFocus}`}>
+              <TrackedLink href={waitlist} eventName="product_cta_click" eventProperties={{ productId, location: 'hero', target: 'primary', href: waitlist, label: 'join-waitlist' }} ctaClick={{ cta: 'visual-creation-loop-primary', location: 'product-hero' }} className={`inline-flex min-h-11 items-center text-sm text-zinc-100 underline decoration-zinc-500 underline-offset-4 hover:decoration-white ${linkFocus}`}>
                 Join the kit waitlist
               </TrackedLink>
             </div>
