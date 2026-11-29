@@ -37,7 +37,7 @@ export default function ApifyResearchWorkbench() {
     const url = URL.createObjectURL(new Blob([code + '\n'], { type: 'application/json' }))
     const anchor = document.createElement('a')
     anchor.href = url; anchor.download = `apify-${view}-template.json`; anchor.click()
-    URL.revokeObjectURL(url); setStatus('Template downloaded.'); track('download')
+    setTimeout(() => URL.revokeObjectURL(url), 0); setStatus('Template downloaded.'); track('download')
   }
 
   return (
