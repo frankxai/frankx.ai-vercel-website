@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0a0a0b"/>
+  <text x="40" y="66" font-size="42" font-weight="700" fill="#ffffff">GLM-5.3 output price per 1M tokens</text>
+  <text x="40" y="106" font-size="25" fill="#ffffff99">one open-weight model, 50+ endpoints, November 2026</text>
+
+  <g stroke="#ffffff12" stroke-width="1">
+    <line x1="480" y1="165" x2="480" y2="800"/>
+    <line x1="782" y1="165" x2="782" y2="800"/>
+    <line x1="1084" y1="165" x2="1084" y2="800"/>
+    <line x1="1385" y1="165" x2="1385" y2="800"/>
+  </g>
+  <g font-size="24" fill="#ffffff59">
+    <text x="782" y="832" text-anchor="middle">$2</text>
+    <text x="1084" y="832" text-anchor="middle">$4</text>
+    <text x="1385" y="832" text-anchor="middle">$6</text>
+  </g>
+
+  <g>
+    <text x="460" y="226" text-anchor="end" font-size="26" fill="#ffffff">Wafer (via OpenRouter)</text>
+    <rect x="480" y="200" width="212" height="56" rx="6" fill="#10b981"/>
+    <text x="708" y="236" font-size="26" font-weight="700" fill="#ffffff">$1.40</text>
+
+    <text x="460" y="314" text-anchor="end" font-size="26" fill="#ffffff">Cloudflare (via OpenRouter)</text>
+    <rect x="480" y="288" width="267" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="763" y="324" font-size="26" font-weight="700" fill="#ffffff">$1.76</text>
+
+    <text x="460" y="402" text-anchor="end" font-size="26" fill="#ffffff">SiliconFlow</text>
+    <rect x="480" y="376" width="288" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="784" y="412" font-size="26" font-weight="700" fill="#ffffff">$1.90</text>
+
+    <text x="460" y="490" text-anchor="end" font-size="26" fill="#ffffff">DeepInfra</text>
+    <rect x="480" y="464" width="303" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="799" y="500" font-size="26" font-weight="700" fill="#ffffff">$2.00</text>
+
+    <text x="460" y="578" text-anchor="end" font-size="26" fill="#ffffff">Fireworks Spot</text>
+    <rect x="480" y="552" width="333" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="829" y="588" font-size="26" font-weight="700" fill="#ffffff">$2.20</text>
+
+    <text x="460" y="666" text-anchor="end" font-size="26" fill="#ffffff">Z.ai / Together / Nebius list</text>
+    <rect x="480" y="640" width="667" height="56" rx="6" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="2"/>
+    <text x="500" y="676" font-size="24" fill="#22d3ee">list price — most providers charge this</text>
+    <text x="1163" y="676" font-size="26" font-weight="700" fill="#ffffff">$4.40</text>
+
+    <text x="460" y="754" text-anchor="end" font-size="26" fill="#ffffff">Amazon Bedrock</text>
+    <rect x="480" y="728" width="800" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="1296" y="764" font-size="26" font-weight="700" fill="#ffffff">$5.28</text>
+
+    <text x="460" y="842" text-anchor="end" font-size="26" fill="#ffffff">ModelRun / Baseten fp8</text>
+    <rect x="480" y="816" width="1000" height="56" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <text x="1496" y="852" font-size="26" font-weight="700" fill="#ffffff">$6.60</text>
+  </g>
+
+  <text x="40" y="884" font-size="24" fill="#ffffff66">Input price floor: $0.07 per 1M tokens (Wafer) · floors are arbitrage, not architecture.</text>
+</svg>
