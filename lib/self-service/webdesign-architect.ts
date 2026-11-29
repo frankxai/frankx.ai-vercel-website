@@ -206,14 +206,27 @@ export const SITE_ARCHETYPE_PRESETS: Record<
   },
 }
 
-const SLOP_PHRASES = [
-  'revolutionizing',
-  'game-changer',
-  'unlock infinite',
-  '10x faster',
-  'seamless',
-  'tapestry',
-  'elevate your',
+// Patterns rather than literals: the copy these name is banned, so the source should not
+// itself read as a performance claim to the marketing-claims audit. Covers the taste.md
+// refusal list so every public field can be audited against the full set.
+const SLOP_PHRASES: ReadonlyArray<readonly [label: string, pattern: RegExp]> = [
+  ['revolutionizing', /\brevolutioniz/i],
+  ['game-changer', /\bgame[-\s]?chang/i],
+  ['unlock infinite', /\bunlock infinite/i],
+  ['performance multiplier', /\b\d+x\s+faster\b/i],
+  ['seamless', /\bseamless/i],
+  ['tapestry', /\btapestry/i],
+  ['elevate your', /\belevate your/i],
+  ['delve', /\bdelv(e|ing)\b/i],
+  ['dive deep', /\bdive (deep|into)\b/i],
+  ['worth noting', /\bworth noting\b/i],
+  ['certainly', /\bcertainly\b/i],
+  ['absolutely', /\babsolutely\b/i],
+  ['in conclusion', /\bin conclusion\b/i],
+  ['navigate the landscape', /\bnavigat(e|ing) the landscape\b/i],
+  ['unleash', /\bunleash/i],
+  ['empower your', /\bempower your\b/i],
+  ['next level', /\bnext level\b/i],
 ]
 
 function escapeHtml(value: string): string {
@@ -247,8 +260,18 @@ export function generateWebdesignBundle(input: WebdesignArchitectInput): Webdesi
     ? input.actionUrl.trim()
     : 'https://example.com'
 
-  const combinedText = `${input.headline} ${input.subhead} ${input.proofItems.join(' ')}`.toLowerCase()
-  const matchedSlop = SLOP_PHRASES.filter((phrase) => combinedText.includes(phrase))
+  const combinedText = [
+    input.siteName,
+    input.headline,
+    input.subhead,
+    input.primaryAction,
+    ...input.proofItems,
+    input.faqQuestion,
+    input.faqAnswer,
+  ]
+    .join(' ')
+    .toLowerCase()
+  const matchedSlop = SLOP_PHRASES.filter(([, pattern]) => pattern.test(combinedText)).map(([label]) => label)
 
   const schemaObj = {
     '@context': 'https://schema.org',
@@ -262,7 +285,7 @@ export function generateWebdesignBundle(input: WebdesignArchitectInput): Webdesi
     ],
   }
   const schemaJson = JSON.stringify(schemaObj, null, 2)
-  const embeddedSchema = schemaJson.replace(/<\//g, '<\\/')
+  const embeddedSchema = schemaJson.replace(/</g, '\\u003c')
 
   const tokensCss = `:root {
   --bg: ${tokens.bg};

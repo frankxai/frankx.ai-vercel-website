@@ -55,6 +55,12 @@ export const COMPOSER_HARNESSES: Record<
   opencode: { id: 'opencode', label: 'OpenCode', primaryFile: 'AGENTS.md' },
 }
 
+// Project-scope MCP configuration path per harness. Cursor loads `.cursor/mcp.json`;
+// Claude Code, Codex and the AGENTS.md harnesses read `.mcp.json` at the project root.
+const MCP_CONFIG_PATH: Partial<Record<ComposerHarnessId, string>> = {
+  cursor: '.cursor/mcp.json',
+}
+
 export const SKILL_MODULES: SkillModuleSpec[] = [
   {
     id: 'maker-checker-gate',
@@ -204,8 +210,8 @@ Write-Output "Installed ${effectiveModules.length} skill contracts into .ai-stac
 
   if (input.includeMcp) {
     files.push({
-      path: '.mcp.json',
-      purpose: 'Stateless read-only HTTP MCP server configuration.',
+      path: MCP_CONFIG_PATH[input.harnessId] ?? '.mcp.json',
+      purpose: `Stateless read-only HTTP MCP server configuration for ${harness.label}.`,
       content: mcpJson,
     })
   }

@@ -32,7 +32,7 @@ export function WebdesignArchitectClient() {
       .slice(0, 4)
     return {
       ...input,
-      proofItems: items.length > 0 ? items : input.proofItems,
+      proofItems: items,
     }
   }, [input, proofText])
 
@@ -347,7 +347,7 @@ export function WebdesignArchitectClient() {
               title="Self-service website preview"
               sandbox=""
               srcDoc={htmlFile}
-              className="mx-auto block h-[540px] rounded-lg border border-white/10 bg-white transition-all motion-reduce:transition-none"
+              className="mx-auto block h-[540px] rounded-lg border border-white/10 bg-white transition-[width] motion-reduce:transition-none"
               style={{ width: device === 'mobile' ? '390px' : '100%' }}
             />
           </div>
