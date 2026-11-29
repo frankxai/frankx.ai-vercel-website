@@ -1,0 +1,184 @@
+{
+  "hash_checks": 22,
+  "viewports": [
+    {
+      "viewport": 390,
+      "reduced_motion": true,
+      "overflow": 0,
+      "open_and_decode": true,
+      "prefill_save_reload": true,
+      "og_bytes": 61228,
+      "icon_bytes": 608
+    },
+    {
+      "viewport": 768,
+      "reduced_motion": true,
+      "overflow": 0,
+      "open_and_decode": true,
+      "prefill_save_reload": true,
+      "og_bytes": 61228,
+      "icon_bytes": 608
+    },
+    {
+      "viewport": 1440,
+      "reduced_motion": true,
+      "overflow": 0,
+      "open_and_decode": true,
+      "prefill_save_reload": true,
+      "og_bytes": 61228,
+      "icon_bytes": 608
+    }
+  ],
+  "axe": {
+    "before": {
+      "version": "4.10.3",
+      "rule_violations": {
+        "label": 27
+      },
+      "incomplete_rules": 2,
+      "viewport": 390,
+      "scope": "WCAG 2.0/2.1 A and AA; dark, reduced motion"
+    },
+    "after": {
+      "version": "4.10.3",
+      "rule_violations": {},
+      "incomplete_rules": 2,
+      "viewport": 390,
+      "scope": "WCAG 2.0/2.1 A and AA; dark, reduced motion"
+    }
+  },
+  "theme_motion_width_checks": [
+    {
+      "width": 320,
+      "theme": "dark",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "motion": "reduce",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "motion": "no-preference",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "overflow": 0
+    }
+  ],
+  "primary_CTA_minimum_contrast_measured_from_render": {
+    "dark": 7.81,
+    "light": 5.12
+  },
+  "first_hosted_finding": {
+    "status": "fixed in branch",
+    "production_path": "/students-workshop",
+    "CSS": "/assets/css/styles.css missing",
+    "JavaScript": "/assets/js/app.js HTTP 404",
+    "fix": "absolute workshop-scoped URLs matching the assets on disk",
+    "regression": "node --test scripts/tests/student-workshop-static-entry.test.mjs (2 passed)"
+  }
+}

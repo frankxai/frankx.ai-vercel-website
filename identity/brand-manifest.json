@@ -1,0 +1,427 @@
+{
+  "brand_id": "frankx",
+  "pack": "Starlight-Intelligence/starlight-design-intelligence/brand-packs/frankx@035da3e60ebd1ed38ddcf1e7983b58c7be8394c8",
+  "figma": {
+    "file_key": null,
+    "identity_page": null
+  },
+  "drive": {
+    "folder": null
+  },
+  "review_owner": "Frank Riemer",
+  "scope": "28 November 2026. Home document metadata, public site identity files and the static student workshop. Deployed assets and placement do not establish owner approval. Partner marks, article imagery and route-specific cards are outside this slice.",
+  "observed_source": "4a113b7645037bbbdb08db74ff2fefcd8cde0ba9",
+  "decision_record": "https://github.com/frankxai/agentic-ops/issues/550",
+  "observed_home_wordmark": {
+    "route": "/",
+    "type": "live text",
+    "text": "FrankX.AI",
+    "accessible_name": "FrankX.AI - Home",
+    "recommendation": "retain"
+  },
+  "assets": [
+    {
+      "id": "frankx-apple-touch-icon-png",
+      "master": null,
+      "sha256": "83b5d2a3617da003db1a52059918fae8ae8a5397227a4d92a6fad9582282f42a",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/apple-touch-icon.png"
+      ],
+      "bytes": 23792,
+      "used_in": [
+        "/"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/apple-touch-icon.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Purple/cyan faceted animal head. This differs from the path-F SVG favicon. Recover the origin and ask the founder which family owns the browser and install slots before regenerating the set."
+    },
+    {
+      "id": "frankx-favicon-32-png",
+      "master": null,
+      "sha256": "c8c49b9f9bf97b5d6c8df5fa940f28ebfdcd0d6611bf65d94a563bb85bfbca90",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/favicon-32.png"
+      ],
+      "bytes": 1146,
+      "used_in": [
+        "/"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/favicon-32.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Purple/cyan faceted animal head. This differs from the path-F SVG favicon. Recover the origin and ask the founder which family owns the browser and install slots before regenerating the set."
+    },
+    {
+      "id": "frankx-favicon-ico",
+      "master": null,
+      "sha256": "106abbcb932a3d765bb2d8795f0e7a21baaecf289e0198ab1714ebb468528e92",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/favicon.ico"
+      ],
+      "bytes": 1168,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/favicon.ico"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Purple/cyan faceted animal head. This differs from the path-F SVG favicon. Recover the origin and ask the founder which family owns the browser and install slots before regenerating the set."
+    },
+    {
+      "id": "frankx-favicon-svg",
+      "master": null,
+      "sha256": "bac9188e6d2aeac245655e41d7409a4e1a75dd39e276ad3bef7ae241f41c8201",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/favicon.svg"
+      ],
+      "bytes": 608,
+      "used_in": [
+        "/"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/favicon.svg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Cyan path F and sparkle. Retain as the existing vector favicon until the founder resolves the conflicting animal-head PNG/ICO family.",
+      "proposed_usage": [
+        "/students-workshop/index.html"
+      ]
+    },
+    {
+      "id": "frankx-icon-192-png",
+      "master": null,
+      "sha256": "413ae27a513f7a47831c1501ff6f8dea2dc2cf60599e1abffd356351d3790363",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/icon-192.png"
+      ],
+      "bytes": 27389,
+      "used_in": [
+        "/"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/icon-192.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Purple/cyan faceted animal head. This differs from the path-F SVG favicon. Recover the origin and ask the founder which family owns the browser and install slots before regenerating the set."
+    },
+    {
+      "id": "frankx-icon-512-png",
+      "master": null,
+      "sha256": "83ca8f743ac344e9907f68a13a25cabcc6191c45449ee0b3a1bf710c0879d682",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/icon-512.png"
+      ],
+      "bytes": 196293,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/icon-512.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Purple/cyan faceted animal head. This differs from the path-F SVG favicon. Recover the origin and ask the founder which family owns the browser and install slots before regenerating the set."
+    },
+    {
+      "id": "frankx-images-brand-frankx-public-workspace-og-1200x630-png",
+      "master": null,
+      "sha256": "a60364cbed6081224c495674ea5c5482d5bea77496d03a046df5b636b53049cd",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/frankx-public-workspace-og-1200x630.png"
+      ],
+      "bytes": 292701,
+      "used_in": [
+        "/"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/frankx-public-workspace-og-1200x630.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Keep this existing application in its present role pending proof of source and rights."
+    },
+    {
+      "id": "frankx-images-brand-logo-full-png",
+      "master": null,
+      "sha256": "c729af92a27f5445a169356a1f4883edfec2fd53744b3bbb968ee15d3a88cf05",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-full.png",
+        "public/images/brand/logo-full-v2.png"
+      ],
+      "bytes": 332530,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-full.png",
+        "https://www.frankx.ai/images/brand/logo-full-v2.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "The two full-size wordmark PNGs are identical. Preserve the URL with current consumers and retire the alias only after placements have been traced."
+    },
+    {
+      "id": "frankx-images-brand-logo-full-v2_thumb-jpeg",
+      "master": null,
+      "sha256": "6833922978f57c9012526f2b4df9b208a88a242f726d6e12b9429c0667d9f39f",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-full-v2_thumb.jpeg"
+      ],
+      "bytes": 3015,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-full-v2_thumb.jpeg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Catalog thumbnail. Preserve its pixels and URL until catalog consumers and generator inputs are reconciled."
+    },
+    {
+      "id": "frankx-images-brand-logo-full_thumb-jpeg",
+      "master": null,
+      "sha256": "6164b45b71f5c86b7ca62324e303dd4bd64d681b9de2c2166e093743f1c94721",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-full_thumb.jpeg"
+      ],
+      "bytes": 3585,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-full_thumb.jpeg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Catalog thumbnail. Preserve its pixels and URL until catalog consumers and generator inputs are reconciled."
+    },
+    {
+      "id": "frankx-images-brand-logo-mark-png",
+      "master": null,
+      "sha256": "f59e73415176a5a9360a7afe2f10c209d45b82ca76a1bd0c711cce09e57d6c86",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-mark.png",
+        "public/images/brand/logo-mark-v2.png"
+      ],
+      "bytes": 160888,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-mark.png",
+        "https://www.frankx.ai/images/brand/logo-mark-v2.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "refine",
+      "reason": "Keep the original raster for recovery. Its v2 alias has an identical SHA-256. Archive the alias only after all consumers are mapped."
+    },
+    {
+      "id": "frankx-images-brand-logo-mark-v2_thumb-jpeg",
+      "master": null,
+      "sha256": "cbec4f14492b83b165743e9b6c3860b08fb812539cf47af4031f2ba594d7629a",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-mark-v2_thumb.jpeg"
+      ],
+      "bytes": 2871,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-mark-v2_thumb.jpeg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Catalog thumbnail. Preserve its pixels and URL until catalog consumers and generator inputs are reconciled."
+    },
+    {
+      "id": "frankx-images-brand-logo-mark_thumb-jpeg",
+      "master": null,
+      "sha256": "89b5142ccc367c16132c8bce69b1b01c18db7067bcccd946cbb30dbefc10ffd6",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/logo-mark_thumb.jpeg"
+      ],
+      "bytes": 2514,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/logo-mark_thumb.jpeg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Catalog thumbnail. Preserve its pixels and URL until catalog consumers and generator inputs are reconciled."
+    },
+    {
+      "id": "frankx-images-brand-og-template-png",
+      "master": null,
+      "sha256": "802f5dcc9a8f513e04a01053e59229fa84d2e8e137f49323bc4a42c4573862b9",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/og-template.png"
+      ],
+      "bytes": 414694,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/og-template.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Keep this existing application in its present role pending proof of source and rights."
+    },
+    {
+      "id": "frankx-images-brand-og-template_thumb-jpeg",
+      "master": null,
+      "sha256": "d87322eeb19a31a34aae5114b3c4c3ee6871e1369ffce47f1bb58b879d2cb738",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/brand/og-template_thumb.jpeg"
+      ],
+      "bytes": 3028,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/brand/og-template_thumb.jpeg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Catalog thumbnail. Preserve its pixels and URL until catalog consumers and generator inputs are reconciled."
+    },
+    {
+      "id": "frankx-images-logos-frankx-omega-svg",
+      "master": null,
+      "sha256": "316537869f2acda2b6d55c8164b08177110075e42194e877e77d9b34c4846acb",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/logos/frankx-omega.svg"
+      ],
+      "bytes": 729,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/logos/frankx-omega.svg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Keep this existing application in its present role pending proof of source and rights."
+    },
+    {
+      "id": "frankx-images-portraits-frankx-icon-png",
+      "master": null,
+      "sha256": "bde0d2eded62785ef0b2a686a14e75c1fe6d0ce8b500748006368894ab2dbba1",
+      "state": "published",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/images/portraits/frankx-icon.png"
+      ],
+      "bytes": 9187,
+      "used_in": [],
+      "observed_live_urls": [
+        "https://www.frankx.ai/images/portraits/frankx-icon.png"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "retain",
+      "reason": "Character portrait application, distinct from browser and install icons."
+    },
+    {
+      "id": "frankx-students-workshop-assets-img-favicon-svg",
+      "master": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": null,
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/students-workshop/assets/img/favicon.svg"
+      ],
+      "bytes": 0,
+      "used_in": [
+        "/students-workshop/index.html"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/students-workshop/assets/img/favicon.svg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "replace",
+      "reason": "Empty response on the workshop. Replace the reference with the owning site asset."
+    },
+    {
+      "id": "frankx-students-workshop-assets-img-og-cover-svg",
+      "master": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": null,
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/students-workshop/assets/img/og-cover.svg"
+      ],
+      "bytes": 0,
+      "used_in": [
+        "/students-workshop/index.html"
+      ],
+      "observed_live_urls": [
+        "https://www.frankx.ai/students-workshop/assets/img/og-cover.svg"
+      ],
+      "live_matches_repository": true,
+      "recommendation": "replace",
+      "reason": "Empty response on the workshop. Replace the reference with the owning site asset."
+    },
+    {
+      "id": "frankx-student-workshop-share",
+      "master": "public/images/workshops/ikigai-branding/v4-hero-variant-1.jpg",
+      "master_sha256": "bb2e6ee60f4eb007019c5212b232e3723d27a38ed4478e421ccc184e11d6e28f",
+      "sha256": "bd820065f7ce32cc4efbfb2cd43e91dd79ce45da4c81e7175ebcbf7018d0404f",
+      "state": "candidate",
+      "approved_by": null,
+      "rights": null,
+      "exports": [
+        "public/students-workshop/assets/img/og-cover.jpg"
+      ],
+      "bytes": 61228,
+      "source_usage": [
+        "app/workshops/ikigai-branding/layout.tsx"
+      ],
+      "proposed_usage": [
+        "/students-workshop/index.html"
+      ],
+      "recommendation": "retain",
+      "reason": "A downsampled export of the published Ikigai workshop share image. Same aspect ratio, without cropping or new illustration."
+    }
+  ]
+}
