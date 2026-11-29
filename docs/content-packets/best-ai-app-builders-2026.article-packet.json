@@ -95,7 +95,25 @@
       "BreadcrumbList"
     ],
     "indexation": "index",
-    "crawler_policy_checked": true
+    "crawler_policy_checked": true,
+    "builder_credit_followup": {
+      "retrieved_at": "2026-11-29",
+      "source": "Semrush US keyword overview",
+      "searches_per_month": {
+        "replit vs emergent": 30,
+        "replit credits": 210,
+        "emergent pricing": 260,
+        "kilo code pricing": 70
+      },
+      "keyword_difficulty": {
+        "replit vs emergent": 10,
+        "replit credits": 46,
+        "emergent pricing": 24,
+        "kilo code pricing": 18
+      },
+      "decision": "Prioritize Replit and Emergent for the first tested pair after the common workload. Treat reversed comparison wording as the same intent.",
+      "limitations": "United States estimates. No readership, clicks or conversions inferred."
+    }
   },
   "sources": [
     {
@@ -353,6 +371,54 @@
       "publisher": "FrankX",
       "source_type": "first_party_editorial_method",
       "retrieved_at": "2026-08-27"
+    },
+    {
+      "source_id": "src_replit_ai_billing",
+      "url": "https://docs.replit.com/billing/ai-billing",
+      "title": "Replit AI Billing",
+      "publisher": "Replit",
+      "source_type": "primary_product_documentation",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_id": "src_manus_webdev_billing",
+      "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+      "title": "How does WebDev billing work?",
+      "publisher": "Manus",
+      "source_type": "primary_product_documentation",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_id": "src_kimi_membership_usage",
+      "url": "https://www.kimi.com/en/help/membership/membership-update-rules",
+      "title": "Membership Credit Updates and Usage Rules",
+      "publisher": "Kimi",
+      "source_type": "primary_product_documentation",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_id": "src_kilo_gateway_billing",
+      "url": "https://kilo.ai/docs/gateway/usage-and-billing",
+      "title": "Usage & Billing",
+      "publisher": "Kilo",
+      "source_type": "primary_product_documentation",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_id": "src_emergent_credit_usage",
+      "url": "https://help.emergent.sh/how-credits-work-basics",
+      "title": "How credits work",
+      "publisher": "Emergent",
+      "source_type": "primary_product_documentation",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_id": "src_kilo_field_notes_run",
+      "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01",
+      "title": "Field Notes v1, Kilo CLI run 01",
+      "publisher": "Starlight Intelligence",
+      "source_type": "first_party_benchmark_evidence",
+      "retrieved_at": "2026-11-29"
     }
   ],
   "claims": [
@@ -512,6 +578,60 @@
         "src_owasp_llm_top10",
         "src_nist_airmf"
       ]
+    },
+    {
+      "claim_id": "clm_replit_ai_billing",
+      "text": "Paid Replit requests use effort-based pricing. The same credits can cover AI work and cloud services.",
+      "type": "fact",
+      "support": "direct",
+      "source_ids": [
+        "src_replit_ai_billing"
+      ]
+    },
+    {
+      "claim_id": "clm_manus_webdev_billing",
+      "text": "Manus separates build subscription credits from WebDev resource usage for deployed applications.",
+      "type": "fact",
+      "support": "direct",
+      "source_ids": [
+        "src_manus_webdev_billing"
+      ]
+    },
+    {
+      "claim_id": "clm_kimi_membership_usage",
+      "text": "Kimi website generation and Kimi Code draw on a shared membership pool, with variable consumption.",
+      "type": "fact",
+      "support": "direct",
+      "source_ids": [
+        "src_kimi_membership_usage"
+      ]
+    },
+    {
+      "claim_id": "clm_kilo_gateway_billing",
+      "text": "Kilo Gateway follows upstream token rates. A customer's own provider key can incur a provider charge while showing zero gateway cost.",
+      "type": "fact",
+      "support": "direct",
+      "source_ids": [
+        "src_kilo_gateway_billing"
+      ]
+    },
+    {
+      "claim_id": "clm_emergent_credit_usage",
+      "text": "Generation and testing use Emergent credits, and publishing has a monthly tier fee.",
+      "type": "fact",
+      "support": "direct",
+      "source_ids": [
+        "src_emergent_credit_usage"
+      ]
+    },
+    {
+      "claim_id": "clm_kilo_field_notes_run",
+      "text": "One unedited Kilo CLI 7.8.40 output passed five browser checks at two widths, with focus loss and corrupted-state rendering failures in separate checks. The four model steps reported zero charge.",
+      "type": "first_party",
+      "support": "direct",
+      "source_ids": [
+        "src_kilo_field_notes_run"
+      ]
     }
   ],
   "article": {
@@ -520,7 +640,7 @@
     "description": "Choose v0, Replit, Lovable, Bolt, or Base44—and design the handoff to Claude Code, Codex, GitHub, deployment, sales, and operations.",
     "author_id": "frankx",
     "published_at": null,
-    "modified_at": "2026-08-27"
+    "modified_at": "2026-11-29"
   },
   "media": [
     {
@@ -570,6 +690,55 @@
       "rights_status": "approved-original-editorial-art",
       "rights": "FrankX original architecture; deterministic crop of the approved hero",
       "alt": "The AI builder stack from validated intent through owned source, release, business systems, and evidence."
+    },
+    {
+      "asset_id": "fx-kilo-field-notes-mp4",
+      "version_id": "v1-2026-11-29",
+      "placement": "supporting",
+      "media_type": "screen_recording",
+      "path": "/videos/editorial/kilo-field-notes-20261129.mp4",
+      "mime_type": "video/mp4",
+      "bytes": 51820,
+      "sha256": "ef8c0e94e5ff41d798e0d3c741f6ce681f119001bf48bc7df13aa5b2baaa599c",
+      "creator": "Starlight Intelligence Benchmark Lab",
+      "rights_status": "first-party-research-capture",
+      "rights": "Original capture of the benchmark’s own synthetic schedule and generated local app. Source recording and transcript are preserved at the pinned benchmark revision.",
+      "alt": "The tester saves the Small Machines session in a phone-width schedule and reloads the saved list.",
+      "source": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01",
+      "width": 360,
+      "height": 740
+    },
+    {
+      "asset_id": "fx-kilo-field-notes-webp",
+      "version_id": "v1-2026-11-29",
+      "placement": "supporting",
+      "media_type": "recording_poster",
+      "path": "/images/blog/kilo-field-notes-20261129.webp",
+      "mime_type": "image/webp",
+      "bytes": 13524,
+      "sha256": "3a80cf97a6f7ef64938259cbe1e8c1b29ef504a9eedec7b05ca54a980b8be00d",
+      "creator": "Starlight Intelligence Benchmark Lab",
+      "rights_status": "first-party-research-capture",
+      "rights": "Original capture of the benchmark’s own synthetic schedule and generated local app. Source recording and transcript are preserved at the pinned benchmark revision.",
+      "alt": "The tester saves the Small Machines session in a phone-width schedule and reloads the saved list.",
+      "source": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01",
+      "width": 360,
+      "height": 740
+    },
+    {
+      "asset_id": "fx-kilo-field-notes-vtt",
+      "version_id": "v1-2026-11-29",
+      "placement": "supporting",
+      "media_type": "captions",
+      "path": "/videos/editorial/kilo-field-notes-20261129.vtt",
+      "mime_type": "text/vtt",
+      "bytes": 364,
+      "sha256": "fad431328dc7cc71a5653b42b537dc7e197e1a2be09b9816cdd543e76559be88",
+      "creator": "Starlight Intelligence Benchmark Lab",
+      "rights_status": "first-party-research-capture",
+      "rights": "Original capture of the benchmark’s own synthetic schedule and generated local app. Source recording and transcript are preserved at the pinned benchmark revision.",
+      "alt": "The tester saves the Small Machines session in a phone-width schedule and reloads the saved list.",
+      "source": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01"
     }
   ],
   "affiliates": [],

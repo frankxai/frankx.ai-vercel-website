@@ -34,5 +34,16 @@
     "sourceUrl": "https://vercel.com/docs/board",
     "credit": "Vercel Board documentation",
     "checkedOn": "2026-11-22"
+  },
+  "kilo-field-notes-run": {
+    "src": "/videos/editorial/kilo-field-notes-20261129.mp4",
+    "poster": "/images/blog/kilo-field-notes-20261129.webp",
+    "captions": "/videos/editorial/kilo-field-notes-20261129.vtt",
+    "layout": "portrait",
+    "title": "Filtering and saving a session in Kilo’s Field Notes prototype",
+    "caption": "Mobile screen recording of the unedited Kilo output running locally. The tester filters the programme, saves Small Machines and reloads the page.",
+    "sourceUrl": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01",
+    "credit": "Starlight benchmark run and source",
+    "checkedOn": "2026-11-29"
   }
 }
