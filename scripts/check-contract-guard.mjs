@@ -87,12 +87,32 @@ const isHomepageSurface = (p) =>
 // never had a public/images/homepage/ directory. Naming the wrong one made
 // every homepage change that ships its own imagery trip the mixed-scope rule,
 // which has no title-tag override.
+//
+// Two more homepage files cannot live under components/home/ without moving a
+// global stylesheet or an API-backed module for no reason but the linter:
+//
+//   app/qa-overlay-clearance.css   loaded once in app/layout.tsx; its homepage
+//                                  block is what keeps the mobile hero CTAs off
+//                                  the music chip.
+//   lib/homepage-*                 the Markdown mirror behind /api/homepage-markdown.
+//
+// #1340 hit this: the homepage copy and its own mirror had to move together,
+// so the mixed-scope rule offered only two outcomes — ship stale copy, or put
+// homepage copy in a separate pull request that would be red on its own. Both
+// files are homepage work by name and by purpose, so they are companions.
+const HOMEPAGE_COMPANION_FILES = new Set(['app/qa-overlay-clearance.css'])
+const HOMEPAGE_COMPANION_PREFIXES = [
+  'data/homepage-',
+  'lib/homepage-',
+  'public/images/home/',
+  'public/images/music/',
+  'scripts/tests/homepage-',
+]
+
 const isHomepageCompanion = (p) =>
   isHomepageSurface(p) ||
-  p.startsWith('data/homepage-') ||
-  p.startsWith('public/images/home/') ||
-  p.startsWith('public/images/music/') ||
-  p.startsWith('scripts/tests/homepage-')
+  HOMEPAGE_COMPANION_FILES.has(p) ||
+  HOMEPAGE_COMPANION_PREFIXES.some((prefix) => p.startsWith(prefix))
 
 const isExecutableSurface = (p) =>
   EXECUTABLE_FILES.has(p) || EXECUTABLE_PREFIXES.some((prefix) => p.startsWith(prefix))
