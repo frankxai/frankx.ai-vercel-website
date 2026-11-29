@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-  <rect width="1600" height="900" fill="#0a0a0b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="1000" fill="#0a0a0b"/>
   <text x="40" y="66" font-size="42" font-weight="700" fill="#ffffff">GLM-5.3 output price per 1M tokens</text>
   <text x="40" y="106" font-size="25" fill="#ffffff99">one open-weight model, 50+ endpoints, November 2026</text>
 
   <g stroke="#ffffff12" stroke-width="1">
-    <line x1="480" y1="165" x2="480" y2="800"/>
-    <line x1="782" y1="165" x2="782" y2="800"/>
-    <line x1="1084" y1="165" x2="1084" y2="800"/>
-    <line x1="1385" y1="165" x2="1385" y2="800"/>
+    <line x1="480" y1="165" x2="480" y2="880"/>
+    <line x1="782" y1="165" x2="782" y2="880"/>
+    <line x1="1084" y1="165" x2="1084" y2="880"/>
+    <line x1="1385" y1="165" x2="1385" y2="880"/>
   </g>
   <g font-size="24" fill="#ffffff59">
-    <text x="782" y="832" text-anchor="middle">$2</text>
-    <text x="1084" y="832" text-anchor="middle">$4</text>
-    <text x="1385" y="832" text-anchor="middle">$6</text>
+    <text x="782" y="905" text-anchor="middle">$2</text>
+    <text x="1084" y="905" text-anchor="middle">$4</text>
+    <text x="1385" y="905" text-anchor="middle">$6</text>
   </g>
 
   <g>
@@ -50,5 +50,5 @@
     <text x="1496" y="852" font-size="26" font-weight="700" fill="#ffffff">$6.60</text>
   </g>
 
-  <text x="40" y="884" font-size="24" fill="#ffffff66">Input price floor: $0.07 per 1M tokens (Wafer) · floors are arbitrage, not architecture.</text>
+  <text x="40" y="965" font-size="24" fill="#ffffff66">Input price floor: $0.07 per 1M tokens (Wafer) · sub-$0.10 floors are temporary — keep a fallback route.</text>
 </svg>

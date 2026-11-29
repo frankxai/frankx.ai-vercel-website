@@ -12,57 +12,57 @@
 
   <g stroke="#ffffff12" stroke-width="1">
     <line x1="480" y1="185" x2="480" y2="850"/>
-    <line x1="766" y1="185" x2="766" y2="850"/>
-    <line x1="1051" y1="185" x2="1051" y2="850"/>
-    <line x1="1337" y1="185" x2="1337" y2="850"/>
-    <line x1="1480" y1="185" x2="1480" y2="850"/>
+    <line x1="749" y1="185" x2="749" y2="850"/>
+    <line x1="1017" y1="185" x2="1017" y2="850"/>
+    <line x1="1286" y1="185" x2="1286" y2="850"/>
+    <line x1="1420" y1="185" x2="1420" y2="850"/>
   </g>
   <g font-size="24" fill="#ffffff59">
-    <text x="766" y="882" text-anchor="middle">$100k</text>
-    <text x="1051" y="882" text-anchor="middle">$200k</text>
-    <text x="1337" y="882" text-anchor="middle">$300k</text>
-    <text x="1480" y="882" text-anchor="middle">$350k</text>
+    <text x="749" y="882" text-anchor="middle">$100k</text>
+    <text x="1017" y="882" text-anchor="middle">$200k</text>
+    <text x="1286" y="882" text-anchor="middle">$300k</text>
+    <text x="1420" y="882" text-anchor="middle">$350k</text>
   </g>
 
   <g>
     <text x="460" y="226" text-anchor="end" font-size="26" fill="#ffffff">Google for Startups, Scale AI</text>
     <text x="460" y="254" text-anchor="end" font-size="24" fill="#ffffff73">Gemini models only</text>
-    <rect x="480" y="200" width="1000" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
-    <text x="1496" y="236" font-size="26" font-weight="700" fill="#ffffff">$350,000</text>
+    <rect x="480" y="200" width="940" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
+    <text x="1434" y="236" font-size="26" font-weight="700" fill="#ffffff">$350,000</text>
 
     <text x="460" y="314" text-anchor="end" font-size="26" fill="#ffffff">Cloudflare for Startups, tier 1</text>
     <text x="460" y="342" text-anchor="end" font-size="24" fill="#ffffff73">Workers AI excluded from Dec 1</text>
-    <rect x="480" y="288" width="1000" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
-    <text x="1496" y="324" font-size="26" font-weight="700" fill="#ffffff">$350,000</text>
+    <rect x="480" y="288" width="940" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
+    <text x="1434" y="324" font-size="26" font-weight="700" fill="#ffffff">$350,000</text>
 
     <text x="460" y="402" text-anchor="end" font-size="26" fill="#ffffff">AWS Activate, Portfolio</text>
     <text x="460" y="430" text-anchor="end" font-size="24" fill="#ffffff73">Bedrock third-party models eligible</text>
-    <rect x="480" y="376" width="571" height="56" rx="6" fill="#10b981"/>
-    <text x="1067" y="412" font-size="26" font-weight="700" fill="#ffffff">$200,000</text>
+    <rect x="480" y="376" width="537" height="56" rx="6" fill="#10b981"/>
+    <text x="1031" y="412" font-size="26" font-weight="700" fill="#ffffff">$200,000</text>
 
     <text x="460" y="490" text-anchor="end" font-size="26" fill="#ffffff">Microsoft for Startups, top milestone</text>
     <text x="460" y="518" text-anchor="end" font-size="24" fill="#ffffff73">matched to monthly Azure spend</text>
-    <rect x="480" y="464" width="429" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
-    <text x="925" y="500" font-size="26" font-weight="700" fill="#ffffff">$150,000</text>
+    <rect x="480" y="464" width="403" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
+    <text x="897" y="500" font-size="26" font-weight="700" fill="#ffffff">$150,000</text>
 
     <text x="460" y="578" text-anchor="end" font-size="26" fill="#ffffff">Alibaba Cloud AI Catalyst</text>
     <text x="460" y="606" text-anchor="end" font-size="24" fill="#ffffff73">+ up to 2B Model Studio tokens</text>
-    <rect x="480" y="552" width="343" height="56" rx="6" fill="#10b981"/>
-    <text x="839" y="588" font-size="26" font-weight="700" fill="#ffffff">$120,000</text>
+    <rect x="480" y="552" width="323" height="56" rx="6" fill="#10b981"/>
+    <text x="817" y="588" font-size="26" font-weight="700" fill="#ffffff">$120,000</text>
 
     <text x="460" y="666" text-anchor="end" font-size="26" fill="#ffffff">OVHcloud Startup, Scale</text>
-    <text x="460" y="694" text-anchor="end" font-size="24" fill="#ffffff73">GPU infrastructure only</text>
-    <rect x="480" y="640" width="303" height="56" rx="6" fill="#22d3ee" fill-opacity="0.75"/>
-    <text x="799" y="676" font-size="26" font-weight="700" fill="#ffffff">€100,000 ≈ $106,000</text>
+    <text x="460" y="694" text-anchor="end" font-size="24" fill="#ffffff73">token API eligible via AI Endpoints</text>
+    <rect x="480" y="640" width="285" height="56" rx="6" fill="#10b981"/>
+    <text x="779" y="676" font-size="26" font-weight="700" fill="#ffffff">€100,000 ≈ $106,000</text>
 
     <text x="460" y="754" text-anchor="end" font-size="26" fill="#ffffff">Together AI, Grow tier</text>
     <text x="460" y="782" text-anchor="end" font-size="24" fill="#ffffff73">inference explicitly eligible</text>
-    <rect x="480" y="728" width="143" height="56" rx="6" fill="#10b981"/>
-    <text x="639" y="764" font-size="26" font-weight="700" fill="#ffffff">$50,000</text>
+    <rect x="480" y="728" width="134" height="56" rx="6" fill="#10b981"/>
+    <text x="628" y="764" font-size="26" font-weight="700" fill="#ffffff">$50,000</text>
 
     <text x="460" y="842" text-anchor="end" font-size="26" fill="#ffffff">Scaleway, Growth stage</text>
     <text x="460" y="870" text-anchor="end" font-size="24" fill="#ffffff73">token API eligible, EU region</text>
-    <rect x="480" y="816" width="111" height="56" rx="6" fill="#10b981"/>
-    <text x="607" y="852" font-size="26" font-weight="700" fill="#ffffff">€36,000 ≈ $39,000</text>
+    <rect x="480" y="816" width="105" height="56" rx="6" fill="#10b981"/>
+    <text x="599" y="852" font-size="26" font-weight="700" fill="#ffffff">€36,000 ≈ $39,000</text>
   </g>
 </svg>
