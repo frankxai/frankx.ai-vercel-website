@@ -5,6 +5,8 @@ export type ProductLane = 'systems' | 'creative' | 'wealth' | 'books'
 export type PreviewEvidenceKind = 'verified-delivery' | 'planned-outline'
 
 export interface InspectableFileEntry {
+  sectionId?: string
+  title?: string
   path: string
   kind: 'markdown' | 'pdf' | 'route' | 'outline'
   sizeLabel: string
@@ -192,6 +194,8 @@ function buildVerifiedBookEntries(p: any): InspectableFileEntry[] {
       )
     }
     entries.push({
+      title: normalizePunctuation(ch.title),
+      sectionId: ch.slug,
       path: `/books/${p.slug}/${ch.slug}`,
       kind: 'markdown',
       sizeLabel: ch.readingTime,
@@ -211,6 +215,8 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
   if (p.slug === 'vibe-os') {
     return [
       {
+        title: 'Quick start',
+        sectionId: 'quick-start',
         path: '/products/vibe-os/docs#quick-start',
         kind: 'route',
         sizeLabel: 'Live guide',
@@ -227,6 +233,8 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
         ].join('\n'),
       },
       {
+        title: 'Creative states and energy tracking',
+        sectionId: 'core-concepts',
         path: '/products/vibe-os/docs#core-concepts',
         kind: 'route',
         sizeLabel: 'Live guide',
@@ -241,6 +249,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
         ].join('\n'),
       },
       {
+        title: 'Web app launch list',
         path: '/waitlist?intent=vibe-os',
         kind: 'outline',
         sizeLabel: 'Waitlist',
@@ -258,6 +267,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
   if (p.slug === 'soulbook') {
     return [
       {
+        title: 'Journal vault',
         path: '/soulbook/vault',
         kind: 'route',
         sizeLabel: 'Live route',
@@ -273,6 +283,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
         ].join('\n'),
       },
       {
+        title: 'Seven-pillar framework',
         path: '/soulbook/framework',
         kind: 'route',
         sizeLabel: 'Live route',
@@ -287,6 +298,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
         ].join('\n'),
       },
       {
+        title: 'Pillar assessment',
         path: '/soulbook/assessment',
         kind: 'route',
         sizeLabel: 'Live route',
@@ -308,6 +320,7 @@ function buildVerifiedDirectEntries(p: any): InspectableFileEntry[] {
     : []
   return [
     {
+      title: 'Reality Architect source repository',
       path: 'https://github.com/frankxai/realityarchitect',
       kind: 'route',
       sizeLabel: 'Public repo',
