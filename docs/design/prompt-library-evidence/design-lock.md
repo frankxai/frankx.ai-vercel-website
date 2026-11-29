@@ -18,3 +18,9 @@ The site reuses its dark surfaces and emerald accents. New controls are native i
 The catalog records a model evaluation only when there is a score, run date, and positive test count. Static review and pending audit are labeled separately. The worked examples are editorial demonstrations. The existing Creator Prompt Vault destination is described as a free launch list.
 
 Rollback: revert the website change through the same PR and deployment pipeline. The prompt corpus and user input remain outside the website changes.
+
+## Browser evidence
+
+- The committed screenshots are local renders of the candidate route and component source with the owning Tailwind configuration and artwork. The scoped harness substitutes the root shell and signup so those elements and production fonts require the full preview. Library and detail main regions returned zero axe WCAG A/AA findings.
+- Library at 320, 390, 768, and 1440 px had no horizontal overflow. Checked HTML canonical and collection schema, filtered results, example input selection, literal input rendering and clipboard copy, tabs for evaluation, examples and provenance, and FAQ expansion.
+- The eager hero request addresses a Next browser warning in the first capture. Its placement and image bytes remain identical. Full preview and production routing checks are tracked in the pull request.

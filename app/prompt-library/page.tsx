@@ -127,7 +127,7 @@ export default async function PromptLibraryPage(props: {
       <article className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <header className="relative mb-12 isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0b]">
           <div className="relative aspect-[16/7] sm:absolute sm:inset-y-0 sm:right-0 sm:aspect-auto sm:w-3/5">
-            <Image src={artwork} alt="" fill fetchPriority="high" sizes="(min-width: 640px) 60vw, 100vw" className="object-cover object-[70%_48%]" />
+            <Image src={artwork} alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 640px) 60vw, 100vw" className="object-cover object-[70%_48%]" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] to-transparent sm:bg-gradient-to-r" />
           </div>
           <div className="relative p-6 pt-2 sm:min-h-[24rem] sm:p-12 lg:p-14">
