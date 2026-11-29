@@ -199,16 +199,23 @@ ${effectiveModules.map((m) => `- **${m.name}:** ${m.ruleText}`).join('\n')}
     2,
   )
 
+  const installFiles = ['AGENTS.md', 'CLAUDE.md', 'skills-manifest.json']
+  if (input.includeMcp && harness.mcpConfigPath) {
+    installFiles.push(harness.mcpConfigPath)
+  }
+  const shFiles = installFiles.map((file) => `'${file}'`).join(' ')
+  const psFiles = installFiles.map((file) => `'${file}'`).join(', ')
+
   const installSh = `#!/usr/bin/env sh
 set -eu
 mkdir -p .ai-stack
-cp AGENTS.md CLAUDE.md skills-manifest.json .ai-stack/
+cp ${shFiles} .ai-stack/
 echo "Installed ${effectiveModules.length} skill contracts into .ai-stack/ for ${harness.label}."
 `
 
   const installPs1 = `$ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path ".ai-stack" | Out-Null
-Copy-Item AGENTS.md, CLAUDE.md, skills-manifest.json -Destination ".ai-stack" -Force
+Copy-Item ${psFiles} -Destination ".ai-stack" -Force
 Write-Output "Installed ${effectiveModules.length} skill contracts into .ai-stack/ for ${harness.label}."
 `
 

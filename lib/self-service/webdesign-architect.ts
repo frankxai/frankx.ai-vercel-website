@@ -253,6 +253,19 @@ function escapeHtml(value: string): string {
   })
 }
 
+/**
+ * The Markdown exports are line- and bracket-sensitive: a newline in a site name
+ * would open a heading of its own, and a bare `[` would start a link. User copy
+ * reaching a .md file is flattened before interpolation.
+ */
+function markdownText(value: string): string {
+  return value
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n+/g, ' ')
+    .replace(/[[\]`\\]/g, (char) => `\\${char}`)
+    .trim()
+}
+
 export interface WebdesignAuditResult {
   score: number
   maxScore: number
@@ -385,7 +398,7 @@ ${tokensCss}
 </html>
 `
 
-  const designMd = `# DESIGN.md — ${input.siteName}
+  const designMd = `# DESIGN.md — ${markdownText(input.siteName)}
 
 - **System:** ${tokens.name} (\`${tokens.id}\`)
 - **Notes:** ${tokens.notes}
@@ -393,16 +406,19 @@ ${tokensCss}
 - **Accessibility:** Keyboard focus outline 3px solid, \`prefers-reduced-motion: reduce\` enforced, mobile viewport scaling preserved.
 `
 
-  const llmsTxt = `# ${input.siteName}
+  const llmsTxt = `# ${markdownText(input.siteName)}
 
-> ${input.headline}
+> ${markdownText(input.headline)}
 
-${input.subhead}
+${markdownText(input.subhead)}
 
-Primary action: ${input.primaryAction} (${safeUrl})
+Primary action: ${markdownText(input.primaryAction)} (${safeUrl})
 
 ## Highlights
-${input.proofItems.filter(Boolean).map((p) => `- ${p}`).join('\n')}
+${input.proofItems
+  .filter(Boolean)
+  .map((p) => `- ${markdownText(p)}`)
+  .join('\n')}
 `
 
   const robotsTxt = `User-agent: *
@@ -421,7 +437,7 @@ User-agent: Google-Extended
 Allow: /
 `
 
-  const readmeMd = `# ${input.siteName} — Static Web Kit
+  const readmeMd = `# ${markdownText(input.siteName)} — Static Web Kit
 
 Generated locally by the FrankX Self-Service Webdesign Architect (\`/tools/webdesign\`).
 
