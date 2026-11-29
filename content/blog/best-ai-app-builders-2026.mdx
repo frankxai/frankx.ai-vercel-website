@@ -2,7 +2,7 @@
 title: "Best AI App Builders 2026: v0, Replit, Lovable"
 description: "Choose v0, Replit, Lovable, Bolt, or Base44—and design the handoff to Claude Code, Codex, GitHub, deployment, sales, and operations."
 date: "2026-08-27"
-lastUpdated: "2026-08-30"
+lastUpdated: "2026-11-29"
 author: "FrankX"
 category: "Creator Systems"
 tags: ["ai-app-builders", "vibe-coding", "ai-architecture", "coding-agents", "digital-products"]
@@ -68,6 +68,44 @@ That is the routing answer. There is no responsible universal winner because the
 <PlatformMarkGrid collection="app-builders" />
 
 If you are new to coding entirely, the [beginner AI coding guide](/blog/best-ai-coding-tools-for-beginners-2026) gives a gentler first decision. If you are choosing repository agents, use the [AI coding-agent guide](/blog/ultimate-guide-ai-coding-agents-2026). If the work is a no-code agent or automation, use the [workflow-agent builder comparison](/blog/best-no-code-ai-agent-builders-2026). ChatGPT's lightweight site surface has its own [founder guide](/blog/chatgpt-sites-founder-guide-2026).
+
+## What a credit buys across Replit, Manus, Kimi, Kilo and Emergent
+
+A founder comparing these five builders faces two bills. One covers the work from the first prompt to an accepted change. The other keeps the application running after that change ships. The distinction matters most when a preview works on Friday and the first customers arrive on Monday.
+
+The five vendors describe different units of account. The entries below come from their billing documentation, checked on 29 November 2026. A vendor's definition tells us where to look for a charge. It cannot tell us what the same working application cost to build. That figure still needs a completed run on each platform.
+
+| Platform | What the vendor meters | What to keep from your run |
+| --- | --- | --- |
+| [Replit Agent](https://docs.replit.com/billing/ai-billing) | Paid requests use effort-based pricing. The credit balance can also cover published apps, storage and databases. | Save the checkpoint charge and the usage breakdown. Count a shared-balance debit once. |
+| [Manus WebDev](https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work) | Task credits cover building. A separate WebDev balance covers resources a published app consumes, including hosting and database usage. | Capture the task charge and the WebDev balance separately. Measure runtime over a stated interval. |
+| [Kimi](https://www.kimi.com/en/help/membership/membership-update-rules) | Website generation and Kimi Code draw from a shared membership credit pool. Use varies with model, context and tool calls. | Name the surface you ran and isolate its usage record. Activity in another Kimi tool can move the same balance. |
+| [Kilo Gateway](https://kilo.ai/docs/gateway/usage-and-billing) | Gateway inference follows the upstream model's token prices. When you bring your own key, the model provider bills you directly. | Record the build surface, model and payer. A zero gateway charge with your own key still needs the provider's receipt. |
+| [Emergent](https://help.emergent.sh/how-credits-work-basics) | Generation and testing consume credits. Publishing carries a monthly tier fee, and connected services can add usage. | Capture the balance after testing and before publishing. Record the selected hosting tier separately. |
+
+### One Kilo run, including the two failures the checklist missed
+
+We gave Kilo CLI 7.8.40 an empty directory and one brief for *Field Notes*, a mobile-friendly conference schedule. The first delivery arrived in 33.94 seconds, excluding installation. The run log identified `reflection/beam-free` for all four model steps under Auto Free. Each reported a charge of $0. The provider's underlying inference expense was undisclosed. We made no follow-up requests or edits to the exported files.
+
+The schedule passed five checks at both 360 and 1280 pixels. It displayed the specified sessions, combined and reset filters correctly, retained saved choices after reload, exposed the nine controls to keyboard navigation and fit both viewport widths. These were ten observations of one generated application. Two further checks changed our assessment: activating Save dropped keyboard focus back to the page body, and malformed saved data left the schedule blank. A team adopting this prototype has two concrete repairs to make before handing it to a user.
+
+<ArticleVideo id="kilo-field-notes-run" />
+
+**Walkthrough transcript.** The Saturday programme opens on a phone. Selecting Code narrows the list to two sessions. The tester saves Small Machines, switches to Saved only and reloads. Small Machines remains in the list.
+
+The [run record](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/tree/3a77ff36a3488d42879b2991f607e7afe7b7e971/tools/proving-ground/app-builder/runs/2026-11-29-kilo-01) includes the prompt hash, generated source, redacted events, browser checks, screenshots and both defects. This was a local web build. Authentication, vendor hosting and production operating costs remain untested. Comparable runs for Replit, Manus, Kimi and Emergent are still outstanding.
+
+### How to price one accepted change
+
+Start with the same brief and acceptance test. Count every attempt, including a failed build and the prompt that repaired it. Save the first passing revision, elapsed time, minutes of human work and the meter readings. If the app fails acceptance, keep its cost in the dataset and leave its cost per accepted change undefined until there is a pass.
+
+For a simple example, suppose a $20 monthly plan includes 100 equal credits and one accepted change uses 12. Allocating the entire plan price to credits values that run at $2.40. If it stayed within a subscription you already held, the extra cash charged for the run can still be $0. A separate $3 provider invoice would bring the allocated build cost to $5.40 and the extra cash cost to $3. These are illustrative inputs. Enter your own invoice and keep hosting and human time on separate lines.
+
+Use the allocation only when the plan states a usable credit quantity. When a vendor exposes a rate limit or a hidden routing mode, record the limit or mode as displayed and leave the missing price or model blank. A number of prompts will not recover either value.
+
+[Download the AI App Builder Field Kit v1.0.0](https://raw.githubusercontent.com/Starlight-Intelligence/Starlight-Intelligence-System/03369601d6587f4017d65041d82bf9744eb1a6da/tools/proving-ground/app-builder/downloads/AI-App-Builder-Field-Kit-v1.0.0.zip) to rerun the shared brief, inspect the unedited prototype and exercise the acceptance checks.
+
+[Choose the evidence your app needs](/downloads/ai-app-builder-selector-v1.html). Select a workload and the handoff you care about, then download the resulting test brief.
 
 ## The category map most comparisons miss
 
