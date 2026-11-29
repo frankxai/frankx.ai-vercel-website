@@ -13,7 +13,7 @@ tldr: "Most startup credit programs do not pay for what you actually want: token
 keywords: ["ai api credits", "startup credits inference", "glm-5.3 pricing", "aws activate bedrock", "nebius for startups", "together ai accelerator"]
 faqSource: "body"
 architectNote:
-  recommendation: "Split the budget by model class. Route judgment and frontier work through first-party APIs paid by hyperscaler credits (Bedrock for Claude, Vertex or AI Studio for Gemini), then burn one application-oriented grant, Together AI first, on open-weight inference where the credit unit is the token itself. For GLM-5.3 at scale, buy at z.ai list or the Cloudflare/Together convenience tier, and treat sub-$0.10 aggregator floors as spot pricing, not a COGS line."
+  recommendation: "Split the budget by model class. Route judgment and frontier work through first-party APIs paid by hyperscaler credits (Bedrock for Claude, Vertex or AI Studio for Gemini), then burn one application-oriented grant, Together AI first, on open-weight inference where the credit unit is the token itself. For GLM-5.3 at scale, buy at z.ai list or the Cloudflare/Together convenience tier, and treat sub-$0.10 aggregator floors as spot pricing, never as a COGS line."
   coePillar: "Model routing and economics"
   personas:
     - persona: "Bootstrap founder"
@@ -54,7 +54,7 @@ Gemini API pricing outside the credits is its own story, and the free tier shran
 
 ### Microsoft for Startups: a ladder you climb with spend
 
-Microsoft replaced Founders Hub with a milestone ladder, and the milestones are usage-shaped, not grant-shaped: $1,000 on signup with an investor referral code, $5,000 after business verification, $25,000 once you run five Azure workloads for 60 days, $50,000 at seven workloads, and $150,000 only when you sustain roughly $3,000 per month in Azure spend. Credits cover models Azure sells directly, including Azure OpenAI. Anthropic and other third-party models are excluded, along with Marketplace and support plans. The top rung is a usage match, not a grant.
+Microsoft replaced Founders Hub with a milestone ladder tied to real Azure usage: $1,000 on signup with an investor referral code, $5,000 after business verification, $25,000 once you run five Azure workloads for 60 days, $50,000 at seven workloads, and $150,000 once you sustain roughly $3,000 per month in Azure spend. Credits cover models Azure sells directly, including Azure OpenAI. Anthropic and other third-party models are excluded, along with Marketplace and support plans. The top rung effectively rebates spend you were already making.
 
 ### Cloudflare: read the December date
 
@@ -64,7 +64,7 @@ Cloudflare's startup program pays $10,000 (bootstrapped, under $1M raised), $100
 
 **Together AI** runs the best-documented program in this space: a public application, tiered by funding stage. Up to $5M raised gets you up to $15,000 in platform credits, $5M-$10M up to $30,000, above $10M up to $50,000. The credits explicitly cover serverless inference, dedicated endpoints and fine-tuning; only reserved GPU clusters are excluded. If your product routes open-weight models, this is the first application to file.
 
-**Nebius** is the program people ask me about, and the honest answer has two parts. Yes, Nebius for Startups exists, and its credits are officially scoped to "training, inference and agentic workloads," not just GPU time. But there is no public application: eligibility requires $5M or more raised from an approved Nebius venture partner, and no published page states the credit amount. Their inference product, now rebranded Token Factory (it hosts GLM-5.3, DeepSeek, Kimi and Qwen), also documents a separate balance from the AI Cloud side, with its own promo-code mechanism, so before you plan around a grant, get the partner to confirm in writing that startup credits bill against Token Factory serverless tokens. There is no free tier otherwise, just a console playground.
+**Nebius** is the program people ask me about, and the honest answer has two parts. Yes, Nebius for Startups exists, and its credits are officially scoped to "training, inference and agentic workloads," wider in reach than raw GPU hours. But there is no public application: eligibility requires $5M or more raised from an approved Nebius venture partner, and no published page states the credit amount. Their inference product, now rebranded Token Factory (it hosts GLM-5.3, DeepSeek, Kimi and Qwen), also documents a separate balance from the AI Cloud side, with its own promo-code mechanism, so before you plan around a grant, get the partner to confirm in writing that startup credits bill against Token Factory serverless tokens. There is no free tier otherwise, just a console playground.
 
 **Scaleway** is the European option with real coverage: €1,000 for founders, €1,500 per month for six months (€9,000) at early stage, €3,000 per month for a year (€36,000) at growth, for companies under five years old with fewer than 50 staff. Their Generative APIs bill per token and host GLM-5.3, DeepSeek V4.1 Flash and gpt-oss-120b in Paris. If EU data residency is part of your pitch, this is the only program on the list that combines credits with a European GLM endpoint.
 
