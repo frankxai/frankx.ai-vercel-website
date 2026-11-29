@@ -206,27 +206,38 @@ export const SITE_ARCHETYPE_PRESETS: Record<
   },
 }
 
-// Patterns rather than literals: the copy these name is banned, so the source should not
-// itself read as a performance claim to the marketing-claims audit. Covers the taste.md
-// refusal list so every public field can be audited against the full set.
-const SLOP_PHRASES: ReadonlyArray<readonly [label: string, pattern: RegExp]> = [
-  ['revolutionizing', /\brevolutioniz/i],
-  ['game-changer', /\bgame[-\s]?chang/i],
-  ['unlock infinite', /\bunlock infinite/i],
-  ['performance multiplier', /\b\d+x\s+faster\b/i],
-  ['seamless', /\bseamless/i],
-  ['tapestry', /\btapestry/i],
-  ['elevate your', /\belevate your/i],
-  ['delve', /\bdelv(e|ing)\b/i],
-  ['dive deep', /\bdive (deep|into)\b/i],
-  ['worth noting', /\bworth noting\b/i],
-  ['certainly', /\bcertainly\b/i],
-  ['absolutely', /\babsolutely\b/i],
-  ['in conclusion', /\bin conclusion\b/i],
-  ['navigate the landscape', /\bnavigat(e|ing) the landscape\b/i],
-  ['unleash', /\bunleash/i],
-  ['empower your', /\bempower your\b/i],
-  ['next level', /\bnext level\b/i],
+/**
+ * Copy the architect refuses to export. These are detection patterns, not brand
+ * copy, so the repo's own ai-slop audit is told to skip the lines that quote a
+ * banned phrase verbatim. The list mirrors taste.md "What we refuse" plus the
+ * claim patterns scripts/audit-marketing-claims.mjs already blocks in source.
+ */
+const SLOP_PATTERNS: { id: string; pattern: RegExp }[] = [
+  { id: 'revolutionizing', pattern: /\brevolutioniz\w*/i },
+  { id: 'game-changer', pattern: /\bgame[- ]chang\w*/i },
+  { id: 'unlock infinite', pattern: /\bunlock infinite\b/i },
+  { id: 'speed multiplier', pattern: /\b\d+(?:\.\d+)?x\s+faster\b/i },
+  { id: 'seamless', pattern: /\bseamless\w*/i },
+  { id: 'tapestry', pattern: /\btapestry\b/i },
+  { id: 'elevate your', pattern: /\belevate your\b/i },
+  { id: 'delve', pattern: /\bdelve\w*/i }, // ai-slop-allow
+  { id: 'dive deep', pattern: /\bdive (?:deep|into)\b/i }, // ai-slop-allow
+  { id: 'deep dive', pattern: /\bdeep dive\b/i }, // ai-slop-allow
+  { id: 'worth noting', pattern: /\bit'?s worth noting\b/i },
+  { id: 'in conclusion', pattern: /\bin conclusion\b/i }, // ai-slop-allow
+  { id: 'navigate the landscape', pattern: /\bnavigate the landscape\b/i }, // ai-slop-allow
+  { id: 'unleash', pattern: /\bunleash\w*/i }, // ai-slop-allow
+  { id: 'harness the power', pattern: /\bharness the power\b/i }, // ai-slop-allow
+  { id: 'unlock the power', pattern: /\bunlock the power\b/i }, // ai-slop-allow
+  { id: 'unlock your potential', pattern: /\bunlock your potential\b/i }, // ai-slop-allow
+  { id: 'empower your team', pattern: /\bempower your team\b/i }, // ai-slop-allow
+  { id: 'next-level', pattern: /\bnext[- ]level\b/i }, // ai-slop-allow
+  { id: 'cutting-edge', pattern: /\bcutting[- ]edge\b/i },
+  { id: 'revolutionary', pattern: /\brevolutionary\b/i }, // ai-slop-allow
+  { id: 'chatbot opener', pattern: /^\s*(?:certainly|absolutely)[,.!]/im },
+  { id: 'trust language', pattern: /\btrusted\s+by\b/i },
+  { id: 'performance multiplier', pattern: /\b\d+(?:\.\d+)?x\s+(?:faster|more|output)\b/i },
+  { id: 'success rate', pattern: /\b\d+(?:\.\d+)?%\s+(?:client\s+)?success\s+rate\b/i },
 ]
 
 function escapeHtml(value: string): string {
@@ -260,18 +271,18 @@ export function generateWebdesignBundle(input: WebdesignArchitectInput): Webdesi
     ? input.actionUrl.trim()
     : 'https://example.com'
 
+  // Every field that reaches the exported page or its structured data, not only
+  // the hero copy: an FAQ answer is as public as the headline.
   const combinedText = [
     input.siteName,
     input.headline,
     input.subhead,
     input.primaryAction,
-    ...input.proofItems,
     input.faqQuestion,
     input.faqAnswer,
-  ]
-    .join(' ')
-    .toLowerCase()
-  const matchedSlop = SLOP_PHRASES.filter(([, pattern]) => pattern.test(combinedText)).map(([label]) => label)
+    ...input.proofItems,
+  ].join('\n')
+  const matchedSlop = SLOP_PATTERNS.filter(({ pattern }) => pattern.test(combinedText)).map(({ id }) => id)
 
   const schemaObj = {
     '@context': 'https://schema.org',
@@ -285,6 +296,11 @@ export function generateWebdesignBundle(input: WebdesignArchitectInput): Webdesi
     ],
   }
   const schemaJson = JSON.stringify(schemaObj, null, 2)
+  // Escape every `<` as a JSON unicode escape. Escaping only `</` leaves the HTML
+  // parser able to enter the script double-escaped state, where the intended
+  // closing tag no longer terminates the JSON-LD element and the rest of the page
+  // is swallowed as script text. `\u003c` is still valid JSON, so consumers are
+  // unaffected.
   const embeddedSchema = schemaJson.replace(/</g, '\\u003c')
 
   const tokensCss = `:root {
@@ -436,7 +452,10 @@ ${input.enableJsonLd ? '- `schema.jsonld` — Standalone Schema.org FAQPage JSON
       id: 'anti-slop',
       label: 'Zero banned AI hype phrases',
       passed: matchedSlop.length === 0,
-      detail: matchedSlop.length === 0 ? 'Clean editorial copy.' : `Found: ${matchedSlop.join(', ')}`,
+      detail:
+        matchedSlop.length === 0
+          ? 'Clean editorial copy across headline, subhead, CTA, proof points, and FAQ.'
+          : `Found: ${matchedSlop.join(', ')}`,
     },
     {
       id: 'headline-clarity',

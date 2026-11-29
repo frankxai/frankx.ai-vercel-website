@@ -56,7 +56,9 @@ export function SkillComposerClient() {
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    // Revoking in the same tick aborts the download in Firefox and Safari; the URL
+    // only has to outlive the navigation the click starts.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setStatusMessage(`Downloaded ${slug}-${harnessId}-skills.zip (${composed.selectedModules.length} modules).`)
   }
 
@@ -157,15 +159,22 @@ export function SkillComposerClient() {
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 text-xs text-slate-300">
-          <input
-            type="checkbox"
-            checked={includeMcp}
-            onChange={(e) => setIncludeMcp(e.target.checked)}
-            className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
-          />
-          Include read-only `.mcp.json` discovery config
-        </label>
+        <div className="space-y-2">
+          <label className="inline-flex items-center gap-2 text-xs text-slate-300">
+            <input
+              type="checkbox"
+              checked={includeMcp}
+              onChange={(e) => setIncludeMcp(e.target.checked)}
+              className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+            />
+            Include read-only MCP discovery config
+          </label>
+          <p className="text-xs text-slate-400" aria-live="polite">
+            {composed.mcp.path
+              ? `Writes ${composed.mcp.path}, the project config ${composed.harness.label} reads on open.`
+              : `${composed.harness.label} has no project-level MCP config path documented here, so no MCP file is written. Claude Code and Cursor export one.`}
+          </p>
+        </div>
 
         <button
           type="button"

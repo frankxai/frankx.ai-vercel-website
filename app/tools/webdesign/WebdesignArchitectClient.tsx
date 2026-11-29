@@ -30,6 +30,9 @@ export function WebdesignArchitectClient() {
       .map((line) => line.trim())
       .filter((line) => line.length >= 3)
       .slice(0, 4)
+    // The textarea is the only source of truth. Falling back to the preset here
+    // would repopulate claims a user deliberately deleted, which is exactly the
+    // copy they cannot substantiate.
     return {
       ...input,
       proofItems: items,
@@ -65,7 +68,9 @@ export function WebdesignArchitectClient() {
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
-    URL.revokeObjectURL(url)
+    // Revoking in the same tick aborts the download in Firefox and Safari; the URL
+    // only has to outlive the navigation the click starts.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setNotice(`Downloaded ${slug}-kit.zip (${bundle.files.length} files).`)
   }
 

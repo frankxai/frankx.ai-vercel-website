@@ -44,21 +44,32 @@ export const ROLE_OPTIONS: Record<
   },
 }
 
+/**
+ * `mcpConfigPath` is the project-level file the harness actually reads, or null
+ * where this repo documents no such path. Cursor and Claude Code are named in
+ * `templates/mcp-server-kit/README.md` and `templates/agent-payments-guard/README.md`;
+ * Codex, Antigravity and OpenCode are left null rather than guessed, because a
+ * config written to a path the harness never opens is worse than no config.
+ */
 export const COMPOSER_HARNESSES: Record<
   ComposerHarnessId,
-  { id: ComposerHarnessId; label: string; primaryFile: string }
+  { id: ComposerHarnessId; label: string; primaryFile: string; mcpConfigPath: string | null }
 > = {
-  'claude-code': { id: 'claude-code', label: 'Claude Code', primaryFile: 'CLAUDE.md' },
-  codex: { id: 'codex', label: 'Codex CLI', primaryFile: 'AGENTS.md' },
-  cursor: { id: 'cursor', label: 'Cursor', primaryFile: 'AGENTS.md' },
-  antigravity: { id: 'antigravity', label: 'Antigravity', primaryFile: 'AGENTS.md' },
-  opencode: { id: 'opencode', label: 'OpenCode', primaryFile: 'AGENTS.md' },
-}
-
-// Project-scope MCP configuration path per harness. Cursor loads `.cursor/mcp.json`;
-// Claude Code, Codex and the AGENTS.md harnesses read `.mcp.json` at the project root.
-const MCP_CONFIG_PATH: Partial<Record<ComposerHarnessId, string>> = {
-  cursor: '.cursor/mcp.json',
+  'claude-code': {
+    id: 'claude-code',
+    label: 'Claude Code',
+    primaryFile: 'CLAUDE.md',
+    mcpConfigPath: '.mcp.json',
+  },
+  codex: { id: 'codex', label: 'Codex CLI', primaryFile: 'AGENTS.md', mcpConfigPath: null },
+  cursor: {
+    id: 'cursor',
+    label: 'Cursor',
+    primaryFile: 'AGENTS.md',
+    mcpConfigPath: '.cursor/mcp.json',
+  },
+  antigravity: { id: 'antigravity', label: 'Antigravity', primaryFile: 'AGENTS.md', mcpConfigPath: null },
+  opencode: { id: 'opencode', label: 'OpenCode', primaryFile: 'AGENTS.md', mcpConfigPath: null },
 }
 
 export const SKILL_MODULES: SkillModuleSpec[] = [
@@ -111,6 +122,7 @@ export interface ComposedStackOutput {
   harness: { id: ComposerHarnessId; label: string; primaryFile: string }
   selectedModules: SkillModuleSpec[]
   files: { path: string; purpose: string; content: string }[]
+  mcp: { enabled: boolean; path: string | null }
 }
 
 export function composeSkillStack(input: {
@@ -174,12 +186,12 @@ ${effectiveModules.map((m) => `- **${m.name}:** ${m.ruleText}`).join('\n')}
         gencreator_stateless: {
           type: 'http',
           url: 'https://gencreator.ai/api/mcp',
-          note: 'Read-only and draft-only creator tooling.',
+          note: 'FrankX-operated, read-only and draft-only creator tooling. Confirm the endpoint responds before enabling it.',
         },
         starlight_discovery: {
           type: 'http',
           url: 'https://starlightintelligence.ai/api/mcp',
-          note: 'Public skill & mission registry.',
+          note: 'FrankX-operated public skill and mission registry. Confirm the endpoint responds before enabling it.',
         },
       },
     },
@@ -208,10 +220,10 @@ Write-Output "Installed ${effectiveModules.length} skill contracts into .ai-stac
     { path: 'install.ps1', purpose: 'PowerShell installer copying contracts into .ai-stack/.', content: installPs1 },
   ]
 
-  if (input.includeMcp) {
+  if (input.includeMcp && harness.mcpConfigPath) {
     files.push({
-      path: MCP_CONFIG_PATH[input.harnessId] ?? '.mcp.json',
-      purpose: `Stateless read-only HTTP MCP server configuration for ${harness.label}.`,
+      path: harness.mcpConfigPath,
+      purpose: `Read-only HTTP MCP servers at the project path ${harness.label} loads on open.`,
       content: mcpJson,
     })
   }
@@ -221,5 +233,6 @@ Write-Output "Installed ${effectiveModules.length} skill contracts into .ai-stac
     harness,
     selectedModules: effectiveModules,
     files,
+    mcp: { enabled: input.includeMcp && Boolean(harness.mcpConfigPath), path: harness.mcpConfigPath },
   }
 }

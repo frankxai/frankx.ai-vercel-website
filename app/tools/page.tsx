@@ -80,13 +80,13 @@ const instruments = [
     name: 'AI Skill & Agent Stack Composer',
     icon: Shield,
     what: 'Select an operator role, coding harness, and verification rules to compile portable instruction files and installers.',
-    output: 'AGENTS.md, CLAUDE.md, skills-manifest.json, .mcp.json, install.sh, and install.ps1 in one .zip.',
+    output: 'AGENTS.md, CLAUDE.md, skills-manifest.json, a harness-native MCP config, install.sh, and install.ps1 in one .zip.',
     time: '~2 min',
     href: '/tools/skill-composer',
   },
 ]
 
-/* Honest ledger. These preview pages exist; the instruments do not, yet. */
+/* The bench. Each row links to a preview page with a waitlist; none of these has a working instrument yet. */
 const inDevelopment = [
   {
     name: 'Prompt Optimizer',

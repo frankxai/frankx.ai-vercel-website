@@ -85,6 +85,11 @@ export function buildZipArchive(entries: ZipEntry[]): Uint8Array<ArrayBuffer> {
   }
 
   const centralSize = centrals.reduce((sum, item) => sum + item.length, 0)
+  // The per-entry check above only counts local headers and bodies, so a run of
+  // small entries could still push the central directory past the ceiling.
+  if (offset + centralSize + 22 > 4_194_304) {
+    throw new Error('Archive exceeds 4 MB safety ceiling.')
+  }
   const out = new Uint8Array(offset + centralSize + 22)
   let cursor = 0
   for (const part of [...locals, ...centrals]) {
