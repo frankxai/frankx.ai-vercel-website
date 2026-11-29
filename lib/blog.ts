@@ -55,6 +55,7 @@ export interface BlogPost {
   ogImage?: string
   thumbnailHook?: string // Short 3-6 word high-contrast visual callout badge on HeroImage
   coverAlt?: string
+  coverTreatment?: 'typeset'
   readingTime: string
   keywords?: string[]
   readingGoal?: string

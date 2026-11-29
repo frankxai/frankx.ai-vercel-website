@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>FrankX editorial cover masters</title>
+<style>
+@font-face{font-family:Poppins;src:url(../../../public/education/fonts/poppins-600.woff2);font-weight:600}
+@font-face{font-family:Playfair;src:url(source/playfair-italic.ttf);font-weight:500;font-style:italic}
+@font-face{font-family:JetBrains;src:url(../../../public/education/fonts/jetbrains-mono.woff2)}
+*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%;overflow:hidden}
+main{position:relative;background:#100e0f;color:#fffaf1}.scene{position:absolute;width:100%;height:100%;object-fit:cover}
+header,.headline,.marks{position:absolute;left:5.4vw}
+header{top:7.2%;display:flex;align-items:center;gap:1.8vw}header b{font:600 2.5vw/1 Poppins;letter-spacing:-.19vw}
+header span{border-left:1px solid #aaa095;padding-left:1.8vw;font:1.28vw/1 JetBrains}
+.headline{top:25%;margin:0;font:600 9.7vw/.97 Poppins;letter-spacing:-.75vw}
+em{display:block;margin-top:.2vw;font:italic 500 10.7vw/.98 Playfair;letter-spacing:-.58vw}
+.marks{bottom:8.8%;display:flex;align-items:center;gap:2.65vw}
+.v0{width:4.55vw}.lovable{width:12.1vw}.replit{width:13.9vw;margin:0 -1.6vw}
+.eleven{width:21vw}.credit{display:block;position:absolute;left:5.4vw;bottom:3%;font:1.12vw/1.2 JetBrains;color:#e0d3e4}
+</style>
+<main><img class="scene" src="source/builder.webp" alt=""><header><b>FrankX</b><span>Field guide / 2026</span></header>
+<h1 class="headline"><span>AI app</span><em>builders.</em></h1><div class="marks">
+<img class="v0" alt="v0" src="../../../public/images/brands/official-2026/v0-dark.svg">
+<img class="replit" alt="Replit" src="../../../public/images/brands/official-2026/replit-dark-bg.png">
+<img class="lovable" alt="Lovable" src="../../../public/images/brands/official-2026/lovable-full-white.png"></div></main>
+<script>
+if(new URLSearchParams(location.search).get('edition')==='voice'){
+ document.querySelector('.scene').src='source/voice.webp'
+ document.querySelector('.headline span').textContent='Directing'
+ document.querySelector('em').textContent='voice.'
+ const mark = new Image()
+ mark.src='../../../public/images/brands/official-2026/elevenlabs-white.svg'
+ mark.className='eleven';mark.alt='ElevenLabs'
+ document.querySelector('.marks').replaceChildren(mark)
+ const credit=document.createElement('small');credit.className='credit';credit.textContent='Affiliate disclosure in guide';document.querySelector('main').append(credit)
+}
+</script></html>

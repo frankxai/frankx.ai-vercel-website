@@ -19,10 +19,10 @@ const collections: Record<Collection, { eyebrow: string; marks: Mark[] }> = {
     ],
   },
   'app-builders': {
-    eyebrow: 'App-builder landscape named in this guide',
+    eyebrow: 'Platforms in this guide',
     marks: [
       { name: 'v0', src: '/images/brands/official-2026/v0-dark.svg', width: 252, height: 120, status: 'verified-asset' },
-      { name: 'Replit', status: 'name-only' },
+      { name: 'Replit', src: '/images/brands/official-2026/replit-dark-bg.png', width: 477, height: 256, status: 'verified-asset' },
       { name: 'Lovable', src: '/images/brands/official-2026/lovable-full-white.png', width: 1920, height: 349, status: 'verified-asset' },
       { name: 'Bolt', status: 'name-only' },
       { name: 'Base44', status: 'name-only' },
@@ -53,19 +53,16 @@ export default function PlatformMarkGrid({ collection }: { collection: Collectio
                 width={mark.width}
                 height={mark.height}
                 unoptimized
-                className="h-9 w-auto max-w-[150px] object-contain"
+                className={mark.name === 'Replit' ? 'h-20 w-auto max-w-[150px] object-contain' : 'h-9 w-auto max-w-[150px] object-contain'}
               />
             ) : (
               <span className="text-xl font-semibold tracking-tight text-white">{mark.name}</span>
             )}
-            <span className="text-[10px] uppercase tracking-[0.16em] text-white/35">
-              {mark.status === 'verified-asset' ? 'Exact asset' : 'Name only'}
-            </span>
           </div>
         ))}
       </div>
       <figcaption className="px-5 py-4 text-center text-xs leading-relaxed text-white/40 sm:px-7">
-        Marks identify platforms discussed editorially. They belong to their owners and do not imply sponsorship or endorsement. Names replace marks whose official source asset has not cleared the media ledger.
+        Product names and marks belong to their respective owners.
       </figcaption>
     </figure>
   )

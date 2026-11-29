@@ -88,7 +88,12 @@
       "brand": "Replit",
       "relationship": "platform-compared",
       "sourceUrl": "https://replit.com/brand",
-      "status": "hold-official-page-challenge-loop"
+      "status": "verified-official-download",
+      "downloadUrl": "https://replit-brand.replit.app/api/static/brand-assets/zips/replit-logo-kit.zip",
+      "localPath": "/images/brands/official-2026/replit-dark-bg.png",
+      "sha256": "ba7a64c80106c4c7aff28b4c88d0cedc30259a810b82001a6b1ea483cc9a9f53",
+      "verifiedOn": "2026-11-29",
+      "archiveMember": "Logo Kit/Replit Primary Logo/Replit Primary Logo/Primary Logo Images/Transparent/Logotype-Transparent-Dark@256h.png"
     },
     {
       "id": "bolt-mark",
@@ -103,6 +108,17 @@
       "relationship": "platform-compared",
       "sourceUrl": "https://base44.com/",
       "status": "hold-no-cleared-download"
+    },
+    {
+      "id": "elevenlabs-white",
+      "brand": "ElevenLabs",
+      "relationship": "editorial-product-identification",
+      "sourceUrl": "https://elevenlabs.io/brand",
+      "downloadUrl": "https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/0b9cd3e1-9fad-4a5b-b3a0-c96b0a1f1d2b/elevenlabs-logo-white.svg",
+      "localPath": "/images/brands/official-2026/elevenlabs-white.svg",
+      "sha256": "e9643312068cbadbc4329fbbb63261c458f4f97caa6b784460dfd7fdc2b4b8c1",
+      "status": "verified-official-download",
+      "verifiedOn": "2026-11-29"
     }
   ]
 }

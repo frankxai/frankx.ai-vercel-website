@@ -20,6 +20,7 @@ interface BlogCardProps {
 
 export default function BlogCard({ post, featured = false, className }: BlogCardProps) {
   const [imgError, setImgError] = useState(false)
+  const isTypeset = post.coverTreatment === 'typeset'
   const showImage = post.image && !imgError
 
   const { cardRef, glowRef, handlers } = useMouseGlow<HTMLAnchorElement>({
@@ -74,35 +75,38 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
         <div className="relative w-full aspect-[16/9] overflow-hidden bg-gradient-to-br from-emerald-500/10 via-cyan-500/5 to-purple-500/10 rounded-t-3xl">
           <Image
             src={post.image!}
-            alt={post.title}
+            alt={post.coverAlt || post.title}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className={cn('object-cover', !isTypeset && 'transition-transform duration-700 group-hover:scale-110')}
             sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
             onError={() => setImgError(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/85 to-transparent" />
+          {!isTypeset && (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/85 to-transparent" />
 
-          {/* Category badge - proper padding/margin */}
-          <div className="absolute top-4 left-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-sm">
-              <Sparkles className="w-3 h-3" />
-              {post.category || 'Article'}
-            </span>
-          </div>
+              <div className="absolute top-4 left-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-sm">
+                  <Sparkles className="w-3 h-3" />
+                  {post.category || 'Article'}
+                </span>
+              </div>
 
-          {featured && (
-            <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-white/95 text-black backdrop-blur-sm">
-                Featured
-              </span>
-            </div>
+              {featured && (
+                <div className="absolute top-4 right-4">
+                  <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-white/95 text-black backdrop-blur-sm">
+                    Featured
+                  </span>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}
 
       {/* Content */}
       <div className={cn('relative z-20 p-6', featured && 'p-8')}>
-        {!showImage && (
+        {(!showImage || isTypeset) && (
           <div className="flex items-center justify-between mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <Sparkles className="w-3 h-3" />
@@ -112,7 +116,7 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
           </div>
         )}
 
-        {showImage && (
+        {showImage && !isTypeset && (
           <div className="flex items-center justify-end mb-3">
             <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
           </div>

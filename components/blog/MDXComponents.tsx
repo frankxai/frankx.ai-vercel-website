@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { ArticleVideo } from './ArticleVideo'
-import { ArticleFigure } from './ArticleFigure'
+import { ArticleFigure, BrowserCapture } from './ArticleFigure'
 import { ArticleRecommendation } from './ArticleRecommendation'
 import Link from 'next/link'
 import { TrackedLink } from '@/components/analytics/TrackedLink'
@@ -327,6 +327,7 @@ export const mdxComponents: MDXComponents = {
   img: CustomImage,
   LiquidGlassImage,
   ArticleFigure,
+  BrowserCapture,
   ArticleVideo,
   ArticleRecommendation,
   InfographicImage: LiquidGlassImage,
