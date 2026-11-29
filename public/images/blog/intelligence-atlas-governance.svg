@@ -15,7 +15,7 @@
   <rect width="1200" height="630" fill="url(#governanceGlow)"/>
   <g transform="translate(120 150)">
     <text x="0" y="0" font-family="'Inter', 'Segoe UI', sans-serif" font-size="56" font-weight="700" fill="#F8FAFC">
-      Governance Maturity & Trust Stack
+      Governance Maturity &amp; Trust Stack
     </text>
     <text x="0" y="68" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="500" fill="#E0E7FF" opacity="0.9">
       Policy Codex · Evaluation Harness · Transparency Rituals
