@@ -51,7 +51,7 @@ export type Technique =
   | 'structured-output'
   | 'retrieval-augmented';
 
-export type License = 'MIT' | 'CC0' | 'Apache-2.0' | 'public-domain' | 'original';
+export type License = 'MIT' | 'CC0' | 'Apache-2.0' | 'public-domain' | 'original' | 'unknown';
 
 export type ProvenanceSource =
   | 'original'
@@ -78,12 +78,13 @@ export interface EvalScore {
   verdict: EvalVerdict;
 }
 
-export type RedTeamVerdict = 'pass' | 'warn' | 'fail';
+export type RedTeamVerdict = 'pass' | 'warn' | 'fail' | 'pending';
 
 export interface RedTeamReport {
   status: RedTeamVerdict;
   audited: string;        // ISO date
   notes?: string;
+  probes_static?: boolean;
   probes_run?: number;
   probes_passed?: number;
   probes_warn?: number;
