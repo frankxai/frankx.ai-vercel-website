@@ -5,10 +5,11 @@ Continue as principal creative director, product architect, and engineering lead
 - **DO NOT TOUCH** primary checkout `C:/Users/frank/starlight/repos/frankx.ai-vercel-website` (check branch ownership first) or `C:/Users/frank/universe` (quarantined).
 - Read:
   1. `docs/flagship-mandate/07-FOUNDER-PROMPTS-AND-NEXT-AGENT-HANDOFF.md` (all 11 verbatim founder prompts + billing/telemetry alert)
-  2. `docs/flagship-mandate/01-RECONCILED-CURRENT-STATE-AUDIT.md`
-  3. `docs/flagship-mandate/02-CANONICAL-ROUTE-AND-AUDIENCE-ARCHITECTURE.md`
-  4. `docs/flagship-mandate/05-COMMERCIAL-READINESS-MATRIX.md`
-  5. `docs/flagship-mandate/06-GITHUB-EXECUTION-BOARD.md`
+  2. `docs/flagship-mandate/08-CHARACTER-CAST-VISUAL-WORKFLOWS-SITEMAP-AND-SUCCESS-CRITERIA.md` (character cast & IP boundaries, Noble Machines, Starlight Star Companion, 4 new `concepts-generated/` plates, visual pipeline, full sitemap, success criteria & Claude/Codex vibe calibration prompt)
+  3. `docs/flagship-mandate/01-RECONCILED-CURRENT-STATE-AUDIT.md`
+  4. `docs/flagship-mandate/02-CANONICAL-ROUTE-AND-AUDIENCE-ARCHITECTURE.md`
+  5. `docs/flagship-mandate/05-COMMERCIAL-READINESS-MATRIX.md`
+  6. `docs/flagship-mandate/06-GITHUB-EXECUTION-BOARD.md`
 
 ## 2. Hard Non-Negotiable Constraints
 - **Founder Identity & Voice:** Frank Riemer — `Founder, AI Architect, Musician`. Express Author, Speaker, Futurist through shipped books/work/speaking. Never invent grandiose titles, luxury-consultant pitches, metrics, or testimonials. Zero AI-slop tells or em-dashes (`pnpm run ai-slop:audit:strict` must scan with `0` hits). Preserve former-Oracle non-endorsement notice.
