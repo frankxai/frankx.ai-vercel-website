@@ -228,7 +228,7 @@ const TOPOLOGIES: TopologySpec[] = [
     starterJson: `{
   "branch": "agent/<harness>/<scope>",
   "gate": "node tools/pr-gate.mjs verify --repo owner/repo --pr <number>",
-  "rule": "authorHarness !== checkerHarness"
+  "rule": "authorHarness !== checkerHarness && authorProvider !== checkerProvider"
 }`,
     nodes: {
       surface: {
@@ -455,7 +455,7 @@ export function SwarmTopologyExplorer() {
 
           {/* Selected stage breakdown + copyable starter snippet */}
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="rounded-xl border border-white/10 bg-black/30 p-5">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-black/30 p-5">
               <div className="mb-3 flex items-center gap-2 text-xs font-medium text-cyan-300">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Stage detail · {nodeDetail.label}</span>
@@ -484,7 +484,7 @@ export function SwarmTopologyExplorer() {
               </div>
             </div>
 
-            <div className="flex flex-col rounded-xl border border-white/10 bg-black/50 p-4">
+            <div className="min-w-0 flex flex-col rounded-xl border border-white/10 bg-black/50 p-4">
               <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
                 <span className="font-mono">Starter config snippet</span>
                 <span>Env-var placeholders only</span>
