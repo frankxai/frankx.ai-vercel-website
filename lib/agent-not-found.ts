@@ -50,7 +50,11 @@ function htmlQuality(items: AcceptItem[]): { q: number; index: number } | null {
  * The unknown-URL rewrite must leave them alone, or a real document is reported missing.
  */
 export function routeOwnsMarkdown(pathname: string): boolean {
-  return pathname === '/docs' || pathname.startsWith('/docs/')
+  return (
+    pathname === '/docs' ||
+    pathname.startsWith('/docs/') ||
+    pathname === '/agents.md'
+  )
 }
 
 /** True when text/markdown is explicitly acceptable and beats text/html (including wildcard ranges). */

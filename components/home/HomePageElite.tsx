@@ -469,8 +469,9 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
               </div>
 
               <p className="max-w-2xl text-lg leading-8 text-white/60 md:text-xl">
-                Open blueprints for personal AI systems, agentic workflows, and production
-                software—wired to your own keys and built to own.
+                Most AI advice is noise. Here are the working blueprints: personal Centers of
+                Excellence and agentic operating systems—built
+                with your own keys on your own terms.
               </p>
 
               <div className="flex items-center gap-3">

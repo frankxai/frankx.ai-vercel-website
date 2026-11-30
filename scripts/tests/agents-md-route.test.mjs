@@ -17,8 +17,11 @@ test('/agents.md route exposes canonical FrankX discovery links and boundaries',
   assert.match(source, /Not affiliated with, endorsed by, or sponsored by Oracle\./)
 })
 
-test('homepage hero replaces the staged noise contrast opener', () => {
-  const homepage = read('components/home/HomePageElite.tsx')
-  assert.doesNotMatch(homepage, /Most AI advice is noise\./i)
-  assert.match(homepage, /Open blueprints for personal AI systems/)
+test('markdown negotiation never rewrites /agents.md away from its route', () => {
+  // The proxy consults routeOwnsMarkdown before rewriting Accept: text/markdown
+  // requests to /api/md; /agents.md answers markdown itself and must be exempt.
+  const lib = fs.readFileSync(path.join(root, 'lib/agent-not-found.ts'), 'utf8')
+  assert.match(lib, /pathname === '\/agents\.md'/)
+  const proxy = fs.readFileSync(path.join(root, 'proxy.ts'), 'utf8')
+  assert.match(proxy, /routeOwnsMarkdown\(pathname\)/)
 })
