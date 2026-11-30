@@ -1,0 +1,31 @@
+{
+  "schema": "agent.discovery.v1",
+  "name": "FrankX",
+  "url": "https://www.frankx.ai",
+  "description": "AI systems architecture, Agentic Creator OS, music workflows, blueprints, and prompt patterns by Frank Riemer. Independent creative and AI platform; not affiliated with, endorsed by, or sponsored by Oracle.",
+  "owner": {
+    "name": "Frank Riemer",
+    "contact": "mailto:frank@frankx.ai"
+  },
+  "discovery": {
+    "llmsTxt": "https://www.frankx.ai/llms.txt",
+    "llmsFullTxt": "https://www.frankx.ai/llms-full.txt",
+    "agentsMd": "https://www.frankx.ai/agents.md",
+    "securityTxt": "https://www.frankx.ai/.well-known/security.txt"
+  },
+  "publicRoutes": [
+    "/",
+    "/prompt-library",
+    "/ai-architecture",
+    "/products",
+    "/for/creators"
+  ],
+  "boundaries": {
+    "publicReadOnly": true,
+    "requiresHumanApprovalFor": [
+      "payments",
+      "externalSends",
+      "credentials"
+    ]
+  }
+}
