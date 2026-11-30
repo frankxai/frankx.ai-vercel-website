@@ -7,6 +7,8 @@ import { experienceCases } from '@/content/partnerships/proposals/uva-rec-impact
 import { campusIdeas, teachingTracks, universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
 import { trackEvent } from '@/lib/analytics'
 import CampusLight from './CampusLight'
+import { Bench, Routes, Standards } from './CampusRoutes'
+import type { AudienceId } from '@/content/partnerships/university-collaboration'
 import s from './campus-edition.module.css'
 
 const phases = [
@@ -17,6 +19,7 @@ const phases = [
 const programmeLabels: Record<UniversityProgramme['id'], string> = {
   lecture: 'Guest lecture', keynote: 'Keynote & discussion', student: 'Student lab', workshop: 'Half-day workshop',
   research: 'Research translation', cohort: 'Faculty cohort licence', executive: 'Executive lab',
+  studio: 'Film and sound studio day', venture: 'Venture sprint',
 }
 
 const teachingPath = [
@@ -37,6 +40,7 @@ type Props = {
   guideInitiallyOpen: boolean
   fromSourceCheck: boolean
   onBook: () => void
+  onRoute: (programme: UniversityProgramme, audience: AudienceId) => void
   intake: ReactNode
   research: ReactNode
   presentation: ReactNode
@@ -53,7 +57,7 @@ export function HostBrief({ selected }: { selected: UniversityProgramme }) {
   </>
 }
 
-export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, fromSourceCheck, onBook, intake, research, presentation }: Props) {
+export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, fromSourceCheck, onBook, onRoute, intake, research, presentation }: Props) {
   const studentSession = experienceCases.find(item => item.id === 'students')!.links[0]
   const nldigitalProof = experienceCases.find(item => item.id === 'nldigital')!.links[1]
   const guide = useRef<HTMLDetailsElement>(null)
@@ -94,22 +98,24 @@ export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, 
         <CampusLight className={s.light} />
       </div>
       <div className={s.heroContent}>
-        <p className={s.kicker}><span className={s.line} />Frank Riemer <span>/</span> Applied AI for universities</p>
-        <h1 id="campus-title">Let the class<br/><em>decide.</em></h1>
-        <p className={s.intro}>Put an AI-written memo on the projector. Ask who would sign it. Then take away the source behind its strongest claim.</p>
-        <div className={s.actions}><a href="/partnerships/universities/source-check" className={s.cta} onClick={() => trackEvent('university_case_open', { placement: 'hero', case_id: 'source-check' })}>Try the free six-minute case <ArrowRight size={17}/></a><a href="#teaching-path" className={s.quiet}>Bring this to my course <ArrowDown size={16}/></a></div>
+        <p className={s.kicker}><span className={s.line} />Frank Riemer <span>/</span> AI studio for universities</p>
+        <h1 id="campus-title">Bring the studio<br/><em>to campus.</em></h1>
+        <p className={s.intro}>I make software, short films, music and small companies with AI, and I publish how. I bring that working studio to your course, your founders or your staff. Everyone leaves with something they made and can defend.</p>
+        <div className={s.actions}><a href="#routes" className={s.cta}>Find your seat <ArrowDown size={17}/></a><a href="/partnerships/universities/source-check" className={s.quiet} onClick={() => trackEvent('university_case_open', { placement: 'hero', case_id: 'source-check' })}>Try the free six-minute case <ArrowRight size={16}/></a></div>
       </div>
       <div className={s.heroCaption}><span className={s.dot}/><span>Mini Frank with a student team in a miniature Amsterdam studio</span><i/>Amsterdam studio study</div>
     </section>
 
     <nav className={s.nav} aria-label="University programmes"><div>
-      <a href="#inside-the-lab">Inside the lab</a><a href="#your-host">Meet Frank</a><a href="#programmes" onClick={() => { if (guide.current) guide.current.open = true; trackEvent('university_host_guide_open', { placement: 'navigation' }) }}>Host briefs &amp; fees</a><a href="#join">Request dates <ArrowUpRight size={14}/></a>
+      <a href="#routes">Your seat</a><a href="#bench">The workbench</a><a href="#your-host">Meet Frank</a><a href="#programmes" onClick={() => { if (guide.current) guide.current.open = true; trackEvent('university_host_guide_open', { placement: 'navigation' }) }}>Host briefs &amp; fees</a><a href="#join">Request dates <ArrowUpRight size={14}/></a>
     </div></nav>
+
+    <Routes onRoute={onRoute} />
 
     <section id="teaching-path" className={s.path} aria-labelledby="path-heading">
       <div className={s.pathLead}><p className={s.kicker}><span className={s.line}/> Teaching with Frank</p>
-        <h2 id="path-heading">What could your class<br/><em>do with that question?</em></h2>
-        <p>A lecturer can run the free case tomorrow. When you bring me into the room, we start with a decision that belongs to your course.</p>
+        <h2 id="path-heading">One question,<br/><em>three sizes.</em></h2>
+        <p>The same case grows with you. Run the free version tomorrow, bring me in for an hour, or have your own lecturers teach it next term.</p>
         <Image src="/images/partnerships/universities/source-check.webp" alt="Mini Frank and a small orange robot examining a response slip at the classroom worktable" width={1440} height={960} sizes="(max-width: 740px) 100vw, 37vw"/>
       </div>
       <ol className={s.chapters}>{teachingPath.map(stage => <li key={stage.programme}>
@@ -125,6 +131,8 @@ export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, 
       <div className={s.labLinks}><a href="/partnerships/universities/source-check" onClick={() => trackEvent('university_case_open', { placement: 'lab', case_id: 'source-check' })}>Try the six-minute memo case <ArrowRight size={16}/></a><a href="/workshops/ai-operating-systems/lab.mjs" download>Download the offline exercise <ArrowDown size={16}/></a><a href="/workshops/ai-operating-systems/workbook.md" download>Facilitator workbook <ArrowDown size={16}/></a></div>
     </section>
 
+    <Bench />
+
     <section id="your-host" className={s.host}>
       <figure><Image src="/images/portraits/frank-presenting-oracle-2025.jpg" alt="Frank Riemer presenting at Oracle" width={960} height={720} sizes="(max-width: 740px) 100vw, 38vw"/><figcaption><MapPin size={14}/> From Frank’s time at Oracle</figcaption></figure>
       <div><p className={s.kicker}><span className={s.line}/> Your host</p><h2>Frank Riemer</h2><p className={s.byline}>AI Architect · Founder, Starlight Intelligence</p>
@@ -132,6 +140,8 @@ export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, 
         <div className={s.evidence}><a href={studentSession.url}>MCI session account <ArrowUpRight size={15}/></a><a href={nldigitalProof.url}>NLdigital workshop record <ArrowUpRight size={15}/></a><a href="/bio">Speaker bio <ArrowUpRight size={15}/></a></div>
       </div>
     </section>
+
+    <Standards />
 
     <details id="programmes" className={s.guide} ref={guide} open={guideInitiallyOpen || undefined}>
       <summary onClick={() => { if (!guide.current?.open) trackEvent('university_host_guide_open', { placement: 'disclosure' }) }}><span><strong>Host briefs &amp; fees</strong><small>Planning dates or preparing a budget? Find the scope, preparation and fee for each format.</small></span><span className={s.disclose} aria-hidden="true">+</span></summary>
@@ -159,7 +169,7 @@ export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, 
     <details className={s.dossier} id="university-dossier"><summary>Research, challenges &amp; teaching materials <span aria-hidden="true">+</span></summary>
       <div className={s.dossierLinks}>{presentation}<div>{teachingTracks.map(([label,, ,url]) => <a key={label} href={url}>{label}<ArrowUpRight size={14}/></a>)}</div></div>
       {research}
-      <div className={s.international}><h3>Ideas for international hosts</h3><p>These are proposed campus briefs. A local organiser and Frank would agree participation and scope. Unsolicited proposals. None of these institutions has reviewed or endorsed them.</p>{campusIdeas.map(([region,name,brief,href]) => <details key={region}><summary>{region}</summary><p>{brief} <a href={href}>{name} ↗</a></p></details>)}</div>
+      <div className={s.international}><h3>Ideas for international hosts</h3><p>A brief I would pitch to a host at each of these places. None of them has seen it yet.</p>{campusIdeas.map(([region,name,brief,href]) => <details key={region}><summary>{region}</summary><p>{brief} <a href={href}>{name} ↗</a></p></details>)}</div>
     </details>
   </div>
 }

@@ -22,6 +22,20 @@ export const universityProgrammes = [
     host: 'Share the audience mix, stage format, recording plans and the question the event should answer.',
   },
   {
+    id: 'studio', name: 'Generative film and sound studio', format: 'Studio day · 6 hours', fee: 'From €4,500',
+    buyer: 'Media, design or arts department, or an industry sponsor', audience: 'Up to 24 students in teams of four',
+    session: 'Each team makes a 60-second film from a one-page brief: script, storyboard, voice, score and edit. Halfway through, teams swap projects and finish another team’s cut from its notes.',
+    output: 'A finished film per team and a credits sheet naming every tool, source and licence.',
+    host: 'Provide a room with screens and sound, a brief from your course, and laptops or lab machines.',
+  },
+  {
+    id: 'venture', name: 'Venture sprint: idea to first customer test', format: 'Two-day sprint', fee: 'From €6,500',
+    buyer: 'Entrepreneurship centre, incubator or sponsor', audience: 'Up to eight founder teams',
+    session: 'Day one: each team turns an idea into a product page, a price and a working demo. Day two: they show it to five real people and record what happened.',
+    output: 'A live page, a priced offer and a written test result per team, including the tests that failed.',
+    host: 'Select the teams, name a programme owner and agree who may be contacted as test customers.',
+  },
+  {
     id: 'student', name: 'Research to working agent', format: 'Student lab · 90 min', fee: '€0 · selected local host',
     buyer: 'One local student session per month, subject to availability', audience: 'Up to 25 learners with a campus host',
     session: 'Turn a source into a small assistant. Run a baseline, exchange outputs with another team and explain one failure. A saved-response route lets everyone take part without a paid AI account.',
@@ -60,7 +74,7 @@ export const teachingTracks = [
   ['Creative practice', 'Whose judgment shaped the work?', 'Use an original composition or storyboard to examine authorship and consent. Keep a decision log and defend the final edit in a listening critique.', '/workshops/ikigai-branding', 'Delivered workshop format'],
 ] as const
 
-// Reference institutions for proposed briefs. No participation is implied.
+// Briefs I would pitch to a local host. No participation is implied.
 export const campusIdeas = [
   ['Netherlands', 'UvA AI4Business', 'Pair a student team with a local business and test one adoption decision against a human baseline.', 'https://ai4business.uva.nl/'],
   ['United States', 'Stanford HAI', 'Reproduce a published result and bring the limitations to a human-centred AI seminar.', 'https://hai.stanford.edu/'],

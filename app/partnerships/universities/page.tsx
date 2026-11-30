@@ -3,8 +3,8 @@ import CollaborationExperience from '@/components/partnerships/uva/Collaboration
 import { agentContracts } from '@/content/partnerships/proposals/uva-rec-impact'
 import { contractMarkdown } from '@/content/partnerships/proposals/uva-contract-snapshots'
 
-const title = 'University AI lectures, workshops and research labs | Frank Riemer'
-const description = 'Teach a six-minute AI case, bring Frank Riemer into your seminar, or prepare your faculty to teach the lab. Explore host briefs and request dates.'
+const title = 'AI studio for universities: lectures, studio days and venture sprints | Frank Riemer'
+const description = 'Guest lectures, film and sound studio days, venture sprints and staff labs with Frank Riemer. Find your seat, see the fee and request dates.'
 const image = '/images/partnerships/universities/campus-studio.webp'
 
 export const metadata: Metadata = {

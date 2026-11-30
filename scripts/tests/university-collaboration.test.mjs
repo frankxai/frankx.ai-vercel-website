@@ -72,3 +72,19 @@ test('source-check replay removes the response record while retaining independen
   }
   assert.ok(evidence.every(record => teachingKit().includes(record.file)))
 })
+
+test('every seat routes to a real programme and intake role, and every guide link resolves', async () => {
+  const { seats, bench, standards, ladder } = await import('../../content/partnerships/university-routes.ts')
+  for (const seat of seats) {
+    assert.ok(universityProgrammes.some(item => item.id === seat.programme), seat.id)
+    assert.ok(audiences.some(item => item.id === seat.audience), seat.id)
+    assert.ok(seat.job && seat.run && seat.keep)
+  }
+  assert.equal(new Set(seats.map(seat => seat.programme)).size, seats.length)
+  for (const tool of bench) {
+    assert.ok(hasAppRoute(tool.guide) || fs.existsSync(`content${tool.guide}.mdx`), tool.guide)
+    if (tool.logo) assert.ok(fs.existsSync(`public${tool.logo}`), tool.logo)
+  }
+  for (const item of standards) assert.equal(new URL(item.href).protocol, 'https:')
+  assert.equal(ladder.length, 3)
+})
