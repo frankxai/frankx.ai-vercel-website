@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1097,
+    "total": 1100,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 448,
+      "section": 450,
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 288,
+      "blog": 290,
       "research": 23,
-      "guide": 47,
+      "guide": 48,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -1468,8 +1468,8 @@
     },
     {
       "href": "/blog/best-ai-affiliate-programs-2026",
-      "title": "The Best AI and MCP Affiliate Programs in 2026 (Ranked by What Actually Pays)",
-      "description": "A ranked, economics-first guide to AI and MCP affiliate programs in 2026 — recurring vs one-time, the honest dead-ends, and the 3-network setup that replaces signing up to 30 sites.",
+      "title": "AI Affiliate Programs in 2026: Which Should You Join?",
+      "description": "Compare current AI affiliate terms from Apify, ElevenLabs, Higgsfield, CapCut, and Systeme.io, and calculate what a referral could actually earn.",
       "tags": [
         "affiliate marketing",
         "ai tools",
@@ -1720,8 +1720,8 @@
     },
     {
       "href": "/blog/best-elevenlabs-alternatives-2026",
-      "title": "Best ElevenLabs Alternatives 2026: The Cheapest AI Voice That Still Sounds Human",
-      "description": "ElevenLabs is still the quality benchmark — but you don't always need it. Verified June 2026 pricing for Fish Audio, Cartesia, Hume, Kokoro, and more, ranked by price-per-character.",
+      "title": "ElevenLabs Alternatives: Find the Right AI Voice in 2026",
+      "description": "Compare Fish Audio, Cartesia, Hume, Kokoro, and ElevenLabs by production job, then test them with one script and measure the cost of usable audio.",
       "tags": [
         "AI Voice",
         "Text to Speech",
@@ -2343,6 +2343,19 @@
         "intelligence-dispatches",
         "ai-systems",
         "production"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/founder-ai-stack-mobile-to-production",
+      "title": "My founder AI stack: how I assign work and check the result",
+      "description": "How I combine ChatGPT Work, Claude, Gemini, Grok, and OpenCode, with repository examples, honest model attribution, and a method for judging useful output.",
+      "tags": [
+        "AI workflows",
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Engineering"
       ],
       "type": "blog"
     },
@@ -3936,6 +3949,17 @@
       "type": "blog"
     },
     {
+      "href": "/blog/startup-ai-api-credits-2026",
+      "title": "Every AI credit program that actually pays for inference",
+      "description": "Which startup programs actually cover frontier and open-weight model inference, which quietly exclude it, and where GLM-5.3 is cheapest in November 2026.",
+      "tags": [
+        "ai-strategy",
+        "model-routing",
+        "ai-credits"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/subagent-swarm-orchestration-fsm-2026",
       "title": "Subagent Swarms & FSMs: Defeating State Divergence in Multi-Agent AI",
       "description": "Why unbounded multi-agent chat loops fail and how Finite State Machine (FSM) supervisors, typed handoff schemas, and deterministic state graphs create resilient enterprise swarms.",
@@ -5364,19 +5388,6 @@
       "type": "section"
     },
     {
-      "href": "/design-lab/founder-ai-stack",
-      "title": "Founder AI Stack",
-      "tags": [
-        "design",
-        "lab",
-        "founder",
-        "ai",
-        "stack"
-      ],
-      "type": "section",
-      "sitemap": false
-    },
-    {
       "href": "/design-lab/frontend-design",
       "title": "Frontend Design",
       "tags": [
@@ -5440,6 +5451,18 @@
         "newsletter"
       ],
       "type": "section"
+    },
+    {
+      "href": "/design-lab/orbital-glass",
+      "title": "Orbital Glass",
+      "tags": [
+        "design",
+        "lab",
+        "orbital",
+        "glass"
+      ],
+      "type": "section",
+      "sitemap": false
     },
     {
       "href": "/design-lab/strategy",
@@ -6154,6 +6177,17 @@
         "agentic-engineering",
         "creative-operations",
         "founder-systems"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/choosing-ai-development-partner",
+      "title": "How to choose an AI development partner",
+      "description": "Compare AI implementation teams, check delivery evidence and write a paid pilot with clear acceptance criteria.",
+      "tags": [
+        "AI Architecture",
+        "AI Procurement",
+        "Partner Selection"
       ],
       "type": "guide"
     },
