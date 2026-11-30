@@ -6,8 +6,6 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
-  ArrowRight,
-  ArrowUpRight,
   BookOpenText,
   Boxes,
   Brain,
@@ -20,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { ArrowRight, ArrowUpRight } from '@/components/home/HomeIcons'
 import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
@@ -181,42 +180,42 @@ const accentClasses: Record<PalaceRoom['accent'], { icon: string; line: string; 
   emerald: {
     icon: 'border-emerald-300/25 bg-emerald-300/[0.08] text-emerald-200',
     line: 'stroke-emerald-300',
-    active: 'border-emerald-300/40 bg-emerald-300/[0.07]',
+    active: 'lg:border-emerald-300/40 lg:bg-emerald-300/[0.07]',
   },
   cyan: {
     icon: 'border-cyan-300/25 bg-cyan-300/[0.08] text-cyan-200',
     line: 'stroke-cyan-300',
-    active: 'border-cyan-300/40 bg-cyan-300/[0.07]',
+    active: 'lg:border-cyan-300/40 lg:bg-cyan-300/[0.07]',
   },
   sky: {
     icon: 'border-sky-300/25 bg-sky-300/[0.08] text-sky-200',
     line: 'stroke-sky-300',
-    active: 'border-sky-300/40 bg-sky-300/[0.07]',
+    active: 'lg:border-sky-300/40 lg:bg-sky-300/[0.07]',
   },
   violet: {
     icon: 'border-violet-300/25 bg-violet-300/[0.08] text-violet-200',
     line: 'stroke-violet-300',
-    active: 'border-violet-300/40 bg-violet-300/[0.07]',
+    active: 'lg:border-violet-300/40 lg:bg-violet-300/[0.07]',
   },
   amber: {
     icon: 'border-amber-300/25 bg-amber-300/[0.08] text-amber-200',
     line: 'stroke-amber-300',
-    active: 'border-amber-300/40 bg-amber-300/[0.07]',
+    active: 'lg:border-amber-300/40 lg:bg-amber-300/[0.07]',
   },
   rose: {
     icon: 'border-rose-300/25 bg-rose-300/[0.08] text-rose-200',
     line: 'stroke-rose-300',
-    active: 'border-rose-300/40 bg-rose-300/[0.07]',
+    active: 'lg:border-rose-300/40 lg:bg-rose-300/[0.07]',
   },
   lime: {
     icon: 'border-lime-300/25 bg-lime-300/[0.08] text-lime-200',
     line: 'stroke-lime-300',
-    active: 'border-lime-300/40 bg-lime-300/[0.07]',
+    active: 'lg:border-lime-300/40 lg:bg-lime-300/[0.07]',
   },
   orange: {
     icon: 'border-orange-300/25 bg-orange-300/[0.08] text-orange-200',
     line: 'stroke-orange-300',
-    active: 'border-orange-300/40 bg-orange-300/[0.07]',
+    active: 'lg:border-orange-300/40 lg:bg-orange-300/[0.07]',
   },
 }
 
@@ -255,10 +254,10 @@ function RoomCard({
       className={cn(
         'group relative flex h-full min-h-[176px] flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0b0f12]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.24)] transition-[border-color,background-color,opacity,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#07090b]',
         'hover:-translate-y-1 hover:border-white/20 hover:bg-[#10161a]',
-        room.position,
         room.center && 'border-emerald-300/30 bg-[linear-gradient(145deg,rgba(16,185,129,0.13),rgba(8,15,18,0.98)_58%)]',
         isActive && accent.active,
-        isQuiet && 'opacity-50',
+        // Dimming is a desktop atlas cue; the mobile timeline never dimmed.
+        isQuiet && 'lg:opacity-50',
       )}
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,transparent_25%,rgba(255,255,255,0.025),transparent_72%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
@@ -406,9 +405,12 @@ export function MindPalaceAtlas() {
           </div>
         </div>
 
-        <div className="relative mt-14 hidden min-h-[650px] lg:block" aria-label="Connected FrankX ventures and systems">
+        {/* Each room renders once. Below lg it is a timeline list; at lg the same
+            nodes become the 3x3 grid over the corridor SVG. Rendering both
+            layouts doubled the room markup in the server HTML. */}
+        <div className="relative mt-12 lg:mt-14 lg:min-h-[650px]" aria-label="Connected FrankX ventures and systems">
           <svg
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
             viewBox="0 0 900 650"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -438,20 +440,13 @@ export function MindPalaceAtlas() {
             })}
           </svg>
 
-          <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-7">
-            {palaceRooms.map((room) => (
-              <RoomCard key={room.id} room={room} activeRoom={activeRoom} onActivate={setActiveRoom} />
-            ))}
-          </div>
-        </div>
+          <div className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-emerald-200/50 via-cyan-200/25 to-amber-200/20 lg:hidden" aria-hidden="true" />
 
-        <div className="relative mt-12 lg:hidden">
-          <div className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-emerald-200/50 via-cyan-200/25 to-amber-200/20" aria-hidden="true" />
-          <div className="space-y-4">
+          <div className="space-y-4 lg:absolute lg:inset-0 lg:grid lg:grid-cols-3 lg:grid-rows-3 lg:gap-7 lg:space-y-0">
             {palaceRooms.map((room) => (
-              <div key={room.id} className="relative pl-10">
-                <span className="absolute left-[17px] top-7 h-2 w-2 -translate-x-1/2 rounded-full border border-[#07090b] bg-emerald-200 shadow-[0_0_16px_rgba(110,231,183,0.55)]" aria-hidden="true" />
-                <RoomCard room={room} activeRoom={null} onActivate={() => undefined} />
+              <div key={room.id} className={cn('relative pl-10 lg:pl-0', room.position)}>
+                <span className="absolute left-[17px] top-7 h-2 w-2 -translate-x-1/2 rounded-full border border-[#07090b] bg-emerald-200 shadow-[0_0_16px_rgba(110,231,183,0.55)] lg:hidden" aria-hidden="true" />
+                <RoomCard room={room} activeRoom={activeRoom} onActivate={setActiveRoom} />
               </div>
             ))}
           </div>

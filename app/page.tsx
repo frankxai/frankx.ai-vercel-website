@@ -3,7 +3,7 @@ import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import { bookReviews } from '@/data/book-reviews'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
-import { getAllBlogPosts } from '@/lib/blog'
+import { getAllBlogPostSummaries } from '@/lib/blog'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { socialLinks } from '@/lib/social-links'
 
@@ -133,7 +133,7 @@ const homepageFAQs = [
 ]
 
 export default function Page() {
-  const latestPosts = getAllBlogPosts()
+  const latestPosts = getAllBlogPostSummaries()
     .slice(0, 6)
     .map((post) => ({
       slug: post.slug,

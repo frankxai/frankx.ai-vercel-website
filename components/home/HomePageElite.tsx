@@ -10,7 +10,7 @@ import Image, { type StaticImageData } from 'next/image'
 import architectureArtwork from '@/public/images/home/ai-architecture-atelier-v2.webp'
 import musicArtwork from '@/public/images/home/music-lab-studio-v2.webp'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowRight, ChevronDown, Pause, Play, Sparkles } from 'lucide-react'
+import { ChevronDown, Pause, Play, Sparkles } from 'lucide-react'
 
 import { trackEvent } from '@/lib/analytics'
 import { EmailSignup } from '@/components/email-signup'
@@ -21,6 +21,7 @@ import { FounderStory } from '@/components/home/FounderStory'
 import { MindPalaceAtlas } from '@/components/home/MindPalaceAtlas'
 import { SignalRouteSelector } from '@/components/home/SignalRouteSelector'
 import { FeaturedTrackPlayer } from '@/components/home/FeaturedTrackPlayer'
+import { ArrowRight, HomeIconSprite } from '@/components/home/HomeIcons'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
 
 // ============================================================================
@@ -1554,6 +1555,7 @@ export default function HomePageElite({
 }: HomePageEliteProps) {
   return (
     <main className="relative min-h-screen text-white overflow-x-hidden">
+      <HomeIconSprite />
       <AuroraBackground />
 
       <div className="relative z-10 overflow-x-hidden">

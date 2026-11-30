@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import {
-  ArrowRight,
   Bot,
   Building2,
   GitBranch,
@@ -12,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { ArrowRight } from '@/components/home/HomeIcons'
 import { GlowCard, type GlowColor } from '@/components/ui/glow-card'
 import { trackEvent } from '@/lib/analytics'
 import { FRANKX_VOICE } from '@/lib/voice/frankx-voice'
