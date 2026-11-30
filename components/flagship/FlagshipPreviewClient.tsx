@@ -650,7 +650,7 @@ export default function FlagshipPreviewClient({
             </p>
             <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Build intelligent systems.{' '}
-              <span className="font-serif italic font-medium bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+              <span className="font-serif italic font-medium text-[#e6d3a3]">
                 Keep the human craft.
               </span>
             </h1>
@@ -1030,7 +1030,7 @@ export default function FlagshipPreviewClient({
                 Editorial Reading Room · Human Stories First
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121214] md:text-4xl">
-                Five Pillars Where Character Meets Substance.
+                Five pillars of the publication, each with its own crew lead.
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1243,7 +1243,7 @@ export default function FlagshipPreviewClient({
               An 845-track studio practice shaped by violin, piano, and rhythm.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/75 md:text-base">
-              Music is primary work here, not background filler. Explore released Suno tracks,
+              Music sits at the center of the practice. Explore released Suno tracks,
               interactive Music Lab instruments, the Music School curriculum, and the free Vibe OS
               creative-state guide.
             </p>
