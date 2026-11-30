@@ -341,6 +341,26 @@ export function SwarmTopologyExplorer() {
           role="tablist"
           aria-label="Production architecture topologies"
           className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          onKeyDown={(event) => {
+            const navKeys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']
+            if (!navKeys.includes(event.key)) return
+            event.preventDefault()
+            const tabs = Array.from(
+              event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+            )
+            if (tabs.length === 0) return
+            const current = tabs.indexOf(document.activeElement as HTMLButtonElement)
+            let next = current < 0 ? 0 : current
+            if (event.key === 'Home') next = 0
+            else if (event.key === 'End') next = tabs.length - 1
+            else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length
+            else next = (current - 1 + tabs.length) % tabs.length
+            const target = tabs[next]
+            if (target) {
+              target.focus()
+              target.click()
+            }
+          }}
         >
           {TOPOLOGIES.map((item) => {
             const selected = item.id === topology.id
@@ -349,7 +369,10 @@ export function SwarmTopologyExplorer() {
                 key={item.id}
                 type="button"
                 role="tab"
+                id={`topo-tab-${item.id}`}
+                aria-controls={`topo-panel-${item.id}`}
                 aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => {
                   setTopologyId(item.id)
                   setCopied(false)
@@ -371,7 +394,12 @@ export function SwarmTopologyExplorer() {
         </div>
 
         {/* Visual diagram + Inspector panel */}
-        <div className="rounded-2xl border border-white/10 bg-[#0d1117] p-5 sm:p-6">
+        <div
+          role="tabpanel"
+          id={`topo-panel-${topology.id}`}
+          aria-labelledby={`topo-tab-${topology.id}`}
+          className="rounded-2xl border border-white/10 bg-[#0d1117] p-5 sm:p-6"
+        >
           <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-lg font-semibold text-white">{topology.name}</h3>
