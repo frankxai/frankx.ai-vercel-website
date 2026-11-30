@@ -45,7 +45,7 @@ export default function VibeOSDocsPage() {
 
         {/* Quick Start */}
         <div className="mb-12 rounded-2xl border border-white/10 bg-white/5 p-8">
-          <h2 className="mb-4 text-2xl font-bold text-white">Quick Start</h2>
+          <h2 id="quick-start" className="mb-4 scroll-mt-24 text-2xl font-bold text-white">Quick start</h2>
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-sm font-bold text-cyan-300">
@@ -96,7 +96,7 @@ export default function VibeOSDocsPage() {
 
         {/* Core Concepts */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-bold text-white">Core Concepts</h2>
+          <h2 id="core-concepts" className="mb-6 scroll-mt-24 text-2xl font-bold text-white">Core concepts</h2>
           <div className="space-y-6">
             <div className="rounded-xl border border-white/10 bg-white/5 p-6">
               <h3 className="mb-2 text-lg font-semibold text-white">Creative States</h3>
@@ -122,7 +122,7 @@ export default function VibeOSDocsPage() {
             <div className="rounded-xl border border-white/10 bg-white/5 p-6">
               <h3 className="mb-2 text-lg font-semibold text-white">Pattern Recognition</h3>
               <p className="text-white/70">
-                After 1-2 weeks of tracking, review your data to identify patterns. Most creators find they have 2-4 hours of peak creative energy per day.
+                After a week of check-ins, compare the time and task for your highest-energy sessions. Reserve one similar window next week and see whether the pattern holds.
               </p>
             </div>
           </div>

@@ -170,3 +170,64 @@ test('a non-homepage asset is still not a homepage companion', async (t) => {
   assert.match(result.stderr, /bundled with unrelated executable surfaces/i)
   assert.match(result.stderr, /public\/images\/blog\/unrelated-post-hero\.webp/)
 })
+
+// #1340: the mobile hero CTA clearance lives in a stylesheet loaded once from
+// app/layout.tsx, and the Markdown mirror of the homepage is a lib module
+// behind /api/homepage-markdown. Neither can move into components/home/ for
+// the linter's convenience, and both must change with the copy they serve.
+test('homepage clearance css and markdown mirror ship with the homepage', async (t) => {
+  const cwd = await createRepository({
+    'app/page.tsx': 'export default function Page() { return <HomePageElite /> }\n',
+    'components/home/HomePageElite.tsx': 'export default function HomePageElite() { return null }\n',
+    'app/qa-overlay-clearance.css': "a[href='/ai-architecture'] { max-width: 100% }\n",
+    'lib/homepage-markdown.ts': 'export const homepageMarkdown = () => "# FrankX"\n',
+    'scripts/tests/homepage-mind-palace-contract.test.mjs':
+      "const entrypoint = 'app/page.tsx'\nconst homepage = 'components/home/HomePageElite.tsx'\n",
+  })
+  t.after(() => rm(cwd, { recursive: true, force: true }))
+
+  await writeFile(
+    path.join(cwd, 'components/home/HomePageElite.tsx'),
+    'export default function HomePageElite() { return <a href="#featured-track" /> }\n',
+  )
+  await writeFile(
+    path.join(cwd, 'app/qa-overlay-clearance.css'),
+    "a[href='#featured-track'] { max-width: calc(100% - 4.75rem) }\n",
+  )
+  await writeFile(
+    path.join(cwd, 'lib/homepage-markdown.ts'),
+    'export const homepageMarkdown = () => "# FrankX\\n\\nBuild a world you can hear."\n',
+  )
+  git(cwd, 'add', '.')
+  git(cwd, 'commit', '-m', 'move homepage copy and its clearance rule together')
+
+  const result = runGuard(cwd, 'Introduce Frank through his music, books and imagined worlds')
+  assert.equal(result.status, 0, result.stderr)
+  assert.doesNotMatch(result.stderr, /bundled with unrelated executable surfaces/i)
+})
+
+// Negative control: the companion list is a list of homepage files, not a
+// general exemption for lib/. A lib module with no homepage name still trips.
+test('an unrelated lib module is still not a homepage companion', async (t) => {
+  const cwd = await createRepository({
+    'app/page.tsx': 'export default function Page() { return <HomePageElite /> }\n',
+    'components/home/HomePageElite.tsx': 'export default function HomePageElite() { return null }\n',
+    'lib/analytics.ts': 'export const track = () => {}\n',
+    'scripts/tests/homepage-mind-palace-contract.test.mjs':
+      "const entrypoint = 'app/page.tsx'\nconst homepage = 'components/home/HomePageElite.tsx'\n",
+  })
+  t.after(() => rm(cwd, { recursive: true, force: true }))
+
+  await writeFile(
+    path.join(cwd, 'components/home/HomePageElite.tsx'),
+    'export default function HomePageElite() { return <div /> }\n',
+  )
+  await writeFile(path.join(cwd, 'lib/analytics.ts'), 'export const track = () => undefined\n')
+  git(cwd, 'add', '.')
+  git(cwd, 'commit', '-m', 'mix homepage and analytics work')
+
+  const result = runGuard(cwd, 'Introduce Frank through his music, books and imagined worlds')
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /bundled with unrelated executable surfaces/i)
+  assert.match(result.stderr, /lib\/analytics\.ts/)
+})

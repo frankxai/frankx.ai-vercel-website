@@ -61,11 +61,6 @@ export async function GET() {
     <description>60-second high-signal Shorts on AI, peak performance, and the craft of building — curated by AI Architect Frank Riemer with editorial commentary.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <image>
-      <url>${SITE_URL}/logo.png</url>
-      <title>FrankX AI Shorts</title>
-      <link>${SITE_URL}/watch/shorts</link>
-    </image>
     <atom:link href="${SITE_URL}/watch/shorts/feed.xml" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:ecd5868037b4d1f1",
+    "media_type": "image",
+    "sha256": "ecd5868037b4d1f1eb8d45af9da46d9fe4a73f0d9a40e5c2a0d0875cc2566bec",
+    "local_path": "C:\\Users\\frank\\starlight\\repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\headers\\startup-ai-api-credits-2026-hero.webp",
+    "relative_path": "repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\headers\\startup-ai-api-credits-2026-hero.webp"
+  },
+  "generation": {
+    "provider": "local repo script (frankx.ai-vercel-website)",
+    "model": "generate-hero-art.mjs local deterministic script (sharp)",
+    "prompt": "scripts/visuals/generate-hero-art.mjs startup-ai-api-credits-2026 --theme tech - deterministic generative SVG (aurora gradients, intelligence threads, orbital rings, constellations), textless, PNG via sharp, webp q82",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "brand": "frankx"
+    },
+    "output_paths": [
+      "C:\\Users\\frank\\starlight\\repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\headers\\startup-ai-api-credits-2026-hero.webp"
+    ],
+    "created_at": "2026-11-29T18:30:10.713Z"
+  },
+  "agent": {
+    "coding_agent": "opencode-orchestrator (session: AI credits article research + publish, 2026-11-29)",
+    "repo": "starlight",
+    "session_ref": null,
+    "summary": "Visual asset generated for brand [frankx] via opencode-orchestrator (session: AI credits article research + publish, 2026-11-29)"
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "generated",
+    "notes": "Awaiting maker != checker review"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}

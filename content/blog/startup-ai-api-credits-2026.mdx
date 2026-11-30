@@ -1,0 +1,133 @@
+---
+title: "Every AI credit program that actually pays for inference"
+description: "Which startup programs actually cover frontier and open-weight model inference, which quietly exclude it, and where GLM-5.3 is cheapest in November 2026."
+date: "2026-11-30"
+lastUpdated: "2026-11-30"
+author: "FrankX"
+category: "Intelligence Dispatches"
+tags: ["ai-strategy", "model-routing", "ai-credits"]
+image: "/images/blog/editorial/headers/startup-ai-api-credits-2026-hero.webp"
+featured: false
+readingGoal: "You will end with a ranked shortlist of credit programs whose credits genuinely pay for LLM inference, the exclusion clauses that void most headline numbers, and the cheapest verified route to GLM-5.3 today."
+tldr: "Most startup credit programs do not pay for what you actually want: token inference on frontier or open-weight models. AWS Activate covers third-party models on Bedrock up to $200k; Google covers Gemini only; Microsoft covers Azure-sold models only. The publicly applyable exceptions are Together AI ($15k-$50k, inference in scope), Alibaba's AI Catalyst (2B Model Studio tokens plus $120k), and Scaleway (up to €36k, hosting GLM-5.3)."
+keywords: ["ai api credits", "startup credits inference", "glm-5.3 pricing", "aws activate bedrock", "nebius for startups", "together ai accelerator"]
+faqSource: "body"
+architectNote:
+  recommendation: "Split the budget by model class. Route judgment and frontier work through first-party APIs paid by hyperscaler credits (Bedrock for Claude, Vertex or AI Studio for Gemini), then burn one application-oriented grant, Together AI first, on open-weight inference where the credit unit is the token itself. For GLM-5.3 at scale, buy at z.ai list or the Cloudflare/Together convenience tier, and treat sub-$0.10 aggregator floors as spot pricing, never as a COGS line."
+  coePillar: "Model routing and economics"
+  personas:
+    - persona: "Bootstrap founder"
+      pick: "z.ai free GLM Flash models plus OpenRouter's 50 free requests a day, then AWS Activate Founders ($1k-$5k, no VC needed) for Bedrock access."
+    - persona: "Funded startup"
+      pick: "AWS Activate Portfolio for Bedrock, Together AI Build tier for open-weight serverless, and a Scaleway account if EU residency matters for the routing story."
+    - persona: "AI architect"
+      pick: "Alibaba AI Catalyst for the largest token pool on the list, plus Cloudflare Workers AI on a paid plan for edge inference; skip credits as the reason to pick a vendor."
+---
+
+Most startup credit programs do not pay for the thing you actually want: calling model APIs. The headline says "up to $350,000 in AI credits" and the terms say compute, or training, or a specific vendor's own models only. I spent this week reading the exclusion lists on every program that matters, because my own agent stack bills GLM-5.3 through Cloudflare's Workers AI neuron meter, and I wanted to know where free credits genuinely offset token spend before recommending a single program.
+
+What follows is the verified state of play in November 2026: who pays, what the credits actually cover, and where the open-weight models you actually route to (GLM-5.3, DeepSeek, Qwen, Kimi) are cheapest once the credits run out.
+
+## Why most AI credits never reach inference
+
+Three failure modes repeat across every program I checked:
+
+1. **The credit is compute, not tokens.** GPU-hour grants (OVHcloud, Oracle's trial, most NVIDIA partner offers) pay for VMs. You still pay list price for hosted model APIs, or you self-host and pay in engineering time.
+2. **Third-party models are carved out.** Google's startup credits cover Gemini and Gemma; Claude on Vertex is billed separately. Microsoft covers models Azure sells directly; Anthropic and other marketplace models are excluded.
+3. **The program quietly died.** Oracle for Startups retired. IBM has no program. Cohere's startup page 404s since February. GitHub Models shut down entirely on 30 July 2026.
+
+![Comparison of maximum credit amounts across the major AI startup programs, from Alibaba AI Catalyst and Microsoft up to Google, Cloudflare and AWS.](/images/blog/editorial/figures/startup-ai-api-credits-2026-credit-ceilings.webp)
+
+## Which big-cloud programs actually cover frontier inference?
+
+### AWS Activate: the one that got better
+
+AWS is the exception to the third-party carve-out. [Activate credits](https://aws.amazon.com/startups/credits/) are now explicitly redeemable for third-party foundation models on Amazon Bedrock, which means Claude, Llama, Mistral and other marketplace foundation models bill inference against your grant. The tiers: Activate Founders gives $1,000 (up to $5,000 for select bootstrapped teams), no VC needed. Activate Portfolio goes to $200,000, but requires an Activate Provider (a VC or accelerator in AWS's network) and caps at Series A. Above that sits an invite-only AI tier where "thousands into the millions" is the official language. AWS China regions are excluded.
+
+If you have a provider introduction, this is the strongest general-purpose grant on the list. If you don't, Founders plus a Bedrock payment method still beats every aggregator's free tier within a week of real usage.
+
+### Google for Startups: $350k that buys one vendor
+
+[Google for Startups](https://cloud.google.com/startup) is the biggest number with the narrowest scope. The AI-first Scale tier reaches $350,000, paid as a 100% credit match in year one (up to $250k) and 20% in year two (up to another $100k). The coverage rule is explicit: credits cover Google's own models, Gemini and Gemma. Third-party models on Vertex AI, including Claude, are billed separately. The gate most repeat applicants trip on: any team that has already received more than $5,000 in GCP credits does not qualify for Scale at all.
+
+Gemini API pricing outside the credits is its own story, and the free tier shrank this year: of the Gemini 4 family, [only Hydrogen remains free](https://aistudio.google.com/docs/pricing); Carbon, Argon and Neon are paid-only, as I covered in [my guide to the cheapest frontier model access](/blog/cheapest-frontier-model-access-2026).
+
+### Microsoft for Startups: a ladder you climb with spend
+
+Microsoft replaced Founders Hub with a [milestone ladder](https://www.microsoft.com/en-us/startups) tied to real Azure usage: $1,000 on signup with an investor referral code, $5,000 after business verification, $25,000 once you run five Azure workloads for 60 days, $50,000 at seven workloads, and $150,000 at ten workloads sustained for 60 days alongside roughly $3,000 per month in Azure spend. Credits cover models Azure sells directly, including Azure OpenAI. Anthropic and other third-party models are excluded, along with Marketplace and support plans. The top rung effectively rebates spend you were already making.
+
+### Cloudflare: read the December date
+
+[Cloudflare's startup program](https://www.cloudflare.com/startups/) pays $10,000 (bootstrapped, under $1M raised), $100,000 (under $5M, via partner) or $350,000 ($5M+, via partner), and covers Workers, Durable Objects, R2 and the rest of the platform. Workers AI is already outside credit coverage for startups joining the program now; existing members keep a capped allowance ($2.5k to $50k by tier) that ends on 1 December 2026. The free 10,000 neurons per day still exists, but every GLM-5.x and frontier-class model on Workers AI requires a paid billing method, and 10k neurons buys about $0.11 of GLM-5.3 per day. My stack pays that meter, which is how I learned the exclusion list is the part worth reading.
+
+## What do the AI-native providers offer?
+
+**[Together AI](https://www.together.ai/startup-accelerator)** runs the best-documented program in this space: a public application, tiered by funding stage. Up to $5M raised gets you up to $15,000 in platform credits, $5M-$10M up to $30,000, above $10M up to $50,000. The credits explicitly cover serverless inference, dedicated endpoints and fine-tuning; only reserved GPU clusters are excluded. If your product routes open-weight models, this is the first application to file.
+
+**[Nebius](https://nebius.com/startups)** is the program people ask me about, and the honest answer has two parts. Yes, Nebius for Startups exists, and its credits are officially scoped to "training, inference and agentic workloads," wider in reach than raw GPU hours. But there is no public application: eligibility requires $5M or more raised from an approved Nebius venture partner, and no published page states the credit amount as of 29 November 2026. Their inference product, now rebranded [Token Factory](https://nebius.com/services/token-factory) (it hosts GLM-5.3, DeepSeek, Kimi and Qwen), also documents a separate balance from the AI Cloud side, with its own promo-code mechanism, so before you plan around a grant, get the partner to confirm in writing that startup credits bill against Token Factory serverless tokens. There is no free tier otherwise, just a console playground.
+
+**[Scaleway](https://www.scaleway.com/en/startup-program/)** is the European option with real coverage: €1,000 for founders, €1,500 per month for six months (€9,000) at early stage, €3,000 per month for a year (€36,000) at growth, for companies under five years old with fewer than 50 staff — and the small print matters: you cannot already be a Scaleway client, Early Stage requires €500 per month of consumption, Growth requires €1,500, and moving from Early to Growth is not allowed. Their Generative APIs bill per token and host GLM-5.3, DeepSeek V4.1 Flash and gpt-oss-120b in Paris. If EU data residency is part of your pitch, this is the only program on the list that combines credits with a European GLM endpoint.
+
+**[OVHcloud](https://startup.ovhcloud.com/en/startups/)** gives €10,000 (startups) up to €100,000 (scaleups), and its [credit-eligibility list](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/available-products) explicitly includes [AI Endpoints](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/), its token-billed serverless model API, so this grant can pay hosted inference calls as well as GPU instances. **[Modal](https://modal.com/pricing)** gives $30 per month in free compute credits on the Starter plan, with separate startup grants worth asking about. **[Groq](https://console.groq.com/docs/billing-faqs)** keeps a genuine free tier with gpt-oss models, but Llama moved behind enterprise sales and there is no GLM or DeepSeek on the platform. **[Cerebras](https://www.cerebras.ai/pricing)** dropped its free tier entirely: $5 in trial credits that expire in 30 days.
+
+## What can you get from Chinese clouds without a Chinese entity?
+
+More than you might expect, and less than the marketing suggests.
+
+**[Z.ai](https://docs.z.ai/guides/overview/pricing)** (Zhipu's international platform, the makers of GLM) is the cleanest answer: GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash are permanently free, no Chinese ID, email signup, Stripe or PayPal billing. GLM-5.3 lists at $1.40 per million input tokens and $4.40 output; GLM-5.3-Flash at $0.15/$0.50. The $18/month GLM Coding Plan is good value but contractually restricted to coding tools, so don't buy it as an API substitute. On the China-only side, bigmodel.cn still grants 5 million tokens for real-name verification, and the free Flash models are uncapped, but both need a Chinese ID or business license.
+
+**[Alibaba](https://www.alibabacloud.com/startup)** runs the single largest offer in this research: the AI Catalyst Program awards up to 2 billion Model Studio tokens plus up to $120,000 in general cloud credits to international AI startups under ten years old, with a written proposal and a short review. One caveat I verified the hard way: the older free quota on Bailian ([1 million tokens per model, 90 days](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)) had its GLM, DeepSeek and Kimi lines withdrawn across October and November 2026, so the remaining free quota is Qwen-only. The China-only 创业者计划 pays ¥3,500 to ¥1,000,000 against a Chinese entity.
+
+**[Tencent](https://cloud.tencent.com/document/product/1729/97731)** grants 1 million Hunyuan tokens (shared across nine models, valid a year) behind Chinese real-name verification. **[Volcano Engine](https://docs.volcengine.com/docs/ark/model-pricing)** resells GLM-5.3-Flash at ¥0.8/¥2.8 and Doubao models cheaply, but the China platform needs a Chinese entity, and international access goes through BytePlus ModelArk, a separate account. **[SiliconFlow](https://www.siliconflow.cn/pricing)** keeps a shelf of permanently free GLM, Hunyuan and BAAI models; signup is by email or SMS, and free-model access carries identity-verification requirements on some accounts, so treat it as the backup on-ramp behind z.ai. **[DeepSeek's](https://api-docs.deepseek.com/quick_start/pricing)** own API has no free tier and no program, but at $0.15/$0.60 per million tokens off-peak for the V4.1 flash model, it barely needs one. **Baidu** hands out a ¥20 voucher and little else.
+
+## Where is GLM-5.3 actually cheapest?
+
+Because GLM-5.3 is open-weight, the same model sells across more than fifty endpoints with a 30x spread on input price and a 4.7x spread on output. List price is $1.40/$4.40 per million tokens on z.ai, Together, Fireworks, Nebius and Cloudflare alike. The verified floor on [OpenRouter](https://openrouter.ai/z-ai/glm-5.3) this month: Wafer at $0.0699 input / $1.40 output, DeepInfra at $0.45/$2.00, SiliconFlow at $0.70/$1.90, and Fireworks Spot at $0.70/$2.20 with throughput that can drop to zero. Amazon Bedrock charges $1.68/$5.28, and the most expensive endpoints reach $2.10/$6.60.
+
+![GLM-5.3 output price per million tokens across endpoints, from the $1.40 floor to the $6.60 ceiling against the $4.40 list price most providers charge.](/images/blog/editorial/figures/startup-ai-api-credits-2026-glm-price-spread.webp)
+
+For the flash tier, the spread is wider: GLM-5.3-Flash floors at $0.036/$0.08 (Relace) against the $0.15/$0.50 everyone lists. Do not anchor steady-state costs to those floors: sub-$0.10 endpoints are small aggregators whose pricing can vanish, so keep a fallback route. [The model routing guide](/blog/ai-model-routing-guide) covers the pattern.
+
+## Which programs died in 2026?
+
+The graveyard, verified this month, so you don't spend an afternoon on dead links:
+
+- **Oracle for Startups**: page retired, redirects to the generic cloud site. [$300 trial credit for 30 days](https://www.oracle.com/cloud/free/) remains.
+- **IBM for Startups**: 404, replaced by a generic partner program with no published credits.
+- **Cohere for Startups**: no live page since February 2026.
+- **GitHub Models**: the whole product, playground and API, [retired 30 July 2026](https://docs.github.com/en/github-models).
+- **Mistral's free API tier**: the [free plan](https://mistral.ai/pricing) now covers the chat UI only; API keys require billing activation.
+- **Alibaba Bailian's free GLM, DeepSeek and Kimi quotas**: withdrawn October to November 2026.
+- **Cloudflare Workers AI in startup credits**: outside coverage for new startups; existing members' capped allowance ends 1 December 2026.
+
+## How do you actually combine these?
+
+For routing context, [the model routing guide](/blog/ai-model-routing-guide) and [the LLM gateway architecture piece](/blog/llm-gateway-architecture-guide) cover the mechanics. The short version: credits should never pick your vendor, they should pick your *first* vendor, the one that absorbs your early experimentation while volume is low. Route judgment work to whichever first-party frontier API your credits cover (Bedrock if AWS, Gemini if Google, Azure OpenAI if Microsoft), burn the Together grant on open-weight serverless while it lasts, and land your steady-state traffic on the cheapest stable endpoint for your residency and latency needs: z.ai or Cloudflare for GLM at list, Scaleway in the EU, DeepSeek direct for its own models.
+
+The one rule that survives every program change: get the exclusion list before the number. The number is marketing. The exclusion list is the offer.
+
+## FAQ
+
+### Do AWS Activate credits really cover Claude and other third-party models on Bedrock?
+
+Yes. AWS's own FAQ carves third-party foundation models on Bedrock out of the general Marketplace exclusion, making them credit-eligible. Activate Founders starts at $1,000 and Portfolio reaches $200,000 through an Activate Provider.
+
+### Does Nebius have a startup program, and can you apply?
+
+It exists and credits are scoped to "training, inference and agentic workloads," but there is no public application. Eligibility requires $5M or more raised from an approved Nebius venture partner, and no official page publishes the credit amount as of 29 November 2026.
+
+### Which Chinese AI credits can a non-Chinese founder actually get?
+
+Z.ai's free GLM Flash models (email signup, Stripe billing), SiliconFlow's free model shelf, Alibaba's AI Catalyst Program (up to 2B tokens plus $120k, application and proposal), and Bailian's 1M-token-per-model free quota (Qwen models only, since the October withdrawals) in the Singapore region. The big mainland grants, Zhipu's 5M tokens, Tencent Hunyuan, Volcano's Doubao bundles, need Chinese real-name verification.
+
+### Is GLM-5.3 free anywhere?
+
+No. GLM-5.3 and GLM-5.3-Flash are paid everywhere ($0.15/$0.50 per million tokens is list for the flash tier). The permanently free GLM models are the 4.x Flash line: GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash on z.ai, uncapped.
+
+### What is the cheapest way to run frontier-class inference with no funding and no VC?
+
+Stack the free tiers: z.ai's free Flash models for general work, [OpenRouter's free-model allowance](https://openrouter.ai/docs/faq) (50 requests a day, 1,000 after a $10 top-up), [Groq's free tier](https://console.groq.com/docs/billing-faqs) for gpt-oss, and [Google AI Studio's](https://aistudio.google.com/docs/pricing) free Gemini 4 Hydrogen. Then file AWS Activate Founders, which needs no investor, for Bedrock access. That combination covers a real prototype at $0.
+
+### Do Google startup credits cover Claude on Vertex AI?
+
+No. Google's program credits cover Gemini and Gemma only. Third-party models on Vertex AI, Claude included, are billed separately and are explicitly excluded from the credits. The $350k AI-first figure is a Gemini budget.

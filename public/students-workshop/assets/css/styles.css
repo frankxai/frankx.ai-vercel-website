@@ -4,6 +4,8 @@
   --text:#e7ecff;
   --muted:#aab3d8;
   --brand:#6aa8ff;
+  --primary-fill:linear-gradient(180deg, color-mix(in oklab, var(--brand) 35%, var(--brand-2)), var(--brand));
+  --primary-ink:#0f1220;
   --brand-2:#8fe3cf;
   --accent:#ffd166;
   --danger:#ff6b6b;
@@ -20,6 +22,8 @@
   --text:#0c1533;
   --muted:#445075;
   --brand:#1e5eff;
+  --primary-fill:var(--brand);
+  --primary-ink:#fff;
   --brand-2:#0abf9b;
   --accent:#c77d00;
   --danger:#c62828;
@@ -46,6 +50,7 @@ body{
 }
 a{color:var(--link); text-decoration:none}
 a:hover{text-decoration:underline}
+p a:not(.btn), li a:not(.btn){text-decoration:underline; text-underline-offset:.15em}
 img{max-width:100%; height:auto}
 .container{width:min(1100px, 92%); margin:0 auto;}
 
@@ -147,8 +152,8 @@ input:focus, textarea:focus, select:focus, button:focus, a:focus{
   background: color-mix(in oklab, var(--card), transparent 30%); color:var(--text); cursor:pointer; box-shadow: var(--shadow);
 }
 .btn.primary{
-  background: linear-gradient(180deg, color-mix(in oklab, var(--brand) 35%, var(--brand-2)), var(--brand));
-  border:0; color:#fff; font-weight:700;
+  background:var(--primary-fill);
+  border:0; color:var(--primary-ink); font-weight:700;
 }
 .btn.warn{background: none; border-color: color-mix(in oklab, var(--danger), var(--border) 60%); color: var(--danger)}
 .btn.ghost{background: none}
@@ -180,6 +185,14 @@ input:focus, textarea:focus, select:focus, button:focus, a:focus{
   display:flex; gap:.5rem; flex-direction: column;
 }
 .sticky-tools .btn{backdrop-filter: blur(8px)}
+/* Dock only when the page has a side gutter wide enough for all three actions. */
+@media (max-width: 1399px){
+  .sticky-tools{
+    position:static; flex-direction:row; flex-wrap:wrap; justify-content:center;
+    width:92%; margin:1.5rem auto;
+  }
+}
+
 
 /* Footer */
 footer{

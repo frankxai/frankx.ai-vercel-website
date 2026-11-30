@@ -20,6 +20,7 @@ import { askQuestions } from '@/data/ask-questions'
 import { publishedSignals } from '@/lib/dream100'
 import { agenticRoles } from '@/lib/agentic-roles'
 import { booksRegistry } from '@/app/books/lib/books-registry'
+import { featuredPrompts } from '@/lib/prompt-hub/featured'
 
 const BASE_URL = siteConfig.url
 
@@ -176,6 +177,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/peak-performance', priority: 0.85, changeFrequency: 'monthly' as const },
     { url: '/products', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/prompt-library', priority: 0.9, changeFrequency: 'weekly' as const },
+    { url: '/prompts', priority: 0.7, changeFrequency: 'monthly' as const },
+    ...featuredPrompts.map(({ id }) => ({ url: `/prompt-library/${id}`, priority: 0.75, changeFrequency: 'monthly' as const })),
     { url: '/alchemy', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/resources', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },

@@ -33,9 +33,9 @@
     <path d="M190 100 H290" stroke="rgba(241,245,249,0.6)" stroke-width="2" marker-end="url(#arrow)"/>
     <path d="M430 100 H530" stroke="rgba(241,245,249,0.6)" stroke-width="2" marker-end="url(#arrow)"/>
     <path d="M670 100 H770" stroke="rgba(241,245,249,0.6)" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="140" y="160" font-size="16">Data ingestion & research</text>
+    <text x="140" y="160" font-size="16">Data ingestion &amp; research</text>
     <text x="360" y="160" font-size="16">Multi-model orchestration</text>
-    <text x="604" y="160" font-size="16">Automation & co-creation</text>
+    <text x="604" y="160" font-size="16">Automation &amp; co-creation</text>
     <text x="836" y="160" font-size="16">Human + automated QA</text>
   </g>
   <defs>

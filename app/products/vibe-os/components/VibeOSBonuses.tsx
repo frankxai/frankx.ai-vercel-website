@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Gift, Palette, Headphones, TrendingUp } from 'lucide-react'
+import { Palette, Headphones, TrendingUp } from 'lucide-react'
 import type { ProductBonus } from '@/types/products'
 
 interface VibeOSBonusesProps {
@@ -28,12 +28,8 @@ export default function VibeOSBonuses({ bonuses }: VibeOSBonusesProps) {
           transition={{ duration: 0.5 }}
           className="mb-12 text-center"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-500/10 px-5 py-2 text-xs font-medium uppercase tracking-[0.2em] text-amber-200">
-            <Gift className="h-4 w-4" />
-            Bonuses
-          </div>
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            Included With Your Purchase
+            Weekly review and energy planning
           </h2>
         </motion.div>
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="692" viewBox="0 0 600 692" role="img" aria-labelledby="title description">
+  <title id="title">The Embodied Creator OS daily protocol</title>
+  <desc id="description">Eight steps in order. Sleep score. Read last night’s recovery. Nervous system check. Name your current state. Training state. Check strength, mobility and conditioning. Creative mode. Match the work to your available energy. Music protocol. Choose music for the state the work needs. Deep work block. Protect time for the work. Reflection. What changed? What worked? Memory update. Keep what worked. Retire what didn’t.</desc>
+  <style>
+    text { font-family: Inter, system-ui, sans-serif; }
+    .title { font-family: Poppins, Inter, system-ui, sans-serif; font-weight: 650; fill: #f8fafc; }
+    .stage { font-weight: 650; fill: #f8fafc; }
+    .note { fill: #cbd5e1; }
+    .index { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .index { fill: #fcd34d; }
+  </style>
+  <rect width="600" height="692" fill="#0a0a0b"/>
+  <text class="title" x="30" y="56" font-size="40">Embodied Creator OS</text>
+  <text class="note" x="32" y="91" font-size="24">Daily protocol</text>
+  <path d="M32 115H568" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M74 146V643" stroke="#a17a43" fill="none" stroke-width="2"/>
+  <g transform="translate(0 151)">
+    <text class="index" x="30" y="4" font-size="21">01</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Sleep score</text>
+    <text class="note" x="96" y="32" font-size="22">Read last night’s recovery.</text>
+  </g>
+  <g transform="translate(0 222)">
+    <text class="index" x="30" y="4" font-size="21">02</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Nervous system check</text>
+    <text class="note" x="96" y="32" font-size="22">Name your current state.</text>
+  </g>
+  <g transform="translate(0 293)">
+    <text class="index" x="30" y="4" font-size="21">03</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Training state</text>
+    <text class="note" x="96" y="32" font-size="22">Check strength, mobility and conditioning.</text>
+  </g>
+  <g transform="translate(0 364)">
+    <text class="index" x="30" y="4" font-size="21">04</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Creative mode</text>
+    <text class="note" x="96" y="32" font-size="22">Match the work to your available energy.</text>
+  </g>
+  <g transform="translate(0 435)">
+    <text class="index" x="30" y="4" font-size="21">05</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Music protocol</text>
+    <text class="note" x="96" y="32" font-size="22">Choose music for the state the work needs.</text>
+  </g>
+  <g transform="translate(0 506)">
+    <text class="index" x="30" y="4" font-size="21">06</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Deep work block</text>
+    <text class="note" x="96" y="32" font-size="22">Protect time for the work.</text>
+  </g>
+  <g transform="translate(0 577)">
+    <text class="index" x="30" y="4" font-size="21">07</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Reflection</text>
+    <text class="note" x="96" y="32" font-size="22">What changed? What worked?</text>
+  </g>
+  <g transform="translate(0 648)">
+    <text class="index" x="30" y="4" font-size="21">08</text>
+    <circle cx="74" cy="-5" r="5" fill="#fcd34d" stroke="#0a0a0b" stroke-width="2"/>
+    <text class="stage" x="96" y="4" font-size="30">Memory update</text>
+    <text class="note" x="96" y="32" font-size="22">Keep what worked. Retire what didn’t.</text>
+  </g>
+</svg>

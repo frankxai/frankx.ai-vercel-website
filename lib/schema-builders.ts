@@ -213,7 +213,6 @@ export function buildVideoObjectSchema(data: {
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.organization.name,
-      logo: { '@type': 'ImageObject', url: SITE_CONFIG.organization.logo },
     },
     ...(data.transcript && { transcript: data.transcript }),
     ...(data.keywords && { keywords: data.keywords.join(', ') }),

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:64b2e309a832975f",
+    "media_type": "image",
+    "sha256": "64b2e309a832975f90dc4a719d14e6737f28c3504f54f829258430d2709c54d7",
+    "local_path": "C:\\Users\\frank\\starlight\\repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\figures\\startup-ai-api-credits-2026-credit-ceilings.webp",
+    "relative_path": "repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\figures\\startup-ai-api-credits-2026-credit-ceilings.webp"
+  },
+  "generation": {
+    "provider": "local (frankx.ai-vercel-website)",
+    "model": "hand-authored SVG by opencode-orchestrator, rasterized via sharp 0.35.5",
+    "prompt": "Hand-authored editorial data-viz SVG (1600x900, dark #0a0a0b, emerald/cyan FrankX accents): maximum headline credit by program, 8 bars, emerald = credits can pay LLM inference tokens, cyan = compute or one vendor only; qualifiers verbatim from research; rendered 3200x1800 webp via sharp density 144",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "brand": "frankx"
+    },
+    "output_paths": [
+      "C:\\Users\\frank\\starlight\\repos\\frankx.ai-vercel-website\\public\\images\\blog\\editorial\\figures\\startup-ai-api-credits-2026-credit-ceilings.webp"
+    ],
+    "created_at": "2026-11-29T18:46:13.199Z"
+  },
+  "agent": {
+    "coding_agent": "opencode-orchestrator (session: AI credits article research + publish, 2026-11-29); visual inspection pending - runtime cannot view images",
+    "repo": "starlight",
+    "session_ref": null,
+    "summary": "Visual asset generated for brand [frankx] via opencode-orchestrator (session: AI credits article research + publish, 2026-11-29); visual inspection pending - runtime cannot view images"
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "generated",
+    "notes": "Awaiting maker != checker review"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}
