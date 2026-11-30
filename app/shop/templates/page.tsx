@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
   ArrowLeft,
@@ -192,7 +192,6 @@ function TemplateCard({
   index: number
   isPremium: boolean
 }) {
-  const shouldReduceMotion = useReducedMotion()
   const color = categoryColors[template.category] || 'cyan'
 
   const card = (
@@ -291,7 +290,6 @@ export default function ShopTemplatesPage() {
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
   const [viewMode, setViewMode] = useState<'grid' | 'tiers'>('tiers')
-  const shouldReduceMotion = useReducedMotion()
 
   const filtered = useMemo(() => {
     return templates.filter((t) => {
