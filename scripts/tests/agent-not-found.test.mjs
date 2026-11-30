@@ -25,6 +25,14 @@ test('docs keeps its own markdown negotiation', () => {
   assert.equal(routeOwnsMarkdown('/'), false)
 })
 
+test('agents.md keeps its own markdown route', () => {
+  // An Accept: text/markdown request for /agents.md must reach the route
+  // handler, never be rewritten to /api/md (which 404s on non-blog paths).
+  assert.equal(routeOwnsMarkdown('/agents.md'), true)
+  assert.equal(routeOwnsMarkdown('/agents-md'), false)
+  assert.equal(routeOwnsMarkdown('/agents.md.txt'), false)
+})
+
 test('markdown is chosen only when it is explicitly acceptable', () => {
   assert.equal(wantsMarkdownNotFound(null), false)
   assert.equal(wantsMarkdownNotFound('*/*'), false)
