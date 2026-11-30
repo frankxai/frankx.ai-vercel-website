@@ -23,6 +23,7 @@ import {
   Building,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
+import { SwarmTopologyExplorer } from '@/components/ai-architecture/SwarmTopologyExplorer'
 
 const Hero3D = dynamic(() => import('@/components/ai-architecture/Hero3D').then(m => m.Hero3D), {
   ssr: false,
@@ -208,7 +209,7 @@ export default function AIArchitectAcademyPage() {
 
           <div className="relative mx-auto max-w-6xl px-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="mb-6 flex items-center gap-3"
@@ -222,7 +223,7 @@ export default function AIArchitectAcademyPage() {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-6 max-w-4xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
@@ -234,7 +235,7 @@ export default function AIArchitectAcademyPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl"
@@ -282,7 +283,7 @@ export default function AIArchitectAcademyPage() {
 
             {/* Tech badges */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mb-8 flex flex-wrap gap-3"
@@ -299,7 +300,7 @@ export default function AIArchitectAcademyPage() {
 
             {/* Cloud providers */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35 }}
               className="mb-10 flex flex-wrap items-center gap-2"
@@ -317,7 +318,7 @@ export default function AIArchitectAcademyPage() {
 
             {/* CTA buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-wrap gap-4"
@@ -360,7 +361,7 @@ export default function AIArchitectAcademyPage() {
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -375,11 +376,14 @@ export default function AIArchitectAcademyPage() {
           </div>
         </section>
 
+        {/* Interactive System Map */}
+        <SwarmTopologyExplorer />
+
         {/* Patterns Section */}
         <section className="py-20">
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-12 text-center"
@@ -403,7 +407,7 @@ export default function AIArchitectAcademyPage() {
                 return (
                   <motion.div
                     key={pattern.title}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -430,7 +434,7 @@ export default function AIArchitectAcademyPage() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               className="mt-10 text-center"
@@ -452,7 +456,7 @@ export default function AIArchitectAcademyPage() {
         <section className="py-20 border-t border-white/5">
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-12"
@@ -476,7 +480,7 @@ export default function AIArchitectAcademyPage() {
                 return (
                   <motion.div
                     key={path.title}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -495,7 +499,7 @@ export default function AIArchitectAcademyPage() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               className="mt-10 text-center"
@@ -518,7 +522,7 @@ export default function AIArchitectAcademyPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -562,7 +566,7 @@ export default function AIArchitectAcademyPage() {
 
               {/* Code preview mockup */}
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
@@ -608,7 +612,7 @@ export default function AIArchitectAcademyPage() {
         <section className="py-20">
           <div className="mx-auto max-w-4xl px-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/80 to-slate-900/40 p-10 text-center backdrop-blur-xl"
@@ -655,7 +659,7 @@ export default function AIArchitectAcademyPage() {
         <section className="py-16 border-t border-white/5">
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 text-center"
