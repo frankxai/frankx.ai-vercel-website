@@ -100,7 +100,7 @@ const navigation = {
       },
       { name: 'Blueprints', href: '/gencreator/blueprints', icon: Map, description: '12 actionable frameworks',
       },
-      { name: 'Prompt Library', href: '/prompt-library', icon: Sparkles, description: '130+ curated prompts',
+      { name: 'Prompt Library', href: '/prompt-library', icon: Sparkles, description: 'Curated AI prompts',
       },
       { name: 'Creation Chronicles', href: '/creation-chronicles', icon: Scroll, description: 'Behind the build',
       },
