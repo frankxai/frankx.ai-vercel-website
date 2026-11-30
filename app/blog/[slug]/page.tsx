@@ -269,7 +269,7 @@ export default async function BlogPostPage({
               <HeroImage
                 src={post.image}
                 title={post.title}
-                subtitle={post.image ? post.imageCaption : post.description}
+                subtitle={post.imageCaption || post.description}
                 alt={post.coverAlt || post.title}
                 thumbnailHook={post.thumbnailHook}
                 category={post.category}
