@@ -373,3 +373,22 @@ details[open] > summary .plus { transform: rotate(45deg); }
 .ledger a { display: inline-flex; align-items: center; gap: 8px; }
 .initiatives li[data-agreed='true'] dt { color: #2f6a45; }
 .tech .note { margin: 0 0 clamp(24px, 3vw, 40px); }
+
+.initiatives li { grid-template-columns: clamp(56px, 7vw, 116px) minmax(0, 1fr) minmax(0, .9fr); align-items: center; }
+.initiatives dl { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hair); max-width: 54ch; }
+.initiatives figure { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.initiatives figure img { object-fit: cover; transition: transform .45s ease; }
+.initiatives li:hover figure img { transform: scale(1.03); }
+.band { position: relative; isolation: isolate; display: grid; align-content: end; min-height: min(86svh, 820px); padding: clamp(40px, 7vw, 104px) clamp(22px, 6vw, 104px); overflow: hidden; }
+.band > img { object-fit: cover; z-index: -2; }
+.band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,10,11,.9) 0%, rgba(10,10,11,.25) 55%, rgba(10,10,11,.1) 100%); }
+.page .band h2 { margin: 0; max-width: 14ch; color: var(--ink); font: 400 clamp(46px, 8vw, 128px)/.96 var(--font-serif-editorial), Georgia, serif; letter-spacing: -.04em; }
+.page .band h2 em { display: block; font-style: italic; color: var(--champagne); }
+.band p { margin: 22px 0 0; color: rgba(244,239,228,.7); font-size: 13px; }
+@media (max-width: 900px) {
+  .initiatives li { grid-template-columns: 44px minmax(0, 1fr); }
+  .initiatives figure { grid-column: 1 / -1; grid-row: 1; }
+  .initiatives dl { grid-column: auto; }
+  .band { min-height: 68svh; }
+}
+@media (max-width: 900px) { .initiatives li { align-items: start; } }

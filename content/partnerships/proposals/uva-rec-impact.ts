@@ -195,31 +195,41 @@ export const amsterdam = {
 } as const
 
 export const introduction = {
-  title: ['I build with AI every day.', 'I’d like to study it properly.'],
+  title: ['I teach, build and run', 'applied AI.'],
   paragraphs: [
-    'I’m Frank Riemer. I spent almost five years at Oracle, the last stretch as an AI Architect in the EMEA AI Center of Excellence, working out with teams what an AI system has to connect to before it’s any use. In 2026 I left to build my own companies with the same tools.',
-    'A few questions follow me around. How capable are these systems really, and who checks? What can one founder or a ten-person firm build now that used to need a department? What happens to learning and to creative work when a capable assistant is always in the room?',
-    'I also make music and build fictional worlds with these tools, which is where I find out fastest what they get wrong. The fellowship gives me a place to work on all of this next to people who know far more than I do about the parts I don’t.',
+    'I’m Frank Riemer, founder of Starlight Intelligence, an applied AI lab in Amsterdam. Before that I spent almost five years at Oracle and finished as an AI Architect in the EMEA AI Center of Excellence.',
+    'I’ve taught students at MCI, run workshops for NLdigital NextGen, and built in hackathons where the demo had to work by the end of the evening. I plan every session so the room leaves with something it made.',
+    'To the University of Amsterdam I bring teaching students can use the same week, hands-on help for founders and small firms, and a serious research conversation about where these systems are heading.',
   ],
   image: '/images/portraits/frank-presenting-oracle-2025.jpg',
   alt: 'Frank Riemer speaking with a microphone beside a projected slide',
   caption: 'Presenting in Amsterdam, 2025. From my time at Oracle; they have no part in this page.',
 } as const
 
+export const band = {
+  line: ['What will humanity', 'create next?'],
+  image: '/images/partnerships/universities/academia/09-human-flourishing-campus.webp',
+  alt: 'An imagined campus of gardens, water and glass at golden hour, with people walking between the buildings',
+  caption: 'Concept images on this page show imagined places, not UvA buildings.',
+} as const
+
 export const initiatives = [
   { id: 'education', name: 'AI Education & Creative Intelligence', agreed: false,
-    text: 'Sessions where students and staff make something with current tools (a short film, a song, a working prototype) and then take apart how it was made and where the tool was wrong.',
+    image: '/images/partnerships/universities/academia/03-generative-studio.webp', alt: 'An imagined studio where people work at large screens showing film, sound and 3D scenes',
+    text: 'Students and staff make a short film, a song or a working prototype in one session, then take apart how it was made and where the tool got it wrong.',
     first: 'An AI and Ikigai workshop: students map what they care about and are good at, then learn to give an AI system the context it needs to help. I ran an earlier version for NLdigital NextGen in May 2026.' },
   { id: 'sme', name: 'AI-Native Entrepreneurship & SME Innovation', agreed: true,
-    text: 'Practical help for founders and small firms: which task to hand to an AI system first, how to check its work, and what it costs to keep running.',
+    image: '/images/partnerships/universities/academia/04-venture-foundry.webp', alt: 'An imagined workshop floor where small teams build products around shared tables',
+    text: 'Founders and small firms leave knowing which task to hand to an AI system first, how to check its work and what it costs to run.',
     first: 'The SME workshop on 8 December. My part in that one session is agreed; the wider initiative is still a proposal.' },
   { id: 'superintelligence', name: 'Humanity in the Age of Superintelligence', agreed: false,
+    image: '/images/partnerships/universities/academia/06-giant-minds-campus.webp', alt: 'An imagined campus at dusk with monumental sculptures between the buildings',
     text: 'Some of the people building these systems say superintelligence is close. Alexandr Wang at Meta wrote in November 2026 that it “is arriving”. Others in the field expect progress to slow. I don’t know who is right. That makes it a good question for a university: what would count as evidence, and what should we do differently under each answer?',
     first: 'One seminar or reading group, led by an academic.' },
 ] as const
 
 export const horizon = {
-  note: 'These are my own targets. Nobody at the university has signed up to them.',
+  note: 'My plan for the fellowship. Each step needs a partner at the university to say yes.',
   ninety: [
     'Help run the SME workshop on 8 December and write up what the participants actually asked.',
     'Give one guest lecture, or run one studio session, inside an existing course.',
