@@ -22,14 +22,14 @@ export const universityProgrammes = [
     host: 'Share the audience mix, stage format, recording plans and the question the event should answer.',
   },
   {
-    id: 'studio', name: 'Generative film and sound studio', format: 'Studio day · 6 hours', fee: 'From €4,500',
+    id: 'studio', name: 'Generative film and sound studio', format: 'Studio day · 6 hours', fee: 'Quoted per programme',
     buyer: 'Media, design or arts department, or an industry sponsor', audience: 'Up to 24 students in teams of four',
     session: 'Each team makes a 60-second film from a one-page brief: script, storyboard, voice, score and edit. Halfway through, teams swap projects and finish another team’s cut from its notes.',
     output: 'A finished film per team and a credits sheet naming every tool, source and licence.',
     host: 'Provide a room with screens and sound, a brief from your course, and laptops or lab machines.',
   },
   {
-    id: 'venture', name: 'Venture sprint: idea to first customer test', format: 'Two-day sprint', fee: 'From €6,500',
+    id: 'venture', name: 'Venture sprint: idea to first customer test', format: 'Two-day sprint', fee: 'Quoted per programme',
     buyer: 'Entrepreneurship centre, incubator or sponsor', audience: 'Up to eight founder teams',
     session: 'Day one: each team turns an idea into a product page, a price and a working demo. Day two: they show it to five real people and record what happened.',
     output: 'A live page, a priced offer and a written test result per team, including the tests that failed.',

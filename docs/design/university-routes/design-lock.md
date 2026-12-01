@@ -1,34 +1,33 @@
-# University routes: design lock
+# University experience: design lock
 
-30 November 2026. Scope: `/partnerships/universities` (public) and the shared chapter copy that also renders on the unlisted `/partnerships/proposal/uva-rec-impact`.
+1 December 2026, revision 2. Scope: `/partnerships/universities` (public) and `/partnerships/proposal/uva-rec-impact` (unlisted).
 
-## Problem
+## Brief
 
-Frank's words: the language on both pages reads wrong, the page should use partner logos, existing guides and generative work, and it should route the people who can buy. The page as shipped spoke to one reader, a lecturer, about one exercise.
+Frank's "Operation Academia" brief: reposition away from an AI workshop provider, open on "What will your university create next?", present five signature experiences, a technology ecosystem, an open library, founder authority and buyer journeys, and give the Amsterdam fellowship page its own identity. Headlines and supporting copy marked in the brief are used verbatim.
 
 ## Baseline
 
-Captured from a local build of `main` at 2628cf4 (the production domain is not reachable from the build container): `screens/before-universities-1440.webp`, `screens/before-universities-390.webp`, `screens/before-uva-1440-fold.webp`.
+`screens/before-*.jpg`, captured from a local build of `main` at 2628cf4 (the production domain is not reachable from the build container).
 
-## Three directions
+## Direction
 
-1. Copy pass inside the existing layout. Cheapest; leaves the page with one reader and no route for an incubator, a media department or a staff-training owner.
-2. Seat chooser on the existing campus edition. Keeps the Mini Frank studio art, palette and type; adds a chooser that maps seven buyers to a programme, a fee and the intake form, plus a workbench of tools with guides and a table of published guidance. **Selected.**
-3. Cinematic rebuild with a film hero and generated set pieces. Needs new reviewed media that does not exist yet; held for a later change.
+Frank set the direction in the brief, so no three-way comparison was run for revision 2: obsidian, warm ivory, champagne, glass and titanium; full-bleed cinematic stills; editorial serif headlines; asymmetric rows. Revision 1 (seat chooser on the Mini Frank campus edition) is superseded and its hero, workbench and chooser components are removed.
 
-Direction 2 won because it changes who the page can sell to without new media or a second visual language.
+## Departures from the site contract, made on Frank's instruction
+
+- Palette is page-scoped champagne on obsidian with ivory bands, in place of the site's emerald spectrum.
+- Headline lines and supporting copy animate on load. `taste.md` says type does not animate.
+- Mini Frank no longer leads either page.
 
 ## What is locked
 
-- Palette, type and art stay those of `campus-edition.module.css`. New rules live in `campus-routes.module.css` and read the same custom properties.
-- Tool marks are the local files under `public/images/logos`. Higgsfield has no local mark and renders as a letter tile.
-- Universities and bodies appear as linked names of documents they published. No institutional logos.
-- No affiliate links on this page. Tool rows link to guides on this site; the referral relationship is stated above the links.
-- Motion: colour and padding transitions on the chooser only, removed under `prefers-reduced-motion`.
+- Styles live in `components/partnerships/uva/academia.module.css`. No new dependency: GSAP, ScrollTrigger and `@gsap/react` were already installed.
+- Motion: hero reveal, hero parallax, section reveals and image wipes. All of it sits behind `prefers-reduced-motion: no-preference`; with reduced motion the page renders complete and still. Scroll is native. GSAP Flip is not used.
+- Fees on the page come only from `university-programmes.ts`. The two formats without an approved fee show "Quoted per programme".
+- Technology companies carry one of two labels: "In daily use" or "Referral partner". Referral links exist only for Higgsfield, ElevenLabs and Apify, the three active programmes in `data/affiliate/programs.json`.
+- Universities and labs appear as linked names of their own courses and publications. No institutional logos.
 
 ## Open
 
-- Fees for the two new formats (studio day from €4,500, venture sprint from €6,500) are proposed by the implementer and need Frank's confirmation before merge.
-- German and Australian guidance rows are not included; their primary sources were not verified in this change.
-- No film or audio embed yet. The studio day needs one reviewed example made with the listed tools.
-- Screens at 1440, 768 and 375 for the new sections; full-page before and after at 1440 and 390. Not captured: keyboard walk-through recording, Lighthouse.
+See the pull request for outstanding decisions, unverified claims and checks not run.

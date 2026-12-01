@@ -3,14 +3,14 @@ import CollaborationExperience from '@/components/partnerships/uva/Collaboration
 import { agentContracts } from '@/content/partnerships/proposals/uva-rec-impact'
 import { contractMarkdown } from '@/content/partnerships/proposals/uva-contract-snapshots'
 
-const title = 'University AI lectures, studio days and venture sprints | Frank Riemer'
-const description = 'Guest lectures, film and sound studio days, venture sprints and staff labs with Frank Riemer. Find your seat, see the fee and request dates.'
-const image = '/images/partnerships/universities/campus-studio.webp'
+const title = 'What will your university create next? | FrankX × Starlight Intelligence'
+const description = 'Five signature experiences that put frontier AI in the hands of students, researchers and staff: a generative studio, a venture foundry, an intelligence lab and more. Explore, then bring one to your campus.'
+const image = '/images/partnerships/universities/academia/university-of-tomorrow.webp'
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: '/partnerships/universities' },
-  openGraph: { title, description, url: '/partnerships/universities', images: [{ url: image, alt: 'Mini Frank and students in an Amsterdam teaching studio' }] },
+  openGraph: { title, description, url: '/partnerships/universities', images: [{ url: image, alt: 'An imagined university hall under a suspended ring of glass' }] },
   twitter: { card: 'summary_large_image', title, description, images: [image] },
 }
 

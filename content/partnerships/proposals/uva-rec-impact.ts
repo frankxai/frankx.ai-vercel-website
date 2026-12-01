@@ -1,9 +1,9 @@
 // An unlisted discussion draft, deliberately absent from the public partner registry.
 export const proposal = {
-  title: 'What becomes possible when we build together?',
+  title: 'Exploring the next frontier of intelligence in Amsterdam.',
   subtitle: 'Students, researchers and founders in one room, building with the tools I use to run my own companies. Two sessions to start, three challenges ready, and every working file open to inspection.',
   date: '17 November 2026',
-  status: 'Independent discussion draft',
+  status: 'Fellowship working page',
   evidence: {
     status: 'reviewed' as const,
     reportUrl: null as string | null,
@@ -168,4 +168,43 @@ export const pilotSteps = [
   { period: 'Before', title: 'Choose the question', text: 'One university contact and Frank select a useful task, agree the participants, data, ownership and a compute ceiling.' },
   { period: 'Week 1', title: 'Build & inspect', text: 'A proposed 90-minute workshop for two to four small teams. Build from an existing example and record what fails.' },
   { period: 'Week 2', title: 'Test & hand over', text: 'A proposed 60-minute review. Another team follows the instructions, checks the result and identifies what needs work.' },
+] as const
+
+// The Amsterdam page. `confirmed` holds only what a signed document supports;
+// everything in `proposed`, `studio` and `openings` is an idea awaiting a named owner.
+export const amsterdam = {
+  eyebrow: 'Frank Riemer × REC Impact Fellowship',
+  title: ['Exploring the next frontier', 'of intelligence in Amsterdam.'],
+  copy: 'Through the REC Impact Fellowship, I want to explore how frontier AI, creative technology and entrepreneurship can contribute to meaningful research, extraordinary student experiences and new possibilities for the university community.',
+  image: '/images/partnerships/universities/academia/amsterdam.webp',
+  alt: 'An imagined Amsterdam canal at blue hour with a glass and brick academic building, its windows lit',
+  caption: 'Concept visualisation. Not a photograph of the Roeterseiland campus.',
+  notice: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
+  confirmed: [
+    'I hold an Impact Fellowship at REC Impact, University of Amsterdam, under a signed agreement.',
+    'The fellowship is personal. It is not a partnership between the university and FrankX or Starlight Intelligence.',
+  ],
+  proposed: [
+    'Every session, challenge and programme on this page.',
+    'Any research collaboration: each needs an academic lead, a protocol and, where people take part, ethics review.',
+    'Any funding, sponsorship, facility or room, including the studio concept below.',
+    'Any commercial engagement. Those are contracted separately and never assumed from the fellowship.',
+  ],
+} as const
+
+export const studioStrands = [
+  { id: 'create', name: 'Generative creation and student experiences', text: 'Evenings where students make a short film, a song or a small digital world, and show it.', first: 'One open studio night with AISO or a course that wants it.' },
+  { id: 'venture', name: 'AI-native venture building', text: 'Founders take an idea to a product page, a price and five customer conversations.', first: 'A two-day sprint with one Founder Space cohort.' },
+  { id: 'research', name: 'Applied intelligence research', text: 'The three study designs below, run with an academic lead who owns the method.', first: 'One protocol reviewed by a researcher before any data is collected.' },
+  { id: 'collaboration', name: 'Human–AI collaboration', text: 'When should an assistant stop and ask? Seeded failures, shared rubrics and what people can still do unaided.', first: 'The six-minute source-check case, taught in one seminar.' },
+  { id: 'education', name: 'Professional and institutional education', text: 'Practical sessions for staff, lecturers and the SMEs around the campus.', first: 'One session through an existing SME or staff programme.' },
+  { id: 'sponsored', name: 'Technology-sponsored innovation programmes', text: 'Challenges where a technology company brings credits, mentors and a real brief.', first: 'One sponsor conversation, with terms the university writes.' },
+] as const
+
+export const openings = [
+  { who: 'Academics and course leads', ask: 'A guest lecture or a course challenge', need: 'A syllabus, a date and one decision your students should be able to defend.' },
+  { who: 'Researchers', ask: 'A study or a reproduction', need: 'A question, a named lead and a view on consent and data.' },
+  { who: 'Students and societies', ask: 'A build night or a data challenge', need: 'A room, a host and public or synthetic data.' },
+  { who: 'REC Impact community', ask: 'A campus event or clinic', need: 'A theme the community already cares about.' },
+  { who: 'Partners and funders', ask: 'A funded project or sponsored programme', need: 'A brief, a budget holder and terms agreed with the university.' },
 ] as const
