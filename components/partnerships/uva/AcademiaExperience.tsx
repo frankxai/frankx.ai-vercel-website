@@ -147,6 +147,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
     <section id="proposition" className={`${s.section} ${s.manifesto}`} aria-labelledby="proposition-title">
       <header className={s.head} data-reveal><Kicker>{manifesto.kicker}</Kicker><h2 id="proposition-title">{manifesto.title[0]} <em>{manifesto.title[1]}</em></h2></header>
+      <figure className={s.manifestoArt} data-wipe><Image src={manifesto.image} alt={manifesto.alt} fill sizes="100vw" /><figcaption>{manifesto.caption}</figcaption></figure>
       <div className={s.manifestoBody}>
         <div className={s.manifestoLead} data-reveal>{manifesto.lead.map(text => <p key={text}>{text}</p>)}</div>
         <ol className={s.principles}>{manifesto.principles.map((item, i) => <li key={item.name} data-reveal><span className={s.count}>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.text}</p></li>)}</ol>

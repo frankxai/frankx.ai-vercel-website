@@ -10,8 +10,8 @@ export const hero = {
   eyebrow: 'FrankX × Starlight Intelligence',
   title: ['What will your university', 'create next?'],
   copy: 'Bring frontier AI into the hands of the next generation of creators, researchers and entrepreneurs. Explore new possibilities, build extraordinary things and develop the capabilities that will shape tomorrow.',
-  image: img('university-of-tomorrow'),
-  alt: 'An imagined university hall: old stone arches under a suspended ring of glass, with students crossing the floor in afternoon light',
+  image: img('02-university-of-tomorrow'),
+  alt: 'A student looks up from an imagined university square at dusk, under blossom and a vast orbit of glass',
   caption: 'Concept visualisation. No real campus is shown.',
   // Set when the flagship film is cut. The hero shows a play control only when present.
   film: null as null | { src: string; poster: string; captions: string },
@@ -39,7 +39,7 @@ export const experiences: readonly Experience[] = [
   {
     id: 'generative-studio', name: 'The Generative Studio', line: 'From imagination to creation.',
     lead: 'Explore professional generative workflows across filmmaking, visual design, music, storytelling and digital experiences.',
-    image: img('generative-studio'), alt: 'Three students in an evening studio with a cinema camera, a synthesizer and a strip of film', preview: null,
+    image: img('03-generative-studio'), alt: 'A filmmaker on a studio floor looks up at a painted world of waterfalls and floating cities', preview: null,
     outcomes: [
       'A finished 60-second film per team: script, storyboard, voice, score and edit.',
       'A credits sheet that names every tool, source and licence, so the work can be shown in public.',
@@ -59,7 +59,7 @@ export const experiences: readonly Experience[] = [
   {
     id: 'venture-foundry', name: 'The Venture Foundry', line: 'From an idea to a company.',
     lead: 'Discover opportunities, build digital products, validate ideas and develop the capabilities of an AI-native entrepreneur.',
-    image: img('venture-foundry'), alt: 'A founding team around a long oak table with sketches, a prototype and a laptop', preview: null,
+    image: img('04-venture-foundry'), alt: 'Five founders talk across a table of sketches and laptops, with canal houses at sunset behind them', preview: null,
     outcomes: [
       'A live product page, a priced offer and a working demo for every team.',
       'Five real customer conversations per team, written up, including the tests that failed.',
@@ -97,7 +97,7 @@ export const experiences: readonly Experience[] = [
   {
     id: 'ai-native-institution', name: 'The AI-Native Institution', line: 'Reimagine what your institution can do.',
     lead: 'Help educators, researchers, leadership and professional teams develop practical AI capabilities and intelligent infrastructure.',
-    image: img('ai-native-institution'), alt: 'Faculty and staff in conversation around a stone table under a ring of light', preview: null,
+    image: img('05-university-courtyard'), alt: 'An imagined university courtyard at sunrise, with a glass pavilion and a great ringed sculpture over a reflecting pool', preview: null,
     outcomes: [
       'A tested workflow for one recurring job, with a written go, revise or stop decision.',
       'Lecturers who have rehearsed three labs and can teach them without me.',
@@ -116,7 +116,7 @@ export const experiences: readonly Experience[] = [
   {
     id: 'human-potential-lab', name: 'The Human Potential Lab', line: 'Become more capable, not merely more automated.',
     lead: 'Explore creativity, learning, purpose, personal intelligence, career development and human agency.',
-    image: img('human-potential-lab'), alt: 'A student writing in a notebook by an arched window at dawn', preview: null,
+    image: img('08-intelligence-atrium'), alt: 'A student looks up from her books in a garden atrium filled with luminous glass sculptures', preview: null,
     outcomes: [
       'A one-page brief for a project each student actually cares about.',
       'A personal working method: what the student does alone, and what they hand to an assistant.',
@@ -276,8 +276,8 @@ export const frontier = {
   attribution: 'Alexandr Wang, chief AI officer at Meta, in an article on X, 22 November 2026',
   source: 'https://x.com/alexandr_wang/article/2124636606959345776',
   interest: 'Meta builds and sells these systems, so it gains if the forecast is believed. I read it as a serious claim from an interested party, and as a question a university is well placed to examine.',
-  image: img('orbital-object'),
-  alt: 'Three interlocking rings of clear glass on a dark stone plinth',
+  image: img('07-superintelligence-research-campus'),
+  alt: 'An imagined research campus in a garden valley, with scientists at work behind curved glass',
   scenarios: [
     { name: 'It plateaus', text: 'Systems stay about as capable as today’s best. The work becomes adoption, because most organisations use a fraction of what already exists.', watch: 'Benchmark results flatten for a year while prices keep falling.' },
     { name: 'It continues', text: 'Each year’s systems finish longer and harder tasks with less supervision.', watch: 'How long a task an agent completes unaided, and how often a person has to repair it.' },
@@ -313,6 +313,9 @@ export const frontier = {
 // Nothing here says superintelligence exists or that Starlight has it.
 export const manifesto = {
   kicker: 'The age of superintelligence',
+  image: img('06-giant-minds-campus'),
+  alt: 'Two students look up at a campus of gardens, waterfalls and vast glass faces threaded with light',
+  caption: 'Concept visualisations throughout. No real campus or facility is shown.',
   title: ['Intelligence is becoming abundant.', 'What we make of it is still ours.'],
   lead: [
     'For most of history the scarce thing was someone who could think a problem through with you. That is changing quickly. The laboratories building these systems say something far larger is close.',
@@ -338,7 +341,7 @@ export const keynote = {
     { name: 'What is ours', text: 'Agency, craft and judgment. The skills that hold their value in every scenario, and how a university teaches them.' },
   ],
   programme: 'keynote' as const,
-  image: img('university-of-tomorrow'),
+  image: img('09-human-flourishing-campus'),
 } as const
 
 // How we work with an institution. Each line is a commitment already made on these pages.

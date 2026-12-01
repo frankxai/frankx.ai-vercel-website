@@ -20,7 +20,7 @@
 /* Hero */
 .hero { position: relative; isolation: isolate; min-height: min(100svh, 980px); display: grid; align-items: end; overflow: hidden; }
 .heroArt { position: absolute; inset: -6% 0 -6% 0; z-index: -2; will-change: transform; }
-.heroArt img { object-fit: cover; object-position: 68% 50%; }
+.heroArt img { object-fit: cover; object-position: 66% 38%; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.72) 34%, rgba(10,10,11,.12) 68%, rgba(10,10,11,.3) 100%), linear-gradient(0deg, var(--obsidian) 0%, rgba(10,10,11,.2) 34%, rgba(10,10,11,.35) 100%); }
 .heroInner { width: min(100% - 2 * clamp(22px, 6vw, 104px), 1360px); margin-inline: auto; padding-block: clamp(120px, 18vh, 200px) clamp(72px, 11vh, 132px); }
 .page .hero h1 { max-width: none; margin: 0;  font-size: clamp(44px, 6.7vw, 116px); }
@@ -204,7 +204,7 @@ details[open] > summary .plus { transform: rotate(45deg); }
 }
 @media (max-width: 640px) {
   .hero { min-height: 92svh; }
-  .heroArt img { object-position: 74% 50%; }
+  .heroArt img { object-position: 62% 40%; }
   .hero::before { background: linear-gradient(0deg, var(--obsidian) 4%, rgba(10,10,11,.86) 44%, rgba(10,10,11,.3) 100%); }
   .heroCaption { position: static; padding: 0 22px 18px; }
   .actions > * { width: 100%; justify-content: center; }
@@ -306,7 +306,7 @@ details[open] > summary .plus { transform: rotate(45deg); }
 /* Keynote */
 .keynote { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 13vw, 200px) clamp(22px, 6vw, 104px); }
 .keynoteArt { position: absolute; inset: 0; z-index: -2; }
-.keynoteArt img { object-fit: cover; object-position: 80% 30%; }
+.keynoteArt img { object-fit: cover; object-position: 50% 40%; }
 .keynote::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--obsidian) 0%, rgba(10,10,11,.78) 30%, rgba(10,10,11,.86) 70%, var(--obsidian) 100%); }
 .keynoteInner { max-width: 1360px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 110px); align-items: end; }
 .page .keynote h2 { font-size: clamp(42px, 6vw, 100px); }
@@ -344,3 +344,9 @@ details[open] > summary .plus { transform: rotate(45deg); }
 @media (max-width: 640px) {
   .principles, .charter ol, .family { grid-template-columns: 1fr; }
 }
+
+/* Proposition art */
+.manifestoArt { position: relative; margin: 0 0 clamp(40px, 6vw, 88px); aspect-ratio: 2 / 1; border-radius: 4px 160px 4px 4px; overflow: hidden; background: var(--coal); }
+.manifestoArt img { object-fit: cover; }
+.manifestoArt figcaption { position: absolute; right: 18px; bottom: 14px; padding: 6px 10px; border-radius: 100px; background: rgba(10,10,11,.62); color: rgba(244,239,228,.82); font: 500 10px/1.4 var(--font-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 640px) { .manifestoArt { aspect-ratio: 4 / 3; border-radius: 4px 64px 4px 4px; } .manifestoArt figcaption { left: 12px; right: 12px; text-align: center; border-radius: 8px; } }
