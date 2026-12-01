@@ -17,6 +17,8 @@ import {
   getLivePatternById,
   getLivePatternVariants,
   getLivePatterns,
+  getPatternFaq,
+  type PatternFaq,
 } from '@/lib/prompt-hub/fetch-library'
 import type { Lane, Pattern, PatternFrontmatter } from '@/lib/prompt-hub/types'
 
@@ -98,8 +100,9 @@ export default async function PromptDetailPage(props: {
     )
     .slice(0, 6)
 
-  const jsonLd = buildJsonLd(pattern)
   const fm = pattern.frontmatter
+  const faq = getPatternFaq(fm)
+  const jsonLd = buildJsonLd(pattern, faq)
 
   const frontmatterJson = JSON.stringify(fm, null, 2)
 
@@ -204,6 +207,25 @@ export default async function PromptDetailPage(props: {
           {tab === 'provenance' && <ProvenancePanel pattern={pattern} />}
           {tab === 'eval' && <EvalPanel pattern={pattern} />}
         </section>
+
+        {/* Per-pattern FAQ — visible source of the FAQPage structured data */}
+        {faq.length > 0 && (
+          <section aria-labelledby="pattern-faq" className="mb-16 border-t border-slate-800 pt-8">
+            <h2 id="pattern-faq" className="text-lg font-semibold tracking-tight text-white">
+              About this pattern
+            </h2>
+            <div className="mt-4 divide-y divide-slate-800">
+              {faq.map((item) => (
+                <details key={item.question} className="py-3 first:pt-0">
+                  <summary className="cursor-pointer text-sm font-semibold text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">
+                    {item.question}
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Siblings */}
         {(siblingsByLane.length > 0 || siblingsByCategory.length > 0) && (
@@ -402,7 +424,7 @@ function SiblingRow({ pattern }: { pattern: Pattern }) {
 // JSON-LD
 // ---------------------------------------------------------------------------
 
-function buildJsonLd(pattern: Pattern) {
+function buildJsonLd(pattern: Pattern, faq: PatternFaq[]) {
   const fm: PatternFrontmatter = pattern.frontmatter
   const url = `https://www.frankx.ai/prompt-library/${fm.id}`
   return {
@@ -447,6 +469,17 @@ function buildJsonLd(pattern: Pattern) {
           name: 'FrankX',
           url: 'https://www.frankx.ai',
         },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       },
     ],
   }

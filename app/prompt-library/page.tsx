@@ -113,7 +113,7 @@ export default async function PromptLibraryPage(props: {
   const pageStart = (page - 1) * PAGE_SIZE
   const pageItems = filtered.slice(pageStart, pageStart + PAGE_SIZE)
 
-  const jsonLd = buildJsonLd(pageItems)
+  const jsonLd = buildJsonLd(pageItems, promptLibraryFaqs)
   const availableFeatured = featuredPrompts.filter((item) => allPatterns.some((pattern) => pattern.frontmatter.id === item.id))
   const filtersActive = lane !== 'all' || category !== 'all' || query.length > 0
 
@@ -146,6 +146,15 @@ export default async function PromptLibraryPage(props: {
           </div>
         </header>
 
+        {snapshot.source === 'snapshot' && allPatterns.length > 0 && (
+          <p className="mb-8 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-200">
+            Live refresh is paused, so this page shows the last synced catalog snapshot
+            ({allPatterns.length} patterns). Pattern pages still work; the{' '}
+            <a href={snapshot.repoUrl} className="underline underline-offset-4">source repository</a>{' '}
+            is authoritative.
+          </p>
+        )}
+
         {!filtersActive && page === 1 && availableFeatured.length > 0 && (
           <section aria-labelledby="start-with-a-task" className="mb-14">
             <h2 id="start-with-a-task" className="text-2xl font-semibold tracking-tight text-white">Start with a task</h2>
@@ -167,7 +176,7 @@ export default async function PromptLibraryPage(props: {
         <section id="browse-prompts" aria-labelledby="browse-heading" className="mb-8 scroll-mt-24 space-y-5">
           <div>
             <h2 id="browse-heading" className="text-2xl font-semibold tracking-tight text-white">Browse by model family or task</h2>
-            {snapshot.live && (
+            {allPatterns.length > 0 && (
               <p className="mt-2 text-sm text-slate-300">
                 {filtered.length} of {allPatterns.length} {allPatterns.length === 1 ? 'pattern' : 'patterns'} shown. Evaluation status appears on each pattern.
               </p>
@@ -182,7 +191,7 @@ export default async function PromptLibraryPage(props: {
         </section>
 
         {/* Grid */}
-        {!snapshot.live ? (
+        {allPatterns.length === 0 ? (
           <p className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-amber-200">
             The catalog is temporarily unavailable. <a href={snapshot.repoUrl} className="underline underline-offset-4">Browse the source repository</a>.
           </p>
@@ -549,34 +558,52 @@ function buildPageUrl(params: Record<string, string | undefined>): string {
   return qs ? `/prompt-library?${qs}#browse-prompts` : '/prompt-library#browse-prompts'
 }
 
-function buildJsonLd(patterns: Pattern[]) {
+function buildJsonLd(
+  patterns: Pattern[],
+  faqs: ReadonlyArray<{ question: string; answer: string }>,
+) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'FrankX AI Prompt Library',
-    description,
-    url: 'https://www.frankx.ai/prompt-library',
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'FrankX',
-      url: 'https://www.frankx.ai',
-    },
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: patterns.length,
-      itemListElement: patterns.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'Article',
-          name: p.frontmatter.title,
-          description: p.frontmatter.description,
-          url: `https://www.frankx.ai/prompt-library/${p.frontmatter.id}`,
-          dateCreated: p.frontmatter.created || undefined,
-          dateModified: p.frontmatter.updated || undefined,
-          keywords: p.frontmatter.tags.join(', '),
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'FrankX AI Prompt Library',
+        description,
+        url: 'https://www.frankx.ai/prompt-library',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'FrankX',
+          url: 'https://www.frankx.ai',
         },
-      })),
-    },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: patterns.length,
+          itemListElement: patterns.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'Article',
+              name: p.frontmatter.title,
+              description: p.frontmatter.description,
+              url: `https://www.frankx.ai/prompt-library/${p.frontmatter.id}`,
+              dateCreated: p.frontmatter.created || undefined,
+              dateModified: p.frontmatter.updated || undefined,
+              keywords: p.frontmatter.tags.join(', '),
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   }
 }

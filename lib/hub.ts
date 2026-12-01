@@ -490,7 +490,7 @@ export const agentProtocols: AgentProtocol[] = [
     icon: Sparkles,
     link: { href: '/prompt-library', label: 'Browse Prompts' },
     bullets: [
-      '130+ prompts across multiple categories',
+      'Prompts across multiple categories',
       'Each prompt designed to be customized',
       'New prompts added regularly from the community'
     ]

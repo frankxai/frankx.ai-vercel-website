@@ -167,6 +167,8 @@ RELEVANT_PATHS=(
   public
   scripts
   styles
+  # Vendored upstream data; lib/prompt-hub imports vendor/prompt-hub.
+  vendor
   # Exports runtime constants (CATEGORY_META, AI_PROVIDER_META, ...), not only
   # type declarations, and is imported by checkout and product routes. Omitting
   # it made a types-only commit skip the production build.

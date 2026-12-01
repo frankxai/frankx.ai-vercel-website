@@ -21,6 +21,7 @@ import { publishedSignals } from '@/lib/dream100'
 import { agenticRoles } from '@/lib/agentic-roles'
 import { booksRegistry } from '@/app/books/lib/books-registry'
 import { featuredPrompts } from '@/lib/prompt-hub/featured'
+import { getSnapshotPatternIds } from '@/lib/prompt-hub/fetch-library'
 
 const BASE_URL = siteConfig.url
 
@@ -473,6 +474,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}${page.url}`,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
+    })
+  })
+
+  // Prompt Library — every pattern in the vendored catalog gets an indexable
+  // URL. Snapshot IDs always render (the detail page falls back to the vendored
+  // catalog when the live corpus is unreachable), so the sitemap never names a
+  // URL the site can't serve. Featured patterns keep their higher corePages
+  // priority through the first-occurrence dedupe below.
+  getSnapshotPatternIds().forEach(id => {
+    entries.push({
+      url: `${BASE_URL}/prompt-library/${id}`,
+      changeFrequency: 'weekly',
+      priority: 0.65,
     })
   })
 
