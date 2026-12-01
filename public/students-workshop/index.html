@@ -8,10 +8,14 @@
   <meta property="og:title" content="Students in the Age of Intelligence — Workshop" />
   <meta property="og:description" content="Find purpose, pick roles, build a plan and portfolio, and ship signal in the Age of Intelligence." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/img/og-cover.svg" />
+  <meta property="og:image" content="https://www.frankx.ai/students-workshop/assets/img/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="670" />
+  <meta property="og:image:alt" content="Three overlapping brushstroke circles on a dark field, from the Ikigai workshop." />
   <meta name="theme-color" content="#0f1220" />
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/students-workshop/assets/css/styles.css" />
   <style>
     /* Base accessibility */
     :focus-visible { outline: 2px solid #6aa8ff; outline-offset: 2px; }
@@ -176,13 +180,13 @@ Identify and redact any sensitive information (names, emails, locations, employe
         <div class="card">
           <h3>AI Prompts for Ikigai</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Map your ikigai prompt">
 Act as a career coach. Ask me questions to map my ikigai (what I love, what I'm good at, what pays, what the world needs). Then summarize my top 3 intersections and suggest 5 role directions tailored to my profile.
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
           </div>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Summarize your ikigai statement prompt">
 I will provide answers to:
 1) What I love, 2) What I'm good at, 3) What pays, 4) What the world needs.
 Output:
@@ -213,7 +217,7 @@ d) 5 starter projects with scope and evaluation ideas.
         <div class="card">
           <h3>AI Prompts</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Analyze personal themes prompt">
 You are an industrial-organizational psychologist. Analyze the following text for values, motivators, personality traits (Big Five-style), preferred work modes, and recurring interests. Return:
 1) Top 5 strengths with evidence quotes
 2) 3 watchouts (risks or blind spots)
@@ -222,7 +226,7 @@ You are an industrial-organizational psychologist. Analyze the following text fo
             <button class="btn copy-btn" data-copy>Copy</button>
           </div>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Synthesize source notes prompt">
 I will send multiple chunks. Wait until I say "SYNTHESIZE" before producing the final summary. Acknowledge each chunk and ask clarifying questions. On SYNTHESIZE, output a one-page brief with: (a) strengths with quotes, (b) watchouts, (c) themes, (d) recommended role directions and skills.
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
@@ -270,7 +274,7 @@ I will send multiple chunks. Wait until I say "SYNTHESIZE" before producing the 
         <div class="card">
           <h3>AI Prompt</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Explore target role tracks prompt">
 Given my ikigai and themes, propose 3 role tracks with:
 - skill stacks,
 - day-in-the-life,
@@ -293,43 +297,43 @@ Include both AI roles (AI Architect, AI Product, AI/LLM Engineer, Data/ML Engine
         <div class="grid cols-3">
           <div class="card">
             <h3>30 Days</h3>
-            <label>Learn (3 resources)</label>
-            <textarea data-store="plan.30.learn"></textarea>
-            <label>Build (1 mini project)</label>
-            <textarea data-store="plan.30.build"></textarea>
-            <label>Publish (1 post)</label>
-            <textarea data-store="plan.30.publish"></textarea>
-            <label>Network (3 messages)</label>
-            <textarea data-store="plan.30.network"></textarea>
+            <label for="plan-30-learn">Learn (3 resources)</label>
+            <textarea id="plan-30-learn" data-store="plan.30.learn"></textarea>
+            <label for="plan-30-build">Build (1 mini project)</label>
+            <textarea id="plan-30-build" data-store="plan.30.build"></textarea>
+            <label for="plan-30-publish">Publish (1 post)</label>
+            <textarea id="plan-30-publish" data-store="plan.30.publish"></textarea>
+            <label for="plan-30-network">Network (3 messages)</label>
+            <textarea id="plan-30-network" data-store="plan.30.network"></textarea>
           </div>
           <div class="card">
             <h3>60 Days</h3>
-            <label>Learn (3)</label>
-            <textarea data-store="plan.60.learn"></textarea>
-            <label>Build (1 core project)</label>
-            <textarea data-store="plan.60.build"></textarea>
-            <label>Publish (case study)</label>
-            <textarea data-store="plan.60.publish"></textarea>
-            <label>Network (1 coffee chat/week)</label>
-            <textarea data-store="plan.60.network"></textarea>
+            <label for="plan-60-learn">Learn (3)</label>
+            <textarea id="plan-60-learn" data-store="plan.60.learn"></textarea>
+            <label for="plan-60-build">Build (1 core project)</label>
+            <textarea id="plan-60-build" data-store="plan.60.build"></textarea>
+            <label for="plan-60-publish">Publish (case study)</label>
+            <textarea id="plan-60-publish" data-store="plan.60.publish"></textarea>
+            <label for="plan-60-network">Network (1 coffee chat/week)</label>
+            <textarea id="plan-60-network" data-store="plan.60.network"></textarea>
           </div>
           <div class="card">
             <h3>90 Days</h3>
-            <label>Learn (2)</label>
-            <textarea data-store="plan.90.learn"></textarea>
-            <label>Build (advanced feature/evals)</label>
-            <textarea data-store="plan.90.build"></textarea>
-            <label>Publish (talk/demo)</label>
-            <textarea data-store="plan.90.publish"></textarea>
-            <label>Network (targeted applications)</label>
-            <textarea data-store="plan.90.network"></textarea>
+            <label for="plan-90-learn">Learn (2)</label>
+            <textarea id="plan-90-learn" data-store="plan.90.learn"></textarea>
+            <label for="plan-90-build">Build (advanced feature/evals)</label>
+            <textarea id="plan-90-build" data-store="plan.90.build"></textarea>
+            <label for="plan-90-publish">Publish (talk/demo)</label>
+            <textarea id="plan-90-publish" data-store="plan.90.publish"></textarea>
+            <label for="plan-90-network">Network (targeted applications)</label>
+            <textarea id="plan-90-network" data-store="plan.90.network"></textarea>
           </div>
         </div>
 
         <div class="card small">
           <h3>AI Prompt</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Build a 30, 60 and 90 day plan prompt">
 Create a 30/60/90 plan aligned to my role track. For each phase include:
 - Learning (specific courses/resources)
 - Building (2 concrete build tasks)
@@ -379,7 +383,7 @@ Extensibility idea:"></textarea>
         <div class="card">
           <h3>AI Prompt</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Propose portfolio projects prompt">
 Propose 5 portfolio project ideas at beginner/intermediate/advanced levels relevant to my target track. For each include:
 - one-liner
 - user story
@@ -402,18 +406,18 @@ End with a 5-sentence case study template I can fill.
         <div class="card">
           <h2 id="social-title">Social Positioning</h2>
           <p class="muted">Craft a headline, a short bio, topic pillars, and a content plan.</p>
-          <label>LinkedIn headline <span class="badge" id="headlineCount">0/220</span></label>
-          <input type="text" maxlength="220" data-store="social.headline" placeholder="[Role/Goal] | [Domain/Tech] | [Outcome]" />
-          <label>Short bio (2–3 sentences)</label>
-          <textarea data-store="social.bio"></textarea>
-          <label>Topic pillars (5)</label>
-          <textarea data-store="social.pillars"></textarea>
-          <label>4-week content calendar (2 posts/week)</label>
-          <textarea data-store="social.calendar" placeholder="Week 1: ...&#10;Week 2: ...&#10;Week 3: ...&#10;Week 4: ..."></textarea>
-          <label>Elevator pitch (30 sec)</label>
-          <textarea data-store="social.pitch"></textarea>
-          <label>Cold outreach message</label>
-          <textarea data-store="social.outreach"></textarea>
+          <label for="social-headline">LinkedIn headline <span class="badge" id="headlineCount">0/220</span></label>
+          <input id="social-headline" type="text" maxlength="220" data-store="social.headline" placeholder="[Role/Goal] | [Domain/Tech] | [Outcome]" />
+          <label for="social-bio">Short bio (2–3 sentences)</label>
+          <textarea id="social-bio" data-store="social.bio"></textarea>
+          <label for="social-pillars">Topic pillars (5)</label>
+          <textarea id="social-pillars" data-store="social.pillars"></textarea>
+          <label for="social-calendar">4-week content calendar (2 posts/week)</label>
+          <textarea id="social-calendar" data-store="social.calendar" placeholder="Week 1: ...&#10;Week 2: ...&#10;Week 3: ...&#10;Week 4: ..."></textarea>
+          <label for="social-pitch">Elevator pitch (30 sec)</label>
+          <textarea id="social-pitch" data-store="social.pitch"></textarea>
+          <label for="social-outreach">Cold outreach message</label>
+          <textarea id="social-outreach" data-store="social.outreach"></textarea>
           <div class="actions">
             <label for="tone" class="inline-note">Tone preset</label>
             <select id="tone" aria-label="Tone preset">
@@ -428,13 +432,13 @@ End with a 5-sentence case study template I can fill.
         <div class="card">
           <h3>AI Prompts</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Draft a LinkedIn profile and content calendar prompt">
 Write a LinkedIn headline (max 220 chars), a 2–3 sentence bio, 5 topic pillars, and a 4-week content calendar (2 posts/week) tailored to my target role and companies. Keep tone credible and beginner-friendly.
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
           </div>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Draft a pitch and outreach message prompt">
 Draft a 30-second elevator pitch and one cold outreach message to a hiring manager/founder. Make it specific to my projects and the company’s current priorities. Include a compelling ask.
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
@@ -451,8 +455,8 @@ Draft a 30-second elevator pitch and one cold outreach message to a hiring manag
           <h2 id="agent-title">Custom GPT / Agent (optional)</h2>
           <p class="muted">Design an agent you can demo in interviews or on your portfolio.</p>
 
-          <label>Agent spec</label>
-          <textarea data-store="agent.spec" placeholder="[Problem]&#10;[User persona]&#10;[Capabilities]&#10;[System prompt]&#10;[Tools/APIs]&#10;[Docs/Retrieval]&#10;[Guardrails]&#10;[Test cases]&#10;[Demo script]&#10;[Metrics]"></textarea>
+          <label for="agent-spec">Agent spec</label>
+          <textarea id="agent-spec" data-store="agent.spec" placeholder="[Problem]&#10;[User persona]&#10;[Capabilities]&#10;[System prompt]&#10;[Tools/APIs]&#10;[Docs/Retrieval]&#10;[Guardrails]&#10;[Test cases]&#10;[Demo script]&#10;[Metrics]"></textarea>
 
           <div class="actions">
             <a class="btn" href="https://chat.openai.com/gpts" target="_blank" rel="noopener">Create Custom GPT</a>
@@ -463,7 +467,7 @@ Draft a 30-second elevator pitch and one cold outreach message to a hiring manag
         <div class="card">
           <h3>AI Prompt</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Design a custom agent prompt">
 Design a Custom GPT/Agent: define problem, user persona, capabilities, system prompt, tools/APIs, guardrails, test cases, and a demo script. Suggest how to publish/demo it and what metrics to track (quality, speed, cost, adoption).
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
@@ -563,7 +567,7 @@ Design a Custom GPT/Agent: define problem, user persona, capabilities, system pr
         <div class="card">
           <h3>Company Targeting Prompt</h3>
           <div class="prompt">
-<textarea readonly class="prompt-text">
+<textarea readonly class="prompt-text" aria-label="Research target companies prompt">
 Based on my profile, list 10 companies with specific role titles to target, why they fit me, and one unique "wedge" idea for each to stand out.
 </textarea>
             <button class="btn copy-btn" data-copy>Copy</button>
@@ -577,7 +581,7 @@ Based on my profile, list 10 companies with specific role titles to target, why 
   <div class="sticky-tools" role="region" aria-label="Quick actions">
     <button class="btn" id="quickSave">Quick Save</button>
     <button class="btn" id="prefillAll">Load Example</button>
-    <button class="btn ghost" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+    <button class="btn ghost" onclick="window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})" aria-label="Back to top">↑ Top</button>
   </div>
 
   <footer role="contentinfo">
@@ -587,6 +591,6 @@ Based on my profile, list 10 companies with specific role titles to target, why 
     </div>
   </footer>
 
-  <script src="assets/js/app.js"></script>
+  <script src="/students-workshop/assets/js/app.js"></script>
 </body>
 </html>

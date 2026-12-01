@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test'
+
+test('a reader can inspect a published cover and return to the same artwork', async ({ page }) => {
+  await page.goto('/research/visual-catalog')
+  await page.getByPlaceholder('Search by slug, title, prompt keywords...').fill('qwen3-max-analysis-2026')
+  const title = 'Qwen3-Max: Deep Tech Analysis & Benchmark Review'
+  const artwork = page.getByRole('button', { name: title, exact: true })
+  const article = page.getByRole('link', { name: `Read ${title}` })
+  await artwork.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: title })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused()
+  await expect(dialog.getByRole('link', { name: 'Inspect Original File' })).toHaveAttribute('href', '/images/blog/generated/qwen3-max-analysis-2026-premium-hero.png')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(artwork).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(article).toBeFocused()
+  await expect(article).toHaveAttribute('href', '/blog/qwen3-max-analysis-2026')
+  await artwork.focus()
+  await page.keyboard.press('Space')
+  await dialog.getByRole('button', { name: 'Close' }).press('Enter')
+  await expect(artwork).toBeFocused()
+})

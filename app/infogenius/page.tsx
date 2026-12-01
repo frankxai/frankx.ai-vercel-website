@@ -4,6 +4,8 @@ import Link from 'next/link'
 import AuroraGradient from '@/components/ui/AuroraGradient'
 import { GlowCard } from '@/components/ui/glow-card'
 
+const cinematicPortrait = '/images/mascot/frank-omega-hero-v1.png'
+
 export const metadata: Metadata = {
   title: 'InfoGenius — FRANK-Ω',
   description:
@@ -12,7 +14,11 @@ export const metadata: Metadata = {
     title: 'InfoGenius — FRANK-Ω | FrankX.AI',
     description:
       'Name a topic. FRANK-Ω researches it, cites the sources and renders the visual on your own Gemini key.',
-    images: [{ url: '/images/mascot/frank-omega-v1.png' }],
+    images: [{ url: cinematicPortrait, width: 1024, height: 1024, alt: 'Cinematic portrait of FRANK-Ω' }],
+  },
+  twitter: {
+    card: 'summary',
+    images: [cinematicPortrait],
   },
 }
 
@@ -326,8 +332,8 @@ export default function InfoGeniusPage() {
                 bg: 'from-blue-900/40 to-black',
               },
               {
-                src: '/images/mascot/frank-omega-v1.png',
-                thumb: '/images/mascot/frank-omega-v1_thumb.jpeg',
+                src: cinematicPortrait,
+                thumb: '/images/mascot/frank-omega-hero-v1_thumb.jpeg',
                 label: 'Cinematic',
                 tag: 'Hero / OG Image',
                 bg: 'from-violet-900/40 to-black',

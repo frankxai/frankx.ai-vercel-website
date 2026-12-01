@@ -170,7 +170,7 @@ export default async function BlogPostPage({
         src={post.image}
         title={post.title}
         subtitle={typesetCover ? 'FrankX editorial illustration.' : post.description}
-        alt={post.coverAlt || post.title}
+        alt={post.imageAlt || post.coverAlt || post.title}
         thumbnailHook={post.thumbnailHook}
         category={post.category}
         priority
