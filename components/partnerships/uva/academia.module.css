@@ -372,3 +372,4 @@ details[open] > summary .plus { transform: rotate(45deg); }
 .page .intro h2 em { display: block; font-style: italic; color: var(--champagne); }
 .ledger a { display: inline-flex; align-items: center; gap: 8px; }
 .initiatives li[data-agreed='true'] dt { color: #2f6a45; }
+.tech .note { margin: 0 0 clamp(24px, 3vw, 40px); }

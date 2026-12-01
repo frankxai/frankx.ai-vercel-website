@@ -181,6 +181,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     <section id="technology" className={`${s.section} ${s.tech}`} aria-labelledby="technology-title">
       <header className={s.head} data-reveal><Kicker>The frontier technology ecosystem</Kicker><h2 id="technology-title">The world’s most powerful creative technologies. <em>In your hands.</em></h2>
         <p>Organised by what you want to make. Every tool links to a guide I wrote from my own hours in it and to the maker’s own learning material.</p></header>
+      <p className={s.note}>How to read the labels: “In daily use” means I work in the tool and have no commercial tie to its maker. “Referral partner” means I earn a commission if you subscribe through my link, at no extra cost to you. None of these companies sponsors, endorses or commissions the teaching, and every session runs on free tiers or your campus licences.</p>
       <div className={s.tabs} role="group" aria-label="Choose a capability">{capabilities.map((item, i) => <button key={item.id} type="button" aria-pressed={capability === i} aria-controls="capability-panel" onClick={() => { setCapability(i); trackEvent('university_capability_select', { capability: item.id }) }}>{item.label}</button>)}</div>
       <div id="capability-panel" className={s.capability} aria-live="polite">
         <p className={s.capabilityLine}>{capabilities[capability].line}</p>
@@ -195,7 +196,6 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
           </div>
         </li>)}</ul>
       </div>
-      <p className={s.note}>How to read the labels: “In daily use” means I work in the tool and have no commercial tie to its maker. “Referral partner” means I earn a commission if you subscribe through my link, at no extra cost to you. None of these companies sponsors, endorses or commissions the teaching, and every session runs on free tiers or your campus licences.</p>
     </section>
 
     <section id="library" className={`${s.section} ${s.ivory}`} aria-labelledby="library-title">
