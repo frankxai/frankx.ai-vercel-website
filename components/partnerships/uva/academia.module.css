@@ -401,3 +401,5 @@ details[open] > summary .plus { transform: rotate(45deg); }
 .amsterdam .heroInner { padding-bottom: clamp(36px, 5vh, 56px); }
 @media (max-width: 700px) { .facts { gap: 18px 32px; } }
 @media (min-width: 901px) { .intro img { aspect-ratio: 5 / 4; } .intro { align-items: center; } .intro figure { position: static; } }
+.anchor { display: block; scroll-margin-top: 96px; }
+.ivory .inquiry { --muted: #a9b8ae; --soft: #c9d4cc; --hair: rgba(237,242,238,.18); }

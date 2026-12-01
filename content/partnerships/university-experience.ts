@@ -233,7 +233,7 @@ export const milestones = [
   { when: 'Until 2026', what: 'Almost five years at Oracle, ending as AI Architect in the EMEA AI Center of Excellence', note: 'Former role. Oracle does not sponsor or endorse this work.', href: 'https://www.linkedin.com/posts/frank-x-riemer_after-almost-5-years-today-im-saying-goodbye-activity-7466943560559427584-nEGk' },
   { when: 'Teaching', what: 'A student session at MCI, The Entrepreneurial School, and an AI and Ikigai workshop for NLdigital NextGen', note: 'Two delivered sessions, each with a public record.', href: 'https://www.linkedin.com/posts/frank-x-riemer_today-i-get-to-run-an-ikigai-personal-branding-activity-7462405815321378816-pcyi' },
   { when: 'November 2026', what: 'Hackathon win at the Supabase × Claude community meetup in Amsterdam', note: 'The demo we built that evening is still online.', href: 'https://starlight-mission-control.frankxai.workers.dev/' },
-  { when: 'Now', what: 'Impact Fellow at REC Impact, University of Amsterdam', note: 'A fellowship, held personally. The university is not a client or a partner of FrankX.', href: '/partnerships/proposal/uva-rec-impact' },
+  { when: 'Now', what: 'Impact Fellow at REC Impact, University of Amsterdam', note: 'A partnership between Frank Riemer, Starlight Intelligence and the REC Impact Fellowship.', href: 'https://recimpact.uva.nl/voor-partners/word-onderdeel-van-onze-community/word-impact-fellow' },
   { when: 'Open source', what: 'The Starlight Intelligence System and Agentic Creator OS, published with their source', note: 'Read the protocol, the agent briefs and the licences.', href: 'https://github.com/Starlight-Intelligence/Starlight-Intelligence-System' },
 ] as const
 

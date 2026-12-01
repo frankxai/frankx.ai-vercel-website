@@ -98,7 +98,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
   }, { scope: root })
 
   useEffect(() => {
-    function openLinked() { if (window.location.hash === '#formats' && fees.current) fees.current.open = true }
+    function openLinked() { if (['#formats', '#programme-scope'].includes(window.location.hash) && fees.current) fees.current.open = true }
     openLinked()
     window.addEventListener('hashchange', openLinked)
     return () => window.removeEventListener('hashchange', openLinked)
@@ -212,6 +212,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     <div className={s.guidance}><Standards /></div>
 
     <section id="founder" className={`${s.section} ${s.founder}`} aria-labelledby="founder-title">
+      <span id="your-host" className={s.anchor} />
       <figure data-wipe><Image src="/images/portraits/frank-presenting-oracle-2025.jpg" alt="Frank Riemer presenting to a room in Amsterdam" width={960} height={720} sizes="(max-width: 900px) 100vw, 42vw" /><figcaption>Presenting in Amsterdam, 2025</figcaption></figure>
       <div data-reveal>
         <Kicker>Frank Riemer · AI Architect</Kicker>
@@ -247,6 +248,8 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
         <ol>{charter.map(item => <li key={item.name}><strong>{item.name}</strong><p>{item.text}</p></li>)}</ol>
       </div>
 
+      {/* Older links from the source-check page still point here. */}
+      <span id="programme-scope" className={s.anchor} />
       <details id="formats" className={s.fees} ref={fees}>
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
         <div className={s.feeTable} role="table" aria-label="Programme formats and fees">
