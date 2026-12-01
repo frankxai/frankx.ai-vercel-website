@@ -8,7 +8,7 @@ Frank's "Operation Academia" brief: reposition away from an AI workshop provider
 
 ## Baseline
 
-`screens/before-*.jpg`, captured from a local build of `main` at 2628cf4 (the production domain is not reachable from the build container).
+Before and after captures were taken from local builds (`main` at 2628cf4 for the baseline). Only the latest Amsterdam captures are kept in `screens/`; the full set exceeds the repo media budget and stays outside git.
 
 ## Direction
 
