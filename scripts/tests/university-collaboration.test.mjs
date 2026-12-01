@@ -99,6 +99,14 @@ test('experiences, journeys and technology map to real programmes, guides and as
   }
   for (const link of library.flatMap(shelf => shelf.ours)) assert.ok(local(link.href), link.href)
   for (const item of [...standards, ...library.flatMap(shelf => shelf.outside)]) assert.equal(new URL(item.href).protocol, 'https:')
+  const { frontier } = await import('../../content/partnerships/university-experience.ts')
+  // A forecast is quoted with its author, date and interest, never stated as FrankX's own fact.
+  assert.match(frontier.attribution, /Wang.*Meta.*2026/)
+  assert.ok(frontier.interest && frontier.title[1].endsWith('?'))
+  assert.equal(frontier.scenarios.length, 3)
+  assert.equal(frontier.errors.length, 2)
+  assert.ok(frontier.questions.length >= 6 && fs.existsSync(`public${frontier.image}`))
+  for (const item of frontier.reading) assert.equal(new URL(item.href).protocol, 'https:')
   // Proposed fees stay off the page until Frank approves them.
   for (const pending of pendingFees) {
     assert.equal(universityProgrammes.find(item => item.id === pending.programme).fee, 'Quoted per programme')

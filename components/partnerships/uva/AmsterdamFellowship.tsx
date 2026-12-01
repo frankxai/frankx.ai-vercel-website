@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { amsterdam, openings, studioStrands } from '@/content/partnerships/proposals/uva-rec-impact'
 import { fellowshipUrl } from '@/content/partnerships/university-collaboration'
+import FrontierQuestion from './FrontierQuestion'
 import s from './academia.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -65,6 +66,8 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
         <p className={s.first}><span>A first step</span>{item.first}</p>
       </li>)}</ol>
     </section>
+
+    <FrontierQuestion compact action={<a href="#possibilities" className={s.cta}>See the three study designs <ArrowDown size={16} aria-hidden="true" /></a>} />
 
     <section id="openings" className={`${s.section} ${s.ivory}`} aria-labelledby="openings-title">
       <header className={s.head} data-reveal><p className={s.kicker}><span className={s.rule} aria-hidden="true" />Ways to work together</p>

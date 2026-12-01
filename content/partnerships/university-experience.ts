@@ -264,3 +264,45 @@ export const pendingFees = [
   { programme: 'studio', proposed: 'From €4,500' },
   { programme: 'venture', proposed: 'From €6,500' },
 ] as const
+
+// The superintelligence question. Written to the FrankX point of view: every
+// forecast is attributed and dated, the forecaster's interest is disclosed, a
+// scenario range replaces a date, and both errors are stated before a choice.
+export const frontier = {
+  kicker: 'The question behind all of this',
+  title: ['If superintelligence is arriving,', 'what should a university do this year?'],
+  quote: 'Superintelligence is arriving. How humanity acts over the next year will have great consequence on what future world we live in.',
+  attribution: 'Alexandr Wang, chief AI officer at Meta, in an article on X, 22 November 2026',
+  source: 'https://x.com/alexandr_wang/article/2124636606959345776',
+  interest: 'Meta builds and sells these systems, so it gains if the forecast is believed. I read it as a serious claim from an interested party, and as a question a university is well placed to examine.',
+  image: img('orbital-object'),
+  alt: 'Three interlocking rings of clear glass on a dark stone plinth',
+  scenarios: [
+    { name: 'It plateaus', text: 'Systems stay about as capable as today’s best. The work becomes adoption, because most organisations use a fraction of what already exists.', watch: 'Benchmark results flatten for a year while prices keep falling.' },
+    { name: 'It continues', text: 'Each year’s systems finish longer and harder tasks with less supervision.', watch: 'How long a task an agent completes unaided, and how often a person has to repair it.' },
+    { name: 'It accelerates', text: 'Systems begin to speed up research itself, including research on AI.', watch: 'Results that specialists confirm independently, in mathematics and the sciences first.' },
+  ],
+  bottleneck: 'Some things stay slow in all three: checking that an answer is right, experiments in the physical world, energy and chips, and the pace at which institutions change.',
+  errors: [
+    { name: 'Move too early', text: 'You rebuild a curriculum around a forecast and the forecast is wrong. You have spent a year and some trust.' },
+    { name: 'Wait for proof', text: 'Your graduates meet these systems for the first time at work, after other people have set the rules.' },
+  ],
+  choice: 'I would teach what holds in all three cases: how to judge machine work, how to build with it, and where a person has to decide.',
+  questions: [
+    { q: 'When a machine produces a result no single person can check, what should count as knowing it is true?', field: 'Mathematics, philosophy, computer science' },
+    { q: 'Which skills still have to be learned unaided, and how would we test that?', field: 'Education, psychology' },
+    { q: 'What does one person with a team of agents actually produce, once review time is counted?', field: 'Economics, business' },
+    { q: 'Where must a system stop and ask, and who decides where that line sits?', field: 'Law, human–computer interaction' },
+    { q: 'Who gets access first, and what does a year’s head start do to a region or a firm?', field: 'Economics, sociology' },
+    { q: 'How should a university govern tools that improve faster than its committees meet?', field: 'Public administration' },
+    { q: 'When anyone can make a film in an evening, what makes one worth watching?', field: 'Media, arts' },
+    { q: 'What do people choose to do when capable help is cheap?', field: 'Psychology, philosophy' },
+  ],
+  reading: [
+    { who: 'Alexandr Wang, Meta', what: 'Superintelligence is Arriving', when: 'Article on X, November 2026', href: 'https://x.com/alexandr_wang/article/2124636606959345776' },
+    { who: 'Mark Zuckerberg, Meta', what: 'Personal Superintelligence', when: 'Open letter, July 2025', href: 'https://www.meta.com/superintelligence/' },
+    { who: 'Sam Altman, OpenAI', what: 'The Gentle Singularity', when: 'Essay, June 2025', href: 'https://blog.samaltman.com/the-gentle-singularity' },
+    { who: 'Dario Amodei, Anthropic', what: 'Machines of Loving Grace', when: 'Essay, October 2024', href: 'https://www.darioamodei.com/essay/machines-of-loving-grace' },
+  ],
+  readingNote: 'Each of these authors leads a company that gains if its forecast is believed. Read them as primary sources, then test them.',
+} as const

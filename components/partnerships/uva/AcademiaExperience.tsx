@@ -12,6 +12,7 @@ import { capabilities, experiences, hero, journeys, library, milestones, relatio
 import { MEET_AND_GROW_URL } from '@/lib/cta-links'
 import { trackEvent } from '@/lib/analytics'
 import { Standards } from './CampusRoutes'
+import FrontierQuestion from './FrontierQuestion'
 import s from './academia.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -141,7 +142,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     </section>
 
     <nav className={s.nav} aria-label="On this page"><div>
-      <a href="#experiences">Experiences</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#founder">Founder</a><a href="#campus">Your campus</a>
+      <a href="#experiences">Experiences</a><a href="#frontier">The question</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#founder">Founder</a><a href="#campus">Your campus</a>
     </div></nav>
 
     <section id="experiences" className={s.section} aria-labelledby="experiences-title">
@@ -158,6 +159,8 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
         </div>
       </li>)}</ol>
     </section>
+
+    <FrontierQuestion action={<button type="button" className={s.cta} onClick={() => commission(programmeOf('research'), 'academic', 'frontier')}>Take one of these into your course <ArrowRight size={16} aria-hidden="true" /></button>} />
 
     <section id="technology" className={`${s.section} ${s.tech}`} aria-labelledby="technology-title">
       <header className={s.head} data-reveal><Kicker>The frontier technology ecosystem</Kicker><h2 id="technology-title">The world’s most powerful creative technologies. <em>In your hands.</em></h2>
