@@ -6,7 +6,7 @@ import { agentContracts, amsterdam } from '@/content/partnerships/proposals/uva-
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Exploring the next frontier of intelligence in Amsterdam | Frank Riemer' },
+  title: { absolute: 'Intelligence, imagination and the future we create | Frank Riemer' },
   description: amsterdam.copy,
   robots: {
     index: false, follow: false, noarchive: true, nosnippet: true,

@@ -1,14 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowDown, ArrowRight, Check, CircleDashed } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { type ReactNode, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { amsterdam, openings, studioStrands } from '@/content/partnerships/proposals/uva-rec-impact'
+import { amsterdam, horizon, initiatives, introduction } from '@/content/partnerships/proposals/uva-rec-impact'
 import { fellowshipUrl } from '@/content/partnerships/university-collaboration'
-import FrontierQuestion from './FrontierQuestion'
 import s from './academia.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -16,16 +15,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
 
+  // One slow move on the page: the hero photograph settling. Everything else is quick and runs once.
   useGSAP(() => {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('[data-hero-art]', { scale: 1.1, duration: 2.2, ease: 'power2.out' }, 0)
-        .from('[data-hero-line]', { yPercent: 110, duration: 1.05, stagger: 0.12 }, 0.15)
-        .from('[data-hero-fade]', { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.1 }, 0.7)
-      gsap.to('[data-hero-art]', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.timeline({ defaults: { ease: 'power2.out' } })
+        .from('[data-hero-art]', { scale: 1.05, duration: 1.2 }, 0)
+        .from('[data-hero-line]', { yPercent: 100, duration: 0.4, stagger: 0.05 }, 0.05)
+        .from('[data-hero-fade]', { autoAlpha: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
-        gsap.from(element, { autoAlpha: 0, y: 32, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 86%', once: true } })
+        gsap.from(element, { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
       })
     })
     return () => media.revert()
@@ -39,44 +38,57 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
         <h1 id="amsterdam-title">{amsterdam.title.map((line, i) => <span key={line} className={s.lineMask}><span data-hero-line>{i === 1 ? <em>{line}</em> : line}</span></span>)}</h1>
         <p className={s.heroCopy} data-hero-fade>{amsterdam.copy}</p>
         <div className={s.actions} data-hero-fade>
-          <a href="#studio" className={s.cta}>See the agenda <ArrowDown size={16} aria-hidden="true" /></a>
-          <a href="#conversation" className={s.ghost}>Work on something together</a>
+          <a href="#initiatives" className={s.cta}>Read the three proposals <ArrowDown size={16} aria-hidden="true" /></a>
+          <a href="#conversation" className={s.ghost}>Write to me</a>
         </div>
       </div>
       <p className={s.heroCaption}>{amsterdam.caption}</p>
     </section>
 
-    <section className={`${s.section} ${s.ivory}`} aria-labelledby="ledger-title">
-      <header className={s.head} data-reveal><p className={s.kicker}><span className={s.rule} aria-hidden="true" />Where things stand</p>
-        <h2 id="ledger-title">One thing is settled. <em>The rest is an invitation.</em></h2></header>
-      <div className={s.ledger}>
-        <div data-reveal><h3><Check size={18} aria-hidden="true" /> Confirmed</h3><ul>{amsterdam.confirmed.map(text => <li key={text}>{text}</li>)}</ul>
-          <a href={fellowshipUrl} target="_blank" rel="noopener noreferrer">The official fellowship programme <ArrowRight size={14} aria-hidden="true" /><span className={s.srOnly}> (opens in a new tab)</span></a></div>
-        <div data-reveal><h3><CircleDashed size={18} aria-hidden="true" /> Proposed, not yet agreed</h3><ul>{amsterdam.proposed.map(text => <li key={text}>{text}</li>)}</ul></div>
+    <section id="introduction" className={`${s.section} ${s.ivory}`} aria-labelledby="introduction-title">
+      <div className={s.intro}>
+        <div data-reveal>
+          <h2 id="introduction-title">{introduction.title[0]} <em>{introduction.title[1]}</em></h2>
+          {introduction.paragraphs.map(text => <p key={text}>{text}</p>)}
+        </div>
+        <figure data-reveal>
+          <Image src={introduction.image} alt={introduction.alt} width={960} height={720} sizes="(max-width: 900px) 100vw, 40vw" />
+          <figcaption>{introduction.caption}</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="studio" className={s.section} aria-labelledby="studio-title">
-      <header className={s.head} data-reveal><p className={s.kicker}><span className={s.rule} aria-hidden="true" />A proposal for the fellowship</p>
-        <h2 id="studio-title">The Amsterdam <em>Intelligence Studio.</em></h2>
-        <p>A working name for six strands I would like to try during the fellowship. It is an idea on paper: no room, budget or programme has been approved. Each strand starts with one small step someone at the university would have to want.</p></header>
-      <ol className={s.strands}>{studioStrands.map((item, i) => <li key={item.id} data-reveal>
-        <span className={s.count}>{String(i + 1).padStart(2, '0')}</span>
-        <h3>{item.name}</h3><p>{item.text}</p>
-        <p className={s.first}><span>A first step</span>{item.first}</p>
+    <section id="status" className={s.section} aria-labelledby="status-title">
+      <header className={s.head} data-reveal>
+        <h2 id="status-title">What has happened, <em>and what hasn&rsquo;t yet.</em></h2></header>
+      <div className={s.ledger}>
+        <div data-reveal><h3>Done or agreed</h3><ul>{amsterdam.confirmed.map(text => <li key={text}>{text}</li>)}</ul>
+          <a href={fellowshipUrl} target="_blank" rel="noopener noreferrer">The fellowship programme on uva.nl <ArrowRight size={14} aria-hidden="true" /><span className={s.srOnly}> (opens in a new tab)</span></a></div>
+        <div data-reveal><h3>Still only my proposal</h3><ul>{amsterdam.proposed.map(text => <li key={text}>{text}</li>)}</ul>
+          <p className={s.ledgerNote}>{amsterdam.privacy}</p></div>
+      </div>
+    </section>
+
+    <section id="initiatives" className={`${s.section} ${s.ivory}`} aria-labelledby="initiatives-title">
+      <header className={s.head} data-reveal>
+        <h2 id="initiatives-title">Three things <em>I&rsquo;d like to start.</em></h2>
+        <p>Each one begins small enough that someone at the university can say yes or no in a single conversation.</p></header>
+      <ol className={s.initiatives}>{initiatives.map((item, i) => <li key={item.id} data-reveal data-agreed={item.agreed}>
+        <span className={s.initiativeNumber} aria-hidden="true">{i + 1}</span>
+        <div><h3>{item.name}</h3><p>{item.text}</p></div>
+        <dl><dt>{item.agreed ? 'Agreed' : 'First step'}</dt><dd>{item.first}</dd></dl>
       </li>)}</ol>
     </section>
 
-    <FrontierQuestion compact action={<a href="#possibilities" className={s.cta}>See the three study designs <ArrowDown size={16} aria-hidden="true" /></a>} />
-
-    <section id="openings" className={`${s.section} ${s.ivory}`} aria-labelledby="openings-title">
-      <header className={s.head} data-reveal><p className={s.kicker}><span className={s.rule} aria-hidden="true" />Ways to work together</p>
-        <h2 id="openings-title">Bring a question, a course <em>or a problem.</em></h2>
-        <p>Guest lectures are arranged by the professor who owns the course. Research is led by an academic. I bring the engineering, the working files and the time.</p></header>
-      <div className={s.openings} role="table" aria-label="Ways to work together">
-        {openings.map(item => <div role="row" key={item.who} data-reveal><strong role="cell">{item.who}</strong><p role="cell">{item.ask}</p><p role="cell">{item.need}</p></div>)}
+    <section id="horizon" className={s.section} aria-labelledby="horizon-title">
+      <header className={s.head} data-reveal>
+        <h2 id="horizon-title">Ninety days, <em>then six months.</em></h2>
+        <p>{horizon.note}</p></header>
+      <div className={s.horizon}>
+        <div data-reveal><h3>In the first 90 days</h3><ol>{horizon.ninety.map(text => <li key={text}>{text}</li>)}</ol></div>
+        <div data-reveal><h3>By six months, if those go well</h3><ol>{horizon.sixMonths.map(text => <li key={text}>{text}</li>)}</ol></div>
       </div>
-      <div className={s.journeyActions}><a href="#conversation" className={s.ctaDark}>Start a conversation <ArrowRight size={16} aria-hidden="true" /></a><a className={s.quietDark} href="#possibilities">Read the research agenda <ArrowDown size={15} aria-hidden="true" /></a><span className={s.launch}>{launch}</span></div>
+      <div className={s.journeyActions}><a href="#conversation" className={s.cta}>Tell me what you&rsquo;d change <ArrowRight size={16} aria-hidden="true" /></a><span className={s.launchDark}>{launch}</span></div>
     </section>
   </div>
 }

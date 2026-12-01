@@ -13,7 +13,7 @@ export default function FrontierQuestion({ compact = false, action }: { compact?
         <h2 id="frontier-title">{frontier.title[0]} <em>{frontier.title[1]}</em></h2>
         <p>{frontier.lead}</p>
       </header>
-      <figure className={s.frontierArt} data-wipe><Image src={frontier.image} alt={frontier.alt} fill sizes="(max-width: 900px) 100vw, 36vw" /></figure>
+      <figure className={s.frontierArt} data-reveal><Image src={frontier.image} alt={frontier.alt} fill sizes="(max-width: 900px) 100vw, 36vw" /></figure>
     </div>
     <blockquote className={s.frontierQuote} data-reveal>
       <p>“{frontier.quote}”</p>

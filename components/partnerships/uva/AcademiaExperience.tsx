@@ -83,17 +83,15 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
   useGSAP(() => {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      intro.from('[data-hero-art]', { scale: 1.12, duration: 2.2, ease: 'power2.out' }, 0)
-        .from('[data-hero-line]', { yPercent: 110, duration: 1.05, stagger: 0.12 }, 0.15)
-        .from('[data-hero-fade]', { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.1 }, 0.7)
-      gsap.to('[data-hero-art]', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.timeline({ defaults: { ease: 'power2.out' } })
+        .from('[data-hero-art]', { scale: 1.05, duration: 1.2 }, 0)
+        .from('[data-hero-line]', { yPercent: 100, duration: 0.4, stagger: 0.05 }, 0.05)
+        .from('[data-hero-fade]', { autoAlpha: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
-        gsap.from(element, { autoAlpha: 0, y: 36, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 86%', once: true } })
+        gsap.from(element, { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
       })
       gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach(element => {
-        gsap.fromTo(element, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: element, start: 'top 82%', once: true } })
-        gsap.fromTo(element.querySelector('img'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: true } })
+        gsap.fromTo(element, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 92%', once: true } })
       })
     })
     return () => media.revert()

@@ -1,16 +1,22 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, FileText, Play, Printer, X } from 'lucide-react'
 import { agentContracts, amsterdam, chapters, experienceCases, pilotSteps, proposal, sourceProjects } from '@/content/partnerships/proposals/uva-rec-impact'
 import { audiences, challengeBriefs, fellowshipUrl, researchReadings, researchTracks, type AudienceId } from '@/content/partnerships/university-collaboration'
 import CollaborationIntake from './CollaborationIntake'
 import AcademiaExperience, { HostBrief } from './AcademiaExperience'
 import AmsterdamFellowship from './AmsterdamFellowship'
+import FrontierQuestion from './FrontierQuestion'
 import { hero as publicHero } from '@/content/partnerships/university-experience'
 import { universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
 import { trackEvent } from '@/lib/analytics'
 import s from './collaboration.module.css'
+import academia from './academia.module.css'
+
+// Reading order on the Amsterdam page: record, teaching, research, collaboration, then sites and demos.
+const amsterdamOrder = [1, 4, 3, 5, 2] as const
+const amsterdamNav: Record<string, string> = { founder: 'Experience', pilot: 'Teaching', possibilities: 'Research', conversation: 'Work together', systems: 'Sites and demos' }
 
 type Contract = (typeof agentContracts)[number] & { markdown: string }
 
@@ -22,8 +28,8 @@ function External({ href, children, className = '' }: { href: string; children: 
   return <a href={href} target="_blank" rel="noopener noreferrer" className={`${s.external} ${className}`}>{children}<ArrowUpRight size={15} aria-hidden="true" /><span className={s.srOnly}> (opens in a new tab)</span></a>
 }
 
-function Heading({ number, title, children }: { number: string; title: string; children?: ReactNode }) {
-  return <header className={s.chapterHeading}><p className={s.eyebrow}>{number} / A conversation about building together</p><h2>{title}</h2>{children && <p className={s.lead}>{children}</p>}</header>
+function Heading({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
+  return <header className={s.chapterHeading}><p className={s.eyebrow}>{label}</p><h2>{title}</h2>{children && <p className={s.lead}>{children}</p>}</header>
 }
 
 export default function CollaborationExperience({ contracts, context = 'proposal', initialProgrammeId, fromSourceCheck = false }: { contracts: Contract[]; context?: 'public' | 'proposal'; initialProgrammeId?: string; fromSourceCheck?: boolean }) {
@@ -119,6 +125,14 @@ export default function CollaborationExperience({ contracts, context = 'proposal
 
   function chapter(index: number, mode: 'page' | 'stage') {
     const prefix = `${mode}-${chapters[index].id}`
+    const amsterdamPage = mode === 'page' && !isPublic
+    const sites = (
+          <div className={s.workIndex}>
+            <a href="https://starlightintelligence.ai" target="_blank" rel="noopener noreferrer"><span>01 / Build</span><h3>Starlight Intelligence <ArrowUpRight size={20} /></h3><p>Shared memory, agent contracts and reference tools. Inspect the public source in the next chapter.</p></a>
+            <a href="https://www.frankx.ai" target="_blank" rel="noopener noreferrer"><span>02 / Explain</span><h3>FrankX <ArrowUpRight size={20} /></h3><p>The founder’s public home for writing, teaching and showing the work.</p></a>
+            <a href="https://agenticincome.ai" target="_blank" rel="noopener noreferrer"><span>03 / Explore commercial use</span><h3>Agentic Income <ArrowUpRight size={20} /></h3><p>My testbed for turning a useful AI service into a small business.</p></a>
+          </div>
+    )
     switch (index) {
       case 0: return <>
         <div className={s.heroGrid}>
@@ -139,23 +153,20 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         <div className={s.opportunityLine}><span>The shared opportunity</span><p>Give a promising idea a place to be built, questioned and improved by people who see it differently.</p></div>
       </>
       case 1: return <>
-        <Heading number="02" title="From enterprise AI adoption to building the next generation of AI founders.">Experience to build on. A new direction to shape together.</Heading>
-        <div className={s.founderGrid}>
+        <Heading label="Experience" title="What I’ve done, with the sources.">Seven moments from the last few years. Each one links to its record and says what it doesn’t show.</Heading>
+        {amsterdamPage ? null : <div className={s.founderGrid}>
           <div className={s.story}><p>I’m Frank Riemer, an Amsterdam-based founder and former AI Architect in Oracle’s EMEA AI Center of Excellence. My work has connected enterprise AI, technology partners, student sessions and practical workshops.</p><p>Now I’m building Starlight Intelligence. I want to bring the questions that matter in enterprise adoption into the earliest stages of a founder’s work: what is useful, what can be trusted, and what will it take for someone else to use it?</p><p>A university brings different strengths: research depth, critical inquiry and people approaching the same problem from different disciplines. I’d like to explore what we could build at that intersection.</p><span className={s.caption}>Former Oracle role. This independent proposal carries no employer, client or institutional endorsement.</span></div>
-          <div className={s.workIndex}>
-            <a href="https://starlightintelligence.ai" target="_blank" rel="noopener noreferrer"><span>01 / Build</span><h3>Starlight Intelligence <ArrowUpRight size={20} /></h3><p>Shared memory, agent contracts and reference tools. Inspect the public source in the next chapter.</p></a>
-            <a href="https://www.frankx.ai" target="_blank" rel="noopener noreferrer"><span>02 / Explain</span><h3>FrankX <ArrowUpRight size={20} /></h3><p>The founder’s public home for writing, teaching and showing the work.</p></a>
-            <a href="https://agenticincome.ai" target="_blank" rel="noopener noreferrer"><span>03 / Explore commercial use</span><h3>Agentic Income <ArrowUpRight size={20} /></h3><p>My testbed for turning a useful AI service into a small business.</p></a>
-          </div>
-        </div>
-        <div className={s.experienceIntro}><p className={s.eyebrow}>Selected experience / inspect the record</p><h3>Experience across enterprise, education and the AI ecosystem.</h3><p>Different settings, different responsibilities. Choose a moment to see the work, its source and what it could contribute here.</p></div>
+{sites}
+        </div>}
+        {!amsterdamPage && <div className={s.experienceIntro}><p className={s.eyebrow}>Selected experience / inspect the record</p><h3>Experience across enterprise, education and the AI ecosystem.</h3><p>Different settings, different responsibilities. Choose a moment to see the work, its source and what it could contribute here.</p></div>}
         <div className={s.experienceLayout}>
           <nav className={s.experienceTimeline} aria-label="Experience timeline">{experienceCases.map((item, i) => <button key={item.id} aria-pressed={experience === i} aria-controls={`${prefix}-experience`} className={experience === i ? s.experienceSelected : ''} onClick={() => setExperience(i)}><span className={s.experiencePoint} /><span><small>{item.period}</small><strong>{item.title}</strong></span><ArrowUpRight size={15} aria-hidden="true" /></button>)}</nav>
           <article id={`${prefix}-experience`} className={s.experienceCase} aria-live="polite"><div className={s.caseMeta}><span className={s.verified}>{selectedExperience.role}</span><span>{String(experience + 1).padStart(2, '0')} / 07</span></div><p className={s.eyebrow}>{selectedExperience.setting}</p><h4>{selectedExperience.title}</h4><p>{selectedExperience.text}</p><div className={s.caseTransfer}><span className={s.eyebrow}>What I would bring to a university</span><p>{selectedExperience.transfer}</p></div><p className={s.caption}>{selectedExperience.proof}</p><div className={s.linkRow}>{selectedExperience.links.map(link => <External key={link.url} href={link.url}>{link.label}</External>)}</div><p className={s.boundary}>{selectedExperience.boundary}</p></article>
         </div>
       </>
       case 2: return <>
-        <Heading number="03" title="Open the files. Ask difficult questions.">Start with the contracts, then decide which behavior is worth testing.</Heading>
+        <Heading label="Websites and working demos" title="Open the files. Ask difficult questions.">Everything I build with is public. Start with the instructions my agents work from, then decide what’s worth testing.</Heading>
+        {amsterdamPage && sites}
         <div className={s.evidenceNote}><FileText size={19} aria-hidden="true" /><div><strong>{proposal.evidence.label}</strong><p>{proposal.evidence.detail}</p>{proposal.evidence.reportUrl && <External href={proposal.evidence.reportUrl}>Canonical evidence report</External>}</div></div>
         <div className={s.sourceGrid}>{sourceProjects.map(project => <article key={project.name} className={s.sourceCard}><span className={s.verified}>{project.status}</span><p className={s.eyebrow}>{project.category}</p><h3>{project.name}</h3><p>{project.description}</p><p className={s.inspectPrompt}>{project.inspect}</p><div className={s.linkRow}><External href={project.url}>GitHub</External><External href={project.artifact}>Pinned source</External></div><p className={s.caption}><a href={project.licenseUrl} target="_blank" rel="noopener noreferrer">{project.license}</a></p><p className={s.caption}>{project.limit}</p></article>)}</div>
         <div className={s.demoStrip}><div><span className={s.prototype}>Recorded demonstration</span><h3>Follow a saved mission</h3><p>A recorded run you can step through: the files, the outputs and where each one came from.</p><External href="https://starlightintelligence.ai/missions?example=recorded">Explore the recorded mission</External></div><div><span className={s.verified}>Public catalogue</span><h3>Read the department catalogue</h3><p>Every agent department I publish, as JSON. Reading it installs nothing.</p><External href="https://starlightintelligence.ai/api/v1/departments">View the public JSON catalog</External><span className={s.caption}>Checked 17 November 2026.</span></div></div>
@@ -166,7 +177,7 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         </div>
       </>
       case 3: return <>
-        <Heading number="04" title="The solo company is a research question.">What becomes possible when one person can work with professional AI assistants? Start with hypotheses that could be wrong.</Heading>
+        <Heading label="Research questions" title="The solo company is a research question.">What becomes possible when one person can work with professional AI assistants? Start with hypotheses that could be wrong.</Heading>
         <div className={s.researchTabs} aria-label="Choose a research question">{researchTracks.map((item, i) => <button key={item.id} aria-pressed={track === i} aria-controls={`${prefix}-research`} onClick={() => setTrack(i)}>{item.label}</button>)}</div>
         <div id={`${prefix}-research`} className={s.researchPanel}>
           <div className={s.researchQuestion}><span className={s.prototype}>Proposed study / no findings yet</span><h3>{selected.title}</h3><p>{selected.question}</p><div className={s.hypothesis}><span className={s.eyebrow}>Working hypothesis</span><p>{selected.hypothesis}</p></div></div>
@@ -176,7 +187,7 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         <details className={s.readings}><summary>Research foundations &amp; how we would test this</summary><div className={s.readingGrid}>{researchReadings.map(item => <article key={item.href}><span className={s.eyebrow}>{item.citation}</span><h4><External href={item.href}>{item.title}</External></h4><p>{item.detail}</p></article>)}</div><p className={s.boundary}>These studies inform the questions; they do not validate Starlight. Agree the protocol, primary outcome, sample size and analysis with an academic lead before recruiting. Separate exploratory observations from confirmatory tests, report uncertainty and negative results, and agree consent, retention and publication rights.</p></details>
       </>
       case 4: return <>
-        <Heading number="05" title="A real question. A small build. An honest review.">Start with a guest lecture, shape a dedicated challenge, then decide whether a longer research collaboration is warranted.</Heading>
+        <Heading label="Teaching and challenges" title="Start with one lecture and see if it earns a second.">A guest lecture first. If that’s useful, a student challenge. A research collaboration only when both sides want one.</Heading>
         <div className={s.formatStrip}><div><span>01 / Introduce</span><strong>Guest lecture</strong><p>A proposed 45–60 minute session: live source inspection, a worked example and critical discussion.</p></div><div><span>02 / Apply</span><strong>Student challenge</strong><p>A bounded brief, facilitation, a prototype and review by another team.</p></div><div><span>03 / Investigate</span><strong>Research collaboration</strong><p>A jointly designed protocol, named supervision and an agreement before data collection.</p></div></div>
         <div className={s.challengeIntro}><p className={s.eyebrow}>Choose a starting brief</p><span className={s.prototype}>Proposed · not open for enrolment</span></div>
         <div className={s.challengeChoices} aria-label="Choose a challenge">{challengeBriefs.map((item, i) => <button key={item.id} aria-pressed={challenge === i} aria-controls={`${prefix}-challenge`} onClick={() => { setChallenge(i); setChallengeChosen(true) }}><span>0{i + 1}</span><strong>{item.title}</strong><ArrowUpRight size={18} aria-hidden="true" /></button>)}</div>
@@ -186,7 +197,7 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         <div className={s.pilotBottom}><div><h3>Frank prepares and facilitates.</h3><p>A clear brief, an inspectable technical example, office-hour support within the agreed scope and a reusable teaching note.</p></div><div><h3>The academic lead shapes the learning.</h3><p>Institutional fit, supervision, assessment and any research ethics review. Students retain their own intellectual property subject to applicable institutional rules; no Starlight purchase or IP assignment is required.</p><p className={s.caption}>Agree staffing, accessibility, consent, data rights, compute limits and costs before starting. Infrastructure, delivery, sponsorship and follow-up remain separate decisions.</p></div></div>
       </>
       case 5: return <>
-        <Heading number="06" title="There is more than one way to build together.">Bring a research question, a course, a technical challenge or a problem that deserves better tools.</Heading>
+        <Heading label="Working together" title="Bring a question, a course or a problem.">Bring a research question, a course, a technical challenge or a problem that deserves better tools.</Heading>
         <div className={s.audienceGrid}>{audiences.map(item => <article key={item.id}><p className={s.eyebrow}>{item.label}</p><h3>{item.title}</h3><p>{item.offer}</p><button className={s.textLink} onClick={() => joinAs(item.id)}>Explore this together <ArrowRight size={16} aria-hidden="true" /><span className={s.srOnly}> as {item.label.toLowerCase()}</span></button></article>)}</div>
         <aside className={s.fellowship}><div><span className={s.verified}>REC Impact Fellowship / confirmed</span><h3>A home for sustained collaboration.</h3><p>REC Impact’s fellowship connects professionals with university talent and expertise, experiments and joint student projects. I hold an Impact Fellowship there, and this is where I would like the work on this page to live.</p><External href={fellowshipUrl}>Read the official fellowship programme</External></div><div className={s.agreement}><span className={s.eyebrow}>An agreement to shape</span><ol><li><strong>Purpose &amp; people</strong><span>Research question, academic contact, supervision and responsibilities.</span></li><li><strong>Work &amp; resources</strong><span>Deliverables, time commitment, access, compute and funding.</span></li><li><strong>Rights &amp; review</strong><span>IP, data, publication, consent, attribution and a decision to continue.</span></li></ol><p className={s.boundary}>The fellowship is confirmed. Research, student projects, funding and any wider university partnership are proposals until each is agreed in writing.</p></div></aside>
         {mode === 'page' && !isPublic && <CollaborationIntake audience={audience} onAudienceChange={setAudience} challenge={selectedChallenge.title} />}
@@ -210,8 +221,11 @@ export default function CollaborationExperience({ contracts, context = 'proposal
     <div className={s.disclosure}><span className={s.dot} /><p>{amsterdam.notice}</p><span>Unlisted working page</span></div>
     <AmsterdamFellowship launch={<button ref={launch} onClick={startPresentation}><Play size={16} aria-hidden="true" /> Start guided presentation</button>} />
     <div className={s.explore}>
-      <nav className={s.chapterNav} aria-label="Presentation chapters">{chapters.map((item, i) => <a key={item.id} href={`#${item.id}`}><span>0{i + 1}</span>{item.short}</a>)}</nav>
-      {chapters.slice(1).map((item, i) => <section key={item.id} id={item.id} className={s.section} aria-label={item.label}>{chapter(i + 1, 'page')}</section>)}
+      <nav className={s.chapterNav} aria-label="On this page">{amsterdamOrder.map(i => <a key={chapters[i].id} href={`#${chapters[i].id}`}>{amsterdamNav[chapters[i].id]}</a>)}</nav>
+      {amsterdamOrder.map(i => <Fragment key={chapters[i].id}>
+        {chapters[i].id === 'possibilities' && <div className={academia.page}><FrontierQuestion compact /></div>}
+        <section id={chapters[i].id} className={s.section} aria-label={chapters[i].label}>{chapter(i, 'page')}</section>
+      </Fragment>)}
       <footer className={s.footer}><div><strong>A working page by Frank Riemer, Impact Fellow at REC Impact.</strong><p>The fellowship is confirmed. The university has not approved or endorsed the proposals on this page, and no institutional logos are used.</p></div><div><a href="/partnerships/universities">Public collaboration invitation <ArrowUpRight size={14} aria-hidden="true" /></a><External href="https://www.uva.nl/en">University of Amsterdam</External><a href="/partnerships">FrankX partnership context <ArrowUpRight size={14} aria-hidden="true" /></a><span>Source review: {proposal.date} · Runtime rehearsal pending</span></div></footer>
     </div>
     </>}

@@ -28,6 +28,16 @@ Frank set the direction in the brief, so no three-way comparison was run for rev
 - Technology companies carry one of two labels: "In daily use" or "Referral partner". Referral links exist only for Higgsfield, ElevenLabs and Apify, the three active programmes in `data/affiliate/programs.json`.
 - Universities and labs appear as linked names of their own courses and publications. No institutional logos.
 
+## Revision 3, Amsterdam page (1 December 2026)
+
+Frank's editorial brief: the page should read as a personal invitation, with less generated-sounding copy and faster motion.
+
+- Order: hero, introduction, what has happened, three initiatives, 90 days and six months, experience record, teaching, research, working together, sites and demos.
+- The six-strand studio and the openings table are removed; the three initiatives replace them.
+- One conceptual still remains above the fold and one in the research opener. The introduction uses a real photograph.
+- Motion: hero image settles over 1.2s (the only slow move). Headline lines 0.4s, other hero text 0.3s, section reveals 0.5s, staggers 0.04 to 0.05s. Hero parallax, scrubbed image scaling and the slow image wipes are removed on both pages. Hover transitions are 0.16s.
+- Named people and correspondence are not published.
+
 ## Open
 
 See the pull request for outstanding decisions, unverified claims and checks not run.
