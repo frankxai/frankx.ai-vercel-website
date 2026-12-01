@@ -76,7 +76,7 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
       <ol className={s.initiatives}>{initiatives.map((item, i) => <li key={item.id} data-reveal data-agreed={item.agreed}>
         <span className={s.initiativeNumber} aria-hidden="true">{i + 1}</span>
         <div><h3>{item.name}</h3><p>{item.text}</p></div>
-        <dl><dt>{item.agreed ? 'Agreed' : 'First step'}</dt><dd>{item.first}</dd></dl>
+        <dl><dt>{item.agreed ? 'First step, agreed' : 'First step, proposed'}</dt><dd>{item.first}</dd></dl>
       </li>)}</ol>
     </section>
 

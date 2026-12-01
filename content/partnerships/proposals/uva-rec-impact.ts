@@ -186,7 +186,7 @@ export const amsterdam = {
     'I’ve agreed to help with an AI workshop for small and medium-sized businesses on Tuesday 8 December.',
   ],
   proposed: [
-    'The three initiatives below, and every session inside them.',
+    'All three initiatives below. The only agreed activity is my part in the 8 December workshop.',
     'Any research. A study needs an academic lead, a protocol and, where people take part, ethics review.',
     'Any funding, room or paid work. Those get agreed separately and in writing.',
     'The fellowship is mine personally. It isn’t a partnership between the university and my companies.',
@@ -209,12 +209,12 @@ export const introduction = {
 export const initiatives = [
   { id: 'education', name: 'AI Education & Creative Intelligence', agreed: false,
     text: 'Sessions where students and staff make something with current tools (a short film, a song, a working prototype) and then take apart how it was made and where the tool was wrong.',
-    first: 'One guest lecture or studio evening, in a course that wants it.' },
+    first: 'An AI and Ikigai workshop: students map what they care about and are good at, then learn to give an AI system the context it needs to help. I ran an earlier version for NLdigital NextGen in May 2026.' },
   { id: 'sme', name: 'AI-Native Entrepreneurship & SME Innovation', agreed: true,
     text: 'Practical help for founders and small firms: which task to hand to an AI system first, how to check its work, and what it costs to keep running.',
-    first: 'The SME workshop on 8 December, which I’m helping with.' },
+    first: 'The SME workshop on 8 December. My part in that one session is agreed; the wider initiative is still a proposal.' },
   { id: 'superintelligence', name: 'Humanity in the Age of Superintelligence', agreed: false,
-    text: 'Some of the people building these systems say superintelligence is close. I don’t know whether they’re right, and I haven’t met anyone who does. That makes it a good question for a university: what would count as evidence, and what should we do differently under each answer?',
+    text: 'Some of the people building these systems say superintelligence is close. Alexandr Wang at Meta wrote in November 2026 that it “is arriving”. Others in the field expect progress to slow. I don’t know who is right. That makes it a good question for a university: what would count as evidence, and what should we do differently under each answer?',
     first: 'One seminar or reading group, led by an academic.' },
 ] as const
 
