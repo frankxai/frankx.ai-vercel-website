@@ -173,33 +173,26 @@ export const pilotSteps = [
 // The Amsterdam page. `confirmed` holds only what Frank has confirmed in writing to this repo's
 // record; named people and correspondence stay out until they give permission.
 export const amsterdam = {
-  eyebrow: 'Frank Riemer · Impact Fellow, REC Impact',
+  eyebrow: 'Frank Riemer · Starlight Intelligence × REC Impact Fellowship',
   title: ['Intelligence, imagination', 'and the future we create.'],
-  copy: 'An exploration of artificial intelligence, entrepreneurship and human potential at the University of Amsterdam.',
+  copy: 'A partnership between Frank Riemer, Starlight Intelligence and the REC Impact Fellowship at the University of Amsterdam. Teaching, venture building and research on advanced AI.',
+  facts: [
+    { value: 'Signed', label: 'Fellowship agreement countersigned' },
+    { value: '8 Dec', label: 'First SME AI workshop' },
+    { value: '3', label: 'Initiatives for 2027' },
+  ],
+  scope: 'The 8 December workshop is confirmed. Everything else on this page is proposed and gets agreed with the university before it runs.',
   image: '/images/partnerships/universities/academia/amsterdam.webp',
   alt: 'An imagined Amsterdam canal at blue hour with a glass and brick academic building, its windows lit',
   caption: 'Illustration. Not a photograph of a UvA building.',
-  notice: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
-  confirmed: [
-    'The fellowship agreement with REC Impact is countersigned. I’m an Impact Fellow at the University of Amsterdam.',
-    'On 1 December I had my first meeting in person about the fellowship, and left with an introduction to follow up.',
-    'I’ve agreed to help with an AI workshop for small and medium-sized businesses on Tuesday 8 December.',
-  ],
-  proposed: [
-    'All three initiatives below. The only agreed activity is my part in the 8 December workshop.',
-    'Any research. A study needs an academic lead, a protocol and, where people take part, ethics review.',
-    'Any funding, room or paid work. Those get agreed separately and in writing.',
-    'The fellowship is mine personally. It isn’t a partnership between the university and my companies.',
-  ],
-  privacy: 'I’ve left out names and correspondence until the people involved tell me they’re happy to be mentioned.',
+  notice: 'Frank Riemer and Starlight Intelligence, with the REC Impact Fellowship. Not an official UvA publication.',
 } as const
 
 export const introduction = {
   title: ['I teach, build and run', 'applied AI.'],
   paragraphs: [
-    'I’m Frank Riemer, founder of Starlight Intelligence, an applied AI lab in Amsterdam. Before that I spent almost five years at Oracle and finished as an AI Architect in the EMEA AI Center of Excellence.',
-    'I’ve taught students at MCI, run workshops for NLdigital NextGen, and built in hackathons where the demo had to work by the end of the evening. I plan every session so the room leaves with something it made.',
-    'To the University of Amsterdam I bring teaching students can use the same week, hands-on help for founders and small firms, and a serious research conversation about where these systems are heading.',
+    'I’m Frank Riemer, founder of Starlight Intelligence, an applied AI lab in Amsterdam. Before this I spent almost five years at Oracle, most recently as an AI Architect in the EMEA AI Center of Excellence.',
+    'I teach students, run workshops and build with founders. Through the REC Impact Fellowship I’m bringing that work to the University of Amsterdam.',
   ],
   image: '/images/portraits/frank-presenting-oracle-2025.jpg',
   alt: 'Frank Riemer speaking with a microphone beside a projected slide',
@@ -217,29 +210,27 @@ export const initiatives = [
   { id: 'education', name: 'AI Education & Creative Intelligence', agreed: false,
     image: '/images/partnerships/universities/academia/03-generative-studio.webp', alt: 'An imagined studio where people work at large screens showing film, sound and 3D scenes',
     text: 'Students and staff make a short film, a song or a working prototype in one session, then take apart how it was made and where the tool got it wrong.',
-    first: 'An AI and Ikigai workshop: students map what they care about and are good at, then learn to give an AI system the context it needs to help. I ran an earlier version for NLdigital NextGen in May 2026.' },
+    first: 'An AI and Ikigai workshop for students.' },
   { id: 'sme', name: 'AI-Native Entrepreneurship & SME Innovation', agreed: true,
     image: '/images/partnerships/universities/academia/04-venture-foundry.webp', alt: 'An imagined workshop floor where small teams build products around shared tables',
     text: 'Founders and small firms leave knowing which task to hand to an AI system first, how to check its work and what it costs to run.',
-    first: 'The SME workshop on 8 December. My part in that one session is agreed; the wider initiative is still a proposal.' },
+    first: 'SME AI workshop, Tuesday 8 December.' },
   { id: 'superintelligence', name: 'Humanity in the Age of Superintelligence', agreed: false,
     image: '/images/partnerships/universities/academia/06-giant-minds-campus.webp', alt: 'An imagined campus at dusk with monumental sculptures between the buildings',
-    text: 'Some of the people building these systems say superintelligence is close. Alexandr Wang at Meta wrote in November 2026 that it “is arriving”. Others in the field expect progress to slow. I don’t know who is right. That makes it a good question for a university: what would count as evidence, and what should we do differently under each answer?',
-    first: 'One seminar or reading group, led by an academic.' },
+    text: 'Alexandr Wang at Meta wrote in November 2026 that superintelligence “is arriving”. Others expect progress to slow. This initiative brings researchers and students together to ask what counts as evidence, and what a university should do in each case.',
+    first: 'A seminar led by an academic.' },
 ] as const
 
 export const horizon = {
-  note: 'My plan for the fellowship. Each step needs a partner at the university to say yes.',
+  note: 'Each step is agreed with a partner at the university before it runs.',
   ninety: [
-    'Help run the SME workshop on 8 December and write up what the participants actually asked.',
-    'Give one guest lecture, or run one studio session, inside an existing course.',
-    'Agree one research question with an academic lead, in writing, before any data is collected.',
-    'Meet the student groups and labs already working on AI here and find out what they need.',
+    'Run the SME AI workshop on 8 December.',
+    'Teach one guest lecture or studio session in an existing course.',
+    'Agree one research question with an academic lead.',
   ],
   sixMonths: [
-    'A student challenge that has run once, with its brief and results published.',
+    'A student challenge, run once and published.',
     'One study under way, with ethics review in place.',
-    'A workshop for small firms that the university can run without me.',
-    'A public seminar on the superintelligence question, with speakers who disagree with each other.',
+    'A public seminar on superintelligence.',
   ],
 } as const

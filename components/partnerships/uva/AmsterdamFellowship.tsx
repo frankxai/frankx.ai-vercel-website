@@ -7,7 +7,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { amsterdam, band, horizon, initiatives, introduction } from '@/content/partnerships/proposals/uva-rec-impact'
-import { fellowshipUrl } from '@/content/partnerships/university-collaboration'
 import s from './academia.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -42,6 +41,7 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
           <a href="#conversation" className={s.ghost}>Book a conversation</a>
         </div>
       </div>
+      <dl id="status" className={s.facts} data-hero-fade>{amsterdam.facts.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       <p className={s.heroCaption}>{amsterdam.caption}</p>
     </section>
 
@@ -58,25 +58,14 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
       </div>
     </section>
 
-    <section id="status" className={s.section} aria-labelledby="status-title">
-      <header className={s.head} data-reveal>
-        <h2 id="status-title">Under way <em>in Amsterdam.</em></h2></header>
-      <div className={s.ledger}>
-        <div data-reveal><h3>Done or agreed</h3><ul>{amsterdam.confirmed.map(text => <li key={text}>{text}</li>)}</ul>
-          <a href={fellowshipUrl} target="_blank" rel="noopener noreferrer">The fellowship programme on uva.nl <ArrowRight size={14} aria-hidden="true" /><span className={s.srOnly}> (opens in a new tab)</span></a></div>
-        <div data-reveal><h3>Proposed next</h3><ul>{amsterdam.proposed.map(text => <li key={text}>{text}</li>)}</ul>
-          <p className={s.ledgerNote}>{amsterdam.privacy}</p></div>
-      </div>
-    </section>
-
     <section id="initiatives" className={`${s.section} ${s.ivory}`} aria-labelledby="initiatives-title">
       <header className={s.head} data-reveal>
         <h2 id="initiatives-title">Three initiatives <em>for Amsterdam.</em></h2>
-        <p>Each starts with one session a course lead or programme manager can approve this month.</p></header>
+        <p>{amsterdam.scope}</p></header>
       <ol className={s.initiatives}>{initiatives.map((item, i) => <li key={item.id} data-reveal data-agreed={item.agreed}>
         <span className={s.initiativeNumber} aria-hidden="true">{i + 1}</span>
         <div><h3>{item.name}</h3><p>{item.text}</p>
-        <dl><dt>{item.agreed ? 'First step, agreed' : 'First step, proposed'}</dt><dd>{item.first}</dd></dl></div>
+        <dl><dt>{item.agreed ? 'Confirmed' : 'Proposed first session'}</dt><dd>{item.first}</dd></dl></div>
         <figure><Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 34vw" /></figure>
       </li>)}</ol>
     </section>
@@ -92,8 +81,8 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
         <h2 id="horizon-title">Ninety days, <em>then six months.</em></h2>
         <p>{horizon.note}</p></header>
       <div className={s.horizon}>
-        <div data-reveal><h3>In the first 90 days</h3><ol>{horizon.ninety.map(text => <li key={text}>{text}</li>)}</ol></div>
-        <div data-reveal><h3>By six months, if those go well</h3><ol>{horizon.sixMonths.map(text => <li key={text}>{text}</li>)}</ol></div>
+        <div data-reveal><h3>First 90 days</h3><ol>{horizon.ninety.map(text => <li key={text}>{text}</li>)}</ol></div>
+        <div data-reveal><h3>By six months</h3><ol>{horizon.sixMonths.map(text => <li key={text}>{text}</li>)}</ol></div>
       </div>
       <div className={s.journeyActions}><a href="#conversation" className={s.cta}>Plan a session with me <ArrowRight size={16} aria-hidden="true" /></a><span className={s.launchDark}>{launch}</span></div>
     </section>

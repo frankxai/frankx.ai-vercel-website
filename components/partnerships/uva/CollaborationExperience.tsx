@@ -1,22 +1,20 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, FileText, Play, Printer, X } from 'lucide-react'
 import { agentContracts, amsterdam, chapters, experienceCases, pilotSteps, proposal, sourceProjects } from '@/content/partnerships/proposals/uva-rec-impact'
 import { audiences, challengeBriefs, fellowshipUrl, researchReadings, researchTracks, type AudienceId } from '@/content/partnerships/university-collaboration'
 import CollaborationIntake from './CollaborationIntake'
 import AcademiaExperience, { HostBrief } from './AcademiaExperience'
 import AmsterdamFellowship from './AmsterdamFellowship'
-import FrontierQuestion from './FrontierQuestion'
 import { hero as publicHero } from '@/content/partnerships/university-experience'
 import { universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
 import { trackEvent } from '@/lib/analytics'
 import s from './collaboration.module.css'
-import academia from './academia.module.css'
 
 // Reading order on the Amsterdam page: record, teaching, research, collaboration, then sites and demos.
-const amsterdamOrder = [1, 4, 3, 5, 2] as const
-const amsterdamNav: Record<string, string> = { founder: 'Experience', pilot: 'Teaching', possibilities: 'Research', conversation: 'Work together', systems: 'Sites and demos' }
+const amsterdamMore = [1, 4, 3, 2] as const
+const amsterdamNav: Record<string, string> = { founder: 'Experience and sources', pilot: 'Teaching formats and student challenges', possibilities: 'Research designs', systems: 'Websites and working demos' }
 
 type Contract = (typeof agentContracts)[number] & { markdown: string }
 
@@ -221,11 +219,11 @@ export default function CollaborationExperience({ contracts, context = 'proposal
     <div className={s.disclosure}><span className={s.dot} /><p>{amsterdam.notice}</p><span>Unlisted working page</span></div>
     <AmsterdamFellowship launch={<button ref={launch} onClick={startPresentation}><Play size={16} aria-hidden="true" /> Start guided presentation</button>} />
     <div className={s.explore}>
-      <nav className={s.chapterNav} aria-label="On this page">{amsterdamOrder.map(i => <a key={chapters[i].id} href={`#${chapters[i].id}`}>{amsterdamNav[chapters[i].id]}</a>)}</nav>
-      {amsterdamOrder.map(i => <Fragment key={chapters[i].id}>
-        {chapters[i].id === 'possibilities' && <div className={academia.page}><FrontierQuestion compact /></div>}
-        <section id={chapters[i].id} className={s.section} aria-label={chapters[i].label}>{chapter(i, 'page')}</section>
-      </Fragment>)}
+      <section id="conversation" className={s.section} aria-label={chapters[5].label}>{chapter(5, 'page')}</section>
+      <div className={s.more}>
+        <h2>More detail</h2>
+        {amsterdamMore.map(i => <details key={chapters[i].id} id={chapters[i].id}><summary>{amsterdamNav[chapters[i].id]}</summary><div className={s.section}>{chapter(i, 'page')}</div></details>)}
+      </div>
       <footer className={s.footer}><div><strong>A working page by Frank Riemer, Impact Fellow at REC Impact.</strong><p>The fellowship is confirmed. The university has not approved or endorsed the proposals on this page, and no institutional logos are used.</p></div><div><a href="/partnerships/universities">Public collaboration invitation <ArrowUpRight size={14} aria-hidden="true" /></a><External href="https://www.uva.nl/en">University of Amsterdam</External><a href="/partnerships">FrankX partnership context <ArrowUpRight size={14} aria-hidden="true" /></a><span>Source review: {proposal.date} · Runtime rehearsal pending</span></div></footer>
     </div>
     </>}

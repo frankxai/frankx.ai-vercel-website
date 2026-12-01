@@ -392,3 +392,12 @@ details[open] > summary .plus { transform: rotate(45deg); }
   .band { min-height: 68svh; }
 }
 @media (max-width: 900px) { .initiatives li { align-items: start; } }
+
+.facts { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 5vw, 72px); width: min(100% - 2 * clamp(22px, 6vw, 104px), 1360px); margin: 0 auto clamp(56px, 8vh, 84px); padding-top: 22px; border-top: 1px solid rgba(244,239,228,.22); }
+.facts div { display: flex; flex-direction: column-reverse; gap: 6px; }
+.facts dd { margin: 0; font: 400 clamp(30px, 3.4vw, 50px)/1 var(--font-serif-editorial), Georgia, serif; color: var(--champagne); letter-spacing: -.03em; }
+.facts dt { color: rgba(244,239,228,.78); font-size: 13.5px; }
+.amsterdam .hero { align-content: end; }
+.amsterdam .heroInner { padding-bottom: clamp(36px, 5vh, 56px); }
+@media (max-width: 700px) { .facts { gap: 18px 32px; } }
+@media (min-width: 901px) { .intro img { aspect-ratio: 5 / 4; } .intro { align-items: center; } .intro figure { position: static; } }
