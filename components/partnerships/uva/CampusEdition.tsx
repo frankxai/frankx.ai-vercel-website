@@ -98,10 +98,10 @@ export default function CampusEdition({ selected, onSelect, guideInitiallyOpen, 
         <CampusLight className={s.light} />
       </div>
       <div className={s.heroContent}>
-        <p className={s.kicker}><span className={s.line} />Frank Riemer <span>/</span> AI studio for universities</p>
-        <h1 id="campus-title">Bring the studio<br/><em>to campus.</em></h1>
-        <p className={s.intro}>I make software, short films, music and small companies with AI, and I publish how. I bring that working studio to your course, your founders or your staff. Everyone leaves with something they made and can defend.</p>
-        <div className={s.actions}><a href="#routes" className={s.cta}>Find your seat <ArrowDown size={17}/></a><a href="/partnerships/universities/source-check" className={s.quiet} onClick={() => trackEvent('university_case_open', { placement: 'hero', case_id: 'source-check' })}>Try the free six-minute case <ArrowRight size={16}/></a></div>
+        <p className={s.kicker}><span className={s.line} /><span className={s.kickerText}>Frank Riemer / Applied AI for universities</span></p>
+        <h1 id="campus-title">Let the class<br/><em>decide.</em></h1>
+        <p className={s.intro}>Put an AI-written memo on the projector. Ask who would sign it. Then take away the source behind its strongest claim.</p>
+        <div className={s.actions}><a href="/partnerships/universities/source-check" className={s.cta} onClick={() => trackEvent('university_case_open', { placement: 'hero', case_id: 'source-check' })}>Try the free six-minute case <ArrowRight size={17}/></a><a href="#routes" className={s.quiet}>Not a lecturer? Find your seat <ArrowDown size={16}/></a></div>
       </div>
       <div className={s.heroCaption}><span className={s.dot}/><span>Mini Frank with a student team in a miniature Amsterdam studio</span><i/>Amsterdam studio study</div>
     </section>

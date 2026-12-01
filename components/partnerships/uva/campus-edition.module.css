@@ -149,3 +149,5 @@
 .disclose { font-size:25px; color:var(--mint); }.guide[open] .disclose { transform:rotate(45deg); }.scope { scroll-margin-top:90px; }.scope:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
 .followOn { border-top:1px solid #aab1a3; margin-top:19px; padding-top:15px; }.scope .followOn p { font-size:13px; }.followOn a { color:#214b40; }
 @media(max-width:740px) { .path { grid-template-columns:1fr; gap:25px; }.pathLead img { aspect-ratio:2.4; max-height:205px; }.chapters li { padding:17px 0; }.nav a { font-size:12px; }.nav>div { gap:7px; padding-inline:16px; } }
+
+.edition .kicker>.kickerText { color: var(--mint); }
