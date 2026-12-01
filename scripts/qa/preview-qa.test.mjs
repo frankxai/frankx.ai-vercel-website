@@ -49,3 +49,18 @@ test('summary never prints the share token', () => {
   assert.ok(!md.includes('secret'))
   assert.match(md, /all 1 checks passed/)
 })
+
+test('bypass secret only goes to anchored frankx hosts over https', async () => {
+  const { isAllowedTarget } = await import('./preview-qa-lib.mjs')
+  for (const ok of ['https://frankx.ai', 'https://www.frankx.ai/music', 'https://frankx-ai-vercel-website-abc123-starlight-intelligence.vercel.app/?_vercel_share=x']) assert.ok(isAllowedTarget(ok), ok)
+  for (const bad of [
+    'http://frankx.ai',
+    'https://evil.com/frankx.ai',
+    'https://frankx.ai.evil.com',
+    'https://a.b-starlight-intelligence.vercel.app',
+    'https://x-starlight-intelligence.vercel.app.evil.com',
+    'https://user:pw@frankx.ai',
+    'https://frankx.ai:8443',
+    'not a url',
+  ]) assert.ok(!isAllowedTarget(bad), bad)
+})

@@ -91,6 +91,21 @@ export function summarize(baseUrl, results) {
   return lines.join('\n')
 }
 
+// The only hosts that may receive the Vercel bypass secret: production and this
+// team's single-label deployment hosts. Anchored so no extra label or dot slips in.
+const ALLOWED_HOST = /^(?:(?:www\.)?frankx\.ai|[a-z0-9-]+-starlight-intelligence\.vercel\.app)$/
+
+/** True when the URL is https, carries no credentials, and its host is allowlisted. */
+export function isAllowedTarget(raw) {
+  let u
+  try {
+    u = new URL(raw)
+  } catch {
+    return false
+  }
+  return u.protocol === 'https:' && !u.username && !u.password && !u.port && ALLOWED_HOST.test(u.hostname)
+}
+
 /** Join a base URL and a route without dropping a share-token query. */
 export function routeUrl(baseUrl, route) {
   const u = new URL(baseUrl)

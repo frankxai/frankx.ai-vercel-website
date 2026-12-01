@@ -17,7 +17,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { DEFAULT_ROUTES, PAGE_PROBE, VIEWPORTS, judge, routeUrl, summarize } from './preview-qa-lib.mjs'
+import { DEFAULT_ROUTES, PAGE_PROBE, VIEWPORTS, isAllowedTarget, judge, routeUrl, summarize } from './preview-qa-lib.mjs'
 
 const NAV_TIMEOUT_MS = 45_000
 const SETTLE_MS = 1_500
@@ -83,7 +83,27 @@ class Cdp {
   }
 }
 
-async function checkOne(cdp, sessionId, url, viewport, bypass) {
+// The bypass secret goes only to requests whose host is exactly the target host.
+// A page-wide extra header would hand it to every third-party script and image.
+async function attachBypass(cdp, sessionId, targetHost, bypass) {
+  cdp.on((msg) => {
+    if (msg.sessionId !== sessionId || msg.method !== 'Fetch.requestPaused') return
+    const { requestId, request } = msg.params
+    let host = ''
+    try {
+      host = new URL(request.url).hostname
+    } catch {}
+    const params = { requestId }
+    if (host === targetHost) {
+      const headers = Object.entries(request.headers).map(([name, value]) => ({ name, value }))
+      params.headers = [...headers, { name: 'x-vercel-protection-bypass', value: bypass }, { name: 'x-vercel-set-bypass-cookie', value: 'true' }]
+    }
+    cdp.send('Fetch.continueRequest', params, sessionId).catch(() => {})
+  })
+  await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }, sessionId)
+}
+
+async function checkOne(cdp, sessionId, url, viewport) {
   const consoleErrors = []
   let status = null
   let loaded
@@ -97,7 +117,6 @@ async function checkOne(cdp, sessionId, url, viewport, bypass) {
   })
   try {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: viewport.width, height: viewport.height, deviceScaleFactor: viewport.deviceScaleFactor, mobile: viewport.mobile }, sessionId)
-    if (bypass) await cdp.send('Network.setExtraHTTPHeaders', { headers: { 'x-vercel-protection-bypass': bypass, 'x-vercel-set-bypass-cookie': 'true' } }, sessionId)
     const nav = await cdp.send('Page.navigate', { url }, sessionId)
     if (nav.errorText) return { status, probe: null, consoleErrors, navError: nav.errorText }
     const timedOut = await Promise.race([loadedP.then(() => false), new Promise((d) => setTimeout(() => d(true), NAV_TIMEOUT_MS))])
@@ -118,6 +137,7 @@ async function main() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim()
   if (!token || !account) fail('CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set')
   const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim() || ''
+  if (bypass && !isAllowedTarget(opts.url)) fail('refusing to send the Vercel bypass secret to a host outside the frankx allowlist')
   await mkdir(opts.out, { recursive: true })
 
   const endpoint = `wss://api.cloudflare.com/client/v4/accounts/${account}/browser-run/devtools/browser`
@@ -133,9 +153,10 @@ async function main() {
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' })
     const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true })
     await Promise.all(['Page.enable', 'Network.enable', 'Runtime.enable'].map((m) => cdp.send(m, {}, sessionId)))
+    if (bypass) await attachBypass(cdp, sessionId, new URL(opts.url).hostname, bypass)
     for (const route of opts.routes) {
       for (const viewport of VIEWPORTS) {
-        const obs = await checkOne(cdp, sessionId, routeUrl(opts.url, route), viewport, bypass).catch((e) => ({ status: null, probe: null, consoleErrors: [], navError: e.message }))
+        const obs = await checkOne(cdp, sessionId, routeUrl(opts.url, route), viewport).catch((e) => ({ status: null, probe: null, consoleErrors: [], navError: e.message }))
         const failures = judge(obs)
         const file = `${route === '/' ? 'home' : route.replace(/^\//, '').replace(/[^a-z0-9-]+/gi, '_')}-${viewport.name}.png`
         if (obs.screenshot) await writeFile(join(opts.out, file), Buffer.from(obs.screenshot, 'base64'))
