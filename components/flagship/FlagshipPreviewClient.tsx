@@ -932,7 +932,7 @@ export default function FlagshipPreviewClient({
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             {/* Visual Amsterdam Crew Pairing Panel */}
-            <div className="liquid-glass overflow-hidden rounded-[2rem] p-3">
+            <div className="liquid-glass min-w-0 overflow-hidden rounded-[2rem] p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#111114]">
                 <Image
                   src={currentTabMeta.sceneSrc}
@@ -954,7 +954,7 @@ export default function FlagshipPreviewClient({
             </div>
 
             {/* Interactive Workbench Items */}
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {(activeWorkbenchTab === 'tools' || normalizedSearch) &&
               filteredWorkbenchItems.some((item) => item.isAffiliate) ? (
                 <div className="rounded-2xl border border-amber-400/30 bg-amber-400/5 px-4 py-3 text-xs text-amber-100/90">
@@ -980,7 +980,7 @@ export default function FlagshipPreviewClient({
                   {filteredWorkbenchItems.map((item) => (
                     <div
                       key={item.id}
-                      className="liquid-glass flex flex-col justify-between rounded-2xl p-5"
+                      className="liquid-glass flex min-w-0 flex-col justify-between rounded-2xl p-5"
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1004,7 +1004,7 @@ export default function FlagshipPreviewClient({
                       </div>
 
                       <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-                        <span className="truncate font-mono text-[10px] text-white/50">{item.meta}</span>
+                        <span className="min-w-0 truncate font-mono text-[10px] text-white/50">{item.meta}</span>
                         <Link
                           href={item.href}
                           className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white hover:border-cyan-400/50 hover:bg-white/15 ${TACTILE_BTN}`}
