@@ -33,7 +33,7 @@ One path from idea to frankx.ai. Each stage has one place it runs and one check 
 
 ## Production
 
-- Merging to `main` deploys. The same workflow then checks the production URL and posts `preview-qa/Production` on the merge commit, which serves as the post-deploy smoke.
+- Merging to `main` deploys. The same workflow then checks production and posts `preview-qa/Production` on the merge commit, which serves as the post-deploy smoke. This needs no secrets: without the Cloudflare token it checks the public https://frankx.ai with a Chromium on the GitHub runner.
 - A red production status is fixed forward or rolled back in the Vercel dashboard by a human.
 
 ## Secrets the workflow needs (repo settings, set by Frank)
@@ -44,6 +44,8 @@ One path from idea to frankx.ai. Each stage has one place it runs and one check 
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account that owns Browser Run |
 | `VERCEL_AUTOMATION_BYPASS_SECRET` | Vercel "Protection Bypass for Automation" value, so the check can open SSO-protected previews |
 
-Until they are set the workflow reports a skip notice, never a pass.
+Until the Cloudflare secrets are set, previews report a skip notice (never a pass) and production runs on the runner's Chromium.
+
+Changing the checker itself runs a self-test job on the PR: unit tests, then a full production check from the PR's own code, with no secrets.
 
 Browser Run cost: 10 browser hours a month are included, then $0.09 an hour (pricing read 2026-11-14). The default eight routes at two widths take about two minutes per deployment.

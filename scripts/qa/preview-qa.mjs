@@ -9,14 +9,16 @@
 //
 // Usage:
 //   node scripts/qa/preview-qa.mjs <preview-url> [--routes /,/music] [--out dir]
-// Env:
-//   CLOUDFLARE_API_TOKEN   token with Browser Rendering edit permission (required)
-//   CLOUDFLARE_ACCOUNT_ID  Cloudflare account id (required)
+// Env (one browser source is required):
+//   CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID  Cloudflare Browser Run (preferred)
+//   PREVIEW_QA_BROWSER_MODULE  path to a puppeteer ESM entry; launches a runner-local
+//                              Chromium instead (CI fallback when no Cloudflare secret)
 //   VERCEL_AUTOMATION_BYPASS_SECRET  optional; opens SSO-protected previews
 // Exit: 0 all pass, 1 a check failed, 2 the run could not start.
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { DEFAULT_ROUTES, PAGE_PROBE, VIEWPORTS, isAllowedTarget, judge, routeUrl, summarize } from './preview-qa-lib.mjs'
 
 const NAV_TIMEOUT_MS = 45_000
@@ -41,7 +43,7 @@ function fail(message) {
 class Cdp {
   static open(endpoint, token) {
     return new Promise((done, reject) => {
-      const ws = new WebSocket(endpoint, { headers: { Authorization: `Bearer ${token}` } })
+      const ws = new WebSocket(endpoint, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
       const cdp = new Cdp(ws)
       ws.addEventListener('open', () => done(cdp), { once: true })
       ws.addEventListener('error', (e) => reject(new Error(`CDP socket error: ${e.message || 'connect failed'}`)), { once: true })
@@ -135,16 +137,24 @@ async function main() {
   if (!opts.url) fail('pass the preview URL as the first argument')
   const token = process.env.CLOUDFLARE_API_TOKEN?.trim()
   const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim()
-  if (!token || !account) fail('CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set')
+  const browserModule = process.env.PREVIEW_QA_BROWSER_MODULE?.trim()
+  if (!(token && account) && !browserModule) fail('set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, or PREVIEW_QA_BROWSER_MODULE')
   const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim() || ''
   if (bypass && !isAllowedTarget(opts.url)) fail('refusing to send the Vercel bypass secret to a host outside the frankx allowlist')
   await mkdir(opts.out, { recursive: true })
 
-  const endpoint = `wss://api.cloudflare.com/client/v4/accounts/${account}/browser-run/devtools/browser`
   let cdp
+  let localBrowser = null
   try {
-    cdp = await Cdp.open(endpoint, token)
+    if (token && account) {
+      cdp = await Cdp.open(`wss://api.cloudflare.com/client/v4/accounts/${account}/browser-run/devtools/browser`, token)
+    } else {
+      const { default: puppeteer } = await import(pathToFileURL(browserModule).href)
+      localBrowser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
+      cdp = await Cdp.open(localBrowser.wsEndpoint(), null)
+    }
   } catch (error) {
+    await localBrowser?.close()
     fail(error.message)
   }
 
@@ -167,6 +177,7 @@ async function main() {
     await cdp.send('Target.closeTarget', { targetId }).catch(() => {})
   } finally {
     cdp.close()
+    await localBrowser?.close()
   }
 
   const markdown = summarize(opts.url, results)
