@@ -102,7 +102,13 @@ test('experiences, journeys and technology map to real programmes, guides and as
   const { frontier } = await import('../../content/partnerships/university-experience.ts')
   // A forecast is quoted with its author, date and interest, never stated as FrankX's own fact.
   assert.match(frontier.attribution, /Wang.*Meta.*2026/)
-  assert.ok(frontier.interest && frontier.title[1].endsWith('?'))
+  assert.ok(frontier.interest && /not yet funded, hosted or approved/.test(frontier.lead))
+  const { manifesto, keynote, family, charter } = await import('../../content/partnerships/university-experience.ts')
+  // The proposition never claims superintelligence exists or that Starlight has it.
+  assert.match(manifesto.lead.join(' '), /Nobody has shown that it has arrived, and we do not claim to hold it/)
+  assert.equal(manifesto.principles.length, 6)
+  assert.ok(programmeIds.includes(keynote.programme) && charter.length === 5)
+  for (const item of family) assert.ok(item.href === null || new URL(item.href).protocol === 'https:')
   assert.equal(frontier.scenarios.length, 3)
   assert.equal(frontier.errors.length, 2)
   assert.ok(frontier.questions.length >= 6 && fs.existsSync(`public${frontier.image}`))

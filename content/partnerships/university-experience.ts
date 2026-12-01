@@ -269,8 +269,9 @@ export const pendingFees = [
 // forecast is attributed and dated, the forecaster's interest is disclosed, a
 // scenario range replaces a date, and both errors are stated before a choice.
 export const frontier = {
-  kicker: 'The question behind all of this',
-  title: ['If superintelligence is arriving,', 'what should a university do this year?'],
+  kicker: 'Proposed interdisciplinary research programme',
+  title: ['Humanity in the Age', 'of Superintelligence.'],
+  lead: 'A research programme I am proposing to universities: one claim from the frontier, examined by every faculty it touches. It is not yet funded, hosted or approved anywhere. It begins with a sentence and eight questions.',
   quote: 'Superintelligence is arriving. How humanity acts over the next year will have great consequence on what future world we live in.',
   attribution: 'Alexandr Wang, chief AI officer at Meta, in an article on X, 22 November 2026',
   source: 'https://x.com/alexandr_wang/article/2124636606959345776',
@@ -301,8 +302,68 @@ export const frontier = {
   reading: [
     { who: 'Alexandr Wang, Meta', what: 'Superintelligence is Arriving', when: 'Article on X, November 2026', href: 'https://x.com/alexandr_wang/article/2124636606959345776' },
     { who: 'Mark Zuckerberg, Meta', what: 'Personal Superintelligence', when: 'Open letter, July 2025', href: 'https://www.meta.com/superintelligence/' },
+    { who: 'Mark Zuckerberg, Meta', what: 'The Future is for Everyone', when: 'Essay, 2026', href: 'https://www.meta.com/thefutureisforeveryone/' },
     { who: 'Sam Altman, OpenAI', what: 'The Gentle Singularity', when: 'Essay, June 2025', href: 'https://blog.samaltman.com/the-gentle-singularity' },
     { who: 'Dario Amodei, Anthropic', what: 'Machines of Loving Grace', when: 'Essay, October 2024', href: 'https://www.darioamodei.com/essay/machines-of-loving-grace' },
   ],
   readingNote: 'Each of these authors leads a company that gains if its forecast is believed. Read them as primary sources, then test them.',
+} as const
+
+// The larger proposition. Starlight's own position, stated as belief and practice.
+// Nothing here says superintelligence exists or that Starlight has it.
+export const manifesto = {
+  kicker: 'The age of superintelligence',
+  title: ['Intelligence is becoming abundant.', 'What we make of it is still ours.'],
+  lead: [
+    'For most of history the scarce thing was someone who could think a problem through with you. That is changing quickly. The laboratories building these systems say something far larger is close.',
+    'Nobody has shown that it has arrived, and we do not claim to hold it. We work on the part a university can own: what people learn, make and decide when capable help is everywhere.',
+  ],
+  principles: [
+    { name: 'Human agency', text: 'A person signs the work. Every system we build can be stopped, inspected and overruled.' },
+    { name: 'Creativity', text: 'A film, a song or a company once needed a crew. Now it needs a point of view, and that can be taught.' },
+    { name: 'Scientific discovery', text: 'A tireless research partner changes what a small group can attempt. A result counts when someone else has rerun it.' },
+    { name: 'Intellectual sovereignty', text: 'Your data, your prompts and your work stay yours. So does the ability to think without the machine.' },
+    { name: 'Responsible progress', text: 'Move at the speed of evidence. Say what was tested, what failed and what is still a guess.' },
+    { name: 'Shared prosperity', text: 'The guides are free and the source is open. Capability that stays with a few is a failure of design.' },
+  ],
+} as const
+
+export const keynote = {
+  kicker: 'The signature keynote',
+  title: ['Humanity at the', 'Intelligence Frontier.'],
+  lead: 'Forty-five minutes that leave a room clear-eyed and ready to build. What the laboratories have actually shipped. What they forecast, and who gains if you believe them. Then the part that belongs to us: what a student, a researcher and an institution can do on Monday.',
+  acts: [
+    { name: 'What is real', text: 'Live demonstrations and primary sources. A film, a song and a working product made in front of the room.' },
+    { name: 'What is forecast', text: 'The claims of the frontier laboratories, each with its author, its date and its interest. Three ways the next years could go.' },
+    { name: 'What is ours', text: 'Agency, craft and judgment. The skills that hold their value in every scenario, and how a university teaches them.' },
+  ],
+  programme: 'keynote' as const,
+  image: img('university-of-tomorrow'),
+} as const
+
+// How we work with an institution. Each line is a commitment already made on these pages.
+export const charter = [
+  { name: 'Academic independence', text: 'Your faculty set the learning goals, the assessment and the research method. I do not grade and I do not steer findings.' },
+  { name: 'Student work stays with students', text: 'No assignment of intellectual property, and nothing of ours to buy or install.' },
+  { name: 'Consent before data', text: 'Teaching runs on public or synthetic material. Research with participants waits for your ethics process.' },
+  { name: 'Prices in writing', text: 'A written scope and quote before any date is held.' },
+  { name: 'Interests disclosed', text: 'Three referral relationships, each named on this page. No technology company pays for a place in the teaching.' },
+] as const
+
+// The wider house. `href: null` marks a direction that has no public home yet.
+export const family = [
+  { name: 'Starlight Intelligence', line: 'Architecting the age of superintelligence.', href: 'https://starlightintelligence.ai' },
+  { name: 'Starlight Academy', line: 'Education for the age of superintelligence.', href: 'https://www.starlightintelligence.academy' },
+  { name: 'Starlight Institute', line: 'What happens when intelligence becomes abundant?', href: null },
+  { name: 'Project Prometheus', line: 'Beyond artificial intelligence. Towards human advancement.', href: null },
+  { name: 'Arcanea', line: 'A universe without limits to imagination.', href: 'https://arcanea.ai' },
+  { name: 'Agentic Income', line: 'Economic agency in the age of intelligence.', href: 'https://agenticincome.ai' },
+  { name: 'GenCreator', line: 'The imagination engine.', href: 'https://gencreator.ai' },
+] as const
+
+export const closing = {
+  kicker: 'The campaign',
+  title: ['What will humanity', 'create next?'],
+  lead: 'It starts in one room, on one campus, with people who decide to make something. Bring an experience to yours, or keep learning with us after the session ends.',
+  academy: { label: 'Continue at Starlight Academy', href: 'https://www.starlightintelligence.academy' },
 } as const

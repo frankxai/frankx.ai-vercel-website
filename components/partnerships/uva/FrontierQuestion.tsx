@@ -11,6 +11,7 @@ export default function FrontierQuestion({ compact = false, action }: { compact?
       <header className={s.head} data-reveal>
         <p className={s.kicker}><span className={s.rule} aria-hidden="true" />{frontier.kicker}</p>
         <h2 id="frontier-title">{frontier.title[0]} <em>{frontier.title[1]}</em></h2>
+        <p>{frontier.lead}</p>
       </header>
       <figure className={s.frontierArt} data-wipe><Image src={frontier.image} alt={frontier.alt} fill sizes="(max-width: 900px) 100vw, 36vw" /></figure>
     </div>
@@ -32,7 +33,7 @@ export default function FrontierQuestion({ compact = false, action }: { compact?
     </>}
 
     <div className={s.questions} data-reveal>
-      <h3>Questions a student could take on</h3>
+      <h3>Eight questions a student could take on</h3>
       <ol>{frontier.questions.map(item => <li key={item.q}><p>{item.q}</p><span>{item.field}</span></li>)}</ol>
       {action}
     </div>

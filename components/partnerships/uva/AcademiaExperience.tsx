@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import type { AudienceId } from '@/content/partnerships/university-collaboration'
 import { universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
-import { capabilities, experiences, hero, journeys, library, milestones, relationLabel, ventures, type Experience } from '@/content/partnerships/university-experience'
+import { capabilities, charter, closing, experiences, family, hero, journeys, keynote, library, manifesto, milestones, relationLabel, ventures, type Experience } from '@/content/partnerships/university-experience'
 import { MEET_AND_GROW_URL } from '@/lib/cta-links'
 import { trackEvent } from '@/lib/analytics'
 import { Standards } from './CampusRoutes'
@@ -142,8 +142,16 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     </section>
 
     <nav className={s.nav} aria-label="On this page"><div>
-      <a href="#experiences">Experiences</a><a href="#frontier">The question</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#founder">Founder</a><a href="#campus">Your campus</a>
+      <a href="#experiences">Experiences</a><a href="#keynote">Keynote</a><a href="#frontier">Research</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#founder">Founder</a><a href="#campus">Your campus</a>
     </div></nav>
+
+    <section id="proposition" className={`${s.section} ${s.manifesto}`} aria-labelledby="proposition-title">
+      <header className={s.head} data-reveal><Kicker>{manifesto.kicker}</Kicker><h2 id="proposition-title">{manifesto.title[0]} <em>{manifesto.title[1]}</em></h2></header>
+      <div className={s.manifestoBody}>
+        <div className={s.manifestoLead} data-reveal>{manifesto.lead.map(text => <p key={text}>{text}</p>)}</div>
+        <ol className={s.principles}>{manifesto.principles.map((item, i) => <li key={item.name} data-reveal><span className={s.count}>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.text}</p></li>)}</ol>
+      </div>
+    </section>
 
     <section id="experiences" className={s.section} aria-labelledby="experiences-title">
       <header className={s.head} data-reveal><Kicker>Five signature experiences</Kicker><h2 id="experiences-title">Intelligence meets <em>imagination.</em></h2>
@@ -158,6 +166,15 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
           <button type="button" className={s.textLink} onClick={event => openExperience(item, event.currentTarget)}>Open the experience <ArrowRight size={15} aria-hidden="true" /></button>
         </div>
       </li>)}</ol>
+    </section>
+
+    <section id="keynote" className={s.keynote} aria-labelledby="keynote-title">
+      <div className={s.keynoteArt} data-wipe><Image src={keynote.image} alt="" fill sizes="100vw" /></div>
+      <div className={s.keynoteInner}>
+        <div data-reveal><Kicker>{keynote.kicker}</Kicker><h2 id="keynote-title">{keynote.title[0]} <em>{keynote.title[1]}</em></h2><p className={s.keynoteLead}>{keynote.lead}</p>
+          <div className={s.actions}><button type="button" className={s.cta} onClick={() => commission(programmeOf(keynote.programme), 'academic', 'keynote')}>Book the keynote <ArrowRight size={16} aria-hidden="true" /></button><span className={s.keynoteMeta}>{programmeOf(keynote.programme).format} · {programmeOf(keynote.programme).fee}</span></div></div>
+        <ol className={s.acts}>{keynote.acts.map((item, i) => <li key={item.name} data-reveal><span>Act {i + 1}</span><h3>{item.name}</h3><p>{item.text}</p></li>)}</ol>
+      </div>
     </section>
 
     <FrontierQuestion action={<button type="button" className={s.cta} onClick={() => commission(programmeOf('research'), 'academic', 'frontier')}>Take one of these into your course <ArrowRight size={16} aria-hidden="true" /></button>} />
@@ -226,6 +243,11 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
         </article>
       </div>
 
+      <div className={s.charter} data-reveal>
+        <h3>How we work with your institution</h3>
+        <ol>{charter.map(item => <li key={item.name}><strong>{item.name}</strong><p>{item.text}</p></li>)}</ol>
+      </div>
+
       <details id="formats" className={s.fees} ref={fees}>
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
         <div className={s.feeTable} role="table" aria-label="Programme formats and fees">
@@ -239,6 +261,12 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       </details>
 
       <div className={s.inquiry}>{intake}</div>
+    </section>
+
+    <section id="next" className={`${s.section} ${s.closing}`} aria-labelledby="next-title">
+      <header className={s.head} data-reveal><Kicker>{closing.kicker}</Kicker><h2 id="next-title">{closing.title[0]} <em>{closing.title[1]}</em></h2><p>{closing.lead}</p>
+        <div className={s.actions}><a href="#campus" className={s.cta}>Bring Starlight to your campus <ArrowRight size={16} aria-hidden="true" /></a><a href={closing.academy.href} className={s.ghost} onClick={() => trackEvent('university_academy_click', { placement: 'closing' })}>{closing.academy.label} <ArrowUpRight size={16} aria-hidden="true" /></a></div></header>
+      <ul className={s.family} data-reveal>{family.map(item => <li key={item.name}>{item.href ? <a href={item.href}>{item.name} <ArrowUpRight size={13} aria-hidden="true" /></a> : <span>{item.name}<small>In formation</small></span>}<p>{item.line}</p></li>)}</ul>
     </section>
 
     <details className={s.dossier} id="university-dossier">
