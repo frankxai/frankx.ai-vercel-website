@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: PageProps) {
     });
   }
 
-  // Prefer the book's static cover image — reliable, works on every platform.
-  // /api/og is dynamic but next/og has issues in Next 16 (empty body in
-  // production); the cover JPG is a real file that always renders.
-  const ogImage = book.coverImage || `/api/og?title=${encodeURIComponent(book.title)}`;
+  // Prefer the book's static cover image. A book without a cover gets the
+  // site's static default from createMetadata; /api/og returns an empty body
+  // in production on Next 16, which leaves the link preview with no image.
+  const ogImage = book.coverImage || undefined;
 
   return createMetadata({
     title: `${book.title} — ${book.subtitle}`,

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps) {
   // Prefer per-chapter image if defined, else book cover. /api/og dynamic
   // route has empty-body issues in Next 16 + next/og — static images are
   // the reliable path until next/og stabilizes.
-  const ogImage = chapter.image || book.coverImage || `/api/og?title=${encodeURIComponent(chapter.title)}`;
+  const ogImage = chapter.image || book.coverImage || undefined;
 
   return createMetadata({
     title: `${chapter.title} | ${book.title}`,
