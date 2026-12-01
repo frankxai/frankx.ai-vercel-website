@@ -1,0 +1,91 @@
+name: Preview QA
+
+# Testing stage of the R&D -> testing -> production ladder (docs/ops/ENVIRONMENTS.md).
+# Fires when Vercel reports a finished deployment. Previews get the phone + desktop
+# check before review; production gets the same check as a post-deploy smoke.
+# The browser runs on Cloudflare Browser Run, so no Chromium is installed here.
+#
+# Trust model: deployment_status runs with secrets, so this job never executes code
+# from the deployed commit. It checks out the trusted script from main and only
+# fetches the deployment URL, which must be a starlight-intelligence Vercel host or
+# frankx.ai before any secret is sent to it.
+#
+# Not a required check. Without the secrets it reports a skip, not a pass.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  group: preview-qa-${{ github.event.deployment.sha }}-${{ github.event.deployment.environment }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Preview QA (390px + 1280px)
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check target and secrets
+        id: gate
+        env:
+          TARGET: ${{ github.event.deployment_status.environment_url }}
+          HAS_CF: ${{ secrets.CLOUDFLARE_BROWSER_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          case "$TARGET" in
+            https://frankx.ai|https://frankx.ai/*|https://www.frankx.ai|https://www.frankx.ai/*) ;;
+            https://*-starlight-intelligence.vercel.app|https://*-starlight-intelligence.vercel.app/*) ;;
+            *) echo "::notice::Preview QA skipped: $TARGET is not a frankx deployment host"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          if [ "$HAS_CF" != "true" ]; then
+            echo "::notice::Preview QA skipped: CLOUDFLARE_BROWSER_TOKEN / CLOUDFLARE_ACCOUNT_ID repo secrets are not set"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.gate.outputs.run == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts/qa
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: '24'
+
+      - name: Run preview QA
+        id: qa
+        if: steps.gate.outputs.run == 'true'
+        env:
+          TARGET: ${{ github.event.deployment_status.environment_url }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BROWSER_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: node scripts/qa/preview-qa.mjs "$TARGET" --out "$RUNNER_TEMP/preview-qa"
+
+      - name: Upload screenshots
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preview-qa-${{ github.event.deployment.environment }}-${{ github.event.deployment.sha }}
+          path: ${{ runner.temp }}/preview-qa
+          retention-days: 14
+
+      - name: Report status on the commit
+        if: always() && steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha }}
+          ENVIRONMENT: ${{ github.event.deployment.environment }}
+          OUTCOME: ${{ steps.qa.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          state=$([ "$OUTCOME" = "success" ] && echo success || echo failure)
+          desc=$([ "$state" = "success" ] && echo "390px + 1280px checks passed" || echo "a phone or desktop check failed; see run")
+          gh api "repos/${{ github.repository }}/statuses/$SHA" \
+            -f state="$state" -f context="preview-qa/$ENVIRONMENT" -f description="$desc" -f target_url="$RUN_URL" >/dev/null
