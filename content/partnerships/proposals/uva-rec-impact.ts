@@ -173,9 +173,9 @@ export const pilotSteps = [
 // The Amsterdam page. `confirmed` holds only what Frank has confirmed in writing to this repo's
 // record; named people and correspondence stay out until they give permission.
 export const amsterdam = {
-  eyebrow: 'Frank Riemer · Starlight Intelligence × REC Impact Fellowship',
+  eyebrow: 'Frank Riemer · Impact Fellow, REC Impact',
   title: ['Intelligence, imagination', 'and the future we create.'],
-  copy: 'A partnership between Frank Riemer, Starlight Intelligence and the REC Impact Fellowship at the University of Amsterdam. Teaching, venture building and research on advanced AI.',
+  copy: 'Frank Riemer is an Impact Fellow at REC Impact, University of Amsterdam. His fellowship explores advanced AI, entrepreneurship and human potential.',
   facts: [
     { value: 'Signed', label: 'Fellowship agreement countersigned' },
     { value: '8 Dec', label: 'First SME AI workshop' },
@@ -185,7 +185,7 @@ export const amsterdam = {
   image: '/images/partnerships/universities/academia/amsterdam.webp',
   alt: 'An imagined Amsterdam canal at blue hour with a glass and brick academic building, its windows lit',
   caption: 'Illustration. Not a photograph of a UvA building.',
-  notice: 'Frank Riemer and Starlight Intelligence, with the REC Impact Fellowship. Not an official UvA publication.',
+  notice: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
 } as const
 
 export const introduction = {

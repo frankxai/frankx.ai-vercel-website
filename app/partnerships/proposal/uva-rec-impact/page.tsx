@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'A fellowship working page by Frank Riemer',
-    description: 'Frank Riemer and Starlight Intelligence, with the REC Impact Fellowship. Not an official UvA publication.',
+    description: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
     images: [],
   },
   twitter: {
     card: 'summary',
     title: 'A fellowship working page by Frank Riemer',
-    description: 'Frank Riemer and Starlight Intelligence, with the REC Impact Fellowship. Not an official UvA publication.',
+    description: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
     images: [],
   },
 }
