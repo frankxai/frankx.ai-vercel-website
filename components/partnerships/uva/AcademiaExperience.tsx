@@ -47,7 +47,7 @@ function Mark({ logo, name }: { logo: string | null; name: string }) {
   return <span className={s.mark} aria-hidden="true">{logo ? <Image src={logo} alt="" width={24} height={24} unoptimized /> : name.slice(0, 1)}</span>
 }
 
-function ExperienceDetail({ item, onClose, onCommission }: { item: Experience; onClose: () => void; onCommission: () => void }) {
+function ExperienceDetail({ item, onClose, onLeave, onCommission }: { item: Experience; onClose: () => void; onLeave: () => void; onCommission: () => void }) {
   return <div className={s.sheet}>
     <button type="button" className={s.close} onClick={onClose} aria-label="Close"><X size={20} /></button>
     <div className={s.sheetArt}><Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 960px" /></div>
@@ -59,7 +59,7 @@ function ExperienceDetail({ item, onClose, onCommission }: { item: Experience; o
         <section><h4>What people leave with</h4><ul>{item.outcomes.map(text => <li key={text}>{text}</li>)}</ul></section>
         <section><h4>Projects we could run</h4><ul>{item.projects.map(text => <li key={text}>{text}</li>)}</ul></section>
         <section><h4>On the table</h4><p className={s.chips}>{item.technologies.map(name => <span key={name}>{name}</span>)}</p>
-          <h4>Read first</h4><ul className={s.links}>{item.resources.map(link => <li key={link.href}><a href={link.href} onClick={link.href.startsWith('#') ? onClose : undefined}>{link.label} <ArrowRight size={14} aria-hidden="true" /></a></li>)}</ul></section>
+          <h4>Read first</h4><ul className={s.links}>{item.resources.map(link => <li key={link.href}><a href={link.href} onClick={link.href.startsWith('#') ? onLeave : undefined}>{link.label} <ArrowRight size={14} aria-hidden="true" /></a></li>)}</ul></section>
         <section><h4>Formats</h4><ul className={s.formats}>{item.formats.map(id => { const p = programmeOf(id); return <li key={id}><span><strong>{p.name}</strong>{p.format}</span><em>{p.fee}</em></li> })}</ul></section>
       </div>
       <div className={s.sheetFoot}><button type="button" className={s.cta} onClick={onCommission}>{item.cta.label} <ArrowRight size={16} aria-hidden="true" /></button><a className={s.quiet} href={MEET_AND_GROW_URL}><Calendar size={16} aria-hidden="true" /> Book a planning call</a></div>
@@ -90,15 +90,15 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
         gsap.from(element, { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
       })
-      gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach(element => {
-        gsap.fromTo(element, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 92%', once: true } })
-      })
     })
     return () => media.revert()
   }, { scope: root })
 
   useEffect(() => {
-    function openLinked() { if (['#formats', '#programme-scope', '#programmes'].includes(window.location.hash) && fees.current) fees.current.open = true }
+    function openLinked() {
+      const linked = ['#formats', '#programme-scope', '#programmes'].includes(window.location.hash) || new URLSearchParams(window.location.search).has('programme')
+      if (linked && fees.current) fees.current.open = true
+    }
     openLinked()
     window.addEventListener('hashchange', openLinked)
     return () => window.removeEventListener('hashchange', openLinked)
@@ -146,7 +146,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
     <section id="proposition" className={`${s.section} ${s.manifesto}`} aria-labelledby="proposition-title">
       <header className={s.head} data-reveal><Kicker>{manifesto.kicker}</Kicker><h2 id="proposition-title">{manifesto.title[0]} <em>{manifesto.title[1]}</em></h2></header>
-      <figure className={s.manifestoArt} data-wipe><Image src={manifesto.image} alt={manifesto.alt} fill sizes="100vw" /><figcaption>{manifesto.caption}</figcaption></figure>
+      <figure className={s.manifestoArt}><Image src={manifesto.image} alt={manifesto.alt} fill sizes="100vw" /><figcaption>{manifesto.caption}</figcaption></figure>
       <div className={s.manifestoBody}>
         <div className={s.manifestoLead} data-reveal>{manifesto.lead.map(text => <p key={text}>{text}</p>)}</div>
         <ol className={s.principles}>{manifesto.principles.map((item, i) => <li key={item.name} data-reveal><span className={s.count}>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.text}</p></li>)}</ol>
@@ -157,7 +157,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       <header className={s.head} data-reveal><Kicker>Five signature experiences</Kicker><h2 id="experiences-title">Intelligence meets <em>imagination.</em></h2>
         <p>Each one is a room people walk into with an idea and leave with something made. Open any of them for outcomes, example projects, the tools on the table and the formats it comes in.</p></header>
       <ol className={s.experiences}>{experiences.map((item, i) => <li key={item.id} className={s.experience}>
-        <button type="button" className={s.experienceArt} data-wipe onClick={event => openExperience(item, event.currentTarget)} aria-label={`Open ${item.name}`}>
+        <button type="button" className={s.experienceArt} onClick={event => openExperience(item, event.currentTarget)} aria-label={`Open ${item.name}`}>
           {item.preview ? <video src={item.preview} poster={item.image} muted loop playsInline preload="none" /> : <Image src={item.image} alt="" fill sizes="(max-width: 900px) 100vw, 58vw" />}
         </button>
         <div className={s.experienceCopy} data-reveal>
@@ -169,7 +169,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     </section>
 
     <section id="keynote" className={s.keynote} aria-labelledby="keynote-title">
-      <div className={s.keynoteArt} data-wipe><Image src={keynote.image} alt="" fill sizes="100vw" /></div>
+      <div className={s.keynoteArt}><Image src={keynote.image} alt="" fill sizes="100vw" /></div>
       <div className={s.keynoteInner}>
         <div data-reveal><Kicker>{keynote.kicker}</Kicker><h2 id="keynote-title">{keynote.title[0]} <em>{keynote.title[1]}</em></h2><p className={s.keynoteLead}>{keynote.lead}</p>
           <div className={s.actions}><button type="button" className={s.cta} onClick={() => commission(programmeOf(keynote.programme), 'academic', 'keynote')}>Book the keynote <ArrowRight size={16} aria-hidden="true" /></button><span className={s.keynoteMeta}>{programmeOf(keynote.programme).format} · {programmeOf(keynote.programme).fee}</span></div></div>
@@ -214,7 +214,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
     <section id="founder" className={`${s.section} ${s.founder}`} aria-labelledby="founder-title">
       <span id="your-host" className={s.anchor} />
-      <figure data-wipe><Image src="/images/portraits/frank-presenting-oracle-2025.jpg" alt="Frank Riemer presenting to a room in Amsterdam" width={960} height={720} sizes="(max-width: 900px) 100vw, 42vw" /><figcaption>Presenting in Amsterdam, 2025</figcaption></figure>
+      <figure><Image src="/images/portraits/frank-presenting-oracle-2025.jpg" alt="Frank Riemer presenting to a room in Amsterdam" width={960} height={720} sizes="(max-width: 900px) 100vw, 42vw" /><figcaption>Presenting in Amsterdam, 2025</figcaption></figure>
       <div data-reveal>
         <Kicker>Frank Riemer · AI Architect</Kicker>
         <h2 id="founder-title">Built at the intersection of intelligence, creativity <em>and enterprise.</em></h2>
@@ -254,6 +254,10 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       <span id="programmes" className={s.anchor} />
       <details id="formats" className={s.fees} ref={fees}>
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
+        <div className={s.scope} aria-live="polite">
+          <h3>{selected.name} <em>{selected.format} · {selected.fee}</em></h3>
+          <dl><div><dt>The session</dt><dd>{selected.session}</dd></div><div><dt>Host preparation</dt><dd>{selected.host}</dd></div><div><dt>Budget owner</dt><dd>{selected.buyer}</dd></div></dl>
+        </div>
         <div className={s.feeTable} role="table" aria-label="Programme formats and fees">
           {universityProgrammes.map(item => <div role="row" key={item.id} aria-current={selected.id === item.id ? 'true' : undefined}>
             <div role="cell"><strong>{item.name}</strong><span>{item.format} · {item.audience}</span></div>
@@ -280,7 +284,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     </details>
 
     <dialog ref={dialog} className={s.dialog} aria-labelledby="experience-title" onClose={() => setOpen(null)} onClick={event => { if (event.target === dialog.current) closeExperience() }}>
-      {open && <ExperienceDetail item={open} onClose={closeExperience} onCommission={() => commission(programmeOf(open.cta.programme), open.cta.audience, `experience:${open.id}`)} />}
+      {open && <ExperienceDetail item={open} onClose={closeExperience} onLeave={() => setOpen(null)} onCommission={() => commission(programmeOf(open.cta.programme), open.cta.audience, `experience:${open.id}`)} />}
     </dialog>
   </div>
 }

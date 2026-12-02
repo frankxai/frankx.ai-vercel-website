@@ -163,7 +163,7 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         </div>
       </>
       case 2: return <>
-        <Heading label="Websites and working demos" title="Open the files. Ask difficult questions.">Everything I build with is public. Start with the instructions my agents work from, then decide what’s worth testing.</Heading>
+        <Heading label="Websites and working demos" title="Open the files. Ask difficult questions.">The systems linked here are public. Start with the instructions my agents work from, then decide what’s worth testing.</Heading>
         {amsterdamPage && sites}
         <div className={s.evidenceNote}><FileText size={19} aria-hidden="true" /><div><strong>{proposal.evidence.label}</strong><p>{proposal.evidence.detail}</p>{proposal.evidence.reportUrl && <External href={proposal.evidence.reportUrl}>Canonical evidence report</External>}</div></div>
         <div className={s.sourceGrid}>{sourceProjects.map(project => <article key={project.name} className={s.sourceCard}><span className={s.verified}>{project.status}</span><p className={s.eyebrow}>{project.category}</p><h3>{project.name}</h3><p>{project.description}</p><p className={s.inspectPrompt}>{project.inspect}</p><div className={s.linkRow}><External href={project.url}>GitHub</External><External href={project.artifact}>Pinned source</External></div><p className={s.caption}><a href={project.licenseUrl} target="_blank" rel="noopener noreferrer">{project.license}</a></p><p className={s.caption}>{project.limit}</p></article>)}</div>

@@ -403,3 +403,10 @@ details[open] > summary .plus { transform: rotate(45deg); }
 @media (min-width: 901px) { .intro img { aspect-ratio: 5 / 4; } .intro { align-items: center; } .intro figure { position: static; } }
 .anchor { display: block; scroll-margin-top: 96px; }
 .ivory .inquiry { --muted: #a9b8ae; --soft: #c9d4cc; --hair: rgba(237,242,238,.18); }
+.scope { padding: 22px 0 26px; border-top: 1px solid var(--hair); }
+.page .scope h3 { margin: 0 0 14px; font: 400 clamp(22px, 2.2vw, 30px)/1.15 var(--font-serif-editorial), Georgia, serif; }
+.scope h3 em { display: block; margin-top: 6px; font: 500 14px/1.4 var(--font-inter), sans-serif; color: var(--soft); font-style: normal; }
+.scope dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; margin: 0; }
+.scope dt { margin-bottom: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.scope dd { margin: 0; font-size: 15.5px; line-height: 1.55; }
+@media (max-width: 800px) { .scope dl { grid-template-columns: 1fr; } }
