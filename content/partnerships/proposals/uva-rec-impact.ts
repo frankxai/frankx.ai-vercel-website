@@ -189,7 +189,7 @@ export const amsterdam = {
 } as const
 
 export const introduction = {
-  title: ['I teach, build and run', 'applied AI.'],
+  title: ['Who you’d be', 'working with.'],
   paragraphs: [
     'I’m Frank Riemer, founder of Starlight Intelligence, an applied AI lab in Amsterdam. Before this I spent almost five years at Oracle, most recently as an AI Architect in the EMEA AI Center of Excellence.',
     'I teach students, run workshops and build with founders. Through the REC Impact Fellowship I’m bringing that work to the University of Amsterdam.',
@@ -221,16 +221,22 @@ export const initiatives = [
     first: 'A seminar led by an academic.' },
 ] as const
 
-export const horizon = {
-  note: 'Each step is agreed with a partner at the university before it runs.',
-  ninety: [
-    'Run the SME AI workshop on 8 December.',
-    'Teach one guest lecture or studio session in an existing course.',
-    'Agree one research question with an academic lead.',
+export const value = {
+  title: ['What the university', 'gets from this.'],
+  lead: 'One partnership, built around the people on campus who can use it this year.',
+  groups: [
+    { who: 'Students', line: 'Build with frontier AI.', text: 'Hands-on sessions where students ship a film, a product or a working prototype, then learn to judge what the model got wrong.' },
+    { who: 'Founders and SMEs', line: 'Put AI to work this quarter.', text: 'Workshops and clinics that end with one process running on AI, a way to check it, and a clear view of what it costs.' },
+    { who: 'Researchers', line: 'Study what is changing.', text: 'Engineering support, open tooling and study designs for research on human and AI work, and on where advanced AI is heading.' },
   ],
-  sixMonths: [
-    'A student challenge, run once and published.',
-    'One study under way, with ethics review in place.',
-    'A public seminar on superintelligence.',
+} as const
+
+export const roadmap = {
+  title: ['The first', 'six months.'],
+  lead: 'A confirmed start in December, then one step at a time with course leads and researchers.',
+  phases: [
+    { when: 'December', name: 'Launch', items: ['SME AI workshop on 8 December, confirmed.'] },
+    { when: 'By March', name: 'Teach', items: ['A guest lecture or studio session inside an existing course.', 'One research question agreed with an academic lead.'] },
+    { when: 'By June', name: 'Establish', items: ['A student challenge, run and published.', 'A first study under way, with ethics review in place.', 'A public seminar on superintelligence.'] },
   ],
 } as const

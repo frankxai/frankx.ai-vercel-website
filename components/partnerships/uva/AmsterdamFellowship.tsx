@@ -6,10 +6,13 @@ import { type ReactNode, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { amsterdam, band, horizon, initiatives, introduction } from '@/content/partnerships/proposals/uva-rec-impact'
+import { amsterdam, band, initiatives, introduction, roadmap, value } from '@/content/partnerships/proposals/uva-rec-impact'
 import s from './academia.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+// Surfaces use the site's shared liquid-glass classes from lib/liquid/liquid.css.
+const glass = 'liquid-glass liquid-glass--interactive'
 
 export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
@@ -41,32 +44,32 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
           <a href="#conversation" className={s.ghost}>Book a conversation</a>
         </div>
       </div>
-      <dl id="status" className={s.facts} data-hero-fade>{amsterdam.facts.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+      <dl id="status" className={`${s.facts} liquid-glass`} data-hero-fade>{amsterdam.facts.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       <p className={s.heroCaption}>{amsterdam.caption}</p>
     </section>
 
-    <section id="introduction" className={`${s.section} ${s.ivory}`} aria-labelledby="introduction-title">
-      <div className={s.intro}>
-        <div data-reveal>
-          <h2 id="introduction-title">{introduction.title[0]} <em>{introduction.title[1]}</em></h2>
-          {introduction.paragraphs.map(text => <p key={text}>{text}</p>)}
-        </div>
-        <figure data-reveal>
-          <Image src={introduction.image} alt={introduction.alt} width={960} height={720} sizes="(max-width: 900px) 100vw, 40vw" />
-          <figcaption>{introduction.caption}</figcaption>
-        </figure>
-      </div>
+    <section id="value" className={s.section} aria-labelledby="value-title">
+      <header className={s.head} data-reveal>
+        <h2 id="value-title">{value.title[0]} <em>{value.title[1]}</em></h2>
+        <p>{value.lead}</p></header>
+      <div className={s.trio}>{value.groups.map(item => <article key={item.who} className={`${s.glassCard} ${glass}`} data-reveal>
+        <p className={s.cardLabel}>{item.who}</p>
+        <h3>{item.line}</h3>
+        <p>{item.text}</p>
+      </article>)}</div>
     </section>
 
-    <section id="initiatives" className={`${s.section} ${s.ivory}`} aria-labelledby="initiatives-title">
+    <section id="initiatives" className={`${s.section} ${s.tight}`} aria-labelledby="initiatives-title">
       <header className={s.head} data-reveal>
         <h2 id="initiatives-title">Three initiatives <em>for Amsterdam.</em></h2>
         <p>{amsterdam.scope}</p></header>
-      <ol className={s.initiatives}>{initiatives.map((item, i) => <li key={item.id} data-reveal data-agreed={item.agreed}>
-        <span className={s.initiativeNumber} aria-hidden="true">{i + 1}</span>
-        <div><h3>{item.name}</h3><p>{item.text}</p>
-        <dl><dt>{item.agreed ? 'Confirmed' : 'Proposed first session'}</dt><dd>{item.first}</dd></dl></div>
-        <figure><Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 34vw" /></figure>
+      <ol className={s.trio}>{initiatives.map((item, i) => <li key={item.id} className={`${s.glassCard} ${s.initiative} ${glass}`} data-reveal>
+        <figure><Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 30vw" /><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></figure>
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.text}</p>
+          <p className={s.session} data-agreed={item.agreed}><span>{item.agreed ? 'Confirmed' : 'Proposed first session'}</span>{item.first}</p>
+        </div>
       </li>)}</ol>
     </section>
 
@@ -78,13 +81,27 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
 
     <section id="horizon" className={s.section} aria-labelledby="horizon-title">
       <header className={s.head} data-reveal>
-        <h2 id="horizon-title">Ninety days, <em>then six months.</em></h2>
-        <p>{horizon.note}</p></header>
-      <div className={s.horizon}>
-        <div data-reveal><h3>First 90 days</h3><ol>{horizon.ninety.map(text => <li key={text}>{text}</li>)}</ol></div>
-        <div data-reveal><h3>By six months</h3><ol>{horizon.sixMonths.map(text => <li key={text}>{text}</li>)}</ol></div>
+        <h2 id="horizon-title">{roadmap.title[0]} <em>{roadmap.title[1]}</em></h2>
+        <p>{roadmap.lead}</p></header>
+      <ol className={s.roadmap}>{roadmap.phases.map(phase => <li key={phase.name} className={`${s.glassCard} ${glass}`} data-reveal>
+        <p className={s.cardLabel}>{phase.when}</p>
+        <h3>{phase.name}</h3>
+        <ul>{phase.items.map(text => <li key={text}>{text}</li>)}</ul>
+      </li>)}</ol>
+    </section>
+
+    <section id="introduction" className={`${s.section} ${s.tight}`} aria-labelledby="introduction-title">
+      <div className={`${s.intro} ${s.introDark}`}>
+        <div data-reveal>
+          <h2 id="introduction-title">{introduction.title[0]} <em>{introduction.title[1]}</em></h2>
+          {introduction.paragraphs.map(text => <p key={text}>{text}</p>)}
+          <div className={s.journeyActions}><a href="#conversation" className={s.cta}>Plan a session with me <ArrowRight size={16} aria-hidden="true" /></a><span className={s.launchDark}>{launch}</span></div>
+        </div>
+        <figure className="liquid-glass" data-reveal>
+          <Image src={introduction.image} alt={introduction.alt} width={960} height={720} sizes="(max-width: 900px) 100vw, 40vw" />
+          <figcaption>{introduction.caption}</figcaption>
+        </figure>
       </div>
-      <div className={s.journeyActions}><a href="#conversation" className={s.cta}>Plan a session with me <ArrowRight size={16} aria-hidden="true" /></a><span className={s.launchDark}>{launch}</span></div>
     </section>
   </div>
 }

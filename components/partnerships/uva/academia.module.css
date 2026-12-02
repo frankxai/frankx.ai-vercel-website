@@ -413,3 +413,37 @@ details[open] > summary .plus { transform: rotate(45deg); }
 /* A link reached by keyboard before its section has faded in must be visible. */
 .page [data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
 .scope button { margin-bottom: 16px; }
+
+/* Amsterdam page, revision 6: the site's liquid-glass surfaces on a dark page. */
+.tight { padding-top: 0; }
+.trio, .roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.glassCard { padding: clamp(22px, 2.4vw, 34px); cursor: default; }
+.glassCard:hover { transform: translateY(-3px); }
+.cardLabel { margin: 0 0 18px; color: var(--champagne); font: 500 11px/1.4 var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.page .glassCard h3 { margin: 0 0 12px; font: 400 clamp(24px, 2.2vw, 32px)/1.1 var(--font-serif-editorial), Georgia, serif; letter-spacing: -.025em; color: var(--ink); }
+.glassCard p, .glassCard li { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.6; }
+.initiative { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.initiative figure { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.initiative figure img { object-fit: cover; transition: transform .3s ease; }
+.initiative:hover figure img { transform: scale(1.05); }
+.initiative figure span { position: absolute; left: 18px; bottom: 12px; font: 400 44px/1 var(--font-serif-editorial), Georgia, serif; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.initiative > div { padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; flex: 1; }
+.session { margin-top: auto !important; padding-top: 18px; border-top: 1px solid var(--hair); color: var(--ink) !important; }
+.initiative .session { margin-top: 22px !important; }
+.session span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.session[data-agreed='true'] span { color: #34d399; }
+.roadmap { position: relative; }
+.roadmap ul { list-style: none; margin: 0; padding: 0; }
+.roadmap ul li { position: relative; padding: 12px 0 12px 20px; border-top: 1px solid var(--hair); }
+.roadmap ul li::before { content: ''; position: absolute; left: 0; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
+.introDark p { color: var(--soft); }
+.introDark figure { padding: 10px; }
+.introDark figure img { border-radius: 10px; }
+.introDark figcaption { padding: 0 4px 4px; }
+.introDark .journeyActions { margin-top: 30px; }
+.amsterdam .facts { padding: 18px clamp(18px, 2.4vw, 30px); border-top: 0; width: auto; max-width: max-content; margin-left: max(clamp(22px, 6vw, 104px), calc((100% - 1360px) / 2)); margin-right: auto; }
+@media (max-width: 900px) {
+  .trio, .roadmap { grid-template-columns: 1fr; }
+  .amsterdam .facts { margin-inline: clamp(22px, 6vw, 104px); max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .glassCard:hover { transform: none; } .initiative:hover figure img { transform: none; } }
