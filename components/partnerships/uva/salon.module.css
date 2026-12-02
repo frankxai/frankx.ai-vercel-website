@@ -104,7 +104,8 @@
   .still figcaption { flex-direction: column; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { .primary:hover, .primaryLight:hover { transform: none; } }
-@media print { .still, .invitation, .conversation, .masthead button { display: none; } }
+/* Printing produces the dedicated one-page summary (.printBrief), not the editorial page. */
+@media print { .salon { display: none; } }
 /* The inquiry form keeps its dark styling from collaboration.module.css. */
-.conversation { color: #edf2ee; }
+.conversation { --ink: #edf2ee; --muted: #a7b7b0; --soft: #c9d4cc; --line: #293b33; color: var(--ink); }
 .salon .conversation h3 { color: #edf2ee; }
