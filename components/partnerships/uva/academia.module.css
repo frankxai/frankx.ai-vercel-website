@@ -410,3 +410,6 @@ details[open] > summary .plus { transform: rotate(45deg); }
 .scope dt { margin-bottom: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .scope dd { margin: 0; font-size: 15.5px; line-height: 1.55; }
 @media (max-width: 800px) { .scope dl { grid-template-columns: 1fr; } }
+/* A link reached by keyboard before its section has faded in must be visible. */
+.page [data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
+.scope button { margin-bottom: 16px; }

@@ -256,6 +256,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
         <div className={s.scope} aria-live="polite">
           <h3>{selected.name} <em>{selected.format} · {selected.fee}</em></h3>
+          <button type="button" className={s.quietDark} onClick={() => { trackEvent('university_brief_print', { programme: selected.id }); window.print() }}><Printer size={16} aria-hidden="true" /> Print the {selected.name} brief</button>
           <dl><div><dt>The session</dt><dd>{selected.session}</dd></div><div><dt>Host preparation</dt><dd>{selected.host}</dd></div><div><dt>Budget owner</dt><dd>{selected.buyer}</dd></div></dl>
         </div>
         <div className={s.feeTable} role="table" aria-label="Programme formats and fees">
