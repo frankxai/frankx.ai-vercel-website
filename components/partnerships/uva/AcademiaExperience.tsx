@@ -33,7 +33,7 @@ export function HostBrief({ selected }: { selected: UniversityProgramme }) {
 type Props = {
   selected: UniversityProgramme
   onSelect: (programme: UniversityProgramme, anchor?: string) => void
-  onRoute: (programme: UniversityProgramme | undefined, audience: AudienceId) => void
+  onRoute: (programme: UniversityProgramme | undefined, audience?: AudienceId) => void
   intake: ReactNode
   research: ReactNode
   presentation: ReactNode
@@ -86,9 +86,9 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       gsap.timeline({ defaults: { ease: 'power2.out' } })
         .from('[data-hero-art]', { scale: 1.05, duration: 1.2 }, 0)
         .from('[data-hero-line]', { yPercent: 100, duration: 0.4, stagger: 0.05 }, 0.05)
-        .from('[data-hero-fade]', { autoAlpha: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
+        .from('[data-hero-fade]', { opacity: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
-        gsap.from(element, { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
+        gsap.from(element, { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
       })
       gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach(element => {
         gsap.fromTo(element, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 92%', once: true } })
@@ -98,7 +98,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
   }, { scope: root })
 
   useEffect(() => {
-    function openLinked() { if (['#formats', '#programme-scope'].includes(window.location.hash) && fees.current) fees.current.open = true }
+    function openLinked() { if (['#formats', '#programme-scope', '#programmes'].includes(window.location.hash) && fees.current) fees.current.open = true }
     openLinked()
     window.addEventListener('hashchange', openLinked)
     return () => window.removeEventListener('hashchange', openLinked)
@@ -116,8 +116,9 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     setOpen(item)
     trackEvent('university_experience_open', { experience: item.id })
   }
-  function closeExperience() { setOpen(null); opener.current?.focus() }
-  function commission(programme: UniversityProgramme | undefined, audience: AudienceId, source: string) {
+  // Focus the opener after the dialog has closed; while it is open the rest of the page is inert.
+  function closeExperience() { const target = opener.current; setOpen(null); requestAnimationFrame(() => target?.focus()) }
+  function commission(programme: UniversityProgramme | undefined, audience: AudienceId | undefined, source: string) {
     trackEvent('university_commission_start', { source, programme: programme?.id ?? 'open' })
     setOpen(null)
     onRoute(programme, audience)
@@ -181,7 +182,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     <section id="technology" className={`${s.section} ${s.tech}`} aria-labelledby="technology-title">
       <header className={s.head} data-reveal><Kicker>The frontier technology ecosystem</Kicker><h2 id="technology-title">The world’s most powerful creative technologies. <em>In your hands.</em></h2>
         <p>Organised by what you want to make. Every tool links to a guide I wrote from my own hours in it and to the maker’s own learning material.</p></header>
-      <p className={s.note}>How to read the labels: “In daily use” means I work in the tool and have no commercial tie to its maker. “Referral partner” means I earn a commission if you subscribe through my link, at no extra cost to you. None of these companies sponsors, endorses or commissions the teaching, and every session runs on free tiers or your campus licences.</p>
+      <p className={s.note}>How to read the labels: “In daily use” means I work in the tool and have no commercial tie to its maker. “Referral partner” means I earn a commission if you subscribe through my link, at no extra cost to you. None of these companies sponsors, endorses or commissions the teaching, and I plan sessions around free tiers or your campus licences.</p>
       <div className={s.tabs} role="group" aria-label="Choose a capability">{capabilities.map((item, i) => <button key={item.id} type="button" aria-pressed={capability === i} aria-controls="capability-panel" onClick={() => { setCapability(i); trackEvent('university_capability_select', { capability: item.id }) }}>{item.label}</button>)}</div>
       <div id="capability-panel" className={s.capability} aria-live="polite">
         <p className={s.capabilityLine}>{capabilities[capability].line}</p>
@@ -250,16 +251,17 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
       {/* Older links from the source-check page still point here. */}
       <span id="programme-scope" className={s.anchor} />
+      <span id="programmes" className={s.anchor} />
       <details id="formats" className={s.fees} ref={fees}>
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
         <div className={s.feeTable} role="table" aria-label="Programme formats and fees">
           {universityProgrammes.map(item => <div role="row" key={item.id} aria-current={selected.id === item.id ? 'true' : undefined}>
             <div role="cell"><strong>{item.name}</strong><span>{item.format} · {item.audience}</span></div>
             <p role="cell">{item.output}</p>
-            <div role="cell" className={s.feeCell}><em>{item.fee}</em><a href={`?programme=${item.id}#join`} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); commission(item, 'academic', 'fees') } }}>Request dates<span className={s.srOnly}> for {item.name}</span> <ArrowRight size={14} aria-hidden="true" /></a></div>
+            <div role="cell" className={s.feeCell}><em>{item.fee}</em><a href={`?programme=${item.id}#join`} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); commission(item, undefined, 'fees') } }}>Request dates<span className={s.srOnly}> for {item.name}</span> <ArrowRight size={14} aria-hidden="true" /></a></div>
           </div>)}
         </div>
-        <p className={s.note}>Fees are indicative, per engagement, in EUR and exclude VAT and travel. A booking is agreed in a written scope and quote. One free student lab runs each month for a selected local host.</p>
+        <p className={s.note}>Fees are indicative, per engagement, in EUR and exclude VAT and travel. A booking is agreed in a written scope and quote. One free student lab a month for a local host, subject to availability.</p>
       </details>
 
       <div className={s.inquiry}>{intake}</div>

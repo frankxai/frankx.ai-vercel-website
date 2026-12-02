@@ -21,9 +21,9 @@ export default function AmsterdamFellowship({ launch }: { launch: ReactNode }) {
       gsap.timeline({ defaults: { ease: 'power2.out' } })
         .from('[data-hero-art]', { scale: 1.05, duration: 1.2 }, 0)
         .from('[data-hero-line]', { yPercent: 100, duration: 0.4, stagger: 0.05 }, 0.05)
-        .from('[data-hero-fade]', { autoAlpha: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
+        .from('[data-hero-fade]', { opacity: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.2)
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(element => {
-        gsap.from(element, { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
+        gsap.from(element, { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } })
       })
     })
     return () => media.revert()
