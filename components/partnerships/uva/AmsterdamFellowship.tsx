@@ -6,7 +6,7 @@ import { type ReactNode, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { amsterdam, directions, introduction, invitation, learning, stills, work } from '@/content/partnerships/proposals/uva-rec-impact'
+import { amsterdam, directions, introduction, invitation, learning, stills, work } from '@/content/partnerships/proposals/uva-rec-impact-salon'
 import s from './salon.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)

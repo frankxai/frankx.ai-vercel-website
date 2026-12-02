@@ -141,7 +141,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
     </section>
 
     <nav className={s.nav} aria-label="On this page"><div>
-      <a href="#experiences">Experiences</a><a href="#keynote">Keynote</a><a href="#frontier">Research</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#founder">Founder</a><a href="#campus">Your campus</a>
+      <a href="#experiences">Experiences</a><a href="#keynote">Keynote</a><a href="#frontier">Research</a><a href="#technology">Technology</a><a href="#library">Library</a><a href="#frank">Founder</a><a href="#campus">Your campus</a>
     </div></nav>
 
     <section id="proposition" className={`${s.section} ${s.manifesto}`} aria-labelledby="proposition-title">
@@ -212,7 +212,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
     <div className={s.guidance}><Standards /></div>
 
-    <section id="founder" className={`${s.section} ${s.founder}`} aria-labelledby="founder-title">
+    <section id="frank" className={`${s.section} ${s.founder}`} aria-labelledby="founder-title">
       <span id="your-host" className={s.anchor} />
       <figure><Image src="/images/portraits/frank-presenting-oracle-2025.jpg" alt="Frank Riemer presenting to a room in Amsterdam" width={960} height={720} sizes="(max-width: 900px) 100vw, 42vw" /><figcaption>Presenting in Amsterdam, 2025</figcaption></figure>
       <div data-reveal>

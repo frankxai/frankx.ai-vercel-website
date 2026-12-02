@@ -2,11 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, FileText, Play, Printer, X } from 'lucide-react'
-import { agentContracts, amsterdam, chapters, experienceCases, pilotSteps, proposal, sourceProjects } from '@/content/partnerships/proposals/uva-rec-impact'
+import { agentContracts, chapters, experienceCases, pilotSteps, proposal, sourceProjects } from '@/content/partnerships/proposals/uva-rec-impact'
 import { audiences, challengeBriefs, fellowshipUrl, researchReadings, researchTracks, type AudienceId } from '@/content/partnerships/university-collaboration'
 import CollaborationIntake from './CollaborationIntake'
 import AcademiaExperience, { HostBrief } from './AcademiaExperience'
-import AmsterdamFellowship from './AmsterdamFellowship'
+import dynamic from 'next/dynamic'
+import type { amsterdam as AmsterdamHero } from '@/content/partnerships/proposals/uva-rec-impact-salon'
+
+// Loaded only on the proposal route, so the public universities page does not ship the fellowship content.
+const AmsterdamFellowship = dynamic(() => import('./AmsterdamFellowship'))
 import { hero as publicHero } from '@/content/partnerships/university-experience'
 import { universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
 import { trackEvent } from '@/lib/analytics'
@@ -30,7 +34,7 @@ function Heading({ label, title, children }: { label: string; title: string; chi
   return <header className={s.chapterHeading}><p className={s.eyebrow}>{label}</p><h2>{title}</h2>{children && <p className={s.lead}>{children}</p>}</header>
 }
 
-export default function CollaborationExperience({ contracts, context = 'proposal', initialProgrammeId, fromSourceCheck = false }: { contracts: Contract[]; context?: 'public' | 'proposal'; initialProgrammeId?: string; fromSourceCheck?: boolean }) {
+export default function CollaborationExperience({ contracts, context = 'proposal', initialProgrammeId, fromSourceCheck = false, amsterdam }: { contracts: Contract[]; context?: 'public' | 'proposal'; initialProgrammeId?: string; fromSourceCheck?: boolean; amsterdam?: typeof AmsterdamHero }) {
   const isPublic = context === 'public'
   const initialProgramme = universityProgrammes.find(item => item.id === initialProgrammeId)
   const [programme, setProgramme] = useState<UniversityProgramme>(initialProgramme ?? (isPublic ? universityProgrammes.find(item => item.id === 'lecture')! : universityProgrammes[0]))
@@ -135,9 +139,9 @@ export default function CollaborationExperience({ contracts, context = 'proposal
       case 0: return <>
         <div className={s.heroGrid}>
           <div className={s.heroCopy}>
-            <p className={s.eyebrow}>{isPublic ? publicHero.eyebrow : amsterdam.eyebrow}</p>
-            <h2 className={s.heroTitle}>{(isPublic ? publicHero.title : amsterdam.title)[0]} <em>{(isPublic ? publicHero.title : amsterdam.title)[1]}</em></h2>
-            <p className={s.subtitle}>{isPublic ? publicHero.copy : amsterdam.copy}</p>
+            <p className={s.eyebrow}>{isPublic || !amsterdam ? publicHero.eyebrow : amsterdam.eyebrow}</p>
+            <h2 className={s.heroTitle}>{(isPublic || !amsterdam ? publicHero.title : amsterdam.title)[0]} <em>{(isPublic || !amsterdam ? publicHero.title : amsterdam.title)[1]}</em></h2>
+            <p className={s.subtitle}>{isPublic || !amsterdam ? publicHero.copy : amsterdam.copy}</p>
             <p className={s.opening}>I bring the engineering and the working examples. The university brings the questions and the people who will challenge them.</p>
             
           </div>
@@ -231,6 +235,6 @@ export default function CollaborationExperience({ contracts, context = 'proposal
       <div className={s.presentationControls}><button className={s.secondary} disabled={active === 0} onClick={() => move(active - 1)} aria-label="Previous chapter"><ArrowLeft size={17} /> <span>Previous</span></button><div><p aria-live="polite" aria-atomic="true">{active + 1} / 6 <span>{chapters[active].short}</span></p><div className={s.dots}>{chapters.map((item, i) => <button key={item.id} aria-label={`Go to chapter ${i + 1}: ${item.label}`} aria-current={active === i ? 'step' : undefined} onClick={() => move(i)} />)}</div></div>{active === 5 ? <button className={s.primary} onClick={closePresentation}>Finish <Check size={17} /></button> : <button className={s.primary} onClick={() => move(active + 1)} aria-label="Next chapter"><span>Next</span> <ArrowRight size={17} /></button>}</div>
       <p className={s.keyboardHint}>{fullscreenNote || '← → to navigate · Home / End to jump · Esc to exit'}</p>
     </dialog>
-    <article className={s.printBrief} aria-label={isPublic ? 'Printable university host brief' : 'Printable one-page collaboration summary'}>{isPublic ? <HostBrief selected={programme}/> : <><header><span>Frank Riemer / Starlight Intelligence</span><span>{proposal.date}</span></header><h1>{amsterdam.title[0]}<br />{amsterdam.title[1]}</h1><p className={s.printDeck}>{amsterdam.copy}</p><p><strong>{amsterdam.notice}</strong></p><div className={s.printColumns}><section><h2>The opportunity</h2><p>Connect university talent with inspectable tools and a practical setting to build, question and improve a useful idea.</p><h2>What Frank brings</h2><p>Former Oracle EMEA AI CoE architect, with publicly documented student teaching, NLdigital workshop delivery and technology partner programme contributions. Now building independent Starlight systems with inspectable source. No employer or institutional endorsement implied.</p><h2>The research question</h2><p>When can professional AI assistants help a solo founder build a better digital product? Compare accepted quality, human effort, rework, compute cost and retained understanding. Proposed studies; no findings claimed.</p></section><section><h2>A bounded pilot, proposed</h2><p>Two weeks. Two to four small teams. A 90-minute workshop and a 60-minute review. Leave an inspectable prototype, evaluation and reusable teaching note.</p><h2>Agree before starting</h2><p>University contact, supervision, participants, dates, IP, consent and compute ceiling. Public or synthetic data only. No funding, institutional approval or academic credit assumed.</p><h2>Join the conversation</h2><p>Students, academic leads, technology providers, founders and impact partners: bring a question, your context and a useful next step. The Impact Fellowship is confirmed; every programme named here is a proposal.</p></section></div><h2>Inspect the source</h2><p className={s.printSources}>github.com/Starlight-Intelligence/Starlight-Intelligence-System<br />github.com/frankxai/agentic-creator-os</p><p><strong>Evidence status:</strong> source and interface audit reviewed; runtime rehearsal pending. No adoption, performance or impact claims.</p><footer>The university has not approved or endorsed the proposals on this page. Original crew supplied by Frank. frankx.ai/partnerships/universities · frank@frankx.ai</footer></>}</article>
+    <article className={s.printBrief} aria-label={isPublic ? 'Printable university host brief' : 'Printable one-page collaboration summary'}>{isPublic ? <HostBrief selected={programme}/> : <><header><span>Frank Riemer / Starlight Intelligence</span><span>{proposal.date}</span></header><h1>{amsterdam?.title[0]}<br />{amsterdam?.title[1]}</h1><p className={s.printDeck}>{amsterdam?.copy}</p><p><strong>{amsterdam?.notice}</strong></p><div className={s.printColumns}><section><h2>The opportunity</h2><p>Connect university talent with inspectable tools and a practical setting to build, question and improve a useful idea.</p><h2>What Frank brings</h2><p>Former Oracle EMEA AI CoE architect, with publicly documented student teaching, NLdigital workshop delivery and technology partner programme contributions. Now building independent Starlight systems with inspectable source. No employer or institutional endorsement implied.</p><h2>The research question</h2><p>When can professional AI assistants help a solo founder build a better digital product? Compare accepted quality, human effort, rework, compute cost and retained understanding. Proposed studies; no findings claimed.</p></section><section><h2>A bounded pilot, proposed</h2><p>Two weeks. Two to four small teams. A 90-minute workshop and a 60-minute review. Leave an inspectable prototype, evaluation and reusable teaching note.</p><h2>Agree before starting</h2><p>University contact, supervision, participants, dates, IP, consent and compute ceiling. Public or synthetic data only. No funding, institutional approval or academic credit assumed.</p><h2>Join the conversation</h2><p>Students, academic leads, technology providers, founders and impact partners: bring a question, your context and a useful next step. The Impact Fellowship is confirmed; every programme named here is a proposal.</p></section></div><h2>Inspect the source</h2><p className={s.printSources}>github.com/Starlight-Intelligence/Starlight-Intelligence-System<br />github.com/frankxai/agentic-creator-os</p><p><strong>Evidence status:</strong> source and interface audit reviewed; runtime rehearsal pending. No adoption, performance or impact claims.</p><footer>The university has not approved or endorsed the proposals on this page. Original crew supplied by Frank. frankx.ai/partnerships/universities · frank@frankx.ai</footer></>}</article>
   </main>
 }

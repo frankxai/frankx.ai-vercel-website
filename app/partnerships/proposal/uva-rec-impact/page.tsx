@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { contractMarkdown } from '@/content/partnerships/proposals/uva-contract-snapshots'
 import CollaborationExperience from '@/components/partnerships/uva/CollaborationExperience'
-import { agentContracts, amsterdam } from '@/content/partnerships/proposals/uva-rec-impact'
+import { amsterdam } from '@/content/partnerships/proposals/uva-rec-impact-salon'
+import { agentContracts } from '@/content/partnerships/proposals/uva-rec-impact'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,5 +32,5 @@ export default function UvaCollaborationPage() {
     ...agent,
     markdown: contractMarkdown[index],
   }))
-  return <CollaborationExperience contracts={contracts} />
+  return <CollaborationExperience contracts={contracts} amsterdam={amsterdam} />
 }
