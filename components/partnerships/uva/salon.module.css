@@ -1,0 +1,110 @@
+/* Amsterdam Salon (direction C). Editorial/relationship surface mode from the FrankX brand pack:
+   paper palette, typography carries identity, one evidence scene, one bounded next move.
+   Type: Playfair Display (display and long-form serif) and Inter (interface), both already
+   loaded by app/layout.tsx under the SIL Open Font License. */
+.salon {
+  --paper: #f4efe6; --ink: #1a1814; --soft: #4a463d; --muted: #6f6a5f; --gold: #8a6a2c; --line: rgba(26, 24, 20, .16);
+  background: var(--paper); color: var(--ink); font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+.wrap { width: min(100% - 2 * clamp(20px, 5vw, 72px), 1280px); margin-inline: auto; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kicker { margin: 0 0 18px; color: var(--muted); font: 500 11px/1.5 var(--font-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.small { color: var(--soft); font-size: 15px; line-height: 1.65; }
+.salon h1, .salon h2, .salon h3 { font-family: var(--font-serif-editorial), Georgia, serif; font-weight: 400; color: var(--ink); }
+.salon em, .salon h1 em, .salon h2 em { font-style: italic; color: var(--gold); }
+.salon h1 { max-width: none; }
+.salon a:focus-visible, .salon button:focus-visible, .salon summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.masthead { display: flex; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--muted); font: 500 11px/1.4 var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.masthead span:nth-child(2) { margin-left: auto; text-transform: none; letter-spacing: 0; font: 400 12.5px/1.4 var(--font-inter), sans-serif; }
+.masthead button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: background-color .15s ease; }
+.masthead button:hover { background: rgba(26, 24, 20, .06); }
+
+.opening { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(32px, 6vw, 96px); align-items: end; padding: clamp(56px, 9vw, 130px) 0 clamp(64px, 9vw, 130px); }
+.opening h1 { margin: 0; font-size: clamp(46px, 6.6vw, 108px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.opening h1 em { display: block; }
+.opening aside p { margin: 0 0 18px; color: var(--soft); font-size: 17px; line-height: 1.65; }
+.opening aside .kicker { color: var(--muted); font-size: 10.5px; }
+.signature { font: italic 400 21px/1.2 var(--font-serif-editorial), Georgia, serif !important; color: var(--ink) !important; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.primary, .primaryLight { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 100px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+.primary { background: var(--ink); color: var(--paper) !important; }
+.primary:hover { background: #000; transform: translateY(-1px); }
+.primaryLight { background: var(--paper); color: var(--ink) !important; }
+.primaryLight:hover { background: #fff; transform: translateY(-1px); }
+.text { color: var(--ink) !important; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(26, 24, 20, .35); transition: text-decoration-color .15s ease; }
+.text:hover { text-decoration-color: var(--ink); }
+
+.portrait { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 96px); align-items: center; padding-bottom: clamp(80px, 10vw, 150px); }
+.portrait figure { margin: 0; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 34% 60%; border-radius: 2px; }
+.portrait figcaption { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.lead { margin: 0 0 22px; font: 400 clamp(22px, 2.1vw, 30px)/1.45 var(--font-serif-editorial), Georgia, serif; text-wrap: pretty; }
+
+.still { position: relative; margin: 0; height: min(78vh, 760px); min-height: 420px; overflow: hidden; }
+.still img { object-fit: cover; }
+.still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 11, .55) 0%, rgba(10, 10, 11, 0) 50%); }
+.still figcaption { position: absolute; z-index: 1; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px); bottom: 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; color: #f4efe6; }
+.still figcaption span { max-width: 14ch; font: 400 clamp(36px, 5vw, 76px)/1 var(--font-serif-editorial), Georgia, serif; letter-spacing: -.03em; }
+.still small, .invitation small { font-size: 12px; opacity: .8; }
+
+.research { padding: clamp(72px, 9vw, 130px) 0 clamp(40px, 6vw, 80px); }
+.research ol { list-style: none; margin: 0; padding: 0; }
+.research li { display: grid; grid-template-columns: clamp(48px, 7vw, 110px) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: clamp(30px, 4vw, 52px) 0; border-top: 1px solid var(--line); }
+.research li:last-child { border-bottom: 1px solid var(--line); }
+.numeral { font: italic 400 clamp(28px, 3vw, 44px)/1 var(--font-serif-editorial), Georgia, serif; color: var(--gold); }
+.research h3 { margin: 0 0 10px; max-width: 24ch; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.06; letter-spacing: -.025em; }
+.research .small { margin: 0 0 16px; }
+.research summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(26, 24, 20, .35); }
+.research summary::-webkit-details-marker { display: none; }
+.research summary::after { content: '+'; font-size: 20px; font-weight: 400; text-decoration: none; }
+.research details[open] summary::after { content: '\2212'; }
+.research dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); margin: 18px 0 4px; max-width: 920px; }
+.research dt { margin-bottom: 4px; color: var(--muted); font: 500 10.5px/1.4 var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.research dd { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.6; }
+
+.learning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: clamp(80px, 10vw, 150px) 0; }
+.learning > h2 { grid-column: 1 / -1; margin: 0 0 clamp(8px, 2vw, 24px); max-width: 18ch; font-size: clamp(40px, 5.4vw, 84px); line-height: 1; letter-spacing: -.035em; }
+.learning > h2 em { display: block; }
+.signatureFormat h3 { margin: 0 0 16px; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; letter-spacing: -.02em; }
+.signatureFormat p { margin: 0 0 18px; color: var(--soft); font-size: 17px; line-height: 1.7; }
+.signatureFormat a, .work a { color: var(--ink); font-weight: 600; text-underline-offset: 5px; text-decoration-color: rgba(26, 24, 20, .35); transition: text-decoration-color .15s ease; }
+.signatureFormat a:hover, .work a:hover { text-decoration-color: var(--ink); }
+.formats { list-style: none; margin: 0; padding: 0; align-self: end; }
+.formats li { padding: 20px 0; border-top: 1px solid var(--line); }
+.formats h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
+.formats p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.6; }
+
+.work { padding-bottom: clamp(80px, 10vw, 150px); }
+.work ul { list-style: none; margin: 0; padding: 0; }
+.work li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.work li span { color: var(--muted); font: 500 11px/1.4 var(--font-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.work li a { font: 400 clamp(19px, 1.6vw, 24px)/1.35 var(--font-serif-editorial), Georgia, serif; font-weight: 400; text-decoration: none; }
+.work li a:hover { text-decoration: underline; }
+
+/* The one liquid-glass surface on the page: it sits over the image, where glass reads as glass. */
+.invitation { position: relative; isolation: isolate; display: grid; place-items: center; min-height: min(86vh, 820px); padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 72px); overflow: hidden; color: #f4efe6; }
+.invitation > img { object-fit: cover; z-index: -2; }
+.invitation::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 10, 11, .28); }
+.panel { --liquid-glass-bg: rgba(20, 18, 14, .42); max-width: 680px; padding: clamp(28px, 4vw, 52px); text-align: left; }
+.panel h2 { margin: 0 0 16px; color: #f4efe6; font-size: clamp(38px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em; }
+.panel p { margin: 0; color: rgba(244, 239, 230, .86); font-size: 17px; line-height: 1.65; }
+.launch button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: #f4efe6; font: 600 14px/1 var(--font-inter), sans-serif; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.invitation small { position: absolute; right: clamp(20px, 5vw, 72px); bottom: 18px; }
+.conversation { background: #0c0d0c; scroll-margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .masthead span:nth-child(2) { display: none; }
+  .masthead button { margin-left: auto; }
+  .opening, .portrait, .learning { grid-template-columns: 1fr; }
+  .opening { padding-top: 40px; }
+  .portrait img { aspect-ratio: 1; }
+  .research dl { grid-template-columns: 1fr; }
+  .work li { grid-template-columns: 1fr; gap: 4px; }
+  .still figcaption { flex-direction: column; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .primary:hover, .primaryLight:hover { transform: none; } }
+@media print { .still, .invitation, .conversation, .masthead button { display: none; } }
+/* The inquiry form keeps its dark styling from collaboration.module.css. */
+.conversation { color: #edf2ee; }
+.salon .conversation h3 { color: #edf2ee; }

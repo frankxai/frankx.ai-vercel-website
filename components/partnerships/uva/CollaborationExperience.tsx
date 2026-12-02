@@ -215,16 +215,14 @@ export default function CollaborationExperience({ contracts, context = 'proposal
         research={chapters.slice(1).map((item, i) => <section key={item.id} id={item.id} className={s.section} aria-label={item.label}>{chapter(i + 1, 'page')}</section>)}
       />
     </div> : <>
-    <div className={s.topbar}><a href="/partnerships" className={s.wordmark}>FrankX<span> / Starlight Intelligence</span></a><span className={s.edition}>Research, learning & entrepreneurship</span><button className={s.iconButton} aria-label="Print one-page summary" onClick={() => window.print()}><Printer size={18} /></button></div>
-    <div className={s.disclosure}><span className={s.dot} /><p>{amsterdam.notice}</p><span>Unlisted working page</span></div>
-    <AmsterdamFellowship launch={<button ref={launch} onClick={startPresentation}><Play size={16} aria-hidden="true" /> Start guided presentation</button>} />
+    <AmsterdamFellowship launch={<button ref={launch} onClick={startPresentation}><Play size={16} aria-hidden="true" /> Start guided presentation</button>}
+      intake={<div className={s.section}><CollaborationIntake audience={audience} onAudienceChange={setAudience} challenge={selectedChallenge.title} /></div>} />
     <div className={s.explore}>
-      <section id="conversation" className={s.section} aria-label={chapters[5].label}>{chapter(5, 'page')}</section>
       <div className={s.more}>
-        <h2>More detail</h2>
+        <h2>Detailed materials</h2>
         {amsterdamMore.map(i => <details key={chapters[i].id} id={chapters[i].id}><summary>{amsterdamNav[chapters[i].id]}</summary><div className={s.section}>{chapter(i, 'page')}</div></details>)}
       </div>
-      <footer className={s.footer}><div><strong>A working page by Frank Riemer, Impact Fellow at REC Impact.</strong><p>The fellowship is confirmed. The university has not approved or endorsed the proposals on this page, and no institutional logos are used.</p></div><div><a href="/partnerships/universities">Public collaboration invitation <ArrowUpRight size={14} aria-hidden="true" /></a><External href="https://www.uva.nl/en">University of Amsterdam</External><a href="/partnerships">FrankX partnership context <ArrowUpRight size={14} aria-hidden="true" /></a><span>Source review: {proposal.date} · Runtime rehearsal pending</span></div></footer>
+      <footer className={s.footer}><div><strong>A personal page by Frank Riemer, Impact Fellow at REC Impact.</strong><p>Not an official University of Amsterdam publication. No institutional logos are used.</p></div><div><a href="/partnerships/universities">Public collaboration invitation <ArrowUpRight size={14} aria-hidden="true" /></a><External href="https://www.uva.nl/en">University of Amsterdam</External><a href="/partnerships">FrankX partnership context <ArrowUpRight size={14} aria-hidden="true" /></a><span>Source review: {proposal.date} · Runtime rehearsal pending</span></div></footer>
     </div>
     </>}
     <dialog ref={dialog} className={s.presentation} aria-label="Guided collaboration presentation" onCancel={event => { event.preventDefault(); closePresentation() }} onClose={() => { document.body.style.overflow = previousOverflow.current; setPresenting(false) }}>

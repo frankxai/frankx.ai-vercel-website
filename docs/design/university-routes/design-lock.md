@@ -38,6 +38,26 @@ Frank's editorial brief: the page should read as a personal invitation, with les
 - Motion: hero image settles over 1.2s (the only slow move). Headline lines 0.4s, other hero text 0.3s, section reveals 0.5s, staggers 0.04 to 0.05s. Hero parallax, scrubbed image scaling and the slow image wipes are removed on both pages. Hover transitions are 0.16s.
 - Named people and correspondence are not published.
 
+## Revision 7, Amsterdam page (2 December 2026): creative direction reset
+
+Three directions were composed from the canonical stills and the real founder photograph, at 1440 and 390 (`screens/amsterdam-concepts.jpg`):
+
+- **A, Intelligence Renaissance.** Monumental full-bleed stills, ivory and obsidian, centred serif headlines. Strong first impression; the imagery outweighs the person and reads as a campaign.
+- **B, The Future Is a Creative Medium.** Dark cinematic reel, heavy sans display, red accent. Energetic, but it is a product register and it promises demos the page cannot yet show.
+- **C, Amsterdam Salon.** Paper, editorial serif, the founder photograph in the second scene, research as questions. Personal and credible; on its own it lacks a cinematic turn.
+
+Selected: **C with two moments from A** (full-bleed stills before the research and behind the invitation), as Frank recommended.
+
+How it follows the FrankX pack (`starlight-design-intelligence/brand-packs/frankx`):
+
+- `SURFACE_MODES.md`, editorial/relationship mode: paper palette, typography carries identity, one evidence scene (the photograph), navigation recedes, one bounded next move (write to Frank).
+- `DESIGN.md` composition: one subject per viewport, no repeated equal-weight cards; glass limited to one surface (the invitation panel over an image), inside the three-surface budget.
+- `MOTION.md`, editorial surface: text is visible on first paint; the only motion is each still settling (0.6s, once). Reduced motion leaves the stills static.
+- `COPY.md`: first 120 words give the reason, Frank's view and the next move; research headings are questions; first person where the judgement is Frank's.
+- Typography: Playfair Display and Inter, already loaded by `app/layout.tsx` (SIL Open Font License). No new font.
+
+Removed from the primary experience: event registration, status metrics and the internal roadmap. No permissioned collaboration workspace exists in this repository, so that content is not moved anywhere yet.
+
 ## Open
 
 See the pull request for outstanding decisions, unverified claims and checks not run.
