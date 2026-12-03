@@ -7,6 +7,7 @@ import {
   Database,
   Layers,
   Network,
+  PenLine,
   Shield,
   Target,
   Wrench,
@@ -84,15 +85,19 @@ const instruments = [
     time: '~2 min',
     href: '/tools/skill-composer',
   },
+  {
+    index: '07',
+    name: 'Prompt Optimizer',
+    icon: PenLine,
+    what: 'Type what you want in one sentence. Fixed rules check it for six parts: task, context, audience, format, constraints, and how you will judge the answer.',
+    output: 'A structured prompt laid out for Claude, GPT, Gemini, an open-weights model, or an agent, with a question for each part you left out.',
+    time: '~1 min',
+    href: '/tools/prompt-optimizer',
+  },
 ]
 
 /* The bench. Each row links to a preview page with a waitlist; none of these has a working instrument yet. */
 const inDevelopment = [
-  {
-    name: 'Prompt Optimizer',
-    will: 'Structured prompt rework with model-aware checks',
-    href: '/tools/prompt-optimizer',
-  },
   {
     name: 'AI Risk Analyzer',
     will: 'Pre-deployment risk and compliance review',
