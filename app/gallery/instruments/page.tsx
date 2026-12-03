@@ -3,7 +3,7 @@
 import { MidjourneyGallery, type AIArtwork } from '@/components/embeds'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { StudioPicture } from '@/components/media/StudioPicture'
+import { StudioPicture } from '@/components/gallery/StudioPicture'
 import edition from '@/data/studio-instrument-edition.json'
 import styles from './edition.module.css'
 import { ArrowLeft } from 'lucide-react'

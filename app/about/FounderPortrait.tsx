@@ -1,4 +1,4 @@
-import { StudioPicture } from "@/components/media/StudioPicture";
+import { StudioPicture } from "@/components/gallery/StudioPicture";
 import styles from "./about.module.css";
 
 export function FounderPortrait() {

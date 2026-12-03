@@ -15,7 +15,7 @@ import {
   SortDesc,
 } from 'lucide-react'
 
-import { StudioPicture } from '@/components/media/StudioPicture'
+import { StudioPicture } from '@/components/gallery/StudioPicture'
 import curationData from '@/data/gallery-curation.json'
 
 // ── Types ────────────────────────────────────────────────────────────────────
