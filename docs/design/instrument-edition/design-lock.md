@@ -7,3 +7,5 @@ The existing seven source files match the production bytes on 0eb51a4b06b6837c6c
 The 5:4 phone crop retains the entire piano and the city horizon. The wide plate retains the violet equipment bay. Keep captions on a solid ground and keep the founder and his projected diagram together. The UI offers full study inspection, prompt copying and the original download. Filename hashes scope immutable caching to this edition.
 
 Independent technical review verified 50 encodes and exercised nine keyboard interactions in a candidate component fixture. The separate visual review compared the actual components in sampled production styling with live baseline screens. Source production and candidate proof are labeled separately in the contact sheets.
+
+Final mobile interaction proof placed the dialog in the document body above both navigation and the music player. An actual touch on the close control dismissed the dialog; the keyboard proof returned focus to the selected study. The three reviewed viewports showed no horizontal overflow.

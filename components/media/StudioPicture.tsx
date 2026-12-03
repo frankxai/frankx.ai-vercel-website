@@ -31,7 +31,6 @@ export function StudioPicture({ plate, sizes, className, priority = false }: Pro
         })
       )}
       {/* The owning master also serves clients without a supported picture source. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={image.master} width={image.width} height={image.height} alt={image.alt}
         loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
         decoding="async" className={className} />
