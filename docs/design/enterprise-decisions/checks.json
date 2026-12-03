@@ -34,7 +34,26 @@
         "200 https://www.frankx.ai/workshops/personal-ai-coe",
         {}
       ]
-    ]
+    ],
+    "browser_default_font_32px": {
+      "320": {
+        "font": "32px",
+        "violations": []
+      },
+      "390": {
+        "font": "32px",
+        "violations": []
+      },
+      "768": {
+        "font": "32px",
+        "violations": []
+      },
+      "1440": {
+        "font": "32px",
+        "violations": []
+      }
+    },
+    "reflow_regression": "scripts/qa/enterprise-reflow.mjs uses browser-level default-font settings and tests visible glyph bounds with the exception disclosure open."
   },
   "browser": [
     {
@@ -78,9 +97,9 @@
       "summaryHeight": 44,
       "layout": 320,
       "innerWidth": 320,
-      "LCPms": 312,
-      "loadMs": 169,
-      "htmlTransferBytes": 20617
+      "LCPms": 264,
+      "loadMs": 103,
+      "htmlTransferBytes": 20612
     },
     {
       "width": 390,
@@ -123,9 +142,9 @@
       "summaryHeight": 44,
       "layout": 390,
       "innerWidth": 390,
-      "LCPms": 136,
-      "loadMs": 147,
-      "htmlTransferBytes": 20617
+      "LCPms": 84,
+      "loadMs": 107,
+      "htmlTransferBytes": 20612
     },
     {
       "width": 768,
@@ -168,9 +187,9 @@
       "summaryHeight": 44,
       "layout": 768,
       "innerWidth": 768,
-      "LCPms": 144,
-      "loadMs": 142,
-      "htmlTransferBytes": 20617
+      "LCPms": 404,
+      "loadMs": 410,
+      "htmlTransferBytes": 20612
     },
     {
       "width": 1440,
@@ -214,8 +233,8 @@
       "layout": 1440,
       "innerWidth": 1440,
       "LCPms": 124,
-      "loadMs": 117,
-      "htmlTransferBytes": 20617
+      "loadMs": 81,
+      "htmlTransferBytes": 20612
     }
   ],
   "performance_note": "Local navigation timings are lab observations without traffic or device throttling.",
@@ -226,8 +245,8 @@
       "mime": "image/webp"
     },
     "after-390.webp": {
-      "bytes": 25920,
-      "sha256": "eaaf48189f5595a6f68044bbe0330920cb70c7cb128a3f87df1784836da87975",
+      "bytes": 25808,
+      "sha256": "e6f42707f91d9c3b7b9ff06b034aba3be8748e4b0d07d6ca8c27f419f230f1f7",
       "mime": "image/webp"
     },
     "after-768.webp": {

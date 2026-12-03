@@ -4,6 +4,7 @@
   --green: #9cf0c7;
   --rule: #38423e;
   color: var(--ink);
+  overflow-wrap: anywhere;
   background: #0a0d0d;
   padding: clamp(6.6rem, 10vw, 9rem) max(1.35rem, calc((100vw - 72rem) / 2)) 6rem;
   font-family: var(--font-inter), system-ui, sans-serif;
@@ -63,13 +64,14 @@
 .reading { display: grid; }
 .reading a { padding: 1rem 0; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .reading svg { flex: 0 0 auto; }
-@media (max-width: 760px) {
-  .opening, .intro, .engagements > div { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 47.5em) {
+  .opening, .intro, .engagements > div, .boundary > div { grid-template-columns: minmax(0, 1fr); }
   .opening { gap: 2.4rem; }
   .intro { gap: 1rem; }
+  .boundary > div { gap: .3rem; }
   .engagements > div { gap: .7rem; }
   .engagements dd { max-width: 52ch; }
 }
-@media (min-width: 761px) and (max-width: 1200px) {
+@media (min-width: 47.51em) and (max-width: 75em) {
   .page { padding-inline: 2rem; }
 }
