@@ -156,6 +156,9 @@ details[open] > summary .plus { transform: rotate(45deg); }
 .feeTable span { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 .feeTable p { margin: 0; color: #2a2822; font-size: 15px; line-height: 1.55; }
 .feeCell { text-align: right; }
+.feeCell .briefLink { display: inline-flex; align-items: baseline; min-height: 30px; margin-right: 14px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.feeCell .briefLink[aria-pressed='true'] { color: inherit; text-decoration-thickness: 2px; }
+.scope { scroll-margin-top: 96px; }
 .feeCell em { display: block; font: 600 19px/1.2 var(--font-poppins), sans-serif; font-style: normal; }
 .fees .note { padding-bottom: 26px; }
 .inquiry { margin-top: clamp(48px, 6vw, 88px); padding: clamp(22px, 4vw, 60px); border-radius: 4px 96px 4px 4px; background: #0c1511; color: #edf2ee; }

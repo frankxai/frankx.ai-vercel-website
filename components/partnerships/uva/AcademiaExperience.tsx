@@ -184,7 +184,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
 
     <section id="technology" className={`${s.section} ${s.tech}`} aria-labelledby="technology-title">
       <header className={s.head} data-reveal><Kicker>The frontier technology ecosystem</Kicker><h2 id="technology-title">The world’s most powerful creative technologies. <em>In your hands.</em></h2>
-        <p>Organised by what you want to make. Every tool links to a guide I wrote from my own hours in it and to the maker’s own learning material.</p></header>
+        <p>Organised by what you want to make. Each tool links to the maker’s own learning material, and to a guide I wrote from my own hours in it where I have one.</p></header>
       <p className={s.note}>How to read the labels: “In daily use” means I work in the tool and have no commercial tie to its maker. “Referral partner” means I earn a commission if you subscribe through my link, at no extra cost to you. None of these companies sponsors, endorses or commissions the teaching, and I plan sessions around free tiers or your campus licences.</p>
       <div className={s.tabs} role="group" aria-label="Choose a capability">{capabilities.map((item, i) => <button key={item.id} type="button" aria-pressed={capability === i} aria-controls="capability-panel" onClick={() => { setCapability(i); trackEvent('university_capability_select', { capability: item.id }) }}>{item.label}</button>)}</div>
       <div id="capability-panel" className={s.capability} aria-live="polite">
@@ -265,7 +265,7 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
           {universityProgrammes.map(item => <div role="row" key={item.id} aria-current={selected.id === item.id ? 'true' : undefined}>
             <div role="cell"><strong>{item.name}</strong><span>{item.format} · {item.audience}</span></div>
             <p role="cell">{item.output}</p>
-            <div role="cell" className={s.feeCell}><em>{item.fee}</em><a href={`?programme=${item.id}#join`} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); commission(item, undefined, 'fees') } }}>Request dates<span className={s.srOnly}> for {item.name}</span> <ArrowRight size={14} aria-hidden="true" /></a></div>
+            <div role="cell" className={s.feeCell}><em>{item.fee}</em><button type="button" className={s.briefLink} aria-pressed={selected.id === item.id} onClick={() => { onSelect(item); requestAnimationFrame(() => document.getElementById('programme-scope')?.scrollIntoView({ block: 'start' })) }}>Read the brief<span className={s.srOnly}> for {item.name}</span></button><a href={`?programme=${item.id}#join`} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); commission(item, undefined, 'fees') } }}>Request dates<span className={s.srOnly}> for {item.name}</span> <ArrowRight size={14} aria-hidden="true" /></a></div>
           </div>)}
         </div>
         <p className={s.note}>Fees are indicative, per engagement, in EUR and exclude VAT and travel. A booking is agreed in a written scope and quote. One free student lab a month for a local host, subject to availability.</p>
