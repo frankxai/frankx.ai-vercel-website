@@ -219,6 +219,13 @@ function ArtworkLightbox({
     dialogRef.current?.querySelector<HTMLButtonElement>('[aria-label="Close study"]')?.focus()
     return () => { if (opener instanceof HTMLElement) opener.focus() }
   }, [])
+  useEffect(() => {
+    const dialog = dialogRef.current
+    // Moving to an endpoint can remove the navigation button that held focus.
+    if (dialog && !dialog.contains(document.activeElement)) {
+      dialog.querySelector<HTMLButtonElement>('[aria-label="Close study"]')?.focus()
+    }
+  }, [artwork.id])
   const [copied, setCopied] = useState(false)
   const model = modelConfig[artwork.model || 'other']
   const ModelIcon = model.icon
