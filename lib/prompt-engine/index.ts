@@ -138,7 +138,7 @@ const TASK_METHOD: Record<TaskKind, string[]> = {
     'Say what evidence would change the conclusion.',
   ],
   extract: [
-    'Return every matching item, not a sample.',
+    'Return every matching item. Do not sample.',
     'Copy values exactly as they appear. Use an explicit empty value where nothing matches.',
   ],
   plan: [

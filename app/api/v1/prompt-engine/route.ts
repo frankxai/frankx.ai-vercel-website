@@ -63,7 +63,7 @@ export function GET() {
       slots: 'The six parts with status stated or missing.',
       questions: 'One question per missing part.',
       variables: 'The placeholder names left in the prompt.',
-      coverage: 'How many of the six parts were stated. A count, not a quality score.',
+      coverage: 'How many of the six parts were stated. It counts parts and does not rate quality.',
     },
     targets: TARGET_LAYOUTS,
     limits: `${REQUESTS_PER_MINUTE} requests per minute per address. A 429 means wait and retry.`,
