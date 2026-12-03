@@ -1,0 +1,254 @@
+{
+  "base": "0eb51a4b06b6837c6ce9f877121ab75304d3b6aa",
+  "environment": "Next.js 16.4.5 production-mode local build; before screenshots from the stable domain",
+  "route": "/enterprise",
+  "checks": {
+    "route_compile": "passed",
+    "route_static_generation": "passed",
+    "route_types_and_imports": "passed",
+    "repository_typecheck": "local process exceeded available memory; authoritative CI pending",
+    "route_eslint": "passed",
+    "architecture_registry": "passed (10 architectures)",
+    "architecture_export_tests": "7 pass, 0 fail",
+    "copy_audit": "2,756 files, zero hits",
+    "claims_audit": "zero high-risk patterns in scoped files",
+    "axe_scope": "main; axe-core 4.14.0, WCAG A/AA tags for 2, 2.1 and 2.2; automated scan",
+    "destinations": [
+      [
+        "/work-with-me",
+        "200 https://www.frankx.ai/work-with-me",
+        {
+          "contact": true
+        }
+      ],
+      [
+        "/ai-architecture",
+        "200 https://www.frankx.ai/ai-architecture",
+        {
+          "reference-stack": true,
+          "failure-modes": true
+        }
+      ],
+      [
+        "/workshops/personal-ai-coe",
+        "200 https://www.frankx.ai/workshops/personal-ai-coe",
+        {}
+      ]
+    ]
+  },
+  "browser": [
+    {
+      "width": 320,
+      "status": 200,
+      "axeViolations": [],
+      "disclosureKeyboard": "Enter opened / Space closed",
+      "runtimeErrors": [],
+      "links": [
+        "/work-with-me",
+        "/work-with-me#contact",
+        "/ai-architecture#reference-stack",
+        "/ai-architecture#failure-modes",
+        "/workshops/personal-ai-coe"
+      ],
+      "headings": [
+        "H1",
+        "H2",
+        "H2"
+      ],
+      "canonical": "https://www.frankx.ai/enterprise",
+      "ld": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Enterprise AI architecture",
+        "description": "Decide what an AI workflow can do on its own, inspect the architecture behind that decision, and compare engagements with Frank Riemer\u2019s studio.",
+        "url": "https://www.frankx.ai/enterprise",
+        "isPartOf": {
+          "@id": "https://www.frankx.ai/#website"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Enterprise AI architecture"
+        }
+      },
+      "overflow": false,
+      "headlineFont": "Poppins, \"Poppins Fallback\", system-ui, sans-serif",
+      "fontsReady": "loaded",
+      "reduce": true,
+      "primaryHeight": 73.59375,
+      "summaryHeight": 44,
+      "layout": 320,
+      "innerWidth": 320,
+      "LCPms": 312,
+      "loadMs": 169,
+      "htmlTransferBytes": 20617
+    },
+    {
+      "width": 390,
+      "status": 200,
+      "axeViolations": [],
+      "disclosureKeyboard": "Enter opened / Space closed",
+      "runtimeErrors": [],
+      "links": [
+        "/work-with-me",
+        "/work-with-me#contact",
+        "/ai-architecture#reference-stack",
+        "/ai-architecture#failure-modes",
+        "/workshops/personal-ai-coe"
+      ],
+      "headings": [
+        "H1",
+        "H2",
+        "H2"
+      ],
+      "canonical": "https://www.frankx.ai/enterprise",
+      "ld": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Enterprise AI architecture",
+        "description": "Decide what an AI workflow can do on its own, inspect the architecture behind that decision, and compare engagements with Frank Riemer\u2019s studio.",
+        "url": "https://www.frankx.ai/enterprise",
+        "isPartOf": {
+          "@id": "https://www.frankx.ai/#website"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Enterprise AI architecture"
+        }
+      },
+      "overflow": false,
+      "headlineFont": "Poppins, \"Poppins Fallback\", system-ui, sans-serif",
+      "fontsReady": "loaded",
+      "reduce": true,
+      "primaryHeight": 49.59375,
+      "summaryHeight": 44,
+      "layout": 390,
+      "innerWidth": 390,
+      "LCPms": 136,
+      "loadMs": 147,
+      "htmlTransferBytes": 20617
+    },
+    {
+      "width": 768,
+      "status": 200,
+      "axeViolations": [],
+      "disclosureKeyboard": "Enter opened / Space closed",
+      "runtimeErrors": [],
+      "links": [
+        "/work-with-me",
+        "/work-with-me#contact",
+        "/ai-architecture#reference-stack",
+        "/ai-architecture#failure-modes",
+        "/workshops/personal-ai-coe"
+      ],
+      "headings": [
+        "H1",
+        "H2",
+        "H2"
+      ],
+      "canonical": "https://www.frankx.ai/enterprise",
+      "ld": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Enterprise AI architecture",
+        "description": "Decide what an AI workflow can do on its own, inspect the architecture behind that decision, and compare engagements with Frank Riemer\u2019s studio.",
+        "url": "https://www.frankx.ai/enterprise",
+        "isPartOf": {
+          "@id": "https://www.frankx.ai/#website"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Enterprise AI architecture"
+        }
+      },
+      "overflow": false,
+      "headlineFont": "Poppins, \"Poppins Fallback\", system-ui, sans-serif",
+      "fontsReady": "loaded",
+      "reduce": true,
+      "primaryHeight": 49.59375,
+      "summaryHeight": 44,
+      "layout": 768,
+      "innerWidth": 768,
+      "LCPms": 144,
+      "loadMs": 142,
+      "htmlTransferBytes": 20617
+    },
+    {
+      "width": 1440,
+      "status": 200,
+      "axeViolations": [],
+      "disclosureKeyboard": "Enter opened / Space closed",
+      "runtimeErrors": [],
+      "links": [
+        "/work-with-me",
+        "/work-with-me#contact",
+        "/ai-architecture#reference-stack",
+        "/ai-architecture#failure-modes",
+        "/workshops/personal-ai-coe"
+      ],
+      "headings": [
+        "H1",
+        "H2",
+        "H2"
+      ],
+      "canonical": "https://www.frankx.ai/enterprise",
+      "ld": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Enterprise AI architecture",
+        "description": "Decide what an AI workflow can do on its own, inspect the architecture behind that decision, and compare engagements with Frank Riemer\u2019s studio.",
+        "url": "https://www.frankx.ai/enterprise",
+        "isPartOf": {
+          "@id": "https://www.frankx.ai/#website"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Enterprise AI architecture"
+        }
+      },
+      "overflow": false,
+      "headlineFont": "Poppins, \"Poppins Fallback\", system-ui, sans-serif",
+      "fontsReady": "loaded",
+      "reduce": true,
+      "primaryHeight": 49.59375,
+      "summaryHeight": 44,
+      "layout": 1440,
+      "innerWidth": 1440,
+      "LCPms": 124,
+      "loadMs": 117,
+      "htmlTransferBytes": 20617
+    }
+  ],
+  "performance_note": "Local navigation timings are lab observations without traffic or device throttling.",
+  "provenance": {
+    "after-1440.webp": {
+      "bytes": 43342,
+      "sha256": "ac55d471fc5d90c9e056d309a6312719ab9a1f4075d8da2c109c4d985d6ec7b1",
+      "mime": "image/webp"
+    },
+    "after-390.webp": {
+      "bytes": 25920,
+      "sha256": "eaaf48189f5595a6f68044bbe0330920cb70c7cb128a3f87df1784836da87975",
+      "mime": "image/webp"
+    },
+    "after-768.webp": {
+      "bytes": 39986,
+      "sha256": "49a0d4a9788faf690f233b2ef6f48110bebef38a439d2dec70391d41e1da9b98",
+      "mime": "image/webp"
+    },
+    "before-1440.webp": {
+      "bytes": 43614,
+      "sha256": "1cbbbbe808c31f223fee9e231895ff7599328b34d040d351b4a6ccfc4767a2e5",
+      "mime": "image/webp"
+    },
+    "before-390.webp": {
+      "bytes": 23522,
+      "sha256": "b519136aed28049089342e4f3c16dd4481ec78d3f9b75a1f45ea797dc04de86b",
+      "mime": "image/webp"
+    },
+    "before-768.webp": {
+      "bytes": 36478,
+      "sha256": "896495147d219aea388ab1456f9689282d9a6d4fcb4d9d12a6eba45d14cd23ba",
+      "mime": "image/webp"
+    }
+  }
+}
