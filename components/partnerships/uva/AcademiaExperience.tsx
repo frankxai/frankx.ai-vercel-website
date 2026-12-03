@@ -97,7 +97,10 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
   useEffect(() => {
     function openLinked() {
       const linked = ['#formats', '#programme-scope', '#programmes'].includes(window.location.hash) || new URLSearchParams(window.location.search).has('programme')
-      if (linked && fees.current) fees.current.open = true
+      if (!linked || !fees.current) return
+      fees.current.open = true
+      // The old #programme-scope link pointed at the selected programme's brief, so land there.
+      if (window.location.hash === '#programme-scope') requestAnimationFrame(() => document.getElementById('programme-scope')?.scrollIntoView({ block: 'start' }))
     }
     openLinked()
     window.addEventListener('hashchange', openLinked)
@@ -250,11 +253,10 @@ export default function AcademiaExperience({ selected, onSelect, onRoute, intake
       </div>
 
       {/* Older links from the source-check page still point here. */}
-      <span id="programme-scope" className={s.anchor} />
       <span id="programmes" className={s.anchor} />
       <details id="formats" className={s.fees} ref={fees}>
         <summary><span><strong>Formats and fees</strong><small>Every format, what it includes and what it costs.</small></span><span aria-hidden="true" className={s.plus}>+</span></summary>
-        <div className={s.scope} aria-live="polite">
+        <div id="programme-scope" className={s.scope} aria-live="polite">
           <h3>{selected.name} <em>{selected.format} · {selected.fee}</em></h3>
           <button type="button" className={s.quietDark} onClick={() => { trackEvent('university_brief_print', { programme: selected.id }); window.print() }}><Printer size={16} aria-hidden="true" /> Print the {selected.name} brief</button>
           <dl><div><dt>The session</dt><dd>{selected.session}</dd></div><div><dt>Host preparation</dt><dd>{selected.host}</dd></div><div><dt>Budget owner</dt><dd>{selected.buyer}</dd></div></dl>
