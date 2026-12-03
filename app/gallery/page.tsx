@@ -15,6 +15,7 @@ import {
   SortDesc,
 } from 'lucide-react'
 
+import { StudioPicture } from '@/components/media/StudioPicture'
 import curationData from '@/data/gallery-curation.json'
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -40,7 +41,7 @@ const collections = [
     id: 'instruments',
     title: 'Bio-Tech Instruments',
     description:
-      'Engineering precision meets living intelligence. Grand pianos with neural networks, violins with mycelium acoustics.',
+      'Step inside a speculative music laboratory and trace a note from glass strings to a branching soundboard.',
     image: '/images/gallery/instruments/biotech-grand-piano.png',
     count: 6,
     href: '/gallery/instruments',
@@ -360,6 +361,9 @@ function CollectionCard({
         className={`group relative block overflow-hidden rounded-2xl border ${collection.borderAccent} bg-white/[0.03] backdrop-blur-sm hover:bg-white/[0.06] transition-all duration-500`}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
+          {collection.id === 'instruments' ? (
+            <StudioPicture plate="grand-piano" sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 w-full h-full object-cover" />
+          ) : (
           <Image
             src={collection.image}
             alt={collection.title}
@@ -367,6 +371,7 @@ function CollectionCard({
             className="object-cover transition-transform duration-700 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/40 to-transparent" />
           {collection.badge && (
             <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 text-xs font-medium backdrop-blur-sm">
@@ -444,6 +449,18 @@ export default function GalleryPage() {
   )
 
   const totalArtworks = artworks.length
+  if (!totalArtworks) {
+    return (
+      <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 text-white">
+        <Link href="/" className="text-sm text-white/70 underline underline-offset-4">Home</Link>
+        <h1 className="mb-5 mt-8 font-serif text-5xl tracking-tight md:text-7xl">The gallery</h1>
+        <p className="mb-10 max-w-xl text-lg text-white/75">Explore instrument concepts and the editorial artwork behind the FrankX essays.</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          {collections.map((collection, index) => <CollectionCard key={collection.id} collection={collection} index={index} />)}
+        </div>
+      </section>
+    )
+  }
   const avgScore = (artworks.reduce((s, a) => s + a.score, 0) / totalArtworks).toFixed(1)
 
   return (

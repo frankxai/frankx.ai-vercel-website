@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -24,6 +25,8 @@ interface AIArtwork {
   id: string
   src: string
   thumbnail?: string
+  preview?: ReactNode
+  alt?: string
   title: string
   prompt: string
   model?: 'midjourney' | 'nano-banana' | 'dalle' | 'stable-diffusion' | 'other'
@@ -106,20 +109,31 @@ function ArtworkCard({
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${artwork.title}`}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
+      onKeyDown={event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onClick()
+        }
+      }}
       className="group relative cursor-pointer overflow-hidden rounded-xl bg-[#111113] border border-white/10 hover:border-white/20 transition-all duration-300"
       style={{
         boxShadow: isHovered ? `0 20px 40px -20px ${accentColor}40` : 'none',
       }}
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden">
-        <Image
+      <div className={`relative overflow-hidden ${artwork.preview ? 'aspect-video' : 'aspect-square'}`}>
+        {artwork.preview || <Image
           src={artwork.thumbnail || artwork.src}
-          alt={artwork.title}
+          alt={artwork.alt || artwork.title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
+        />}
 
         {/* Gradient overlay on hover */}
         <motion.div
@@ -199,6 +213,12 @@ function ArtworkLightbox({
   onNavigate: (direction: 'prev' | 'next') => void
   theme: 'tech' | 'soul'
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const opener = document.activeElement
+    dialogRef.current?.querySelector<HTMLButtonElement>('[aria-label="Close study"]')?.focus()
+    return () => { if (opener instanceof HTMLElement) opener.focus() }
+  }, [])
   const [copied, setCopied] = useState(false)
   const model = modelConfig[artwork.model || 'other']
   const ModelIcon = model.icon
@@ -213,12 +233,27 @@ function ArtworkLightbox({
   const hasPrev = currentIndex > 0
   const hasNext = currentIndex < artworks.length - 1
 
-  return (
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-md"
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={artwork.title}
+      onKeyDown={event => {
+        if (event.key === 'Escape') onClose()
+        if (event.key === 'ArrowRight' && hasNext) onNavigate('next')
+        if (event.key === 'ArrowLeft' && hasPrev) onNavigate('prev')
+        if (event.key !== 'Tab') return
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href]')
+        if (!controls?.length) return
+        const first = controls[0], last = controls[controls.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }}
       onClick={onClose}
     >
       {/* Navigation buttons */}
@@ -228,6 +263,7 @@ function ArtworkLightbox({
             e.stopPropagation()
             onNavigate('prev')
           }}
+          aria-label="Previous study"
           className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
         >
           <ChevronLeft className="w-6 h-6" />
@@ -239,6 +275,7 @@ function ArtworkLightbox({
             e.stopPropagation()
             onNavigate('next')
           }}
+          aria-label="Next study"
           className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
         >
           <ChevronRight className="w-6 h-6" />
@@ -248,6 +285,7 @@ function ArtworkLightbox({
       {/* Close button */}
       <button
         onClick={onClose}
+        aria-label="Close study"
         className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
       >
         <X className="w-6 h-6" />
@@ -265,7 +303,7 @@ function ArtworkLightbox({
         <div className="relative flex-1 min-h-[400px] lg:min-h-[600px] rounded-xl overflow-hidden bg-[#111113]">
           <Image
             src={artwork.src}
-            alt={artwork.title}
+            alt={artwork.alt || artwork.title}
             fill
             className="object-contain"
             sizes="(max-width: 1024px) 100vw, 60vw"
@@ -371,6 +409,7 @@ function ArtworkLightbox({
             </a>
             <button
               onClick={copyPrompt}
+              aria-label="Copy generation prompt"
               className="px-4 py-3 rounded-lg bg-white/10 text-white/80 hover:text-white hover:bg-white/20 transition-colors"
             >
               <Copy className="w-4 h-4" />
@@ -378,7 +417,8 @@ function ArtworkLightbox({
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   )
 }
 
