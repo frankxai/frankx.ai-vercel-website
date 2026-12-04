@@ -31,6 +31,8 @@ overrides:
   # @modelcontextprotocol/sdk. Published 2026-11-29, so it is past the cooldown.
   # 2026-12-02: minimatch@11 11.0.7 (GHSA-cf2h-pxjq-68xw, via glob) and ws 8.23.0
   # (GHSA-37g9-w4hg-h9qr, via puppeteer-core). Both fixes were published in mid-November.
+  # 2026-12-04: dompurify 3.5.0 (SAFE_FOR_TEMPLATES nested form bypass, via @mermaid-js/mermaid-cli).
+  # 3.5.0 is past the cooldown; 3.5.1 is not yet, so pnpm resolves 3.5.0.
   '@babel/core': '^7.29.6'
   '@grpc/grpc-js@1': '^1.14.5'
   '@hono/node-server': '^2.1.7'
@@ -45,7 +47,7 @@ overrides:
   'brace-expansion@5': '^5.0.9'
   'browserslist': '^4.28.7'
   'cross-spawn': '^7.1.2'
-  'dompurify': '^3.4.16'
+  'dompurify': '^3.5.0'
   'fast-uri': '^3.1.6'
   'minimatch@11': '^11.0.7'
   'js-yaml@3': '^3.15.1'
