@@ -82,6 +82,12 @@ The site combines enterprise-grade AI architecture (multi-agent orchestration, M
 - [Connection](${SITE_URL}/qualities/connection): Trust, belonging, and collective capability as the multiplier
 - [Media Kit](${SITE_URL}/media-kit): Press bio, story angles, speaking topics, proof points, boundaries, and contact
 
+## By Role
+- [For Forward Deployed Engineers](${SITE_URL}/for/forward-deployed-engineers): Five-day cutover protocols, MCP security boundaries, eval harnesses, and isolated tenant runtimes
+- [For AI-Native Founders](${SITE_URL}/for/ai-native-founders): Lean category-scale company architecture, BYOK vs spend-capped edge tenants, and product ladders
+- [For AI Architects](${SITE_URL}/for/architects): Multi-agent production topologies, progressive disclosure retrieval, and cross-harness verification
+- [For Creators](${SITE_URL}/for/creators): Music workflows, prompt templates, and open-source creator tooling
+
 ## Editorial & Playbooks
 - [FrankX Magazine](${SITE_URL}/magazine): Editorial front page: cover story, architecture and infrastructure, agents and creator systems, intelligence dispatches, music and creativity, books, guides, and working notes
 - [AI Agent Playbooks](${SITE_URL}/playbooks): Five-step build order for AI agents: AI computer and stack, first agents and SKILL.md skills, running agents as a crew, production architecture, and paid engagements

@@ -2,20 +2,17 @@ import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   canonical: './',
-  title: 'For AI Architects — Enterprise Patterns & Multi-Agent Systems | FrankX.AI',
+  title: 'For AI Architects — Multi-Agent Production Systems | FrankX',
   description:
-    'Production AI architecture patterns from enterprise experience. Multi-agent systems, RAG architectures, agentic workflows, and enterprise deployment guides. 75+ skills, 38 agents in open-source ACOS.',
+    'Production AI architecture patterns for multi-agent orchestration, MCP security boundaries, progressive disclosure memory, and spend-capped edge runtimes.',
   keywords: [
     'ai architect',
-    'enterprise ai architecture',
     'multi-agent systems',
-    'rag architecture',
-    'ai systems architecture',
-    'agentic workflows',
-    'ai agent patterns',
+    'mcp architecture',
     'production ai systems',
-    'claude code',
-    'ai coding agents',
+    'agentic workflows',
+    'cloudflare workers agents',
+    'ai systems architecture',
   ],
   path: '/for/architects',
 })
