@@ -34,7 +34,7 @@ function findElement(node, predicate) {
   }
 }
 
-async function submitWaitlist(intent) {
+async function submitWaitlist(intent, source) {
   const state = []
   let hookIndex = 0
   const requests = []
@@ -62,7 +62,7 @@ async function submitWaitlist(intent) {
     '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
     '@/lib/seo': { createMetadata: (value) => value },
   })
-  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent }) })
+  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent, source }) })
   const signup = findElement(page, (element) => element.type === EmailSignup)
   assert.ok(signup, 'the route must render the existing signup form')
   const renderSignup = () => {
@@ -138,4 +138,26 @@ test('creation-chronicles launch-list CTA files the signup under its own list, n
   assert.equal(body.intent, 'creation-chronicles')
   assert.equal(body.listType, 'creation-chronicles')
   assert.equal(body.source, '/waitlist')
+})
+
+test('a referral source tag rides on the signup as referrer and utm_source', async () => {
+  const { body } = await submitWaitlist(undefined, ' Motion-Design-Skills ')
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+  assert.equal(body.utm_source, 'motion-design-skills')
+  assert.equal(body.listType, 'courses-waitlist')
+})
+
+test('a referral tag keeps the intent routing intact', async () => {
+  const { body } = await submitWaitlist('bv-kit', 'motion-design-skills')
+  assert.equal(body.intent, 'bv-kit')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(body.utm_source, 'motion-design-skills')
+})
+
+test('missing, repeated, or unsafe source tags are dropped, not stored', async () => {
+  for (const source of [undefined, ['a', 'b'], '../x', '<script>', 'a'.repeat(80)]) {
+    const { body } = await submitWaitlist(undefined, source)
+    assert.equal(body.source, '/waitlist')
+    assert.equal(body.utm_source, undefined)
+  }
 })
