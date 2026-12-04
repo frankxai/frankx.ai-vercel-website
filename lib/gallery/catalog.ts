@@ -51,7 +51,7 @@ export const galleryCollections: Record<GalleryCollectionId, GalleryCollection> 
     id: 'instruments',
     title: 'Bio-tech instruments',
     description:
-      'Concept instruments where engineering meets living material: glass pianos, mycelium soundboards, fiber-optic strings.',
+      'Six concept instruments built from glass, titanium, mycelium and fiber optics, each shown with its prompt.',
     href: '/gallery/instruments',
   },
   heroes: {
