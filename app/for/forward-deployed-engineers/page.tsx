@@ -9,6 +9,9 @@ import {
   Terminal,
 } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
+import { N8nWorkflowEmbed } from '@/components/embeds/N8nWorkflowEmbed'
+import automationWorkflow from '@/data/template-configs/intelligent-automation/n8n-workflow.json'
 import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
 import { siteConfig } from '@/lib/seo'
 
@@ -269,6 +272,24 @@ export default function ForwardDeployedEngineersPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/[0.08] py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Reference Architecture &amp; Safe Automation Preview
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/65">
+              Inspect security boundaries, approval gates, and sanitized n8n workflow topology before deploying into a customer environment.
+            </p>
+          </div>
+          <LivingArchitectureEmbed specId="forward-deployed-engineering" />
+          <N8nWorkflowEmbed
+            workflow={automationWorkflow}
+            guideHref="/guides/forward-deployed-ai-engineering"
+          />
         </div>
       </section>
 

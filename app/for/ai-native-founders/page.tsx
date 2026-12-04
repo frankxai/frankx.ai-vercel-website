@@ -8,6 +8,9 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
+import { N8nWorkflowEmbed } from '@/components/embeds/N8nWorkflowEmbed'
+import contentPipelineWorkflow from '@/data/template-configs/ai-content-pipeline/n8n-workflow.json'
 import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
 import { siteConfig } from '@/lib/seo'
 
@@ -212,6 +215,24 @@ export default function AiNativeFoundersPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/[0.08] py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Company Operating Blueprint &amp; Content Pipeline Template
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/65">
+              Canonical architecture connecting open-source authority to verifiable starter kits and human-gated commercial checkout, paired with the importable daily n8n pipeline.
+            </p>
+          </div>
+          <LivingArchitectureEmbed specId="ai-native-company" />
+          <N8nWorkflowEmbed
+            workflow={contentPipelineWorkflow}
+            guideHref="/guides/billion-dollar-ai-native-company-architecture"
+          />
         </div>
       </section>
 
