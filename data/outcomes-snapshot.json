@@ -159,10 +159,10 @@
       "detail": "Regression test guards against mojibake and unintended CRLF churn."
     },
     {
-      "goal": "First self-serve paid pack checkout with verified receipt",
+      "goal": "First self-serve package checkout approval and live test transaction",
       "basis": "target",
       "status": "Waiting on human gate",
-      "detail": "4 candidate archives verified; awaiting payment rail selection and test transaction receipt."
+      "detail": "4 candidate archives SHA-256 verified; awaiting payment rail selection and test checkout check."
     },
     {
       "goal": "Dedicated agent cloud routing and production DNS parity",
