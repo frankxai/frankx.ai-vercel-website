@@ -1,0 +1,77 @@
+.page {
+  --ink: #f1f3ed;
+  --muted: #b4bdb8;
+  --green: #9cf0c7;
+  --rule: #38423e;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  background: #0a0d0d;
+  padding: clamp(6.6rem, 10vw, 9rem) max(1.35rem, calc((100vw - 72rem) / 2)) 6rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6.5rem);
+  padding-bottom: clamp(3.6rem, 8vw, 7rem);
+}
+.kicker, .sheet figcaption, .boundary dt {
+  font-family: var(--font-mono), monospace;
+  font-size: .76rem;
+  letter-spacing: .035em;
+}
+.kicker { color: var(--green); margin-bottom: 1.1rem; }
+.page h1, .page h2 { font-family: var(--font-poppins), system-ui, sans-serif; text-wrap: balance; }
+.page h1 { font-size: clamp(2.8rem, 5.15vw, 4.9rem); line-height: 1.05; letter-spacing: -.058em; font-weight: 600; }
+.page h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.12; letter-spacing: -.045em; }
+.lede, .intro > p { color: var(--muted); line-height: 1.65; max-width: 52ch; }
+.lede { margin-top: 1.5rem; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+.primary, .textLink { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-weight: 600; }
+.primary { margin-top: 1.65rem; border-radius: 999px; padding: .8rem 1.2rem; background: var(--green); color: #0d2119; }
+.primary:hover { background: #c0f7d9; }
+.page :is(a, summary):focus-visible { outline: 3px solid #71eab0; outline-offset: 5px; }
+.sheet {
+  margin: 0;
+  border-top: 3px solid #a9b6a5;
+  background: #e1e6da;
+  color: #1c2a22;
+  padding: clamp(1.1rem, 2.8vw, 2.2rem);
+  border-radius: 1px 1px 9px 1px;
+}
+.sheet figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem; color: #304a39; }
+.sheet figcaption span { border-left: 1px solid #97a292; padding-left: .75rem; }
+.sheet blockquote { margin: 1.55rem 0; font-size: clamp(1.35rem, 2.2vw, 2rem); letter-spacing: -.035em; line-height: 1.25; font-weight: 600; }
+.boundary > div { display: grid; grid-template-columns: 7.1em 1fr; gap: .7rem; padding: .8rem 0; border-top: 1px solid #a7b0a1; }
+.boundary dt { padding-top: .12rem; color: #364c3d; }
+.boundary dd, .sheet details p { font-size: .94rem; line-height: 1.5; }
+.sheet details { border-top: 1px solid #a7b0a1; }
+.sheet summary { cursor: pointer; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .2rem; font-size: .92rem; font-weight: 600; }
+.sheet summary::-webkit-details-marker { display: none; }
+.sheet details[open] svg { transform: rotate(180deg); }
+.sheet details p { margin: .1rem 0 .5rem; }
+.sheet summary:focus-visible { outline-color: #245c43; outline-offset: 1px; }
+.section { padding: clamp(2.9rem, 6vw, 5.5rem) 0 0; border-top: 1px solid var(--rule); }
+.section + .section { margin-top: clamp(3rem, 6vw, 5rem); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr); align-items: end; gap: 2rem; }
+.engagements, .reading { margin-top: clamp(1.5rem, 4vw, 2.8rem); }
+.engagements > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr); gap: 2rem; border-top: 1px solid var(--rule); padding: 1.45rem 0; }
+.engagements dt { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.28; letter-spacing: -.025em; font-weight: 500; }
+.engagements strong { font-weight: 600; color: var(--green); }
+.engagements dd p { margin-top: .4rem; color: var(--muted); line-height: 1.6; }
+.textLink, .reading a { color: var(--green); }
+.textLink:hover, .reading a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.reading { display: grid; }
+.reading a { padding: 1rem 0; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.reading svg { flex: 0 0 auto; }
+@media (max-width: 47.5em) {
+  .opening, .intro, .engagements > div, .boundary > div { grid-template-columns: minmax(0, 1fr); }
+  .opening { gap: 2.4rem; }
+  .intro { gap: 1rem; }
+  .boundary > div { gap: .3rem; }
+  .engagements > div { gap: .7rem; }
+  .engagements dd { max-width: 52ch; }
+}
+@media (min-width: 47.51em) and (max-width: 75em) {
+  .page { padding-inline: 2rem; }
+}
