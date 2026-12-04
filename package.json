@@ -4,6 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
+    "test": "npm run test:unit",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
