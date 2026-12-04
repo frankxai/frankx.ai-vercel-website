@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "notes": "Substack is the network edge and paid layer; frankx.ai stays canonical for archive and search. URLs are planned until each publication exists. Strategy: content/strategy/newsletter-os-2027.md",
+  "publications": [
+    {
+      "id": "signal-loop",
+      "brand": "FrankX",
+      "name": "Signal Loop",
+      "role": "the person",
+      "tagline": "What I shipped, what broke, and the systems worth keeping.",
+      "plannedUrl": "https://signal.frankx.ai",
+      "status": "planned",
+      "cadence": "Weekly, Friday 11:00 CET",
+      "replacesStreams": ["creation-chronicles", "music-lab"],
+      "tiers": [
+        { "id": "free", "name": "Free", "monthly": 0, "annual": 0 },
+        { "id": "paid", "name": "Inner Circle", "monthly": 12, "annual": 120 },
+        { "id": "founding", "name": "Patron", "annual": 600 }
+      ],
+      "paidOpens": "2027-01-15"
+    },
+    {
+      "id": "field-notes",
+      "brand": "Starlight Intelligence",
+      "name": "Starlight Field Notes",
+      "role": "the lab",
+      "tagline": "Architecture you can run, evidence you can check.",
+      "plannedUrl": "https://notes.starlightintelligence.ai",
+      "status": "planned",
+      "cadence": "Biweekly Tuesday 09:00 CET from 2026-12-15, weekly from February 2027",
+      "replacesStreams": ["ai-architect"],
+      "tiers": [
+        { "id": "free", "name": "Free", "monthly": 0, "annual": 0 },
+        { "id": "paid", "name": "Mission Briefs", "monthly": 20, "annual": 200 },
+        { "id": "group", "name": "Team (5 seats)", "annual": 800 },
+        { "id": "founding", "name": "Lab Partner", "annual": 2000 }
+      ],
+      "paidOpens": "2027-01-15"
+    },
+    {
+      "id": "arcanea-stream",
+      "brand": "Arcanea",
+      "name": "Arcanea Stream",
+      "role": "the world",
+      "tagline": "Dispatches from a living world built with AI, and the workshop for building your own.",
+      "plannedUrl": "https://stream.arcanea.ai",
+      "status": "planned",
+      "cadence": "Weekly, Sunday 09:00 CET",
+      "replacesStreams": ["arcanea"],
+      "tiers": [
+        { "id": "free", "name": "Apprentice", "monthly": 0, "annual": 0 },
+        { "id": "paid", "name": "Mage", "monthly": 9, "annual": 90 },
+        { "id": "founding", "name": "Archmage", "annual": 250 }
+      ],
+      "paidOpens": "2027-01-15"
+    }
+  ]
+}
