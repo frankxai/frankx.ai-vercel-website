@@ -9,11 +9,6 @@ type ToolPreview = {
 }
 
 const TOOL_PREVIEWS: Record<string, ToolPreview> = {
-  'prompt-optimizer': {
-    title: 'Prompt Optimizer',
-    description:
-      'Improve prompt quality with a structured optimization workflow and model-aware checks.',
-  },
   'risk-analyzer': {
     title: 'AI Risk Analyzer',
     description:
