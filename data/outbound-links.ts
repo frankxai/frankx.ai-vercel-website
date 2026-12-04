@@ -102,7 +102,7 @@ export const outboundLinks: OutboundLink[] = [
   },
   {
     slug: 'ikigai-notion-template',
-    destination: 'https://frankx.gumroad.com/l/ikigai-notion',
+    destination: 'https://www.frankx.ai/waitlist?intent=ikigai-notion-template',
     label: 'Ikigai Notion Template',
     category: 'tool',
     description: 'Interactive Notion workspace for Ikigai mapping and operating systems.',
