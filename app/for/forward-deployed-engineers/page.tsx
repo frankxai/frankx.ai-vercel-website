@@ -9,6 +9,7 @@ import {
   Terminal,
 } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { DynamicFunnelBanner } from '@/components/funnel/DynamicFunnelBanner'
 import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
 import { N8nWorkflowEmbed } from '@/components/embeds/N8nWorkflowEmbed'
 import automationWorkflow from '@/data/template-configs/intelligent-automation/n8n-workflow.json'
@@ -152,6 +153,8 @@ export default function ForwardDeployedEngineersPage() {
             <Cpu className="h-3.5 w-3.5" />
             For Forward Deployed Engineers
           </div>
+
+          <DynamicFunnelBanner route="/for/forward-deployed-engineers" />
 
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Ship customer agent systems that survive contact with production.

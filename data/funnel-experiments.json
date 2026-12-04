@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "starlight.funnel_experiment.v1",
+  "updatedAt": "2026-12-04",
+  "governance": {
+    "spendExecution": false,
+    "approvalState": "staged-awaiting-founder-approval",
+    "doctrineNote": "Doctrine 0 fail-closed: agents define variants, UTM attribution, and message match. Paid ad spend, billing, and external ad launches remain strictly human-gated."
+  },
+  "experiments": [
+    {
+      "id": "exp-fde-landing-v1",
+      "route": "/for/forward-deployed-engineers",
+      "icpSegment": "S1",
+      "description": "Forward-Deployed AI Engineering split test + Meta/Google/ChatGPT message match.",
+      "defaultVariantId": "control-fde",
+      "variants": [
+        {
+          "id": "control-fde",
+          "label": "Control · 5-Day Sandbox Protocol",
+          "weight": 50,
+          "visualRevision": "v1@2026-12-04-svg-arch",
+          "eyebrow": "Forward-Deployed Engineering · S1",
+          "headline": "Ship isolated customer AI workflows with golden eval receipts in 5 days.",
+          "subheadline": "Keep client credentials inside isolated Workers/VPC boundaries while proving deterministic reliability before production cutover.",
+          "proofPoint": "Includes interactive starlight.living_architecture.v1 blueprint + sanitized n8n topology preview.",
+          "ctaLabel": "Inspect 5-day architecture",
+          "ctaHref": "/guides/forward-deployed-ai-engineering",
+          "secondaryCtaLabel": "Compare multi-agent evals",
+          "secondaryCtaHref": "/for/architects"
+        },
+        {
+          "id": "challenger-eval-gate",
+          "label": "Variant B · Zero-Trust Eval Gate",
+          "weight": 50,
+          "visualRevision": "v2@2026-12-04-eval-focus",
+          "eyebrow": "Split Test Variant B · Deterministic Handoff",
+          "headline": "Stop debugging brittle client agents in production — enforce golden test gates first.",
+          "subheadline": "Every client workflow ships with typed MCP schemas, hard spend caps, and a clean Terraform/Wrangler handover pack.",
+          "proofPoint": "Copy sanitized n8n JSONs and run local @frankxai/mcp-doctor validation before deploy.",
+          "ctaLabel": "Open FDE Starter Architecture",
+          "ctaHref": "/guides/forward-deployed-ai-engineering",
+          "secondaryCtaLabel": "Join Tuesday dispatch",
+          "secondaryCtaHref": "#dispatch"
+        }
+      ],
+      "channelOverrides": [
+        {
+          "campaignId": "fde-google-search-evals",
+          "utmSource": "google",
+          "utmMedium": "paid_search",
+          "utmCampaign": "fde-agent-evals-q4",
+          "variantId": "challenger-eval-gate",
+          "adMessageMatch": "Google Search Match: Enterprise Agent Evals & 5-Day Customer Sandbox",
+          "visualRevision": "v2@2026-12-04-google-fde"
+        },
+        {
+          "campaignId": "fde-chatgpt-discovery",
+          "utmSource": "chatgpt",
+          "utmMedium": "ai_ad",
+          "utmCampaign": "fde-mcp-architecture",
+          "variantId": "control-fde",
+          "adMessageMatch": "ChatGPT Reference Match: Copy-ready MCP + n8n Forward-Deployed Architecture",
+          "visualRevision": "v1@2026-12-04-chatgpt-fde"
+        },
+        {
+          "campaignId": "fde-meta-retargeting",
+          "utmSource": "meta",
+          "utmMedium": "paid_social",
+          "utmCampaign": "fde-architecture-reel",
+          "variantId": "challenger-eval-gate",
+          "adMessageMatch": "Meta Visual Funnel: From Fragile Agent Prototype to Verified Client Handoff",
+          "visualRevision": "v2@2026-12-04-meta-fde"
+        }
+      ]
+    },
+    {
+      "id": "exp-founders-landing-v1",
+      "route": "/for/ai-native-founders",
+      "icpSegment": "S2",
+      "description": "AI-Native Founder operating plane split test + multi-channel campaign message match.",
+      "defaultVariantId": "control-founders",
+      "variants": [
+        {
+          "id": "control-founders",
+          "label": "Control · Lean Operating Plane",
+          "weight": 50,
+          "visualRevision": "v1@2026-12-04-founder-plane",
+          "eyebrow": "AI-Native Founders · Operating Ladder",
+          "headline": "Build a category-scale software & media engine without linear headcount bloat.",
+          "subheadline": "Pair BYOK open-source authority with deterministic n8n pipelines, verifiable starter kits, and isolated edge tenants.",
+          "proofPoint": "Built on the live Starlight Kernel + Multi-Agent Ops ladder with fail-closed spend boundaries.",
+          "ctaLabel": "Read the Company Architecture",
+          "ctaHref": "/guides/billion-dollar-ai-native-company-architecture",
+          "secondaryCtaLabel": "Browse playbooks",
+          "secondaryCtaHref": "/playbooks"
+        },
+        {
+          "id": "challenger-unit-econ",
+          "label": "Variant B · Zero-Bloat Margin Architecture",
+          "weight": 50,
+          "visualRevision": "v2@2026-12-04-unit-econ",
+          "eyebrow": "Split Test Variant B · Unit Economics",
+          "headline": "Protect gross margin: serve BYOK tools first and isolate hosted tenants on Cloudflare.",
+          "subheadline": "Prevent runaway inference bills by enforcing pre-execution reservations and R2 zero-egress media delivery.",
+          "proofPoint": "Inspect live n8n content pipeline + webhook commerce blueprint directly on this page.",
+          "ctaLabel": "Inspect Unit Economics Blueprint",
+          "ctaHref": "/guides/billion-dollar-ai-native-company-architecture",
+          "secondaryCtaLabel": "Collaborator criteria",
+          "secondaryCtaHref": "/founders-circle"
+        }
+      ],
+      "channelOverrides": [
+        {
+          "campaignId": "founders-meta-video-launch",
+          "utmSource": "meta",
+          "utmMedium": "paid_social",
+          "utmCampaign": "founders-lean-company-2026",
+          "variantId": "challenger-unit-econ",
+          "adMessageMatch": "Meta Video Match: Keep SaaS Margins Without a 40-Person Ops Org",
+          "visualRevision": "v2@2026-12-04-meta-founder"
+        },
+        {
+          "campaignId": "founders-google-high-intent",
+          "utmSource": "google",
+          "utmMedium": "paid_search",
+          "utmCampaign": "ai-native-company-architecture",
+          "variantId": "control-founders",
+          "adMessageMatch": "Google Search Match: Production AI-Native Company Blueprint & Playbooks",
+          "visualRevision": "v1@2026-12-04-google-founder"
+        },
+        {
+          "campaignId": "founders-chatgpt-ad",
+          "utmSource": "chatgpt",
+          "utmMedium": "ai_ad",
+          "utmCampaign": "lean-agent-company",
+          "variantId": "challenger-unit-econ",
+          "adMessageMatch": "ChatGPT Search Match: BYOK Architecture vs Multi-Tenant Edge Economics",
+          "visualRevision": "v2@2026-12-04-chatgpt-founder"
+        }
+      ]
+    },
+    {
+      "id": "exp-architects-ladder-v1",
+      "route": "/for/architects",
+      "icpSegment": "S1",
+      "description": "Primary Starlight Intelligence S1 ladder message alignment.",
+      "defaultVariantId": "control-s1",
+      "variants": [
+        {
+          "id": "control-s1",
+          "label": "Control · S1 Multi-Agent Operator",
+          "weight": 100,
+          "visualRevision": "v1@2026-12-04-arch-s1",
+          "eyebrow": "AI Architects · S1 Verification Ladder",
+          "headline": "When you run 2+ coding agents, verification is the real bottleneck.",
+          "subheadline": "Graduate from prompting single scripts to cross-harness SHA-verified architectures, Kernel receipts, and repeatable playbooks.",
+          "proofPoint": "Aligns directly with Starlight Intelligence S1 ladder (Free Kernel -> Playbooks).",
+          "ctaLabel": "Inspect Starlight Studio",
+          "ctaHref": "/ai-architecture",
+          "secondaryCtaLabel": "Read Multi-Agent Ops",
+          "secondaryCtaHref": "/playbooks"
+        }
+      ],
+      "channelOverrides": [
+        {
+          "campaignId": "arch-chatgpt-mcp",
+          "utmSource": "chatgpt",
+          "utmMedium": "ai_ad",
+          "utmCampaign": "multi-agent-verification",
+          "variantId": "control-s1",
+          "adMessageMatch": "ChatGPT Match: Independent Verification Gates for Multi-Agent Engineering",
+          "visualRevision": "v1@2026-12-04-chatgpt-s1"
+        }
+      ]
+    }
+  ]
+}
