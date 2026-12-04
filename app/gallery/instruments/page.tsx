@@ -1,83 +1,12 @@
 'use client'
 
-import { MidjourneyGallery, type AIArtwork } from '@/components/embeds'
+import { MidjourneyGallery } from '@/components/embeds'
+import { instrumentArtworks } from '@/lib/gallery/instruments'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Sparkles, Music, Cpu } from 'lucide-react'
 
-// ── Bio-Tech Instrument Concepts ────────────────────────────────────────────
-const instrumentArtworks: AIArtwork[] = [
-  {
-    id: 'inst-01',
-    src: '/images/gallery/instruments/biotech-grand-piano.png',
-    title: 'Bio-Tech Grand Piano',
-    prompt: 'Photorealistic cutaway view of a concert grand piano reimagined with biotechnology: transparent glass body revealing titanium skeletal frame, bioluminescent neural network strings that glow cyan when struck, mycelium-threaded soundboard with golden circuit traces, dark navy studio background with subtle volumetric lighting',
-    model: 'nano-banana',
-    category: 'Piano',
-    tags: ['piano', 'glass', 'titanium', 'neural', 'bioluminescent'],
-    featured: true,
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-  {
-    id: 'inst-02',
-    src: '/images/gallery/instruments/biotech-violin-blueprint.png',
-    title: 'Bio-Tech Violin Blueprint',
-    prompt: 'Technical exploded-view blueprint of a bio-tech violin: carbon-fiber body with transparent amber resin panels, mycelium-grown acoustic chambers visible inside, fiber-optic strings that transmit light as sound, engineered bridge with micro-sensor array, dark background with precise measurement annotations in cyan',
-    model: 'nano-banana',
-    category: 'Strings',
-    tags: ['violin', 'blueprint', 'carbon-fiber', 'mycelium', 'exploded-view'],
-    featured: true,
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-  {
-    id: 'inst-03',
-    src: '/images/gallery/instruments/biotech-synthesis-controller.png',
-    title: 'Bio-Tech Synthesis Controller',
-    prompt: 'Futuristic music production desk merging organic and technological: obsidian glass panels with living coral-like controller knobs that pulse with audio signal, bio-luminescent fader strips, transparent display showing waveforms rendered as bio-film organisms, dark studio environment with purple and cyan accent lighting',
-    model: 'nano-banana',
-    category: 'Electronic',
-    tags: ['synthesizer', 'controller', 'coral', 'obsidian', 'studio'],
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-  {
-    id: 'inst-04',
-    src: '/images/gallery/instruments/biotech-soundboard-mycelium.png',
-    title: 'Mycelium Soundboard Cross-Section',
-    prompt: 'Extreme close-up cross-section of a piano soundboard reimagined: traditional spruce grain replaced with engineered mycelium acoustic channels that branch like river deltas, embedded gold nano-wire pickups at each node, neural pressure sensors along the bridge, macro photography style with shallow depth of field, dark background',
-    model: 'nano-banana',
-    category: 'Piano',
-    tags: ['soundboard', 'mycelium', 'cross-section', 'macro', 'nano-wire'],
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-  {
-    id: 'inst-05',
-    src: '/images/gallery/instruments/biotech-hex-drum-pads.png',
-    title: 'Bio-Tech Hex Drum Array',
-    prompt: 'Array of hexagonal drum pads built from bio-tech materials: translucent silicone surfaces over bioluminescent cells that change color with strike intensity (blue→cyan→green→gold), titanium honeycomb housing, visible piezo-neural sensor mesh underneath each pad, arranged in ergonomic cluster, dark performance stage lighting',
-    model: 'nano-banana',
-    category: 'Percussion',
-    tags: ['drums', 'hexagonal', 'bioluminescent', 'titanium', 'performance'],
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-  {
-    id: 'inst-06',
-    src: '/images/gallery/instruments/biotech-future-lab.png',
-    title: 'Future Music Laboratory',
-    prompt: 'Wide establishing shot of a future music laboratory: bio-tech grand piano as centerpiece, walls of living acoustic panels that breathe and adjust, holographic sheet music floating above instruments, ceiling of engineered crystal stalactites for natural reverb, floor channels with flowing bioluminescent coolant, a single musician silhouetted working at dawn',
-    model: 'nano-banana',
-    category: 'Environment',
-    tags: ['laboratory', 'studio', 'establishing-shot', 'holographic', 'dawn'],
-    featured: true,
-    parameters: 'Gemini 3 Pro | High Resolution | Pro Tier',
-    createdAt: '2026-02-13',
-  },
-]
 
 // ── Design Principles ───────────────────────────────────────────────────────
 const principles = [
