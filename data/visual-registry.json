@@ -8498,5 +8498,205 @@
       "logo-icon",
       "badge"
     ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/02-university-of-tomorrow.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "02-university-of-tomorrow.webp",
+    "sizeKB": 231,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "hero",
+      "university",
+      "future-campus"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/03-generative-studio.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "03-generative-studio.webp",
+    "sizeKB": 215,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "generative-studio",
+      "film"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/04-venture-foundry.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "04-venture-foundry.webp",
+    "sizeKB": 204,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "venture-foundry",
+      "founders",
+      "amsterdam"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/05-university-courtyard.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "05-university-courtyard.webp",
+    "sizeKB": 297,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "courtyard",
+      "institution"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/06-giant-minds-campus.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "06-giant-minds-campus.webp",
+    "sizeKB": 408,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "institute",
+      "giant-minds"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/07-superintelligence-research-campus.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "07-superintelligence-research-campus.webp",
+    "sizeKB": 459,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "research-campus",
+      "superintelligence"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/08-intelligence-atrium.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "08-intelligence-atrium.webp",
+    "sizeKB": 395,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "atrium",
+      "human-advancement"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/09-human-flourishing-campus.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "09-human-flourishing-campus.webp",
+    "sizeKB": 515,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "human-flourishing",
+      "keynote"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/amsterdam.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "amsterdam.webp",
+    "sizeKB": 134,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "academia"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
+  },
+  {
+    "path": "/images/partnerships/universities/academia/intelligence-lab.webp",
+    "directory": "partnerships/universities/academia",
+    "category": "academia-cinematic-2026-12",
+    "filename": "intelligence-lab.webp",
+    "sizeKB": 86,
+    "tags": [
+      "concept-visualisation",
+      "original",
+      "academia"
+    ],
+    "mood": "cinematic",
+    "theme": "dark",
+    "suitableFor": [
+      "hero",
+      "section-art",
+      "og-image"
+    ]
   }
 ]
