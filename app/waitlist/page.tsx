@@ -10,6 +10,7 @@ import {
   WAITLIST_INTENTS,
 } from '@/lib/diagnostic/waitlist-intents'
 import { createMetadata } from '@/lib/seo'
+import { SKILL_REPO_SOURCES } from '@/lib/waitlist-sources'
 
 export const metadata = createMetadata({
   title: 'Waitlist | FrankX',
@@ -19,7 +20,11 @@ export const metadata = createMetadata({
 })
 
 type WaitlistPageProps = {
-  searchParams?: Promise<{ intent?: string | string[]; source?: string | string[] }>
+  searchParams?: Promise<{
+    intent?: string | string[]
+    source?: string | string[]
+    utm_source?: string | string[]
+  }>
 }
 
 const intentLabelMap: Record<string, string> = {
@@ -59,10 +64,12 @@ const nextSteps = [
 
 export default async function WaitlistPage({ searchParams }: WaitlistPageProps) {
   const params = await searchParams
-  const intent = sanitizeIntent(params?.intent)
   // Referral tag, e.g. ?source=motion-design-skills from a skills repo README. It rides
   // on the signup as the referrer and utm_source so the list can be split by origin.
-  const referral = sanitizeSource(params?.source)
+  const referral = sanitizeSource(params?.source) || sanitizeSource(params?.utm_source)
+  // A known skill repo also gets its own next paid product; an explicit intent still wins.
+  const skillRepo = SKILL_REPO_SOURCES[referral]
+  const intent = sanitizeIntent(params?.intent) || skillRepo?.nextIntent || ''
   // Keep the existing list routing for other waitlist entry points.
   const productLaunch = LAUNCH_LIST_INTENTS.has(intent)
     ? WAITLIST_INTENTS[intent]
@@ -84,19 +91,57 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
         <header className="space-y-4">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-emerald-300/90 backdrop-blur-md">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            FrankX waitlist
+            {skillRepo ? `From ${skillRepo.repoLabel.toLowerCase()}` : 'FrankX waitlist'}
           </p>
           <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-            {askDemand ? 'Join the waitlist' : 'Get launch updates'}
+            {skillRepo
+              ? 'You have the free skills. Here is the next step.'
+              : askDemand
+                ? 'Join the waitlist'
+                : 'Get launch updates'}
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-white/70">
-            {askDemand
-              ? `We will email you when ${selectedIntentLabel} is available to buy.`
-              : 'Join once and get launch updates for planned courses and product releases.'}
+            {skillRepo
+              ? `${skillRepo.freeValue} ${skillRepo.nextName} is the paid system for running that work end to end. Join the launch list and you will hear first when checkout opens.`
+              : askDemand
+                ? `We will email you when ${selectedIntentLabel} is available to buy.`
+                : 'Join once and get launch updates for planned courses and product releases.'}
           </p>
         </header>
 
-        {selectedIntentLabel && (
+        {skillRepo && (
+          <section
+            aria-labelledby="next-step-heading"
+            className="relative space-y-4 rounded-[2rem] border border-emerald-300/20 bg-emerald-400/[0.06] p-6 backdrop-blur-xl md:p-8"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="next-step-heading" className="text-2xl font-semibold tracking-tight">
+                {skillRepo.nextName}
+              </h2>
+              <span className="font-mono text-xl text-white/90">{skillRepo.nextPrice}</span>
+            </div>
+            <p className="leading-relaxed text-white/70">{skillRepo.nextPromise}</p>
+            <p className="text-sm text-white/55">
+              Checkout is not open yet. Joining reserves launch notice; no card is charged.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <Link
+                href={skillRepo.nextHref}
+                className="rounded-sm text-emerald-300 underline underline-offset-4 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              >
+                See what is in {skillRepo.nextName}
+              </Link>
+              <a
+                href={skillRepo.repoUrl}
+                className="rounded-sm text-white/60 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              >
+                Back to the free repo
+              </a>
+            </div>
+          </section>
+        )}
+
+        {selectedIntentLabel && !skillRepo && (
           <section className="rounded-full border border-cyan-300/20 bg-cyan-400/[0.08] px-5 py-3 text-sm text-cyan-100/90 backdrop-blur-md">
             Interest tagged: <span className="font-semibold">{selectedIntentLabel}</span>
           </section>
@@ -115,7 +160,7 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
             utmSource={referral || undefined}
             showName
             askDemand={askDemand}
-            buttonText="Join the waitlist"
+            buttonText={skillRepo ? 'Join the launch list' : 'Join the waitlist'}
             placeholder="you@company.com"
             className="max-w-none"
           />

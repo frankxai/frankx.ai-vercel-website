@@ -60,6 +60,9 @@ async function submitWaitlist(intent, source) {
   const { default: WaitlistPage } = loadModule('app/waitlist/page.tsx', {
     '@/components/email-signup': { EmailSignup },
     '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
+    '@/lib/waitlist-sources': loadModule('lib/waitlist-sources.ts', {
+      '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
+    }),
     '@/lib/seo': { createMetadata: (value) => value },
   })
   const page = await WaitlistPage({ searchParams: Promise.resolve({ intent, source }) })
@@ -144,6 +147,20 @@ test('a referral source tag rides on the signup as referrer and utm_source', asy
   const { body } = await submitWaitlist(undefined, ' Motion-Design-Skills ')
   assert.equal(body.source, '/waitlist?source=motion-design-skills')
   assert.equal(body.utm_source, 'motion-design-skills')
+})
+
+test('a skill-repo source tag routes to that repo\'s next paid product', async () => {
+  const { props, body } = await submitWaitlist(undefined, 'motion-design-skills')
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+  assert.equal(body.intent, 'visual-creation-loop')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(props.intentLabel, 'Visual Creation Loop')
+})
+
+test('unknown but well-formed source tags are recorded without changing list routing', async () => {
+  const { body } = await submitWaitlist(undefined, 'Some-Newsletter')
+  assert.equal(body.source, '/waitlist?source=some-newsletter')
+  assert.equal(body.intent, undefined)
   assert.equal(body.listType, 'courses-waitlist')
 })
 
