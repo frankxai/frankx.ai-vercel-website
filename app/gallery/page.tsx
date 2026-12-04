@@ -117,7 +117,7 @@ function ArtworkCard({
       type="button"
       layout
       aria-label={`View ${artwork.title}${artwork.score >= 8 ? `, score ${artwork.score}` : ''}`}
-      initial={{ opacity: 0, scale: 0.97 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
       className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-[#111113] border border-white/[0.08] ring-1 ring-inset ring-white/5 hover:ring-white/10 transition-all duration-500 break-inside-avoid mb-3 w-full text-left hover:-translate-y-0.5 ${getCardGlow(artwork.score)}`}
@@ -350,7 +350,7 @@ function CollectionCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -464,7 +464,7 @@ export default function GalleryPage() {
           </Link>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
