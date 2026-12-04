@@ -27,6 +27,9 @@ overrides:
   # 2026-11-14: hono 4.13.18 (GHSA-h25j-2p75-qj33), @hono/node-server 2.1.7 (GHSA-rmxm-3fg6-px4f)
   # and postcss-selector-parser 6.1.6. @hono/node-server moves to the 2.x line, which its only
   # consumer (@modelcontextprotocol/sdk: ^1.19.9 || ^2.0.5) accepts. All three are past the cooldown.
+  # 2026-12-04: cross-spawn 7.1.2 (GHSA-ghv9-86vm-4v8m, critical, via @modelcontextprotocol/sdk),
+  # minimatch 11.0.10 (GHSA-cf2h-pxjq-68xw, via glob) and ws 8.23.1 (GHSA-37g9-w4hg-h9qr, via
+  # puppeteer-core). Major selectors keep minimatch 3/10 consumers untouched. All past the cooldown.
   '@babel/core': '^7.29.6'
   '@grpc/grpc-js@1': '^1.14.5'
   '@hono/node-server': '^2.1.7'
@@ -40,14 +43,16 @@ overrides:
   'brace-expansion@2': '^2.1.7'
   'brace-expansion@5': '^5.0.9'
   'browserslist': '^4.28.7'
+  'cross-spawn@7': '^7.1.2'
   'dompurify': '^3.4.16'
   'fast-uri': '^3.1.6'
   'js-yaml@3': '^3.15.1'
   'js-yaml@4': '^4.3.1'
+  'minimatch@11': '^11.0.10'
   'postcss-selector-parser@6': '^6.1.6'
   'qs': '^6.16.0'
   'sharp': '^0.35.3'
-  'ws': '^8.21.0'
+  'ws': '^8.23.1'
   'zod@4': '^4.6.6'
 
 allowBuilds:
