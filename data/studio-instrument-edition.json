@@ -1,0 +1,843 @@
+{
+  "future-lab": {
+    "master": "/images/gallery/instruments/biotech-future-lab.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "c70260231ee306190e60c45d80a4ad5df01d56759ee692402610c59c1dc4ec8d",
+    "focalPoint": [
+      0.5,
+      0.55
+    ],
+    "alt": "A glass piano stands in a dim laboratory facing a city skyline, between a violet wall and a cyan waveform.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/future-lab-2af924f32833.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 22810,
+        "sha256": "2af924f32833a06a448370767017503e385f1ac57f1228581dd93f2167431a83",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-b61aaac6d2dd.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 33876,
+        "sha256": "b61aaac6d2dd9c3362d0ef0b1c5a1a449b95c731af47f24899d5e61f415184e6",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-478d8d001051.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 45380,
+        "sha256": "478d8d001051e3bf6064578f486c99a6e31edf1a13251aa7631af197ff7b823b",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-f6e71b1569c3.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 67276,
+        "sha256": "f6e71b1569c312da73734314a015914ff5a74bef2499b5b81783d8f801868c2d",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-e7a01c3b8f89.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 83164,
+        "sha256": "e7a01c3b8f89639670734fe34821fffe4297815070ba4f8c704e46ebc436d842",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-b649d378e263.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 120848,
+        "sha256": "b649d378e263ecce89521bbe07277260431315a14996ce2324ef5bbbb8d66640",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-245c4c2f492d.avif",
+        "width": 420,
+        "height": 336,
+        "format": "avif",
+        "layout": "compact",
+        "bytes": 13856,
+        "sha256": "245c4c2f492d41ac495baf0cee9377170e28604293a8183f1f56e035f43b995c",
+        "crop": [
+          208,
+          0,
+          1168,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-1a37c25b4852.webp",
+        "width": 420,
+        "height": 336,
+        "format": "webp",
+        "layout": "compact",
+        "bytes": 19970,
+        "sha256": "1a37c25b4852b4cfdffe257dc6eea99192856360ca0358ae8c249b2d7cd42637",
+        "crop": [
+          208,
+          0,
+          1168,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-5a22a813d5a4.avif",
+        "width": 768,
+        "height": 614,
+        "format": "avif",
+        "layout": "compact",
+        "bytes": 38240,
+        "sha256": "5a22a813d5a4501684a66480d820667b138885bc3c338048147885a1b84b78e9",
+        "crop": [
+          208,
+          0,
+          1168,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/future-lab-0b403bbbd574.webp",
+        "width": 768,
+        "height": 614,
+        "format": "webp",
+        "layout": "compact",
+        "bytes": 53674,
+        "sha256": "0b403bbbd574290e10d3876e38bf00d4b571a82e7ce00c035fa59b48c7974578",
+        "crop": [
+          208,
+          0,
+          1168,
+          768
+        ]
+      }
+    ]
+  },
+  "grand-piano": {
+    "master": "/images/gallery/instruments/biotech-grand-piano.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "23546629ff493156159810f024b0a3bc1283fa4c1b373b7beafee1032c1760d9",
+    "focalPoint": [
+      0.52,
+      0.55
+    ],
+    "alt": "A transparent grand piano reveals luminous cyan strings above its black and white keyboard.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/grand-piano-717ab211b1f6.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 18554,
+        "sha256": "717ab211b1f641e8aa9e993db69ea168068b05dd8cf51fb17745a15348320366",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/grand-piano-bc53fcc05a8d.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 31672,
+        "sha256": "bc53fcc05a8da3d262dc9f371053265ddc3121d8083d35156336f42e43955ad0",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/grand-piano-a74d68370d83.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 36038,
+        "sha256": "a74d68370d83399c00736f3a30ba7edf9a7c051d2700fef3ea3decf631ddecc3",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/grand-piano-a8f72db2db87.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 62406,
+        "sha256": "a8f72db2db87cbc38eedcf382224b92f9d1473129ef9498a5985229a0e9d1ee9",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/grand-piano-91c0b9540a0c.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 63271,
+        "sha256": "91c0b9540a0c9ac335e24d9a9da802daa411eda569664f032a4b2359bf273011",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/grand-piano-8f8104ece31b.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 111230,
+        "sha256": "8f8104ece31b61f2beef1d4635691e78764b6cfa21de445af4147d344b925afc",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      }
+    ]
+  },
+  "violin-blueprint": {
+    "master": "/images/gallery/instruments/biotech-violin-blueprint.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "9db0ace364216f53be874dd72b1de20dfcb51c2716c5f2f0c88535fd51293b72",
+    "focalPoint": [
+      0.5,
+      0.51
+    ],
+    "alt": "An exploded violin drawing separates its dark shell, coloured strings and branching amber structure.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/violin-blueprint-d7538b32b217.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 23842,
+        "sha256": "d7538b32b217c8921b26d23cf70756453e05c8272c55337b61b8ed0d59fb88bd",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/violin-blueprint-513f9fb043bb.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 39150,
+        "sha256": "513f9fb043bbf6ff5ba692fed3ea50112681ab83541ff49cacb21b961563c58c",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/violin-blueprint-b4966837a1b9.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 47094,
+        "sha256": "b4966837a1b942a718a8c63c8aba3377338fde020f4d8493125544e29013f6e5",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/violin-blueprint-79de475c2dc4.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 76500,
+        "sha256": "79de475c2dc4064dcaab322c4b09f08b52958848cd3304a612cf3072d58738f4",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/violin-blueprint-8af974145f73.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 81243,
+        "sha256": "8af974145f73b07cb35c19c67e9759ddfc66c9c1482de58d8faeb9dd62ce297b",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/violin-blueprint-d26095363ed4.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 134758,
+        "sha256": "d26095363ed40399e46626e3db1d64e34a33a16dbbf437ea7a2ed4d1df55884b",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      }
+    ]
+  },
+  "synthesis-controller": {
+    "master": "/images/gallery/instruments/biotech-synthesis-controller.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "07a8605250c885ee897e949489b5e184b3a5e5cbb5b271df2bacedf66b7a823d",
+    "focalPoint": [
+      0.51,
+      0.5
+    ],
+    "alt": "Three circular displays sit above a mixing desk threaded with translucent cables.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/synthesis-controller-19a410cea957.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 20893,
+        "sha256": "19a410cea9578b3f237bc69192f1334dcb45ffdf144164524f9ecf85020f7ba3",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/synthesis-controller-4e1e8f084c92.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 35302,
+        "sha256": "4e1e8f084c92cb5919480cb131cc464a08afc479ec48e4fad4a940f3ccc5715b",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/synthesis-controller-f8b758f7ee76.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 39100,
+        "sha256": "f8b758f7ee7694fbb46f0a4abeab0ee08e82d07700a0a85dfe380fb7e3cb65f2",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/synthesis-controller-030384c1d651.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 66044,
+        "sha256": "030384c1d651e313597a2be05803ba23cf14e317fe44cea4105d263608cac136",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/synthesis-controller-f798eedfd529.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 66621,
+        "sha256": "f798eedfd5293cce16c59dc3fdf4e81246e984c488ba72cb15fdd8b6814468b9",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/synthesis-controller-abb7ab7470c2.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 112926,
+        "sha256": "abb7ab7470c217c1c50c586c63f72eb1b138f33bae11fa3c3e5f8a52eb794817",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      }
+    ]
+  },
+  "soundboard-mycelium": {
+    "master": "/images/gallery/instruments/biotech-soundboard-mycelium.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "f3c2b8afc9ca09e316ba9230d57fc7287bb30c29227c5f8508e4d5915aa15792",
+    "focalPoint": [
+      0.53,
+      0.52
+    ],
+    "alt": "An annotated cutaway shows green branching strands above the wooden layers of a soundboard.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-4b5276ee4268.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 21581,
+        "sha256": "4b5276ee4268010951d3af0eeace7c912083077022494480b576781e5296db61",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-c76864b473b4.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 34510,
+        "sha256": "c76864b473b4e5d93639a7f47dd3cf85ae993a96a3a37ec637b92bb73e365f69",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-b0f1aa410ded.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 39309,
+        "sha256": "b0f1aa410ded8987f97e7e5343ef432310a497322e3b47a8dcc9260d4059379a",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-654c8ee3d728.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 65856,
+        "sha256": "654c8ee3d728beb422466494ba99b04f308c10b0415876e8ac7f52c5c7b2bdff",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-e2bc12ec7a6a.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 67916,
+        "sha256": "e2bc12ec7a6a8dd1470274f1d4d99274b4fcffde3a9e661a9143aeb16478753a",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/soundboard-mycelium-b57c0832d789.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 111952,
+        "sha256": "b57c0832d789c3923e0d8ce46989343afbac7fef2c0385f6cc18edef24a07fa3",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      }
+    ]
+  },
+  "hex-drum-pads": {
+    "master": "/images/gallery/instruments/biotech-hex-drum-pads.png",
+    "width": 1376,
+    "height": 768,
+    "sha256": "6a3f5f24b48512562fd3ad532d3d2cc67231cd85f95252852ff8124733884f86",
+    "focalPoint": [
+      0.49,
+      0.49
+    ],
+    "alt": "Six violet and cyan drum pads surround a central hub on a circular stand.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/hex-drum-pads-b02c0908e935.avif",
+        "width": 640,
+        "height": 357,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 16991,
+        "sha256": "b02c0908e9355726c7508d20d50f3f623bb035caebc3eee212bcae6978e33da5",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/hex-drum-pads-bf7e79fa4345.webp",
+        "width": 640,
+        "height": 357,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 25356,
+        "sha256": "bf7e79fa43452e334fe6b71fd208072ccecf9b8f87502548c0e77e1309d2091a",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/hex-drum-pads-e077507b661a.avif",
+        "width": 960,
+        "height": 536,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 30773,
+        "sha256": "e077507b661ac660e83f923ae64e8b61d8de668224fcffff0fe8cae67d7256ba",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/hex-drum-pads-464186fc3d6d.webp",
+        "width": 960,
+        "height": 536,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 45630,
+        "sha256": "464186fc3d6d878fa998204e42565f822898b7596cee594d4c8cbc077cd2e266",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/hex-drum-pads-df0fcef5d924.avif",
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 51430,
+        "sha256": "df0fcef5d9242fe25a103f49fd8cc36756335fbf64fd1cc0c463a6741dcb8602",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      },
+      {
+        "src": "/images/studio-editions/hex-drum-pads-ac3569d8661f.webp",
+        "width": 1376,
+        "height": 768,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 76412,
+        "sha256": "ac3569d8661f5b4eaabac99c4f97918b066e09cf9baeb1266619190344210988",
+        "crop": [
+          0,
+          0,
+          1376,
+          768
+        ]
+      }
+    ]
+  },
+  "founder": {
+    "master": "/images/portraits/frank-presenting-oracle-2025.jpg",
+    "width": 1920,
+    "height": 1440,
+    "sha256": "e4e7d0123ae0f2cf17305d850abc0ea83a359dadd0d298d8df8f010bf651bff2",
+    "focalPoint": [
+      0.33,
+      0.48
+    ],
+    "alt": "Frank Riemer presents on stage beside a projected diagram of AI workflows.",
+    "derivatives": [
+      {
+        "src": "/images/studio-editions/founder-6f21ac31d71e.avif",
+        "width": 640,
+        "height": 480,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 12784,
+        "sha256": "6f21ac31d71ecdd6d0157f9df2bd8aac5375d48bb32652ab08915fb670476c5b",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-3c59a2c55386.webp",
+        "width": 640,
+        "height": 480,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 18334,
+        "sha256": "3c59a2c55386b166d9ee4b2498bff62cf2fd35408737d761f7c0bfed2b8c2b7e",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-fe910bd9168f.avif",
+        "width": 960,
+        "height": 720,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 22707,
+        "sha256": "fe910bd9168f3f0e4ee98fc27ba1fb6be0c7cd339054dce5ee440a41329956f2",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-70d974a91e34.webp",
+        "width": 960,
+        "height": 720,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 32396,
+        "sha256": "70d974a91e34712772d9e7b56fa12110dce2b14397af0640faef5e83b9ee607e",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-749b2f7e9fbe.avif",
+        "width": 1440,
+        "height": 1080,
+        "format": "avif",
+        "layout": "wide",
+        "bytes": 44222,
+        "sha256": "749b2f7e9fbeb7d7ad658af276dc26aae03801e77cf4968809a08d52f7e8bf0b",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-eaa36b18392a.webp",
+        "width": 1440,
+        "height": 1080,
+        "format": "webp",
+        "layout": "wide",
+        "bytes": 58502,
+        "sha256": "eaa36b18392ac0c57d7a0ec9b199f2472455b0765e1b75e3194ac7b6e4889b1d",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-cb3c4771af22.avif",
+        "width": 420,
+        "height": 315,
+        "format": "avif",
+        "layout": "compact",
+        "bytes": 7000,
+        "sha256": "cb3c4771af221335e4f95eb923cc58d63eea82f9a5079872de3ea0994be459f0",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-853d0b93ac39.webp",
+        "width": 420,
+        "height": 315,
+        "format": "webp",
+        "layout": "compact",
+        "bytes": 10350,
+        "sha256": "853d0b93ac39990a68bba172c3e8d4706b3913584a1508af5f9315fe17af7993",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-882d6b3920ff.avif",
+        "width": 768,
+        "height": 576,
+        "format": "avif",
+        "layout": "compact",
+        "bytes": 16255,
+        "sha256": "882d6b3920ffea776c771a8eaadfe598cbc80001b73c998413d770c1102cc400",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      },
+      {
+        "src": "/images/studio-editions/founder-ef400b96ab3c.webp",
+        "width": 768,
+        "height": 576,
+        "format": "webp",
+        "layout": "compact",
+        "bytes": 23680,
+        "sha256": "ef400b96ab3c223f89e50ab259c3a42f0e3958f903b558e15449d3774a0c8539",
+        "crop": [
+          0,
+          0,
+          1920,
+          1440
+        ]
+      }
+    ]
+  }
+}
