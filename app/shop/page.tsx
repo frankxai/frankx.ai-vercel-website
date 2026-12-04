@@ -166,7 +166,7 @@ export default function ShopPage() {
                     <h2 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
                       {section.title}
                     </h2>
-                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all ml-auto" />
+                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 transition-[color,transform] ml-auto" />
                   </div>
                   <p className="text-white/55 text-sm leading-relaxed mb-4">
                     {section.description}
