@@ -34,7 +34,7 @@ function findElement(node, predicate) {
   }
 }
 
-async function submitWaitlist(intent) {
+async function submitWaitlist(intent, extraParams = {}) {
   const state = []
   let hookIndex = 0
   const requests = []
@@ -60,9 +60,11 @@ async function submitWaitlist(intent) {
   const { default: WaitlistPage } = loadModule('app/waitlist/page.tsx', {
     '@/components/email-signup': { EmailSignup },
     '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
+    '@/lib/waitlist-sources': loadModule('lib/waitlist-sources.ts'),
     '@/lib/seo': { createMetadata: (value) => value },
+    'next/link': { default: 'a' },
   })
-  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent }) })
+  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent, ...extraParams }) })
   const signup = findElement(page, (element) => element.type === EmailSignup)
   assert.ok(signup, 'the route must render the existing signup form')
   const renderSignup = () => {
@@ -138,4 +140,32 @@ test('creation-chronicles launch-list CTA files the signup under its own list, n
   assert.equal(body.intent, 'creation-chronicles')
   assert.equal(body.listType, 'creation-chronicles')
   assert.equal(body.source, '/waitlist')
+})
+
+test('a skill-repo source tag reaches the signup and routes to that repo\'s next paid product', async () => {
+  const { props, body } = await submitWaitlist(undefined, { source: 'motion-design-skills' })
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+  assert.equal(body.intent, 'visual-creation-loop')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(props.intentLabel, 'Visual Creation Loop')
+})
+
+test('an explicit intent wins over the skill-repo default, and the source is still recorded', async () => {
+  const { body } = await submitWaitlist('bv-kit', { source: 'motion-design-skills' })
+  assert.equal(body.intent, 'bv-kit')
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+})
+
+test('unknown but well-formed source tags are recorded without changing list routing', async () => {
+  const { body } = await submitWaitlist(undefined, { utm_source: 'Some-Newsletter' })
+  assert.equal(body.source, '/waitlist?source=some-newsletter')
+  assert.equal(body.intent, undefined)
+  assert.equal(body.listType, 'courses-waitlist')
+})
+
+test('unsafe source tags fall back to the plain waitlist surface', async () => {
+  for (const source of ['../x', '<script>', ['a', 'b'], 'x'.repeat(80)]) {
+    const { body } = await submitWaitlist(undefined, { source })
+    assert.equal(body.source, '/waitlist')
+  }
 })
