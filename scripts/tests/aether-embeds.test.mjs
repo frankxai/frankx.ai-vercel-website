@@ -78,5 +78,15 @@ describe('Operation Aether embed engines', () => {
         }),
       /Private internal endpoint/,
     )
+
+    assert.throws(
+      () =>
+        parseN8nWorkflow({
+          name: 'Metadata Leak Workflow',
+          _comment: ['ghp', 'synthetic0123456789abcdefghijkl'].join('_'),
+          nodes: [{ name: 'Trigger', type: 'n8n-nodes-base.webhook', parameters: {} }],
+        }),
+      /Unsafe inline credential/,
+    )
   })
 })

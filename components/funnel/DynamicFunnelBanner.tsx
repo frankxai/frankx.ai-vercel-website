@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import funnelCatalogJson from '@/data/funnel-experiments.json'
@@ -12,9 +12,30 @@ interface DynamicFunnelBannerProps {
   route: string
 }
 
+function getOrCreateVisitorSeed(): string {
+  if (typeof window === 'undefined') return 'ssr-default'
+  try {
+    const existing = window.localStorage.getItem('fx_visitor_seed')
+    if (existing) return existing
+    const generated =
+      typeof window.crypto?.randomUUID === 'function'
+        ? window.crypto.randomUUID()
+        : `fx-${Math.random().toString(36).slice(2, 12)}`
+    window.localStorage.setItem('fx_visitor_seed', generated)
+    return generated
+  } catch {
+    return 'ssr-default'
+  }
+}
+
 function FunnelBannerInner({ route }: DynamicFunnelBannerProps) {
   const searchParams = useSearchParams()
   const [manualId, setManualId] = useState<string>('')
+  const [visitorSeed, setVisitorSeed] = useState<string>('ssr-default')
+
+  useEffect(() => {
+    setVisitorSeed(getOrCreateVisitorSeed())
+  }, [])
 
   const queryRecord = useMemo(() => {
     const obj: Record<string, string | undefined> = {
@@ -29,7 +50,7 @@ function FunnelBannerInner({ route }: DynamicFunnelBannerProps) {
 
   const previewSplitMode = searchParams.get('preview_split') === '1'
   const experiment = CATALOG.experiments.find((e) => e.route === route)
-  const resolved = useMemo(() => resolveFunnelExperience(CATALOG, route, queryRecord, 'browser-session'), [route, queryRecord])
+  const resolved = useMemo(() => resolveFunnelExperience(CATALOG, route, queryRecord, visitorSeed), [route, queryRecord, visitorSeed])
 
   if (!experiment || !resolved) return null
 

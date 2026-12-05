@@ -88,6 +88,7 @@ export function parseN8nWorkflow(raw: RawN8nWorkflow): ParsedN8nWorkflow {
 
   const allCreds = new Set<string>()
   const allEnv = new Set<string>()
+  collectEnvPlaceholders(raw, allEnv, 'workflow')
   const humanCheckpoints: string[] = []
 
   const parsedNodes: ParsedN8nNode[] = raw.nodes.map((node, idx) => {
