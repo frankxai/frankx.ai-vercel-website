@@ -120,7 +120,7 @@ export default function ArchitectsLandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white">
+    <main className="min-h-screen bg-[#0a0a0b] text-white">
       <JsonLd type="CollectionPage" data={collectionSchema} id="architects-collection" />
       <JsonLd
         type="FAQPage"
@@ -177,7 +177,7 @@ export default function ArchitectsLandingPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/ai-architecture"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-all hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
             >
               <Layers className="h-4 w-4" />
               Architecture Hub
@@ -207,7 +207,7 @@ export default function ArchitectsLandingPage() {
             {architectureAreas.map((area) => (
               <Link key={area.title} href={area.href} className="group block h-full">
                 <div
-                  className={`h-full rounded-2xl border p-6 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 sm:p-8 ${area.cardClass}`}
+                  className={`h-full rounded-2xl border p-6 backdrop-blur-sm transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 sm:p-8 ${area.cardClass}`}
                 >
                   <div className="mb-4 flex items-start justify-between">
                     <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${area.badgeClass}`}>
@@ -250,7 +250,7 @@ export default function ArchitectsLandingPage() {
               <Link
                 key={post.href}
                 href={post.href}
-                className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 transition-all hover:border-white/20 hover:bg-white/[0.05]"
+                className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.05]"
               >
                 <div className="flex items-center gap-4">
                   <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-cyan-400">
@@ -260,7 +260,7 @@ export default function ArchitectsLandingPage() {
                     {post.title}
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 flex-shrink-0 text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-white/75" />
+                <ArrowRight className="h-4 w-4 flex-shrink-0 text-white/30 transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-white/75" />
               </Link>
             ))}
           </div>
@@ -343,26 +343,26 @@ export default function ArchitectsLandingPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/ai-architecture"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-all hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-[box-shadow] hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
             >
               Architecture Hub
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/for/ai-native-founders"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-all hover:border-white/25 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white"
             >
               For AI-native founders
             </Link>
             <Link
               href="/playbooks"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-all hover:border-white/25 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white"
             >
               Playbooks
             </Link>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   )
 }
