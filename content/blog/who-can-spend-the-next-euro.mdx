@@ -1,0 +1,70 @@
+---
+title: "Who can spend the next euro?"
+description: "An agent can price a job and prepare a purchase. A receipt from a human-authorized transaction is what lets a studio account for it."
+date: "2026-12-06"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["agent payments", "spending controls", "studio operations"]
+image: "/images/blog/systems-you-can-own/ledger.webp"
+imageAlt: "A hand holds a brass key above a mechanical ledger and paper roll beside an Amsterdam canal window."
+readingGoal: "Draw the line between a machine that prepares a purchase and a person who authorizes it."
+tldr: "Start with a read-only ledger and purchase proposals. Bind human approval to the quoted terms, reserve budget atomically, reconcile settlement against the provider and keep household money outside studio spending authority."
+series:
+  slug: "systems-you-can-own"
+  title: "Systems you can own"
+  part: 3
+  total: 3
+---
+
+The cover is ready. An image service quotes €8 for the final render. At nearly the same moment, another job asks for €8 from the same €10 production allowance. Both jobs can read the balance. Both can do the arithmetic. Only one reservation fits.
+
+This is where I would draw the line for a small studio. Let the machine gather quotes, estimate margin and prepare the purchase. Let the person responsible for the money see the vendor, amount, currency, deliverable and expiry together. A change to those terms requires a fresh decision.
+
+## Read the nouns on the invoice
+
+“Wallet” is a poor specification. A ledger records what the studio believes it owes. A card issuer can authorize a charge. An onchain smart account controls assets according to its configured rules. An agent searching a catalogue needs access to none of those balances to bring back a quote.
+
+| System | What its native language means | Where it fits |
+| --- | --- | --- |
+| Stripe Issuing | Spending controls restrict card usage by conditions such as category, geography or amount. Aggregation can lag. | A card programme with issuer-side controls and an internal reservation ledger |
+| Safe Smart Account | The owner threshold specifies how many owners must confirm a standard transaction. Enabled modules have their own execution paths. | Teams that already need onchain custody and can govern owners and modules |
+| FrankX Agent Payments Guard | Its reference tools verify a signed mandate, check caps, record a decision and request human approval. | A local exercise for reviewing what authority reaches an agent |
+
+Stripe documents exceptions and timing limits for spending controls. A card programme is also a separate product and eligibility decision. Safe documents both its owner threshold and the ability of enabled modules to execute transactions. Treat the module set as part of the custody design. The FrankX guard is an unaudited, verification-only TypeScript reference. We ran its 20 reference tests for this essay. All passed, including the test that forces an audit write to fail and checks that the mandate remains unused. The test suite runs locally with test credentials. [Stripe Issuing spending controls](https://docs.stripe.com/issuing/controls/spending-controls) · [Safe smart account concepts](https://docs.safe.global/advanced/smart-account-concepts) · [FrankX reference implementation at the reviewed revision](https://github.com/frankxai/frankx.ai-vercel-website/tree/9865c4ae659d19591208146a82b12bf4d77da829/templates/agent-payments-guard)
+
+For this publishing desk, I would start with ordinary invoicing or the studio’s existing checkout. There is no onchain requirement in buying one render. A funded machine wallet would add custody, recovery and reconciliation work before it solved a problem the editor had.
+
+## What happens to the two requests
+
+Express the figures in cents. The allowance contains 1,000. A human approves the first proposal for 800 against a particular vendor and quote. A transaction on the budget record reserves 800 only while at least 800 remains available. The second reservation then finds 200. It stays pending. Storing both approvals first and summing them at the end would allow a 600-cent overrun.
+
+Here is the arithmetic in a disposable SQLite session. Each update checks the available amount at the point it changes the balance.
+
+```sql
+CREATE TEMP TABLE budget (
+  available_cents INTEGER NOT NULL CHECK (available_cents >= 0)
+);
+INSERT INTO budget VALUES (1000);
+
+UPDATE budget SET available_cents = available_cents - 800
+WHERE available_cents >= 800;
+SELECT changes(), available_cents FROM budget;
+
+UPDATE budget SET available_cents = available_cents - 800
+WHERE available_cents >= 800;
+SELECT changes(), available_cents FROM budget;
+```
+
+The two results are `(1, 200)` and `(0, 200)`. The first column counts rows changed. This small example tests the balance condition only. A studio ledger also needs a unique proposal ID, a reservation record in the same transaction and a record of release or settlement.
+
+A reservation is still an internal promise. After a human authorizes payment through the chosen rail, match the external receipt to the proposal. Keep an ambiguous settlement pending until the provider resolves it. A timeout is an especially poor reason to release the reservation and try another payment. For a provider that supports idempotency keys, reuse the same key within its documented retention window. Stripe documents key pruning after at least 24 hours and separately documents duplicate webhook delivery. Keep the business operation ID for the full reconciliation period. [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [Stripe webhook delivery](https://docs.stripe.com/webhooks)
+
+## Let the owner close the books
+
+A weekly studio view needs the approved amount, reserved amount, settled amount, refunds and accepted output. One €8 render that ships and four €8 attempts that produce one usable cover have different economics. Show both the cost per accepted cover and the time a person spent rescuing it. That is enough to compare vendors or discuss terms with a prospective production partner. A vendor named in a comparison has made no commitment to the studio.
+
+At home, the same habit has a simpler expression. A household member can use a shared list to propose a purchase without giving a business agent access to a family account. Keep the two budgets, credentials and exports separate. Someone taking a day off should be able to name who can approve the next expense and find the last receipt.
+
+Try the two-request exercise with paper or a test ledger. Interrupt the first job after approval. Ask a second person to account for all 1,000 cents. When they can show 800 reserved, 200 available and the exact decision needed to settle or release the reservation, you have specified the system well enough to build it.
+
+[Read the first essay, The problem on your own desk](/blog/the-problem-on-your-own-desk)

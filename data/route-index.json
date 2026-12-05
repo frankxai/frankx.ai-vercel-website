@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1100,
+    "total": 1103,
     "aliases": 61,
     "byType": {
       "core": 24,
@@ -9,7 +9,7 @@
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 290,
+      "blog": 293,
       "research": 23,
       "guide": 48,
       "library": 89,
@@ -4128,6 +4128,17 @@
       "type": "blog"
     },
     {
+      "href": "/blog/the-problem-on-your-own-desk",
+      "title": "The problem on your own desk",
+      "description": "Before building an AI product, give another person the job you keep doing by hand. A publishing desk makes a good first test.",
+      "tags": [
+        "product design",
+        "digital asset management",
+        "AI architecture"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/the-research-generation-flywheel-sandcastles-higgsfield-grok-2026",
       "title": "Short-form video research: turn one observed pattern into a controlled test",
       "description": "Research short-form hooks, write an original brief, generate selective Higgsfield footage and measure qualified visits with one-variable tests.",
@@ -4509,6 +4520,28 @@
         "AI Architecture",
         "Claude Code",
         "Production AI"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/what-the-machine-should-remember",
+      "title": "What the machine should remember",
+      "description": "A publishing workflow needs a durable answer to which bytes, which decision and which destination. Here is how to divide that work among storage, Postgres and a job runner.",
+      "tags": [
+        "Postgres",
+        "durable execution",
+        "digital asset management"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/who-can-spend-the-next-euro",
+      "title": "Who can spend the next euro?",
+      "description": "An agent can price a job and prepare a purchase. A receipt from a human-authorized transaction is what lets a studio account for it.",
+      "tags": [
+        "agent payments",
+        "spending controls",
+        "studio operations"
       ],
       "type": "blog"
     },

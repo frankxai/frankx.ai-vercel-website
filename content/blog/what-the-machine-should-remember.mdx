@@ -1,0 +1,48 @@
+---
+title: "What the machine should remember"
+description: "A publishing workflow needs a durable answer to which bytes, which decision and which destination. Here is how to divide that work among storage, Postgres and a job runner."
+date: "2026-12-06"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["Postgres", "durable execution", "digital asset management"]
+image: "/images/blog/systems-you-can-own/archive.webp"
+imageAlt: "An amber roll feeds through a graphite press beside card-index drawers in a canal-side archive."
+readingGoal: "Choose an owner for files, publication decisions and retryable jobs."
+tldr: "Keep the original bytes under an immutable key. Let Postgres own the decision about a specific version and destination. Give retries one operation identifier and reconcile uncertain external results before proceeding."
+series:
+  slug: "systems-you-can-own"
+  title: "Systems you can own"
+  part: 2
+  total: 3
+---
+
+An editor approves a book-cover crop at lunch. A designer exports a correction under the same filename at four. At five, a scheduled job publishes it. The history says that the editor approved the cover. Could you show them the pixels they actually approved?
+
+A conversation transcript will tell you what people meant. You also need an address for the bytes that decision applied to. In the publishing system I would build for GenCreator, the smallest useful record is a version, a destination and a human decision. The illustration above is a reminder of how ordinary this can be. An archive has room for both the print and its index card.
+
+## Give each fact a home
+
+| Question at handoff | Where I would put the answer | What the next person can inspect |
+| --- | --- | --- |
+| Which file did the editor see? | Object storage such as Cloudflare R2 | Immutable object key, media type, byte count and SHA-256 digest |
+| Who cleared it, and for what? | Postgres | Asset version, reviewer, destination, decision time and any revocation |
+| Which rules did the publisher run? | Git | Reviewed policy revision and transformation recipe |
+| What happened when the request timed out? | The job runner and the publication record | Operation ID, last completed step, external receipt or unresolved status |
+
+R2 stores objects. Postgres can express relationships between a version, its permitted placement and its owner. Supabase exposes Postgres row-level security for controlling which records a caller may access. Privileged service credentials can bypass those policies, so keep them out of the browser and out of model context. Row access and editorial permission answer different questions. An editor can be allowed to see an image while its cover rights are still under review. [Cloudflare R2](https://developers.cloudflare.com/r2/) · [Supabase row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+Keep the type boundary small. TypeScript suits a Next.js review screen and the job request it submits. SQL belongs around uniqueness, ownership and the transaction that queues publication. A Python image worker is worth operating when the imaging library or batch workload needs it. A single application can own the first version of this workflow.
+
+## The retry that decides the architecture
+
+Suppose a publishing service accepts a cover, then the connection drops before it returns a receipt. The worker can see a timeout. The cover may already be public. Assign the publication one stable operation ID before making the request. In one database transaction, record the intended version and queue the work. Every attempt carries that same identity. On an uncertain response, query the destination by that ID when possible. A destination with neither idempotency nor lookup needs an operator to reconcile the outcome.
+
+Cloudflare Workflows checkpoints individual steps and explicitly recommends idempotent calls. Temporal makes the same recommendation for Activities. n8n’s queue mode uses Redis and workers to distribute executions. These are different reasons to choose a tool. For an existing n8n installation joining a CMS and a review inbox, I would keep that integration there. For a Cloudflare-owned job that must resume tomorrow at a known step, I would use Workflows. I would evaluate Temporal when several services and teams need a shared durable-execution platform and can support it. Give a single publication job one owner for retries. [Cloudflare workflow rules](https://developers.cloudflare.com/workflows/build/rules-of-workflows/) · [Temporal Activities](https://docs.temporal.io/activities) · [n8n queue mode](https://docs.n8n.io/hosting/scaling/queue-mode/)
+
+## A reader can test the promise
+
+Use a disposable destination. Approve version A, upload version B under the same display name, and trigger the original request twice. The destination should show one copy of A. Revoke the approval before a fresh job starts. That job should stop. Restore the database and media into a separate environment, then follow the receipt back to A and compare the digest. A green backup dashboard cannot answer that final question for you.
+
+The same arrangement works on a smaller scale. A family can own an export of its photographs and decisions. A studio can take its source files to another storage provider. The useful boundary is whether another person can reconstruct what happened with the files and records you give them.
+
+The third essay follows a different receipt, the one that arrives when a machine asks to spend money. [Who can spend the next euro?](/blog/who-can-spend-the-next-euro)
