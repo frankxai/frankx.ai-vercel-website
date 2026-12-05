@@ -384,7 +384,7 @@ export default function OpenSourceClient() {
           }}
         />
 
-        <motion.div className="relative z-10" {...fadeUpHero}>
+        <motion.div className="relative z-10" {...fadeUpHero} initial={false}>
           <div
             className="mb-8 text-xs font-light tracking-[0.5em]"
             style={{ color: goldMuted }}
@@ -431,7 +431,7 @@ export default function OpenSourceClient() {
         <motion.div
           className="space-y-8"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
         >
@@ -443,7 +443,7 @@ export default function OpenSourceClient() {
 
       {/* ── Philosophy ── */}
       <Section>
-        <motion.div className="mx-auto max-w-3xl text-center" {...fadeUp}>
+        <motion.div className="mx-auto max-w-3xl text-center" {...fadeUp} initial={false}>
           <div
             className="mb-4 text-xs font-light tracking-[0.4em] uppercase"
             style={{ color: gold }}

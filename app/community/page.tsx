@@ -135,7 +135,7 @@ export default function CommunityPage() {
         {/* Hero */}
         <motion.section
           className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-24 md:pt-32"
-          initial="hidden"
+          initial={false}
           animate="visible"
           variants={containerVariants}
         >
@@ -189,7 +189,7 @@ export default function CommunityPage() {
         <motion.section
           id="operator-lab"
           className="mx-auto max-w-3xl scroll-mt-24 px-6 py-16"
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
@@ -222,7 +222,7 @@ export default function CommunityPage() {
         {/* Community Spaces */}
         <motion.section
           className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
@@ -290,7 +290,7 @@ export default function CommunityPage() {
         {/* What We're Building */}
         <motion.section
           className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
@@ -329,7 +329,7 @@ export default function CommunityPage() {
         {/* Connect Now */}
         <motion.section
           className="mx-auto max-w-5xl px-6 py-16"
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
@@ -391,7 +391,7 @@ export default function CommunityPage() {
         {/* Waitlist CTA */}
         <motion.section
           className="mx-auto max-w-4xl px-6 py-20"
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
