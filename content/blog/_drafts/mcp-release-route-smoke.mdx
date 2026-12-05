@@ -1,0 +1,43 @@
+---
+title: "The Deployment Was Green. The Public Route Still Failed."
+description: "A Starlight MCP release illustrates how to check the real customer route after a successful deployment."
+date: "2026-12-05"
+author: "Frank Riemer"
+category: "Engineering"
+tags: ["release engineering", "MCP", "observability"]
+featured: false
+tldr: "Check HTTP status and parsed protocol behavior on the actual customer host after each release."
+---
+
+> Editorial review draft.
+
+For an MCP release, the user contract is an actual protocol operation on the
+domain clients use. In this example, both deployment and HTTP status could
+give a plausible green result while the caller still could not get a newly
+published prompt.
+
+On December 5, 2026 an independent read-only probe called `prompts/get` for
+`start-with-starlight`. One read against the deployed Worker returned the
+prompt. A read against the public Starlight MCP URL returned HTTP 200 with a
+JSON-RPC `-32602` error, `Unknown prompt`. A later probe reproduced the public
+protocol error and got a 403 reaching the Worker through its own access path.
+A matching curl replay then reproduced the Worker success and the public error.
+These are timestamped observations. The probes did not establish the public
+route's precise source revision or the root cause of divergence.
+
+## What to verify after a release
+
+1. Decide the user-facing host, authenticated role, request and minimum
+   response shape before the release.
+2. Run the same request on the deployment target and on the customer route.
+   Record the product version, HTTP status, parsed protocol result and time.
+3. Treat protocol errors and missing verification as evidence requiring
+   investigation. Route a production remediation through its owner.
+
+A useful dashboard shows deployment and customer smoke side by side, with a
+link to every receipt. Retries preserve earlier results. An exact payload
+assertion gives the team a much better acceptance check than a bare HTTP 200.
+
+The public customer route is [Starlight MCP](https://starlightintelligence.ai/mcp).
+The reasoning generalizes to API integrations, checkout and agent tool
+registries. Capture the success signal your user's client actually observes.
