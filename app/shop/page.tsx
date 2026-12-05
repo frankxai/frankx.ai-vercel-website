@@ -16,21 +16,21 @@ const sections = [
     image: '/images/downloads/acos-skills-pack.png',
     imageAlt: 'ACOS Skills Pack cover art — agent council ring with skill definition blocks and a terminal command',
     href: '/shop/templates',
-    accent: 'from-cyan-500/20 to-blue-500/20',
-    border: 'border-cyan-500/30',
+    accent: 'from-white/[0.04] to-transparent',
+    border: 'border-white/[0.10] hover:border-emerald-400/35',
     icon: Layers,
     badge: 'New',
   },
   {
     id: 'auctions',
     title: 'Auctions',
-    description: 'Limited edition prints, 1:1 coaching sessions, custom ACOS builds, and exclusive experiences.',
+    description: 'Limited edition prints, custom ACOS builds, and collector drops.',
     image: '/images/gallery/instruments/biotech-grand-piano.png',
     imageAlt: 'Bio-tech grand piano design print from the limited-edition auction drops',
     href: '/auctions',
     count: auctions.length,
-    accent: 'from-amber-500/20 to-orange-500/20',
-    border: 'border-amber-500/30',
+    accent: 'from-white/[0.04] to-transparent',
+    border: 'border-white/[0.10] hover:border-emerald-400/35',
     icon: Gavel,
     // Neutral until the client clock runs: the prerendered HTML must claim neither live nor closed.
     badge: 'See drop schedule',
@@ -43,8 +43,8 @@ const sections = [
     image: '/images/gallery/instruments/biotech-hex-drum-pads.png',
     imageAlt: 'Bio-tech hexagonal drum pads design print from the collectible instrument series',
     href: '/collectibles',
-    accent: 'from-purple-500/20 to-pink-500/20',
-    border: 'border-purple-500/30',
+    accent: 'from-white/[0.04] to-transparent',
+    border: 'border-white/[0.10] hover:border-emerald-400/35',
     icon: Sparkles,
     badge: 'Genesis Set',
   },
@@ -55,8 +55,8 @@ const sections = [
     image: '/images/ecosystem/01-frankx-ecosystem-overview.png',
     imageAlt: 'FrankX product ecosystem diagram — Vibe OS, ACOS, and GenCreator OS with the Starlight layer above',
     href: '/products',
-    accent: 'from-emerald-500/20 to-teal-500/20',
-    border: 'border-emerald-500/30',
+    accent: 'from-white/[0.04] to-transparent',
+    border: 'border-white/[0.10] hover:border-emerald-400/35',
     icon: ShoppingBag,
   },
 ]
@@ -79,10 +79,8 @@ export default function ShopPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0b]">
       {/* Hero */}
-      <section className="relative overflow-hidden pt-24 pb-16">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-amber-500/5" />
-        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-cyan-500/8 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/3 w-[400px] h-[400px] bg-amber-500/8 rounded-full blur-[128px]" />
+      <section className="relative overflow-hidden border-b border-white/[0.06] pt-24 pb-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/[0.04] via-transparent to-transparent" />
 
         <div className="relative max-w-7xl mx-auto px-6">
           <Link
@@ -94,7 +92,7 @@ export default function ShopPage() {
           </Link>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-center"
@@ -105,10 +103,9 @@ export default function ShopPage() {
                 alt="Draconia — Product Forge"
                 width={72}
                 height={72}
-                className="rounded-2xl"
-                style={{ boxShadow: '0 0 30px -6px rgba(239,68,68,0.4)' }}
+                className="rounded-2xl border border-white/[0.08]"
               />
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.12] text-emerald-300 text-sm font-medium">
                 <ShoppingBag className="w-4 h-4" />
                 FrankX Shop
               </div>
@@ -116,12 +113,12 @@ export default function ShopPage() {
 
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
               Build{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-amber-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="text-emerald-400">
                 Faster
               </span>
             </h1>
 
-            <p className="text-xl text-white/50 max-w-2xl mx-auto mb-10">
+            <p className="text-xl text-white/60 max-w-2xl mx-auto mb-10">
               Templates, blueprints, and tools built by an AI architect who ships in production.
               No theory. Just working code and tested workflows.
             </p>
@@ -130,19 +127,19 @@ export default function ShopPage() {
       </section>
 
       {/* Sections Grid */}
-      <section className="max-w-7xl mx-auto px-6 pb-24">
+      <section className="max-w-7xl mx-auto px-6 pt-12 pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {visibleSections.map((section, index) => (
             <motion.div
               key={section.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Link
                 href={section.href}
-                className={`group relative block overflow-hidden rounded-2xl border ${section.border} bg-white/[0.03] backdrop-blur-sm hover:bg-white/[0.06] transition-all duration-500`}
+                className={`group relative block overflow-hidden rounded-2xl border ${section.border} bg-[#111216]/90 backdrop-blur-sm hover:bg-[#15171c] transition-colors duration-300`}
               >
                 {/* Image */}
                 <div className="relative aspect-[2/1] overflow-hidden">
@@ -165,18 +162,21 @@ export default function ShopPage() {
                 {/* Content */}
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">
-                    <section.icon className="w-5 h-5 text-white/40" />
-                    <h2 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                    <section.icon className="w-5 h-5 text-white/50 group-hover:text-emerald-400 transition-colors" />
+                    <h2 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
                       {section.title}
                     </h2>
-                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all ml-auto" />
+                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all ml-auto" />
                   </div>
-                  <p className="text-white/45 text-sm leading-relaxed mb-4">
+                  <p className="text-white/55 text-sm leading-relaxed mb-4">
                     {section.description}
                   </p>
-                  <div className="flex items-center gap-4 text-xs text-white/30">
+                  <div className="flex items-center gap-4 text-xs text-white/40 pt-3 border-t border-white/[0.06]">
                     {typeof section.count === 'number' && <span>{section.count} items</span>}
                     {section.priceRange && <span>{section.priceRange}</span>}
+                    <span className="ml-auto font-medium text-emerald-400/80 group-hover:text-emerald-300 transition-colors">
+                      Explore collection
+                    </span>
                   </div>
                 </div>
               </Link>

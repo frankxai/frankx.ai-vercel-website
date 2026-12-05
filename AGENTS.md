@@ -323,3 +323,14 @@ A review request, green unrelated job or resolved thread is not production appro
 No review rule here grants merge, deployment, billing or permission authority.
 
 Shared measured rollout: https://github.com/frankxai/agentic-ops/pull/439.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.

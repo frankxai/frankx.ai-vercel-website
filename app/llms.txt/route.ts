@@ -9,6 +9,7 @@ import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
+import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
 
 const SITE_URL = siteConfig.url
 
@@ -54,6 +55,17 @@ export async function GET() {
   const researchLinks = researchDomains
     .map((d) => `- [${d.title}](${SITE_URL}/research/${d.slug}): ${d.subtitle}`)
     .join('\n')
+
+  // Gallery: collections plus the instrument images, which carry no article.
+  // Blog hero images are listed by collection only, since each article already
+  // appears under Recent Writing.
+  const galleryLinks = [
+    `- [Gallery](${SITE_URL}/gallery): Every published image, each with its own page, prompt and model`,
+    ...Object.values(galleryCollections).map(
+      (c) => `- [${c.title}](${SITE_URL}${c.href}): ${c.description} ${getCollectionItems(c.id).length} images.`,
+    ),
+    ...getCollectionItems('instruments').map((i) => `- [${i.title}](${SITE_URL}${i.href}): ${i.description}`),
+  ].join('\n')
 
   // Product pages that exist at /products/<slug>. Headlines come from
   // data/products.json; price and availability stay on each product page.
@@ -121,6 +133,9 @@ Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
 Each product page states its own price and whether it is available now, on a waitlist, or by application.
 - [Products](${SITE_URL}/products): Index of FrankX products
 ${productLinks}
+
+## Gallery
+${galleryLinks}
 
 ## Resources
 - [Resources](${SITE_URL}/resources): Templates, playbooks, affiliate programs, and GitHub repo maps

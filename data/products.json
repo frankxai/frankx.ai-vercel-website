@@ -71,7 +71,7 @@
       },
       {
         "question": "Is there a premium version?",
-        "answer": "The complete framework is free forever. Premium options include guided programs, community support, and 1:1 coaching - coming soon."
+        "answer": "The complete framework is free forever. Optional additions include guided programs, community support, and expanded digital releases."
       }
     ],
     "analyticsId": "creators-soulbook",
@@ -96,7 +96,7 @@
     "name": "The Creative AI Toolkit",
     "category": "Creative Intelligence",
     "badge": "Creator toolkit",
-    "headline": "Replace AI Panic with Proven Workflows",
+    "headline": "Repeatable Production Workflows for Builders and Creators",
     "subheadline": "Prompts and automation recipes for storytelling, marketing, content and operations.",
     "promise": "Move from scattered prompt notes to a repeatable daily workflow within one week.",
     "summary": "Structured prompts, workflow templates, and daily rituals that keep AI work focused on finished creative output.",
@@ -415,7 +415,7 @@
     "name": "Creator Studio OS",
     "category": "Creator Systems",
     "badge": "Studio cohort",
-    "headline": "Multiply Your Output. Protect Your Voice. Keep Creative Control.",
+    "headline": "Ship Original Work Faster Without Losing Your Voice",
     "subheadline": "Custom-built multi-modal studio that automates versioning, distribution, and QA while you stay in the director's chair. 2-week sprint to full deployment.",
     "promise": "Go from 1-2 pieces per month to 3-4 per week. All channels. Same voice. Your standards.",
     "summary": "Hands-on buildout that creates a governed AI studio pipeline for video, audio, writing, and visuals calibrated to your brand.",
@@ -487,7 +487,7 @@
         "description": "Six-week engagement to roll out multi-channel automations and training.",
         "features": [
           "All Starter Studio deliverables",
-          "Weekly build + coaching sessions",
+          "Weekly build + architecture review sessions",
           "Team enablement library",
           "Analytics + experimentation kit"
         ],
@@ -546,7 +546,7 @@
     "category": "Creator Systems",
     "badge": "Guided cohort",
     "headline": "30-Day Lab to Ship Your Repeatable Launch Machine",
-    "subheadline": "Co-designed coaching + build sessions for your creator operating system.",
+    "subheadline": "Structured workflow blueprints and live implementation labs for your creator operating system.",
     "promise": "Build the system that turns creative chaos into predictable weekly shipping. Momentum, clarity, and output, measured weekly.",
     "summary": "Live cohort lab where you co-architect rituals, automations, and accountability that keep your practice consistently shipping.",
     "transformation": [
@@ -613,7 +613,7 @@
         "description": "Four-week live lab with Frank + agents to build your system together.",
         "features": [
           "Weekly live build sessions",
-          "1:1 agent desk feedback",
+          "Structured agent desk architecture feedback",
           "Implementation sprints",
           "Launch + analytics review"
         ],
@@ -1644,7 +1644,7 @@
     "name": "The Command Center Template",
     "category": "Creator Systems",
     "badge": "Core template",
-    "headline": "The Ultimate Visual Dashboard for Your Swarm",
+    "headline": "Visual Telemetry Dashboard for Multi-Agent Workflows",
     "subheadline": "A premium Next.js 16 Glassmorphism dashboard app shell + the 5-move Architect's Loop video curriculum.",
     "promise": "Consolidate your local DPI ledger, Stripe webhook streams, content ops backlog, and HaaStA validation queues into one premium UI.",
     "summary": "A fully responsive Next.js dashboard shell styled in dark obsidian void with tailwind Accents, pre-wired to read local queue files and display ledger analytics.",
@@ -1719,20 +1719,20 @@
     "name": "Founder's Circle Guild",
     "category": "Creator Systems",
     "badge": "Advisory guild",
-    "headline": "Elite Swarm Engineering & Strategic Partnership",
-    "subheadline": "Cohort coaching, custom multi-agent architecture designs, and exclusive access to Frank's private master vaults.",
-    "promise": "Co-engineer custom personal agent swarms and automate complex cross-repo deployments alongside an experienced AI Architect.",
+    "headline": "Multi-Agent Systems Architecture & Advisory Guild",
+    "subheadline": "Custom multi-agent architecture designs, build reviews, and curated starter vault patterns.",
+    "promise": "Co-engineer custom personal agent workflows and automate cross-repo deployments alongside an experienced AI Architect.",
     "summary": "An exclusive, high-ticket membership including monthly live review sessions, emergency operations support, and bespoke MCP tool integrations.",
     "transformation": [
-      "Architect custom LangGraph/ACOS workflows tailored to your specific audience size and platform",
+      "Architect custom LangGraph/ACOS workflows tailored to your stack and publishing cadence",
       "Verify system safety with expert security audits and custom gate validations",
-      "Receive 1:1 operational architecture reviews to refine your G3-G5 digital product and licensing catalog"
+      "Receive structured operational architecture reviews to refine your digital product and licensing catalog"
     ],
     "socialProof": {
       "stats": [
         {
-          "number": "1:1",
-          "label": "Bespoke Consulting"
+          "number": "Direct",
+          "label": "Architecture Reviews"
         },
         {
           "number": "USDC/Stripe",
@@ -1753,7 +1753,7 @@
     },
     "modules": [
       {
-        "title": "Bespoke Swarm Design",
+        "title": "Custom Multi-Agent Architecture",
         "description": "Direct systems engineering to map, code, and deploy custom agent operations in your business."
       },
       {

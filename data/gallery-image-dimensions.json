@@ -1,0 +1,410 @@
+{
+  "/images/acos/acos-v10-architecture.png": [
+    1376,
+    768
+  ],
+  "/images/blog/30-minute-creator-os-quick-start-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/30-minute-creator-os-quick-start.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/acos-enterprise-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/acos-hooks-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/acos-philosophy-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/acos-quick-start-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/acos-use-cases-creator-types-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/acos-v10-social-infographic-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/acos-v10-social-infographic-v3-pro.png": [
+    1376,
+    768
+  ],
+  "/images/blog/agent-feed-architecture.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/agentic-ai-roadmap-2026-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/agentic-creator-os-complete-guide-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/agentic-creator-os-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/agentic-seo-publishing-masterplan-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/agentic-workflows-save-hours-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/agi-2026-opportunities-students-creators-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/ai-coe-launch-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/ai-dd-agents-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/ai-doesnt-have-to-be-soulless.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/ai-engineering-without-hype-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/ai-guide-for-families-and-professionals.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/ai-video-generation-2026-hero.webp": [
+    1200,
+    655
+  ],
+  "/images/blog/brand-evolution-consciousness-to-systems-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/build-your-own-jarvis-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/building-custom-skills-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/building-custom-skills-hero-v3-pro.png": [
+    1376,
+    768
+  ],
+  "/images/blog/building-research-intelligence-system-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/claude-code-mastery-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/claude-code-mcp.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/conscious-ai-entrepreneurs-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/conscious-ai-framework-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/conscious-ai-framework-hero-v3-pro.png": [
+    1376,
+    768
+  ],
+  "/images/blog/conscious-ai-integration-os-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/creator-intelligence-systems-2026-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/creators-ai-toolkit-workshop-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/creators-life-architecture-guide-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/deal-flow-pipeline.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/ecosystem-architecture-davinci.png": [
+    1376,
+    768
+  ],
+  "/images/blog/editorial/headers/ai-model-routing-guide-hero.webp": [
+    1600,
+    900
+  ],
+  "/images/blog/editorial/headers/mistral-large-3-analysis-2026-hero.webp": [
+    1600,
+    900
+  ],
+  "/images/blog/enterprise-agent-roadmap-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/eu-inc-28th-regime-european-startups-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/frankx-business-plan-canvas-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/frankx-intelligence-atlas-volume-1-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/frankx-vision-mission-values-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/gemini-3-5-pro-analysis-2026-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/gemma-3-analysis-2026-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/generated/best-ai-image-generators-2026-premium-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/generated/gpt-oss-analysis-2026-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/inner-hr-ai-agent-premium-hero.jpg": [
+    2752,
+    1536
+  ],
+  "/images/blog/generated/kimi-k2-analysis-2026-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/llama-4-analysis-2026-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/llm-evals-claude-code-guide-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/production-agentic-ai-systems-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/qwen3-max-analysis-2026-premium-hero.png": [
+    1672,
+    941
+  ],
+  "/images/blog/generated/ultimate-guide-ai-coding-agents-2026-hero.webp": [
+    1920,
+    1080
+  ],
+  "/images/blog/getting-started-agentic-creator-os-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/golden-age-field-guide-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/golden-age-of-intelligence-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/golden-age-of-intelligence-hero-v3-pro.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/iacos-research-os.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/intelligence-revolution-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/karpathys-ai-vision-deep-dive-hero.png": [
+    1280,
+    720
+  ],
+  "/images/blog/mcp-doctor-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/mcp-server-architecture-workshop.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/mcp-server-integration-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/misinformation-guardian-hackathon-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/multi-agent-orchestration-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/music-as-consciousness-technology-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/music-as-consciousness-technology-hero-v3-pro.png": [
+    1376,
+    768
+  ],
+  "/images/blog/nvidia-ces-2026-physical-ai-revolution-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/observability-stack-multi-agent-systems-2026-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/oracle-genai-agents-vs-langgraph-crewai-2026-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/personal-ai-assistant-setup-workshop-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-agent-patterns-7-pillars-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-agent-patterns-aws-bedrock-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-agentic-ai-systems-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-llm-agents-oci-part-1-architecture-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-llm-agents-oci-part-2-agent-patterns-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/production-llm-agents-oci-part-3-operating-model-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/prompt-engineering-mastery-workshop-hero-v2.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/props-to-the-builders-of-this-era-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/reader-first-golden-age-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/science-of-state-change-music-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/seo-aeo-optimization-acos-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/suno-ai-music-creation-workshop-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/suno-music-workflow-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/suno-prompt-engineering-complete-guide-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/swarm-intelligence-orchestration-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/the-creative-os-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/the-soul-frequency-framework-hero-v3-pro.png": [
+    1024,
+    1024
+  ],
+  "/images/blog/vibe-os-creative-soul-hero.png": [
+    1376,
+    768
+  ],
+  "/images/blog/what-is-agentic-ai-hero.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-future-lab.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-grand-piano.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-hex-drum-pads.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-soundboard-mycelium.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-synthesis-controller.png": [
+    1376,
+    768
+  ],
+  "/images/gallery/instruments/biotech-violin-blueprint.png": [
+    1376,
+    768
+  ],
+  "/images/models/claude-opus-4-6-hero.png": [
+    1024,
+    1024
+  ],
+  "/images/vibe-os/vibe-os-ecosystem-overview.png": [
+    1376,
+    768
+  ]
+}
