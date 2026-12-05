@@ -36,3 +36,13 @@ export const SKILL_REPO_SOURCES: Record<string, SkillRepoSource> = {
     nextHref: '/products/visual-creation-loop',
   },
 }
+
+/**
+ * The skill repo a source tag names, or undefined. Own keys only: a well-formed tag such as
+ * "constructor" must not resolve to an inherited Object property.
+ */
+export function skillRepoForSource(source: string): SkillRepoSource | undefined {
+  return Object.prototype.hasOwnProperty.call(SKILL_REPO_SOURCES, source)
+    ? SKILL_REPO_SOURCES[source]
+    : undefined
+}

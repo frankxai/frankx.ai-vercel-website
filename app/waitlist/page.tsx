@@ -10,7 +10,7 @@ import {
   WAITLIST_INTENTS,
 } from '@/lib/diagnostic/waitlist-intents'
 import { createMetadata } from '@/lib/seo'
-import { SKILL_REPO_SOURCES } from '@/lib/waitlist-sources'
+import { skillRepoForSource } from '@/lib/waitlist-sources'
 
 export const metadata = createMetadata({
   title: 'Waitlist | FrankX',
@@ -67,9 +67,16 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
   // Referral tag, e.g. ?source=motion-design-skills from a skills repo README. It rides
   // on the signup as the referrer and utm_source so the list can be split by origin.
   const referral = sanitizeSource(params?.source) || sanitizeSource(params?.utm_source)
-  // A known skill repo also gets its own next paid product; an explicit intent still wins.
-  const skillRepo = SKILL_REPO_SOURCES[referral]
-  const intent = sanitizeIntent(params?.intent) || skillRepo?.nextIntent || ''
+  // A known skill repo also gets its own next paid product. An explicit intent still wins:
+  // when it names a different product, the repo offer is not shown and the tag only
+  // rides along as attribution.
+  const explicitIntent = sanitizeIntent(params?.intent)
+  const repoSource = skillRepoForSource(referral)
+  const skillRepo =
+    repoSource && (!explicitIntent || explicitIntent === repoSource.nextIntent)
+      ? repoSource
+      : undefined
+  const intent = explicitIntent || skillRepo?.nextIntent || ''
   // Keep the existing list routing for other waitlist entry points.
   const productLaunch = LAUNCH_LIST_INTENTS.has(intent)
     ? WAITLIST_INTENTS[intent]
