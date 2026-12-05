@@ -1,12 +1,37 @@
 {
   "streams": [
     {
+      "id": "ai-architect",
+      "name": "AI Systems & Founder Dispatch",
+      "tagline": "Systems that think. Code that ships.",
+      "description": "Weekly technical dispatches for forward deployed engineers, AI architects, and AI-native founders: multi-agent production ops, MCP patterns, benchmarks, and unit economics.",
+      "cadence": "Weekly (Tuesday)",
+      "audience": "Forward deployed engineers, AI-native founders, AI architects, and applied engineers",
+      "voice": "Technical, concrete, architectural, zero hype",
+      "color": "emerald",
+      "gradient": "from-emerald-500 to-cyan-600",
+      "accentHex": "#10B981",
+      "borderHex": "rgba(16, 185, 129, 0.3)",
+      "bgHex": "rgba(16, 185, 129, 0.06)",
+      "icon": "Code2",
+      "emailTemplate": "04-neural-network",
+      "listType": "ai-architect",
+      "featured": true,
+      "streamTags": ["claude-code", "acos", "agents", "mcp", "llm", "ai-architecture", "fde", "ai-native-founders"],
+      "sampleTopics": [
+        "Forward deployed agent loops and 5-day production cutovers",
+        "Multi-agent orchestration, eval harnesses, and CI merge gates",
+        "Isolated Cloudflare Workers for Platforms tenant economics",
+        "MCP server security, progressive disclosure, and token budgets"
+      ]
+    },
+    {
       "id": "creation-chronicles",
       "name": "Signal Loop",
       "tagline": "One grounded weekly signal from Frank Riemer.",
-      "description": "What I shipped, what I learned, what held up under use, and the systems worth carrying into your week.",
+      "description": "What shipped across Starlight Intelligence, FrankX, and Arcanea, what held up under real use, book serialization chapters, and human-state notes for builders.",
       "cadence": "Weekly (Sunday)",
-      "audience": "Builders, creators, and thoughtful readers who want clearer human-AI work",
+      "audience": "Founders, domain experts, creators, and thoughtful builders",
       "voice": "Personal, grounded, useful, and warm without hype",
       "color": "violet",
       "gradient": "from-violet-500 to-purple-600",
@@ -17,44 +42,19 @@
       "emailTemplate": "07-constellation",
       "listType": "creation-chronicles",
       "featured": true,
-      "streamTags": ["business-building", "creator-economy", "golden-age", "entrepreneurship", "solopreneurship"],
+      "streamTags": ["business-building", "creator-economy", "golden-age", "entrepreneurship", "books", "media-systems"],
       "sampleTopics": [
-        "Weekly shipping report",
-        "Systems and workflows that worked",
-        "Creative experiments worth repeating",
-        "Lessons from building in public"
-      ]
-    },
-    {
-      "id": "ai-architect",
-      "name": "AI Architect Dispatch",
-      "tagline": "Systems that think. Code that ships.",
-      "description": "Technical deep dives on Claude Code, agentic patterns, ACOS architecture, and enterprise AI systems.",
-      "cadence": "Bi-weekly (Tuesday)",
-      "audience": "Developers, AI engineers, technical builders",
-      "voice": "Technical, precise, architectural",
-      "color": "emerald",
-      "gradient": "from-emerald-500 to-cyan-600",
-      "accentHex": "#10B981",
-      "borderHex": "rgba(16, 185, 129, 0.3)",
-      "bgHex": "rgba(16, 185, 129, 0.06)",
-      "icon": "Code2",
-      "emailTemplate": "04-neural-network",
-      "listType": "ai-architect",
-      "featured": true,
-      "streamTags": ["claude-code", "acos", "agents", "oracle", "llm", "ai-architecture", "agentic"],
-      "sampleTopics": [
-        "Claude Code patterns and ACOS updates",
-        "Agentic workflow architectures",
-        "Oracle Cloud AI infrastructure",
-        "Production LLM deployment"
+        "Weekly shipping report across repos and products",
+        "Book chapters and long-form essays in progress",
+        "Media and audio production workflows that scaled",
+        "Nervous-system and attention stewardship under cognitive load"
       ]
     },
     {
       "id": "music-lab",
       "name": "FrankX Music Letters",
       "tagline": "Hundreds of songs, and still going.",
-      "description": "New releases, production techniques, Suno mastery, and the art of AI music production.",
+      "description": "New releases from the 845-track Suno catalog, cue-sheet mixing notes, and AI music production workflows.",
       "cadence": "Bi-weekly (Friday)",
       "audience": "Music fans, AI music producers, Suno users",
       "voice": "Creative, passionate, producer-talk",
@@ -66,12 +66,12 @@
       "icon": "Music",
       "emailTemplate": "06-liquid-intelligence",
       "listType": "music-lab",
-      "featured": true,
+      "featured": false,
       "streamTags": ["suno", "music-production", "ai-music", "music", "audio"],
       "sampleTopics": [
         "New track releases and breakdowns",
         "Suno prompt engineering",
-        "Genre production techniques",
+        "Harmonic cue sheets and long-mix transitions",
         "Playlist curation and discovery"
       ]
     },
@@ -141,7 +141,7 @@
       "icon": "Crown",
       "emailTemplate": "03-crystal-clarity",
       "listType": "inner-circle",
-      "featured": true,
+      "featured": false,
       "premium": true,
       "streamTags": [],
       "sampleTopics": [
