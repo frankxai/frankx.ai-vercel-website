@@ -385,7 +385,7 @@ export default function ProductsPage() {
         <section className="relative pt-32 pb-16">
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
               className="mb-8 flex items-center gap-4"
@@ -399,7 +399,7 @@ export default function ProductsPage() {
             </motion.div>
 
             <motion.h1
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, delay: shouldReduceMotion ? 0 : 0.05 }}
               className="mb-6 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
@@ -411,7 +411,7 @@ export default function ProductsPage() {
             </motion.h1>
 
             <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, delay: shouldReduceMotion ? 0 : 0.1 }}
               className="max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl"
@@ -664,7 +664,7 @@ export default function ProductsPage() {
                     return (
                       <motion.div
                         key={product.id}
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                           duration: shouldReduceMotion ? 0 : 0.2,
