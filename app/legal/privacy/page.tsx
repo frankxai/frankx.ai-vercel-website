@@ -2,24 +2,24 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Frank Riemer, trading as FrankX, handles your personal data. GDPR-compliant privacy policy.',
+  description: 'How Starlight Intelligence handles personal data on FrankX.',
 }
 
 export default function PrivacyPage() {
   return (
     <article className="prose prose-invert prose-zinc max-w-none">
       <h1 className="text-3xl font-bold text-white mb-2">Privacy Policy</h1>
-      <p className="text-zinc-500 text-sm mb-8">Effective: October 7, 2026 &bull; Last updated: November 2026</p>
+      <p className="text-zinc-500 text-sm mb-8">Last updated: December 2026</p>
 
       <Section title="1. Who We Are">
-        <p>Frank Riemer (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a Dutch eenmanszaak trading as FrankX, is the data controller responsible for your personal data.</p>
+        <p>Frank Riemer, proprietor of Starlight Intelligence (Dutch eenmanszaak), trading as FrankX, is the controller for personal data processed through this website.</p>
         <InfoTable rows={[
-          ['Business', 'Frank Riemer (eenmanszaak), trading as FrankX'],
-          ['Address', 'Amsterdam, Netherlands'],
+          ['Registered business', 'Starlight Intelligence (Dutch eenmanszaak)'],
+          ['Proprietor', 'Frank Riemer'],
+          ['Location', 'Amsterdam, Netherlands'],
           ['KvK', '42186809'],
           ['BTW-id', 'NL005565287B89'],
           ['Email', 'privacy@frankx.ai'],
-          ['DPO', 'Frank Riemer'],
         ]} />
       </Section>
 
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
         <p>We may update this privacy policy from time to time. We will notify you of significant changes via email or a notice on our website. The &ldquo;last updated&rdquo; date at the top indicates the most recent revision.</p>
       </Section>
 
-      <p className="text-zinc-600 text-xs mt-12">Last updated: November 2026</p>
+      <p className="text-zinc-600 text-xs mt-12">Last updated: December 2026</p>
     </article>
   )
 }

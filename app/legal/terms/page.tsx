@@ -9,10 +9,10 @@ export default function TermsPage() {
   return (
     <article className="prose prose-invert prose-zinc max-w-none">
       <h1 className="text-3xl font-bold text-white mb-2">Terms of Service</h1>
-      <p className="text-zinc-500 text-sm mb-8">Effective: June 27, 2026 &bull; Last updated: June 27, 2026</p>
+      <p className="text-zinc-500 text-sm mb-8">Last updated: December 2026</p>
 
       <Section title="1. Introduction">
-        <p>These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the website frankx.ai and all products and services offered by Frank Riemer (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a Dutch eenmanszaak trading as FrankX, based in Amsterdam, Netherlands and registered with the Dutch Chamber of Commerce (KvK) under number 42186809.</p>
+        <p>These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the website frankx.ai and all products and services offered by Frank Riemer, proprietor of Starlight Intelligence (Dutch eenmanszaak), trading as FrankX, based in Amsterdam, Netherlands (KVK 42186809). See the <a href="/legal/imprint" className="text-violet-400">imprint</a> for business and contact details.</p>
         <p>By accessing our website or purchasing our products, you agree to these Terms. If you do not agree, please do not use our services.</p>
       </Section>
 
@@ -38,7 +38,7 @@ export default function TermsPage() {
 
       <Section title="5. Right of Withdrawal (EU Consumers)">
         <p>Under the EU Consumer Rights Directive (2011/83/EU), you have a 14-day right of withdrawal for online purchases.</p>
-        <p><strong className="text-zinc-300">Exception for digital content:</strong> By purchasing digital products with immediate delivery, you explicitly consent to the immediate provision of digital content and acknowledge that you thereby waive your 14-day right of withdrawal. This consent is requested during the checkout process.</p>
+        <p><strong className="text-zinc-300">Exception for digital content:</strong> For paid digital content supplied without a physical medium, the withdrawal right ends when supply begins only where you gave prior express consent to immediate supply, acknowledged the resulting loss of the right, and received the required contract confirmation.</p>
         <p>For products where the withdrawal right applies, you may exercise it by contacting us at <a href="mailto:frank@frankx.ai" className="text-violet-400">frank@frankx.ai</a> within 14 days of purchase.</p>
       </Section>
 
@@ -101,12 +101,7 @@ export default function TermsPage() {
       </Section>
 
       <Section title="13. Governing Law">
-        <p>These Terms are governed by the laws of the Netherlands. Any disputes arising from these Terms shall be submitted to the competent court in Amsterdam, Netherlands.</p>
-        <p>For EU consumers: You may also use the Online Dispute Resolution platform at{' '}
-          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-violet-400">
-            ec.europa.eu/consumers/odr
-          </a>
-        </p>
+        <p>Dutch law governs these Terms. Consumers retain any mandatory protections and rights to bring proceedings in a competent court under applicable law.</p>
       </Section>
 
       <Section title="14. Changes to These Terms">
@@ -119,7 +114,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <p className="text-zinc-600 text-xs mt-12">Last updated: June 27, 2026</p>
+      <p className="text-zinc-600 text-xs mt-12">Last updated: December 2026</p>
     </article>
   )
 }

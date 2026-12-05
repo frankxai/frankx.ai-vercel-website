@@ -9,15 +9,10 @@ export default function RefundPage() {
   return (
     <article className="prose prose-invert prose-zinc max-w-none">
       <h1 className="text-3xl font-bold text-white mb-2">Refund Policy</h1>
-      <p className="text-zinc-500 text-sm mb-8">Effective: October 7, 2026 &bull; Last updated: November 2026</p>
+      <p className="text-zinc-500 text-sm mb-8">Last updated: December 2026</p>
 
       <Section title="Digital Products (Downloads)">
-        <p>Under the EU Consumer Rights Directive, you have a 14-day right of withdrawal for online purchases. However, for digital products with immediate delivery, this right is waived when you:</p>
-        <ol>
-          <li>Give explicit consent to begin the download/access immediately</li>
-          <li>Acknowledge that you lose your right of withdrawal</li>
-        </ol>
-        <p>This consent is requested during checkout. If you did not waive this right, you may request a refund within 14 days of purchase.</p>
+        <p>EU consumers generally have 14 days to withdraw from an online purchase. For paid digital content supplied without a physical medium, the withdrawal right ends when supply begins only where you gave prior express consent to immediate supply, acknowledged the resulting loss of the right, and received the required contract confirmation.</p>
       </Section>
 
       <Section title="Subscriptions">
@@ -55,14 +50,11 @@ export default function RefundPage() {
           <a href="https://www.consuwijzer.nl" target="_blank" rel="noopener noreferrer" className="text-violet-400">
             ConsuWijzer
           </a>{' '}
-          (Dutch consumer information portal) or use the{' '}
-          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-violet-400">
-            EU Online Dispute Resolution platform
-          </a>.
+          (Dutch consumer information portal).
         </p>
       </Section>
 
-      <p className="text-zinc-600 text-xs mt-12">Last updated: November 2026</p>
+      <p className="text-zinc-600 text-xs mt-12">Last updated: December 2026</p>
     </article>
   )
 }
