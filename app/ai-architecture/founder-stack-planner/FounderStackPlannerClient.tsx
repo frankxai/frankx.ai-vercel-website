@@ -18,30 +18,33 @@ export function FounderStackPlannerClient() {
   const [businessType, setBusinessType] = useState<BusinessTypeId>('ai-saas')
   const [phaseId, setPhaseId] = useState<FounderPhaseId>('phase-1-credits')
   const [fundingTrack, setFundingTrack] = useState<FundingTrackId>('bootstrapped-zero-eq')
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle')
   const [activeArtifactId, setActiveArtifactId] = useState<ExportArtifact['id']>('compose')
-  const [copiedArtifact, setCopiedArtifact] = useState(false)
+  const [artifactCopyState, setArtifactCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle')
 
   const rec = computeFounderRecommendation({ businessType, phaseId, fundingTrack })
   const artifacts = buildPlannerExportArtifacts(rec)
   const activeArtifact = artifacts.find((a) => a.id === activeArtifactId) ?? artifacts[0]
 
-  const handleCopyArtifact = async () => {
-    try {
-      await navigator.clipboard.writeText(activeArtifact.content)
-      setCopiedArtifact(true)
-      setTimeout(() => setCopiedArtifact(false), 2000)
-    } catch {
-      setCopiedArtifact(false)
-    }
-  }
+  const buildBriefMarkdown = () =>
+    [
+      `# ${rec.archetype.label} — ${rec.phase.label}`,
+      `Track: ${fundingTrack === 'bootstrapped-zero-eq' ? 'Bootstrapped (0% equity)' : 'Partner / accelerator / VC'}`,
+      `Year-1 credit-funded floor: ~EUR ${rec.phase.creditYearOneMonthlyEur}/mo vs hyperscaler PaaS ~$${rec.phase.paasMonthlyUsd}/mo (post-credit Hetzner floor: EUR ${rec.phase.hetznerPermanentMonthlyEur}/mo)`,
+      '',
+      '## Recommended stack layers',
+      ...rec.stackLayers.map((l) => `- **${l.layer}:** ${l.pick} — ${l.reason}`),
+      '',
+      '## Priority credit programs and traps',
+      ...rec.recommendedCredits.map((c) => `- **${c.name}** (${c.valueLabel}): ${c.useFor} | Trap: ${c.cashTrap}`),
+    ].join('\n')
 
-  const handleDownloadArtifact = () => {
-    const blob = new Blob([activeArtifact.content], { type: 'text/plain;charset=utf-8' })
+  const triggerDownload = (filename: string, content: string) => {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
     anchor.href = url
-    anchor.download = activeArtifact.filename
+    anchor.download = filename
     document.body.appendChild(anchor)
     anchor.click()
     anchor.remove()
@@ -49,24 +52,32 @@ export function FounderStackPlannerClient() {
   }
 
   const handleCopyBrief = async () => {
-    const lines = [
-      `# ${rec.archetype.label} — ${rec.phase.label}`,
-      `Track: ${fundingTrack === 'bootstrapped-zero-eq' ? 'Bootstrapped (0% Equity)' : 'Partner / VC-Backed'}`,
-      `Year-1 Credit-Funded Floor: ~EUR ${rec.phase.creditYearOneMonthlyEur}/mo vs Hyperscaler PaaS ~$${rec.phase.paasMonthlyUsd}/mo (Post-credit Hetzner floor: EUR ${rec.phase.hetznerPermanentMonthlyEur}/mo)`,
-      '',
-      '## Recommended Stack Layers',
-      ...rec.stackLayers.map((l) => `- **${l.layer}:** ${l.pick} — ${l.reason}`),
-      '',
-      '## Priority Credit Programs & Traps',
-      ...rec.recommendedCredits.map((c) => `- **${c.name}** (${c.valueLabel}): ${c.useFor} | Trap: ${c.cashTrap}`),
-    ]
+    const text = buildBriefMarkdown()
     try {
-      await navigator.clipboard.writeText(lines.join('\n'))
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(text)
+      setCopyState('copied')
+      setTimeout(() => setCopyState('idle'), 2000)
     } catch {
-      setCopied(false)
+      triggerDownload(`founder-brief-${rec.archetype.id}.md`, text)
+      setCopyState('fallback')
+      setTimeout(() => setCopyState('idle'), 3500)
     }
+  }
+
+  const handleCopyArtifact = async () => {
+    try {
+      await navigator.clipboard.writeText(activeArtifact.content)
+      setArtifactCopyState('copied')
+      setTimeout(() => setArtifactCopyState('idle'), 2000)
+    } catch {
+      triggerDownload(activeArtifact.filename, activeArtifact.content)
+      setArtifactCopyState('fallback')
+      setTimeout(() => setArtifactCopyState('idle'), 3500)
+    }
+  }
+
+  const handleDownloadArtifact = () => {
+    triggerDownload(activeArtifact.filename, activeArtifact.content)
   }
 
   return (
@@ -80,7 +91,7 @@ export function FounderStackPlannerClient() {
           {/* 1. AI Business Archetype */}
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7fee64]">
-              01 · Business Model
+              01 · Business model
             </p>
             <div className="mt-3 grid gap-2">
               {BUSINESS_ARCHETYPES.map((item) => {
@@ -107,7 +118,7 @@ export function FounderStackPlannerClient() {
           {/* 2. Operating Phase */}
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7fee64]">
-              02 · Growth Phase
+              02 · Growth phase
             </p>
             <div className="mt-3 grid gap-2">
               {FOUNDER_PHASES.map((phase) => {
@@ -139,7 +150,7 @@ export function FounderStackPlannerClient() {
           <div className="flex flex-col justify-between gap-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7fee64]">
-                03 · Capital & Equity Track
+                03 · Capital and equity track
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button
@@ -152,7 +163,7 @@ export function FounderStackPlannerClient() {
                       : 'border-white/10 bg-white/[0.02] text-[#a8aba6] hover:border-white/25'
                   }`}
                 >
-                  Bootstrapped (0% Equity)
+                  Bootstrapped (0% equity)
                 </button>
                 <button
                   type="button"
@@ -164,7 +175,7 @@ export function FounderStackPlannerClient() {
                       : 'border-white/10 bg-white/[0.02] text-[#a8aba6] hover:border-white/25'
                   }`}
                 >
-                  Partner / Accelerator / VC
+                  Partner, accelerator, or VC
                 </button>
               </div>
             </div>
@@ -172,7 +183,7 @@ export function FounderStackPlannerClient() {
             {/* Tabular Monthly Cost Comparison */}
             <div className="rounded-lg border border-white/10 bg-[#040804] p-4">
               <div className="flex items-center justify-between text-xs text-[#a8aba6]">
-                <span>Estimated Monthly Infra Burn</span>
+                <span>Estimated monthly infra floor</span>
                 <span className="font-mono text-[#7fee64]">tabular-nums</span>
               </div>
               <dl className="mt-3 grid grid-cols-3 gap-2 tabular-nums">
@@ -183,13 +194,13 @@ export function FounderStackPlannerClient() {
                   </dd>
                 </div>
                 <div className="rounded border border-[#7fee64]/40 bg-[#7fee64]/10 p-2.5">
-                  <dt className="text-[11px] text-[#e3e5e1]">Credits Yr 1</dt>
+                  <dt className="text-[11px] text-[#e3e5e1]">Credits Year 1</dt>
                   <dd className="mt-1 font-mono text-base font-medium text-[#7fee64]">
                     €{rec.phase.creditYearOneMonthlyEur}/mo
                   </dd>
                 </div>
                 <div className="rounded border border-white/10 bg-white/[0.02] p-2.5">
-                  <dt className="text-[11px] text-[#a8aba6]">Hetzner Yr 2+</dt>
+                  <dt className="text-[11px] text-[#a8aba6]">Hetzner Year 2+</dt>
                   <dd className="mt-1 font-mono text-base font-medium text-[#e3e5e1]">
                     €{rec.phase.hetznerPermanentMonthlyEur}/mo
                   </dd>
@@ -215,7 +226,7 @@ export function FounderStackPlannerClient() {
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
-                Recommended Production Topology
+                Recommended production topology
               </p>
               <h2 className="mt-1 text-xl font-medium text-[#e3e5e1]">{rec.archetype.label}</h2>
               <p className="mt-1 text-sm text-[#a8aba6]">{rec.archetype.headline}</p>
@@ -225,8 +236,12 @@ export function FounderStackPlannerClient() {
               onClick={handleCopyBrief}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#e3e5e1] transition hover:border-[#7fee64]/60 hover:text-[#7fee64]"
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied Markdown Brief' : 'Copy Brief'}
+              {copyState === 'copied' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copyState === 'copied'
+                ? 'Copied brief'
+                : copyState === 'fallback'
+                  ? 'Downloaded brief (.md)'
+                  : 'Copy brief'}
             </button>
           </div>
 
@@ -251,7 +266,7 @@ export function FounderStackPlannerClient() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#a8aba6]">
-                <Layers className="h-3.5 w-3.5 text-[#7fee64]" /> Core Workloads & Templates
+                <Layers className="h-3.5 w-3.5 text-[#7fee64]" /> Core workloads and templates
               </p>
               <ul className="mt-2.5 space-y-1.5 text-xs text-[#e3e5e1]">
                 {rec.archetype.primaryWorkloads.map((w) => (
@@ -267,7 +282,7 @@ export function FounderStackPlannerClient() {
 
             <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#a8aba6]">
-                <Sparkles className="h-3.5 w-3.5 text-[#7fee64]" /> Monetization & Gates
+                <Sparkles className="h-3.5 w-3.5 text-[#7fee64]" /> Monetization and gates
               </p>
               <p className="mt-2.5 text-xs leading-relaxed text-[#e3e5e1]">
                 {rec.archetype.monetizationPath}
@@ -284,7 +299,7 @@ export function FounderStackPlannerClient() {
           <div className="rounded-xl border border-white/10 bg-[#0d110e] p-6">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
-                Eligible Credit Programs ({rec.recommendedCredits.length})
+                Eligible credit programs ({rec.recommendedCredits.length})
               </p>
               <ShieldCheck className="h-4 w-4 text-[#7fee64]" />
             </div>
@@ -311,7 +326,7 @@ export function FounderStackPlannerClient() {
 
           <div className="rounded-xl border border-white/10 bg-[#0d110e] p-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
-              90-Day Execution Sequence
+              90-day execution sequence
             </p>
             <ol className="mt-3 space-y-2 text-xs leading-relaxed text-[#a8aba6]">
               {rec.ninetyDayChecklist.map((step) => (
@@ -346,7 +361,7 @@ export function FounderStackPlannerClient() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
-              <Terminal className="h-3.5 w-3.5" /> Ready-to-Deploy Starter Artifacts
+              <Terminal className="h-3.5 w-3.5" /> Ready-to-deploy starter artifacts
             </p>
             <h2 className="mt-1 text-lg font-medium text-[#e3e5e1]">
               Export Docker Compose, LiteLLM config, and personalized credit roadmap
@@ -358,8 +373,12 @@ export function FounderStackPlannerClient() {
               onClick={handleCopyArtifact}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#e3e5e1] transition hover:border-[#7fee64]/60 hover:text-[#7fee64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7fee64]"
             >
-              {copiedArtifact ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copiedArtifact ? 'Copied File' : 'Copy'}
+              {artifactCopyState === 'copied' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {artifactCopyState === 'copied'
+                ? 'Copied file'
+                : artifactCopyState === 'fallback'
+                  ? 'Downloaded instead'
+                  : 'Copy'}
             </button>
             <button
               type="button"

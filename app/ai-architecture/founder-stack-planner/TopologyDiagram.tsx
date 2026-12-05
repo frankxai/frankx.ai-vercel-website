@@ -32,7 +32,7 @@ export function TopologyDiagram({ rec }: { rec: FounderRecommendation }) {
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7fee64]">
-          Live Architecture Topology · {rec.archetype.label}
+          Live architecture topology · {rec.archetype.label}
         </p>
         <span className="font-mono text-[11px] text-[#a8aba6] tabular-nums">
           {rec.phase.horizon} · Save ~${rec.monthlySavingsUsdVsPaas}/mo vs default PaaS
@@ -88,7 +88,7 @@ export function TopologyDiagram({ rec }: { rec: FounderRecommendation }) {
               Vercel + Supabase + CF
             </text>
             <text x="14" y="68" fill="#a8aba6" fontSize="11">
-              Durable Objects · R2 Media
+              Durable Objects · Vercel Blob / R2
             </text>
             <text x="14" y="86" fill="#a8aba6" fontSize="11">
               RLS Postgres · Auth
@@ -148,13 +148,13 @@ export function TopologyDiagram({ rec }: { rec: FounderRecommendation }) {
               Langfuse + Better Stack
             </text>
             <text x="14" y="68" fill="#a8aba6" fontSize="11">
-              Out-of-Band Uptime Alerts
+              Out-of-band uptime alerts
             </text>
             <text x="14" y="86" fill="#a8aba6" fontSize="11">
-              Maker != Checker Signoff
+              Maker != Checker signoff
             </text>
             <text x="14" y="104" fill="#fbbf24" fontSize="10" fontFamily="monospace">
-              Spend &amp; Release Gate: Founder
+              Spend and release gate: Founder
             </text>
           </g>
         </svg>

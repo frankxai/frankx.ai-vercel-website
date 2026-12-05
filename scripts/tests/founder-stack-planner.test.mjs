@@ -40,7 +40,7 @@ describe('FrankX Founder Stack Planner & Pillar Guide', () => {
     }
   })
 
-  it('keeps VC-gated credits out of bootstrapped recommendations and includes Vultr OSS for OSS devtools', () => {
+  it('keeps VC-gated credits out of bootstrapped recommendations and restricts Vultr OSS strictly to OSS devtools', () => {
     const bootstrappedSaas = computeFounderRecommendation({
       businessType: 'ai-saas',
       phaseId: 'phase-1-credits',
@@ -48,12 +48,31 @@ describe('FrankX Founder Stack Planner & Pillar Guide', () => {
     })
     assert.ok(bootstrappedSaas.recommendedCredits.every((c) => c.tier === 'no-vc'))
 
+    const fundedSaas = computeFounderRecommendation({
+      businessType: 'ai-saas',
+      phaseId: 'phase-1-credits',
+      fundingTrack: 'partner-or-vc',
+    })
+    assert.ok(fundedSaas.recommendedCredits.every((c) => c.id !== 'vultr-oss'))
+
     const oss = computeFounderRecommendation({
       businessType: 'oss-devtools',
       phaseId: 'phase-1-credits',
       fundingTrack: 'bootstrapped-zero-eq',
     })
     assert.ok(oss.recommendedCredits.some((c) => c.id === 'vultr-oss'))
+
+    const evalPhase1 = computeFounderRecommendation({
+      businessType: 'eval-lab',
+      phaseId: 'phase-1-credits',
+      fundingTrack: 'bootstrapped-zero-eq',
+    })
+    const saasPhase1 = computeFounderRecommendation({
+      businessType: 'ai-saas',
+      phaseId: 'phase-1-credits',
+      fundingTrack: 'bootstrapped-zero-eq',
+    })
+    assert.ok(evalPhase1.phase.hetznerPermanentMonthlyEur > saasPhase1.phase.hetznerPermanentMonthlyEur)
   })
 
   it('verifies pillar guide MDX and planner UI have valid metadata, zero opacity:0 SSR traps, and zero private-repo links', () => {

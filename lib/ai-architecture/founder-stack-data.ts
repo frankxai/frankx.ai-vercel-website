@@ -241,29 +241,43 @@ export function computeFounderRecommendation({
   const phase = FOUNDER_PHASES.find((p) => p.id === phaseId) ?? FOUNDER_PHASES[1]
 
   const recommendedCredits = CREDIT_CATALOG.filter((c) => {
-    if (fundingTrack === 'bootstrapped-zero-eq') {
-      if (businessType === 'oss-devtools' && c.tier === 'partner-oss') return true
-      return c.tier === 'no-vc'
-    }
+    if (c.tier === 'partner-oss') return businessType === 'oss-devtools'
+    if (fundingTrack === 'bootstrapped-zero-eq') return c.tier === 'no-vc'
     return true
   })
 
   const isGame = businessType === 'game-studio'
   const isEval = businessType === 'eval-lab'
 
+  const computeDeltaEur =
+    isEval && phaseId !== 'phase-0-bootstrap'
+      ? 140
+      : isGame && (phaseId === 'phase-2-factory' || phaseId === 'phase-3-scale')
+        ? 45
+        : 0
+
+  const effectivePhase: PhaseSpec = {
+    ...phase,
+    creditYearOneMonthlyEur:
+      isEval && phaseId !== 'phase-0-bootstrap'
+        ? phase.creditYearOneMonthlyEur + computeDeltaEur
+        : phase.creditYearOneMonthlyEur,
+    hetznerPermanentMonthlyEur: phase.hetznerPermanentMonthlyEur + computeDeltaEur,
+  }
+
   const stackLayers = [
     {
-      layer: 'Experience & Storefronts',
+      layer: 'Experience and storefronts',
       pick: 'Next.js on Vercel Pro ($20/mo) + Supabase Pro ($25/mo)',
       reason: 'Fastest SEO, edge delivery, relational Auth/RLS truth, and daily backups.',
     },
     {
-      layer: 'Edge Actors & Zero-Egress Media',
-      pick: 'Cloudflare Workers + Durable Objects (SQLite) + R2',
+      layer: 'Edge actors and zero-egress media',
+      pick: 'Cloudflare Workers + Durable Objects (SQLite) + Vercel Blob / R2',
       reason: 'Persistent entity/game state without paying AWS egress; keep Workers AI off unless cash-budgeted.',
     },
     {
-      layer: 'Always-On Compute & GPU',
+      layer: 'Always-on compute and GPU',
       pick: isGame
         ? 'OVHcloud Startup / Game Anti-DDoS (VAC) -> Hetzner EX44 floor'
         : isEval
@@ -274,19 +288,19 @@ export function computeFounderRecommendation({
         : '2x RAM/NVMe per euro with Tailscale SSH and zero hyperscaler lock-in.',
     },
     {
-      layer: 'Agent Runtimes & Tool Plane',
+      layer: 'Agent runtimes and tool plane',
       pick: `${archetype.agentRuntime} via single POST /mcp gateway`,
       reason: 'Eliminates local stdio MCP sprawl while enforcing read-only sandboxes and Maker != Verifier gates.',
     },
     {
-      layer: 'Observability & Crash QA',
+      layer: 'Observability and crash QA',
       pick: 'Better Stack (external uptime/logs) + Langfuse (self-hosted) + Sentry',
       reason: 'Out-of-band alerting when hosts freeze plus exact token/cost attribution per run.',
     },
   ]
 
-  const yearOneUsdApprox = Math.round(phase.creditYearOneMonthlyEur * 1.08)
-  const monthlySavingsUsdVsPaas = Math.max(0, phase.paasMonthlyUsd - yearOneUsdApprox)
+  const yearOneUsdApprox = Math.round(effectivePhase.creditYearOneMonthlyEur * 1.08)
+  const monthlySavingsUsdVsPaas = Math.max(0, effectivePhase.paasMonthlyUsd - yearOneUsdApprox)
 
   const ninetyDayChecklist = [
     'Day 1–3: Submit NVIDIA Inception (0% equity master key), Microsoft for Startups, OVHcloud Startup, and UpCloud Startup.',
@@ -298,7 +312,7 @@ export function computeFounderRecommendation({
 
   return {
     archetype,
-    phase,
+    phase: effectivePhase,
     fundingTrack,
     recommendedCredits,
     stackLayers,
