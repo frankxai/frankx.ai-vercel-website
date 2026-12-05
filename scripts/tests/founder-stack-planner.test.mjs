@@ -1,0 +1,60 @@
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import {
+  BUSINESS_ARCHETYPES,
+  FOUNDER_PHASES,
+  computeFounderRecommendation,
+} from '../../lib/ai-architecture/founder-stack-data.ts'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(__dirname, '..', '..')
+
+describe('FrankX Founder Stack Planner & Pillar Guide', () => {
+  it('computes valid recommendations across all 6 business types, 4 phases, and 2 funding tracks', () => {
+    for (const archetype of BUSINESS_ARCHETYPES) {
+      for (const phase of FOUNDER_PHASES) {
+        for (const fundingTrack of ['bootstrapped-zero-eq', 'partner-or-vc']) {
+          const rec = computeFounderRecommendation({
+            businessType: archetype.id,
+            phaseId: phase.id,
+            fundingTrack,
+          })
+          assert.equal(rec.archetype.id, archetype.id)
+          assert.equal(rec.phase.id, phase.id)
+          assert.ok(rec.recommendedCredits.length >= 6)
+          assert.equal(rec.stackLayers.length, 5)
+          assert.ok(rec.monthlySavingsUsdVsPaas >= 0)
+          assert.ok(rec.ninetyDayChecklist.length >= 4)
+        }
+      }
+    }
+  })
+
+  it('keeps VC-gated credits out of bootstrapped recommendations and includes Vultr OSS for OSS devtools', () => {
+    const bootstrappedSaas = computeFounderRecommendation({
+      businessType: 'ai-saas',
+      phaseId: 'phase-1-credits',
+      fundingTrack: 'bootstrapped-zero-eq',
+    })
+    assert.ok(bootstrappedSaas.recommendedCredits.every((c) => c.tier === 'no-vc'))
+
+    const oss = computeFounderRecommendation({
+      businessType: 'oss-devtools',
+      phaseId: 'phase-1-credits',
+      fundingTrack: 'bootstrapped-zero-eq',
+    })
+    assert.ok(oss.recommendedCredits.some((c) => c.id === 'vultr-oss'))
+  })
+
+  it('verifies pillar guide MDX exists with valid metadata and zero private-repo links', () => {
+    const mdxPath = path.join(ROOT, 'content/blog/sovereign-ai-founder-infrastructure-guide-2026.mdx')
+    assert.equal(fs.existsSync(mdxPath), true)
+    const content = fs.readFileSync(mdxPath, 'utf8')
+    assert.match(content, /title: "The sovereign AI founder infrastructure & startup credits playbook \(2026\)"/)
+    assert.match(content, /image: "\/images\/blog\/editorial\/headers\/startup-ai-api-credits-2026-hero\.webp"/)
+    assert.doesNotMatch(content, /github\.com\/frankxai\/starlight-sovereign-box/)
+  })
+})
