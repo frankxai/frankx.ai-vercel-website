@@ -21,9 +21,9 @@ const PRIMARY_EMAIL = 'frank@frankx.ai'
 const surfaces = [
   {
     icon: Code2,
-    name: 'Hire Frank',
-    body: 'Workshop, sprint, or template pack. Outcome-framed engagements.',
-    href: '/build',
+    name: 'Compare service prices',
+    body: 'See what an architecture assessment, sprint or ongoing partnership includes.',
+    href: '/work-with-me',
   },
   {
     icon: FlaskConical,
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     q: 'What about pricing?',
-    a: 'Workshop and sprint price ranges live on /build. Advisory and custom builds are scoped per engagement. Template pack is fixed-price (€149 list, early-access pricing while v1 ships).',
+    a: 'The AI Architecture Studio lists starting prices and deliverables for each engagement. Frank confirms scope and price with you before work begins.',
   },
   {
     q: 'Reply time?',

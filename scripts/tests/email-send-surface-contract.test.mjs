@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { promises as fs } from 'node:fs'
+import { register } from 'node:module'
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 
 const repoUrl = new URL('../../', import.meta.url)
@@ -38,7 +41,7 @@ test('intake treats Vercel instance logs as diagnostic and preserves full Notion
   const source = await readFile(repoFile('lib/contact-intake.ts'), 'utf8')
 
   assert.match(source, /const durableLog = logged && !process\.env\.VERCEL/)
-  assert.match(source, /notify === 'sent' \|\| notion === 'added' \|\| durableLog/)
+  assert.match(source, /const reachedFrank = providerAccepted \|\| durableLog/)
   assert.match(source, /const NOTION_RICH_TEXT_CHUNK_SIZE = 1900/)
   assert.match(source, /rich_text: splitNotionRichText\(payload\.message\)/)
   assert.match(source, /value\.slice\(offset, offset \+ NOTION_RICH_TEXT_CHUNK_SIZE\)/)
@@ -137,4 +140,66 @@ test('application contracts fail closed, preserve assembled messages, and align 
   )
   assert.match(circle, /setAckSent\(data\.ackSent === true\)/)
   assert.match(circle, /\{ackSent[\s\S]{0,500}?no confirmation email was sent/)
+})
+
+test('requester receipts follow provider-backed intake delivery', async (t) => {
+  const config = {
+    VERCEL: '1',
+    RESEND_API_KEY: 'synthetic',
+    OPERATOR_EMAIL: 'operator@example.invalid',
+    NOTION_TOKEN: 'synthetic',
+    NOTION_INQUIRIES_DB_ID: 'synthetic',
+    SLACK_WEBHOOK_URL: '',
+  }
+  for (const [key, value] of Object.entries(config)) {
+    const original = process.env[key]
+    t.after(() => {
+      if (original === undefined) delete process.env[key]
+      else process.env[key] = original
+    })
+    process.env[key] = value
+  }
+
+  register(new URL('../test-utils/alias-loader.mjs', import.meta.url), {
+    data: { root: fileURLToPath(repoUrl) },
+  })
+  const { processIntake } = await import('../../lib/contact-intake.ts')
+  const payload = {
+    intent: 'sprint', name: 'Studio', email: 'buyer@example.invalid',
+    message: 'Review our intake handoff.', consent: true,
+  }
+  const meta = { referrer: null, userAgent: null }
+  let logged
+  t.mock.method(fs, 'mkdir', async () => {})
+  t.mock.method(fs, 'appendFile', async (_path, line) => { logged = JSON.parse(line) })
+
+  const scenarios = [
+    { name: 'both delivery channels refuse', ok: false, ack: 'skipped' },
+    { name: 'operator receives the inquiry', operator: true, ok: true, ack: 'sent' },
+    { name: 'only the CRM saves the inquiry', notion: true, ok: true, ack: 'sent' },
+    { name: 'acknowledgement fails after delivery', operator: true, ackFails: true, ok: true, ack: 'failed' },
+    { name: 'only the local development log succeeds', local: true, ok: true, ack: 'skipped' },
+  ]
+  for (const scenario of scenarios) {
+    await t.test(scenario.name, async (t) => {
+      if (scenario.local) delete process.env.VERCEL
+      else process.env.VERCEL = '1'
+      const sentTo = []
+      t.mock.method(globalThis, 'fetch', async (url, init) => {
+        if (url === 'https://api.notion.com/v1/pages') return new Response(null, { status: scenario.notion ? 200 : 503 })
+        assert.equal(url, 'https://api.resend.com/emails')
+        const { to } = JSON.parse(init.body)
+        sentTo.push(to)
+        const accepted = to === config.OPERATOR_EMAIL ? scenario.operator : !scenario.ackFails
+        return new Response(null, { status: accepted ? 200 : 503 })
+      })
+
+      const result = await processIntake(payload, meta)
+      assert.equal(result.ok, scenario.ok)
+      assert.equal(result.entry.ack, scenario.ack)
+      assert.equal(logged.ack, scenario.ack)
+      const recipients = scenario.ack === 'skipped' ? [config.OPERATOR_EMAIL] : [config.OPERATOR_EMAIL, payload.email]
+      assert.deepEqual(sentTo, recipients)
+    })
+  }
 })
