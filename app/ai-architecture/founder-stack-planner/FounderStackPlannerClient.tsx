@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, Copy, AlertTriangle, ArrowRight, Server, ShieldCheck, Layers, Sparkles } from 'lucide-react'
+import { Check, Copy, Download, AlertTriangle, ArrowRight, Server, ShieldCheck, Layers, Sparkles, Terminal } from 'lucide-react'
 import {
   BUSINESS_ARCHETYPES,
   FOUNDER_PHASES,
@@ -11,14 +11,42 @@ import {
   type FounderPhaseId,
   type FundingTrackId,
 } from '@/lib/ai-architecture/founder-stack-data'
+import { buildPlannerExportArtifacts, type ExportArtifact } from '@/lib/ai-architecture/founder-stack-artifacts'
+import { TopologyDiagram } from './TopologyDiagram'
 
 export function FounderStackPlannerClient() {
   const [businessType, setBusinessType] = useState<BusinessTypeId>('ai-saas')
   const [phaseId, setPhaseId] = useState<FounderPhaseId>('phase-1-credits')
   const [fundingTrack, setFundingTrack] = useState<FundingTrackId>('bootstrapped-zero-eq')
   const [copied, setCopied] = useState(false)
+  const [activeArtifactId, setActiveArtifactId] = useState<ExportArtifact['id']>('compose')
+  const [copiedArtifact, setCopiedArtifact] = useState(false)
 
   const rec = computeFounderRecommendation({ businessType, phaseId, fundingTrack })
+  const artifacts = buildPlannerExportArtifacts(rec)
+  const activeArtifact = artifacts.find((a) => a.id === activeArtifactId) ?? artifacts[0]
+
+  const handleCopyArtifact = async () => {
+    try {
+      await navigator.clipboard.writeText(activeArtifact.content)
+      setCopiedArtifact(true)
+      setTimeout(() => setCopiedArtifact(false), 2000)
+    } catch {
+      setCopiedArtifact(false)
+    }
+  }
+
+  const handleDownloadArtifact = () => {
+    const blob = new Blob([activeArtifact.content], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = activeArtifact.filename
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+    URL.revokeObjectURL(url)
+  }
 
   const handleCopyBrief = async () => {
     const lines = [
@@ -178,6 +206,9 @@ export function FounderStackPlannerClient() {
         </div>
       </section>
 
+      {/* Interactive SVG Architecture Topology */}
+      <TopologyDiagram rec={rec} />
+
       {/* Output Summary + Copy Action */}
       <div className="grid gap-6 lg:grid-cols-12">
         <section className="rounded-xl border border-white/10 bg-[#0d110e] p-6 lg:col-span-7">
@@ -306,6 +337,70 @@ export function FounderStackPlannerClient() {
           </div>
         </section>
       </div>
+
+      {/* 3-Tab Real Builder Artifact Export Workbench */}
+      <section
+        aria-label="Exportable deployment configuration templates"
+        className="rounded-xl border border-white/10 bg-[#0d110e] p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
+              <Terminal className="h-3.5 w-3.5" /> Ready-to-Deploy Starter Artifacts
+            </p>
+            <h2 className="mt-1 text-lg font-medium text-[#e3e5e1]">
+              Export Docker Compose, LiteLLM config, and personalized credit roadmap
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyArtifact}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#e3e5e1] transition hover:border-[#7fee64]/60 hover:text-[#7fee64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7fee64]"
+            >
+              {copiedArtifact ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copiedArtifact ? 'Copied File' : 'Copy'}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadArtifact}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#7fee64]/50 bg-[#7fee64]/10 px-3.5 py-1.5 text-xs font-medium text-[#7fee64] transition hover:bg-[#7fee64]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7fee64]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download {activeArtifact.filename}
+            </button>
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="Configuration artifact tabs" className="mt-4 flex flex-wrap gap-2">
+          {artifacts.map((tab) => {
+            const selected = tab.id === activeArtifact.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveArtifactId(tab.id)}
+                className={`rounded-lg border px-3.5 py-1.5 font-mono text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7fee64] ${
+                  selected
+                    ? 'border-[#7fee64]/70 bg-[#7fee64]/15 text-[#7fee64]'
+                    : 'border-white/10 bg-[#040804] text-[#a8aba6] hover:border-white/25 hover:text-[#e3e5e1]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            )
+          })}
+        </div>
+
+        <pre
+          role="tabpanel"
+          className="mt-4 max-h-[380px] overflow-auto rounded-lg border border-white/10 bg-[#040804] p-4 font-mono text-xs leading-relaxed text-[#e3e5e1]"
+        >
+          <code>{activeArtifact.content}</code>
+        </pre>
+      </section>
     </div>
   )
 }

@@ -8,6 +8,7 @@ import {
   FOUNDER_PHASES,
   computeFounderRecommendation,
 } from '../../lib/ai-architecture/founder-stack-data.ts'
+import { buildPlannerExportArtifacts } from '../../lib/ai-architecture/founder-stack-artifacts.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..', '..')
@@ -28,6 +29,12 @@ describe('FrankX Founder Stack Planner & Pillar Guide', () => {
           assert.equal(rec.stackLayers.length, 5)
           assert.ok(rec.monthlySavingsUsdVsPaas >= 0)
           assert.ok(rec.ninetyDayChecklist.length >= 4)
+
+          const artifacts = buildPlannerExportArtifacts(rec)
+          assert.equal(artifacts.length, 3)
+          assert.match(artifacts[0].content, /litellm:/)
+          assert.match(artifacts[1].content, /model_list:/)
+          assert.match(artifacts[2].content, /90-day execution checklist/)
         }
       }
     }
@@ -49,12 +56,22 @@ describe('FrankX Founder Stack Planner & Pillar Guide', () => {
     assert.ok(oss.recommendedCredits.some((c) => c.id === 'vultr-oss'))
   })
 
-  it('verifies pillar guide MDX exists with valid metadata and zero private-repo links', () => {
+  it('verifies pillar guide MDX and planner UI have valid metadata, zero opacity:0 SSR traps, and zero private-repo links', () => {
     const mdxPath = path.join(ROOT, 'content/blog/sovereign-ai-founder-infrastructure-guide-2026.mdx')
     assert.equal(fs.existsSync(mdxPath), true)
     const content = fs.readFileSync(mdxPath, 'utf8')
     assert.match(content, /title: "The sovereign AI founder infrastructure & startup credits playbook \(2026\)"/)
     assert.match(content, /image: "\/images\/blog\/editorial\/headers\/startup-ai-api-credits-2026-hero\.webp"/)
     assert.doesNotMatch(content, /github\.com\/frankxai\/starlight-sovereign-box/)
+
+    for (const rel of [
+      'app/ai-architecture/founder-stack-planner/page.tsx',
+      'app/ai-architecture/founder-stack-planner/FounderStackPlannerClient.tsx',
+      'app/ai-architecture/founder-stack-planner/TopologyDiagram.tsx',
+    ]) {
+      const ui = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+      assert.doesNotMatch(ui, /opacity-0|opacity:\s*0/)
+      assert.doesNotMatch(ui, /github\.com\/frankxai\/starlight-sovereign-box/)
+    }
   })
 })
