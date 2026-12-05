@@ -12,6 +12,8 @@ import {
   Terminal,
 } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { DynamicFunnelBanner } from '@/components/funnel/DynamicFunnelBanner'
+import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
 import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
 import { siteConfig } from '@/lib/seo'
 
@@ -63,6 +65,11 @@ const architectureAreas = [
 ] as const
 
 const technicalPosts = [
+  {
+    title: 'Enterprise AI architecture & MCP control planes',
+    href: '/guides/enterprise-ai-architecture-and-mcp-control-planes',
+    tag: 'Control Planes',
+  },
   {
     title: 'Forward deployed AI engineering: shipping production agents in 5 days',
     href: '/guides/forward-deployed-ai-engineering',
@@ -145,6 +152,10 @@ export default function ArchitectsLandingPage() {
         </div>
 
         <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-8">
+            <DynamicFunnelBanner route="/for/architects" />
+          </div>
+
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
             <Cpu className="h-3.5 w-3.5" />
             For AI Architects &amp; Principal Engineers
@@ -252,6 +263,31 @@ export default function ArchitectsLandingPage() {
                 <ArrowRight className="h-4 w-4 flex-shrink-0 text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-white/75" />
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative border-t border-white/5 py-16">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                Interactive living architectures
+              </h2>
+              <p className="mt-2 text-white/55">
+                Inspect deterministic SSR SVG trust zones and compare visual pipeline split campaigns.
+              </p>
+            </div>
+            <Link
+              href="/for/funnel-studio"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:border-cyan-400/60"
+            >
+              Open Funnel &amp; Preview Studio <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="space-y-8">
+            <LivingArchitectureEmbed specId="personal-ai-os" defaultDepth="principal" />
+            <LivingArchitectureEmbed specId="forward-deployed-engineering" defaultDepth="executive" />
           </div>
         </div>
       </section>

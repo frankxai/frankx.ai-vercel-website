@@ -31,7 +31,7 @@
       "name": "AI Architects & Principal Engineers",
       "route": "/for/architects",
       "primaryGoal": "Design multi-model routing, MCP security boundaries, progressive disclosure memory, and edge tenants.",
-      "anchorGuide": "/guides/anatomy-of-a-production-skill",
+      "anchorGuide": "/guides/enterprise-ai-architecture-and-mcp-control-planes",
       "newsletterStream": "ai-architect"
     },
     {

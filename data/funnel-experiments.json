@@ -143,13 +143,13 @@
       "id": "exp-architects-ladder-v1",
       "route": "/for/architects",
       "icpSegment": "S1",
-      "description": "Primary Starlight Intelligence S1 ladder message alignment.",
+      "description": "Primary Starlight Intelligence S1 ladder split test + Meta/Google/ChatGPT message alignment.",
       "defaultVariantId": "control-s1",
       "variants": [
         {
           "id": "control-s1",
           "label": "Control · S1 Multi-Agent Operator",
-          "weight": 100,
+          "weight": 50,
           "visualRevision": "v1@2026-12-04-arch-s1",
           "eyebrow": "AI Architects · S1 Verification Ladder",
           "headline": "When you run 2+ coding agents, verification is the real bottleneck.",
@@ -159,6 +159,20 @@
           "ctaHref": "/ai-architecture",
           "secondaryCtaLabel": "Read Multi-Agent Ops",
           "secondaryCtaHref": "/playbooks"
+        },
+        {
+          "id": "challenger-mcp-gate",
+          "label": "Variant B · MCP Trust Boundaries",
+          "weight": 50,
+          "visualRevision": "v2@2026-12-05-arch-mcp-gate",
+          "eyebrow": "Split Test Variant B · MCP Trust Boundaries",
+          "headline": "Enforce typed MCP trust boundaries and SHA-verified CI gates before scaling agents.",
+          "subheadline": "Split untrusted external tools, tenant sandboxes, and cross-harness verifiers with deterministic R2 preview receipts.",
+          "proofPoint": "Includes live Personal AI OS + FDE Living Architecture embeds and @frankxai/mcp-doctor checklist.",
+          "ctaLabel": "Read MCP Control Planes Guide",
+          "ctaHref": "/guides/enterprise-ai-architecture-and-mcp-control-planes",
+          "secondaryCtaLabel": "Open Funnel Architecture Studio",
+          "secondaryCtaHref": "/for/funnel-studio"
         }
       ],
       "channelOverrides": [
@@ -170,6 +184,24 @@
           "variantId": "control-s1",
           "adMessageMatch": "ChatGPT Match: Independent Verification Gates for Multi-Agent Engineering",
           "visualRevision": "v1@2026-12-04-chatgpt-s1"
+        },
+        {
+          "campaignId": "arch-google-control-planes",
+          "utmSource": "google",
+          "utmMedium": "paid_search",
+          "utmCampaign": "mcp-control-plane-architecture",
+          "variantId": "challenger-mcp-gate",
+          "adMessageMatch": "Google Search Match: Enterprise MCP Control Planes & Verification",
+          "visualRevision": "v2@2026-12-05-google-s1"
+        },
+        {
+          "campaignId": "arch-meta-system-diagram",
+          "utmSource": "meta",
+          "utmMedium": "paid_social",
+          "utmCampaign": "starlight-living-architecture-carousel",
+          "variantId": "challenger-mcp-gate",
+          "adMessageMatch": "Meta Carousel Match: Multi-Agent Trust Zones & Deterministic Proof",
+          "visualRevision": "v2@2026-12-05-meta-s1"
         }
       ]
     }
