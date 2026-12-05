@@ -61,7 +61,7 @@ export default function TermsPage() {
       </Section>
 
       <Section title="7. Intellectual Property">
-        <p>All content on frankx.ai, including text, images, code, designs, music, and digital products, is the intellectual property of Frank Riemer or its licensors and is protected by copyright, trademark, and other intellectual property laws.</p>
+        <p>Content on frankx.ai is protected where applicable by copyright, trademark, and other intellectual property laws. Rights remain with Frank Riemer or the applicable licensors and third-party owners. Product-specific and package-level licenses govern the material they cover.</p>
         <p>The names FrankX, Arcanea, and GenCreator are brands of Frank Riemer.</p>
       </Section>
 

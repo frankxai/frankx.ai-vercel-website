@@ -18,15 +18,13 @@ export default function PrivacyPage() {
         </Link>
 
         <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-        <p className="text-white/60 mb-8">Last updated: August 2026</p>
+        <p className="text-white/60 mb-8">Last updated: December 2026</p>
 
         <div className="prose prose-invert prose-sm max-w-none space-y-8">
           <section>
             <h2 className="text-2xl font-semibold mb-4">Overview</h2>
             <p className="text-white/70 leading-relaxed">
-              FrankX.AI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy and is committed
-              to protecting your personal data. This privacy policy explains how we collect, use, and safeguard
-              your information when you visit our website or use our services.
+              Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam trading as FrankX, is the controller for this website. See the <Link href="/legal/imprint">business imprint</Link> for registration and contact details.
             </p>
           </section>
 
@@ -91,10 +89,25 @@ export default function PrivacyPage() {
           </section>
 
           <section>
+            <h2 className="text-2xl font-semibold mb-4">Legal bases and retention</h2>
+            <p className="text-white/70 leading-relaxed">
+              We use consent for newsletter and optional research messages, contract performance or steps
+              you request before a contract for order and delivery processing, and legal obligation for
+              records the law requires. We rely on legitimate interests for proportionate site security,
+              responding to general enquiries and aggregate audience or performance measurement.
+            </p>
+            <p className="text-white/70 leading-relaxed">
+              We keep subscriber details while the subscription is active. Order records follow legal
+              recordkeeping requirements. Support, assessment delivery, and security records are kept for
+              the relevant request, follow-up, or abuse-prevention purpose. Provider-held analytics and
+              delivery records follow the settings of the service in use.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-semibold mb-4">Your Rights</h2>
             <p className="text-white/70 leading-relaxed">
-              You have the right to access, correct, or delete your personal data.
-              Contact us at frank@frankx.ai for any privacy-related requests.
+              For privacy requests, <a href="mailto:frank@frankx.ai?subject=FrankX%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing, or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.
             </p>
           </section>
 
