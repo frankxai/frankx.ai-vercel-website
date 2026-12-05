@@ -163,6 +163,21 @@ export default async function BlogPostPage({
     copyrightNotice: contentLicense.notice,
   }
 
+  const typesetCover = post.coverTreatment === 'typeset'
+  const cover = (
+    <div className="my-8">
+      <HeroImage
+        src={post.image}
+        title={post.title}
+        subtitle={typesetCover ? 'FrankX editorial illustration.' : post.description}
+        alt={post.imageAlt || post.coverAlt || post.title}
+        thumbnailHook={post.thumbnailHook}
+        category={post.category}
+        priority
+      />
+    </div>
+  )
+
   return (
     <main className="min-h-screen bg-[#0a0a0b] text-white">
       <link rel="license" href={contentLicense.url} />
@@ -215,9 +230,14 @@ export default async function BlogPostPage({
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-white tracking-tight">
+            <h1
+              style={typesetCover ? { fontFamily: 'var(--font-poppins), sans-serif', textWrap: 'balance' } : undefined}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-white tracking-tight"
+            >
               {post.title}
             </h1>
+
+            {typesetCover && cover}
 
             {/* Description / TL;DR */}
             {post.tldr ? (
@@ -259,18 +279,7 @@ export default async function BlogPostPage({
               <ArticleHeaderActions title={post.title} url={canonicalUrl} />
             </div>
 
-            {/* Hero Image - 16/9 premium with proper margins, padding, sizing for overlays */}
-            <div className="mt-8 mb-8">
-              <HeroImage
-                src={post.image}
-                title={post.title}
-                subtitle={post.description}
-                alt={post.imageAlt || post.coverAlt || post.title}
-                thumbnailHook={post.thumbnailHook}
-                category={post.category}
-                priority
-              />
-            </div>
+            {!typesetCover && cover}
           </header>
 
           {/* Two-Column Grid on xl+: Article Content (Left) + Table of Contents (Right Rail) */}
