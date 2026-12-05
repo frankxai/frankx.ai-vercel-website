@@ -47,7 +47,7 @@ export const BUSINESS_ARCHETYPES: BusinessArchetype[] = [
     primaryWorkloads: ['SSR storefronts & auth', 'Stateful agent actors', 'Background webhook workflows'],
     agentRuntime: 'Cloudflare Agents + Single Remote Code-Mode MCP',
     templatesAndEngines: ['Next.js + Vercel Pro', 'Supabase Postgres + RLS', 'PostHog ($50k grant)'],
-    monetizationPath: 'Recurring Pro seats + metered workflow add-ons (~90% gross margin)',
+    monetizationPath: 'Recurring Pro seats and metered workflow add-ons on owned infra',
   },
   {
     id: 'game-studio',
@@ -225,6 +225,7 @@ export interface FounderRecommendation {
   recommendedCredits: CreditProgramSpec[]
   stackLayers: { layer: string; pick: string; reason: string }[]
   monthlySavingsUsdVsPaas: number
+  hetznerPermanentMonthlyUsdApprox: number
   ninetyDayChecklist: string[]
 }
 
@@ -299,7 +300,11 @@ export function computeFounderRecommendation({
     },
   ]
 
-  const yearOneUsdApprox = Math.round(effectivePhase.creditYearOneMonthlyEur * 1.08)
+  const EUR_TO_USD_ILLUSTRATIVE = 1.08
+  const yearOneUsdApprox = Math.round(effectivePhase.creditYearOneMonthlyEur * EUR_TO_USD_ILLUSTRATIVE)
+  const hetznerPermanentMonthlyUsdApprox = Math.round(
+    effectivePhase.hetznerPermanentMonthlyEur * EUR_TO_USD_ILLUSTRATIVE,
+  )
   const monthlySavingsUsdVsPaas = Math.max(0, effectivePhase.paasMonthlyUsd - yearOneUsdApprox)
 
   const ninetyDayChecklist = [
@@ -317,6 +322,7 @@ export function computeFounderRecommendation({
     recommendedCredits,
     stackLayers,
     monthlySavingsUsdVsPaas,
+    hetznerPermanentMonthlyUsdApprox,
     ninetyDayChecklist,
   }
 }

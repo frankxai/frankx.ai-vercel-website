@@ -204,10 +204,13 @@ export function FounderStackPlannerClient() {
                   <dd className="mt-1 font-mono text-base font-medium text-[#e3e5e1]">
                     €{rec.phase.hetznerPermanentMonthlyEur}/mo
                   </dd>
+                  <dd className="mt-0.5 font-mono text-[10px] text-[#a8aba6]">
+                    (~${rec.hetznerPermanentMonthlyUsdApprox}/mo USD eq.)
+                  </dd>
                 </div>
               </dl>
               <p className="mt-3 text-xs text-[#a8aba6]">
-                Estimated Year-1 cash retained vs default hyperscaler PaaS:{' '}
+                Illustrative monthly delta vs. published PaaS list tiers (not guaranteed savings):{' '}
                 <span className="font-mono text-[#7fee64] tabular-nums">
                   ~${rec.monthlySavingsUsdVsPaas}/mo
                 </span>
@@ -299,10 +302,13 @@ export function FounderStackPlannerClient() {
           <div className="rounded-xl border border-white/10 bg-[#0d110e] p-6">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7fee64]">
-                Eligible credit programs ({rec.recommendedCredits.length})
+                Published credit programs ({rec.recommendedCredits.length})
               </p>
               <ShieldCheck className="h-4 w-4 text-[#7fee64]" />
             </div>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-[#a8aba6]">
+              Published program maximum caps—subject to entity eligibility, vendor approval, and $1 SKU invoice checks, not verified available funding.
+            </p>
             <div className="mt-4 max-h-[460px] space-y-3 overflow-y-auto pr-1">
               {rec.recommendedCredits.map((credit) => (
                 <div
