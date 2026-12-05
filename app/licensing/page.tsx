@@ -40,8 +40,8 @@ export default function LicensingPage() {
 
         <h1 className="text-4xl font-bold mb-4">Licensing</h1>
         <p className="text-white/70 text-[17px] leading-relaxed mb-10 max-w-xl">
-          Every digital product you buy from FrankX already includes a personal-use license —
-          see{' '}
+          Frank Riemer, proprietor of Starlight Intelligence, handles FrankX licensing.
+          The grant that accompanies the product governs its use. See{' '}
           <Link href="/legal/terms#license-grant" className="text-emerald-400 hover:text-emerald-300">
             Terms of Service §6
           </Link>
@@ -61,7 +61,7 @@ export default function LicensingPage() {
         <section className="p-6 rounded-xl border border-white/[0.08] bg-white/[0.03] mb-8">
           <h2 className="text-2xl font-semibold mb-3">How it works</h2>
           <p className="text-white/70 text-sm leading-relaxed mb-3">
-            Public access to a page, product, or track is not a reuse license — see{' '}
+            A reuse license applies to the specific material and use it covers. Package-level open-source licenses and third-party rights apply separately. See{' '}
             <Link href="/legal/terms#music-licensing" className="text-emerald-400 hover:text-emerald-300">
               Terms of Service §9
             </Link>
