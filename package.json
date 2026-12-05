@@ -241,7 +241,7 @@
     "dotenv": "^18.0.9",
     "framer-motion": "^11.15.0",
     "fuse.js": "^7.5.0",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "gray-matter": "^4.0.3",
     "hast-util-from-html": "^2.0.3",
     "hast-util-sanitize": "^5.0.2",
