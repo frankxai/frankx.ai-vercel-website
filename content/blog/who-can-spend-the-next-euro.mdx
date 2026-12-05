@@ -41,18 +41,18 @@ Express the figures in cents. The allowance contains 1,000. A human approves the
 Here is the arithmetic in a disposable SQLite session. Each update checks the available amount at the point it changes the balance.
 
 ```sql
-CREATE TEMP TABLE budget (
-  available_cents INTEGER NOT NULL CHECK (available_cents >= 0)
+create temp table budget (
+  available_cents integer not null check (available_cents >= 0)
 );
-INSERT INTO budget VALUES (1000);
+insert into budget values (1000);
 
-UPDATE budget SET available_cents = available_cents - 800
-WHERE available_cents >= 800;
-SELECT changes(), available_cents FROM budget;
+update budget set available_cents = available_cents - 800
+where available_cents >= 800;
+select changes(), available_cents from budget;
 
-UPDATE budget SET available_cents = available_cents - 800
-WHERE available_cents >= 800;
-SELECT changes(), available_cents FROM budget;
+update budget set available_cents = available_cents - 800
+where available_cents >= 800;
+select changes(), available_cents from budget;
 ```
 
 The two results are `(1, 200)` and `(0, 200)`. The first column counts rows changed. This small example tests the balance condition only. A studio ledger also needs a unique proposal ID, a reservation record in the same transaction and a record of release or settlement.
