@@ -61,7 +61,10 @@ describe('FrankX Founder Stack Planner & Pillar Guide', () => {
     assert.equal(fs.existsSync(mdxPath), true)
     const content = fs.readFileSync(mdxPath, 'utf8')
     assert.match(content, /title: "The sovereign AI founder infrastructure & startup credits playbook \(2026\)"/)
-    assert.match(content, /image: "\/images\/blog\/editorial\/headers\/startup-ai-api-credits-2026-hero\.webp"/)
+    assert.match(content, /image: "\/images\/blog\/editorial\/headers\/sovereign-ai-founder-infrastructure-guide-2026-hero\.jpg"/)
+    const heroImgPath = path.join(ROOT, 'public/images/blog/editorial/headers/sovereign-ai-founder-infrastructure-guide-2026-hero.jpg')
+    assert.equal(fs.existsSync(heroImgPath), true)
+    assert.ok(fs.statSync(heroImgPath).size < 2_000_000)
     assert.doesNotMatch(content, /github\.com\/frankxai\/starlight-sovereign-box/)
 
     for (const rel of [
