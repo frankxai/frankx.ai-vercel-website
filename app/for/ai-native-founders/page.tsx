@@ -28,7 +28,7 @@ const operatingPlanes = [
     icon: Layers,
     title: 'Multi-agent delivery with zero margin leakage',
     description:
-      'Let buyers bring their own API keys on local tools, or run hosted workflows inside isolated Cloudflare Workers tenants with hard spend caps.',
+      'Buyers run local open-source kits on their own keys today; planned hosted workflows target isolated Cloudflare Workers tenants with hard spend caps.',
     href: '/playbooks',
     label: 'Execution plane',
   },
@@ -66,9 +66,9 @@ const ladderRungs = [
     cta: 'Inspect playbooks',
   },
   {
-    tier: 'Managed Teams',
-    offer: 'Isolated Cloudflare tenant agent fleets with Kernel receipts',
-    who: 'Founders scaling fixed-scope operational workflows without hiring a large ops department.',
+    tier: 'Managed Teams (Planned · Waitlist)',
+    offer: 'Isolated Cloudflare tenant agent fleets with Kernel receipts (roadmap)',
+    who: 'Staged for founders scaling fixed-scope operational workflows without hiring a large ops department.',
     href: '/foundry',
     cta: 'Explore Foundry',
   },

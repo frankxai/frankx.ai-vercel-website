@@ -39,7 +39,7 @@ decisions:
 
 Every engineering team can wire a chat completion call to three tools in an afternoon. Almost all of those prototypes stall before reaching a single live customer workflow because nobody knows what happens when an upstream API returns HTTP 429, a tool schema drifts, or an agent retries a write operation three times.
 
-Operating multi-agent fleets across dozens of live repositories taught us a blunt lesson on FrankX and Starlight Intelligence. Across 1,466 pull requests measured in our own estate before enforcing cross-harness review, only 18 carried a recorded review decision, and one homepage was rewritten 23 times in three months. Trust collapses without verification boundaries.
+Operating multi-agent fleets across live repositories taught us a blunt lesson on FrankX and Starlight Intelligence. When coding agents merge pull requests without independent cross-harness review, silent regressions and repeated rewrites accumulate fast. Trust collapses without verification boundaries.
 
 This guide lays out the exact five-day field protocol we use to take an ambiguous customer bottleneck from whiteboarding to an audited production runtime. Start with the [forward deployed engineer hub](/for/forward-deployed-engineers) for role shortcuts, or read straight through for the complete implementation blueprint.
 
@@ -127,7 +127,7 @@ Choose between two clean runtime boundaries depending on who operates the workfl
 | Runtime model | Best fit | Billing & security boundary | Rollback & custody |
 |---|---|---|---|
 | **Install-first BYOK** | Developer tools, coding agents, local research packs | Runs inside customer's Claude Code, Codex, or Cursor with customer API keys; zero vendor inference bill. | Git branches, worktrees, and local repo history stay 100% with the buyer. |
-| **Isolated Cloudflare Tenant** | Always-on webhooks, multi-user team pipelines, scheduled triage | [Cloudflare Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/) isolates each customer worker with hard token/spend caps. | Customer owns data export and tenant deletion; every run emits a signed receipt. |
+| **Isolated Cloudflare Tenant** _(staged roadmap)_ | Planned for always-on webhooks and team pipelines | [Cloudflare Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/) isolates each customer worker with hard token/spend caps (waitlist-gated). | Customer owns data export and tenant deletion; every run emits a signed receipt. |
 
 Never mix customer state inside a shared global vector store or run customer compute off your own uncapped API key without hard rate limits and prepaid billing gates.
 

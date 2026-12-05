@@ -69,29 +69,213 @@
       "audience": "Forward deployed engineers, AI architects, principal engineers",
       "hubArticle": "forward-deployed-ai-engineering",
       "spokes": [
+        "production-llm-agents-oci-part-1-architecture",
+        "production-llm-agents-oci-part-2-agent-patterns",
+        "production-llm-agents-oci-part-3-operating-model",
         "multi-agent-orchestration-patterns-2026",
+        "oracle-genai-agents-vs-langgraph-crewai-2026",
         "production-agent-patterns-7-pillars",
+        "production-agent-patterns-aws-bedrock",
         "production-agentic-ai-systems",
         "observability-stack-multi-agent-systems-2026",
         "enterprise-agent-roadmap",
         "ai-engineering-without-hype-willison",
         "karpathys-ai-vision-deep-dive",
+        "claude-opus-4-6-analysis-2026",
         "ultimate-guide-ai-coding-agents-2026",
         "what-is-agentic-ai",
         "swarm-intelligence-multi-agent-orchestration"
       ],
       "contentAtoms": {
-        "blog": "Technical teardowns and reproducible benchmarks (2,000-4,500 words)",
-        "xThread": "Architecture topology breakdowns and measured production lessons",
-        "linkedin": "8-slide PDF system carousels and engineering decision notes",
-        "youtubeShort": "60s terminal and Remotion architecture animations",
-        "infographic": "Code-rendered SVG system diagrams with exact latency and cost tables",
-        "newsletter": "Weekly Tuesday 'AI Systems & Founder Dispatch' deep breakdown"
+        "blog": "Deep technical articles (2000-5000 words), architecture diagrams",
+        "xThread": "3-principle breakdowns, 'what I learned building X' frameworks",
+        "linkedin": "Architecture decision posts, enterprise lessons learned",
+        "youtubeShort": "60s architecture pattern explainers using Opus Pro clips from Karpathy/Willison videos",
+        "infographic": "System architecture diagrams via InfoGenius (futuristic style, expert audience)",
+        "newsletter": "Weekly 'AI Architecture Digest' with 1 deep insight + 3 links"
       },
       "tools": {
-        "infogenius": { "style": "futuristic", "audience": "expert", "aspectRatio": "16:9" },
-        "remotion": "Programmatic React video diagrams and terminal motion captures",
-        "vis": "VIS 3.0 provenance and aspect-ratio verification"
+        "infogenius": {
+          "style": "futuristic",
+          "audience": "expert",
+          "aspectRatio": "16:9"
+        },
+        "opusPro": "Clip key segments from YouTube index videos (Karpathy, Willison)",
+        "canva": "Architecture comparison cards (16:9 for LinkedIn, 1:1 for X)"
+      }
+    },
+    {
+      "id": "creator-tools",
+      "name": "Agent Skills, MCP & Developer Tooling",
+      "color": "#AB47C7",
+      "icon": "terminal",
+      "description": "Modular SKILL.md packs, claude-skills-library, mcp-doctor, and cross-harness quality gates for Claude Code, Codex, and Gemini.",
+      "audience": "Multi-agent operators, coding-agent builders, OSS contributors",
+      "hubArticle": "agentic-creator-os-complete-guide",
+      "spokes": [
+        "acos-v10-autonomous-intelligence",
+        "acos-zero-to-production-quickstart",
+        "acos-hooks-system-quality-gates",
+        "acos-enterprise-deployment-guide",
+        "acos-use-cases-creator-types",
+        "acos-philosophy-technology-amplifies",
+        "building-custom-skills-acos",
+        "seo-aeo-optimization-acos",
+        "mcp-server-integration-guide",
+        "mcp-doctor-claude-code-server-optimization",
+        "claude-code-2-1-mcp-revolution",
+        "claude-code-mastery-top-resources",
+        "build-your-own-jarvis-claude-code",
+        "getting-started-agentic-creator-os",
+        "30-minute-creator-os-quick-start",
+        "mcp-server-architecture-workshop",
+        "personal-ai-assistant-setup-workshop"
+      ],
+      "contentAtoms": {
+        "blog": "Tutorials, quickstarts, deep dives (1500-4000 words)",
+        "xThread": "'I built X in Y minutes' demos, tool comparisons, tips",
+        "linkedin": "Developer productivity stories, tool stack reveals",
+        "youtubeShort": "30-60s screen recordings of ACOS/Claude Code in action",
+        "infographic": "Workflow diagrams, feature comparisons via InfoGenius (technical style)",
+        "newsletter": "Monthly 'ACOS Changelog' + one power-user tip"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "technical",
+          "audience": "college",
+          "aspectRatio": "16:9"
+        },
+        "opusPro": "Screen recordings of Claude Code workflows, before/after demos",
+        "canva": "Feature announcement cards, version comparison graphics"
+      }
+    },
+    {
+      "id": "ai-business",
+      "name": "AI Business & Opportunity",
+      "color": "#F59E0B",
+      "icon": "trending-up",
+      "description": "The Great Transition narrative, solopreneur opportunity, creator economy in the AI age. Broadest audience, highest viral potential.",
+      "audience": "Entrepreneurs, career changers, business leaders, aspiring solopreneurs",
+      "hubArticle": "the-great-transition-build-your-own-business",
+      "spokes": [
+        "intelligence-revolution-2025",
+        "golden-age-of-intelligence",
+        "08-golden-age-of-intelligence",
+        "reader-first-golden-age",
+        "golden-age-field-guide",
+        "agi-2026-opportunities-students-creators",
+        "creator-intelligence-systems-2026",
+        "eu-inc-28th-regime-european-startups",
+        "ai-agents-transform-due-diligence",
+        "building-deal-flow-pipelines-ai",
+        "iacos-investment-research-os",
+        "nvidia-ces-2026-physical-ai-revolution",
+        "conscious-ai-for-entrepreneurs",
+        "frankx-business-plan-canvas",
+        "ai-guide-for-families-and-professionals",
+        "props-to-the-builders-of-this-era"
+      ],
+      "contentAtoms": {
+        "blog": "Narrative essays, data-backed arguments (2000-4000 words)",
+        "xThread": "Bold claims with data, 'unpopular opinion' hooks, trend analysis",
+        "linkedin": "Career transition stories, market analysis, opportunity framing",
+        "youtubeShort": "60s 'did you know' data points from research, talking head + text overlay",
+        "infographic": "Market size charts, trend timelines via InfoGenius (standard style)",
+        "newsletter": "Bi-weekly 'Golden Age Dispatch' with market signals + one action item"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "standard",
+          "audience": "highschool",
+          "aspectRatio": "16:9"
+        },
+        "opusPro": "Pull key stats/claims from blog for Shorts with text overlay",
+        "canva": "Data visualization cards, quote graphics, carousel posts"
+      }
+    },
+    {
+      "id": "creative-systems",
+      "name": "Creative Media IP, Audio & Anti-Slop Visuals",
+      "color": "#10B981",
+      "icon": "music",
+      "description": "Programmatic video, native image pipelines, 845-track Suno catalog workflows, voice agents, and Arcanea worldbuilding.",
+      "audience": "Creative technologists, media operators, AI music producers",
+      "hubArticle": "suno-prompt-engineering-complete-guide",
+      "spokes": [
+        "music-as-consciousness-technology",
+        "suno-music-production-workflow",
+        "suno-ai-music-creation-workshop",
+        "vibe-os-creative-soul",
+        "vibe-os-platform-introduction",
+        "the-creative-os",
+        "soul-frequency-framework",
+        "02-the-soul-frequency-framework",
+        "01-ai-doesnt-have-to-be-soulless",
+        "ai-doesnt-have-to-be-soulless",
+        "science-of-state-change-music",
+        "creators-life-architecture-guide",
+        "creators-ai-toolkit-workshop",
+        "ultimate-elevenlabs-workflow-2026",
+        "ultimate-higgsfield-workflow-2026",
+        "voice-ai-agents-2026-elevenlabs-hume-audio"
+      ],
+      "contentAtoms": {
+        "blog": "Production guides, creative philosophy, workflow breakdowns (1500-3000 words)",
+        "xThread": "Song creation process threads, 'made this in 5 minutes' hooks",
+        "linkedin": "Creative process stories, AI-human collaboration insights",
+        "youtubeShort": "30s song snippet + generation process, Suno prompt reveals",
+        "infographic": "Workflow diagrams, genre prompt cheat sheets via InfoGenius (3d style)",
+        "newsletter": "Monthly 'Studio Sessions' with 3 songs + production notes"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "3d",
+          "audience": "highschool",
+          "aspectRatio": "1:1"
+        },
+        "opusPro": "Clip Suno generation sessions, music + visual overlay",
+        "canva": "Album art style cards, genre cheat sheet carousels, before/after prompts"
+      }
+    },
+    {
+      "id": "meta-content",
+      "name": "Building in Public & Meta",
+      "color": "#EF4444",
+      "icon": "eye",
+      "description": "Behind the scenes, how the system works, lessons learned. The authenticity pillar that builds trust and community.",
+      "audience": "Builders, indie hackers, Claude Code power users, FrankX community",
+      "hubArticle": "brand-evolution-from-consciousness-to-systems",
+      "spokes": [
+        "agentic-creator-os",
+        "agentic-ai-roadmap-2025",
+        "agentic-ai-roadmap-2026",
+        "agentic-seo-publishing-masterplan",
+        "building-research-intelligence-system",
+        "conscious-ai-integration-operating-system",
+        "conscious-ai-framework",
+        "frankx-intelligence-atlas-volume-1",
+        "frankx-vision-mission-values",
+        "ai-coe-launch",
+        "misinformation-guardian-hackathon-build-log-2026",
+        "5c-prompt-engineering-mastery-workshop",
+        "agentic-workflows-save-hours"
+      ],
+      "contentAtoms": {
+        "blog": "Build logs, lessons learned, roadmap updates (1000-2500 words)",
+        "xThread": "Weekly 'shipped this week' threads, real metrics, honest mistakes",
+        "linkedin": "Milestone announcements, ecosystem updates, community shoutouts",
+        "youtubeShort": "Screen recordings of building process, 'watch me build X in 60s'",
+        "infographic": "Progress dashboards, ecosystem maps via InfoGenius (minimalist style)",
+        "newsletter": "Weekly 'Build Log' with what shipped + what's next"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "minimalist",
+          "audience": "college",
+          "aspectRatio": "16:9"
+        },
+        "opusPro": "Screen recordings of Claude Code sessions, real development footage",
+        "canva": "Weekly recap cards, milestone announcements, changelog graphics"
       }
     },
     {
@@ -122,74 +306,13 @@
         "newsletter": "Sunday 'Signal Loop' essays and Tuesday founder dispatches"
       },
       "tools": {
-        "infogenius": { "style": "standard", "audience": "expert", "aspectRatio": "16:9" },
+        "infogenius": {
+          "style": "standard",
+          "audience": "expert",
+          "aspectRatio": "16:9"
+        },
         "remotion": "Animated unit-economics and operating-plane explainers",
         "vis": "Cloudflare R2 + VIS 3.0 asset tracking"
-      }
-    },
-    {
-      "id": "creator-tools",
-      "name": "Agent Skills, MCP & Developer Tooling",
-      "color": "#AB47C7",
-      "icon": "terminal",
-      "description": "Modular SKILL.md packs, claude-skills-library, mcp-doctor, and cross-harness quality gates for Claude Code, Codex, and Gemini.",
-      "audience": "Multi-agent operators, coding-agent builders, OSS contributors",
-      "hubArticle": "agentic-creator-os-complete-guide",
-      "spokes": [
-        "acos-v10-autonomous-intelligence",
-        "acos-zero-to-production-quickstart",
-        "acos-hooks-system-quality-gates",
-        "building-custom-skills-acos",
-        "seo-aeo-optimization-acos",
-        "mcp-server-integration-guide",
-        "mcp-doctor-claude-code-server-optimization",
-        "claude-code-2-1-mcp-revolution",
-        "claude-code-mastery-top-resources",
-        "build-your-own-jarvis-claude-code"
-      ],
-      "contentAtoms": {
-        "blog": "Runnable tutorials, skill anatomy guides, and eval suites",
-        "xThread": "Live CLI demos, token-saving measurements, and open-source drops",
-        "linkedin": "Engineering velocity case studies and tool comparisons",
-        "youtubeShort": "30-60s screen recordings of skill and MCP workflows",
-        "infographic": "Token-budget and skill-routing diagrams",
-        "newsletter": "Open-source artifact highlight in Tuesday Dispatch"
-      },
-      "tools": {
-        "infogenius": { "style": "technical", "audience": "college", "aspectRatio": "16:9" },
-        "remotion": "CLI replay animations",
-        "vis": "Automated screenshot and OG verification"
-      }
-    },
-    {
-      "id": "creative-systems",
-      "name": "Creative Media IP, Audio & Anti-Slop Visuals",
-      "color": "#10B981",
-      "icon": "music",
-      "description": "Programmatic video, native image pipelines, 845-track Suno catalog workflows, voice agents, and Arcanea worldbuilding.",
-      "audience": "Creative technologists, media operators, AI music producers",
-      "hubArticle": "suno-prompt-engineering-complete-guide",
-      "spokes": [
-        "ultimate-elevenlabs-workflow-2026",
-        "ultimate-higgsfield-workflow-2026",
-        "voice-ai-agents-2026-elevenlabs-hume-audio",
-        "suno-music-production-workflow",
-        "music-as-consciousness-technology",
-        "vibe-os-creative-soul",
-        "creators-life-architecture-guide"
-      ],
-      "contentAtoms": {
-        "blog": "Media pipeline blueprints, audio/video tool benchmarks, disclosed affiliate guides",
-        "xThread": "Shot-list stop rules, cue-sheet breakdowns, and prompt receipts",
-        "linkedin": "Creative production systems and IP provenance",
-        "youtubeShort": "Split-screen generation demos and audio track previews",
-        "infographic": "Pipeline flowcharts and licensing decision trees",
-        "newsletter": "Media and audio highlights inside Sunday Signal Loop"
-      },
-      "tools": {
-        "infogenius": { "style": "3d", "audience": "college", "aspectRatio": "1:1" },
-        "remotion": "Audio waveform and lyric/chapter video renders",
-        "vis": "Rights-checked media ledger"
       }
     },
     {
@@ -215,7 +338,11 @@
         "newsletter": "Featured Sunday Signal Loop closing reflection"
       },
       "tools": {
-        "infogenius": { "style": "minimalist", "audience": "college", "aspectRatio": "16:9" },
+        "infogenius": {
+          "style": "minimalist",
+          "audience": "college",
+          "aspectRatio": "16:9"
+        },
         "suno": "Original ambient and harmonic tracks from the 845-track catalog",
         "vis": "Editorial photography and serene light-field cards"
       }
@@ -230,17 +357,92 @@
     "blogToCarousel": "8-slide 4:5 deck: Slide 1 problem and concrete number, Slides 2-6 mechanism, Slide 7 proof/receipt, Slide 8 human next step."
   },
   "affiliateStrategy": {
-    "activeDirectHops": ["/go/elevenlabs", "/go/higgsfield", "/go/wispr", "/go/apify"],
+    "activeDirectHops": [
+      "/go/elevenlabs",
+      "/go/higgsfield",
+      "/go/wispr",
+      "/go/apify"
+    ],
     "policy": "Disclose affiliate relationship directly above or beside every /go/[slug] link; route dead-end non-affiliate queries (OpenAI, Anthropic, Google, Midjourney, Runway) toward FrankX playbooks and Starlight Kernel."
   },
   "distributionSchedule": {
-    "monday": { "platform": "web-and-x", "type": "AI News Intelligence Cut + LinkedIn decision post", "pillar": "ai-architecture" },
-    "tuesday": { "platform": "newsletter-and-blog", "type": "AI Systems & Founder Dispatch + technical teardown", "pillar": "ai-architecture" },
-    "wednesday": { "platform": "github-and-web", "type": "Skill/Comparison page + X terminal video demo", "pillar": "creator-tools" },
-    "thursday": { "platform": "youtube-and-guides", "type": "Ultimate Guide update + 10-min walkthrough + 3 Shorts", "pillar": "ai-native-companies" },
-    "friday": { "platform": "linkedin-and-x", "type": "Founder teardown + 8-slide PDF carousel", "pillar": "ai-native-companies" },
-    "saturday": { "platform": "cross-brand", "type": "Arcanea / GenCreator media IP and audio showcase", "pillar": "creative-systems" },
-    "sunday": { "platform": "newsletter", "type": "Signal Loop weekly ship log + book chapter + reader prompt", "pillar": "human-state-sanctuaries" }
+    "monday": {
+      "platform": "web-and-x",
+      "type": "AI News Intelligence Cut + LinkedIn decision post",
+      "pillar": "ai-architecture"
+    },
+    "tuesday": {
+      "platform": "newsletter-and-blog",
+      "type": "AI Systems & Founder Dispatch + technical teardown",
+      "pillar": "ai-architecture"
+    },
+    "wednesday": {
+      "platform": "github-and-web",
+      "type": "Skill/Comparison page + X terminal video demo",
+      "pillar": "creator-tools"
+    },
+    "thursday": {
+      "platform": "youtube-and-guides",
+      "type": "Ultimate Guide update + 10-min walkthrough + 3 Shorts",
+      "pillar": "ai-native-companies"
+    },
+    "friday": {
+      "platform": "linkedin-and-x",
+      "type": "Founder teardown + 8-slide PDF carousel",
+      "pillar": "ai-native-companies"
+    },
+    "saturday": {
+      "platform": "cross-brand",
+      "type": "Arcanea / GenCreator media IP and audio showcase",
+      "pillar": "creative-systems"
+    },
+    "sunday": {
+      "platform": "newsletter",
+      "type": "Signal Loop weekly ship log + book chapter + reader prompt",
+      "pillar": "human-state-sanctuaries"
+    }
+  },
+  "youtubeShorts": {
+    "sources": [
+      {
+        "videoId": "VMj-3S1tku0",
+        "title": "Karpathy Neural Nets",
+        "clipIdeas": [
+          "What is a neural network in 60s",
+          "The backpropagation trick",
+          "Why neural nets learn"
+        ]
+      },
+      {
+        "videoId": "eTTMUWP5B0s",
+        "title": "Willison AI Engineering",
+        "clipIdeas": [
+          "The exploratory coding loop",
+          "Why RAG is overhyped",
+          "Prompt injection in 60s"
+        ]
+      },
+      {
+        "videoId": "uRuLgar5XZw",
+        "title": "Willison AI Tools",
+        "clipIdeas": [
+          "Type hints beat prompt tricks",
+          "The no-hype AI stack",
+          "LLMs are not magic"
+        ]
+      },
+      {
+        "videoId": "n9iv24yI04nI",
+        "title": "Rick Rubin Creative Act",
+        "clipIdeas": [
+          "Remove ego from creation",
+          "Listening is the art",
+          "The universe creates through you"
+        ]
+      }
+    ],
+    "tool": "Opus Pro (opus.pro) — AI-powered video clipping. Upload YouTube URL, auto-generates viral clips with captions.",
+    "workflow": "1. Upload video to Opus Pro → 2. Select top 3 clips → 3. Add FrankX watermark in Canva → 4. Upload to YouTube Shorts + X + LinkedIn"
   },
   "metrics": {
     "weeklyTargets": {
@@ -252,6 +454,9 @@
       "linkedinCarouselsAndPosts": 4,
       "xThreadsAndPosts": 12
     },
-    "hubSpokeRatio": "Every pillar hub links to 8+ spokes; every spoke links up to its pillar hub, one /for/[profession] page, and one Focus Ladder next step."
+    "hubSpokeRatio": "Every pillar hub links to 8+ spokes; every spoke links up to its pillar hub, one /for/[profession] page, and one Focus Ladder next step.",
+    "socializedPosts": 3,
+    "unsocializedPosts": 78,
+    "coverage": "3.7%"
   }
 }

@@ -18,9 +18,7 @@ author: Frank Riemer
 
 # The 5-day forward deployed agent loop
 
-I looked back at 1,466 pull requests across our own repositories earlier this year and found an uncomfortable number: only 18 carried a recorded review decision before merging.
-
-In one three-month stretch, agents rewrote the FrankX homepage 23 times—often deleting work an earlier session had shipped hours before.
+When coding agents open and merge pull requests inside live repositories without independent review, silent regressions and repeated rewrites compound within hours.
 
 Wiring an agent to three APIs takes an afternoon. Getting an agent workflow trusted inside a live customer repository or operations queue takes verification boundaries from day one.
 
@@ -33,7 +31,7 @@ Every pull request in our estate now goes through a commit-SHA review gate signe
 Loading forty raw tool schemas at the start of a conversation burns context before the operator asks a question. Using a compact index plus on-demand `SKILL.md` loading keeps reasoning sharp and predictable.
 
 **3. Isolate customer execution and cap spend at the boundary.**
-Developer tools run directly inside the buyer's coding harness using their own API keys. Multi-tenant cloud automations run inside per-customer Cloudflare Workers sandboxes with hard dollar ceilings and structured run receipts.
+Developer tools run directly inside the buyer's coding harness using their own API keys today. Planned multi-tenant cloud automations are designed for per-customer Cloudflare Workers sandboxes with hard dollar ceilings and structured run receipts.
 
 ## Read the full field guide
 

@@ -12,7 +12,7 @@ Canonical anchors:
 
 ### Thread A — Forward Deployed AI Engineering (Target: FDEs & AI Architects)
 **Post 1 (Opener):**
-Across 1,466 agent pull requests we measured earlier this year, only 18 carried a recorded review decision before merge. One homepage was rewritten 23 times in three months.
+When autonomous coding agents merge PRs without independent cross-harness review, silent regressions and overwrites compound fast.
 
 Demos take an afternoon. Getting an agent trusted inside a customer repo takes a 5-day production cutover:
 
@@ -30,7 +30,7 @@ Dumping 40 MCP schemas into turn zero wastes context budget. Anthropic Engineeri
 
 **Post 5:**
 Day 4: Isolate execution and cap spend.
-Run developer tools in the buyer's own harness with their own API keys, or isolate hosted teams inside per-customer Cloudflare Workers with hard spend ceilings.
+Run developer tools in the buyer's own harness with their own API keys today, or stage hosted workflows inside per-customer Cloudflare Workers with hard spend ceilings.
 
 **Post 6:**
 Day 5: Hand over receipts and a working rollback.
@@ -55,7 +55,7 @@ Open-source tools, deep field guides with 50-word direct answers for AI search e
 
 **Post 3:**
 Plane 2 — Execution & Product:
-Buyer-key local installs keep marginal inference burn at zero. Hosted workflows move to isolated Cloudflare Workers tenants with prepaid caps.
+Buyer-key local installs keep marginal inference burn at zero today. Future hosted workflows move to isolated Cloudflare Workers tenants with prepaid caps.
 
 **Post 4:**
 Plane 3 — Verification & Memory:
@@ -110,8 +110,8 @@ https://www.frankx.ai/for/ai-native-founders
 
 ## 3. Video & Motion Scripts (Remotion + Screen Capture)
 
-### Short 1 (55s) — "Why Your Agent Rewrites Your Homepage 23 Times"
-- **0:00–0:08 (Hook + Terminal Visual):** "We measured 1,466 agent pull requests. Only 18 had a review decision. Result? One homepage got rewritten 23 times."
+### Short 1 (55s) — "Why Your Agent Rewrites Your Homepage Twice in One Afternoon"
+- **0:00–0:08 (Hook + Terminal Visual):** "When one coding agent writes and self-approves its own PRs, it quietly overwrites working production UI."
 - **0:08–0:25 (Remotion Diagram):** Animate `Author Harness -> Exact Commit SHA -> Independent Verifier Harness -> Merge`.
 - **0:25–0:45 (Proof):** Show `pr-gate.mjs verify` blocking a stale commit SHA and passing when a second harness signs off.
 - **0:45–0:55 (CTA):** "Read the 5-day forward deployed field guide on frankx.ai."
