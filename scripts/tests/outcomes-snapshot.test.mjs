@@ -45,3 +45,13 @@ test('outcomes page imports createMetadata and avoids layout transition-all', ()
   assert.equal(page.includes('transition-all'), false, 'app/outcomes/page.tsx must avoid transition-all')
   assert.equal(page.includes('opacity: 0'), false, 'app/outcomes/page.tsx must not trap first paint at opacity: 0')
 })
+
+test('shop page avoids hero opacity:0 trap and bridges directly to Agentic Income Blueprint', () => {
+  const shop = readFileSync(path.join(ROOT, 'app/shop/page.tsx'), 'utf8')
+  assert.equal(shop.includes('initial={{ opacity: 0'), false, 'app/shop/page.tsx must not render SSR opacity:0 hero trap')
+  assert.equal(shop.includes('transition-all'), false, 'app/shop/page.tsx must avoid transition-all')
+  assert.ok(
+    shop.includes('https://www.agenticincome.ai/offers/blueprint'),
+    'app/shop/page.tsx must bridge directly to the Agentic Income Blueprint offer',
+  )
+})
