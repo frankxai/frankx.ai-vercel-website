@@ -6,8 +6,10 @@ lastUpdated: "2026-11-29"
 author: "FrankX"
 category: "Creator Systems"
 tags: ["ai-app-builders", "vibe-coding", "ai-architecture", "coding-agents", "digital-products"]
-image: "/images/blog/generated/frankx-editorial-20260830/ai-app-builders-product-foundry.webp"
-ogImage: "/images/blog/visual-system/social/best-ai-app-builders-2026-og.png"
+image: "/images/blog/field-guides/builder-cover.webp"
+ogImage: "/images/blog/field-guides/builder-share.webp"
+coverAlt: "AI app builders. An amber glass cursor beside the v0, Replit and Lovable wordmarks."
+coverTreatment: "typeset"
 featured: true
 readingGoal: "Select the optimal AI app builder (v0, Replit, Lovable, Bolt, Base44) and structure clean engineering handoffs into production repos."
 tldr: "v0, Replit, Lovable, Bolt, and Base44 are app builders. Claude Code and Codex are repository agents. n8n and Make are workflow runtimes. A durable 2026 stack combines a replaceable builder edge, a GitHub source boundary, independent review, preview deployment, governed production, and business-system integration."
@@ -33,14 +35,6 @@ This guide answers two questions:
 <Callout type="info">
 Method: this is a capability-and-architecture comparison based on official documentation checked on 30 August 2026 and first-party FrankX v0 work. Comparable same-prompt test evidence does not exist across all five products, so I do not present a synthetic benchmark.
 </Callout>
-
-<Diagram
-  src="/images/blog/generated/frankx-editorial-20260830/ai-app-builders-product-foundry.webp"
-  width={1672}
-  height={941}
-  alt="A founder and product team compare several app-building workstations while specialist droids inspect design, source ownership, data, deployment, and operational handoffs."
-  caption="The polished screen is the beginning. The real product includes source, data, release, runtime, and the people who will own it."
-/>
 
 <Diagram
   src="/images/blog/visual-system/infographics/best-ai-app-builders-2026-map.svg"
@@ -86,6 +80,22 @@ The five vendors describe different units of account. The entries below come fro
 ### One Kilo run, including the two failures the checklist missed
 
 We gave Kilo CLI 7.8.40 an empty directory and one brief for *Field Notes*, a mobile-friendly conference schedule. The first delivery arrived in 33.94 seconds, excluding installation. The run log identified `reflection/beam-free` for all four model steps under Auto Free. Each reported a charge of $0. The provider's underlying inference expense was undisclosed. We made no follow-up requests or edits to the exported files.
+
+We ran the CLI anonymously through the free-only gateway. From the extracted field kit directory, the invocation was:
+
+```sh
+brief="$PWD/prompt.txt"
+cd "$(mktemp -d)"
+kilo run --pure --format json --model kilo/kilo-auto/free "$(cat "$brief")"
+```
+
+<BrowserCapture
+  desktop={{ src: "/images/blog/field-guides/kilo-1280.png", width: 1280, height: 900 }}
+  mobile={{ src: "/images/blog/field-guides/kilo-360.png", width: 360, height: 1296 }}
+  alt="Field Notes shows the Saturday programme with track filters, session times and a Save button for each talk."
+>
+The first delivery, captured in Chromium. At phone width the sessions stack into one column. Both views use Kilo’s unedited export.
+</BrowserCapture>
 
 The schedule passed five checks at both 360 and 1280 pixels. It displayed the specified sessions, combined and reset filters correctly, retained saved choices after reload, exposed the nine controls to keyboard navigation and fit both viewport widths. These were ten observations of one generated application. Two further checks changed our assessment: activating Save dropped keyboard focus back to the page body, and malformed saved data left the schedule blank. A team adopting this prototype has two concrete repairs to make before handing it to a user.
 
