@@ -1,14 +1,12 @@
 ---
-title: "What the machine should remember"
-description: "A publishing workflow needs a durable answer to which bytes, which decision and which destination. Here is how to divide that work among storage, Postgres and a job runner."
+title: "The other archive.webp"
+description: "Two covers share a filename. Only one is 1,440 pixels wide. Which one did the editor approve?"
 date: "2026-12-06"
 author: "FrankX"
 category: "AI Architecture"
 tags: ["Postgres", "durable execution", "digital asset management"]
 image: "/images/blog/systems-you-can-own/archive.webp"
 imageAlt: "An amber roll feeds through a graphite press beside card-index drawers in a canal-side archive."
-readingGoal: "Choose an owner for files, publication decisions and retryable jobs."
-tldr: "Keep the original bytes under an immutable key. Let Postgres own the decision about a specific version and destination. Give retries one operation identifier and reconcile uncertain external results before proceeding."
 series:
   slug: "systems-you-can-own"
   title: "Systems you can own"
@@ -16,33 +14,33 @@ series:
   total: 3
 ---
 
-An editor approves a book-cover crop at lunch. A designer exports a correction under the same filename at four. At five, a scheduled job publishes it. The history says that the editor approved the cover. Could you show them the pixels they actually approved?
+An amber roll of paper runs through the press on this cover. Its source file, `archive.webp`, is 1,440 pixels wide. For this essay we took a copy, trimmed 32 pixels from the right edge and re-encoded it as WebP under the same name. Most of the picture survived. The filename still matched the one an editor might search for in a chat history.
 
-A conversation transcript will tell you what people meant. You also need an address for the bytes that decision applied to. In the publishing system I would build for GenCreator, the smallest useful record is a version, a destination and a human decision. The illustration above is a reminder of how ordinary this can be. An archive has room for both the print and its index card.
+The crop changed the file’s fingerprint. These are the first twelve characters of each SHA-256 digest.
 
-## Give each fact a home
+| File on the desk | Dimensions | Bytes | Digest prefix |
+| --- | --- | ---: | --- |
+| Original `archive.webp` | 1,440 × 810 | 233,426 | `e1535adade8b` |
+| Cropped `archive.webp` | 1,408 × 810 | 220,744 | `749a174c90d0` |
 
-| Question at handoff | Where I would put the answer | What the next person can inspect |
-| --- | --- | --- |
-| Which file did the editor see? | Object storage such as Cloudflare R2 | Immutable object key, media type, byte count and SHA-256 digest |
-| Who cleared it, and for what? | Postgres | Asset version, reviewer, destination, decision time and any revocation |
-| Which rules did the publisher run? | Git | Reviewed policy revision and transformation recipe |
-| What happened when the request timed out? | The job runner and the publication record | Operation ID, last completed step, external receipt or unresolved status |
+You can check the first row against the [original WebP at the edition’s source revision](https://github.com/frankxai/frankx.ai-vercel-website/blob/7a456dd304d7938a1c00df28fdc41072210ee617/public/images/blog/systems-you-can-own/archive.webp).
 
-R2 stores objects. Postgres can express relationships between a version, its permitted placement and its owner. Supabase exposes Postgres row-level security for controlling which records a caller may access. Privileged service credentials can bypass those policies, so keep them out of the browser and out of model context. Row access and editorial permission answer different questions. An editor can be allowed to see an image while its cover rights are still under review. [Cloudflare R2](https://developers.cloudflare.com/r2/) · [Supabase row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+Suppose the editor cleared the first crop for this article. A publisher that later fetches the latest `archive.webp` can follow its instructions perfectly and still ship the second. I would change the approval form before I changed the model. When the editor presses **Approve**, record which version was on screen and where it may appear.
 
-Keep the type boundary small. TypeScript suits a Next.js review screen and the job request it submits. SQL belongs around uniqueness, ownership and the transaction that queues publication. A Python image worker is worth operating when the imaging library or batch workload needs it. A single application can own the first version of this workflow.
+## What goes on the editor’s record
 
-## The retry that decides the architecture
+For GenCreator, I would have the uploader create each R2 object under a fresh key, with a conditional write that fails if that key already exists. The next export gets its own key. Postgres would hold the full digest, the object key and the byte count. Beside that version I would record the editor’s decision, the placement it covers, who made it and when. A newsletter reuse gets its own decision. The editor can revoke either placement independently. [R2 conditional writes](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2putoptions)
 
-Suppose a publishing service accepts a cover, then the connection drops before it returns a receipt. The worker can see a timeout. The cover may already be public. Assign the publication one stable operation ID before making the request. In one database transaction, record the intended version and queue the work. Every attempt carries that same identity. On an uncertain response, query the destination by that ID when possible. A destination with neither idempotency nor lookup needs an operator to reconcile the outcome.
+I’d give the agent one job at this desk. Given this article and a proposed cover, it finds the version and prepares a publication request for the editor. The publishing worker receives the request ID. It loads the records itself, checks the current approval for that version and placement, then reads the object. Only the worker needs the publishing credential. Someone who can browse the studio library may still have to ask permission to put a photograph on the cover. Supabase’s row-level policies can govern which records that person can read. [Supabase row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
-Cloudflare Workflows checkpoints individual steps and explicitly recommends idempotent calls. Temporal makes the same recommendation for Activities. n8n’s queue mode uses Redis and workers to distribute executions. These are different reasons to choose a tool. For an existing n8n installation joining a CMS and a review inbox, I would keep that integration there. For a Cloudflare-owned job that must resume tomorrow at a known step, I would use Workflows. I would evaluate Temporal when several services and teams need a shared durable-execution platform and can support it. Give a single publication job one owner for retries. [Cloudflare workflow rules](https://developers.cloudflare.com/workflows/build/rules-of-workflows/) · [Temporal Activities](https://docs.temporal.io/activities) · [n8n queue mode](https://docs.n8n.io/hosting/scaling/queue-mode/)
+## When the reply goes missing
 
-## A reader can test the promise
+A CMS accepts the cover. The connection closes before the worker receives a reply. Now the studio knows what it sent and has no receipt for what happened at the other end. Another attempt could publish a second copy.
 
-Use a disposable destination. Approve version A, upload version B under the same display name, and trigger the original request twice. The destination should show one copy of A. Revoke the approval before a fresh job starts. That job should stop. Restore the database and media into a separate environment, then follow the receipt back to A and compare the digest. A green backup dashboard cannot answer that final question for you.
+I would give the publication an operation ID and write the request and its queue entry in one Postgres transaction. Every delivery attempt carries that ID. A CMS that supports idempotency can recognise a retry within its documented window. A lookup by operation ID may return the existing publication. An empty result can also mean the first request is still in flight. Until the destination gives a definitive answer or guarantees that a retry is safe, keep the job marked **outcome unknown** for an editor to check. That editor needs the original operation ID to follow the request through both systems.
 
-The same arrangement works on a smaller scale. A family can own an export of its photographs and decisions. A studio can take its source files to another storage provider. The useful boundary is whether another person can reconstruct what happened with the files and records you give them.
+Cloudflare Workflows and Temporal both tell developers to make retried external calls safe. A checkpoint lets a worker resume. The destination still decides what a second request will do. I would keep n8n delivering review requests to an existing studio inbox and give one worker ownership of the CMS write. Running more queue workers would leave the missing receipt exactly where it was. [Cloudflare workflow rules](https://developers.cloudflare.com/workflows/build/rules-of-workflows/) · [Temporal Activities](https://docs.temporal.io/activities) · [n8n queue mode](https://docs.n8n.io/hosting/scaling/queue-mode/)
 
-The third essay follows a different receipt, the one that arrives when a machine asks to spend money. [Who can spend the next euro?](/blog/who-can-spend-the-next-euro)
+Before handing over the desk, I would stage that lost reply against a test CMS. Give a second editor the publication ID and ask them to bring back the source file, the approval and the destination receipt, or point to the job that needs a human check. For this cover, I know which file I want back. It is 1,440 pixels wide.
+
+[Read the next essay on who authorizes a studio expense](/blog/who-can-spend-the-next-euro)

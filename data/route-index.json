@@ -4129,8 +4129,8 @@
     },
     {
       "href": "/blog/the-problem-on-your-own-desk",
-      "title": "The problem on your own desk",
-      "description": "Before building an AI product, give another person the job you keep doing by hand. A publishing desk makes a good first test.",
+      "title": "Can the newsletter use that cover?",
+      "description": "The studio already has the picture. The harder thing to find is the person who cleared it for Sunday’s newsletter.",
       "tags": [
         "product design",
         "digital asset management",
@@ -4525,8 +4525,8 @@
     },
     {
       "href": "/blog/what-the-machine-should-remember",
-      "title": "What the machine should remember",
-      "description": "A publishing workflow needs a durable answer to which bytes, which decision and which destination. Here is how to divide that work among storage, Postgres and a job runner.",
+      "title": "The other archive.webp",
+      "description": "Two covers share a filename. Only one is 1,440 pixels wide. Which one did the editor approve?",
       "tags": [
         "Postgres",
         "durable execution",
@@ -4536,8 +4536,8 @@
     },
     {
       "href": "/blog/who-can-spend-the-next-euro",
-      "title": "Who can spend the next euro?",
-      "description": "An agent can price a job and prepare a purchase. A receipt from a human-authorized transaction is what lets a studio account for it.",
+      "title": "Both agents checked the balance",
+      "description": "Two render jobs cost €8 apiece. The studio has €10. The interesting part happens between checking the balance and spending it.",
       "tags": [
         "agent payments",
         "spending controls",
