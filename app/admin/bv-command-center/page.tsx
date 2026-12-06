@@ -170,7 +170,7 @@ export default function BVCommandCenterPage() {
           </h1>
         </div>
         <p className="text-zinc-500 text-sm mb-8">
-          Future Holding BV + Arcanea Labs BV — Formation & Legal Strategy Tracker
+          Current operator: Starlight Intelligence (Dutch eenmanszaak). Future BV formation planning.
         </p>
 
         {/* Stats Row */}
@@ -188,14 +188,14 @@ export default function BVCommandCenterPage() {
             <div className="bg-violet-900/30 border border-violet-700/50 rounded-xl p-4 w-full max-w-md text-center">
               <div className="text-violet-400 font-bold text-lg">Future Holding BV</div>
               <div className="text-zinc-500 text-sm">Frank Riemer — 100% DGA</div>
-              <div className="text-zinc-600 text-xs mt-1">Owns all IP & trademarks</div>
+              <div className="text-zinc-600 text-xs mt-1">Proposed IP and trademark ownership</div>
             </div>
             <div className="w-px h-6 bg-zinc-700" />
             <div className="text-zinc-600 text-xs">100% ownership</div>
             <div className="w-px h-6 bg-zinc-700" />
             <div className="bg-cyan-900/30 border border-cyan-700/50 rounded-xl p-4 w-full max-w-md text-center">
-              <div className="text-cyan-400 font-bold text-lg">Arcanea Labs BV</div>
-              <div className="text-zinc-500 text-sm">Operating Company</div>
+              <div className="text-cyan-400 font-bold text-lg">Arcanea Labs BV (proposed)</div>
+              <div className="text-zinc-500 text-sm">Proposed operating company</div>
               <div className="text-zinc-600 text-xs mt-1">FrankX &bull; Arcanea &bull; GenCreator &bull; ACOS &bull; Vibe OS</div>
             </div>
           </div>
