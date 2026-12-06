@@ -22,7 +22,7 @@ Shifted +1 day on 2026-07-06: approval landed Monday evening, so Day 1 is Tue 7/
 | Thu 7/9 | Shorts/Reels | Short #1 "668 broken assets" | [shorts.md](shorts.md) |
 | Fri 7/10 | X (morning) | Daily receipt #3 | x.md |
 | Fri 7/10 | X + LinkedIn (EOD) | Week recap · LI-3 | x.md / linkedin.md |
-| Fri 7/10 | Newsletter | Signal Loop Wk1 section | [newsletter.md](newsletter.md) |
+| Fri 7/10 | Newsletter | Frankly Wk1 section | [newsletter.md](newsletter.md) |
 | Sat–Sun | Shorts/Reels | Short #2 "the form that lies" | shorts.md |
 
 ## Verified numbers (integrity gate — do not alter)

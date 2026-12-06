@@ -243,7 +243,7 @@ const navigation = {
         description: 'Statecraft through four honest lenses',
       },
       {
-        name: 'Signal Loop',
+        name: 'Frankly',
         href: '/newsletter',
         icon: Flame,
         description: 'Founder field notes and optional streams',
@@ -315,7 +315,7 @@ const navigation = {
           'Foundry',
           "Founder's Circle",
           'Human Layer',
-          'Signal Loop',
+          'Frankly',
         ],
       },
       {

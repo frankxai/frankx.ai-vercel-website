@@ -14,9 +14,9 @@ Blocks 2.5 and, through it, 2.7 and the hub footers. **Recommendation:** `/waitl
 
 Blocks 2.3 and 2.4. The registry has first-party verification for Higgsfield and Wispr only; ElevenLabs has a link but no `checkedOn`, so it renders as "no referral" until you confirm the date. **Recommendation:** Claude Code, Vercel, Supabase, Wispr Flow, Higgsfield, ElevenLabs, Descript, Notion, Suno and Cloudflare, with Railway, RunPod and the other 23 catalogue items in the collapsed registry list. Also confirm which "programs in flight" on `/partners` are real applications; the page hides that section until you do. Cost of waiting: `/stack` keeps 33 tools, three raw referral parameters and a disclosure the agenticincome rule forbids.
 
-## Q4. Which name does the newsletter keep: Creation Chronicles, Signal Loop, or "the briefs"?
+## Q4. Which name does the newsletter keep: Creation Chronicles, Frankly, or "the briefs"?
 
-Blocks the final wording in 2.6 and the Founder door's fifth destination in 2.2. Interim copy says "the newsletter". **Recommendation: Signal Loop**, because `app/start/page.tsx` and FOUNDER-LANGUAGE-CODE already use it and `creation-chronicles` is also a product intent in `waitlist-intents.ts:48`, so the two names collide in analytics. Cost of Creation Chronicles: the product and the list share a name and a reader cannot tell which they joined. Cost of "the briefs": no name, so no recognisable sender.
+Blocks the final wording in 2.6 and the Founder door's fifth destination in 2.2. Interim copy says "the newsletter". **Decided 2026-12-06: Frankly.** Signal Loop was retired as too generic. Frankly is the sender's name plus the letter's promise (what broke, said plainly). `creation-chronicles` stays a product intent only, so analytics no longer collide. Shortlist kept for reference: Workbench, Receipts, The Friday Letter.
 
 ## Q5. Which ACOS count source and which paid tiers stay on `/acos`?
 

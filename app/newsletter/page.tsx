@@ -9,16 +9,16 @@ import WeeklyIssueCallout from '@/components/newsletter/WeeklyIssueCallout'
 
 const faqItems = [
   {
-    q: 'What is Signal Loop?',
-    a: 'Signal Loop is Frank Riemer\'s main weekly letter on AI architecture, creative systems, music experiments, attention, recovery, and trustworthy human-AI work.',
+    q: 'What is Frankly?',
+    a: 'Frankly is Frank Riemer\'s main weekly letter on AI architecture, creative systems, music experiments, attention, recovery, and trustworthy human-AI work.',
   },
   {
     q: 'Can I subscribe to deeper streams?',
-    a: 'Yes. Signal Loop is the main letter. Optional deeper streams exist for AI architecture, music, creative systems, investing, and private build notes.',
+    a: 'Yes. Frankly is the main letter. Optional deeper streams exist for AI architecture, music, creative systems, investing, and private build notes.',
   },
   {
     q: 'How often will I receive emails?',
-    a: 'Signal Loop is sent most weeks. The newsletter hub also publishes deeper editorial lanes; the preferences page manages the delivery categories currently connected to email.',
+    a: 'Frankly is sent most weeks. The newsletter hub also publishes deeper editorial lanes; the preferences page manages the delivery categories currently connected to email.',
   },
   {
     q: 'Can I unsubscribe anytime?',
@@ -27,14 +27,14 @@ const faqItems = [
 ]
 
 export const metadata = createMetadata({
-  title: 'Signal Loop Newsletter by Frank Riemer | FrankX.AI',
+  title: 'Frankly, the Friday letter by Frank Riemer | FrankX.AI',
   description:
     'A grounded weekly letter from Frank Riemer on AI architecture, creative systems, attention, recovery, and trustworthy human-AI work.',
   path: '/newsletter',
   keywords: [
     'Frank Riemer newsletter',
     'FrankX newsletter',
-    'Signal Loop',
+    'Frankly',
     'AI architecture newsletter',
     'creative systems',
     'attention and recovery systems',
@@ -63,7 +63,7 @@ export default function NewsletterPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${siteUrl}/newsletter#newsletter`,
-        name: 'Signal Loop Newsletter by Frank Riemer',
+        name: 'Frankly, the Friday letter by Frank Riemer',
         description:
           'A grounded weekly letter from Frank Riemer on AI architecture, creative systems, music experiments, attention, recovery, and trustworthy human-AI work.',
         url: `${siteUrl}/newsletter`,

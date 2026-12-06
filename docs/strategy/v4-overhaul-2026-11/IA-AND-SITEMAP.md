@@ -41,7 +41,7 @@ Panel layout at 1024px and above: left, one image tile (4:5, from the visual sys
 
 | Door | Promise | Featured destinations | Proof chip |
 |---|---|---|---|
-| **Founder** `/founder-stack` | Find the constraint, then fix one layer | Founder Stack map; Start here (`/start`); Foundry; Founder's Circle; Signal Loop newsletter | Foundry selection rules |
+| **Founder** `/founder-stack` | Find the constraint, then fix one layer | Founder Stack map; Start here (`/start`); Foundry; Founder's Circle; Frankly newsletter | Foundry selection rules |
 | **Build** `/ai-architecture` | Inspect the systems, then build your own | AI architecture hub; ACOS; Agent hub and LLM hub; Builder lab; Work with Frank | ACOS source on GitHub |
 | **Research** `/research` | Investigations with the evidence attached | Research; Model Arena; Signals; Intelligence atlas; Blog and journal | Model Arena receipts |
 | **Learn** `/learn` | Start where you are | Start with what you have (`/start-here`); AI architect academy; Guides; Courses; Books and library | A guide with a test the reader can run |

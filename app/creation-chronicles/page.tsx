@@ -328,7 +328,7 @@ export default function CreationChroniclesPage() {
               </div>
 
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Stay in the Signal Loop
+                Get Frankly on Fridays
               </h2>
               <p className="text-lg text-white/50 mb-10 max-w-xl mx-auto">
                 One focused transmission a week. No noise—just the latest story, framework,

@@ -259,7 +259,7 @@ const sections: NavSection[] = [
         description: 'Statecraft through four honest lenses',
       },
       {
-        name: 'Signal Loop',
+        name: 'Frankly',
         href: '/newsletter',
         icon: Flame,
         description: 'Founder field notes and optional streams',
@@ -327,7 +327,7 @@ const sections: NavSection[] = [
           'Foundry',
           "Founder's Circle",
           'Human Layer',
-          'Signal Loop',
+          'Frankly',
         ],
       },
       {

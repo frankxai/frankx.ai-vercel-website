@@ -324,7 +324,7 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
             <span className="text-sm text-emerald-400">Weekly Insights</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Join Creation Chronicles
+            Get Frankly
           </h2>
           <p className="text-white/50 mb-8">
             Get weekly insights on AI, creativity, and building in public.

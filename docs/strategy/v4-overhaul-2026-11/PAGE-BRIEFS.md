@@ -153,4 +153,4 @@ Measures below are events or states the site can already record (`TrackedLink` e
 
 ### Newsletter `/newsletter`
 - **Goal:** the one retention channel.
-- **Next move:** one name instead of three (Creation Chronicles, Signal Loop, "the briefs"); Frank's decision.
+- **Next move:** one name instead of three (Creation Chronicles, Frankly, "the briefs"); Frank's decision.

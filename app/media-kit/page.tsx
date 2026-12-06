@@ -49,7 +49,7 @@ const proofPoints = [
   {
     label: 'Public system',
     value: 'FrankX.ai',
-    note: 'A working hub for AI architecture, creator systems, music experiments, and Signal Loop notes.',
+    note: 'A working hub for AI architecture, creator systems, music experiments, and Frankly notes.',
   },
   {
     label: 'Home base',
@@ -152,7 +152,7 @@ export default function MediaKitPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/62 sm:text-xl">
               AI Architect, FrankX founder, and AI music creator. Frank translates
-              enterprise-scale AI patterns into practical creator systems, Signal Loop field
+              enterprise-scale AI patterns into practical creator systems, Frankly field
               notes, and peak-state routines that keep work grounded.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/38">
@@ -306,7 +306,7 @@ export default function MediaKitPage() {
               >
                 <span className="flex items-center gap-3 text-sm font-medium text-white/70">
                   <Newspaper className="h-4 w-4 text-emerald-300" />
-                  Signal Loop
+                  Frankly
                 </span>
                 <ArrowRight className="h-4 w-4 text-white/30 transition group-hover:translate-x-1 group-hover:text-emerald-300" />
               </Link>

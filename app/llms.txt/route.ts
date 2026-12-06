@@ -119,12 +119,12 @@ ${guideLinks}
 - [Architecture Tools](${SITE_URL}/ai-architecture/tools): Curated frameworks, vector stores, and observability stacks
 
 ## Founder Path
-Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
+Founder Stack → Foundry or Founder's Circle → Human Layer and Frankly.
 - [Founder Stack](${SITE_URL}/founder-stack): Diagnose the current constraint across State, Signal, Systems, Scale, and Stewardship
 - [Foundry](${SITE_URL}/foundry): Apply for an evaluated operating-system install adapted to the founder's business
 - [Founder's Circle](${SITE_URL}/founders-circle): Application-only quarterly strategic AI retainer for consequential decisions
 - [Human Layer](${SITE_URL}/human-layer): Evidence-aware founder statecraft governed by established, emerging, experiential, and symbolic lenses
-- [Signal Loop](${SITE_URL}/newsletter): Main founder letter, with additional editorial lanes available through the newsletter hub
+- [Frankly](${SITE_URL}/newsletter): Main founder letter, with additional editorial lanes available through the newsletter hub
 - [Start Here](${SITE_URL}/start): Founder-led entry spine for new visitors
 - [Peak State Systems](${SITE_URL}/peak-performance): Evidence-led attention, energy, recovery, and work-review system; educational, see page disclosures
 - [Build with Me](${SITE_URL}/build): Product ladder: see /build; prices on each product page.

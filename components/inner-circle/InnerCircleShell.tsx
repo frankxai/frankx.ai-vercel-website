@@ -45,7 +45,7 @@ const MEMBERSHIP_TIERS = [
       { text: 'Agent desk support', included: false },
       { text: 'Strategy intensives', included: false },
     ],
-    cta: 'Join Creation Chronicles',
+    cta: 'Get Frankly',
     ctaHref: '/creation-chronicles',
     gradient: 'from-slate-600 to-slate-700',
   },

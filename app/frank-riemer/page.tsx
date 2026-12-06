@@ -144,7 +144,7 @@ export default function FrankRiemerPage() {
               href="/newsletter"
               className="group inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600"
             >
-              Join the Signal Loop
+              Get Frankly
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
             <Link
@@ -251,7 +251,7 @@ export default function FrankRiemerPage() {
               useful stories, and enough warmth that serious work still feels personal.
             </p>
             <p>
-              Signal Loop is the home base for that voice. It is where systems, experiments,
+              Frankly is the home base for that voice. It is where systems, experiments,
               and private lessons become public notes when they are ready to help someone else.
             </p>
             <Link

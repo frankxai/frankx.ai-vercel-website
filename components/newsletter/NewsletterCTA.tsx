@@ -34,7 +34,7 @@ export default function NewsletterCTA() {
             {[
               {
                 step: '01',
-                title: 'Join Signal Loop',
+                title: 'Get Frankly',
                 desc: 'The main weekly note carries the clearest AI, creative, and performance signal.',
               },
               {
@@ -87,7 +87,7 @@ export default function NewsletterCTA() {
               Start with one clear signal
             </h2>
             <p className="relative mx-auto mb-4 max-w-md text-slate-400">
-              Signal Loop is the main letter from Frank. It covers the systems,
+              Frankly is the main letter from Frank. It covers the systems,
               experiments, and decisions most likely to help you think and ship.
             </p>
             <p className="relative mx-auto mb-8 max-w-sm text-xs text-blue-400/60 italic">
@@ -99,7 +99,7 @@ export default function NewsletterCTA() {
                 className="group flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition-all hover:-translate-y-0.5"
               >
                 <Mail className="h-4 w-4" />
-                Start with Signal Loop
+                Start with Frankly
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <Link

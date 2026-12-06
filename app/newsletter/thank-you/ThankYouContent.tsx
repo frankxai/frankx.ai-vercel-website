@@ -23,7 +23,7 @@ const STREAM_RECOMMENDATIONS: Record<
   }
 > = {
   'creation-chronicles': {
-    streamName: 'Signal Loop',
+    streamName: 'Frankly',
     character: { src: '/images/portraits/frank-presenting-oracle-2025.jpg', name: 'Frank Riemer',
     },
     resources: [
@@ -36,7 +36,7 @@ const STREAM_RECOMMENDATIONS: Record<
     ],
   },
   'ai-architect': {
-    streamName: 'AI Architect Dispatch',
+    streamName: 'Build Log',
     character: { src: '/images/brand/logo-mark-v2.png', name: 'FrankX' },
     resources: [
       { href: '/acos', label: 'ACOS v10.1', desc: '75+ skills, 38 agents', gradient: 'from-indigo-500/10 to-indigo-600/10', border: 'border-indigo-500/30',
@@ -48,7 +48,7 @@ const STREAM_RECOMMENDATIONS: Record<
     ],
   },
   'music-lab': {
-    streamName: 'FrankX Music Letters',
+    streamName: 'Liner Notes',
     character: { src: '/images/brand/logo-mark-v2.png', name: 'FrankX' },
     resources: [
       { href: '/music', label: 'Music Hub', desc: 'Songs made with Suno', gradient: 'from-pink-500/10 to-pink-600/10', border: 'border-pink-500/30',
@@ -60,7 +60,7 @@ const STREAM_RECOMMENDATIONS: Record<
     ],
   },
   arcanea: {
-    streamName: 'Creative Systems Research',
+    streamName: 'Worldbuilding Desk',
     character: { src: '/images/brand/logo-mark-v2.png', name: 'FrankX' },
     resources: [
       { href: '/design-lab', label: 'Design Lab', desc: 'Visual systems and experiments', gradient: 'from-purple-500/10 to-purple-600/10', border: 'border-purple-500/30',
@@ -72,7 +72,7 @@ const STREAM_RECOMMENDATIONS: Record<
     ],
   },
   investor: {
-    streamName: 'Investor Intelligence Brief',
+    streamName: 'The Long View',
     character: { src: '/images/brand/logo-mark-v2.png', name: 'FrankX' },
     resources: [
       { href: '/investor', label: 'Investor Hub', desc: 'AI-powered investment tools', gradient: 'from-amber-500/10 to-amber-600/10', border: 'border-amber-500/30',

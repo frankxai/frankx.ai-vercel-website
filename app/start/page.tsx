@@ -75,7 +75,7 @@ const startingPaths = [
     eyebrow: 'Stay in the loop',
     title: 'Founder Field Notes',
     description:
-      'Join the Signal Loop for founder field notes and explore the wider newsletter hub for specialist editorial lanes.',
+      'Get Frankly, the Friday letter, and explore the wider newsletter hub for specialist editorial lanes.',
     href: '/newsletter',
     action: 'Choose my streams',
     Icon: BookOpen,

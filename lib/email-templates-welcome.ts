@@ -264,7 +264,7 @@ export function welcomeEmail1(data: {
   `
 
   return {
-    subject: 'Welcome to the FrankX Ecosystem',
+    subject: "You're in. Here's what Fridays look like",
     html: welcomeWrapper(content, 'You\'re in. Two resources to start with now, and one coming soon.', data.recipientEmail)
   }
 }
@@ -369,7 +369,7 @@ export function welcomeEmail2(data: {
   `
 
   return {
-    subject: 'Your AI Toolkit for 2026',
+    subject: 'The tools I open before email',
     html: welcomeWrapper(content, 'Five curated resources to accelerate your AI creative journey.')
   }
 }
@@ -466,7 +466,7 @@ export function welcomeEmail3(data: {
   `
 
   return {
-    subject: 'What\'s next for you?',
+    subject: 'What are you building right now?',
     html: welcomeWrapper(content, 'You\'ve explored the tools. Here\'s how to accelerate from here.')
   }
 }
