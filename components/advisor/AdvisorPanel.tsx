@@ -198,6 +198,10 @@ function Message({ message }: { message: UIMessage }) {
 function ToolResult({ part }: { part: ToolPart }) {
   const ready = part.state === 'output-available'
 
+  if (part.state === 'output-error') {
+    return <p className="text-[12px] text-amber-300/80">A site lookup failed, so this answer may be incomplete.</p>
+  }
+
   if (part.type === 'tool-searchSite') {
     const pages = ready ? (part.output as { pages: PageHit[] }).pages : []
     return (
