@@ -124,7 +124,7 @@ export const originalArtworks: OriginalArtwork[] = [
     category: 'Architect',
     tags: ['systems', 'diagrams', 'portrait', 'morning light'],
     prompt:
-      "Character film still, 'The Systems Architect': a woman in her forties in a dark wool coat standing at a huge drafting table covered in hand-drawn system diagrams and translucent layered maps of connected nodes, morning window light, coffee cup, pencil behind her ear, seen in three-quarter profile looking at the work, not the camera. Natural skin texture, fine lines, real hands. 50mm, shallow depth of field, obsidian room with cyan accent light from a monitor. Cinema, not stock. No text.",
+      "Character film still, 'The Systems Architect': a woman in her forties in a dark wool coat standing at a huge drafting table covered in hand-drawn system diagrams and translucent layered maps of connected nodes, morning window light, coffee cup, pencil behind her ear, seen in three-quarter profile with her eyes on the work. Natural skin texture, fine lines, real hands. 50mm, shallow depth of field, obsidian room with cyan accent light from a monitor. No text.",
     model: MODEL,
     featured: true,
     createdAt: CREATED,
