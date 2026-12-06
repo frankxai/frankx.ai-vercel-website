@@ -325,14 +325,14 @@ export default function AboutPage() {
                 height={1402}
                 sizes="(max-width: 680px) 92vw, 42vw"
               />
-              <figcaption>Mini Frank and Echo, from the original Mini Me series</figcaption>
+              <figcaption>Mini Frank and Echo at the piano</figcaption>
             </figure>
             <div>
               <p className={styles.eyebrow}>From the creative studio</p>
               <h2 id="character-title">Same curiosity.<br /> Smaller shoes.</h2>
               <p>
-                Mini Frank is my illustrated counterpart. He gets to make music
-                on enormous piano keys and bring his coding companions on the
+                Mini Frank is my illustrated counterpart. He gets to play piano
+                with Echo and bring his coding companions on the
                 road. The storyboard guide shows how I keep a character
                 recognisable from one scene to the next.
               </p>
