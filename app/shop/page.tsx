@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, ShoppingBag, Sparkles, Gavel, Layers } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ShoppingBag, Sparkles, Gavel, Layers, Terminal } from 'lucide-react'
 import auctions from '@/data/auctions.json'
 import { auctionShopLabel } from '@/lib/auctions'
 
@@ -166,7 +166,7 @@ export default function ShopPage() {
                     <h2 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
                       {section.title}
                     </h2>
-                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all ml-auto" />
+                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 transition-[color,transform] ml-auto" />
                   </div>
                   <p className="text-white/55 text-sm leading-relaxed mb-4">
                     {section.description}
@@ -182,6 +182,31 @@ export default function ShopPage() {
               </Link>
             </motion.div>
           ))}
+        </div>
+
+        {/* Direct Bridge to Flagship Self-Serve Operating Desk */}
+        <div className="mt-10 rounded-2xl border border-emerald-500/30 bg-[#111216]/90 p-6 sm:p-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
+              <Terminal className="w-4 h-4" />
+              <span>Runnable self-serve operating desk · Candidate bundle (checkout staged)</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              Agentic Income Blueprint (v4.1)
+            </h2>
+            <p className="text-sm text-white/65 leading-relaxed">
+              12-file git-ready system with a 19-row verified creator and cloud/GPU partner ledger, FTC/EU claims linter, break-even offer economics CLI, and fail-closed Polar.sh checkout checklist.
+            </p>
+          </div>
+          <a
+            href="https://www.agenticincome.ai/offers/blueprint"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-5 py-3 text-sm font-medium text-emerald-200 hover:bg-emerald-500/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          >
+            Inspect Blueprint offer
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
     </div>
