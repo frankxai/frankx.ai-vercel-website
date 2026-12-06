@@ -317,12 +317,5 @@
     ]
   },
   "license": "UNLICENSED",
-  "author": "Frank Riemer <hello@frankx.ai>",
-  "pnpm": {
-    "overrides": {
-      "cross-spawn": "8.0.0",
-      "minimatch": "11.0.10",
-      "ws": "8.23.1"
-    }
-  }
+  "author": "Frank Riemer <hello@frankx.ai>"
 }
