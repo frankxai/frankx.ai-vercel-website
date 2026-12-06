@@ -82,6 +82,10 @@ export default function InvestorHubPage() {
           <details className={s.retail} id="platforms">
             <summary>Personal investing platform directory</summary>
             <p>The original platform links from this page.</p>
+            <p className={s.small}>
+              Research and education only. Nothing here is financial advice, a recommendation, or a
+              promise of returns. Investing carries risk, including loss of capital.
+            </p>
             <nav aria-label="Personal investing platforms">
               <a href="https://revolut.com">Revolut</a>
               <a href="https://etoro.com">eToro</a>
