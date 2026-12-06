@@ -3,7 +3,7 @@ import path from 'path'
 
 import curationData from '@/data/gallery-curation.json'
 import JsonLd from '@/components/seo/JsonLd'
-import { absoluteUrl, galleryCollections, getGalleryItems } from '@/lib/gallery/catalog'
+import { absoluteUrl, getActiveCollections, getGalleryItems } from '@/lib/gallery/catalog'
 
 import GalleryClient, { type GalleryArtwork } from './GalleryClient'
 
@@ -43,7 +43,7 @@ export default function GalleryPage() {
     name: 'FrankX visual gallery',
     url: absoluteUrl('/gallery'),
     description: 'Every image in the FrankX gallery, each with its own page, prompt and model.',
-    hasPart: Object.values(galleryCollections).map((c) => ({
+    hasPart: getActiveCollections().map((c) => ({
       '@type': 'CollectionPage',
       name: c.title,
       url: absoluteUrl(c.href),

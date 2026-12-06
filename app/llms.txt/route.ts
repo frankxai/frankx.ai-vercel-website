@@ -9,7 +9,7 @@ import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
-import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
+import { getActiveCollections, getCollectionItems } from '@/lib/gallery/catalog'
 
 const SITE_URL = siteConfig.url
 
@@ -61,7 +61,7 @@ export async function GET() {
   // appears under Recent Writing.
   const galleryLinks = [
     `- [Gallery](${SITE_URL}/gallery): Every published image, each with its own page, prompt and model`,
-    ...Object.values(galleryCollections).map(
+    ...getActiveCollections().map(
       (c) => `- [${c.title}](${SITE_URL}${c.href}): ${c.description} ${getCollectionItems(c.id).length} images.`,
     ),
     ...getCollectionItems('instruments').map((i) => `- [${i.title}](${SITE_URL}${i.href}): ${i.description}`),
