@@ -9,6 +9,7 @@ import {
   CATEGORY_LABELS,
   type AskCategory,
 } from '@/data/ask-questions'
+import AdvisorPanel from '@/components/advisor/AdvisorPanel'
 
 const CANONICAL_PATH = '/ask'
 
@@ -62,7 +63,8 @@ export default function AskPage() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(99,102,241,0.18),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(16,185,129,0.14),transparent_40%)]" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent" />
         </div>
-        <div className="relative mx-auto max-w-5xl px-6">
+        <div className="relative mx-auto grid max-w-5xl gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-start">
+          <div>
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5">
               <MessageSquare className="h-3 w-3 text-indigo-300" />
@@ -100,6 +102,8 @@ export default function AskPage() {
               Browse workshops
             </Link>
           </div>
+          </div>
+          <AdvisorPanel />
         </div>
       </section>
 
