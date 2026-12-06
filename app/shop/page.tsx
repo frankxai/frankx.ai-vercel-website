@@ -189,7 +189,7 @@ export default function ShopPage() {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
               <Terminal className="w-4 h-4" />
-              <span>Runnable self-serve operating desk · $67 one-time</span>
+              <span>Runnable self-serve operating desk · Candidate bundle (checkout staged)</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-white">
               Agentic Income Blueprint (v4.1)

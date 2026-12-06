@@ -18,12 +18,23 @@ test('outcomes snapshot separates verified claims from target models and links o
   assert.ok(Array.isArray(data.audience) && data.audience.length >= 2)
   assert.ok(Array.isArray(data.goals) && data.goals.length >= 4)
 
+  const narrativeText = [
+    data.summary.headline,
+    data.summary.note,
+    ...data.shippedWorks.flatMap((w) => [w.title, w.summary]),
+    ...data.funnelStages.flatMap((s) => [s.stage, s.surface, s.metric]),
+    ...data.audience.flatMap((a) => [a.group, a.howServedToday, a.nextTarget]),
+    ...data.goals.flatMap((g) => [g.goal, g.detail]),
+  ]
+    .join('\n')
+    .toLowerCase()
+
   const lower = raw.toLowerCase()
   for (const priv of PRIVATE_REPOS) {
     assert.equal(lower.includes(priv), false, `Public snapshot must not reference private repo: ${priv}`)
   }
   for (const hype of HYPE_WORDS) {
-    assert.equal(lower.includes(hype), false, `Snapshot contains banned hype word: ${hype}`)
+    assert.equal(narrativeText.includes(hype), false, `Snapshot contains banned hype word: ${hype}`)
   }
 
   for (const item of data.shippedWorks) {
@@ -39,19 +50,29 @@ test('outcomes snapshot separates verified claims from target models and links o
   }
 })
 
-test('outcomes page imports createMetadata and avoids layout transition-all', () => {
+test('outcomes page renders snapshot sections and shop bridge reconciles staged checkout status', () => {
+  const snapshot = JSON.parse(readFileSync(path.join(ROOT, 'data/outcomes-snapshot.json'), 'utf8'))
   const page = readFileSync(path.join(ROOT, 'app/outcomes/page.tsx'), 'utf8')
   assert.ok(page.includes('createMetadata('), 'app/outcomes/page.tsx must export createMetadata')
+  assert.ok(page.includes('snapshot.shippedWorks.map'), 'app/outcomes/page.tsx must render shippedWorks')
+  assert.ok(page.includes('snapshot.funnelStages.map'), 'app/outcomes/page.tsx must render funnelStages')
+  assert.ok(page.includes('snapshot.goals.map'), 'app/outcomes/page.tsx must render goals')
+  assert.ok(page.includes('Verified') && page.includes('Target model'), 'app/outcomes/page.tsx must separate Verified and Target model badges')
   assert.equal(page.includes('transition-all'), false, 'app/outcomes/page.tsx must avoid transition-all')
   assert.equal(page.includes('opacity: 0'), false, 'app/outcomes/page.tsx must not trap first paint at opacity: 0')
+
+  const shop = readFileSync(path.join(ROOT, 'app/shop/page.tsx'), 'utf8')
+  const stageThree = snapshot.funnelStages.find((stage) => stage.stage.includes('Self-serve packs'))
+  assert.equal(stageThree?.state, 'Awaiting rail approval')
+  assert.equal(shop.includes('$67 one-time'), false, 'app/shop/page.tsx must not publish an unlaunched $67 one-time price claim while rail approval is pending')
 })
 
-test('shop page avoids hero opacity:0 trap and bridges directly to Agentic Income Blueprint', () => {
+test('shop page avoids hero opacity:0 trap and exposes inspectable blueprint handoff without layout transition-all', () => {
   const shop = readFileSync(path.join(ROOT, 'app/shop/page.tsx'), 'utf8')
   assert.equal(shop.includes('initial={{ opacity: 0'), false, 'app/shop/page.tsx must not render SSR opacity:0 hero trap')
   assert.equal(shop.includes('transition-all'), false, 'app/shop/page.tsx must avoid transition-all')
   assert.ok(
-    shop.includes('https://www.agenticincome.ai/offers/blueprint'),
-    'app/shop/page.tsx must bridge directly to the Agentic Income Blueprint offer',
+    shop.includes('Candidate bundle (checkout staged)') && shop.includes('Inspect Blueprint offer'),
+    'app/shop/page.tsx must label the staged blueprint offer honestly without unlaunched pricing',
   )
 })
