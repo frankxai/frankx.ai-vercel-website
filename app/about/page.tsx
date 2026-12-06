@@ -320,7 +320,7 @@ export default function AboutPage() {
             <figure className={styles.characterArt}>
               <Image
                 src="/images/guides/mini-me/collection-01-01.svg"
-                alt="Mini Frank and Echo making music on oversized piano keys"
+                alt="Mini Frank plays the piano as Echo listens from its rim"
                 width={1122}
                 height={1402}
                 sizes="(max-width: 680px) 92vw, 42vw"
