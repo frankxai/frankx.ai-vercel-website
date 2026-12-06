@@ -4,19 +4,20 @@ import { getAllBlogPosts } from '@/lib/blog'
 import { contentLicense, siteConfig } from '@/lib/seo'
 
 import { instrumentArtworks } from './instruments'
+import { originalArtworks } from './originals'
 
 /**
  * One catalogue for every image the gallery publishes. Each item gets its own
  * indexable page at /gallery/<collection>/<slug>, an ImageObject record, a
  * sitemap entry and an llms.txt line. Sources stay where they were:
- * lib/gallery/instruments.ts and data/blog-heroes.json.
+ * lib/gallery/instruments.ts, lib/gallery/originals.ts and data/blog-heroes.json.
  *
  * Image sizes come from data/gallery-image-dimensions.json. When a new image is
  * added, add its [width, height] there; an item without a size is skipped so a
  * page never ships with a wrong aspect ratio.
  */
 
-export type GalleryCollectionId = 'instruments' | 'heroes'
+export type GalleryCollectionId = 'horizons' | 'builders' | 'instruments' | 'heroes'
 
 export type GalleryCollection = {
   id: GalleryCollectionId
@@ -47,6 +48,20 @@ export type GalleryItem = {
 }
 
 export const galleryCollections: Record<GalleryCollectionId, GalleryCollection> = {
+  horizons: {
+    id: 'horizons',
+    title: 'Horizons',
+    description:
+      'Six places at first light: a lava coast studio, a canal houseboat, a cliff terrace, a stone village workshop, a coast road and a mountain observatory.',
+    href: '/gallery/horizons',
+  },
+  builders: {
+    id: 'builders',
+    title: 'The builders',
+    description:
+      'Six people at work: an architect, a composer, a gamer, a carpenter, a creator and a navigator, each shown with the prompt that made them.',
+    href: '/gallery/builders',
+  },
   instruments: {
     id: 'instruments',
     title: 'Bio-tech instruments',
@@ -67,6 +82,7 @@ const MODEL_LABELS: Record<string, string> = {
   flash: 'Gemini 2.5 Flash Image',
   pro: 'Gemini 3 Pro Image',
   'nano-banana': 'Gemini 3 Pro Image',
+  'gpt-image-2.6': 'GPT Image 2.6',
 }
 
 const STYLE_LABELS: Record<string, string> = {
@@ -147,6 +163,34 @@ export function getGalleryItems(): GalleryItem[] {
     ]
   })
 
+  const originals: GalleryItem[] = originalArtworks.flatMap((art) => {
+    const size = sizes[art.src]
+    if (!size) return []
+    const collection = galleryCollections[art.collection]
+    return [
+      {
+        slug: art.slug,
+        collection: art.collection,
+        href: `${collection.href}/${art.slug}`,
+        src: art.src,
+        width: size[0],
+        height: size[1],
+        title: art.title,
+        alt: art.alt,
+        description: describe(art.prompt, collection.description),
+        prompt: art.prompt,
+        model: MODEL_LABELS[art.model] ?? 'Image model',
+        style: null,
+        category: art.category,
+        tags: art.tags,
+        featured: art.featured,
+        score: null,
+        createdAt: art.createdAt,
+        relatedPost: null,
+      },
+    ]
+  })
+
   const published = new Map(getAllBlogPosts().map((post) => [post.slug, post.title]))
   const fallbackDate = heroData.meta.generatedAt.slice(0, 10)
 
@@ -188,12 +232,18 @@ export function getGalleryItems(): GalleryItem[] {
     ]
   })
 
-  cached = [...instruments, ...heroes]
+  cached = [...originals, ...instruments, ...heroes]
   return cached
 }
 
 export function getCollectionItems(collection: GalleryCollectionId): GalleryItem[] {
   return getGalleryItems().filter((item) => item.collection === collection)
+}
+
+/** Collections that have at least one published image, so an empty one is never linked or indexed. */
+export function getActiveCollections(): GalleryCollection[] {
+  const live = new Set(getGalleryItems().map((item) => item.collection))
+  return Object.values(galleryCollections).filter((c) => live.has(c.id))
 }
 
 export function getGalleryItem(collection: GalleryCollectionId, slug: string): GalleryItem | undefined {

@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 import { researchHubs } from '@/lib/research/hubs'
 import { researchDomains } from '@/lib/research/domains'
 import { siteConfig } from '@/lib/seo'
-import { galleryCollections, getGalleryItems } from '@/lib/gallery/catalog'
+import { getActiveCollections, getGalleryItems } from '@/lib/gallery/catalog'
 import { listPartners } from '@/content/partnerships'
 import { getAllModels, registryLastUpdated } from '@/lib/llm-hub/registry'
 import { getAllAgentEntries } from '@/lib/agent-hub/registry'
@@ -547,7 +547,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       // Gallery collections and one page per image, with the image itself in the
       // sitemap so image search can find it.
-      Object.values(galleryCollections).forEach(collection => {
+      getActiveCollections().forEach(collection => {
         entries.push({ url: `${BASE_URL}${collection.href}`, changeFrequency: 'monthly', priority: 0.7 })
       })
       getGalleryItems().forEach(item => {
