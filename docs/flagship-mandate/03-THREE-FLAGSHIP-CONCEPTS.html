@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrankX Flagship — Three Materially Different Visual Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --shell-bg: #09090b;
+      --shell-card: #121318;
+      --shell-border: rgba(255, 255, 255, 0.12);
+      --shell-text: rgba(255, 255, 255, 0.94);
+      --shell-muted: rgba(255, 255, 255, 0.66);
+      --champagne: #d4b483;
+      --emerald: #10b981;
+      --cyan: #43bfe3;
+      --ivory: #f7f4ee;
+      --graphite: #16181d;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--shell-bg);
+      color: var(--shell-text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 13, 17, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--shell-border);
+      padding: 14px 24px;
+    }
+
+    .control-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--shell-border);
+    }
+
+    .ctrl-btn {
+      border: 0;
+      background: transparent;
+      color: var(--shell-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn.active {
+      background: var(--champagne);
+      color: #0b0b0e;
+    }
+
+    .ctrl-btn--alt.active {
+      background: var(--cyan);
+      color: #061216;
+    }
+
+    .stage-wrap {
+      max-width: 1380px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
+    }
+
+    .concept-brief {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      background: var(--shell-card);
+      border: 1px solid var(--shell-border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .subview-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sub-btn {
+      background: var(--shell-card);
+      color: var(--shell-muted);
+      border: 1px solid var(--shell-border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sub-btn.active {
+      border-color: var(--emerald);
+      color: var(--shell-text);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    /* Viewport Simulator Frame */
+    .viewport-outer {
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+      background: #050507;
+      border: 1px solid var(--shell-border);
+      border-radius: 24px;
+    }
+
+    .viewport-frame {
+      width: 100%;
+      max-width: 1280px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: max-width 0.35s ease;
+    }
+
+    .viewport-frame.is-mobile {
+      max-width: 390px;
+      border-radius: 34px;
+      border: 4px solid #2b2d36;
+    }
+
+    .concept-pane, .subview-pane { display: none; }
+    .concept-pane.active, .subview-pane.active { display: block; }
+
+    /* Shared Inner Helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .viewport-frame.is-mobile .grid-2,
+    .viewport-frame.is-mobile .grid-3 {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* ── CONCEPT A: LIVING INTELLIGENCE ── */
+    .c-a { background: #0a0a0b; color: rgba(255,255,255,0.95); }
+    .c-a-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: rgba(17,17,19,0.78); backdrop-filter: blur(18px);
+    }
+    .c-a-links { display: flex; gap: 20px; font-size: 0.84rem; color: rgba(255,255,255,0.72); }
+    .viewport-frame.is-mobile .c-a-links,
+    .viewport-frame.is-mobile .c-b-links,
+    .viewport-frame.is-mobile .c-c-links { display: none; }
+    .c-a-glass {
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(67,191,227,0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      padding: 22px;
+    }
+    .c-a-ivory {
+      background: #f7f4ee;
+      color: #121214;
+      padding: 34px 28px;
+    }
+
+    /* ── CONCEPT B: THE AMSTERDAM PRESS ── */
+    .c-b { background: #f7f4ee; color: #141416; }
+    .c-b-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid rgba(20,20,22,0.14);
+      background: #f7f4ee;
+    }
+    .c-b-links { display: flex; gap: 22px; font-size: 0.84rem; color: #4c4942; }
+    .c-b-rule { border-top: 1px solid rgba(20,20,22,0.16); padding-top: 18px; }
+    .c-b-dark-inset { background: #101114; color: #f3efe6; padding: 26px; border-radius: 16px; }
+
+    /* ── CONCEPT C: INSTRUMENT ATELIER ── */
+    .c-c { background: #0e0f12; color: #eceef2; }
+    .c-c-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 22px; border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: #14161b; font-family: var(--mono); font-size: 0.78rem;
+    }
+    .c-c-links { display: flex; gap: 18px; color: #9ea5b3; }
+    .c-c-module {
+      background: #15171d;
+      border: 1px solid rgba(226,232,240,0.14);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 0.68rem;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor;
+    }
+
+    .swatch {
+      display: flex; align-items: center; gap: 10px; padding: 10px;
+      border-radius: 10px; border: 1px solid rgba(128,128,128,0.22);
+      margin-bottom: 8px;
+    }
+    .swatch-dot { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+
+    @media (max-width: 960px) {
+      .concept-brief, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="control-bar">
+    <div class="control-inner">
+      <div>
+        <div class="kicker" style="margin:0;">Mandate §4 &amp; §11 · Three Visual Concepts</div>
+        <strong>FrankX Flagship Creative Directions</strong>
+      </div>
+      <div class="pill-group" role="tablist" aria-label="Select visual concept">
+        <button type="button" class="ctrl-btn active" data-concept="a">A · Living Intelligence (Recommended)</button>
+        <button type="button" class="ctrl-btn" data-concept="b">B · The Amsterdam Press</button>
+        <button type="button" class="ctrl-btn" data-concept="c">C · Instrument Atelier</button>
+      </div>
+      <div class="pill-group" role="group" aria-label="Viewport size">
+        <button type="button" class="ctrl-btn ctrl-btn--alt active" data-vp="desktop">Desktop (1280px)</button>
+        <button type="button" class="ctrl-btn ctrl-btn--alt" data-vp="mobile">Mobile (390px)</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="stage-wrap">
+    <!-- Concept Meta Header -->
+    <div id="conceptBrief" class="concept-brief">
+      <div>
+        <div id="briefTag" class="kicker">Concept A · Recommended Direction</div>
+        <h1 id="briefTitle" style="margin:0 0 8px; font-family:var(--serif); font-size:2rem;">Living Intelligence</h1>
+        <p id="briefSummary" style="margin:0; color:var(--shell-muted); font-size:0.92rem;">
+          Combines existing approved Orbital Glass and Liquid Glass surfaces over real studio imagery with a warm archival ivory reading band and restrained champagne accents. Real photography anchors the founder; Mini-Frank and the companion cast work inside essays, diagrams, and Ask FrankX.
+        </p>
+      </div>
+      <div style="font-size:0.84rem; color:var(--shell-muted);">
+        <strong style="color:var(--shell-text); display:block; margin-bottom:6px;">Material &amp; Structural Distinction</strong>
+        <div id="briefDiff">
+          • Palette: Obsidian <code>#0a0a0b</code> + Warm Ivory <code>#F7F4EE</code> + Champagne <code>#D4B483</code> + Tech Emerald/Cyan<br />
+          • Typography: <code>Inter</code> + <code>Playfair Display</code> italic + <code>JetBrains Mono</code><br />
+          • Motion: Orbital satellite ring + smooth editorial scroll reveals<br />
+          • Nav: <code>Explore · Learn · Music · Work · About</code> + <code>Newsletter</code> + <code>Ask FrankX</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="subview-tabs">
+      <button type="button" class="sub-btn active" data-sub="home">1. Homepage Composition</button>
+      <button type="button" class="sub-btn" data-sub="article">2. Article Template</button>
+      <button type="button" class="sub-btn" data-sub="system">3. Typography &amp; Materials</button>
+      <button type="button" class="sub-btn" data-sub="commerce">4. Characters &amp; Commercial Entry</button>
+    </div>
+
+    <div class="viewport-outer">
+      <div id="vpFrame" class="viewport-frame">
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             CONCEPT A: LIVING INTELLIGENCE
+             ══════════════════════════════════════════════════════════════════ -->
+        <div id="concept-a" class="concept-pane active c-a">
+          <nav class="c-a-nav">
+            <strong style="font-size:1rem;">FrankX</strong>
+            <div class="c-a-links">
+              <span>Explore</span><span>Learn</span><span>Music</span><span>Work</span><span>About</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <span class="badge" style="color:rgba(255,255,255,0.85);">Newsletter</span>
+              <span class="badge" style="background:#10b981; color:#04150e; border-color:#10b981;">Ask FrankX</span>
+            </div>
+          </nav>
+
+          <!-- A1: Homepage -->
+          <div class="subview-pane active" data-subview="home">
+            <div style="padding:36px 28px; background:radial-gradient(circle at 20% 20%, rgba(16,185,129,0.14), transparent 50%), #0a0a0b;">
+              <div class="grid-2" style="align-items:center;">
+                <div>
+                  <div class="kicker" style="color:#43bfe3;">Founder · AI Architect · Musician</div>
+                  <h2 style="margin:0 0 14px; font-size:2.4rem; line-height:1.05; letter-spacing:-0.03em;">
+                    Practical AI systems,<br /><span style="font-family:var(--serif); font-style:italic; color:#d4b483;">built with musical discipline.</span>
+                  </h2>
+                  <p style="color:rgba(255,255,255,0.74); font-size:0.94rem;">
+                    Field-tested architectures, six books, original music, and independent research from Amsterdam. Built for founders, engineers, educators, and creative leaders who value durable craft over noise.
+                  </p>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+                    <span class="badge" style="background:#f7f4ee; color:#121214; border-color:#f7f4ee;">Read the Journal</span>
+                    <span class="badge" style="color:#43bfe3;">Inspect Systems</span>
+                  </div>
+                </div>
+                <div class="c-a-glass">
+                  <img src="./assets/canonical/frank-presenting-oracle-2025.jpg" alt="Frank Riemer speaking" style="border-radius:14px; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:12px;" />
+                  <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:rgba(255,255,255,0.74);">
+                    <span>Now playing: Star Show Us (4:26)</span>
+                    <span style="font-family:var(--mono); color:#10b981;">Amsterdam</span>
+                  </div>
+                </div>
+              </div>
+              <div class="c-a-glass" style="margin-top:22px; background-image:linear-gradient(rgba(10,10,11,0.7), rgba(10,10,11,0.85)), url('./assets/canonical/ai-architecture-atelier-v2.webp'); background-size:cover;">
+                <div class="kicker" style="color:#10b981;">Orbital Glass Layer</div>
+                <div class="grid-3">
+                  <div><strong>01 · Frontier Intelligence</strong><p style="margin:4px 0 0; font-size:0.8rem; color:rgba(255,255,255,0.72);">Evaluations, benchmarks &amp; Research Observatory.</p></div>
+                  <div><strong>02 · Built in the Open</strong><p style="margin:4px 0 0; font-size:0.8rem; color:rgba(255,255,255,0.72);">Starlight DAM, Kernel specs &amp; hospitality pilots.</p></div>
+                  <div><strong>03 · The Creative Half</strong><p style="margin:4px 0 0; font-size:0.8rem; color:rgba(255,255,255,0.72);">Vibe OS, Suno catalog &amp; six published books.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="c-a-ivory">
+              <div class="kicker" style="color:#7b5c34;">Warm Ivory Reading Room Band</div>
+              <h3 style="margin:0 0 10px; font-family:var(--serif); font-size:1.7rem;">Selected Essays &amp; Field Guides</h3>
+              <div class="grid-2">
+                <div style="background:#fffdf9; border:1px solid rgba(18,18,20,0.12); border-radius:14px; padding:16px;">
+                  <strong>Personal AI Center of Excellence</strong>
+                  <p style="margin:6px 0 0; font-size:0.84rem; color:#4b473f;">Six governance pillars scaled from enterprise cloud teams to one builder's desk.</p>
+                </div>
+                <div style="background:#fffdf9; border:1px solid rgba(18,18,20,0.12); border-radius:14px; padding:16px;">
+                  <strong>Hospitality Intelligence Pilot</strong>
+                  <p style="margin:6px 0 0; font-size:0.84rem; color:#4b473f;">Pre-service briefings and calm room-to-dining handoffs for independent houses.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A2: Article Template -->
+          <div class="subview-pane" data-subview="article">
+            <div class="c-a-ivory">
+              <div style="max-width:740px; margin:0 auto;">
+                <div class="kicker" style="color:#7b5c34;">Field Guides · Verified 2026-11-30</div>
+                <h2 style="font-family:var(--serif); font-size:2.2rem; margin:0 0 12px; line-height:1.1;">How to Structure a Personal AI Center of Excellence</h2>
+                <p style="color:#4b473f; font-size:0.95rem;">By Frank Riemer · 9 min read · Audio narration available</p>
+                <img src="./assets/recovered/frankx-meaningful-creation-studio-concept.png" alt="Mini-Frank studio illustration" style="border-radius:14px; margin:16px 0;" />
+                <p style="font-size:1rem; line-height:1.7; color:#202024;">
+                  Most solo builders collect subscriptions faster than they build judgment. An enterprise team solves this with six clear questions before buying another license: Strategy, Governance, Talent, Technology, Data, and Ethics.
+                </p>
+                <div style="background:#efeae0; border-left:3px solid #8c5a2b; padding:14px 18px; border-radius:0 12px 12px 0; font-size:0.86rem;">
+                  <strong>Transparent Tool Note:</strong> Links to ElevenLabs (/go/elevenlabs) are PartnerStack affiliate links disclosed before the first recommendation. Reasoning subscriptions (Claude / ChatGPT) carry zero referral fee.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A3: Typography & Materials -->
+          <div class="subview-pane" data-subview="system">
+            <div style="padding:28px;">
+              <div class="grid-2">
+                <div class="c-a-glass">
+                  <div class="kicker" style="color:#43bfe3;">Typography Scale</div>
+                  <p style="font-family:var(--serif); font-style:italic; font-size:1.9rem; margin:8px 0;">Playfair Display Italic</p>
+                  <p style="font-weight:700; font-size:1.3rem; margin:6px 0;">Inter Tight Geometric UI</p>
+                  <p style="font-family:var(--mono); font-size:0.82rem; color:#10b981;">JetBrains Mono · SHA-256 Telemetry</p>
+                </div>
+                <div class="c-a-glass">
+                  <div class="kicker" style="color:#d4b483;">Material Palette</div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#0a0a0b;"></div><div><strong>Obsidian Void</strong> <code>#0A0A0B</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#f7f4ee;"></div><div><strong>Archival Ivory</strong> <code>#F7F4EE</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#d4b483;"></div><div><strong>Restrained Champagne</strong> <code>#D4B483</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#10b981;"></div><div><strong>Tech Emerald</strong> <code>#10B981</code></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A4: Characters & Commercial Entry -->
+          <div class="subview-pane" data-subview="commerce">
+            <div style="padding:28px;">
+              <div class="grid-2">
+                <div class="c-a-glass">
+                  <div class="kicker" style="color:#43bfe3;">Functional Character Usage</div>
+                  <img src="./assets/recovered/mini-frank-canonical-likeness.png" alt="Mini-Frank turnaround" style="border-radius:12px; margin-bottom:10px;" />
+                  <p style="font-size:0.86rem; color:rgba(255,255,255,0.75); margin:0;">
+                    Real photography owns the front door. Mini-Frank and the companion bots appear inside editorial illustrations, hybrid code diagrams, and the AI-labeled <strong>Ask FrankX</strong> drawer.
+                  </p>
+                </div>
+                <div class="c-a-glass">
+                  <div class="kicker" style="color:#d4b483;">Honest Commercial Path</div>
+                  <ul style="padding-left:18px; margin:8px 0 0; font-size:0.88rem; color:rgba(255,255,255,0.8); display:grid; gap:10px;">
+                    <li><strong>Free Tier:</strong> <em>Vibe OS</em> guide (score 95), <em>Soulbook</em> PDF, 6 online books, weekly newsletter.</li>
+                    <li><strong>Affiliate Stack:</strong> Verified <code>/go/elevenlabs</code>, <code>/go/wispr</code>, Railway, Perplexity with upfront disclosure.</li>
+                    <li><strong>Fulfilled Kits:</strong> Polar/Stripe checkout opens per SKU only after <code>test:paid-delivery</code> passes.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             CONCEPT B: THE AMSTERDAM PRESS
+             ══════════════════════════════════════════════════════════════════ -->
+        <div id="concept-b" class="concept-pane c-b">
+          <nav class="c-b-nav">
+            <strong style="font-family:var(--serif); font-size:1.35rem;">FrankX</strong>
+            <div class="c-b-links">
+              <span>Explore</span><span>Learn</span><span>Music</span><span>Work</span><span>About</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <span class="badge" style="color:#141416;">Newsletter</span>
+              <span class="badge" style="background:#141416; color:#f7f4ee; border-color:#141416;">Ask FrankX</span>
+            </div>
+          </nav>
+
+          <div class="subview-pane active" data-subview="home">
+            <div style="padding:36px 28px;">
+              <div style="font-family:var(--mono); font-size:0.72rem; letter-spacing:0.16em; color:#6b5232; margin-bottom:10px;">
+                ISSUE NO. 14 · AMSTERDAM · FOUNDER · AI ARCHITECT · MUSICIAN
+              </div>
+              <h2 style="font-family:var(--serif); font-size:2.8rem; line-height:1.04; margin:0 0 18px; max-width:780px;">
+                Independent systems, field notes, and music for people building enduring work.
+              </h2>
+              <div class="grid-2 c-b-rule" style="align-items:start;">
+                <div>
+                  <p style="font-size:1rem; color:#3d3a33; margin-top:0;">
+                    A Swiss-grid publication architecture where reading comes first. Essays sit in a broad archival column with margin citations, numbered footnotes, and calm visual restraint—while music and listening rooms step into a focused dark inset below.
+                  </p>
+                  <div class="c-b-dark-inset" style="margin-top:16px;">
+                    <div style="font-family:var(--mono); font-size:0.7rem; color:#d4b483;">SONIC INSET · MUSIC &amp; BOOKS</div>
+                    <div class="grid-2" style="margin-top:10px; align-items:center;">
+                      <img src="./assets/canonical/star-show-us.jpg" alt="Star Show Us" style="border-radius:10px;" />
+                      <div>
+                        <strong style="font-family:var(--serif); font-size:1.2rem;">Star Show Us</strong>
+                        <p style="font-size:0.8rem; color:#bbb3a6; margin:4px 0 0;">Latin progressive house · violin · jazz · 4:26</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <img src="./assets/canonical/golden-age-cover.png" alt="Golden Age book" style="border-radius:12px; width:72%; margin:0 auto 12px; box-shadow:0 18px 40px rgba(0,0,0,0.14);" />
+                  <div style="text-align:center; font-family:var(--mono); font-size:0.74rem; color:#5a554c;">
+                    Monograph Shelf · 6 Published Books · 49 Chapters
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="article">
+            <div style="padding:32px 28px; display:grid; grid-template-columns:220px 1fr; gap:28px;">
+              <aside style="font-size:0.8rem; color:#5a554c; border-right:1px solid rgba(20,20,22,0.12); padding-right:16px;">
+                <strong>Margin Notes</strong>
+                <p>01 · Six CoE pillars tested against independent builder budgets.</p>
+                <p>02 · Audio briefing generated with human script approval.</p>
+              </aside>
+              <article>
+                <h2 style="font-family:var(--serif); font-size:2.1rem; margin:0 0 12px;">The Golden Age Manuscript &amp; Reader Notes</h2>
+                <img src="./assets/recovered/frankx-archive-04.png" alt="Mini-Frank bridge across books" style="border-radius:10px; max-height:280px; object-fit:cover; width:100%; margin-bottom:14px;" />
+                <p style="color:#2d2b26;">Broad margins, serif hierarchy, and print-style spot illustrations elevate long-form thinking into a collectible quarterly journal.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="system">
+            <div style="padding:28px;">
+              <div class="grid-2">
+                <div>
+                  <h3 style="font-family:var(--serif); font-size:1.7rem;">Print-First Hierarchy</h3>
+                  <p>Serif leads every headline (<code>Playfair Display</code>); <code>Inter</code> handles dense reference tables; <code>JetBrains Mono</code> carries index numbers and margin notes.</p>
+                </div>
+                <div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#f7f4ee; border-color:#ccc;"></div><div><strong>Paper Ivory</strong> <code>#F7F4EE</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#141416;"></div><div><strong>Charcoal Ink</strong> <code>#141416</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#7b5c34;"></div><div><strong>Sepia Bronze</strong> <code>#7B5C34</code></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="commerce">
+            <div style="padding:28px;">
+              <h3 style="font-family:var(--serif); font-size:1.7rem; margin:0 0 10px;">Print-Inspired Subscriptions &amp; Editions</h3>
+              <p style="color:#4c4942;">Positions <em>Creation Chronicles</em>, book editions, and educator kits like a Stripe Press catalog: clear table of contents, real sample chapters, and transparent fulfillment dates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             CONCEPT C: INSTRUMENT ATELIER
+             ══════════════════════════════════════════════════════════════════ -->
+        <div id="concept-c" class="concept-pane c-c">
+          <nav class="c-c-nav">
+            <span style="color:#fff; font-weight:700;">FRANKX // OS-01</span>
+            <div class="c-c-links">
+              <span>Explore</span><span>Learn</span><span>Music</span><span>Work</span><span>About</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <span class="badge" style="color:#9ea5b3;">Newsletter</span>
+              <span class="badge" style="color:#10b981;">Ask FrankX</span>
+            </div>
+          </nav>
+
+          <div class="subview-pane active" data-subview="home">
+            <div style="padding:28px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+                <div>
+                  <div class="kicker" style="color:#9ea5b3;">TACTILE SPATIAL WORKBENCH · TE / LINEAR INSPIRED</div>
+                  <h2 style="margin:0; font-size:2.1rem; letter-spacing:-0.02em;">Tools, Books, Music &amp; Field Guides — Indexed Like Hardware.</h2>
+                </div>
+                <span class="badge" style="color:#d4b483;">Press ⌘K to route anywhere</span>
+              </div>
+              <div class="grid-3">
+                <div class="c-c-module">
+                  <div class="kicker" style="color:#10b981;">01 · SYSTEMS RACK</div>
+                  <img src="./assets/canonical/ai-architecture-atelier-v2.webp" alt="Architecture studio" style="border-radius:8px; aspect-ratio:16/10; object-fit:cover; margin-bottom:10px;" />
+                  <strong>Starlight Kernel &amp; DAM</strong>
+                  <p style="font-size:0.8rem; color:#9ea5b3; margin:4px 0 0;">Inspectable patterns, R2 provenance &amp; university kits.</p>
+                </div>
+                <div class="c-c-module">
+                  <div class="kicker" style="color:#43bfe3;">02 · AUDIO DECK</div>
+                  <img src="./assets/canonical/music-lab-studio-v2.webp" alt="Music lab" style="border-radius:8px; aspect-ratio:16/10; object-fit:cover; margin-bottom:10px;" />
+                  <strong>845-Track Suno Lab</strong>
+                  <p style="font-size:0.8rem; color:#9ea5b3; margin:4px 0 0;">Vibe OS protocols, BPM telemetry &amp; licensing rights.</p>
+                </div>
+                <div class="c-c-module">
+                  <div class="kicker" style="color:#d4b483;">03 · COMPANION RACK</div>
+                  <img src="./assets/recovered/mini-frank-core-cast.png" alt="Core cast bots" style="border-radius:8px; aspect-ratio:16/10; object-fit:cover; margin-bottom:10px;" />
+                  <strong>3 Hardware Companions</strong>
+                  <p style="font-size:0.8rem; color:#9ea5b3; margin:4px 0 0;">Ceramic (Visual), Copper (Research), Lobster (Automation).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="article">
+            <div style="padding:28px;">
+              <div class="c-c-module">
+                <div class="kicker" style="color:#10b981;">SPECIFICATION &amp; FIELD GUIDE TEMPLATE</div>
+                <h3 style="margin:0 0 8px;">Dual-Column Technical Essay + Live Parameter Sidebar</h3>
+                <p style="color:#9ea5b3; font-size:0.88rem;">Pairs crisp syntax-highlighted code, cost tables, and hardware-style status badges (<code>Verified · 2026-11-30</code>) with zero fluff.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="system">
+            <div style="padding:28px;">
+              <div class="grid-2">
+                <div class="c-c-module">
+                  <div class="kicker" style="color:#9ea5b3;">Anodized Surface Tokens</div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#0e0f12;"></div><div><strong>Graphite Chassis</strong> <code>#0E0F12</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#eceef2;"></div><div><strong>Platinum Dial</strong> <code>#ECEEF2</code></div></div>
+                  <div class="swatch"><div class="swatch-dot" style="background:#d94e3b;"></div><div><strong>Claw Vermilion LED</strong> <code>#D94E3B</code></div></div>
+                </div>
+                <div class="c-c-module">
+                  <div class="kicker" style="color:#9ea5b3;">Interaction Model</div>
+                  <p style="font-size:0.86rem; color:#9ea5b3;">Keyboard-first navigation (<code>⌘K</code>), instant facet filters across 312 articles &amp; 40 tools, zero decorative scroll hijacking.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subview-pane" data-subview="commerce">
+            <div style="padding:28px;">
+              <div class="c-c-module">
+                <div class="kicker" style="color:#d4b483;">Tactile Product &amp; Tool Matrix</div>
+                <p style="color:#9ea5b3; font-size:0.88rem;">Every kit and affiliate tool renders like a hardware spec sheet: verified price, SHA-256 deliverables, Polar checkout status, and direct non-affiliate comparisons.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var briefs = {
+        a: {
+          tag: 'Concept A · Recommended Direction',
+          title: 'Living Intelligence',
+          summary: 'Combines existing approved Orbital Glass and Liquid Glass surfaces over real studio imagery with a warm archival ivory reading band and restrained champagne accents. Real photography anchors the founder; Mini-Frank and the companion cast work inside essays, diagrams, and Ask FrankX.',
+          diff: '• Palette: Obsidian #0a0a0b + Warm Ivory #F7F4EE + Champagne #D4B483 + Tech Emerald/Cyan<br />• Typography: Inter + Playfair Display italic + JetBrains Mono<br />• Motion: Orbital satellite ring + smooth editorial scroll reveals<br />• Nav: Explore · Learn · Music · Work · About + Newsletter + Ask FrankX'
+        },
+        b: {
+          tag: 'Concept B · Editorial Monograph-First',
+          title: 'The Amsterdam Press',
+          summary: 'Warm archival ivory Swiss editorial grid led by serif typography, numbered margin annotations, and collectible book presentation—using a dark studio inset strictly for music and audio listening.',
+          diff: '• Palette: Archival Ivory #F7F4EE + Charcoal Ink #141416 + Sepia Bronze #7B5C34<br />• Typography: Playfair Display dominant headlines + margin note grid<br />• Motion: Restrained editorial page cadence; minimal glass overlays<br />• Nav: Explore · Learn · Music · Work · About + Newsletter + Ask FrankX'
+        },
+        c: {
+          tag: 'Concept C · Tactile Spatial Workbench',
+          title: 'Instrument Atelier',
+          summary: 'Anodized graphite and platinum hardware bezels inspired by Teenage Engineering and Linear—turning essays, 6 books, 845 tracks, and 40 tools into an instant keyboard-navigable workbench.',
+          diff: '• Palette: Graphite #0E0F12 + Platinum #ECEEF2 + Vermilion/Emerald telemetry<br />• Typography: Inter tight + JetBrains Mono headers and counters<br />• Motion: Crisp hardware detents, live filter racks, ⌘K command bar<br />• Nav: Explore · Learn · Music · Work · About + Newsletter + Ask FrankX'
+        }
+      };
+
+      var activeConcept = 'a';
+      var activeSub = 'home';
+
+      function syncConcept() {
+        document.querySelectorAll('.concept-pane').forEach(function (el) {
+          el.classList.toggle('active', el.id === 'concept-' + activeConcept);
+        });
+        var b = briefs[activeConcept];
+        document.getElementById('briefTag').textContent = b.tag;
+        document.getElementById('briefTitle').textContent = b.title;
+        document.getElementById('briefSummary').textContent = b.summary;
+        document.getElementById('briefDiff').innerHTML = b.diff;
+        syncSubview();
+      }
+
+      function syncSubview() {
+        var pane = document.getElementById('concept-' + activeConcept);
+        if (!pane) return;
+        pane.querySelectorAll('.subview-pane').forEach(function (sv) {
+          sv.classList.toggle('active', sv.getAttribute('data-subview') === activeSub);
+        });
+      }
+
+      document.querySelectorAll('[data-concept]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-concept]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeConcept = btn.getAttribute('data-concept');
+          syncConcept();
+        });
+      });
+
+      document.querySelectorAll('[data-sub]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-sub]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeSub = btn.getAttribute('data-sub');
+          syncSubview();
+        });
+      });
+
+      var vpFrame = document.getElementById('vpFrame');
+      document.querySelectorAll('[data-vp]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-vp]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          vpFrame.classList.toggle('is-mobile', btn.getAttribute('data-vp') === 'mobile');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
