@@ -1,14 +1,12 @@
 ---
-title: "Who can spend the next euro?"
-description: "An agent can price a job and prepare a purchase. A receipt from a human-authorized transaction is what lets a studio account for it."
+title: "Both agents checked the balance"
+description: "Two render jobs cost €8 apiece. The studio has €10. The interesting part happens between checking the balance and spending it."
 date: "2026-12-06"
 author: "FrankX"
 category: "AI Architecture"
 tags: ["agent payments", "spending controls", "studio operations"]
 image: "/images/blog/systems-you-can-own/ledger.webp"
-imageAlt: "A hand holds a brass key above a mechanical ledger and paper roll beside an Amsterdam canal window."
-readingGoal: "Draw the line between a machine that prepares a purchase and a person who authorizes it."
-tldr: "Start with a read-only ledger and purchase proposals. Bind human approval to the quoted terms, reserve budget atomically, reconcile settlement against the provider and keep household money outside studio spending authority."
+imageAlt: "A hand holds a brass key over a mechanical ledger beside an Amsterdam canal window."
 series:
   slug: "systems-you-can-own"
   title: "Systems you can own"
@@ -16,29 +14,13 @@ series:
   total: 3
 ---
 
-The cover is ready. An image service quotes €8 for the final render. At nearly the same moment, another job asks for €8 from the same €10 production allowance. Both jobs can read the balance. Both can do the arithmetic. Only one reservation fits.
+Suppose the studio has €10 left for illustration. One agent brings back an €8 quote for the cover going to press today. Another finds an €8 render for next week’s proof. Each has checked the balance. Each can tell the editor, quite accurately, that its job fits.
 
-This is where I would draw the line for a small studio. Let the machine gather quotes, estimate margin and prepare the purchase. Let the person responsible for the money see the vendor, amount, currency, deliverable and expiry together. A change to those terms requires a fresh decision.
+I’d show the editor both quotes. When they choose today’s cover, I’d make approval and reservation one transaction. The interface can confirm the purchase allowance only after that transaction succeeds. A second balance check a moment before checkout leaves the same gap as the first one. The decision has to hold when the ledger changes.
 
-## Read the nouns on the invoice
+## What the second request sees
 
-“Wallet” is a poor specification. A ledger records what the studio believes it owes. A card issuer can authorize a charge. An onchain smart account controls assets according to its configured rules. An agent searching a catalogue needs access to none of those balances to bring back a quote.
-
-| System | What its native language means | Where it fits |
-| --- | --- | --- |
-| Stripe Issuing | Spending controls restrict card usage by conditions such as category, geography or amount. Aggregation can lag. | A card programme with issuer-side controls and an internal reservation ledger |
-| Safe Smart Account | The owner threshold specifies how many owners must confirm a standard transaction. Enabled modules have their own execution paths. | Teams that already need onchain custody and can govern owners and modules |
-| FrankX Agent Payments Guard | Its reference tools verify a signed mandate, check caps, record a decision and request human approval. | A local exercise for reviewing what authority reaches an agent |
-
-Stripe documents exceptions and timing limits for spending controls. A card programme is also a separate product and eligibility decision. Safe documents both its owner threshold and the ability of enabled modules to execute transactions. Treat the module set as part of the custody design. The FrankX guard is an unaudited, verification-only TypeScript reference. We ran its 20 reference tests for this essay. All passed, including the test that forces an audit write to fail and checks that the mandate remains unused. The test suite runs locally with test credentials. [Stripe Issuing spending controls](https://docs.stripe.com/issuing/controls/spending-controls) · [Safe smart account concepts](https://docs.safe.global/advanced/smart-account-concepts) · [FrankX reference implementation at the reviewed revision](https://github.com/frankxai/frankx.ai-vercel-website/tree/9865c4ae659d19591208146a82b12bf4d77da829/templates/agent-payments-guard)
-
-For this publishing desk, I would start with ordinary invoicing or the studio’s existing checkout. There is no onchain requirement in buying one render. A funded machine wallet would add custody, recovery and reconciliation work before it solved a problem the editor had.
-
-## What happens to the two requests
-
-Express the figures in cents. The allowance contains 1,000. A human approves the first proposal for 800 against a particular vendor and quote. A transaction on the budget record reserves 800 only while at least 800 remains available. The second reservation then finds 200. It stays pending. Storing both approvals first and summing them at the end would allow a 600-cent overrun.
-
-Here is the arithmetic in a disposable SQLite session. Each update checks the available amount at the point it changes the balance.
+You can try this with SQLite and a disposable table. The last line of each pair reports how many rows the update changed and how many cents remain.
 
 ```sql
 create temp table budget (
@@ -55,16 +37,24 @@ where available_cents >= 800;
 select changes(), available_cents from budget;
 ```
 
-The two results are `(1, 200)` and `(0, 200)`. The first column counts rows changed. This small example tests the balance condition only. A studio ledger also needs a unique proposal ID, a reservation record in the same transaction and a record of release or settlement.
+The first result is `(1, 200)`. One row changed and 200 cents remain. The second is `(0, 200)`. Next week’s proof can wait. Both updates asked the database to test the allowance as it wrote the new balance.
 
-A reservation is still an internal promise. After a human authorizes payment through the chosen rail, match the external receipt to the proposal. Keep an ambiguous settlement pending until the provider resolves it. A timeout is an especially poor reason to release the reservation and try another payment. For a provider that supports idempotency keys, reuse the same key within its documented retention window. Stripe documents key pruning after at least 24 hours and separately documents duplicate webhook delivery. Keep the business operation ID for the full reconciliation period. [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [Stripe webhook delivery](https://docs.stripe.com/webhooks)
+Run those statements in order and you’ve tested the arithmetic on one row. In a working studio, the person closing the books also needs to know *whose* €8 is on hold. Give the approved quote a unique purchase ID. Write the reservation against that ID and lower the available balance in the same transaction. A repeated request for that purchase returns the existing reservation. We tried the race with two SQLite connections to a fresh file. Across 20 trials, only one €8 request reserved funds each time. Replaying the winner left €2 available. Reusing its ID at a different price raised an error. Either job can win this race. If the deadline decides which cover should get the money, the editor needs to choose before either job reaches the ledger. [Run the two-worker example](https://github.com/frankxai/frankx.ai-vercel-website/blob/main/examples/studio-budget-race.py)
 
-## Let the owner close the books
+## What goes in the studio agent’s tool menu
 
-A weekly studio view needs the approved amount, reserved amount, settled amount, refunds and accepted output. One €8 render that ships and four €8 attempts that produce one usable cover have different economics. Show both the cost per accepted cover and the time a person spent rescuing it. That is enough to compare vendors or discuss terms with a prospective production partner. A vendor named in a comparison has made no commitment to the studio.
+The agent that scouts render services needs permission to submit a quote for review. I’d stop its write access there. Its proposal names the vendor, quote revision, cover, price, currency and expiry. The editor approves that exact proposal. If the €8 quote now buys a watermarked proof, the work on order has changed even though the price still fits. Send it back to the editor.
 
-At home, the same habit has a simpler expression. A household member can use a shared list to propose a purchase without giving a business agent access to a family account. Keep the two budgets, credentials and exports separate. Someone taking a day off should be able to name who can approve the next expense and find the last receipt.
+You can see the distinction in the FrankX Agent Payments Guard. One tool checks a signed mandate, including its amount, currency and expiry. A separate tool checks limits from the operator’s policy file and can return `within-cap`. The guard’s signed record has no field for the vendor or the cover. A positive cap check alone says too little to send an order. I would keep the settlement credential in the studio’s existing checkout, under the person responsible for the purchase.
 
-Try the two-request exercise with paper or a test ledger. Interrupt the first job after approval. Ask a second person to account for all 1,000 cents. When they can show 800 reserved, 200 available and the exact decision needed to settle or release the reservation, you have specified the system well enough to build it.
+The guard is an unaudited TypeScript reference. Its separate 20-test suite passed. In one test, an audit write fails. The guard returns an error and leaves the mandate unused. That is a useful failure to inspect when deciding what an agent’s tools should promise. [Read the guard and its tests at the reviewed revision](https://github.com/frankxai/frankx.ai-vercel-website/tree/9865c4ae659d19591208146a82b12bf4d77da829/templates/agent-payments-guard)
 
-[Read the first essay, The problem on your own desk](/blog/the-problem-on-your-own-desk)
+## The missing receipt
+
+Suppose checkout times out. Did the studio buy the cover? Until the provider answers, keep the €8 reserved. For a retry through Stripe’s v1 API, keep the original key and parameters within its retention window. Stripe can prune a key after at least 24 hours. Its webhooks can also deliver an event twice. Keep the studio’s purchase ID through reconciliation so a lost response or repeated notification can be matched to the same order. [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) · [Stripe webhook delivery](https://docs.stripe.com/webhooks)
+
+The same question comes up when a studio replaces its company card with a wallet. With Stripe Issuing, spend totals can take up to 30 seconds to reflect a charge. With a Safe smart account, the owners set a signature threshold for standard transactions, and enabled modules have a separate execution path. For this €8 render, I’d use the checkout the studio already reconciles. [Stripe Issuing controls](https://docs.stripe.com/issuing/controls/spending-controls) · [Safe smart account concepts](https://docs.safe.global/advanced/smart-account-concepts)
+
+The editor taking over tomorrow should be able to open today’s cover, find the €8 reservation and see whether the charge settled. If the vendor confirms the order was cancelled without a charge, the studio can release the €8 and buy next week’s proof. If today’s cover was paid for, the editor knows exactly where the money went.
+
+[Return to the series opening](/blog/the-problem-on-your-own-desk)

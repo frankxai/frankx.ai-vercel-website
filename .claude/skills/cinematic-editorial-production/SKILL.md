@@ -57,6 +57,16 @@ Every price, deadline, eligibility rule, renewal cost, credit amount and model n
 
 Open with a specific human thought, not a keyword. Every section carries an observation, demonstration, finding or decision. Run `anthropic-skills:humanizer` as a substantive pass, then `node scripts/audit-ai-slop.mjs --strict` and `bash scripts/voice-audit.sh <file>`. Title ≤ 60 chars, description ≤ 155. Disclosure adjacent to the first affiliate link.
 
+### Editing a technical essay for FrankX
+
+The commissioning editor chooses one question a reader can answer after reading. Ask the writer for a headline and a deck that adds a fact the headline leaves open. Read both against the first paragraph in the actual article template. When the deck already does the work, leave the optional TL;DR and Reading Goal fields empty.
+
+Give a technical reviewer the exact claim and the material needed to check it. For a file comparison, inspect the source bytes and reproduce the change. For a payment example, test duplicate requests and competing workers separately. A proposed design takes the conditional tense until someone can show the result. A recommendation may take first person when the author is making a judgment.
+
+The copy editor reads all the headlines, openings and endings together. Repeated scaffolding is easiest to hear across a series. Cut the second introduction. Replace a general warning with the failure the reader can recognise. Check the deck, captions, navigation text, search entry and portable edition when a headline changes. Existing article URLs stay stable.
+
+Run the independent editorial pass on the finished draft. Record unresolved claims, the checked revision and the passages changed in response. A clean vocabulary audit covers only the patterns it knows.
+
 ## Phase 5: independent review (author never approves own work)
 
 Separate reviewers, each returning pass/fail with file:line findings:

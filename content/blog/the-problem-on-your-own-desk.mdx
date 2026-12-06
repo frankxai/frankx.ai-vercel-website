@@ -1,14 +1,12 @@
 ---
-title: "The problem on your own desk"
-description: "Before building an AI product, give another person the job you keep doing by hand. A publishing desk makes a good first test."
+title: "Can the newsletter use that cover?"
+description: "The studio already has the picture. The harder thing to find is the person who cleared it for Sunday’s newsletter."
 date: "2026-12-06"
 author: "FrankX"
 category: "Creator Systems"
 tags: ["product design", "digital asset management", "AI architecture"]
 image: "/images/blog/systems-you-can-own/desk.webp"
 imageAlt: "An artist compares contact sheets on an illuminated desk overlooking an Amsterdam canal at dusk."
-readingGoal: "Decide which part of your own workflow deserves to become a product."
-tldr: "Pick one recurring handoff. Give someone the inputs and watch where they need you. Build for that decision, then measure whether another person can complete the job and wants to do it again."
 series:
   slug: "systems-you-can-own"
   title: "Systems you can own"
@@ -16,30 +14,28 @@ series:
   total: 3
 ---
 
-Imagine handing these three essays to a second editor. The writing is in order. There are three illustrations on the desk. The editor picks up the picture of a brass key. Which story gets it? Can the newsletter use the same crop? Who decides when a studio illustration is ready to leave the building?
+On the cover of the third essay, a hand holds a brass key over a mechanical ledger. The file is called `ledger.webp`. Suppose the Sunday newsletter wants to use it. I can send the editor the picture in seconds. What should I send along to show we have permission?
 
-That is the part of an AI product I would build first. Making another image is easy. Handing the right one to somebody who can publish it while you are away is a much better test of the software.
+That’s the job I’d give GenCreator first. An editor should be able to pick up a collection halfway through a commission and answer an ordinary email without calling the person who made the pictures. The three illustrations for this series are enough to try it. [The three published covers](https://github.com/frankxai/frankx.ai-vercel-website/tree/7a456dd304d7938a1c00df28fdc41072210ee617/public/images/blog/systems-you-can-own)
 
-## Where Basecamp found its first customer
+## A customer on the other side of the desk
 
-Before Basecamp became a software business, 37signals was a design firm trying to keep clients informed. A manually maintained project site did the job until updating it became work people postponed. The team built software to take over that work. Clients who had experienced the result wanted it for projects of their own. They already knew what to ask for because they had been on the other side of the handoff. [37signals on selling its by-products](https://37signals.com/podcast/sell-your-by-products-season-2/) · [Getting Real, chapter 5](https://basecamp.com/gettingreal/getting-real.pdf)
+When 37signals was a design firm, it kept clients up to date on project sites the team edited by hand. As the firm got busier, those updates slipped. The team built the software that became Basecamp to make the arrangement work. Then clients who had used it on a 37signals project wanted it for projects of their own. [37signals on how Basecamp started](https://37signals.com/podcast/sell-your-by-products-season-2/) · [Getting Real, chapter 5](https://basecamp.com/gettingreal/getting-real.pdf)
 
-A founder has one unusual advantage here. You can see the awkward work people leave out of product interviews. You also know where every file lives, what “final” means and whose permission matters. That familiarity can conceal the very problem a customer would pay you to solve.
+The first customers had sat on the other side of the desk. By the time they asked for Basecamp, they had a project of their own in mind. A founder who knows every file in the studio has a harder time judging how well the filing system works.
 
-## What belongs in the first screen
+## What the assistant can answer
 
-For a GenCreator publishing desk, I would open on the image under review. Give the editor the master, the proposed crop, the destination and the last human decision. Put a single question beside them. May this exact version appear in this publication?
+I’d borrow two things for the publishing desk. Eagle lets a designer search by colour, file type or tag. It suits the way someone remembers a picture long after they’ve forgotten its name. Immich gets at another part of the job. You can give a relative access to an album or send a password-protected link that expires. I might let a relative see a photograph through that link. A magazine asking to print it would need to ask again. The same distinction belongs on the studio desk. [Eagle’s asset library](https://en.eagle.cool/) · [Immich’s sharing controls](https://docs.immich.app/features/sharing/)
 
-Eagle makes a good reference for the work that comes before that question. Its folders, tags, previews and filters help a designer retrieve something they remember visually. Someone looking for a warm image of a machine can use those qualities to narrow a collection. Permission to use a particular crop on a book cover is a separate fact. An AI-generated tag has no standing to confer it. [Eagle’s asset library](https://en.eagle.cool/)
+A first GenCreator skill could take a description of the picture and the intended placement. Let the model suggest likely images. Once the editor picks one, ordinary code can look up the exact crop and check the recorded decision for that use. Give the skill read access to the collection and its decisions. The editor keeps the publish button.
 
-A family archive exposes the distinction quickly. Someone can be delighted to share an album with a relative and still want to keep the photographs out of a public portfolio. Immich gives album collaborators viewer or editor permissions and supports expiring, password-protected public links. For a family workflow I would borrow its explicit choice of audience. For a commercial workflow I would also record the licence, permitted use and who checked it. [Immich sharing documentation](https://docs.immich.app/features/sharing/)
+Suppose the only approval on file covers the web essay. For a request about the essay, the answer can include the file, the credit line and a link to that approval. For the Sunday newsletter, it should name the missing decision and the person who can make it. A busy editor can act on either answer. A confidence score would leave them guessing where it came from.
 
-## A trial worth running
+## Give the second issue to someone else
 
-Use three images from one real commission. Make two records look almost alike. Approve one crop for the article and leave the other for internal review. Hand the collection to an editor who was absent for the commission. Ask for the approved article cover, its credit and a link to the original. Watch which question brings them back to you.
+I’d run the first trial with one editor who missed the commission. Give them two nearly identical crops. Record approval for one on the blog. Ask them to prepare that cover, then change the request to the newsletter. Keep the time they spent looking and each question they had to send back. A fast answer that releases the wrong crop fails the trial.
 
-Record elapsed time, interventions and any incorrect release. Then let the editor run the next commission from their own files. A repeat session they initiate tells you more about demand than compliments on the first demonstration. An editor who returns with a colleague has shown you a plausible distribution partner. Offer that studio a pilot around the time it takes to hand over one issue, and agree in advance who owns its files and how it can export them.
+The commercial test comes with the second issue. Let the editor bring their own files, choose a colleague to receive them and run the handoff without the founder. I’d offer a paid pilot for that issue and let the studio take the files, credits and decisions with it. I’d count the first sale when the studio pays for that handoff. I’d count the first sign of a habit when it brings the next issue back.
 
-The first paid unit I would test is a collection one person can hand to another with its decisions intact. The economic question is concrete. If five handoffs save twelve minutes each, that is one recovered hour. Subtract review, correction and hosting costs before attaching a price. Those numbers are a worked example. The editor supplies the real ones.
-
-The next essay follows the editor’s choice into storage, where replacing a file can quietly undo it. [What the machine should remember](/blog/what-the-machine-should-remember)
+[Follow an approved crop into storage](/blog/what-the-machine-should-remember)
