@@ -34,13 +34,13 @@ Use “five layers, one current constraint.” Do not imply that one score diagn
 
 - **Diagnose** — map the constraint with the Founder Stack or the specialist Founder Signal scan.
 - **Install** — build the operating capability through the Foundry.
-- **Compound** — improve consequential bets through Founder’s Circle and continue learning through the Signal Loop.
+- **Compound** — improve consequential bets through Founder’s Circle and keep learning through Frankly, the Friday letter.
 
 The primary public route is:
 
-`Founder Stack → useful next move → Signal Loop`
+`Founder Stack → useful next move → Frankly`
 
-The Signal Loop remains an umbrella newsletter. Specialist streams remain visible and opt-in; do not imply that a preference was saved until the backend confirms it.
+Frankly remains an umbrella newsletter. Specialist streams remain visible and opt-in; do not imply that a preference was saved until the backend confirms it.
 
 ## Human Layer: post-rational, not anti-rational
 

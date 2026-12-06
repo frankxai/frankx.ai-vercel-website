@@ -55,7 +55,7 @@ export default function InnerCirclePage() {
               href="/newsletter"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/70 underline decoration-white/25 underline-offset-8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
             >
-              Read the public Signal Loop
+              Read Frankly, the free letter
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link

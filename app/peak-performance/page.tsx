@@ -214,7 +214,7 @@ export default function PeakPerformancePage() {
               <NotebookText className="mb-5 h-6 w-6 text-cyan-300" />
               <h2 className="text-2xl font-bold tracking-tight">The content lane</h2>
               <p className="mt-4 text-sm leading-relaxed text-white/60">
-                Signal Loop will cover state experiments as field notes: what was tried, what was
+                Frankly will cover state experiments as field notes: what was tried, what was
                 measured, what changed output, and what did not deserve another week of attention.
               </p>
             </div>

@@ -104,7 +104,7 @@ Living-studio homepage
   -> Foundry -> implementation capability
   -> Founder's Circle -> judgment and consequential bets
   -> Specialist product or body of work
-  -> Signal Loop plus explicit specialist newsletter preferences
+  -> Frankly plus explicit specialist newsletter preferences
   -> Human Layer hub -> governed practice and research content
 ```
 

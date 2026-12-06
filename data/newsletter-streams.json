@@ -2,8 +2,8 @@
   "streams": [
     {
       "id": "creation-chronicles",
-      "name": "Signal Loop",
-      "tagline": "One grounded weekly signal from Frank Riemer.",
+      "name": "Frankly",
+      "tagline": "The Friday letter from Frank Riemer.",
       "description": "What I shipped, what I learned, what held up under use, and the systems worth carrying into your week.",
       "cadence": "Weekly (Sunday)",
       "audience": "Builders, creators, and thoughtful readers who want clearer human-AI work",
@@ -27,8 +27,8 @@
     },
     {
       "id": "ai-architect",
-      "name": "AI Architect Dispatch",
-      "tagline": "Systems that think. Code that ships.",
+      "name": "Build Log",
+      "tagline": "Agent setups I run in production, with the configs.",
       "description": "Technical deep dives on Claude Code, agentic patterns, ACOS architecture, and enterprise AI systems.",
       "cadence": "Bi-weekly (Tuesday)",
       "audience": "Developers, AI engineers, technical builders",
@@ -52,8 +52,8 @@
     },
     {
       "id": "music-lab",
-      "name": "FrankX Music Letters",
-      "tagline": "Hundreds of songs, and still going.",
+      "name": "Liner Notes",
+      "tagline": "New songs, the prompts behind them, and what I would change.",
       "description": "New releases, production techniques, Suno mastery, and the art of AI music production.",
       "cadence": "Bi-weekly (Friday)",
       "audience": "Music fans, AI music producers, Suno users",
@@ -77,8 +77,8 @@
     },
     {
       "id": "arcanea",
-      "name": "Creative Systems Research",
-      "tagline": "Worldbuilding as a media lab.",
+      "name": "Worldbuilding Desk",
+      "tagline": "Notes from building a fictional world with AI tools.",
       "description": "Creative production notes, worldbuilding experiments, visual systems, and media pipeline research.",
       "cadence": "Monthly",
       "audience": "Creative technologists, worldbuilders, and media-system builders",
@@ -102,9 +102,9 @@
     },
     {
       "id": "investor",
-      "name": "Investor Intelligence Brief",
-      "tagline": "AI-powered investing. Weekly edge.",
-      "description": "Market observations, AI research tool reviews, platform updates, and investing prompts that work.",
+      "name": "The Long View",
+      "tagline": "Slow notes on markets and the research tools I actually use. No tips.",
+      "description": "Market observations, research tool reviews, and the prompts I use to check my own thinking. Not financial advice.",
       "cadence": "Weekly (Monday)",
       "audience": "AI-powered investors (retail, crypto, institutional)",
       "voice": "Analytical, data-driven, actionable",

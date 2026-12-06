@@ -104,7 +104,7 @@ export default function NewsletterHero({
         >
           <Mail className="h-4 w-4 text-violet-400" />
           <span className="text-sm font-medium text-violet-400">
-            Signal Loop by Frank Riemer
+            Frankly by Frank Riemer
           </span>
         </motion.div>
 
@@ -163,7 +163,7 @@ export default function NewsletterHero({
               >
                 <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                 <span className="font-medium text-emerald-300">
-                  You&apos;re in the Signal Loop
+                  You&apos;re on the list for Frankly
                 </span>
               </motion.div>
             ) : (

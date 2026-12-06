@@ -36,23 +36,23 @@ const streamCharacters: Record<string, { src: string; name: string }> = {
 const streamImages: Record<string, { src: string; alt: string }> = {
   'creation-chronicles': {
     src: '/images/ecosystem/13-creation-chronicles.png',
-    alt: 'Signal Loop - weekly systems and creator field notes from Frank Riemer',
+    alt: 'Frankly - weekly systems and creator field notes from Frank Riemer',
   },
   'ai-architect': {
     src: '/images/ecosystem/15-acos-claude-code.png',
-    alt: 'AI Architect Dispatch — Claude Code, ACOS architecture, and enterprise AI systems',
+    alt: 'Build Log — Claude Code, ACOS architecture, and enterprise AI systems',
   },
   'music-lab': {
     src: '/images/ecosystem/12-creative-ai-toolkit.png',
-    alt: 'FrankX Music Letters — AI music production toolkit and Suno mastery',
+    alt: 'Liner Notes — AI music production toolkit and Suno mastery',
   },
   arcanea: {
     src: '/images/ecosystem/07-arcanea-10-gates.png',
-    alt: 'Creative Systems Research - worldbuilding, media pipelines, and visual systems',
+    alt: 'Worldbuilding Desk - worldbuilding, media pipelines, and visual systems',
   },
   investor: {
     src: '/images/ecosystem/05-value-ladder-progression.png',
-    alt: 'Investor Intelligence Brief — AI-powered investing and portfolio strategies',
+    alt: 'The Long View — markets and research tools, no tips',
   },
   'inner-circle': {
     src: '/images/design-lab/nature-09-crystal-garden.png',

@@ -1302,7 +1302,7 @@ function EmailCTA() {
             </div>
 
             <h2 className="text-2xl md:text-3xl font-semibold text-white mb-2">
-              Stay in the Signal Loop
+              Get Frankly on Fridays
             </h2>
             <p className="text-sm text-white/60 mb-8 max-w-xs mx-auto">
               Field notes from the workspace. No noise—just the latest story, framework, and soundtrack I&apos;m shipping.

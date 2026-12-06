@@ -1,4 +1,4 @@
-# Newsletter — Signal Loop, Wk1 section (Fri 7/10)
+# Newsletter — Frankly, Wk1 section (Fri 7/10)
 
 Subject options (pick one):
 1. We found 668 broken assets on our own sites

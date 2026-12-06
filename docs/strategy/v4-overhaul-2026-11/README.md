@@ -104,4 +104,4 @@ The homepage moves only through its own contract: baseline captures, a preservat
 3. Which ten tools make the public starting setup, and which ones you use daily.
 4. Which persona boundary Ask Frank holds on money, health and clients.
 5. Which five builders you will interview before the site speaks to women building with AI.
-6. Which name the newsletter keeps: Creation Chronicles, Signal Loop or the briefs.
+6. Which name the newsletter keeps: Creation Chronicles, Frankly or the briefs.
