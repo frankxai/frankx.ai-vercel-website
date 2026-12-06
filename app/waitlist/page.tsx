@@ -34,8 +34,6 @@ const intentLabelMap: Record<string, string> = {
   'creative-ai-toolkit': 'Creative AI Toolkit',
   'creation-chronicles': 'Creation Chronicles',
   'suno-prompt-library': 'Suno Prompt Library',
-  'aurora-ui-kit': 'Aurora UI Kit',
-  'agentic-content-engine': 'Agentic Content Engine',
 }
 
 // Where a visitor goes next if they want to build today instead of waiting.
