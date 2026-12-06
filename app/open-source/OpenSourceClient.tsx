@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Heart,
   Database,
@@ -222,12 +222,16 @@ function GoldDivider() {
 
 function ProductSection({ product }: { product: Product }) {
   const Icon = product.icon
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <motion.div
       id={product.id}
       className="relative rounded-3xl border border-white/[0.08] bg-white/[0.02] p-8 sm:p-12"
-      variants={itemVariants}
+      initial={shouldReduceMotion ? false : { y: 12, opacity: 0.84 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.2, 0, 0, 1] }}
     >
       {/* Header */}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -384,7 +388,7 @@ export default function OpenSourceClient() {
           }}
         />
 
-        <motion.div className="relative z-10" {...fadeUpHero}>
+        <motion.div className="relative z-10" {...fadeUpHero} initial={false}>
           <div
             className="mb-8 text-xs font-light tracking-[0.5em]"
             style={{ color: goldMuted }}
@@ -431,7 +435,7 @@ export default function OpenSourceClient() {
         <motion.div
           className="space-y-8"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
         >
@@ -443,7 +447,7 @@ export default function OpenSourceClient() {
 
       {/* ── Philosophy ── */}
       <Section>
-        <motion.div className="mx-auto max-w-3xl text-center" {...fadeUp}>
+        <motion.div className="mx-auto max-w-3xl text-center" {...fadeUp} initial={false}>
           <div
             className="mb-4 text-xs font-light tracking-[0.4em] uppercase"
             style={{ color: gold }}
