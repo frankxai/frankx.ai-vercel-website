@@ -23,7 +23,19 @@ The crop changed the file’s fingerprint. These are the first twelve characters
 | Original `archive.webp` | 1,440 × 810 | 233,426 | `e1535adade8b` |
 | Cropped `archive.webp` | 1,408 × 810 | 220,744 | `749a174c90d0` |
 
-You can check the first row against the [original WebP at the edition’s source revision](https://github.com/frankxai/frankx.ai-vercel-website/blob/7a456dd304d7938a1c00df28fdc41072210ee617/public/images/blog/systems-you-can-own/archive.webp).
+To reproduce the second row, download the [original WebP at the edition’s source revision](https://github.com/frankxai/frankx.ai-vercel-website/blob/7a456dd304d7938a1c00df28fdc41072210ee617/public/images/blog/systems-you-can-own/archive.webp). In Pillow 13.0.0 with libwebp 1.6.0, this produces the cropped file in memory.
+
+```python
+from hashlib import sha256
+from io import BytesIO
+from PIL import Image
+
+output = BytesIO()
+with Image.open("archive.webp") as source:
+    source.crop((0, 0, 1408, 810)).save(output, "WEBP", quality=84, method=6)
+data = output.getvalue()
+print(len(data), sha256(data).hexdigest()[:12])
+```
 
 Suppose the editor cleared the first crop for this article. A publisher that later fetches the latest `archive.webp` can follow its instructions perfectly and still ship the second. I would change the approval form before I changed the model. When the editor presses **Approve**, record which version was on screen and where it may appear.
 
