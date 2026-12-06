@@ -37,6 +37,30 @@ export interface GalleryArtwork {
 
 const collectionCards = [
   {
+    id: 'horizons',
+    title: 'Horizons',
+    description:
+      'Six places at first light, from a lava coast studio to a mountain observatory under the Milky Way.',
+    image: '/images/gallery/horizons/observatory-before-dawn.jpg',
+    count: 6,
+    href: '/gallery/horizons',
+    accent: 'from-emerald-500/20 to-cyan-500/20',
+    borderAccent: 'border-emerald-500/30',
+    badge: 'New',
+  },
+  {
+    id: 'builders',
+    title: 'The builders',
+    description:
+      'Six people at work: architect, composer, gamer, carpenter, creator and navigator.',
+    image: '/images/gallery/builders/the-composer.jpg',
+    count: 6,
+    href: '/gallery/builders',
+    accent: 'from-amber-500/20 to-cyan-500/20',
+    borderAccent: 'border-amber-500/30',
+    badge: 'New',
+  },
+  {
     id: 'instruments',
     title: 'Bio-Tech Instruments',
     description:
@@ -57,7 +81,6 @@ const collectionCards = [
     href: '/gallery/heroes',
     accent: 'from-amber-500/20 to-yellow-500/20',
     borderAccent: 'border-amber-500/30',
-    badge: 'New',
   },
 ]
 
@@ -424,7 +447,10 @@ export default function GalleryClient({
   hero: { src: string; title: string; score: number; curatorNote: string }
   collectionCounts: Record<string, number>
 }) {
-  const collections = collectionCards.map((c) => ({ ...c, count: collectionCounts[c.id] ?? c.count }))
+  // Only collections with published images get a card, so a card never leads to an empty page.
+  const collections = collectionCards
+    .filter((c) => (collectionCounts[c.id] ?? 0) > 0)
+    .map((c) => ({ ...c, count: collectionCounts[c.id] }))
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>('all')
