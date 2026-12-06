@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "music-lab-studio-v2",
+  "generator": "nb-image",
+  "role": "hub-showcase-artwork",
+  "source": {
+    "tool": "nb-image",
+    "model": "gemini-3.1-flash-image-preview",
+    "prompt_sha256": "existing-verified-repo-asset"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Conceptual studio artwork. Not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/images/home/music-lab-studio-v2.webp",
+      "mime_type": "image/webp",
+      "bytes": 190128,
+      "sha256": "3bb65b30f9d0ad050d3832026c5666bdcffe06af463207dee822e31b12ab6281"
+    }
+  }
+}

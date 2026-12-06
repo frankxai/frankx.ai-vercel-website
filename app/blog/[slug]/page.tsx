@@ -192,46 +192,50 @@ export default async function BlogPostPage({
           <header className="mt-8 space-y-6">
             {/* Category & Meta */}
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-300">
                 <Tag className="h-3.5 w-3.5" />
                 {post.category}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-white/60">
-                <Calendar className="h-3.5 w-3.5 text-white/40" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111216] px-3 py-1.5 font-mono text-white/65">
+                <Calendar className="h-3.5 w-3.5 text-white/45" />
                 {new Date(post.date).toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric',
                 })}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-white/60">
-                <Clock className="h-3.5 w-3.5 text-white/40" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111216] px-3 py-1.5 font-mono text-white/65">
+                <Clock className="h-3.5 w-3.5 text-white/45" />
                 {post.readingTime}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-white/60">
-                <FileText className="h-3.5 w-3.5 text-white/40" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111216] px-3 py-1.5 font-mono text-white/65">
+                <FileText className="h-3.5 w-3.5 text-white/45" />
                 {wordCount.toLocaleString()} words
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-white tracking-tight">
+            <h1 className="max-w-4xl text-balance font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] text-white tracking-[-0.03em]">
               {post.title}
             </h1>
 
             {/* Opening Summary (one visible block max; retains JSON-LD abstract) */}
             {post.tldr ? (
-              <div className="max-w-3xl rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-cyan-500/5 to-transparent p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-400">TL;DR</p>
-                <p className="mt-2 text-base leading-relaxed text-white/80 md:text-lg">{post.tldr}</p>
+              <div className="max-w-3xl rounded-2xl border border-white/[0.08] border-l-2 border-l-cyan-400/75 bg-[#111216]/90 p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+                  TL;DR
+                </p>
+                <p className="mt-2 text-base leading-relaxed text-white/85 md:text-lg">{post.tldr}</p>
               </div>
             ) : post.readingGoal ? (
-              <div className="max-w-3xl rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-400">Reading Goal</p>
-                <p className="mt-2 text-base leading-relaxed text-white/80 md:text-lg">{post.readingGoal}</p>
+              <div className="max-w-3xl rounded-2xl border border-white/[0.08] border-l-2 border-l-emerald-400/75 bg-[#111216]/90 p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                  Reading Goal
+                </p>
+                <p className="mt-2 text-base leading-relaxed text-white/85 md:text-lg">{post.readingGoal}</p>
               </div>
             ) : (
-              <p className="max-w-3xl text-lg md:text-xl leading-relaxed text-white/70">
+              <p className="max-w-3xl text-lg md:text-xl leading-relaxed text-white/75">
                 {post.description}
               </p>
             )}
