@@ -121,11 +121,11 @@ function AuroraBackground() {
         transition={shouldReduceMotion ? undefined : { duration: 25, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Tertiary violet blob */}
+      {/* Subtle graphite atmospheric sheen */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.03) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(148, 163, 184, 0.03) 0%, transparent 70%)',
           filter: 'blur(128px)',
         }}
       />
@@ -368,6 +368,7 @@ function SplitFlipLine({
 }
 
 function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
+  const heroRef = useRef<HTMLElement>(null)
   const [isHeadlinePaused, setIsHeadlinePaused] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
@@ -377,6 +378,48 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
     () => false,
   )
   const isRotating = hasHydrated && !shouldReduceMotion
+
+  // Reveal policy: hero *copy* never animates (headline, outcome, bio, quote).
+  // Only the badge chip, the CTA row and the featured-track panel carry
+  // data-hero-arrive, so the message is readable at first paint and the
+  // motion reads as chrome settling rather than content loading.
+  // Subtle SSR-safe entrance reveal: never starts at opacity: 0 and only runs
+  // when hydration settles within 450ms so late restores never flash LCP elements.
+  useEffect(() => {
+    const root = heroRef.current
+    if (!root) return
+    if (typeof performance !== 'undefined' && performance.now() > 450) return
+
+    let disposed = false
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (disposed) return
+      const ctx = gsap.context(() => {
+        const targets = root.querySelectorAll('[data-hero-arrive]')
+        if (!targets.length) return
+        gsap.fromTo(
+          targets,
+          { y: 14, opacity: 0.88 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            overwrite: 'auto',
+          },
+        )
+      }, root)
+
+      return () => ctx.revert()
+    })
+
+    return () => {
+      disposed = true
+      mm.revert()
+    }
+  }, [])
 
   // 4.4s, not the old 3.2s: the per-character wipe plus the tail's 0.12s offset
   // runs ~1.3s, and a phrase needs to sit still long enough to actually be read.
@@ -393,15 +436,23 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
   }, [isRotating, isHeadlinePaused])
 
   return (
-    <section className="relative flex items-start overflow-x-clip pb-16 pt-24 md:pb-20 md:pt-28">
+    <section
+      ref={heroRef}
+      className="relative flex items-start overflow-x-clip pb-16 pt-24 md:pb-20 md:pt-28"
+    >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:gap-16">
           {/* Left Column — Text Content */}
           <div className="order-1 min-w-0 space-y-8">
             <div className="space-y-6">
-              <div className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span className="min-w-0 text-sm text-white/60">Frank Riemer · Amsterdam</span>
+              <div
+                data-hero-arrive
+                className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#121317]/90 px-3.5 py-1.5 backdrop-blur-xl"
+              >
+                <span className="font-mono text-[10px] tracking-[0.08em] text-emerald-300/80">[01]</span>
+                <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="min-w-0 text-sm text-white/70">Frank Riemer · Amsterdam</span>
               </div>
 
               <h1
@@ -425,7 +476,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
               </h1>
 
               <div className="mt-5 flex max-w-2xl items-center gap-3">
-                <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/75 sm:text-2xl">
+                <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/80 sm:text-2xl">
                   {heroOutcome}
                 </p>
                 {/* Always rendered so hydration never shifts the headline; only
@@ -449,9 +500,9 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 </button>
               </div>
 
-              <p className="max-w-2xl text-lg leading-8 text-white/60 md:text-xl">
-                I make music with friends, write books and dream up worlds like Arcanea.
-                If you want a way into mine, start with Star Show Us. That violin has a whole dance floor to itself.
+              <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
+                I write music with friends, publish books, and architect production AI systems.
+                Start with Star Show Us for the studio sound, or step straight into the blueprints and field guides.
               </p>
 
               <div className="flex items-center gap-3">
@@ -463,7 +514,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
             </div>
 
             {/* CTAs — full-width on 320px; labels wrap instead of overflowing the viewport */}
-            <div className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4">
+            <div data-hero-arrive className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="#featured-track"
                 onClick={() => trackEvent('hero_cta_click', { type: 'featured_track' })}
@@ -489,7 +540,14 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
           </div>
 
           {/* Right Column — Featured Track */}
-          <div id="featured-track" className="relative order-2 min-w-0 scroll-mt-24">
+          <div id="featured-track" data-hero-arrive className="relative order-2 min-w-0 scroll-mt-24">
+            <div className="mb-3 hidden items-center gap-3 lg:flex">
+              <span className="font-mono text-[10px] tracking-[0.08em] text-emerald-300/75">[02]</span>
+              <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-white/50">
+                Studio signal
+              </span>
+            </div>
             <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-emerald-300/60 lg:hidden">
               Latest studio release · optional listening
             </p>
@@ -556,7 +614,7 @@ const products = [
     title: 'Agentic Creator OS',
     description: 'An open creator operating system for agent skills, commands, and repeatable workflows running on your own keys.',
     href: '/acos',
-    color: 'violet' as const,
+    color: 'cyan' as const,
   },
   {
     title: 'AI Architecture Hub',
@@ -568,13 +626,13 @@ const products = [
     title: 'Music Lab',
     description: 'Playable browser instruments (violin, piano, drums, and pads) with guided notes and tabs.',
     href: '/music-lab',
-    color: 'orange' as const,
+    color: 'amber' as const,
   },
   {
     title: 'Sovereign Creator Blueprint',
     description: 'The complete 4-layer architecture connecting local-first agents, digital assets, and independent revenue streams.',
     href: '/gencreator/blueprints',
-    color: 'magenta' as const,
+    color: 'emerald' as const,
   },
 ]
 
@@ -866,7 +924,7 @@ function DesignLab() {
           viewport={{ once: true }}
           className="mb-10"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-fuchsia-400/50">
+          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-cyan-300/70">
             Visual Experiments
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
@@ -902,7 +960,7 @@ function DesignLab() {
 
         <Link
           href="/design-lab"
-          className="inline-flex items-center gap-2 text-sm font-medium text-fuchsia-400 hover:text-fuchsia-300 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
         >
           Visit Design Lab
           <ArrowRight className="w-4 h-4" />
@@ -1176,7 +1234,7 @@ const learningCards = [
     description: 'Video tutorials and workshop recordings.',
     href: '/watch',
     image: '/images/blog/creators-ai-toolkit-workshop-hero.png',
-    color: 'violet' as const,
+    color: 'cyan' as const,
   },
   {
     title: 'Tools & Resources',
