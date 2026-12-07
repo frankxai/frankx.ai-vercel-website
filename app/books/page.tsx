@@ -54,7 +54,11 @@ export default function BooksHubPage() {
           <p className={styles.eyebrow}>Frank Riemer · Books</p>
           <h1>A place for a longer thought.</h1>
           <p className={styles.deck}>Essays on intelligence and creative work. Poetry for the quieter hours. Stories from Arcanea. Choose a book and read every available chapter here, free.</p>
-          <a href="#shelf" className={styles.action}>Explore {books.length} books <span aria-hidden="true">↓</span></a>
+          <div className={styles.actions}>
+            <a href="#shelf" className={styles.action}>Explore {books.length} books <span aria-hidden="true">↓</span></a>
+            <Link href="/books/family" className={styles.secondaryAction}>Family library (EN / DE) ↗</Link>
+            <Link href="/shop" className={styles.secondaryAction}>Visit the storefront ↗</Link>
+          </div>
         </div>
         <div className={styles.heroBooks}>
           {featured.map(book => <Link key={book.slug} href={`/books/${book.slug}`} aria-label={`Read ${book.title}`}><BookJacket book={book} priority /></Link>)}
@@ -68,6 +72,7 @@ export default function BooksHubPage() {
       <section className={styles.end}>
         <div><h2>Read together.</h2><p>The illustrated family library brings English and German stories into the same reading experience.</p><Link href="/books/family">Visit the family library ↗</Link></div>
         <div><h2>The books behind the work.</h2><p>Reading notes, selected passages and reviews of the books that inform this collection.</p><Link href="/library">Browse the reading library ↗</Link></div>
+        <div><h2>Kits, templates, and systems.</h2><p>Looking for runnable creator toolkits, worldbuilding lint tools, or self-hosted AI stacks alongside these books?</p><Link href="/shop">Explore the storefront ↗</Link></div>
       </section>
     </div>
   );

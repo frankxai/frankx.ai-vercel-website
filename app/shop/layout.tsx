@@ -2,33 +2,33 @@ import { siteConfig, defaultTwitterImages, defaultOpenGraphImages } from '@/lib/
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Shop — Templates, Tools & Digital Products',
+  title: 'Shop — Kits, Books & Systems',
   description:
-    'Production-ready AI templates, Claude Code skill packs, n8n workflows, Next.js starters, and digital products. Built by an AI architect who ships.',
+    'Working kits, open books, and systems built by an AI Architect across six tracks: students, researchers, AI architects, worldbuilders, founders, and creators.',
   keywords: [
     'AI templates',
     'Claude Code skills',
-    'n8n workflows',
-    'Next.js starter kits',
-    'AI architecture blueprints',
-    'MCP configurations',
+    'multi-agent ops',
+    'worldbuilding kit',
+    'self-hosted AI stack',
+    'FrankX books',
     'digital products',
     'FrankX shop',
   ],
   openGraph: {
     images: defaultOpenGraphImages,
-    title: 'Shop — Templates, Tools & Digital Products | FrankX',
+    title: 'Shop — Kits, Books & Systems | FrankX',
     description:
-      'Production-ready AI templates, skill packs, workflows, and digital products. Built by an AI architect.',
+      'Working kits, free-to-read books, and templates built by an AI Architect.',
     url: `${siteConfig.url}/shop`,
     type: 'website',
   },
   twitter: {
     images: defaultTwitterImages,
     card: 'summary_large_image',
-    title: 'FrankX Shop — AI Templates & Digital Products',
+    title: 'FrankX Shop — Kits, Books & Systems',
     description:
-      'Production-ready AI templates, skill packs, workflows, and digital products.',
+      'Working kits, open books, and templates across six builder tracks.',
   },
   alternates: {
     canonical: './',

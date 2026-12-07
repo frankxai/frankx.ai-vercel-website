@@ -2538,5 +2538,457 @@
       ],
       "requiresEmail": false
     }
+  },
+  {
+    "id": "gencreator-income-kit",
+    "slug": "gencreator-income-kit",
+    "name": "GenCreator Studio & Income Kit",
+    "category": "Creator Systems",
+    "badge": "Creator kit",
+    "headline": "Turn scattered creator tools into a checksummed operating desk",
+    "subheadline": "Blueprint v4.2 with an interactive HTML Atlas, multi-sheet OOXML economics workbook, styled PDF guide, and 19-row verified partner ledger.",
+    "promise": "Build a repeatable digital product and creator desk with explicit kill criteria, scenario math, and zero inflated revenue promises.",
+    "summary": "Runnable self-serve creator desk bundling an interactive HTML Atlas, OOXML workbook with live formulas, styled PDF blueprint, and verified 19-row recurring-payer catalog.",
+    "transformation": [
+      "Inspect payout structure, non-affiliate alternatives, and verification dates across 19 creator software partners",
+      "Model break-even, refund drag, and scenario margins in a live-formula OOXML workbook before committing build weeks",
+      "Deploy a 4-stage offer and waitlist ladder built around single-rail checkout boundaries and explicit kill criteria"
+    ],
+    "buyIf": [
+      "You ship creator templates, courses, or digital toolkits and want transparent partner math plus local HTML/XLSX/PDF assets.",
+      "You want an inspectable, checksummed v4.2 blueprint you can adapt without hosted lock-in."
+    ],
+    "skipIf": [
+      "You want autopilot earnings promises or unverified multiplier claims.",
+      "You prefer a hosted subscription CRM over local files and explicit scenario tables."
+    ],
+    "socialProof": {
+      "stats": [
+        {
+          "number": "19",
+          "label": "Verified Partner Rows"
+        },
+        {
+          "number": "4",
+          "label": "Packaged Deliverables"
+        },
+        {
+          "number": "v4.2",
+          "label": "Blueprint Edition"
+        }
+      ],
+      "quotes": []
+    },
+    "offer": {
+      "primaryPrice": 67,
+      "primaryPriceDisplay": "$67 - $99",
+      "currency": "USD",
+      "ctaPrimary": "Join waitlist",
+      "ctaPrimaryHref": "/waitlist?intent=gencreator-income-kit",
+      "ctaPrimaryTracking": "gencreator-income-kit-waitlist",
+      "ctaSecondary": "Inspect product scope",
+      "ctaSecondaryHref": "/products/gencreator-income-kit",
+      "note": "Whop release staged ($67 Core Desk / $99 Studio Pack). Waitlist open."
+    },
+    "modules": [
+      {
+        "title": "Interactive HTML Atlas",
+        "description": "Self-contained browser atlas with partner payout comparator, scenario economics explorer, coding-tool matrix, and 4-stage offer ladder."
+      },
+      {
+        "title": "OOXML Economics Workbook",
+        "description": "Multi-sheet XLSX workbook with live Excel formulas for unit economics, offer tiers, kill criteria, and coding tool trade-offs."
+      },
+      {
+        "title": "Styled Blueprint PDF (v4.2)",
+        "description": "Multi-page field manual covering operating desk architecture, partner ledger rules, and a 60-minute local setup checklist."
+      },
+      {
+        "title": "19-Row Partner Catalog & Audit CLI",
+        "description": "Checksummed CSV catalog with primary source URLs, non-affiliate alternatives, and Node verification scripts."
+      }
+    ],
+    "fileManifest": [
+      {
+        "path": "dist/gencreator-income-atlas.html",
+        "format": "html",
+        "description": "Self-contained interactive HTML Atlas with scenario sliders and comparator tables"
+      },
+      {
+        "path": "dist/gencreator-income-workbook.xlsx",
+        "format": "xlsx",
+        "description": "Five-sheet OOXML workbook with live formulas and frozen headers"
+      },
+      {
+        "path": "dist/gencreator-income-blueprint-v4.2.pdf",
+        "format": "pdf",
+        "description": "Styled multi-page blueprint reference guide"
+      },
+      {
+        "path": "recurring-payer-catalog.csv",
+        "format": "csv",
+        "description": "19-row verified creator partner catalog with non-affiliate alternatives"
+      },
+      {
+        "path": "MANIFEST.json",
+        "format": "json",
+        "description": "SHA-256 byte and line manifest verified by scripts/verify-manifest.mjs"
+      }
+    ],
+    "faq": [
+      {
+        "question": "What is the difference between the $67 and $99 editions?",
+        "answer": "The $67 Core Desk includes the v4.2 Blueprint PDF, 19-row catalog, and audit scripts. The $99 Studio Pack adds the interactive HTML Atlas, OOXML economics workbook, and export templates."
+      },
+      {
+        "question": "Does this require external paid subscriptions to run?",
+        "answer": "No. The HTML Atlas opens offline in any browser, the XLSX opens in Excel or LibreOffice, and the audit scripts run with Node.js."
+      }
+    ],
+    "analyticsId": "gencreator-income-kit",
+    "delivery": {
+      "methods": [
+        "download"
+      ],
+      "requiresEmail": false
+    }
+  },
+  {
+    "id": "multi-agent-ops",
+    "slug": "multi-agent-ops",
+    "name": "Multi-Agent Ops + Agentic Engineering OS",
+    "category": "Systems Engineering",
+    "badge": "Engineering kit",
+    "headline": "Keep multi-agent coding sessions deterministic, isolated, and verifiable",
+    "subheadline": "Nine chapters, skills-with-evals module, 9 replayable incident cases, zero-dep stub-sentinel CLI, and cross-vendor routing matrix for Claude, Codex, Gemini, and Cursor.",
+    "promise": "Prevent silent lockfile drift, forged merge gates, and unverified agent patches with worktree leases and local verification scripts.",
+    "summary": "Field manual and zero-dependency verification toolkit connecting Claude Code, Codex, Gemini CLI, and Cursor to replayable incident suites and an interactive HTML Atlas.",
+    "transformation": [
+      "Isolate parallel agent edits across dedicated worktrees with explicit file leases and lockfile guards",
+      "Catch stub fallthroughs, fail-open parsers, and unverified gate verdicts using the zero-dep stub-sentinel CLI",
+      "Connect kit workflows directly to local skills libraries, MCP diagnostics, and portable eval rubrics"
+    ],
+    "buyIf": [
+      "You coordinate Claude Code, Codex, Gemini CLI, or Cursor across multi-file repos and want deterministic gates.",
+      "You want replayable incident suites and zero-dependency Node verification scripts you can inspect line by line."
+    ],
+    "skipIf": [
+      "You only write single-file prompts in a chat tab and never manage git branches or CI checks.",
+      "You are looking for a hosted SaaS orchestration control plane instead of local CLI tooling."
+    ],
+    "socialProof": {
+      "stats": [
+        {
+          "number": "9",
+          "label": "Field Manual Chapters"
+        },
+        {
+          "number": "9",
+          "label": "Replayable Incident Cases"
+        },
+        {
+          "number": "76+",
+          "label": "Local Verification Tests"
+        }
+      ],
+      "quotes": []
+    },
+    "offer": {
+      "primaryPrice": 79,
+      "primaryPriceDisplay": "$79 - $129",
+      "currency": "USD",
+      "ctaPrimary": "Join waitlist",
+      "ctaPrimaryHref": "/waitlist?intent=multi-agent-ops",
+      "ctaPrimaryTracking": "multi-agent-ops-waitlist",
+      "ctaSecondary": "Inspect product scope",
+      "ctaSecondaryHref": "/products/multi-agent-ops",
+      "note": "Polar.sh release staged ($79 Field Edition / $129 Engineering OS Pack). Waitlist open."
+    },
+    "modules": [
+      {
+        "title": "9 Field Chapters + Skills-with-Evals Module",
+        "description": "Concise architectural manual covering worktree leases, fail-closed gates, cross-vendor routing, and measurable skill evaluations."
+      },
+      {
+        "title": "9 Replayable Incident Suites",
+        "description": "Reproducible failure cases covering fail-open parsers, hand-copied lockfiles, forged merge gates, and Windows stub fallthroughs."
+      },
+      {
+        "title": "Zero-Dep Verification & Stub-Sentinel CLI",
+        "description": "Node.js setup, lockfile-guard, verdict, and stub-sentinel scripts with zero external runtime dependencies."
+      },
+      {
+        "title": "Interactive HTML Atlas & Repo Integration Map",
+        "description": "Local browser atlas mapping the 4 failure classes, cross-vendor routing matrix, and connected Agentic Engineering OS repos."
+      }
+    ],
+    "fileManifest": [
+      {
+        "path": "chapters/01..10 + modules/skills-with-evals.md",
+        "format": "markdown",
+        "description": "Complete 9-chapter field manual plus slot-9 skills evaluation module"
+      },
+      {
+        "path": "kit/src/stub-sentinel.mjs",
+        "format": "mjs",
+        "description": "Zero-dependency tripwire runner detecting stubbed gates and silent fallbacks"
+      },
+      {
+        "path": "kit/cases/01..09",
+        "format": "directory",
+        "description": "Nine replayable multi-agent failure cases with runnable verification tests"
+      },
+      {
+        "path": "docs/agentic-engineering-os-map.md",
+        "format": "markdown",
+        "description": "CLI quickstart connecting mcp-doctor, skills libraries, and field guides"
+      },
+      {
+        "path": "dist/multi-agent-ops-atlas.html",
+        "format": "html",
+        "description": "Interactive HTML Atlas visualizing failure classes and cross-vendor routing"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Which AI coding tools does the routing matrix cover?",
+        "answer": "Claude Code, OpenAI Codex CLI, Gemini CLI, and Cursor, using plain Markdown, JSON, and Git contracts."
+      },
+      {
+        "question": "What does the $129 Engineering OS Pack add over the $79 edition?",
+        "answer": "It pairs the full 9-chapter manual and replayable incident kit with the cross-repo Agentic Engineering OS integration map, HTML Atlas, and CI workflow templates."
+      }
+    ],
+    "analyticsId": "multi-agent-ops",
+    "delivery": {
+      "methods": [
+        "download"
+      ],
+      "requiresEmail": false
+    }
+  },
+  {
+    "id": "arcanea-worldkeeper-kit",
+    "slug": "arcanea-worldkeeper-kit",
+    "name": "Arcanea Worldkeeper Kit",
+    "brand": "arcanea",
+    "category": "Creative Intelligence",
+    "badge": "Worldbuilder kit",
+    "headline": "Build coherent story worlds with checksummed canon lint and publishing disclosure exports",
+    "subheadline": "Combines author-os 0.2.0, tiered canon entity validation, SHA-256 provenance ledgers, KDP/Steam/itch.io disclosure exporters, Obsidian vault maps, and a static web starter.",
+    "promise": "Give novelists, game masters, and narrative studios a runnable world-bible toolkit that works equally well for original creator IPs and Arcanea editions.",
+    "summary": "Worldbuilding and publishing kit pairing author-os 0.2.0 with tiered canon linting, SHA-256 provenance verification, Obsidian templates, and KDP/Steam/itch.io AI disclosure exports.",
+    "transformation": [
+      "Validate lore drafts against a tiered entity registry so invented or mismatched world claims are caught before publication",
+      "Generate SHA-256 provenance ledgers and formatted AI-disclosure packets for KDP, Steam, and itch.io",
+      "Launch an interactive world atlas using the zero-dependency Cinematic Web Starter and Obsidian canvas templates"
+    ],
+    "buyIf": [
+      "You write multi-book fiction, TTRPG campaigns, or visual novels and want consistent lore validation plus publishing disclosures.",
+      "You want creator-owned world templates alongside an optional checksummed Arcanea canon snapshot."
+    ],
+    "skipIf": [
+      "You need legal counsel for copyright registration (the disclosure exporter is editorial tooling, not legal advice).",
+      "You want a cloud subscription wiki instead of local Markdown, Obsidian, and Node CLI tools."
+    ],
+    "socialProof": {
+      "stats": [
+        {
+          "number": "4",
+          "label": "Worked Story Editions"
+        },
+        {
+          "number": "3",
+          "label": "Storefront Disclosure Targets"
+        },
+        {
+          "number": "0.2.0",
+          "label": "author-os Runtime"
+        }
+      ],
+      "quotes": []
+    },
+    "offer": {
+      "primaryPrice": 69,
+      "primaryPriceDisplay": "$69 - $99",
+      "currency": "USD",
+      "ctaPrimary": "Join waitlist",
+      "ctaPrimaryHref": "/waitlist?intent=arcanea-worldkeeper-kit",
+      "ctaPrimaryTracking": "arcanea-worldkeeper-kit-waitlist",
+      "ctaSecondary": "Inspect product scope",
+      "ctaSecondaryHref": "/products/arcanea-worldkeeper-kit",
+      "note": "Whop release staged ($69 Worldkeeper Kit / $99 Studio Web Edition). Editorial tooling, not legal advice."
+    },
+    "modules": [
+      {
+        "title": "Tiered Canon Lint & World SDK Runtime",
+        "description": "Zero-dependency Node.js validator reporting exact checked vs. unchecked claims against an explicit entity registry."
+      },
+      {
+        "title": "KDP, Steam & itch.io Disclosure Exporter",
+        "description": "CLI exporter outputting structured JSON and Markdown AI-assistance disclosures with dated storefront policy notes."
+      },
+      {
+        "title": "4 Worked Editions + Obsidian Vault & Canvas",
+        "description": "Series bible, campaign ledger, quest kit, and visual-novel branch templates paired with an Obsidian .canvas relationship map."
+      },
+      {
+        "title": "SHA-256 Provenance Ledger & Web Starter",
+        "description": "Hash-verifiable chapter provenance sidecars and a self-contained HTML/CSS/JS world-atlas showcase."
+      }
+    ],
+    "fileManifest": [
+      {
+        "path": "tools/arcanea-world.mjs",
+        "format": "mjs",
+        "description": "Bundled world validation, manifest, and content-hash runtime (Node 20+)"
+      },
+      {
+        "path": "tools/lint.mjs",
+        "format": "mjs",
+        "description": "Tiered entity registry linter catching mismatched or invented canon claims"
+      },
+      {
+        "path": "tools/disclose.mjs",
+        "format": "mjs",
+        "description": "KDP, Steam, and itch.io AI-disclosure packet exporter (JSON and Markdown)"
+      },
+      {
+        "path": "tools/provenance.mjs",
+        "format": "mjs",
+        "description": "SHA-256 manuscript provenance ledger generator and verifier"
+      },
+      {
+        "path": "vault/ + web-starter/",
+        "format": "directory",
+        "description": "Obsidian world-bible vault, .canvas map, and static Cinematic Web Starter"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I use this for my own original universe rather than Arcanea?",
+        "answer": "Yes. The kit ships in explicit creator-owned world mode with clean separation so Arcanea canon names never bleed into your original IP."
+      },
+      {
+        "question": "Does the disclosure exporter constitute legal advice?",
+        "answer": "No. It is an editorial documentation helper that formats your authorship notes against current KDP, Steam, and itch.io disclosure fields."
+      }
+    ],
+    "analyticsId": "arcanea-worldkeeper-kit",
+    "delivery": {
+      "methods": [
+        "download"
+      ],
+      "requiresEmail": false
+    }
+  },
+  {
+    "id": "sovereign-box-pro",
+    "slug": "sovereign-box-pro",
+    "name": "Sovereign Box Pro",
+    "category": "Systems Engineering",
+    "badge": "Operator system",
+    "headline": "Self-host a private AI stack with hardened Coolify IaC and a 21-program startup credit ledger",
+    "subheadline": "Sanitized Coolify, Tailscale, Langfuse, and LiteLLM deployment templates, an offline startup credit audit CLI, commissioning gate checks, and an interactive Pro Atlas.",
+    "promise": "Stand up a single-node private inference and observability box on your own hardware or cloud credits without exposing admin ports or billing credentials.",
+    "summary": "Private infrastructure kit combining hardened Coolify, Tailscale, Langfuse, and LiteLLM compose templates with a 21-program startup credit planner and commissioning verification CLI.",
+    "transformation": [
+      "Deploy Coolify, Tailscale mesh access, LiteLLM routing, and Langfuse tracing using sanitized, secret-free IaC templates",
+      "Audit eligibility across 21 cloud and AI startup credit programs offline before filling out applications",
+      "Verify port exposure, TLS boundaries, and spend caps with automated commissioning gate scripts"
+    ],
+    "buyIf": [
+      "You are a founder or architect running private AI workloads on a VPS or home server and want repeatable IaC plus observability.",
+      "You want an offline 21-program startup credit readiness ledger alongside hardened LiteLLM and Langfuse templates."
+    ],
+    "skipIf": [
+      "You want a fully managed SaaS API key with zero Linux, Docker, or SSH administration.",
+      "You need multi-region Kubernetes orchestration rather than a single-node Coolify + Tailscale stack."
+    ],
+    "socialProof": {
+      "stats": [
+        {
+          "number": "21",
+          "label": "Startup Credit Programs"
+        },
+        {
+          "number": "€149",
+          "label": "Pro Pack Target"
+        },
+        {
+          "number": "0",
+          "label": "Public Admin Ports"
+        }
+      ],
+      "quotes": []
+    },
+    "offer": {
+      "primaryPrice": 149,
+      "primaryPriceDisplay": "€149",
+      "currency": "EUR",
+      "ctaPrimary": "Join waitlist",
+      "ctaPrimaryHref": "/waitlist?intent=sovereign-box-pro",
+      "ctaPrimaryTracking": "sovereign-box-pro-waitlist",
+      "ctaSecondary": "Inspect product scope",
+      "ctaSecondaryHref": "/products/sovereign-box-pro",
+      "note": "Polar.sh release staged (€149 Pro Pack). Repository remains private pending security sign-off."
+    },
+    "modules": [
+      {
+        "title": "Hardened Coolify, Tailscale & LiteLLM IaC",
+        "description": "Sanitized compose stacks and network boundary rules binding management surfaces strictly to Tailscale."
+      },
+      {
+        "title": "Langfuse Observability & Spend Cap Configs",
+        "description": "Pre-wired trace collection, model budget thresholds, and fallback routing profiles for local and frontier APIs."
+      },
+      {
+        "title": "21-Program Startup Credit Eligibility CLI",
+        "description": "Offline audit script scoring entity stage, cloud fit, and application prerequisites across 21 startup credit programs."
+      },
+      {
+        "title": "Interactive Pro Atlas & Commissioning Gate",
+        "description": "Browser architecture atlas comparing OSS Starter vs. Pro Pack alongside pre-flight box verification checks."
+      }
+    ],
+    "fileManifest": [
+      {
+        "path": "pro-pack/README.md + pro-pack/MANIFEST.json",
+        "format": "markdown",
+        "description": "Pro Pack architecture guide and SHA-256 verified file manifest"
+      },
+      {
+        "path": "docs/PRO-EDITION-SPEC.md",
+        "format": "markdown",
+        "description": "Technical specification comparing OSS Starter and Pro Pack infrastructure layers"
+      },
+      {
+        "path": "docs/architecture-pro-atlas.html",
+        "format": "html",
+        "description": "Interactive Pro Architecture Atlas covering topology, security gates, and credits"
+      },
+      {
+        "path": "scripts/verify-box.mjs",
+        "format": "mjs",
+        "description": "Commissioning receipt and zero-secret verification CLI"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does Sovereign Box Pro include cloud hosting or API credits?",
+        "answer": "No. You bring your own VPS or local server and provider keys. The kit includes the offline 21-program credit eligibility ledger to help you organize applications."
+      },
+      {
+        "question": "Is the Pro Pack available for immediate purchase today?",
+        "answer": "Not yet. Polar.sh checkout is staged at €149 pending final security verification; join the waitlist for release notification."
+      }
+    ],
+    "analyticsId": "sovereign-box-pro",
+    "delivery": {
+      "methods": [
+        "download"
+      ],
+      "requiresEmail": false
+    }
   }
 ]
