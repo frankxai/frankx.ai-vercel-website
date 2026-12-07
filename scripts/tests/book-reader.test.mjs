@@ -17,7 +17,11 @@ const root = new URL('../../', import.meta.url)
 const source = path => readFileSync(new URL(path, root), 'utf8')
 function load(path, imports = {}) {
   const cjs = { exports: {} }
-  const { outputText } = ts.transpileModule(source(path), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } })
+  // esModuleInterop must stay off: TypeScript 6 turns it on by default for transpileModule, which
+  // makes it emit __importDefault(require(...)). The stubs below are plain objects like
+  // { default: reader } with no __esModule flag, so the interop wrapper collapses them to
+  // { default: { default: reader } } and every "child.type === reader" comparison silently fails.
+  const { outputText } = ts.transpileModule(source(path), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: false } })
   new Function('require', 'module', 'exports', outputText)(id => {
     assert.ok(Object.hasOwn(imports, id), `Unexpected import: ${id}`)
     return imports[id]
