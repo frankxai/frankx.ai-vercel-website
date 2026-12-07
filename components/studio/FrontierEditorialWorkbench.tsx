@@ -98,6 +98,8 @@ export default function FrontierEditorialWorkbench({
   const [beat3, setBeat3] = useState(DEFAULT_DRAFT_BEATS.theDrop)
   const [beat4, setBeat4] = useState(DEFAULT_DRAFT_BEATS.liveTelemetry)
   const [rawModeBody, setRawModeBody] = useState<string | null>(null)
+  // The slug a loaded issue is already published under. Null means a new draft.
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
   const [assetTierId, setAssetTierId] = useState<string>(ASSET_TIERS[1].id)
@@ -105,14 +107,18 @@ export default function FrontierEditorialWorkbench({
   const [paletteLock, setPaletteLock] = useState('#0a0a0b obsidian canvas, #ededed ink, #202020 hairlines, #f34e3f accent')
 
   const activeIssueNum = Number(selectedIssueKey) || nextIssueNum
+  // A loaded issue keeps the slug it was published under; only a new draft has one
+  // generated. The archive route builds from stored slugs with dynamicParams = false,
+  // so regenerating a slug from the subject would 404 a working URL.
   const slug = useMemo(() => {
+    if (loadedSlug) return loadedSlug
     const clean = subject
       .toLowerCase()
       .replace(/^issue\s+\d+:\s*/i, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
     return `issue-${activeIssueNum}-${clean || 'frontier-intelligence'}`
-  }, [activeIssueNum, subject])
+  }, [loadedSlug, activeIssueNum, subject])
 
   const composedBody = useMemo(() => {
     if (rawModeBody !== null) return rawModeBody
@@ -174,6 +180,7 @@ export default function FrontierEditorialWorkbench({
     setSelectedIssueKey(key)
     if (key === String(nextIssueNum)) {
       setRawModeBody(null)
+      setLoadedSlug(null)
       setSubject(`Issue ${nextIssueNum}: Frontier Intelligence`)
       setPreview('Frontier AI shifts, one system teardown, one runnable artifact, and field receipts.')
       setTheme('AI architecture, agent workflows, and creative leverage')
@@ -190,6 +197,7 @@ export default function FrontierEditorialWorkbench({
     setPreview(found.preview)
     setTheme(found.theme)
     setDate(found.date || '2026-12-07')
+    setLoadedSlug(found.slug || null)
     setRawModeBody(found.body)
   }
 
@@ -378,7 +386,18 @@ export default function FrontierEditorialWorkbench({
                   </span>
                   <button
                     type="button"
-                    onClick={() => setRawModeBody(null)}
+                    onClick={() => {
+                      const hasUnsaved = Boolean(rawModeBody && rawModeBody.trim())
+                      if (
+                        hasUnsaved &&
+                        !window.confirm(
+                          'Switch to 4-Beat Mode? The loaded body and anything you typed here will be discarded.',
+                        )
+                      ) {
+                        return
+                      }
+                      setRawModeBody(null)
+                    }}
                     className="min-h-[44px] border border-[#343434] px-3 py-1.5 font-mono text-xs text-[#a9a9a9] hover:border-[#ededed] hover:text-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededed]"
                   >
                     Switch to 4-Beat Mode
