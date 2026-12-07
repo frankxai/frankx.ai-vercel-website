@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { register } from 'node:module'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -8,35 +9,30 @@ register('./support/app-module-hooks.mjs', import.meta.url)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 
-const agentRoute = await import('../../app/.well-known/agent.json/route.ts')
 const mediaContracts = await import('../../components/visual/media-contracts.ts')
 const { nextTabIndexForKey } = mediaContracts
 const slopAudit = await import('../audit-visual-slop.mjs')
 
-test('agent.json exposes canonical FrankX discovery endpoints for GET, HEAD, and OPTIONS', async () => {
-  const doc = agentRoute.buildAgentDiscoveryDocument()
-  assert.equal(doc.schema, 'starlight.agent-discovery.v1')
+test('public/.well-known/agent.json owns /.well-known/agent.json without Next app route collision', () => {
+  assert.equal(fs.existsSync(join(root, 'app/.well-known/agent.json/route.ts')), false)
+  const doc = JSON.parse(fs.readFileSync(join(root, 'public/.well-known/agent.json'), 'utf8'))
+  assert.equal(doc.schema, 'agent.discovery.v1')
   assert.equal(doc.name, 'FrankX')
-  assert.equal(doc.canonical, 'https://www.frankx.ai')
-  assert.equal(doc.mcp, 'https://www.frankx.ai/api/mcp')
-  assert.equal(doc.serverCard, 'https://www.frankx.ai/api/mcp/server-card')
-  assert.equal(doc.aiCatalog, 'https://www.frankx.ai/.well-known/ai-catalog.json')
-  assert.equal(doc.llmsTxt, 'https://www.frankx.ai/llms.txt')
-  assert.equal(doc.openapi, 'https://www.frankx.ai/openapi.json')
+  assert.equal(doc.url, 'https://www.frankx.ai')
+  assert.equal(doc.discovery.llmsTxt, 'https://www.frankx.ai/llms.txt')
+  assert.equal(doc.discovery.mcp, 'https://www.frankx.ai/api/mcp')
+  assert.equal(doc.discovery.serverCard, 'https://www.frankx.ai/api/mcp/server-card')
+  assert.equal(doc.discovery.aiCatalog, 'https://www.frankx.ai/.well-known/ai-catalog.json')
+  assert.equal(doc.discovery.openapi, 'https://www.frankx.ai/openapi.json')
+})
 
-  const getRes = agentRoute.GET()
-  assert.equal(getRes.status, 200)
-  assert.equal(getRes.headers.get('access-control-allow-origin'), '*')
-  const parsed = await getRes.json()
-  assert.equal(parsed.mcp, 'https://www.frankx.ai/api/mcp')
-
-  const headRes = agentRoute.HEAD()
-  assert.equal(headRes.status, 200)
-  assert.equal(await headRes.text(), '')
-
-  const optRes = agentRoute.OPTIONS()
-  assert.equal(optRes.status, 204)
-  assert.match(optRes.headers.get('allow') ?? '', /GET/)
+test('next.config.mjs frame-src CSP includes every PartnerVideoFacade embed origin', () => {
+  const nextConfigSource = fs.readFileSync(join(root, 'next.config.mjs'), 'utf8')
+  const frameSrcMatch = nextConfigSource.match(/frame-src[^"]+/)
+  assert.ok(frameSrcMatch, 'next.config.mjs must declare a frame-src CSP directive')
+  for (const origin of mediaContracts.ALLOWED_EMBED_ORIGINS) {
+    assert.ok(frameSrcMatch[0].includes(origin), `frame-src must include ${origin}`)
+  }
 })
 
 test('media-contracts fail closed on non-allowlisted embeds and ftp localhost URLs', () => {

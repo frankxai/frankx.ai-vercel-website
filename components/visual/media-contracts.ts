@@ -1,4 +1,4 @@
-const ALLOWED_EMBED_ORIGINS = new Set([
+export const ALLOWED_EMBED_ORIGINS = new Set([
   'https://www.youtube-nocookie.com',
   'https://player.vimeo.com',
   'https://iframe.videodelivery.net',
