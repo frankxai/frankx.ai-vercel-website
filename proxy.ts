@@ -66,6 +66,7 @@ export async function proxy(request: NextRequest) {
     '/dashboard',
     '/admin',
     '/command-center',
+    '/content-studio',
     '/api/dashboard',
     '/api/leads',
     '/api/admin',
