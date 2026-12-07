@@ -47,13 +47,13 @@
   "verdict": "RED",
   "alerts": [
     "RED: count_total=236 (W48=79, +157, +199%) exceeds +30% week-over-week threshold.",
-    "RED: total_build_minutes=398 (W48=138, +260, +188%) exceeds +30% threshold. Volume-driven, not duration-driven.",
+    "RED: total_build_minutes=398 (W48=138, +260, +188%) exceeds +30% threshold. Volume-driven (build speed is not the cause).",
     "YELLOW: count_total=236 falls in 201–300 YELLOW band.",
     "count_error=0: no failed builds. GREEN.",
     "duration_p50=185s (W48=146s, +39s, +27%): builds ~40s slower than W48. Under the 30% RED threshold.",
     "count_production=43 (W48=11, +32): active shipping week — 43 production deploys vs 11 in W48.",
     "count_skipped=88 (W48=35): ignoreCommand absorbing 37% of triggers (88/236).",
-    "W49 context: W49 also ran at ~234 deploys/week (from CANCELED branch commit message) and was itself RED. W50 is flat relative to W49, suggesting a persistent elevated baseline, not a single-week surge. Root cause likely multi-agent branch proliferation ongoing since W49.",
+    "W49 context: W49 also ran at ~234 deploys/week (from CANCELED branch commit message) and was itself RED. W50 is flat relative to W49 (+2 deploys, -1 error) — this elevated volume has persisted across two consecutive weeks. Root cause likely multi-agent branch proliferation ongoing since W49.",
     "Action: review open agent branches; consider pruning stale preview branches to reduce Vercel trigger volume."
   ]
 }
