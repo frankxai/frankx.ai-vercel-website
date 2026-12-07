@@ -12,6 +12,11 @@ export const SUNO_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9
 
 export function safeMediaUrl(value?: string): string | undefined {
   if (!value) return undefined
+  // Same-origin files under public/ (owned exports). Rejects protocol-relative
+  // "//host", backslash host tricks and parent-directory segments.
+  if (value.startsWith('/')) {
+    return /^\/(?![/\\])[A-Za-z0-9._~\-/]+$/.test(value) && !value.split('/').includes('..') ? value : undefined
+  }
   try {
     const url = new URL(value)
     return url.protocol === 'https:' && !url.username && !url.password ? url.href : undefined
