@@ -1,0 +1,48 @@
+---
+issue: 8
+slug: issue-8-five-day-forward-deployed-agent-loop
+subject: "Issue 8: The 5-day forward deployed agent loop"
+preview: "Why demos fail inside real customer repos, and the five-day cutover that holds"
+date: 2026-12-08
+sendAt: "2026-12-08T11:00:00+01:00"
+theme: "Forward deployed AI engineering and isolated tenant execution"
+spotlight: "Shipped guide: Forward deployed AI engineering: shipping production agents in 5 days"
+connectsTo:
+  - /for/forward-deployed-engineers
+  - /guides/forward-deployed-ai-engineering
+status: draft
+crossPost: false
+gateStatus: pending
+author: Frank Riemer
+---
+
+# The 5-day forward deployed agent loop
+
+When coding agents open and merge pull requests inside live repositories without independent review, silent regressions and repeated rewrites compound within hours.
+
+Wiring an agent to three APIs takes an afternoon. Getting an agent workflow trusted inside a live customer repository or operations queue takes verification boundaries from day one.
+
+## Three changes that fixed our production reliability
+
+**1. Separate the model that writes from the model that checks.**
+Every pull request in our estate now goes through a commit-SHA review gate signed by a different harness than the one that authored the branch. If you push one new commit, the previous approval stops counting.
+
+**2. Load schemas on demand instead of dumping them into turn zero.**
+Loading forty raw tool schemas at the start of a conversation burns context before the operator asks a question. Using a compact index plus on-demand `SKILL.md` loading keeps reasoning sharp and predictable.
+
+**3. Isolate customer execution and cap spend at the boundary.**
+Developer tools run directly inside the buyer's coding harness using their own API keys today. Planned multi-tenant cloud automations are designed for per-customer Cloudflare Workers sandboxes with hard dollar ceilings and structured run receipts.
+
+## Read the full field guide
+
+We put the complete Day 1 through Day 5 cutover checklist, progressive disclosure diagram, and failure-injection tests into a new guide and role hub:
+
+- [Forward deployed AI engineering: shipping production agents in 5 days](https://www.frankx.ai/guides/forward-deployed-ai-engineering)
+- [For Forward Deployed Engineers](https://www.frankx.ai/for/forward-deployed-engineers)
+- [Agentic Creator OS](/acos) and [claude-skills-library on GitHub](https://github.com/frankxai/claude-skills-library)
+
+Hit reply and tell me what broke first in your last customer agent deployment—I read every response.
+
+— Frank Riemer & the FrankX Agent Team
+
+_Disclosure: Researched and drafted by the FrankX agentic team, then reviewed and approved by Frank Riemer before send._

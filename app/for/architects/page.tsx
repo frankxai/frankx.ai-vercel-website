@@ -1,73 +1,80 @@
-'use client'
-
-import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import Link from 'next/link'
 import {
-  Code2,
-  Layers,
   ArrowRight,
-  Terminal,
   BookOpen,
-  Shield,
-  Cpu,
-  ChevronDown,
-  GitBranch,
-  Database,
   Boxes,
+  Cpu,
+  Database,
+  GitBranch,
+  Layers,
+  Shield,
+  Terminal,
 } from 'lucide-react'
-import { useState } from 'react'
 import { EmailSignup } from '@/components/email-signup'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
+import { DynamicFunnelBanner } from '@/components/funnel/DynamicFunnelBanner'
+import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
+import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
+import { siteConfig } from '@/lib/seo'
 
 const architectureAreas = [
   {
     icon: Boxes,
-    title: 'Multi-Agent Systems',
-    description: 'Production patterns for agent orchestration, swarm intelligence, and autonomous workflows at scale.',
+    title: 'Multi-agent orchestration',
+    description:
+      'Role-separated planner, maker, and independent verifier loops bound to exact commit hashes and deterministic CI checks.',
     href: '/blog/swarm-intelligence-multi-agent-orchestration',
-    stat: 'Production-tested',
-    color: 'cyan',
+    stat: 'Production topology',
+    badgeClass: 'bg-cyan-500/20 text-cyan-400',
+    cardClass: 'border-cyan-500/20 bg-cyan-500/10 hover:border-cyan-500/40',
+    statClass: 'text-cyan-400',
   },
   {
     icon: Terminal,
-    title: 'ACOS for Developers',
-    description: '75+ skills, 38 agents in an open-source operating system for Claude Code. Built for shipping.',
+    title: 'Modular skills and MCP contracts',
+    description:
+      'Open-source SKILL.md modules and Streamable HTTP MCP endpoints verified with @frankxai/mcp-doctor.',
     href: '/acos',
     stat: 'Open source',
-    color: 'purple',
+    badgeClass: 'bg-purple-500/20 text-purple-400',
+    cardClass: 'border-purple-500/20 bg-purple-500/10 hover:border-purple-500/40',
+    statClass: 'text-purple-400',
   },
   {
     icon: Database,
-    title: 'RAG & Vector Architecture',
-    description: 'Enterprise RAG patterns, vector database comparisons, and retrieval optimization strategies.',
+    title: 'Progressive disclosure and retrieval',
+    description:
+      'Single-level index-to-passage routing over large corpora alongside structured semantic vaults and evaluation benchmarks.',
     href: '/research/rag-production-patterns',
-    stat: 'Deep dives',
-    color: 'emerald',
+    stat: 'Measured retrieval',
+    badgeClass: 'bg-emerald-500/20 text-emerald-400',
+    cardClass: 'border-emerald-500/20 bg-emerald-500/10 hover:border-emerald-500/40',
+    statClass: 'text-emerald-400',
   },
   {
     icon: Shield,
-    title: 'Enterprise AI Architecture',
-    description: 'Production OCI GenAI patterns, agent security frameworks, and enterprise deployment guides.',
-    href: '/ai-architect',
-    stat: 'Multi-Cloud',
-    color: 'amber',
+    title: 'Isolated edge tenant runtimes',
+    description:
+      'Split public web delivery on Vercel from per-tenant Cloudflare Workers sandboxes carrying hard spend caps and audit receipts.',
+    href: '/ai-architecture',
+    stat: 'Multi-cloud edge',
+    badgeClass: 'bg-amber-500/20 text-amber-400',
+    cardClass: 'border-amber-500/20 bg-amber-500/10 hover:border-amber-500/40',
+    statClass: 'text-amber-400',
   },
-]
+] as const
 
 const technicalPosts = [
+  {
+    title: 'Enterprise AI architecture & MCP control planes',
+    href: '/guides/enterprise-ai-architecture-and-mcp-control-planes',
+    tag: 'Control Planes',
+  },
+  {
+    title: 'Forward deployed AI engineering: shipping production agents in 5 days',
+    href: '/guides/forward-deployed-ai-engineering',
+    tag: 'Field Guide',
+  },
   {
     title: 'Production Agentic AI Systems: Architecture Patterns',
     href: '/blog/production-agentic-ai-systems',
@@ -79,338 +86,283 @@ const technicalPosts = [
     tag: 'Agents',
   },
   {
-    title: 'Production LLM Agents: OCI Operating Model',
-    href: '/blog/production-llm-agents-oci-part-3-operating-model',
-    tag: 'Enterprise',
+    title: 'The AI-native company architecture: how small teams build category-scale companies',
+    href: '/guides/billion-dollar-ai-native-company-architecture',
+    tag: 'Founder Systems',
   },
-  {
-    title: 'Creator Intelligence Systems 2026',
-    href: '/blog/creator-intelligence-systems-2026',
-    tag: 'Research',
-  },
-]
+] as const
 
 const faqs = [
   {
-    q: 'What tech stack does FrankX use?',
-    a: 'Next.js 16 + TypeScript + Tailwind CSS on Vercel for the web platform. Claude Code with ACOS for AI development. Oracle Cloud Infrastructure for enterprise work. The full stack is documented at frankx.ai/about.',
+    q: 'What production stack does FrankX run?',
+    a: 'Next.js and TypeScript on Vercel for public web surfaces, Cloudflare Workers, R2, and KV for edge endpoints and isolated tenant sandboxes, and cross-provider model routing across Anthropic, Google, and OpenAI.',
   },
   {
-    q: 'How do I build multi-agent systems?',
-    a: 'Start with the "Swarm Intelligence" article on the blog — it covers orchestration patterns, agent coordination, and production deployment. ACOS includes 40+ agent templates you can study and adapt.',
+    q: 'How do you keep multi-agent systems from breaking each other in production?',
+    a: 'Separate write lanes with isolated git worktrees, enforce deterministic local and CI checks, and require an independent verifier harness to sign off the exact commit SHA before merge.',
   },
   {
-    q: 'Is ACOS useful for enterprise AI development?',
-    a: 'ACOS was built from enterprise AI architecture experience. The skill system, agent architecture, and workflow patterns are production-tested. The Pro System tier ($197) includes enterprise-focused configuration guides.',
+    q: 'Where do the open-source skills and diagnostic tools live?',
+    a: 'Explore the skill catalog on /skills, inspect claude-skills-library on GitHub, and run @frankxai/mcp-doctor to validate MCP server configurations.',
   },
   {
-    q: 'What cloud platforms do you cover?',
-    a: 'Primary focus on Oracle Cloud Infrastructure (OCI) GenAI services, with comparison guides for AWS, Azure, and GCP. The AI Architect hub covers multi-cloud architecture patterns.',
+    q: 'How do teams adopt these architectures beyond free guides?',
+    a: 'Start with the open kernel and guides, move into structured multi-agent playbooks for in-house builds, or apply through Foundry and Founder Collaborator Circle when you need scoped production delivery.',
   },
-  {
-    q: 'Do you offer consulting or architecture reviews?',
-    a: 'Coaching programs are in development. Currently offering 1:1 async support through the Pro System tier. Join the waitlist at frankx.ai/coaching for enterprise coaching access.',
-  },
-]
-
-const colorMap: Record<string, { bg: string; border: string; icon: string; text: string }> = {
-  cyan: {
-    bg: 'bg-cyan-500/10',
-    border: 'border-cyan-500/20 hover:border-cyan-500/40',
-    icon: 'bg-cyan-500/20 text-cyan-400',
-    text: 'text-cyan-400',
-  },
-  purple: {
-    bg: 'bg-purple-500/10',
-    border: 'border-purple-500/20 hover:border-purple-500/40',
-    icon: 'bg-purple-500/20 text-purple-400',
-    text: 'text-purple-400',
-  },
-  emerald: {
-    bg: 'bg-emerald-500/10',
-    border: 'border-emerald-500/20 hover:border-emerald-500/40',
-    icon: 'bg-emerald-500/20 text-emerald-400',
-    text: 'text-emerald-400',
-  },
-  amber: {
-    bg: 'bg-amber-500/10',
-    border: 'border-amber-500/20 hover:border-amber-500/40',
-    icon: 'bg-amber-500/20 text-amber-400',
-    text: 'text-amber-400',
-  },
-}
+] as const
 
 export default function ArchitectsLandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const collectionSchema = {
+    name: 'FrankX for AI Architects',
+    description:
+      'Production AI architecture patterns for multi-agent systems, MCP boundaries, retrieval, and isolated edge runtimes.',
+    url: `${siteConfig.url}/for/architects`,
+  }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white">
-      {/* Background */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -right-40 top-20 h-[500px] w-[500px] rounded-full opacity-15" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, transparent 70%)' }} />
-        <div className="absolute -left-40 bottom-20 h-[600px] w-[600px] rounded-full opacity-10" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.35) 0%, transparent 70%)' }} />
+    <main className="min-h-screen bg-[#0a0a0b] text-white">
+      <JsonLd type="CollectionPage" data={collectionSchema} id="architects-collection" />
+      <JsonLd
+        type="FAQPage"
+        data={buildFAQPageData(faqs.map((f) => ({ question: f.q, answer: f.a })))}
+        id="architects-faq"
+      />
+
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div
+          className="absolute -right-40 top-20 h-[500px] w-[500px] rounded-full opacity-15"
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -left-40 bottom-20 h-[600px] w-[600px] rounded-full opacity-10"
+          style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.35) 0%, transparent 70%)' }}
+        />
       </div>
 
-      {/* Hero */}
       <section className="relative pt-28 pb-16">
-        {/* Codex — AI Architect character accent */}
         <div className="pointer-events-none absolute right-6 top-20 hidden w-48 opacity-[0.12] lg:block xl:w-56">
-          <Image src="/images/team/codex-falcon.png" alt="" width={224} height={224} className="object-contain" aria-hidden="true" />
+          <Image
+            src="/images/team/codex-falcon.png"
+            alt=""
+            width={224}
+            height={224}
+            className="object-contain"
+            aria-hidden="true"
+          />
         </div>
+
         <div className="mx-auto max-w-5xl px-6">
-          <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-            <motion.div variants={itemVariants} className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
-              <Cpu className="h-3.5 w-3.5" />
-              For Architects & Engineers
-            </motion.div>
+          <div className="mb-8">
+            <DynamicFunnelBanner route="/for/architects" />
+          </div>
 
-            <motion.h1 variants={itemVariants} className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-              <span className="text-white">Enterprise AI architecture </span>
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-                that ships
-              </span>
-            </motion.h1>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
+            <Cpu className="h-3.5 w-3.5" />
+            For AI Architects &amp; Principal Engineers
+          </div>
 
-            <motion.p variants={itemVariants} className="mt-6 max-w-2xl text-lg text-white/60 leading-relaxed">
-              Production patterns for multi-agent systems, RAG architectures, and agentic workflows.
-              Built from enterprise experience, documented for everyone.
-            </motion.p>
+          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <span className="text-white">Production AI architecture </span>
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+              built to verify
+            </span>
+          </h1>
 
-            <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/ai-architecture"
-                className="group inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-semibold transition-all hover:shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:-translate-y-0.5"
-              >
-                <Layers className="h-4 w-4" />
-                Architecture Hub
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/research"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-white/70 hover:text-white border border-white/10 hover:border-white/20 transition-all"
-              >
-                <BookOpen className="h-4 w-4" />
-                Research Hub
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
+            Reference topologies for multi-agent orchestration, MCP permission boundaries,
+            progressive disclosure retrieval, and isolated Cloudflare tenant execution. Documented
+            from live production builds and paired with runnable tests.
+          </p>
 
-      {/* Credentials bar */}
-      <section className="relative border-y border-white/[0.08] bg-white/[0.03] py-10">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { value: '4+', label: 'Years Enterprise AI' },
-              { value: '75+', label: 'AI Skills Built' },
-              { value: '38', label: 'Agent Templates' },
-              { value: '70+', label: 'Technical Articles' },
-            ].map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <div className="text-2xl sm:text-3xl font-bold text-white">{stat.value}</div>
-                <div className="mt-1 text-sm text-white/40">{stat.label}</div>
-              </motion.div>
-            ))}
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/ai-architecture"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
+            >
+              <Layers className="h-4 w-4" />
+              Architecture Hub
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/for/forward-deployed-engineers"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white"
+            >
+              <BookOpen className="h-4 w-4" />
+              Forward deployed track
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Architecture Areas */}
       <section className="relative py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">Architecture patterns</h2>
-            <p className="mt-3 text-lg text-white/50">Production-tested, enterprise-grade, documented.</p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {architectureAreas.map((area, i) => {
-              const c = colorMap[area.color]
-              return (
-                <motion.div
-                  key={area.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link href={area.href} className="group block h-full">
-                    <div className={`h-full rounded-2xl border ${c.border} ${c.bg} p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5`}>
-                      <div className="flex items-start justify-between mb-4">
-                        <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${c.icon}`}>
-                          <area.icon className="h-6 w-6" />
-                        </div>
-                        <span className={`text-xs font-medium ${c.text}`}>{area.stat}</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-white/90">{area.title}</h3>
-                      <p className="text-sm text-white/50 leading-relaxed">{area.description}</p>
-                      <div className="mt-4 flex items-center gap-2 text-sm text-white/30 group-hover:text-white/60 transition-colors">
-                        <span>Explore</span>
-                        <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              )
-            })}
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-white sm:text-4xl">Architecture patterns</h2>
+            <p className="mt-3 text-lg text-white/55">
+              Four core layers shared across FrankX and Starlight Intelligence deployments.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Technical Blog Posts */}
-      <section className="relative border-t border-white/5 py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-end justify-between mb-8"
-          >
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Technical deep dives</h2>
-              <p className="mt-2 text-white/50">Architecture patterns and production guides.</p>
-            </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors">
-              All articles <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-
-          <div className="space-y-3">
-            {technicalPosts.map((post, i) => (
-              <motion.div
-                key={post.title}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link
-                  href={post.href}
-                  className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 transition-all hover:border-white/10 hover:bg-white/[0.04]"
+          <div className="grid gap-6 sm:grid-cols-2">
+            {architectureAreas.map((area) => (
+              <Link key={area.title} href={area.href} className="group block h-full">
+                <div
+                  className={`h-full rounded-2xl border p-6 backdrop-blur-sm transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 sm:p-8 ${area.cardClass}`}
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 uppercase tracking-wider">
-                      {post.tag}
-                    </span>
-                    <span className="text-sm sm:text-base font-medium text-white group-hover:text-cyan-400 transition-colors">
-                      {post.title}
-                    </span>
+                  <div className="mb-4 flex items-start justify-between">
+                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${area.badgeClass}`}>
+                      <area.icon className="h-6 w-6" />
+                    </div>
+                    <span className={`text-xs font-medium ${area.statClass}`}>{area.stat}</span>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-white/20 group-hover:text-white/60 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
-                </Link>
-              </motion.div>
+                  <h3 className="mb-2 text-xl font-bold text-white group-hover:text-white/90">
+                    {area.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-white/60">{area.description}</p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-white/40 transition-colors group-hover:text-white/75">
+                    <span>Explore</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Email Signup */}
+      <section className="relative border-t border-white/5 py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">Technical deep dives</h2>
+              <p className="mt-2 text-white/55">Architecture patterns and implementation guides.</p>
+            </div>
+            <Link
+              href="/blog"
+              className="hidden items-center gap-2 text-sm text-white/65 transition-colors hover:text-white sm:inline-flex"
+            >
+              All articles <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            {technicalPosts.map((post) => (
+              <Link
+                key={post.href}
+                href={post.href}
+                className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.05]"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-cyan-400">
+                    {post.tag}
+                  </span>
+                  <span className="text-sm font-medium text-white transition-colors group-hover:text-cyan-400 sm:text-base">
+                    {post.title}
+                  </span>
+                </div>
+                <ArrowRight className="h-4 w-4 flex-shrink-0 text-white/30 transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-white/75" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative border-t border-white/5 py-16">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                Interactive living architectures
+              </h2>
+              <p className="mt-2 text-white/55">
+                Inspect deterministic SSR SVG trust zones and compare visual pipeline split campaigns.
+              </p>
+            </div>
+            <Link
+              href="/for/funnel-studio"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:border-cyan-400/60"
+            >
+              Open Funnel &amp; Preview Studio <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="space-y-8">
+            <LivingArchitectureEmbed specId="personal-ai-os" defaultDepth="principal" />
+            <LivingArchitectureEmbed specId="forward-deployed-engineering" defaultDepth="executive" />
+          </div>
+        </div>
+      </section>
+
       <section className="relative py-16">
         <div className="mx-auto max-w-2xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 text-center backdrop-blur-sm"
-          >
-            <GitBranch className="mx-auto h-8 w-8 text-cyan-400 mb-4" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">
-              Architecture insights weekly
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-sm sm:p-10">
+            <GitBranch className="mx-auto mb-4 h-8 w-8 text-cyan-400" />
+            <h2 className="mb-3 text-xl font-bold text-white sm:text-2xl">
+              Weekly architecture dispatch
             </h2>
-            <p className="text-sm text-white/50 mb-6 max-w-md mx-auto">
-              Production AI patterns, agent architectures, and enterprise deployment strategies.
+            <p className="mx-auto mb-6 max-w-md text-sm text-white/60">
+              Production AI patterns, multi-agent verification gates, and edge deployment blueprints
+              sent every Tuesday.
             </p>
-            <div className="max-w-sm mx-auto">
+            <div className="mx-auto max-w-sm">
               <EmailSignup
-                listType="newsletter"
+                listType="ai-architect"
+                source="/for/architects"
                 placeholder="your@email.com"
                 buttonText="Subscribe"
                 compact
               />
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="relative border-t border-white/5 py-20">
         <div className="mx-auto max-w-3xl px-6">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl font-bold text-white text-center mb-10"
-          >
+          <h2 className="mb-10 text-center text-2xl font-bold text-white sm:text-3xl">
             Questions architects ask
-          </motion.h2>
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <motion.button
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="w-full text-left rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-white/20"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-sm sm:text-base font-semibold text-white">{faq.q}</h3>
-                  <ChevronDown className={`h-4 w-4 text-white/40 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
-                </div>
-                {openFaq === i && (
-                  <p className="mt-3 text-sm text-white/50 leading-relaxed">{faq.a}</p>
-                )}
-              </motion.button>
+          </h2>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <div key={faq.q} className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                <h3 className="text-sm font-semibold text-white sm:text-base">{faq.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/60">{faq.a}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
       <section className="relative py-20 pb-24">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Build something that matters.
+          <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
+            Inspect the stack in the open.
           </h2>
-          <p className="text-lg text-white/50 mb-8">
-            Architecture patterns, agent templates, and production guides. All open.
+          <p className="mb-8 text-lg text-white/55">
+            Reference architectures, open-source skills, and role-specific field guides.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/ai-architecture"
-              className="group inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-semibold transition-all hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-[box-shadow] hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
             >
               Architecture Hub
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/acos"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-white/70 border border-white/10 hover:border-white/20 hover:text-white transition-all"
+              href="/for/ai-native-founders"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white"
             >
-              ACOS
+              For AI-native founders
             </Link>
             <Link
-              href="/research"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-white/70 border border-white/10 hover:border-white/20 hover:text-white transition-all"
+              href="/playbooks"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white"
             >
-              Research Hub
+              Playbooks
             </Link>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   )
 }

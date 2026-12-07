@@ -1,0 +1,66 @@
+---
+title: "Enterprise AI architecture & MCP control planes"
+description: "Reference topology for separating human trust zones, typed Streamable HTTP MCP boundaries, deterministic evaluation gates, and Cloudflare Workers tenant runtimes."
+date: "2026-12-05"
+updated: "2026-12-05"
+author: "Frank Riemer"
+category: "AI Architecture"
+tags: ["ai-architecture", "mcp", "control-planes", "cloudflare-workers", "multi-agent-systems", "security"]
+keywords: ["enterprise ai architecture", "mcp control plane", "model context protocol security", "multi agent verification", "cloudflare workers preview"]
+faqs:
+  - question: "What is an MCP control plane in an enterprise multi-agent stack?"
+    answer: "An MCP control plane enforces schema validation, OAuth token boundaries, progressive tool disclosure, and fail-closed human approval gates between autonomous harnesses and production systems of record."
+  - question: "Why separate the coding or content harness from the verification checker?"
+    answer: "Self-approval lets subtle schema, link, or security regressions slip into production. Requiring an independent checker at the exact commit SHA catches drift before release."
+  - question: "How do immutable Cloudflare R2 manifests speed up preview deployments?"
+    answer: "Storing multi-megabyte media in content-addressed R2 keys while pinning short revision hashes in Git keeps preview builds fast, cuts egress cost, and supports one-line rollback."
+  - question: "When should previews run on Cloudflare Workers instead of Vercel?"
+    answer: "Static sites, design-system showcases, DAM browsers, and campaign funnels benefit from zero-egress R2 storage and edge preview URLs via wrangler versions upload, reserving full Next.js serverless builds for transactional App Router apps."
+decisions:
+  - audience: "Principal engineers designing multi-agent control planes"
+    call: "adopt"
+    because: "Enforcing typed Streamable HTTP MCP servers with @frankxai/mcp-doctor hygiene checks and SHA-verified review gates eliminates unauthenticated tool sprawl."
+    source: "https://modelcontextprotocol.io/specification/2025-06-18/changelog"
+  - audience: "Teams bundling gigabytes of generated media into Vercel preview builds"
+    call: "skip"
+    because: "Storing large assets in Git slows every CI clone and inflates preview transfer; pinning immutable R2 checksums in a JSON manifest drops build weight cleanly."
+    source: "https://developers.cloudflare.com/r2/"
+---
+
+# Enterprise AI architecture & MCP control planes
+
+**Direct answer:** An enterprise AI architecture stays reliable at scale when every agent crosses explicit, schema-verified MCP trust boundaries, relies on progressive disclosure instead of monolithic context dumps, validates every commit with an independent checker harness, and keeps binary media in immutable Cloudflare R2 keys referenced by lightweight Git manifests.
+
+When an organization moves from a single assistant script to multiple specialized harnesses writing code, publishing guides, and updating structured catalogs in parallel, prompt quality stops being the limiting constraint. Control-plane hygiene—who can mutate which surface, how tool definitions load, and how binaries and previews ship—becomes the entire engineering discipline.
+
+Start from the [AI Architects hub](/for/architects), test split variants and R2 rollback diffs in the [Funnel & Preview Studio](/for/funnel-studio), or inspect the interactive control-plane diagram directly below.
+
+---
+
+## Interactive personal & enterprise control plane
+
+<LivingArchitectureEmbed specId="personal-ai-os" defaultDepth="principal" />
+
+---
+
+## Five invariants of a verifiable control plane
+
+| Invariant | Implementation mechanism | Failure prevented |
+|---|---|---|
+| **1. Scoped write lanes** | File claims (`starlight-ops`) inside isolated branches/worktrees | Concurrent agents overwriting each other's uncommitted diffs |
+| **2. Typed MCP boundaries** | Streamable HTTP transport with `@frankxai/mcp-doctor` schema validation | Token bloat and leaky `stdio` secrets across developer machines |
+| **3. Independent verification** | Separate reviewer harness + `tsc`, unit tests, and governance gates at head SHA | Silent regressions pushed straight through self-approved PRs |
+| **4. Immutable visual versions** | `starlight.visual_pipeline_manifest.v1` pinned in Git + R2 SHA-256 keys | Multi-GB Git bloat and broken asset links during rapid funnel splits |
+| **5. Doctrine 0 spend gates** | `spendExecution: false` verified by unit tests before campaign export | Autonomous spend, unapproved pricing edits, or premature live ad launches |
+
+---
+
+## Visual pipelines version control & Cloudflare preview architecture
+
+Keeping visual assets fast and rollback-safe across three websites and dozens of landing experiments requires separating mutable semantic pointers in Git from immutable binary objects in Cloudflare R2:
+
+1. **Manifest pinning in Git (`data/visual-pipeline-manifests.json`):** Each campaign variant references an immutable key (`v2@2026-12-05-arch-mcp-gate`) pointing back to its `previousRevision` (`v1@2026-12-04-arch-s1`).
+2. **Content-addressed R2 storage (`starlight-dam`):** Objects carry a 12-character SHA-256 prefix in the path (`frankx/funnel-plates/architects-mcp-trust-boundary-5c5c6d6d7e7e.avif`). Updating a visual writes a fresh key instead of mutating live production URLs.
+3. **Edge previews on Cloudflare Workers:** Lightweight campaign sandboxes, DAM browsers, and documentation previews deploy via `wrangler versions upload` against `$0`-egress R2 assets while transactional Next.js apps continue using Vercel Production and Ignored Build Step (`should-deploy.sh`) filters.
+
+Continue with [Forward deployed AI engineering](/guides/forward-deployed-ai-engineering) for customer cutover checklists or [The AI-native company architecture](/guides/billion-dollar-ai-native-company-architecture) for product ladder and unit-economics models.

@@ -135,7 +135,29 @@ const patterns = [
 ]
 
 // Learning path previews
-const learningPathPreviews = [
+// Learning path previews. Most are curriculum previews with no public repo yet;
+// the first is a track that exists and can be run today, so it carries an href,
+// the command that proves it works, and its real maturity state.
+const learningPathPreviews: Array<{
+  title: string
+  duration: string
+  difficulty: string
+  color: string
+  href?: string
+  checkCommand?: string
+  status?: string
+  featured?: boolean
+}> = [
+  {
+    title: 'Memory That Holds',
+    duration: '90 minutes',
+    difficulty: 'Beginner',
+    color: 'cyan',
+    href: 'https://github.com/AI-Architect-Academy/track-01-memory-that-holds',
+    checkCommand: 'node check.mjs',
+    status: 'New track. No enrolment data yet.',
+    featured: true,
+  },
   {
     title: 'AI Architecture Foundations',
     duration: '2 weeks',
@@ -357,7 +379,7 @@ export default function AIArchitectAcademyPage() {
                   label: 'Path Previews',
                   sublabel: 'Structured curriculum',
                 },
-                { value: 'Free', label: 'Open Source', sublabel: 'MIT License' },
+                { value: 'Free', label: 'To explore', sublabel: 'See licensing terms below' },
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -469,13 +491,39 @@ export default function AIArchitectAcademyPage() {
               </h2>
               <p className="max-w-2xl text-lg text-slate-400">
                 {learningPathPreviews.length} curriculum previews, from foundations to advanced
-                multi-agent systems.
+                multi-agent systems. The first one you can run today.
               </p>
             </motion.div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {learningPathPreviews.map((path, i) => {
                 const colors = colorMap[path.color as keyof typeof colorMap]
+
+                const cardBody = (
+                  <>
+                    <GraduationCap className={`mb-4 h-6 w-6 ${colors.text}`} />
+                    <h3 className="mb-2 font-semibold text-white">{path.title}</h3>
+                    <div className="flex items-center gap-3 text-sm text-slate-400">
+                      <span>{path.duration}</span>
+                      <span className="h-1 w-1 rounded-full bg-slate-600" />
+                      <span>{path.difficulty}</span>
+                    </div>
+                    {path.checkCommand && (
+                      <code className="mt-4 block w-fit rounded-md bg-black/40 px-3 py-2 font-mono text-xs text-cyan-300">
+                        {path.checkCommand}
+                      </code>
+                    )}
+                    {path.status && (
+                      <p className="mt-3 text-xs text-slate-500">{path.status}</p>
+                    )}
+                    {path.href && (
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-cyan-400">
+                        Start the track
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </>
+                )
 
                 return (
                   <motion.div
@@ -484,15 +532,22 @@ export default function AIArchitectAcademyPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: i * 0.1 }}
-                    className={`rounded-xl border ${colors.border} ${colors.bg} p-6 backdrop-blur-sm`}
+                    className={`rounded-xl border ${colors.border} ${colors.bg} p-6 backdrop-blur-sm ${
+                      path.featured ? 'sm:col-span-2 lg:col-span-4' : ''
+                    }`}
                   >
-                    <GraduationCap className={`mb-4 h-6 w-6 ${colors.text}`} />
-                    <h3 className="mb-2 font-semibold text-white">{path.title}</h3>
-                    <div className="flex items-center gap-3 text-sm text-slate-400">
-                      <span>{path.duration}</span>
-                      <span className="h-1 w-1 rounded-full bg-slate-600" />
-                      <span>{path.difficulty}</span>
-                    </div>
+                    {path.href ? (
+                      <a
+                        href={path.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+                      >
+                        {cardBody}
+                      </a>
+                    ) : (
+                      cardBody
+                    )}
                   </motion.div>
                 )
               })}
@@ -622,8 +677,16 @@ export default function AIArchitectAcademyPage() {
                 Start Building Today
               </h2>
               <p className="mx-auto mb-8 max-w-lg text-slate-400">
-                The AI Architect Academy is free and open source.
-                Clone the repo, explore the patterns, and start shipping production AI architectures.
+                Read the curriculum previews and explore the patterns for free. Current software
+                is source-available under FSL-1.1-ALv2; curriculum reuse is not granted unless
+                explicitly licensed. Earlier MIT releases keep their original terms.{' '}
+                <a
+                  href="https://github.com/frankxai/ai-architect-academy/blob/main/LICENSING.md"
+                  className="font-medium text-violet-300 underline underline-offset-2 hover:text-violet-200"
+                >
+                  View Academy licensing terms
+                </a>
+                .
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
@@ -666,8 +729,8 @@ export default function AIArchitectAcademyPage() {
             >
               <h2 className="text-xl font-bold text-white">Follow the curriculum as it grows</h2>
               <p className="mt-2 text-sm text-slate-400">
-                The repo is free and stays free. One email when new skills, patterns, or
-                learning paths land &mdash; and first word when AI Architect OS (the packaged
+                Get an email when new skills, patterns, or learning paths land &mdash; and first
+                word when AI Architect OS (the packaged
                 team edition) opens.
               </p>
               <EmailSignup
