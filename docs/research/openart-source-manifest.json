@@ -1,0 +1,1226 @@
+{
+  "status": "hold",
+  "retrievedOn": "2026-12-07",
+  "balance": 0,
+  "models": [
+    {
+      "id": "kling-image-4",
+      "title": "Kling Image 4.0",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 32,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 34,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kling-image-4-long",
+      "title": "Kling Image 4.0 Long Image",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 305,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 282,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-2-1",
+      "title": "Nano Banana 2.1",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 25,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 27,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-2",
+      "title": "Nano Banana 2",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 20,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 20,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-pro",
+      "title": "Nano Banana Pro",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 40,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 40,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-2-lite",
+      "title": "Nano Banana 2 Lite",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 15,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 15,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2",
+      "title": "GPT Image 2",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 40,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 42,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2-5-flare",
+      "title": "GPT Image 2.5 Flare",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 10,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 12,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2-5-sunburst",
+      "title": "GPT Image 2.5 Sunburst",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 10,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 12,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2-6-flare",
+      "title": "GPT Image 2.6 Flare",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 32,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 34,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2-6-sunburst",
+      "title": "GPT Image 2.6 Sunburst",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 32,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 34,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedream-4-5",
+      "title": "Seedream 4.5",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 15,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 15,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedream-5-5",
+      "title": "Seedream 5.5",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 9,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 13,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedream-5-pro",
+      "title": "Seedream 5 Pro",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 30,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 30,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedream-5-lite",
+      "title": "Seedream 5 Lite",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 15,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 15,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "wan2-7-image",
+      "title": "Wan 2.7 Image",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 15,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 15,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "grok-imagine-image-2",
+      "title": "Grok Imagine Image 2.0",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 26,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 33,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ideogram-4-5",
+      "title": "Ideogram 4.5",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 44,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 44,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "flux-3-image",
+      "title": "FLUX 3 Image",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 35,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 35,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "flux-3-1-image",
+      "title": "FLUX 3.1 Image",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 21,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 21,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax-h3-image",
+      "title": "MiniMax H3 Image",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 15,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 16,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "recraft-v4-1",
+      "title": "Recraft V4.1",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 20,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 20,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "grok-imagine-1-5",
+      "title": "Grok Imagine 1.5",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 400,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video.",
+            "totalCredits": 405,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini-omni-flash",
+      "title": "Gemini Omni Flash",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video.",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image"
+            ],
+            "totalCredits": 250,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini-omni-1-1-flash",
+      "title": "Gemini Omni 1.1 Flash",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image and video element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image",
+              "video"
+            ],
+            "totalCredits": 250,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini-omni-1-2-flash",
+      "title": "Gemini Omni 1.2 Flash",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 185,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 185,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image and video element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image",
+              "video"
+            ],
+            "totalCredits": 185,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "veo3-1",
+      "title": "Veo 3.1",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 120,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 120,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image"
+            ],
+            "totalCredits": 320,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "fal-h3-max",
+      "title": "MiniMax H3 Max",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 125,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 125,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 125,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "fal-h3-max-turbo",
+      "title": "MiniMax H3 Max Turbo",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 75,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 75,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kling-4-omni",
+      "title": "Kling 4.0",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 375,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 375,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image and video element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image",
+              "video"
+            ],
+            "totalCredits": 375,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kling-4-flash",
+      "title": "Kling 4.0 Flash",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video.",
+            "totalCredits": 250,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image and video element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image",
+              "video"
+            ],
+            "totalCredits": 250,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kling-3-omni",
+      "title": "Kling 3 Omni",
+      "modes": {
+        "image": [
+          {
+            "mode": "text2image",
+            "description": "Text to image — generate an image from a text prompt only (no input image).",
+            "totalCredits": 10,
+            "affordable": false
+          },
+          {
+            "mode": "image2image",
+            "description": "Image to image — use provided reference image(s) to edit, vary, or carry a subject/style into a new image. When a reference image contains text, keep the text layout and background style close to the reference.",
+            "totalCredits": 10,
+            "affordable": false
+          }
+        ],
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 175,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 175,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image"
+            ],
+            "totalCredits": 175,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kling-v3",
+      "title": "Kling 3.0",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 175,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 175,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2",
+      "title": "Seedance 2.0",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 400,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 400,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 400,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2-fast",
+      "title": "Seedance 2.0 Fast",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 350,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 350,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 350,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2-mini",
+      "title": "Seedance 2.0 Mini",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 200,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 200,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 200,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2-5",
+      "title": "Seedance 2.5",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-30s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 300,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2-5-flash",
+      "title": "Seedance 2.5 Flash",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 425,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 425,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-30s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 425,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "byte-plus-seedance-2-5-draft",
+      "title": "Seedance 2.5 Draft",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-30s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 300,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "wan2-7",
+      "title": "Wan 2.7",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 125,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 125,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image element(s) only — subject/identity references.",
+            "elementTypes": [
+              "image"
+            ],
+            "totalCredits": 125,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax-h3",
+      "title": "MiniMax H3",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 450,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 450,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 450,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax-h3-swift",
+      "title": "MiniMax H3 Swift",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 40,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 40,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "magi-2",
+      "title": "MAGI-2",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 300,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-30s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 300,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "vivix-w1",
+      "title": "Vivix W1",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 25,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 25,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 40,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "wan3-0",
+      "title": "Wan 3.0",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 100,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 100,
+            "affordable": false
+          },
+          {
+            "mode": "element2video",
+            "description": "Element to video — use provided image(s) as a subject/identity REFERENCE — generate NEW video footage featuring that subject, NOT locked to the input frame. The right choice for 'make a video of <this character/object/dog> doing X' and whenever the request changes the scene, background, or place (e.g. '<this dog> running in the jungle') — even if the user says 'animate' or 'make it move'. When unsure between this and image2video, pick element2video. This model accepts image, video, audio elements. To give a subject a VOICE, add an audio element (wav/mp3, 2-15s) and say in the prompt which subject speaks with it (e.g. \"the woman in image 1 speaks with this voice\").",
+            "elementTypes": [
+              "image",
+              "video",
+              "audio"
+            ],
+            "totalCredits": 100,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "pixverseV6",
+      "title": "PixVerse V6",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 50,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 50,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "flux-3-video",
+      "title": "FLUX 3 Video",
+      "modes": {
+        "video": [
+          {
+            "mode": "text2video",
+            "description": "Text to video — generate a video from a text prompt only (no input image).",
+            "totalCredits": 600,
+            "affordable": false
+          },
+          {
+            "mode": "image2video",
+            "description": "Image to video — animate a provided image as the literal FIRST FRAME — same subject, SAME framing/background, the video starts from that exact picture and moves. Use ONLY when the user wants that specific picture to come alive. Do NOT use when the subject should appear in a new scene, background, place, or action — that is element2video. This model also accepts an optional `endFrame` beside the required `startFrame`: pass both for a start-to-end frame transition that begins on the first picture and lands on the second.",
+            "totalCredits": 600,
+            "affordable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "smart-shot",
+      "title": "Smart Shot",
+      "modes": {
+        "image": [
+          {
+            "mode": "preview-shot-plan",
+            "description": "Preview Shot Plan — produce the Shot Plan only, as a single wide image. Fast, cheap look at how the scene would be staged before committing to video. The result carries a videoPrompt and a ready-to-submit nextStep payload for rendering that exact plan into video. Pass reference images as plain URL strings (the `url` of a ready visualReference: one from an upload or import result, openart_upload_list, or an accepted openart_upload_metadata_get), NOT the whole visualReference object: subjects go in characterReferenceImageUrls (up to 3 — characters, products, props), the location in environmentReferenceImageUrl. Both are optional — a scene description alone is a complete request.",
+            "totalCredits": 60,
+            "affordable": false
+          }
+        ],
+        "video": [
+          {
+            "mode": "generate-shot-video",
+            "description": "Generate Shot Video — plan the scene and render it in one call. Returns TWO assets: the video, plus the Shot Plan it was planned from. Costs the plan plus the video, so use preview-shot-plan first if the user is still exploring. Pass reference images as plain URL strings (the `url` of a ready visualReference: one from an upload or import result, openart_upload_list, or an accepted openart_upload_metadata_get), NOT the whole visualReference object: subjects go in characterReferenceImageUrls (up to 3 — characters, products, props), the location in environmentReferenceImageUrl. Both are optional — a scene description alone is a complete request.",
+            "totalCredits": 235,
+            "affordable": false
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://openart.ai/suite/tutorials",
+      "verificationStatus": "pending",
+      "rights": "link only pending review"
+    },
+    {
+      "url": "https://openart.ai/help/",
+      "verificationStatus": "pending",
+      "rights": "link only pending review"
+    },
+    {
+      "url": "https://openart.ai/blog/",
+      "verificationStatus": "pending",
+      "rights": "link only pending review"
+    },
+    {
+      "url": "https://openart.ai/pricing",
+      "verificationStatus": "pending",
+      "rights": "link only pending review"
+    },
+    {
+      "url": "https://openart.ai/programs/affiliate/",
+      "verificationStatus": "pending",
+      "rights": "link only pending review"
+    },
+    {
+      "url": "https://affiliate-only-terms.apps.openart.dev/",
+      "verificationStatus": "pending",
+      "rights": "link only"
+    }
+  ],
+  "videos": [],
+  "assets": [],
+  "benchmark": {
+    "status": "not run",
+    "reason": "zero credits",
+    "metrics": [
+      "accepted output quality",
+      "consistency",
+      "generation cost",
+      "rework time",
+      "latency",
+      "portability"
+    ]
+  }
+}
