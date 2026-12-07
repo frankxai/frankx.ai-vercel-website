@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import auctions from '@/data/auctions.json'
+import rawProducts from '@/data/products.json'
 import { auctionShopLabel } from '@/lib/auctions'
 import AudienceTrackSelector from './components/AudienceTrackSelector'
 import BooksShowcaseBand from './components/BooksShowcaseBand'
@@ -24,6 +25,10 @@ import {
   getShowcaseBooks,
   type AudienceTrackId,
 } from './components/storefront-data'
+
+const productsCatalogCount = (rawProducts as Array<{ id: string }>).filter(
+  (p) => p.id !== 'arcanea-mythic-codex',
+).length
 
 const collections = [
   {
@@ -73,13 +78,13 @@ const collections = [
     station: '04',
     title: 'Full Product Catalog',
     description:
-      'Inspect all 37 catalog records, file manifests, and direct public downloads at /products.',
+      `Inspect all ${productsCatalogCount} catalog records, file manifests, and direct public downloads at /products.`,
     image: '/images/ai-architecture/agent-engine-v1.webp',
     imageAlt:
       'Obsidian optical engine module representing FrankX digital operating systems and toolkits',
     href: '/products',
     icon: ShoppingBag,
-    badge: '37 entries',
+    badge: `${productsCatalogCount} entries`,
   },
 ]
 

@@ -105,11 +105,13 @@ type CategoryTab = (typeof CATEGORY_TABS)[number]
 const CATEGORY_MAPPINGS: Record<string, string[]> = {
   'Agentic systems': [
     'agentic-creator-os',
+    'multi-agent-ops',
     'agent-fleet-pro',
     'agentic-media-machine',
     'agentic-content-engine',
   ],
   'Systems and code': [
+    'sovereign-box-pro',
     'system-architect-starter-kit',
     'command-center-template',
     'starlight-operator-pack',
@@ -117,6 +119,8 @@ const CATEGORY_MAPPINGS: Record<string, string[]> = {
     'starlight-protocol-spec',
   ],
   'Creative and media': [
+    'gencreator-income-kit',
+    'arcanea-worldkeeper-kit',
     'vibe-os',
     'generative-creator-os',
     'visual-creation-loop',
@@ -198,10 +202,10 @@ export default function ProductsPage() {
   const [showAllCards, setShowAllCards] = useState(false)
   const shouldReduceMotion = useReducedMotion()
 
-  // Normalize all products once, excluding Arcanea mythology per FrankX brand boundary
+  // Normalize catalog entries, keeping non-product Arcanea mythology codex out of /products
   const allProducts: NormalizedProduct[] = useMemo(() => {
     return (rawProducts as any[])
-      .filter((p) => !p.id.includes('arcanea') && !p.slug?.includes('arcanea') && p.brand !== 'arcanea')
+      .filter((p) => p.id !== 'arcanea-mythic-codex')
       .map((p) => {
         const price = p.offer?.primaryPrice ?? p.price ?? 0
         const currency = p.offer?.currency ?? 'USD'

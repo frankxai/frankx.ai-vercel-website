@@ -36,6 +36,10 @@ const intentLabelMap: Record<string, string> = {
   'suno-prompt-library': 'Suno Prompt Library',
   'aurora-ui-kit': 'Aurora UI Kit',
   'agentic-content-engine': 'Agentic Content Engine',
+  'gencreator-income-kit': 'GenCreator Studio & Income Kit',
+  'multi-agent-ops': 'Multi-Agent Ops + Agentic Engineering OS',
+  'arcanea-worldkeeper-kit': 'Arcanea Worldkeeper Kit',
+  'sovereign-box-pro': 'Sovereign Box Pro',
 }
 
 // Where a visitor goes next if they want to build today instead of waiting.
