@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "summary": {
+    "basis": "verified",
+    "headline": "Public builds, verified quality gates, and what still waits on one-click checkout approval",
+    "note": "Code and live web storefronts ship publicly every day. Four downloadable candidate ZIP bundles remain local artifacts until Frank approves one checkout rail (Polar or Stripe) and runs one live test purchase per SKU."
+  },
+  "shippedWorks": [
+    {
+      "id": "frankx-shop",
+      "title": "FrankX shop and template collection",
+      "theme": "Storefront & catalog craft",
+      "basis": "verified",
+      "status": "Live on frankx.ai",
+      "url": "/shop",
+      "summary": "Dark glass catalog covering 33 product records with restrained typography and verified first-paint SSR rendering."
+    },
+    {
+      "id": "frankx-products",
+      "title": "Products index with visible first paint",
+      "theme": "Storefront & catalog craft",
+      "basis": "verified",
+      "status": "Live on frankx.ai",
+      "url": "/products",
+      "summary": "Public product catalog with SSR visible cards and explicit privacy and licensing links."
+    },
+    {
+      "id": "abos-packs",
+      "title": "Agentic Business OS and Claims Guard CLIs",
+      "theme": "Zero-dependency creator packs",
+      "basis": "verified",
+      "status": "Public repo, CI green",
+      "url": "https://github.com/frankxai/agentic-business-os",
+      "summary": "Runnable zero-dependency Node CLIs (claims-guard, bi-vault, weekly-rhythm, abos-check) tested cleanly on both Ubuntu and Windows."
+    },
+    {
+      "id": "agentic-income",
+      "title": "Agentic Income Operating Desk v4",
+      "theme": "Revenue & checkout architecture",
+      "basis": "verified",
+      "status": "Public repo, gate staged",
+      "url": "https://github.com/frankxai/agenticincome",
+      "summary": "Carry-over offer brief workbench, Draft 2020-12 catalog schema checks, and SHA-verified v4 candidate kit."
+    },
+    {
+      "id": "claude-skills-library",
+      "title": "Public Claude skills library",
+      "theme": "Open community skills",
+      "basis": "verified",
+      "status": "Public MIT tooling",
+      "url": "https://github.com/frankxai/claude-skills-library",
+      "summary": "Installable skill definitions and harnesses shared openly for developers and agent builders."
+    },
+    {
+      "id": "vibeclubs",
+      "title": "VibeClubs community portal",
+      "theme": "Community spaces",
+      "basis": "verified",
+      "status": "Live HTTP 200",
+      "url": "https://vibeclubs.ai",
+      "summary": "Public music and creator community surface deployed and verified on edge infrastructure."
+    }
+  ],
+  "funnelStages": [
+    {
+      "stage": "1. Discover",
+      "basis": "verified",
+      "surface": "frankx.ai, search guides, and public GitHub repositories",
+      "state": "Live",
+      "metric": "Public HTTP 200 storefronts and MIT repositories indexed for human visitors and LLM crawlers."
+    },
+    {
+      "stage": "2. Try free tools",
+      "basis": "verified",
+      "surface": "/workbench/offer-brief, /skills, and standalone CLI scripts",
+      "state": "Live + CLI verified",
+      "metric": "Zero-account starter workflows, schema validators, and fixture checks pass in isolated environments."
+    },
+    {
+      "stage": "3. Self-serve packs",
+      "basis": "target",
+      "surface": "4 candidate archives ($24, $39, $67, $99 candidate prices)",
+      "state": "Awaiting rail approval",
+      "metric": "4/4 ZIP archives verified by SHA-256 checksum; 0 approved live checkouts and 0 test purchases until Frank selects Polar or Stripe."
+    },
+    {
+      "stage": "4. Agent fleets",
+      "basis": "target",
+      "surface": "MCP servers, automated release gates, and cross-repo playbooks",
+      "state": "Rolling out",
+      "metric": "Multi-harness Maker/Checker reviews enforce encoding hygiene, claims accuracy, and build health before merge."
+    }
+  ],
+  "audience": [
+    {
+      "group": "Builders and technical founders",
+      "basis": "verified",
+      "howServedToday": "Read architectural blueprints, copy verified CLI scripts, and inspect public GitHub workflows.",
+      "nextTarget": "One-click digital pack purchase, automatic SHA-256 download receipt, and starter repo templates."
+    },
+    {
+      "group": "AI coding agents and orchestration teams",
+      "basis": "verified",
+      "howServedToday": "Consume clean LF AGENTS.md specs, machine-readable schemas, and deterministic linter gates.",
+      "nextTarget": "Standardized MCP tool endpoints with explicit permission boundaries and receipt verification."
+    },
+    {
+      "group": "Creator-operators and small teams",
+      "basis": "target",
+      "howServedToday": "Free offer-brief workbenches and editorial claims checks without creating an account.",
+      "nextTarget": "Self-serve workflow bundles ($24-$99 candidate range) runnable on Windows, macOS, and Linux in under 5 minutes."
+    }
+  ],
+  "discipline": {
+    "basis": "verified",
+    "routing": "Three-tier routing matches mechanical checks to deterministic scripts (zero model tokens), implementation to a single-branch maker, and PR sign-off to an independent checker.",
+    "skillsInProduction": [
+      {
+        "name": "claims-guard",
+        "purpose": "Blocks unverified percentages, medical or financial guarantees, and undisclosed affiliate links before copy ships."
+      },
+      {
+        "name": "abos-check",
+        "purpose": "Verifies archive manifests and line endings on Ubuntu and Windows before release."
+      },
+      {
+        "name": "encoding-hygiene",
+        "purpose": "Catches UTF-8 mojibake and CRLF churn in AGENTS.md and package.json."
+      },
+      {
+        "name": "web-guidelines-lint",
+        "purpose": "Blocks transition-all, broken focus rings, and layout animations on changed UI lines."
+      },
+      {
+        "name": "pr-gate",
+        "purpose": "Enforces Maker != Checker exact-SHA verification and human sign-off on payment, auth, and package paths."
+      }
+    ],
+    "tokenNote": "Exact cross-run token counts and spend totals are omitted when not measured by a shared meter; deterministic scripts handle recurring CI checks without spending model tokens."
+  },
+  "goals": [
+    {
+      "goal": "Public storefront stability and zero hidden first-paint elements",
+      "basis": "verified",
+      "status": "Live on /shop and /products",
+      "detail": "Merged shop and products craft fixes cleanly to main."
+    },
+    {
+      "goal": "Cross-OS zero-dependency pack verification in hosted CI",
+      "basis": "verified",
+      "status": "CI green (Ubuntu + Windows)",
+      "detail": "Clean-environment unpack and CLI checks pass outside authoring worktrees."
+    },
+    {
+      "goal": "Clean UTF-8 AGENTS.md and LF package.json hygiene",
+      "basis": "verified",
+      "status": "Merged + tested",
+      "detail": "Regression test guards against mojibake and unintended CRLF churn."
+    },
+    {
+      "goal": "First self-serve package checkout approval and live test transaction",
+      "basis": "target",
+      "status": "Waiting on human gate",
+      "detail": "4 candidate archives SHA-256 verified; awaiting payment rail selection and test checkout check."
+    },
+    {
+      "goal": "Dedicated agent cloud routing and production DNS parity",
+      "basis": "target",
+      "status": "Held pending pre-cutover deploy",
+      "detail": "DNS stays on current origin until edge deployment and health checks match latest main."
+    }
+  ]
+}

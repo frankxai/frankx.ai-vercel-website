@@ -20,6 +20,20 @@ export interface OutboundLink {
 
 export const outboundLinks: OutboundLink[] = [
   {
+    slug: 'apify',
+    destination: 'https://apify.com',
+    label: 'Apify',
+    category: 'tool',
+    description: 'Official fallback. Issued affiliate destination lives only in data/affiliate/programs.json.',
+  },
+  {
+    slug: 'riverside',
+    destination: 'https://riverside.com',
+    label: 'Riverside',
+    category: 'tool',
+    description: 'Official fallback. Issued affiliate destination lives only in data/affiliate/programs.json.',
+  },
+  {
     slug: 'higgsfield',
     destination: 'https://higgsfield.ai',
     label: 'Higgsfield',
@@ -102,7 +116,7 @@ export const outboundLinks: OutboundLink[] = [
   },
   {
     slug: 'ikigai-notion-template',
-    destination: 'https://frankx.gumroad.com/l/ikigai-notion',
+    destination: 'https://www.frankx.ai/waitlist?intent=ikigai-notion-template',
     label: 'Ikigai Notion Template',
     category: 'tool',
     description: 'Interactive Notion workspace for Ikigai mapping and operating systems.',

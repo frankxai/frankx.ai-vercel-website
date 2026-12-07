@@ -137,6 +137,35 @@ export default function AIArchitecturePage() {
 
       <PillarGuide />
 
+      <section className="border-t border-white/5 px-6 py-14" aria-label="Sovereign infrastructure and credits planner">
+        <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 rounded-2xl border border-emerald-400/20 bg-white/[0.02] p-6 md:flex-row md:items-center md:p-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-emerald-300">Sovereign stack &amp; credits planner</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white">
+              Pair startup cloud credits with a portable Hetzner EX44/GEX exit path.
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              Generate downloadable Docker Compose, LiteLLM OpenAI routing, and credit-eligibility
+              checklists across 6 AI business archetypes before routing production traffic.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/ai-architecture/founder-stack-planner"
+              className="inline-flex min-h-11 items-center rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            >
+              Open stack planner
+            </Link>
+            <Link
+              href="/blog/sovereign-ai-founder-infrastructure-guide-2026"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-emerald-300/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            >
+              Read founder guide
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/*
         The field guide gives readers a seven-plane system map. The review is the
         next action: it asks four explicit questions about the hardest decisions to

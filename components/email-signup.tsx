@@ -50,6 +50,11 @@ interface EmailSignupProps {
    * fully skippable and never gates the signup — the person is already on the list.
    */
   askDemand?: boolean
+  /**
+   * Referral tag for the Growth Core row (`utm_source`). The page passes it only after
+   * shape-checking the query string; the subscribe route trims it again.
+   */
+  utmSource?: string
 }
 
 export function EmailSignup({
@@ -64,6 +69,7 @@ export function EmailSignup({
   intent,
   intentLabel,
   askDemand = false,
+  utmSource,
 }: EmailSignupProps) {
   const router = useRouter()
   const hpId = useId()
@@ -108,6 +114,7 @@ export function EmailSignup({
           listType,
           source,
           intent,
+          utm_source: utmSource,
           website,
         }),
       })
@@ -350,7 +357,7 @@ export function EmailSignup({
         {showName && (
           <div>
             <label htmlFor={nameId} className="block text-sm font-medium text-slate-300 mb-2">
-              First Name (optional)
+              First name (optional)
             </label>
             <input
               type="text"
@@ -368,7 +375,7 @@ export function EmailSignup({
 
         <div>
           <label htmlFor={emailId} className="block text-sm font-medium text-slate-300 mb-2">
-            Email Address
+            Email address
           </label>
           <input
             type="email"

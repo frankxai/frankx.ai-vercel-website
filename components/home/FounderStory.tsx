@@ -47,11 +47,11 @@ export function FounderStory() {
           </div>
           <div className="grid min-w-0 grid-cols-1 items-start sm:grid-cols-2 gap-3 sm:gap-5">
             <figure>
-              <Image src="/images/guides/mini-me/collection-01-01.svg" alt="Mini Frank sits on piano keys beside Echo. The poster reads: A feeling. Then a song." width={1122} height={1402} loading="lazy" unoptimized className="h-auto w-full rounded-2xl" />
+              <Image src="/images/guides/mini-me/collection-01-01.svg" alt="Mini Frank plays a note on a grand piano while Echo listens from its rim. The poster reads “A feeling. Then a song.”" width={1122} height={1402} loading="lazy" unoptimized className="h-auto w-full rounded-2xl" />
               <figcaption className="mt-3 text-sm leading-relaxed text-white/65">Start with something you feel.</figcaption>
             </figure>
             <figure className="sm:pt-12">
-              <Image src="/images/guides/mini-me/collection-02-08.svg" alt="Mini Frank and Echo shape a music brief: restless then released, 139 BPM house, Afro percussion, a breathy German and English lead, and a close verse opening into a wide chorus." width={1080} height={1920} loading="lazy" unoptimized className="h-auto w-full rounded-2xl" />
+              <Image src="/images/guides/mini-me/collection-02-08.svg" alt="Mini Frank sets an amber rhythm tile beside Echo. The feeling moves from restless to released. The brief calls for 139 BPM house, Afro percussion, a breathy German and English lead, and a close verse opening into a wide chorus." width={1080} height={1920} loading="lazy" unoptimized className="h-auto w-full rounded-2xl" />
               <figcaption className="mt-3 text-sm leading-relaxed text-white/65">Give the idea a form you can make.</figcaption>
             </figure>
           </div>

@@ -30,6 +30,8 @@ import {
   VoiceReferenceArchitecture,
 } from '@/components/blog/VoiceAgentGuideVisuals'
 import { collectText, slugifyHeading } from '@/lib/heading-id'
+import { LivingArchitectureEmbed } from '@/components/embeds/LivingArchitectureEmbed'
+import { N8nWorkflowEmbed } from '@/components/embeds/N8nWorkflowEmbed'
 
 
 // Embed components for immersive media
@@ -353,6 +355,8 @@ export const mdxComponents: MDXComponents = {
   ApifyResearchWorkbench,
   ApifyResearchArchitecture,
   CreatorStackCostCalculator,
+  LivingArchitectureEmbed,
+  N8nWorkflowEmbed,
   GuideSkillMap,
   GuideSkill,
   Link,

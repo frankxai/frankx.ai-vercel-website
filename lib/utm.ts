@@ -4,7 +4,15 @@
  * No imports, so node:test can load this file directly.
  */
 
-export type UtmMedium = 'social' | 'email' | 'community' | 'referral' | 'partner'
+export type UtmMedium =
+  | 'social'
+  | 'email'
+  | 'community'
+  | 'referral'
+  | 'partner'
+  | 'paid_social'
+  | 'paid_search'
+  | 'ai_ad'
 
 export interface UtmParams {
   /** Platform: x | linkedin | youtube | newsletter | circle | github | <partner-name> */
