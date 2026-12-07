@@ -65,6 +65,7 @@ export async function proxy(request: NextRequest) {
   const protectedPaths = [
     '/dashboard',
     '/admin',
+    '/command-center',
     '/api/dashboard',
     '/api/leads',
     '/api/admin',
