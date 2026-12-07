@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { trackWaitlistJoin } from '@/lib/track'
 import type { NewsletterStream } from '@/lib/newsletter'
 
 const ISSUE_BEATS = [
@@ -83,6 +84,10 @@ function TrackRow({ stream }: { stream: NewsletterStream }) {
         }),
       })
       if (res.ok) {
+        trackWaitlistJoin(
+          { product: stream.listType, source: `newsletter-track-${stream.id}` },
+          await res.clone().json().catch(() => null),
+        )
         setStatus('success')
         setEmail('')
       } else {
@@ -138,12 +143,12 @@ function TrackRow({ stream }: { stream: NewsletterStream }) {
               placeholder="you@domain.com"
               disabled={status === 'loading'}
               required
-              className="min-w-0 flex-1 rounded-md border border-[#343434] bg-[#0e0e0e] px-3.5 py-2.5 text-sm text-[#ededed] placeholder-[#606060] outline-none focus:border-[#ededed] disabled:opacity-50"
+              className="min-w-0 flex-1 rounded-md border border-[#343434] bg-[#0e0e0e] px-3.5 py-2.5 text-sm text-[#ededed] placeholder-[#606060] focus:border-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededed] disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="shrink-0 rounded-md border border-[#343434] bg-[#161616] px-4 py-2.5 text-sm font-medium text-[#ededed] transition-colors hover:border-[#ededed] hover:bg-[#ededed] hover:text-[#0a0a0b] disabled:opacity-50"
+              className="shrink-0 rounded-md border border-[#343434] bg-[#161616] px-4 py-2.5 text-sm font-medium text-[#ededed] transition-colors hover:border-[#ededed] hover:bg-[#ededed] hover:text-[#0a0a0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededed] disabled:opacity-50"
             >
               {status === 'loading' ? '…' : isPro ? 'Notify me' : 'Join'}
             </button>

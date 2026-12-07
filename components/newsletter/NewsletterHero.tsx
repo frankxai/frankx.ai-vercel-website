@@ -92,12 +92,12 @@ export default function NewsletterHero({
                 placeholder="you@domain.com"
                 disabled={allStatus === 'loading'}
                 required
-                className="min-w-0 flex-1 rounded-lg border border-[#343434] bg-[#0e0e0e] px-4 py-3 text-sm text-[#ededed] placeholder-[#606060] outline-none transition-colors focus:border-[#ededed] disabled:opacity-50"
+                className="min-w-0 flex-1 rounded-lg border border-[#343434] bg-[#0e0e0e] px-4 py-3 text-sm text-[#ededed] placeholder-[#606060] transition-colors focus:border-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededed] disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={allStatus === 'loading'}
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#ededed] px-5 py-3 text-sm font-medium text-[#0a0a0b] transition-colors hover:bg-white disabled:opacity-50"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#ededed] px-5 py-3 text-sm font-medium text-[#0a0a0b] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ededed] disabled:opacity-50"
               >
                 {allStatus === 'loading' ? 'Joining…' : 'Join free'}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

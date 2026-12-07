@@ -5,9 +5,9 @@ import { EmailSignup } from '@/components/email-signup'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Frontier Lab — Founding Cohort | FrankX.AI',
+  title: 'Frontier Lab — Interest List | FrankX.AI',
   description:
-    'The private operating room for Frontier Intelligence: weekly runnable agent skills, unfiltered multi-model benchmarks, the Living Builder Vault, and monthly async architecture teardowns.',
+    'The private operating room planned alongside Frontier Intelligence: runnable agent skills, multi-model benchmarks, the Living Builder Vault, and async architecture teardowns.',
   path: '/inner-circle',
 })
 
@@ -40,7 +40,7 @@ export default function InnerCirclePage() {
       <section className="border-b border-[#202020] pb-20 pt-28 sm:pt-36">
         <div className="mx-auto max-w-4xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f34e3f]">
-            Frontier Lab · Founding 100 Cohort
+            Frontier Lab · Interest List
           </p>
 
           <h1 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#ededed] sm:text-5xl lg:text-6xl">
@@ -64,26 +64,26 @@ export default function InnerCirclePage() {
             ))}
           </div>
 
-          {/* Founding 100 Waitlist */}
+          {/* Interest List */}
           <div className="mt-12 border border-[#343434] bg-[#0e0e0e] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202020] pb-4">
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#ededed]">
-                Founding 100 Interest List
+                Frontier Lab Interest List
               </span>
               <span className="font-mono text-xs text-[#909090]">
-                Zero payment today · Notifies first 100 when checkout opens
+                Zero payment today · One note when terms publish
               </span>
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-[#a9a9a9]">
-              Join the Founding 100 list for first access when Polar checkout opens after four
-              consecutive public Frontier Intelligence editions.
+              Join the Frontier Lab interest list to receive one direct note when membership
+              scope, cadence, and checkout open.
             </p>
 
             <EmailSignup
               listType="inner-circle"
               source="frontier-lab-founding"
-              buttonText="Join Founding List"
+              buttonText="Join Interest List"
               placeholder="you@domain.com"
               compact
               className="mt-5"
