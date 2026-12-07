@@ -1,12 +1,16 @@
-import { createMetadata } from '@/lib/seo'
+import type { Metadata } from 'next'
 
-export const metadata = createMetadata({
-  canonical: './',
-  title: 'Content Studio | AI-Powered Content Creation | FrankX',
-  description: 'Create, edit, and publish content with AI assistance. Blog posts, social media, newsletters, and product copy — all in one studio.',
-  path: '/content-studio',
-})
+export const metadata: Metadata = {
+  title: 'Frontier Editorial Workbench | FrankX Studio',
+  description:
+    'Compose 4-beat Frontier Intelligence editions, inspect live 4-gate structural anti-slop telemetry, stage visual asset briefs, and export canonical MDX drafts.',
+  robots: { index: false, follow: false },
+}
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+export default function ContentStudioLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return <>{children}</>
 }
