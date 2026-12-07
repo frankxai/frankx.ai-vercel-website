@@ -9,36 +9,36 @@ import WeeklyIssueCallout from '@/components/newsletter/WeeklyIssueCallout'
 
 const faqItems = [
   {
-    q: 'What is Signal Loop?',
-    a: 'Signal Loop is Frank Riemer\'s main weekly letter on AI architecture, creative systems, music experiments, attention, recovery, and trustworthy human-AI work.',
+    q: 'What is Frontier Intelligence?',
+    a: 'Frontier Intelligence is Frank Riemer\'s weekly Friday publication on frontier AI shifts, sovereign system architectures, creative labs, and runnable agent workflows.',
   },
   {
-    q: 'Can I subscribe to deeper streams?',
-    a: 'Yes. Signal Loop is the main letter. Optional deeper streams exist for AI architecture, music, creative systems, investing, and private build notes.',
+    q: 'What is inside every Friday issue?',
+    a: 'Four structured beats: The Horizon Cut (3–5 AI developments with an architect verdict), The Deep Idea (an original build or creative teardown), The Drop (a runnable skill or prompt pattern), and Live Telemetry.',
   },
   {
-    q: 'How often will I receive emails?',
-    a: 'Signal Loop is sent most weeks. The newsletter hub also publishes deeper editorial lanes; the preferences page manages the delivery categories currently connected to email.',
+    q: 'What is Frontier Lab?',
+    a: 'Frontier Lab is the founding pro tier for builders who want weekly runnable agent skills, unfiltered multi-model benchmarks, full Vault access, and monthly async architecture teardowns.',
   },
   {
-    q: 'Can I unsubscribe anytime?',
-    a: 'Yes. Every email includes an unsubscribe link. You can leave anytime.',
+    q: 'How do preferences and unsubscribing work?',
+    a: 'Every email carries a direct link to update your delivery tracks or unsubscribe in one click.',
   },
 ]
 
 export const metadata = createMetadata({
-  title: 'Signal Loop Newsletter by Frank Riemer | FrankX.AI',
+  title: 'Frontier Intelligence by Frank Riemer | FrankX.AI',
   description:
-    'A grounded weekly letter from Frank Riemer on AI architecture, creative systems, attention, recovery, and trustworthy human-AI work.',
+    'AI, freedom, and imagination for people building what comes next. Every Friday: frontier AI shifts, architecture teardowns, and runnable agent artifacts.',
   path: '/newsletter',
   keywords: [
+    'Frontier Intelligence',
     'Frank Riemer newsletter',
     'FrankX newsletter',
-    'Signal Loop',
     'AI architecture newsletter',
-    'creative systems',
-    'attention and recovery systems',
-    'human AI work',
+    'sovereign AI systems',
+    'agentic workflows',
+    'creative AI studio',
   ],
 })
 
@@ -63,9 +63,9 @@ export default function NewsletterPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${siteUrl}/newsletter#newsletter`,
-        name: 'Signal Loop Newsletter by Frank Riemer',
+        name: 'Frontier Intelligence by Frank Riemer',
         description:
-          'A grounded weekly letter from Frank Riemer on AI architecture, creative systems, music experiments, attention, recovery, and trustworthy human-AI work.',
+          'AI, freedom, and imagination for people building what comes next. Weekly frontier AI shifts, system architectures, and runnable agent artifacts.',
         url: `${siteUrl}/newsletter`,
         numberOfItems: streams.length,
         hasPart: streamItems.map((item) => item.item),
@@ -89,7 +89,7 @@ export default function NewsletterPage() {
   }
 
   return (
-    <main className="relative min-h-screen bg-[#0a0a0b]">
+    <main className="relative min-h-screen bg-[#0a0a0b] text-[#ededed]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}

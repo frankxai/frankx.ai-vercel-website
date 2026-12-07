@@ -1,195 +1,71 @@
 'use client'
 
-import { trackWaitlistJoin } from '@/lib/track'
 import { useState } from 'react'
-import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Mail,
-  CheckCircle2,
-  Check,
-  Clock,
-  Sparkles,
-  Code2,
-  Music,
-  TrendingUp,
-  Flame,
-  Crown,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import type { NewsletterStream } from '@/lib/newsletter'
 
-const iconMap: Record<string, LucideIcon> = {
-  Sparkles,
-  Code2,
-  Music,
-  TrendingUp,
-  Flame,
-  Crown,
-}
-
-// Public newsletter cards use system icons instead of internal character lore.
-const streamCharacters: Record<string, { src: string; name: string }> = {
-}
-
-// Map each stream ID to a thematic ecosystem image
-const streamImages: Record<string, { src: string; alt: string }> = {
-  'creation-chronicles': {
-    src: '/images/ecosystem/13-creation-chronicles.png',
-    alt: 'Signal Loop - weekly systems and creator field notes from Frank Riemer',
+const ISSUE_BEATS = [
+  {
+    num: '01',
+    name: 'The Horizon Cut',
+    share: 'Frontier AI News',
+    detail:
+      'Three to five model, agent, and protocol shifts from the week—filtered down to what changes your stack, what to ignore, and what to ship.',
   },
-  'ai-architect': {
-    src: '/images/ecosystem/15-acos-claude-code.png',
-    alt: 'AI Architect Dispatch — Claude Code, ACOS architecture, and enterprise AI systems',
+  {
+    num: '02',
+    name: 'The Deep Idea',
+    share: 'Vision & Architecture',
+    detail:
+      'One original system teardown, mental model, or creative studio experiment drawn directly from active production work.',
   },
-  'music-lab': {
-    src: '/images/ecosystem/12-creative-ai-toolkit.png',
-    alt: 'FrankX Music Letters — AI music production toolkit and Suno mastery',
+  {
+    num: '03',
+    name: 'The Drop',
+    share: 'Runnable Artifact',
+    detail:
+      'One installable agent skill, evaluated prompt pattern, or studio workflow ready to test in five minutes.',
   },
-  arcanea: {
-    src: '/images/ecosystem/07-arcanea-10-gates.png',
-    alt: 'Creative Systems Research - worldbuilding, media pipelines, and visual systems',
+  {
+    num: '04',
+    name: 'Live Telemetry',
+    share: 'Field Receipts',
+    detail:
+      'Real cost, latency, and quality receipts across multi-model runs—including what broke and how it was fixed.',
   },
-  investor: {
-    src: '/images/ecosystem/05-value-ladder-progression.png',
-    alt: 'Investor Intelligence Brief — AI-powered investing and portfolio strategies',
+]
+
+const INTERACTIVE_INSTRUMENTS = [
+  {
+    code: 'INST-01',
+    title: 'The Freedom Index',
+    description:
+      'Benchmark your personal AI leverage and operating autonomy in 90 seconds, then map your next system build.',
+    cta: 'Run scorecard',
+    href: '/operator-scorecard',
   },
-  'inner-circle': {
-    src: '/images/design-lab/nature-09-crystal-garden.png',
-    alt: 'Inner Circle - private implementation notes, not open yet',
+  {
+    code: 'INST-02',
+    title: 'Frontier Prompt & Skill Library',
+    description:
+      'Inspect 104 structured prompt patterns and agent skills built for Claude Code, Codex, and multi-agent workflows.',
+    cta: 'Browse patterns',
+    href: '/prompts',
   },
-}
+  {
+    code: 'INST-03',
+    title: 'Live Stack Calculators & Canvas',
+    description:
+      'Interactive ROI estimators, strategy canvases, and architecture planners ready in your browser.',
+    cta: 'Open tools',
+    href: '/tools',
+  },
+]
 
-// Email preview mimicking actual email template header
-function EmailPreview({ stream }: { stream: NewsletterStream }) {
-  return (
-    <div className="relative mx-auto w-full max-w-[280px] overflow-hidden rounded-xl border border-white/10 shadow-2xl">
-      {/* Email "app" chrome */}
-      <div className="flex items-center gap-1.5 border-b border-white/5 bg-white/[0.03] px-3 py-2">
-        <div className="h-2 w-2 rounded-full bg-red-500/60" />
-        <div className="h-2 w-2 rounded-full bg-yellow-500/60" />
-        <div className="h-2 w-2 rounded-full bg-green-500/60" />
-        <span className="ml-2 text-[9px] text-white/30">Inbox</span>
-      </div>
-
-      {/* Email header bar */}
-      <div className="border-b border-white/[0.08] bg-white/[0.03] px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <div
-            className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
-            style={{ background: stream.accentHex }}
-          >
-            F
-          </div>
-          <div>
-            <div className="text-[10px] font-medium text-white/80">
-              Frank &lt;frank@frankx.ai&gt;
-            </div>
-            <div className="text-[9px] text-white/30">to me</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Email body */}
-      <div className="px-5 pb-5 pt-6" style={{ background: '#0a0f1a' }}>
-        {/* Star dots */}
-        <div className="mb-4 flex justify-center gap-6">
-          <div
-            className="h-1.5 w-1.5 rounded-full"
-            style={{
-              background: stream.accentHex,
-              boxShadow: `0 0 8px ${stream.accentHex}`,
-            }}
-          />
-          <div
-            className="h-2 w-2 rounded-full"
-            style={{
-              background: '#43BFE3',
-              boxShadow: '0 0 10px rgba(67,191,227,0.8)',
-            }}
-          />
-          <div
-            className="h-1.5 w-1.5 rounded-full"
-            style={{
-              background: '#10B981',
-              boxShadow: '0 0 8px rgba(16,185,129,0.7)',
-            }}
-          />
-        </div>
-
-        {/* Title */}
-        <h4
-          className="mb-1 text-center text-sm font-bold"
-          style={{
-            background: `linear-gradient(135deg, #ffffff, ${stream.accentHex})`,
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          {stream.name}
-        </h4>
-        <p className="mb-4 text-center text-[9px] text-white/40">
-          {stream.tagline}
-        </p>
-
-        {/* Content card preview */}
-        <div
-          className="rounded-lg p-3"
-          style={{
-            background: stream.bgHex,
-            border: `1px solid ${stream.borderHex}`,
-          }}
-        >
-          <div
-            className="mb-1.5 h-1.5 w-16 rounded-full opacity-60"
-            style={{ background: stream.accentHex }}
-          />
-          <div className="space-y-1">
-            <div className="h-1 w-full rounded-full bg-white/10" />
-            <div className="h-1 w-4/5 rounded-full bg-white/10" />
-            <div className="h-1 w-3/5 rounded-full bg-white/10" />
-          </div>
-        </div>
-
-        {/* Second card */}
-        <div className="mt-2 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3">
-          <div className="mb-1.5 h-1.5 w-12 rounded-full bg-cyan-500/40" />
-          <div className="space-y-1">
-            <div className="h-1 w-full rounded-full bg-white/8" />
-            <div className="h-1 w-3/4 rounded-full bg-white/8" />
-          </div>
-        </div>
-
-        {/* CTA button */}
-        <div className="mt-4 flex justify-center">
-          <div
-            className="rounded-md px-6 py-1.5 text-[9px] font-semibold text-white"
-            style={{
-              background: `linear-gradient(135deg, ${stream.accentHex}, #43BFE3)`,
-            }}
-          >
-            Read More
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Individual stream card with ecosystem image + email preview + subscribe
-function StreamCard({
-  stream,
-  index,
-}: {
-  stream: NewsletterStream
-  index: number
-}) {
+function TrackRow({ stream }: { stream: NewsletterStream }) {
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<
-    'idle' | 'loading' | 'success' | 'error'
-  >('idle')
-  const Icon = iconMap[stream.icon] || Mail
-  const image = streamImages[stream.id]
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -200,13 +76,13 @@ function StreamCard({
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, listType: stream.listType }),
+        body: JSON.stringify({
+          email,
+          listType: stream.listType,
+          source: `newsletter-track-${stream.id}`,
+        }),
       })
       if (res.ok) {
-        trackWaitlistJoin(
-          { product: stream.listType, source: 'newsletter-streams' },
-          await res.clone().json().catch(() => null),
-        )
         setStatus('success')
         setEmail('')
       } else {
@@ -217,161 +93,69 @@ function StreamCard({
     }
   }
 
+  const isPro = 'premium' in stream && Boolean(stream.premium)
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08, duration: 0.5 }}
-      className="group relative overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] transition-all hover:border-white/10 hover:bg-white/[0.03]"
-      style={{
-        boxShadow: `0 0 80px -20px ${stream.accentHex}15`,
-      }}
+    <div
+      id={stream.id}
+      className="grid gap-6 py-8 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-10"
     >
-      {/* Premium badge */}
-      {'premium' in stream && stream.premium && (
-        <div className="absolute right-4 top-4 z-10 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
-          Premium
+      <div>
+        <div className="flex flex-wrap items-center gap-3">
+          <h3 className="text-xl font-medium tracking-[-0.02em] text-[#ededed]">
+            {stream.name}
+          </h3>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#909090]">
+            {stream.cadence}
+          </span>
+          {isPro && (
+            <span className="border border-[#343434] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f34e3f]">
+              Founding Pro
+            </span>
+          )}
         </div>
-      )}
-
-      {/* Ecosystem image banner */}
-      {image && (
-        <div className="relative h-48 w-full overflow-hidden border-b border-white/5">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            sizes="(max-width: 768px) 100vw, 1024px"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/60 to-transparent" />
-          {/* Bioluminescent glow accent */}
-          <div
-            className="absolute bottom-0 left-0 right-0 h-px"
-            style={{
-              background: `linear-gradient(90deg, transparent, ${stream.accentHex}60, transparent)`,
-              boxShadow: `0 0 20px 2px ${stream.accentHex}30`,
-            }}
-          />
-        </div>
-      )}
-
-      <div className="grid gap-0 md:grid-cols-2">
-        {/* Left: Email preview */}
-        <div className="flex items-center justify-center border-b border-white/5 bg-black/20 p-6 md:border-b-0 md:border-r">
-          <div className="transform transition-transform group-hover:scale-[1.02]">
-            <EmailPreview stream={stream} />
-          </div>
-        </div>
-
-        {/* Right: Info + subscribe */}
-        <div className="flex flex-col justify-between p-6">
-          <div>
-            {/* Header */}
-            <div className="mb-4 flex items-center gap-3">
-              {streamCharacters[stream.id] ? (
-                <Image
-                  src={streamCharacters[stream.id].src}
-                  alt={streamCharacters[stream.id].name}
-                  width={48}
-                  height={48}
-                  className="rounded-xl"
-                  style={{
-                    boxShadow: `0 0 20px -6px ${stream.accentHex}50`,
-                  }}
-                />
-              ) : (
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-xl"
-                  style={{ background: stream.bgHex }}
-                >
-                  <Icon
-                    className="h-5 w-5"
-                    style={{ color: stream.accentHex }}
-                  />
-                </div>
-              )}
-              <div>
-                <h3 className="text-lg font-bold text-white">{stream.name}</h3>
-                <div className="flex items-center gap-2 text-xs text-white/40">
-                  <Clock className="h-3 w-3" />
-                  {stream.cadence}
-                  {streamCharacters[stream.id] && (
-                    <span className="text-white/25">
-                      {streamCharacters[stream.id].name}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Description */}
-            <p className="mb-4 text-sm leading-relaxed text-slate-400">
-              {stream.description}
-            </p>
-
-            {/* Sample topics */}
-            <div className="mb-5 space-y-1.5">
-              {stream.sampleTopics.slice(0, 3).map((topic) => (
-                <div
-                  key={topic}
-                  className="flex items-start gap-2 text-xs text-slate-500"
-                >
-                  <Check
-                    className="mt-0.5 h-3 w-3 flex-shrink-0"
-                    style={{ color: stream.accentHex }}
-                  />
-                  {topic}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Subscribe form */}
-          <AnimatePresence mode="wait">
-            {status === 'success' ? (
-              <motion.div
-                key="success"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3"
-              >
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span className="text-sm font-medium text-emerald-300">
-                  Subscribed
-                </span>
-              </motion.div>
-            ) : (
-              <motion.form
-                key="form"
-                onSubmit={handleSubscribe}
-                className="flex gap-2"
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  disabled={status === 'loading'}
-                  className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-all focus:border-white/20 disabled:opacity-50"
-                />
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="flex-shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-50"
-                  style={{
-                    background: `linear-gradient(135deg, ${stream.accentHex}, ${stream.accentHex}cc)`,
-                  }}
-                >
-                  {status === 'loading' ? '...' : 'Join'}
-                </button>
-              </motion.form>
-            )}
-          </AnimatePresence>
-        </div>
+        <p className="mt-2 text-sm leading-relaxed text-[#a9a9a9]">
+          {stream.description}
+        </p>
+        <p className="mt-2 font-mono text-[11px] text-[#606060]">
+          Audience: {stream.audience}
+        </p>
       </div>
-    </motion.div>
+
+      <div>
+        {status === 'success' ? (
+          <div className="flex items-center gap-2 border border-emerald-500/30 bg-[#0e0e0e] px-4 py-3 text-sm text-[#ededed]">
+            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <span>Subscribed to {stream.name}.</span>
+          </div>
+        ) : (
+          <form onSubmit={handleSubscribe} className="flex gap-2">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-label={`Email for ${stream.name}`}
+              placeholder="you@domain.com"
+              disabled={status === 'loading'}
+              required
+              className="min-w-0 flex-1 rounded-md border border-[#343434] bg-[#0e0e0e] px-3.5 py-2.5 text-sm text-[#ededed] placeholder-[#606060] outline-none focus:border-[#ededed] disabled:opacity-50"
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="shrink-0 rounded-md border border-[#343434] bg-[#161616] px-4 py-2.5 text-sm font-medium text-[#ededed] transition-colors hover:border-[#ededed] hover:bg-[#ededed] hover:text-[#0a0a0b] disabled:opacity-50"
+            >
+              {status === 'loading' ? '…' : isPro ? 'Notify me' : 'Join'}
+            </button>
+          </form>
+        )}
+        {status === 'error' && (
+          <p className="mt-1.5 text-xs text-[#f34e3f]">
+            Could not subscribe right now. Please retry.
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -381,14 +165,102 @@ export default function StreamShowcase({
   streams: NewsletterStream[]
 }) {
   return (
-    <section className="py-16">
-      <div className="mx-auto max-w-5xl space-y-8 px-6">
-        {streams.map((stream, i) => (
-          <div key={stream.id} id={stream.id}>
-            <StreamCard stream={stream} index={i} />
+    <>
+      {/* 4-Beat Issue Architecture */}
+      <section className="border-b border-[#202020] py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#909090]">
+                Inside every edition
+              </p>
+              <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[#ededed]">
+                Four crisp beats. Built to ship from.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm text-[#a9a9a9]">
+              Every Friday edition runs through the same tight structure so you can scan it in four minutes or build from it all weekend.
+            </p>
           </div>
-        ))}
-      </div>
-    </section>
+
+          <div className="divide-y divide-[#202020] border-y border-[#202020]">
+            {ISSUE_BEATS.map((beat) => (
+              <div
+                key={beat.num}
+                className="grid gap-4 py-6 md:grid-cols-[120px_220px_1fr] md:items-baseline"
+              >
+                <span className="font-mono text-xs text-[#f34e3f]">
+                  {beat.num} · {beat.share}
+                </span>
+                <h3 className="text-lg font-medium text-[#ededed]">{beat.name}</h3>
+                <p className="text-sm leading-relaxed text-[#a9a9a9]">{beat.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Instruments (Modern Lead Magnets) */}
+      <section className="border-b border-[#202020] bg-[#0e0e0e] py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-10">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#909090]">
+              Interactive instruments
+            </p>
+            <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[#ededed]">
+              Start with live tools before Friday arrives.
+            </h2>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            {INTERACTIVE_INSTRUMENTS.map((item) => (
+              <div
+                key={item.code}
+                className="flex flex-col justify-between border-t border-[#343434] pt-6"
+              >
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#f34e3f]">
+                    {item.code}
+                  </span>
+                  <h3 className="mt-3 text-lg font-medium text-[#ededed]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#a9a9a9]">
+                    {item.description}
+                  </p>
+                </div>
+                <Link
+                  href={item.href}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#ededed] underline decoration-[#343434] underline-offset-8 transition-colors hover:decoration-[#ededed]"
+                >
+                  {item.cta}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Optional Topic Tracks (preserving all stream anchors cleanly) */}
+      <section className="border-b border-[#202020] py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mb-8">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#909090]">
+              All tracks
+            </p>
+            <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[#ededed]">
+              Choose the flagship or add a specialized dispatch.
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#202020] border-y border-[#202020]">
+            {streams.map((stream) => (
+              <TrackRow key={stream.id} stream={stream} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
