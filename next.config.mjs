@@ -533,6 +533,10 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/images/studio-editions/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/books/:slug.pdf',
         has: [{ type: 'query', key: 'download', value: '1' }],
         headers: [{ key: 'Content-Disposition', value: 'attachment' }],

@@ -42,15 +42,15 @@ export function innerCircleWaitlistEmail(ctx: InnerCircleEmailContext) {
   const greeting = ctx.name ? `Hi ${ctx.name}` : 'Hi there'
 
   return {
-    subject: `You're on the Inner Circle interest list`,
-    preview: 'One note when the scope is real. No payment is collected.',
+    subject: `You're on the Frontier Lab interest list`,
+    preview: 'One note when membership terms and checkout open. Zero payment is collected.',
     plainText: `${greeting},
 
-You're on the Inner Circle interest list.
+You're on the Frontier Lab (formerly Inner Circle) interest list.
 
-Inner Circle is not currently open. It is not a paid membership or a live community, and no payment is collected.
+Frontier Lab is in pre-launch and checkout is closed. Zero payment is collected here.
 
-You'll get one note when the scope, cadence and operating contract are real, plus occasional FrankX field notes. Unsubscribe anytime.
+You'll receive one direct note when the weekly operating room, terms, and checkout open, plus occasional Frontier Intelligence notes. Unsubscribe anytime.
 
 If you have a question, hit reply.
 

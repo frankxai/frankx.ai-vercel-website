@@ -1,68 +1,108 @@
 import Link from 'next/link'
-import { ArrowRight, LockKeyhole } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { EmailSignup } from '@/components/email-signup'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Inner Circle Notes — Interest List',
+  title: 'Frontier Lab — Interest List | FrankX.AI',
   description:
-    'A possible deeper editorial lane for implementation notes. Not currently a paid membership or open program.',
+    'The private operating room planned alongside Frontier Intelligence: runnable agent skills, multi-model benchmarks, the Living Builder Vault, and async architecture teardowns.',
   path: '/inner-circle',
 })
 
+const PILLARS = [
+  {
+    num: '01',
+    title: 'Weekly Runnable Artifact Drop',
+    body: 'Tested Claude, Codex, and MCP skills with evaluation cases, ready to run in your own workflow every week.',
+  },
+  {
+    num: '02',
+    title: 'Unfiltered Multi-Model Benchmarks',
+    body: 'Real token cost, latency, and quality receipts from production agent runs across frontier and open models.',
+  },
+  {
+    num: '03',
+    title: 'Living Builder Vault',
+    body: 'Direct access to 104 evaluated prompt patterns, live stack matrices, and complete system architecture notes.',
+  },
+  {
+    num: '04',
+    title: 'Monthly Async Architecture Teardowns',
+    body: 'Submit an engineering, product, or creative pipeline bottleneck and get a written system teardown shared with the lab.',
+  },
+]
+
 export default function InnerCirclePage() {
   return (
-    <main tabIndex={-1} className="min-h-screen bg-[#0a0a0b] text-white">
-      <section className="relative overflow-hidden border-b border-white/[0.07]">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_10%,rgba(245,158,11,0.12),transparent_34%)]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-4xl px-5 pb-20 pt-32 text-center sm:px-8 lg:pb-28 lg:pt-40">
-          <LockKeyhole
-            className="mx-auto h-6 w-6 text-amber-200"
-            aria-hidden="true"
-          />
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.24em] text-amber-200/75">
-            Private build notes · interest list
+    <main tabIndex={-1} className="min-h-screen bg-[#0a0a0b] text-[#ededed]">
+      <section className="border-b border-[#202020] pb-20 pt-28 sm:pt-36">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f34e3f]">
+            Frontier Lab · Interest List
           </p>
-          <h1 className="mt-6 text-5xl font-bold tracking-[-0.045em] sm:text-6xl">
-            Inner Circle is not currently open.
+
+          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#ededed] sm:text-5xl lg:text-6xl">
+            Frontier Lab — the builder&apos;s operating room.
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-white/66">
-            The name is reserved for a possible deeper editorial lane:
-            implementation notes, system decisions, and work-in-progress
-            receipts. It is not currently a paid membership, live community, or
-            available product.
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a9a9a9] sm:text-lg">
+            Built for architects, founders, and sovereign creators who ship on the AI frontier.
+            Every week delivers runnable agent skills, raw model benchmarks, and inspectable system
+            architecture.
           </p>
-          <div className="mx-auto mt-10 max-w-xl rounded-[1.5rem] border border-amber-300/15 bg-amber-300/[0.035] p-6 text-left sm:p-8">
-            <p className="text-sm leading-6 text-white/65">
-              Join the interest list only if you want one note when the scope,
-              cadence, and operating contract are real. No payment is collected.
+
+          {/* Pillars */}
+          <div className="mt-14 grid gap-8 border-y border-[#202020] py-10 sm:grid-cols-2">
+            {PILLARS.map((pillar) => (
+              <div key={pillar.num}>
+                <span className="font-mono text-xs text-[#f34e3f]">{pillar.num}</span>
+                <h2 className="mt-2 text-lg font-medium text-[#ededed]">{pillar.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#a9a9a9]">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Interest List */}
+          <div className="mt-12 border border-[#343434] bg-[#0e0e0e] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202020] pb-4">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#ededed]">
+                Frontier Lab Interest List
+              </span>
+              <span className="font-mono text-xs text-[#909090]">
+                Zero payment today · One note when terms publish
+              </span>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-[#a9a9a9]">
+              Join the Frontier Lab interest list to receive one direct note when membership
+              scope, cadence, and checkout open.
             </p>
+
             <EmailSignup
               listType="inner-circle"
-              source="inner-circle-interest"
-              buttonText="Register interest"
-              placeholder="Founder email"
+              source="frontier-lab-founding"
+              buttonText="Join Interest List"
+              placeholder="you@domain.com"
               compact
               className="mt-5"
             />
           </div>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+          <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
               href="/newsletter"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/70 underline decoration-white/25 underline-offset-8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#ededed] underline decoration-[#343434] underline-offset-8 hover:decoration-[#ededed]"
             >
-              Read the public Signal Loop
+              Read Frontier Intelligence (Free)
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/founders-circle"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/70 underline decoration-white/25 underline-offset-8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#a9a9a9] underline decoration-[#343434] underline-offset-8 hover:text-[#ededed]"
             >
-              Looking for strategic access? Founder’s Circle
+              Strategic collaborator tier: Founder&apos;s Circle
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

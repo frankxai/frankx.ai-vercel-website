@@ -1,16 +1,73 @@
 {
-  "version": "1.0",
-  "updatedAt": "2026-02-19T11:30:00Z",
-  "philosophy": "Hub & Spoke content topology: every pillar has one Hub article that links to all Spoke articles. Each article atomizes into 6 platform formats. Distribution follows a 1→10 multiplier.",
+  "version": "2.0",
+  "updatedAt": "2026-12-04T05:00:00Z",
+  "owner": "Starlight Intelligence / FrankX",
+  "philosophy": "Hub-and-spoke authority engine aligned to the Focus Ladder: one researched pillar yields 25 native assets across web guides, GitHub skill packs, SVG diagrams, Remotion/short video, audio editions, and recurring partner stacks.",
+  "focusLadder": {
+    "free": "Starlight Kernel (open source), claude-skills-library, implementation guides, books read online",
+    "diy": "Agentic Income Operating Desk ($67), Multi-Agent Ops Playbook (EUR 149-199), All-Access Pass (EUR 349)",
+    "dfy": "Managed agent teams running inside isolated Cloudflare Workers for Platforms tenants with Kernel receipts",
+    "collaboratorCircle": "Application-only Founder Collaborator Circle (capped at 3 founder-led companies; fixed monthly decision block plus quarterly deep session)"
+  },
+  "professions": [
+    {
+      "id": "forward-deployed-engineers",
+      "name": "Forward Deployed Engineers",
+      "route": "/for/forward-deployed-engineers",
+      "primaryGoal": "Ship evaluated, spend-capped multi-agent systems inside live customer environments within five days.",
+      "anchorGuide": "/guides/forward-deployed-ai-engineering",
+      "newsletterStream": "ai-architect"
+    },
+    {
+      "id": "ai-native-founders",
+      "name": "AI-Native Founders",
+      "route": "/for/ai-native-founders",
+      "primaryGoal": "Scale category-defining software and media IP with small human teams and isolated agent fleets.",
+      "anchorGuide": "/guides/billion-dollar-ai-native-company-architecture",
+      "newsletterStream": "ai-architect"
+    },
+    {
+      "id": "architects",
+      "name": "AI Architects & Principal Engineers",
+      "route": "/for/architects",
+      "primaryGoal": "Design multi-model routing, MCP security boundaries, progressive disclosure memory, and edge tenants.",
+      "anchorGuide": "/guides/enterprise-ai-architecture-and-mcp-control-planes",
+      "newsletterStream": "ai-architect"
+    },
+    {
+      "id": "ai-engineers",
+      "name": "Staff & Applied AI Engineers",
+      "route": "/for/ai-engineers",
+      "primaryGoal": "Replace fragile prompt chains with deterministic eval suites, CI quality gates, and typed tool contracts.",
+      "anchorGuide": "/guides/agentic-engineering-mastery-2026",
+      "newsletterStream": "ai-architect"
+    },
+    {
+      "id": "experts-and-thinkers",
+      "name": "Domain Experts, Authors & Researchers",
+      "route": "/for/experts-and-thinkers",
+      "primaryGoal": "Turn deep domain judgment into structured books, searchable knowledge bases, and installable skill packs.",
+      "anchorGuide": "/guides/agentic-obsidian-second-brain",
+      "newsletterStream": "creation-chronicles"
+    },
+    {
+      "id": "creators",
+      "name": "Creative Directors & Media Builders",
+      "route": "/for/creators",
+      "primaryGoal": "Produce editorial visuals, programmatic video, and Suno music catalogs under strict quality and rights gates.",
+      "anchorGuide": "/guides/higgsfield-ai-video-guide",
+      "newsletterStream": "creation-chronicles"
+    }
+  ],
   "pillars": [
     {
       "id": "ai-architecture",
-      "name": "AI Architecture & Engineering",
+      "name": "Forward Deployed AI & Production Architecture",
       "color": "#43BFE3",
       "icon": "cpu",
-      "description": "Production AI systems, enterprise patterns, agent orchestration. Positions Frank as the technical authority.",
-      "audience": "Senior engineers, CTOs, AI architects, enterprise decision-makers",
-      "hubArticle": "frankx-intelligence-ecosystem-complete-guide",
+      "description": "Field-tested multi-agent orchestration, MCP security, edge tenant isolation, and deterministic verification gates.",
+      "audience": "Forward deployed engineers, AI architects, principal engineers",
+      "hubArticle": "forward-deployed-ai-engineering",
       "spokes": [
         "production-llm-agents-oci-part-1-architecture",
         "production-llm-agents-oci-part-2-agent-patterns",
@@ -49,11 +106,11 @@
     },
     {
       "id": "creator-tools",
-      "name": "Creator Tools & ACOS",
+      "name": "Agent Skills, MCP & Developer Tooling",
       "color": "#AB47C7",
       "icon": "terminal",
-      "description": "The Agentic Creator OS, Claude Code mastery, developer tools. Drives product adoption and open-source community.",
-      "audience": "Developers, creators using AI tools, Claude Code users, open-source community",
+      "description": "Modular SKILL.md packs, claude-skills-library, mcp-doctor, and cross-harness quality gates for Claude Code, Codex, and Gemini.",
+      "audience": "Multi-agent operators, coding-agent builders, OSS contributors",
       "hubArticle": "agentic-creator-os-complete-guide",
       "spokes": [
         "acos-v10-autonomous-intelligence",
@@ -138,11 +195,11 @@
     },
     {
       "id": "creative-systems",
-      "name": "Creative Systems & Music",
+      "name": "Creative Media IP, Audio & Anti-Slop Visuals",
       "color": "#10B981",
       "icon": "music",
-      "description": "AI music production, Vibe OS, creative frameworks. The fun, personality-driven pillar that makes Frank relatable and memorable.",
-      "audience": "Music producers, creators, artists, people curious about AI creativity",
+      "description": "Programmatic video, native image pipelines, 845-track Suno catalog workflows, voice agents, and Arcanea worldbuilding.",
+      "audience": "Creative technologists, media operators, AI music producers",
       "hubArticle": "suno-prompt-engineering-complete-guide",
       "spokes": [
         "music-as-consciousness-technology",
@@ -157,7 +214,10 @@
         "ai-doesnt-have-to-be-soulless",
         "science-of-state-change-music",
         "creators-life-architecture-guide",
-        "creators-ai-toolkit-workshop"
+        "creators-ai-toolkit-workshop",
+        "ultimate-elevenlabs-workflow-2026",
+        "ultimate-higgsfield-workflow-2026",
+        "voice-ai-agents-2026-elevenlabs-hume-audio"
       ],
       "contentAtoms": {
         "blog": "Production guides, creative philosophy, workflow breakdowns (1500-3000 words)",
@@ -217,48 +277,130 @@
         "opusPro": "Screen recordings of Claude Code sessions, real development footage",
         "canva": "Weekly recap cards, milestone announcements, changelog graphics"
       }
+    },
+    {
+      "id": "ai-native-companies",
+      "name": "AI-Native Founders & Category-Scale Economics",
+      "color": "#F59E0B",
+      "icon": "trending-up",
+      "description": "How small teams build category-scale software, digital product ladders, and media IP using BYOK and spend-capped edge tenants.",
+      "audience": "AI-native founders, technical CEOs, product builders",
+      "hubArticle": "billion-dollar-ai-native-company-architecture",
+      "spokes": [
+        "golden-age-of-intelligence",
+        "golden-age-field-guide",
+        "creator-intelligence-systems-2026",
+        "eu-inc-28th-regime-european-startups",
+        "ai-agents-transform-due-diligence",
+        "building-deal-flow-pipelines-ai",
+        "iacos-investment-research-os",
+        "conscious-ai-for-entrepreneurs",
+        "frankx-business-plan-canvas"
+      ],
+      "contentAtoms": {
+        "blog": "Unit-economics breakdowns, build logs, and founder playbooks",
+        "xThread": "Small-team leverage architectures and capital efficiency numbers",
+        "linkedin": "Operating-model essays and multi-brand distribution charts",
+        "youtubeShort": "60s stack and unit-economics walkthroughs",
+        "infographic": "Operating plane diagrams and revenue-ladder maps",
+        "newsletter": "Sunday 'Signal Loop' essays and Tuesday founder dispatches"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "standard",
+          "audience": "expert",
+          "aspectRatio": "16:9"
+        },
+        "remotion": "Animated unit-economics and operating-plane explainers",
+        "vis": "Cloudflare R2 + VIS 3.0 asset tracking"
+      }
+    },
+    {
+      "id": "human-state-sanctuaries",
+      "name": "Human State & Starlight Sanctuaries",
+      "color": "#6366F1",
+      "icon": "heart",
+      "description": "Starlight Sanctuaries: breathwork and nervous-system training for people who work with machines.",
+      "audience": "Operators, founders, and engineers carrying high cognitive load",
+      "hubArticle": "meaning-as-operating-system",
+      "spokes": [
+        "predictive-mind-reality-models",
+        "no-bad-parts-sovereign-ai",
+        "embodied-creator-os",
+        "science-of-state-change-music"
+      ],
+      "contentAtoms": {
+        "blog": "Source-cited nervous-system, attention, and recovery protocols",
+        "xThread": "Practical recovery checklists for high-intensity build sprints",
+        "linkedin": "Founder sustainability and attention stewardship notes",
+        "youtubeShort": "60s guided breathwork cadence synced to original Suno audio",
+        "infographic": "State-regulation protocols and protocol comparison tables",
+        "newsletter": "Featured Sunday Signal Loop closing reflection"
+      },
+      "tools": {
+        "infogenius": {
+          "style": "minimalist",
+          "audience": "college",
+          "aspectRatio": "16:9"
+        },
+        "suno": "Original ambient and harmonic tracks from the 845-track catalog",
+        "vis": "Editorial photography and serene light-field cards"
+      }
     }
   ],
   "atomizationRules": {
-    "blogToX": "Extract 3-5 key principles, each becomes a tweet. Hook tweet is a bold claim or question. Final tweet links back.",
-    "blogToLinkedIn": "Rewrite as personal narrative. First 2 lines must hook. Include 1 specific metric. End with soft question CTA.",
-    "blogToNewsletter": "Summarize in 3 paragraphs: what, why it matters, link to deep dive.",
-    "blogToShort": "Find the single most surprising insight. Script 30-60s around it. Text overlay + voiceover or music.",
-    "blogToInfographic": "Extract the framework/model/comparison. Use InfoGenius with pillar-specific style settings.",
-    "blogToCarousel": "Break into 5-8 slides in Canva. Slide 1 = hook, slides 2-7 = points, slide 8 = CTA."
+    "blogToX": "Open with a zero-link thesis post carrying one concrete benchmark or architecture diagram; place the canonical link in the reply.",
+    "blogToLinkedIn": "Lead with the architectural constraint and decision trade-off; ship an 8-slide 4:5 PDF carousel for deep guides.",
+    "blogToNewsletter": "Distill the core mechanism, measured numbers, and one direct link inside Tuesday AI Systems Dispatch or Sunday Signal Loop.",
+    "blogToShort": "Isolate one verifiable demo or diagram and render a 45-60s Remotion or terminal video clip.",
+    "blogToInfographic": "Render crisp typography and architecture topologies via SVG/code overlays rather than raw image-model text.",
+    "blogToCarousel": "8-slide 4:5 deck: Slide 1 problem and concrete number, Slides 2-6 mechanism, Slide 7 proof/receipt, Slide 8 human next step."
+  },
+  "affiliateStrategy": {
+    "activeDirectHops": [
+      "/go/elevenlabs",
+      "/go/higgsfield",
+      "/go/wispr",
+      "/go/apify"
+    ],
+    "policy": "Disclose affiliate relationship directly above or beside every /go/[slug] link; route dead-end non-affiliate queries (OpenAI, Anthropic, Google, Midjourney, Runway) toward FrankX playbooks and Starlight Kernel."
   },
   "distributionSchedule": {
     "monday": {
-      "platform": "linkedin",
-      "type": "thought leadership",
+      "platform": "web-and-x",
+      "type": "AI News Intelligence Cut + LinkedIn decision post",
       "pillar": "ai-architecture"
     },
     "tuesday": {
-      "platform": "x",
-      "type": "technical thread",
-      "pillar": "creator-tools"
+      "platform": "newsletter-and-blog",
+      "type": "AI Systems & Founder Dispatch + technical teardown",
+      "pillar": "ai-architecture"
     },
     "wednesday": {
-      "platform": "linkedin",
-      "type": "business insight",
-      "pillar": "ai-business"
+      "platform": "github-and-web",
+      "type": "Skill/Comparison page + X terminal video demo",
+      "pillar": "creator-tools"
     },
     "thursday": {
-      "platform": "x",
-      "type": "behind the scenes",
-      "pillar": "meta-content"
+      "platform": "youtube-and-guides",
+      "type": "Ultimate Guide update + 10-min walkthrough + 3 Shorts",
+      "pillar": "ai-native-companies"
     },
     "friday": {
-      "platform": "all",
-      "type": "creative/fun",
-      "pillar": "creative-systems"
+      "platform": "linkedin-and-x",
+      "type": "Founder teardown + 8-slide PDF carousel",
+      "pillar": "ai-native-companies"
     },
     "saturday": {
-      "platform": "newsletter",
-      "type": "weekly digest",
-      "pillar": "all"
+      "platform": "cross-brand",
+      "type": "Arcanea / GenCreator media IP and audio showcase",
+      "pillar": "creative-systems"
     },
-    "sunday": { "platform": "youtube", "type": "short", "pillar": "rotating" }
+    "sunday": {
+      "platform": "newsletter",
+      "type": "Signal Loop weekly ship log + book chapter + reader prompt",
+      "pillar": "human-state-sanctuaries"
+    }
   },
   "youtubeShorts": {
     "sources": [
@@ -304,14 +446,15 @@
   },
   "metrics": {
     "weeklyTargets": {
-      "xPosts": 5,
-      "linkedinPosts": 3,
-      "newsletter": 1,
-      "youtubeShorts": 2,
-      "blogPosts": 1,
-      "infographics": 1
+      "ultimateGuidesOrUpdates": 1,
+      "blogAndNewsPieces": 3,
+      "newsletters": 2,
+      "youtubeLongVideos": 1,
+      "shortFormVideos": 4,
+      "linkedinCarouselsAndPosts": 4,
+      "xThreadsAndPosts": 12
     },
-    "hubSpokeRatio": "Each Hub should link to 8+ Spokes. Each Spoke links back to Hub + 2 sibling Spokes.",
+    "hubSpokeRatio": "Every pillar hub links to 8+ spokes; every spoke links up to its pillar hub, one /for/[profession] page, and one Focus Ladder next step.",
     "socializedPosts": 3,
     "unsocializedPosts": 78,
     "coverage": "3.7%"
