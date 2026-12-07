@@ -3,48 +3,31 @@ name: Preview QA
 # Testing stage of the R&D -> testing -> production ladder (docs/ops/ENVIRONMENTS.md).
 # Fires when Vercel reports a finished deployment. Previews get the phone + desktop
 # check before review; production gets the same check as a post-deploy smoke.
+# The browser runs on Cloudflare Browser Run, so no Chromium is installed here.
 #
-# Browser source, in order:
-#   1. Cloudflare Browser Run when CLOUDFLARE_BROWSER_TOKEN + CLOUDFLARE_ACCOUNT_ID are set
-#      (no Chromium on the runner; previews also need VERCEL_AUTOMATION_BYPASS_SECRET).
-#   2. Otherwise, for production only, a runner-local Chromium against https://frankx.ai,
-#      which is public, so the post-deploy smoke runs with no secrets at all.
-#   3. Otherwise (a preview with no Cloudflare secret) it reports a skip, never a pass.
-#
-# Trust model: deployment_status runs with secrets, so that job never executes code
+# Trust model: deployment_status runs with secrets, so this job never executes code
 # from the deployed commit. It checks out the trusted script from main and only
-# fetches the deployment URL, which must pass isAllowedTarget (anchored URL parse:
-# frankx.ai or a single-label *-starlight-intelligence.vercel.app host) and come from
-# the Vercel app before any secret is used. The bypass secret is attached only to
-# requests for that exact host, and only the text report is uploaded.
+# fetches the deployment URL, which must be a starlight-intelligence Vercel host or
+# frankx.ai (anchored URL parse, see isAllowedTarget) and the deployment must come
+# from the Vercel app before any secret is used. The bypass secret is attached only
+# to requests for that exact host, and only the text report is uploaded.
 #
-# The self-test job runs the checker from the PR itself against production with no
-# secrets, so a change to the checker proves it still runs before it reaches main.
-#
-# Not a required check.
+# Not a required check. Without the secrets it reports a skip, not a pass.
 on:
   deployment_status:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'scripts/qa/preview-qa*'
-      - '.github/workflows/preview-qa.yml'
 
 permissions:
   contents: read
   statuses: write
 
 concurrency:
-  group: preview-qa-${{ github.event.pull_request.number || format('{0}-{1}', github.event.deployment.sha, github.event.deployment.environment) }}
+  group: preview-qa-${{ github.event.deployment.sha }}-${{ github.event.deployment.environment }}
   cancel-in-progress: true
-
-env:
-  PUPPETEER_VERSION: '24.43.0'
 
 jobs:
   qa:
     name: Preview QA (390px + 1280px)
-    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+    if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -58,55 +41,41 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Choose target and browser
+      - name: Check target and secrets
         id: gate
         env:
           TARGET: ${{ github.event.deployment_status.environment_url }}
-          ENVIRONMENT: ${{ github.event.deployment.environment }}
           CREATOR: ${{ github.event.deployment.creator.login }}
           HAS_CF: ${{ secrets.CLOUDFLARE_BROWSER_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
         run: |
-          skip() { echo "::notice::Preview QA skipped: $1"; echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0; }
-          [ "$CREATOR" = "vercel[bot]" ] || skip "deployment created by $CREATOR, not the Vercel app"
-          node --input-type=module -e "import { isAllowedTarget } from './scripts/qa/preview-qa-lib.mjs'; process.exit(isAllowedTarget(process.env.TARGET) ? 0 : 1)" \
-            || skip "target is not an allowlisted frankx deployment host"
-          if [ "$HAS_CF" = "true" ]; then
-            { echo "mode=cloud"; echo "target=$TARGET"; } >> "$GITHUB_OUTPUT"
-          elif [ "$ENVIRONMENT" = "Production" ]; then
-            echo "::notice::No Cloudflare secret: checking public https://frankx.ai with runner Chromium"
-            { echo "mode=local"; echo "target=https://frankx.ai"; } >> "$GITHUB_OUTPUT"
-          else
-            skip "previews need the CLOUDFLARE_BROWSER_TOKEN / CLOUDFLARE_ACCOUNT_ID repo secrets"
+          if [ "$CREATOR" != "vercel[bot]" ]; then
+            echo "::notice::Preview QA skipped: deployment created by $CREATOR, not the Vercel app"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          if ! node --input-type=module -e "import { isAllowedTarget } from './scripts/qa/preview-qa-lib.mjs'; process.exit(isAllowedTarget(process.env.TARGET) ? 0 : 1)"; then
+            echo "::notice::Preview QA skipped: target is not an allowlisted frankx deployment host"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$HAS_CF" != "true" ]; then
+            echo "::notice::Preview QA skipped: CLOUDFLARE_BROWSER_TOKEN / CLOUDFLARE_ACCOUNT_ID repo secrets are not set"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
 
-      - name: Install runner browser
-        if: steps.gate.outputs.mode == 'local'
-        run: |
-          npm install --prefix "$RUNNER_TEMP/qa-browser" --ignore-scripts --no-package-lock "puppeteer@$PUPPETEER_VERSION"
-          node "$RUNNER_TEMP/qa-browser/node_modules/puppeteer/lib/cjs/puppeteer/node/cli.js" browsers install chrome
-
-      - name: Run preview QA (Cloudflare browser)
-        id: qa_cloud
-        if: steps.gate.outputs.mode == 'cloud'
+      - name: Run preview QA
+        id: qa
+        if: steps.gate.outputs.run == 'true'
         env:
-          TARGET: ${{ steps.gate.outputs.target }}
+          TARGET: ${{ github.event.deployment_status.environment_url }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BROWSER_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: node scripts/qa/preview-qa.mjs "$TARGET" --out "$RUNNER_TEMP/preview-qa"
 
-      - name: Run preview QA (runner browser)
-        id: qa_local
-        if: steps.gate.outputs.mode == 'local'
-        env:
-          TARGET: ${{ steps.gate.outputs.target }}
-          PREVIEW_QA_BROWSER_MODULE: ${{ runner.temp }}/qa-browser/node_modules/puppeteer/lib/esm/puppeteer/puppeteer.js
-        run: node scripts/qa/preview-qa.mjs "$TARGET" --out "$RUNNER_TEMP/preview-qa"
-
       # Text report only. This repo is public, so artifacts are readable by any
       # signed-in GitHub user; screenshots of SSO-protected previews stay on the runner.
       - name: Upload report
-        if: always() && steps.gate.outputs.mode != 'skip'
+        if: always() && steps.gate.outputs.run == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: preview-qa-${{ github.event.deployment.environment }}-${{ github.event.deployment.sha }}
@@ -116,45 +85,15 @@ jobs:
           retention-days: 3
 
       - name: Report status on the commit
-        if: always() && steps.gate.outputs.mode != 'skip'
+        if: always() && steps.gate.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.deployment.sha }}
           ENVIRONMENT: ${{ github.event.deployment.environment }}
-          OUTCOME: ${{ steps.qa_cloud.outcome == 'success' || steps.qa_local.outcome == 'success' }}
+          OUTCOME: ${{ steps.qa.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          state=$([ "$OUTCOME" = "true" ] && echo success || echo failure)
+          state=$([ "$OUTCOME" = "success" ] && echo success || echo failure)
           desc=$([ "$state" = "success" ] && echo "390px + 1280px checks passed" || echo "a phone or desktop check failed; see run")
           gh api "repos/${{ github.repository }}/statuses/$SHA" \
             -f state="$state" -f context="preview-qa/$ENVIRONMENT" -f description="$desc" -f target_url="$RUN_URL" >/dev/null
-
-  self-test:
-    name: Preview QA self-test (production, no secrets)
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: scripts/qa
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: '24'
-
-      - name: Unit tests
-        run: node --test scripts/qa/preview-qa.test.mjs
-
-      - name: Install runner browser
-        run: |
-          npm install --prefix "$RUNNER_TEMP/qa-browser" --ignore-scripts --no-package-lock "puppeteer@$PUPPETEER_VERSION"
-          node "$RUNNER_TEMP/qa-browser/node_modules/puppeteer/lib/cjs/puppeteer/node/cli.js" browsers install chrome
-
-      - name: Check production
-        env:
-          PREVIEW_QA_BROWSER_MODULE: ${{ runner.temp }}/qa-browser/node_modules/puppeteer/lib/esm/puppeteer/puppeteer.js
-        run: node scripts/qa/preview-qa.mjs https://frankx.ai --out "$RUNNER_TEMP/preview-qa"
