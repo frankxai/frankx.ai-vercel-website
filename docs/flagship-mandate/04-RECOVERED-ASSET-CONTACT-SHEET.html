@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrankX — Recovered & Canonical Asset Contact Sheet (SHA-256 Verified)</title>
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --card: #121318;
+      --border: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.95);
+      --muted: rgba(255,255,255,0.68);
+      --emerald: #10b981;
+      --cyan: #43bfe3;
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 36px 24px 72px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; }
+    .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+    h1 { margin: 8px 0 10px; font-size: 2.2rem; letter-spacing: -0.02em; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat strong { display: block; font-size: 1.65rem; color: var(--emerald); }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+    .filter-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: var(--emerald); color: #05120d; border-color: var(--emerald); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .card.hidden { display: none; }
+    .thumb { aspect-ratio: 16/10; background: #070709; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .body { padding: 16px; display: grid; gap: 8px; font-size: 0.82rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-family: var(--mono); font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
+    .badge.canon { color: var(--emerald); border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.1); }
+    .badge.cand { color: var(--amber); border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.1); }
+    .badge.dup { color: var(--cyan); border-color: rgba(67,191,227,0.45); background: rgba(67,191,227,0.1); }
+    code { font-family: var(--mono); font-size: 0.72rem; color: var(--cyan); word-break: break-all; }
+    .dam-box { margin-top: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    pre { margin: 10px 0 0; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); white-space: pre-wrap; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Mandate Deliverable 04 · Starlight DAM &amp; VIS Provenance Contact Sheet</div>
+      <h1>Recovered &amp; Canonical Asset Contact Sheet</h1>
+      <p style="color:var(--muted); margin:0;">
+        Every image SHA-256 hashed and deduplicated. Recovered Downloads images remain strictly <code>candidate-pending-founder-approval</code> until Frank signs off on promotion into canonical identity (§7).
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>21</strong><span>Downloads Scanned</span></div>
+        <div class="stat"><strong>15</strong><span>Unique Recovered</span></div>
+        <div class="stat"><strong>6</strong><span>Exact Duplicates Collapsed</span></div>
+        <div class="stat"><strong>10</strong><span>Canonical Repo Assets</span></div>
+        <div class="stat"><strong>25</strong><span>Total Verified Entries</span></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button type="button" class="filter-btn active" data-filter="all">All (25)</button>
+      <button type="button" class="filter-btn" data-filter="canonical-approved">Canonical Approved (10)</button>
+      <button type="button" class="filter-btn" data-filter="candidate-pending-founder-approval">Candidate Pending Approval (15)</button>
+      <button type="button" class="filter-btn" data-filter="has-dups">Has Exact Duplicates</button>
+    </div>
+
+    <div class="grid" id="assetGrid">
+      <article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-04.png" alt="frankx-archive-04.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-01 · frankx-archive-04.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Bridge across two hardcover monographs</div>
+            <div class="row">
+              <span>Mini-Frank, Core-Crew</span>
+              <span>1122x1402 · 1997.6 KB</span>
+            </div>
+            <div>SHA-256: <code>58248f729e0430ed27764a1c…</code></div>
+            <div>DAM Key: <code>candidates/frankx/58248f729e04-frankx-archive-04.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-05.png" alt="frankx-archive-05.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-02 · frankx-archive-05.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 2014.6 KB</span>
+            </div>
+            <div>SHA-256: <code>51d7edb8809208f573e4b507…</code></div>
+            <div>DAM Key: <code>candidates/frankx/51d7edb88092-frankx-archive-05.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-10.png" alt="frankx-archive-10.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-03 · frankx-archive-10.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 2108.4 KB</span>
+            </div>
+            <div>SHA-256: <code>b277066ad268448549c8063b…</code></div>
+            <div>DAM Key: <code>candidates/frankx/b277066ad268-frankx-archive-10.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-14.png" alt="frankx-archive-14.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-04 · frankx-archive-14.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 2042.3 KB</span>
+            </div>
+            <div>SHA-256: <code>06fa1c98c5bd0a90401b6f10…</code></div>
+            <div>DAM Key: <code>candidates/frankx/06fa1c98c5bd-frankx-archive-14.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-15.png" alt="frankx-archive-15.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-05 · frankx-archive-15.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 2108.2 KB</span>
+            </div>
+            <div>SHA-256: <code>cbd5de3c19b43e9b9618f0a3…</code></div>
+            <div>DAM Key: <code>candidates/frankx/cbd5de3c19b4-frankx-archive-15.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-17.png" alt="frankx-archive-17.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-06 · frankx-archive-17.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 1949.8 KB</span>
+            </div>
+            <div>SHA-256: <code>593f1dfca50dbdc3d147104a…</code></div>
+            <div>DAM Key: <code>candidates/frankx/593f1dfca50d-frankx-archive-17.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-archive-22.png" alt="frankx-archive-22.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-07 · frankx-archive-22.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Recovered experimental studio study</div>
+            <div class="row">
+              <span>Mini-Frank / Studio-Archive</span>
+              <span>1122x1402 · 2029.3 KB</span>
+            </div>
+            <div>SHA-256: <code>bccbf6cb0b9fa03ded475bac…</code></div>
+            <div>DAM Key: <code>candidates/frankx/bccbf6cb0b9f-frankx-archive-22.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/frankx-meaningful-creation-studio-concept.png" alt="frankx-meaningful-creation-studio-concept.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-08 · frankx-meaningful-creation-studio-concept.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Editorial systems & brass geometry studio scene</div>
+            <div class="row">
+              <span>Mini-Frank, Core-Crew</span>
+              <span>1536x1024 · 2213.4 KB</span>
+            </div>
+            <div>SHA-256: <code>c875c0874062d13f913af7e3…</code></div>
+            <div>DAM Key: <code>candidates/frankx/c875c0874062-frankx-meaningful-creation-studio-concept.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="1">
+          <div class="thumb"><img src="./assets/recovered/midnight-android-guitarist-in-amsterdam-1.png" alt="midnight-android-guitarist-in-amsterdam-1.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-09 · midnight-android-guitarist-in-amsterdam-1.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Amsterdam canal nocturnal music cinema</div>
+            <div class="row">
+              <span>Android-Guitarist</span>
+              <span>1536x1024 · 2025.5 KB</span>
+            </div>
+            <div>SHA-256: <code>ca4b715083c7629edf6dfe59…</code></div>
+            <div>DAM Key: <code>candidates/frankx/ca4b715083c7-midnight-android-guitarist-in-amsterdam-1.png</code></div>
+            <div class="row"><span class="badge dup">1 exact dup(s) collapsed</span></div>
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="1">
+          <div class="thumb"><img src="./assets/recovered/midnight-playback-with-two-androids-2.png" alt="midnight-playback-with-two-androids-2.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-10 · midnight-playback-with-two-androids-2.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Music & listening lounge cinema</div>
+            <div class="row">
+              <span>Cybernetic-Listeners</span>
+              <span>1536x1024 · 2429.8 KB</span>
+            </div>
+            <div>SHA-256: <code>2833a49e5490b8afb80af9eb…</code></div>
+            <div>DAM Key: <code>candidates/frankx/2833a49e5490-midnight-playback-with-two-androids-2.png</code></div>
+            <div class="row"><span class="badge dup">1 exact dup(s) collapsed</span></div>
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="1">
+          <div class="thumb"><img src="./assets/recovered/mini-frank-canonical-likeness.png" alt="mini-frank-canonical-likeness.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-11 · mini-frank-canonical-likeness.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Likeness turnaround sheet</div>
+            <div class="row">
+              <span>Mini-Frank</span>
+              <span>1536x1024 · 2361.1 KB</span>
+            </div>
+            <div>SHA-256: <code>9a7553c440c7bf5c7a1a88a0…</code></div>
+            <div>DAM Key: <code>candidates/frankx/9a7553c440c7-mini-frank-canonical-likeness.png</code></div>
+            <div class="row"><span class="badge dup">1 exact dup(s) collapsed</span></div>
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="2">
+          <div class="thumb"><img src="./assets/recovered/mini-frank-core-cast.png" alt="mini-frank-core-cast.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-12 · mini-frank-core-cast.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Core companion material & turnaround sheet</div>
+            <div class="row">
+              <span>Ceramic-Bot, Copper-Bot, Crimson-Lobster</span>
+              <span>1536x1024 · 2582.3 KB</span>
+            </div>
+            <div>SHA-256: <code>09bb733175c5f1f2f37f8869…</code></div>
+            <div>DAM Key: <code>candidates/frankx/09bb733175c5-mini-frank-core-cast.png</code></div>
+            <div class="row"><span class="badge dup">2 exact dup(s) collapsed</span></div>
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="1">
+          <div class="thumb"><img src="./assets/recovered/mini-frank-studio-story-reference.png" alt="mini-frank-studio-story-reference.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-13 · mini-frank-studio-story-reference.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">4-panel Amsterdam atelier story grammar</div>
+            <div class="row">
+              <span>Mini-Frank, Core-Crew, Collaborator</span>
+              <span>1536x1024 · 2816.7 KB</span>
+            </div>
+            <div>SHA-256: <code>6ac72b7f0cdbe8a2da643d56…</code></div>
+            <div>DAM Key: <code>candidates/frankx/6ac72b7f0cdb-mini-frank-studio-story-reference.png</code></div>
+            <div class="row"><span class="badge dup">1 exact dup(s) collapsed</span></div>
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/study-core-2026-10-09-v1.png" alt="study-core-2026-10-09-v1.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-14 · study-core-2026-10-09-v1.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Core cast material & silhouette study</div>
+            <div class="row">
+              <span>Core-Cast-Study</span>
+              <span>1024x1536 · 2074.1 KB</span>
+            </div>
+            <div>SHA-256: <code>3d612b64a0e0f0cc5a56206f…</code></div>
+            <div>DAM Key: <code>candidates/frankx/3d612b64a0e0-study-core-2026-10-09-v1.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="candidate-pending-founder-approval" data-dups="0">
+          <div class="thumb"><img src="./assets/recovered/study-external-2026-10-09-v1.png" alt="study-external-2026-10-09-v1.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>recovered-15 · study-external-2026-10-09-v1.png</strong>
+              <span class="badge cand">candidate-pending-founder-approval</span>
+            </div>
+            <div style="color:var(--muted);">Secondary ecosystem companion shelf</div>
+            <div class="row">
+              <span>Companion-Niche-Cast (8 mascots)</span>
+              <span>1024x1536 · 2150.6 KB</span>
+            </div>
+            <div>SHA-256: <code>8dba36afa91969ee62dd1d44…</code></div>
+            <div>DAM Key: <code>candidates/frankx/8dba36afa919-study-external-2026-10-09-v1.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/frank-presenting-oracle-2025.jpg" alt="frank-presenting-oracle-2025.jpg" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-01 · frank-presenting-oracle-2025.jpg</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Hero & Speaking human anchor</div>
+            <div class="row">
+              <span>Frank Riemer (Real Photo)</span>
+              <span>1920x1440 · 291.6 KB</span>
+            </div>
+            <div>SHA-256: <code>e4e7d0123ae0f2cf17305d85…</code></div>
+            <div>DAM Key: <code>canonical/frankx/e4e7d0123ae0-frank-presenting-oracle-2025.jpg</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/ai-architecture-atelier-v2.webp" alt="ai-architecture-atelier-v2.webp" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-02 · ai-architecture-atelier-v2.webp</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Orbital Glass backdrop & AI Architecture hero</div>
+            <div class="row">
+              <span>Atelier Architecture</span>
+              <span>1586x992 · 182.5 KB</span>
+            </div>
+            <div>SHA-256: <code>37fd4cf423f32d817509bf46…</code></div>
+            <div>DAM Key: <code>canonical/frankx/37fd4cf423f3-ai-architecture-atelier-v2.webp</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/music-lab-studio-v2.webp" alt="music-lab-studio-v2.webp" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-03 · music-lab-studio-v2.webp</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Music Lab studio scene</div>
+            <div class="row">
+              <span>Music Lab Studio</span>
+              <span>1586x992 · 185.7 KB</span>
+            </div>
+            <div>SHA-256: <code>3bb65b30f9d0ad050d383202…</code></div>
+            <div>DAM Key: <code>canonical/frankx/3bb65b30f9d0-music-lab-studio-v2.webp</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/star-show-us.jpg" alt="star-show-us.jpg" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-04 · star-show-us.jpg</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Approved homepage featured release cover</div>
+            <div class="row">
+              <span>Star Show Us Release Art</span>
+              <span>1024x1024 · 151.7 KB</span>
+            </div>
+            <div>SHA-256: <code>cecf6826cd5b70d694c70005…</code></div>
+            <div>DAM Key: <code>canonical/frankx/cecf6826cd5b-star-show-us.jpg</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/golden-age-cover.png" alt="golden-age-cover.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-05 · golden-age-cover.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover</div>
+            <div class="row">
+              <span>Book: The Golden Age</span>
+              <span>848x1264 · 748.3 KB</span>
+            </div>
+            <div>SHA-256: <code>4a052c97fa394c7c562d2c21…</code></div>
+            <div>DAM Key: <code>canonical/frankx/4a052c97fa39-golden-age-cover.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/architects-playbook-cover.png" alt="architects-playbook-cover.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-06 · architects-playbook-cover.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover</div>
+            <div class="row">
+              <span>Book: Architect's Playbook</span>
+              <span>848x1264 · 533.7 KB</span>
+            </div>
+            <div>SHA-256: <code>451da5fd6f5851832841fcc4…</code></div>
+            <div>DAM Key: <code>canonical/frankx/451da5fd6f58-architects-playbook-cover.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/personal-ai-coe-cover.png" alt="personal-ai-coe-cover.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-07 · personal-ai-coe-cover.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover</div>
+            <div class="row">
+              <span>Book: Personal AI CoE</span>
+              <span>848x1264 · 895.8 KB</span>
+            </div>
+            <div>SHA-256: <code>1418b4ab49b466f68ced19b6…</code></div>
+            <div>DAM Key: <code>canonical/frankx/1418b4ab49b4-personal-ai-coe-cover.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/vibe-os-cover.png" alt="vibe-os-cover.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-08 · vibe-os-cover.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover</div>
+            <div class="row">
+              <span>Book: Vibe OS</span>
+              <span>848x1264 · 458.9 KB</span>
+            </div>
+            <div>SHA-256: <code>ab602b7fdb6d50857d736624…</code></div>
+            <div>DAM Key: <code>canonical/frankx/ab602b7fdb6d-vibe-os-cover.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/love-and-poetry-cover.png" alt="love-and-poetry-cover.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-09 · love-and-poetry-cover.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover</div>
+            <div class="row">
+              <span>Book: Love & Poetry</span>
+              <span>848x1264 · 779.1 KB</span>
+            </div>
+            <div>SHA-256: <code>1d7636f5c7998e4da6c1662b…</code></div>
+            <div>DAM Key: <code>canonical/frankx/1d7636f5c799-love-and-poetry-cover.png</code></div>
+            
+          </div>
+        </article>
+<article class="card" data-status="canonical-approved" data-dups="0">
+          <div class="thumb"><img src="./assets/canonical/hoffnung-cover-v2.png" alt="hoffnung-cover-v2.png" /></div>
+          <div class="body">
+            <div class="row">
+              <strong>canon-10 · hoffnung-cover-v2.png</strong>
+              <span class="badge canon">canonical-approved</span>
+            </div>
+            <div style="color:var(--muted);">Published monograph cover (DE/EN)</div>
+            <div class="row">
+              <span>Book: Hoffnung / Hope</span>
+              <span>1200x1788 · 2585.0 KB</span>
+            </div>
+            <div>SHA-256: <code>d8ab45624af9c76a11537de6…</code></div>
+            <div>DAM Key: <code>canonical/frankx/d8ab45624af9-hoffnung-cover-v2.png</code></div>
+            
+          </div>
+        </article>
+    </div>
+
+    <div class="dam-box">
+      <div class="kicker">Reusing Starlight DAM &amp; VIS Registry (No Competing Registry)</div>
+      <p style="color:var(--muted); margin:6px 0 0;">
+        Once approved by Frank, ingest via <code>starlight-dam</code> (Cloudflare R2 + D1 + Vectorize) using SHA-256 dedupe and sync into <code>data/visual-registry.json</code>:
+      </p>
+      <pre># 1. Verify starlight-dam Worker tests &amp; deploy (see starlight-dam/docs/DEPLOY.md)
+# 2. Ingest approved assets with generation provenance &amp; character identity:
+node scripts/dam-ingest-from-manifest.mjs --manifest docs/flagship-mandate/04-ASSET-PROVENANCE-MANIFEST.json --status approved</pre>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#assetGrid .card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-filter');
+          cards.forEach(function (c) {
+            if (f === 'all') c.classList.remove('hidden');
+            else if (f === 'has-dups') c.classList.toggle('hidden', Number(c.getAttribute('data-dups')) === 0);
+            else c.classList.toggle('hidden', c.getAttribute('data-status') !== f);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
