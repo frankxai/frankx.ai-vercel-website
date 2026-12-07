@@ -18,6 +18,7 @@ type JsonLdType =
   | 'VideoObject'
   | 'CollectionPage'
   | 'QAPage'
+  | 'ImageObject'
 
 type JsonLdProps = {
   type?: JsonLdType

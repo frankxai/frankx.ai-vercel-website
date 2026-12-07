@@ -1,117 +1,44 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowRight, Mail, Sparkles } from 'lucide-react'
-import FrankOmega from '@/components/FrankOmega'
+import { ArrowRight } from 'lucide-react'
 
 export default function NewsletterCTA() {
   return (
-    <>
-      {/* How it works — Aurora accented */}
-      <section className="relative border-t border-white/5 py-16 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden>
-          <div className="absolute top-0 right-0 h-56 w-72 rounded-full bg-cyan-500/[0.05] blur-[120px]" />
-          <div className="absolute bottom-0 left-0 h-48 w-60 rounded-full bg-violet-500/[0.04] blur-[100px]" />
-        </div>
-        <div className="relative mx-auto max-w-4xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 text-center"
-          >
-            <h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">
-              How it works
-            </h2>
-            <p className="text-slate-400">
-              Start with the main letter. Explore deeper editorial lanes only
-              when they matter.
+    <section className="py-20">
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="grid gap-10 border-t border-[#202020] pt-14 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#f34e3f]">
+              Next edition · Friday 11:00 CET
             </p>
-          </motion.div>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em] text-[#ededed] sm:text-4xl">
+              Build with sharper signal.
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a9a9a9]">
+              Start free with Frontier Intelligence every Friday, or register for the Founding 100
+              cohort inside Frontier Lab for runnable agent skills, model benchmarks, and full Vault
+              access.
+            </p>
+          </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
-            {[
-              {
-                step: '01',
-                title: 'Join Signal Loop',
-                desc: 'The main weekly note carries the clearest AI, creative, and performance signal.',
-              },
-              {
-                step: '02',
-                title: 'Read what held up',
-                desc: 'Systems, experiments, and stories are shared only after they survive real use.',
-              },
-              {
-                step: '03',
-                title: 'Stay in control',
-                desc: 'No pressure loops. Leave any time, or update the delivery categories connected to your address.',
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-6"
-              >
-                <div className="mb-3 text-2xl font-bold text-white/10">
-                  {item.step}
-                </div>
-                <h3 className="mb-2 font-semibold text-white">{item.title}</h3>
-                <p className="text-sm text-slate-400">{item.desc}</p>
-              </motion.div>
-            ))}
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <a
+              href="#creation-chronicles"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#ededed] px-5 py-3 text-sm font-medium text-[#0a0a0b] transition-colors hover:bg-white"
+            >
+              Join Frontier Intelligence
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/inner-circle"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#343434] px-5 py-3 text-sm font-medium text-[#ededed] transition-colors hover:border-[#ededed]"
+            >
+              Explore Frontier Lab
+            </Link>
           </div>
         </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-16">
-        <div className="mx-auto max-w-3xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-2xl border border-white/10 bg-gradient-to-b from-violet-900/20 to-cyan-900/20 p-10 text-center overflow-hidden"
-          >
-            {/* Aurora orbs inside card */}
-            <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-violet-500/[0.12] blur-[80px] pointer-events-none" aria-hidden />
-            <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-cyan-500/[0.10] blur-[80px] pointer-events-none" aria-hidden />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-32 w-32 rounded-full bg-emerald-500/[0.06] blur-[60px] pointer-events-none" aria-hidden />
-            <div className="relative mx-auto mb-6">
-              <FrankOmega variant="pixar-blue" size="sm" glow rounded />
-            </div>
-            <h2 className="relative mb-3 text-2xl font-bold text-white sm:text-3xl">
-              Start with one clear signal
-            </h2>
-            <p className="relative mx-auto mb-4 max-w-md text-slate-400">
-              Signal Loop is the main letter from Frank. It covers the systems,
-              experiments, and decisions most likely to help you think and ship.
-            </p>
-            <p className="relative mx-auto mb-8 max-w-sm text-xs text-blue-400/60 italic">
-              &ldquo;No tricks. Just the signal that survived the week.&rdquo; — Frank
-            </p>
-            <div className="relative flex flex-wrap justify-center gap-4">
-              <a
-                href="#creation-chronicles"
-                className="group flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition-all hover:-translate-y-0.5"
-              >
-                <Mail className="h-4 w-4" />
-                Start with Signal Loop
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-              <Link
-                href="/blog"
-                className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-medium text-white transition-all hover:bg-white/5"
-              >
-                Read the blog first
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

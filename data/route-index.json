@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1100,
+    "total": 1103,
     "aliases": 61,
     "byType": {
       "core": 24,
@@ -9,7 +9,7 @@
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 290,
+      "blog": 293,
       "research": 23,
       "guide": 48,
       "library": 89,
@@ -4128,6 +4128,17 @@
       "type": "blog"
     },
     {
+      "href": "/blog/the-problem-on-your-own-desk",
+      "title": "Can the newsletter use that cover?",
+      "description": "The studio already has the picture. The harder thing to find is the person who cleared it for Sunday’s newsletter.",
+      "tags": [
+        "product design",
+        "digital asset management",
+        "AI architecture"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/the-research-generation-flywheel-sandcastles-higgsfield-grok-2026",
       "title": "Short-form video research: turn one observed pattern into a controlled test",
       "description": "Research short-form hooks, write an original brief, generate selective Higgsfield footage and measure qualified visits with one-variable tests.",
@@ -4509,6 +4520,28 @@
         "AI Architecture",
         "Claude Code",
         "Production AI"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/what-the-machine-should-remember",
+      "title": "The other archive.webp",
+      "description": "Two covers share a filename. Only one is 1,440 pixels wide. Which one did the editor approve?",
+      "tags": [
+        "Postgres",
+        "durable execution",
+        "digital asset management"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/who-can-spend-the-next-euro",
+      "title": "Both agents checked the balance",
+      "description": "Two render jobs cost €8 apiece. The studio has €10. The interesting part happens between checking the balance and spending it.",
+      "tags": [
+        "agent payments",
+        "spending controls",
+        "studio operations"
       ],
       "type": "blog"
     },

@@ -121,11 +121,11 @@ function AuroraBackground() {
         transition={shouldReduceMotion ? undefined : { duration: 25, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Tertiary violet blob */}
+      {/* Subtle graphite atmospheric sheen */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.03) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(148, 163, 184, 0.03) 0%, transparent 70%)',
           filter: 'blur(128px)',
         }}
       />
@@ -165,37 +165,18 @@ function FeaturedTrack({ track }: { track: FeaturedTrackData }) {
 // HERO
 // ============================================================================
 
-// Both H1 lines rotate off one index, so there is one clock and one timer. The
-// Jan-2026 hero ran two desynced timers and crossed every verb with every tail;
-// that was only a problem because its tails were not all valid objects of its
-// verbs ("Create your golden age"). Here the constraint is explicit instead:
-//
-//   EVERY tail must read correctly after EVERY verb.
-//
-// Hold that and the cross-product is a feature — 3 x 7 gives 21 headlines from
-// ten lines of copy. Add to either list weekly; the only rule beyond the one
-// above is to keep the two lengths COPRIME, or the pairing repeats early
-// (4 verbs x 8 tails yields 8 combinations, not 32).
-//
-// Index 0 of each is the anchor headline: what SSR, no-JS, and reduced-motion
-// render, so it never depends on hydration. Keep the aria-label on the H1 in
-// sync with it.
-//
-// The verb owns line one alone so a width change (Build vs Architect differ by
-// ~120px at 7xl) only moves that line's ragged right edge; "your" rides on line
-// two with the noun it belongs to.
+// The first verb and tail form the server-rendered, accessible headline.
+// Both lists rotate on one timer. Keep their lengths coprime and read every
+// pairing aloud before changing them.
 const heroVerbs = ['Build', 'Design', 'Architect']
 const heroTails = [
-  'intelligence that compounds.',
-  'your AI Center of Excellence.',
-  'your AI Operating System.',
-  'your Agentic Creator OS.',
-  'your GenCreator OS.',
-  'your Music Production OS.',
-  'your Second Brain.',
+  'a world you can hear.',
+  'a studio for late nights.',
+  'a home for your stories.',
+  'a room for a loud idea.',
 ]
 
-const heroOutcome = 'Explore your highest-leverage AI move.'
+const heroOutcome = 'Songs, stories and experiments from Amsterdam.'
 
 // Serif italic on a two-stop emerald→cyan wash is the premium tell.
 const heroVerbClassName =
@@ -222,7 +203,7 @@ let splitTextRegistered = false
 // the column width and the loaded font, and because the lists are meant to grow
 // weekly — a hard-coded min-height would silently go stale on the first
 // addition. Candidates are measured in a detached probe instead of being
-// rendered invisibly in the H1, which would put all seven tails into the
+// rendered invisibly in the H1, which would put every candidate into the
 // heading's text content for crawlers.
 function useReservedLineHeight(
   ref: React.RefObject<HTMLSpanElement | null>,
@@ -387,6 +368,7 @@ function SplitFlipLine({
 }
 
 function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
+  const heroRef = useRef<HTMLElement>(null)
   const [isHeadlinePaused, setIsHeadlinePaused] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
@@ -396,6 +378,48 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
     () => false,
   )
   const isRotating = hasHydrated && !shouldReduceMotion
+
+  // Reveal policy: hero *copy* never animates (headline, outcome, bio, quote).
+  // Only the badge chip, the CTA row and the featured-track panel carry
+  // data-hero-arrive, so the message is readable at first paint and the
+  // motion reads as chrome settling rather than content loading.
+  // Subtle SSR-safe entrance reveal: never starts at opacity: 0 and only runs
+  // when hydration settles within 450ms so late restores never flash LCP elements.
+  useEffect(() => {
+    const root = heroRef.current
+    if (!root) return
+    if (typeof performance !== 'undefined' && performance.now() > 450) return
+
+    let disposed = false
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (disposed) return
+      const ctx = gsap.context(() => {
+        const targets = root.querySelectorAll('[data-hero-arrive]')
+        if (!targets.length) return
+        gsap.fromTo(
+          targets,
+          { y: 14, opacity: 0.88 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            overwrite: 'auto',
+          },
+        )
+      }, root)
+
+      return () => ctx.revert()
+    })
+
+    return () => {
+      disposed = true
+      mm.revert()
+    }
+  }, [])
 
   // 4.4s, not the old 3.2s: the per-character wipe plus the tail's 0.12s offset
   // runs ~1.3s, and a phrase needs to sit still long enough to actually be read.
@@ -412,20 +436,28 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
   }, [isRotating, isHeadlinePaused])
 
   return (
-    <section className="relative flex items-start overflow-x-clip pb-16 pt-24 md:pb-20 md:pt-28">
+    <section
+      ref={heroRef}
+      className="relative flex items-start overflow-x-clip pb-16 pt-24 md:pb-20 md:pt-28"
+    >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:gap-16">
           {/* Left Column — Text Content */}
           <div className="order-1 min-w-0 space-y-8">
             <div className="space-y-6">
-              <div className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span className="min-w-0 text-sm text-white/60">AI architecture · agentic systems · creator intelligence</span>
+              <div
+                data-hero-arrive
+                className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#121317]/90 px-3.5 py-1.5 backdrop-blur-xl"
+              >
+                <span className="font-mono text-[10px] tracking-[0.08em] text-emerald-300/80">[01]</span>
+                <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="min-w-0 text-sm text-white/70">Frank Riemer · Amsterdam</span>
               </div>
 
               <h1
                 className="max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-6xl"
-                aria-label="Build intelligence that compounds."
+                aria-label="Build a world you can hear."
               >
                 <SplitFlipLine
                   text={heroVerbs[phraseIndex % heroVerbs.length]}
@@ -444,7 +476,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
               </h1>
 
               <div className="mt-5 flex max-w-2xl items-center gap-3">
-                <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/75 sm:text-2xl">
+                <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/80 sm:text-2xl">
                   {heroOutcome}
                 </p>
                 {/* Always rendered so hydration never shifts the headline; only
@@ -468,10 +500,9 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 </button>
               </div>
 
-              <p className="max-w-2xl text-lg leading-8 text-white/60 md:text-xl">
-                Most AI advice is noise. Here are the working blueprints: personal Centers of
-                Excellence and agentic operating systems—built
-                with your own keys on your own terms.
+              <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
+                I write music with friends, publish books, and architect production AI systems.
+                Start with Star Show Us for the studio sound, or step straight into the blueprints and field guides.
               </p>
 
               <div className="flex items-center gap-3">
@@ -483,13 +514,13 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
             </div>
 
             {/* CTAs — full-width on 320px; labels wrap instead of overflowing the viewport */}
-            <div className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4">
+            <div data-hero-arrive className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
-                href="/ai-architecture"
-                onClick={() => trackEvent('hero_cta_click', { type: 'ai_architecture' })}
+                href="#featured-track"
+                onClick={() => trackEvent('hero_cta_click', { type: 'featured_track' })}
                 className="group flex h-auto min-h-14 w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black px-5 py-3 text-center text-base font-medium leading-snug shadow-lg shadow-emerald-500/20 transition-[background-color,box-shadow,transform] hover:shadow-xl hover:shadow-emerald-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] active:scale-[0.98] sm:w-auto sm:px-8 sm:py-0"
               >
-                <span className="text-balance">Inspect the Blueprints</span>
+                <span className="text-balance">Open the record player</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -498,7 +529,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 onClick={() => trackEvent('hero_cta_click', { type: 'ecosystem' })}
                 className="flex h-auto min-h-14 w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-center text-base font-medium leading-snug text-white backdrop-blur-xl transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] sm:w-auto sm:px-8 sm:py-0"
               >
-                <span className="text-balance">Map the Ecosystem</span>
+                <span className="text-balance">Meet the projects</span>
               </Link>
             </div>
 
@@ -509,7 +540,14 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
           </div>
 
           {/* Right Column — Featured Track */}
-          <div className="relative order-2 min-w-0">
+          <div id="featured-track" data-hero-arrive className="relative order-2 min-w-0 scroll-mt-24">
+            <div className="mb-3 hidden items-center gap-3 lg:flex">
+              <span className="font-mono text-[10px] tracking-[0.08em] text-emerald-300/75">[02]</span>
+              <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-white/50">
+                Studio signal
+              </span>
+            </div>
             <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-emerald-300/60 lg:hidden">
               Latest studio release · optional listening
             </p>
@@ -535,7 +573,7 @@ function AuthorityBar() {
     <section className="py-16 md:py-20 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -576,7 +614,7 @@ const products = [
     title: 'Agentic Creator OS',
     description: 'An open creator operating system for agent skills, commands, and repeatable workflows running on your own keys.',
     href: '/acos',
-    color: 'violet' as const,
+    color: 'cyan' as const,
   },
   {
     title: 'AI Architecture Hub',
@@ -588,13 +626,13 @@ const products = [
     title: 'Music Lab',
     description: 'Playable browser instruments (violin, piano, drums, and pads) with guided notes and tabs.',
     href: '/music-lab',
-    color: 'orange' as const,
+    color: 'amber' as const,
   },
   {
     title: 'Sovereign Creator Blueprint',
     description: 'The complete 4-layer architecture connecting local-first agents, digital assets, and independent revenue streams.',
     href: '/gencreator/blueprints',
-    color: 'magenta' as const,
+    color: 'emerald' as const,
   },
 ]
 
@@ -603,7 +641,7 @@ function ProductsTools() {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
@@ -624,7 +662,7 @@ function ProductsTools() {
           {products.map((product, i) => (
             <motion.div
               key={product.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
@@ -818,7 +856,7 @@ function CreativeWorlds() {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="relative rounded-3xl overflow-hidden"
@@ -881,12 +919,12 @@ function DesignLab() {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-10"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-fuchsia-400/50">
+          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-cyan-300/70">
             Visual Experiments
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
@@ -902,7 +940,7 @@ function DesignLab() {
           {designLabImages.map((img, i) => (
             <motion.div
               key={img.src}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={false}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
@@ -922,7 +960,7 @@ function DesignLab() {
 
         <Link
           href="/design-lab"
-          className="inline-flex items-center gap-2 text-sm font-medium text-fuchsia-400 hover:text-fuchsia-300 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
         >
           Visit Design Lab
           <ArrowRight className="w-4 h-4" />
@@ -943,7 +981,7 @@ function BooksShowcase({ books }: { books: BookData[] }) {
     <section id="books" className="scroll-mt-24 py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
@@ -973,7 +1011,7 @@ function BooksShowcase({ books }: { books: BookData[] }) {
           {books.map((book, i) => (
             <motion.div
               key={book.slug}
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
@@ -1013,7 +1051,7 @@ function LibraryShowcase({ libraryBooks }: { libraryBooks: LibraryBookData[] }) 
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
@@ -1051,7 +1089,7 @@ function LibraryShowcase({ libraryBooks }: { libraryBooks: LibraryBookData[] }) 
           {libraryBooks.slice(0, 5).map((book, i) => (
             <motion.div
               key={book.slug}
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
@@ -1085,7 +1123,7 @@ function LibraryShowcase({ libraryBooks }: { libraryBooks: LibraryBookData[] }) 
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-white/60"
@@ -1110,7 +1148,7 @@ function LatestArticles({ posts }: { posts: LatestPost[] }) {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 md:mb-16"
@@ -1131,7 +1169,7 @@ function LatestArticles({ posts }: { posts: LatestPost[] }) {
           {posts.map((post, i) => (
             <motion.div
               key={post.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
@@ -1196,7 +1234,7 @@ const learningCards = [
     description: 'Video tutorials and workshop recordings.',
     href: '/watch',
     image: '/images/blog/creators-ai-toolkit-workshop-hero.png',
-    color: 'violet' as const,
+    color: 'cyan' as const,
   },
   {
     title: 'Tools & Resources',
@@ -1212,7 +1250,7 @@ function LearningHub() {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-10"
@@ -1232,7 +1270,7 @@ function LearningHub() {
           {learningCards.map((card, i) => (
             <motion.div
               key={card.href}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
@@ -1276,7 +1314,7 @@ function EmailCTA() {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-12 text-center backdrop-blur-xl"
@@ -1338,7 +1376,7 @@ function FAQSection({ faqs }: { faqs: FAQItem[] }) {
     <section className="py-24 lg:py-32 border-t border-white/5">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
@@ -1352,7 +1390,7 @@ function FAQSection({ faqs }: { faqs: FAQItem[] }) {
           {faqs.map((faq, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
@@ -1413,7 +1451,7 @@ function DigitalTwin() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Image */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -1434,7 +1472,7 @@ function DigitalTwin() {
 
           {/* Text */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -1501,7 +1539,7 @@ function FinalCTA() {
     <section className="py-24 lg:py-32 border-t border-white/5 overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="relative"

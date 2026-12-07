@@ -17,7 +17,8 @@ test('rendered proposal preserves public-safe disclosure and inspectable source'
   for (const id of ['opportunity', 'founder', 'systems', 'possibilities', 'pilot', 'conversation']) {
     assert.match(html, new RegExp(`id="${id}"`))
   }
-  assert.match(html, /Independent founder-authored proposal\. Not an official UvA partnership\./)
+  assert.match(html, /Not an official UvA publication\./)
+  for (const id of ['opening', 'introduction', 'research', 'learning', 'work', 'conversation']) assert.match(html, new RegExp(`id="${id}"`))
   assert.match(html, /Read the complete Markdown contract/)
   assert.match(html, /\.claude\/agents\/starlight-architecture-design\.md/)
   assert.match(html, /Source and interface audit/)

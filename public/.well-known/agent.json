@@ -13,11 +13,22 @@
     "agentsMd": "https://www.frankx.ai/agents.md",
     "securityTxt": "https://www.frankx.ai/.well-known/security.txt"
   },
+  "webMcp": {
+    "enabled": true,
+    "readOnlyTools": [
+      "frankx_route_goal",
+      "frankx_list_products",
+      "frankx_get_discovery_surface"
+    ]
+  },
   "publicRoutes": [
     "/",
     "/prompt-library",
     "/ai-architecture",
+    "/skills",
     "/products",
+    "/community",
+    "/tools",
     "/for/creators"
   ],
   "boundaries": {

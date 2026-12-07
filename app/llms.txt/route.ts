@@ -9,6 +9,7 @@ import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
+import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
 
 const SITE_URL = siteConfig.url
 
@@ -55,6 +56,17 @@ export async function GET() {
     .map((d) => `- [${d.title}](${SITE_URL}/research/${d.slug}): ${d.subtitle}`)
     .join('\n')
 
+  // Gallery: collections plus the instrument images, which carry no article.
+  // Blog hero images are listed by collection only, since each article already
+  // appears under Recent Writing.
+  const galleryLinks = [
+    `- [Gallery](${SITE_URL}/gallery): Every published image, each with its own page, prompt and model`,
+    ...Object.values(galleryCollections).map(
+      (c) => `- [${c.title}](${SITE_URL}${c.href}): ${c.description} ${getCollectionItems(c.id).length} images.`,
+    ),
+    ...getCollectionItems('instruments').map((i) => `- [${i.title}](${SITE_URL}${i.href}): ${i.description}`),
+  ].join('\n')
+
   // Product pages that exist at /products/<slug>. Headlines come from
   // data/products.json; price and availability stay on each product page.
   const productLinks = getProductCards()
@@ -81,6 +93,12 @@ The site combines enterprise-grade AI architecture (multi-agent orchestration, M
 - [Meaning](${SITE_URL}/qualities/meaning): Relevance, purpose, and coherence as the compass
 - [Connection](${SITE_URL}/qualities/connection): Trust, belonging, and collective capability as the multiplier
 - [Media Kit](${SITE_URL}/media-kit): Press bio, story angles, speaking topics, proof points, boundaries, and contact
+
+## By Role
+- [For Forward Deployed Engineers](${SITE_URL}/for/forward-deployed-engineers): Five-day cutover protocols, MCP security boundaries, eval harnesses, and isolated tenant runtimes
+- [For AI-Native Founders](${SITE_URL}/for/ai-native-founders): Lean category-scale company architecture, BYOK vs spend-capped edge tenants, and product ladders
+- [For AI Architects](${SITE_URL}/for/architects): Multi-agent production topologies, progressive disclosure retrieval, and cross-harness verification
+- [For Creators](${SITE_URL}/for/creators): Music workflows, prompt templates, and open-source creator tooling
 
 ## Editorial & Playbooks
 - [FrankX Magazine](${SITE_URL}/magazine): Editorial front page: cover story, architecture and infrastructure, agents and creator systems, intelligence dispatches, music and creativity, books, guides, and working notes
@@ -121,6 +139,9 @@ Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
 Each product page states its own price and whether it is available now, on a waitlist, or by application.
 - [Products](${SITE_URL}/products): Index of FrankX products
 ${productLinks}
+
+## Gallery
+${galleryLinks}
 
 ## Resources
 - [Resources](${SITE_URL}/resources): Templates, playbooks, affiliate programs, and GitHub repo maps

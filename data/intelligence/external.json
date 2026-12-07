@@ -1,7 +1,7 @@
 {
   "schema": "frankx/external-intelligence@1",
   "_description": "External model intelligence from policy-approved public sources. Every ingested figure carries source, licence and retrieval time. Link-only sources are normalised once at the top level and never ingested.",
-  "generated_at": "2026-11-16T06:09:12.284Z",
+  "generated_at": "2026-12-07T06:08:30.739Z",
   "sources": [
     {
       "id": "models-dev",
@@ -22,7 +22,7 @@
         }
       ],
       "attribution": "models.dev (SST)",
-      "retrieved_at": "2026-11-16T06:09:12.284Z",
+      "retrieved_at": "2026-12-07T06:08:30.739Z",
       "status": "ok"
     },
     {
@@ -85,7 +85,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -106,7 +106,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -138,7 +138,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -159,7 +159,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -180,7 +180,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -201,7 +201,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -222,7 +222,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -243,7 +243,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -264,7 +264,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -276,18 +276,8 @@
       "name": "Claude Sonnet 4.5",
       "org": "anthropic",
       "in_registry": true,
-      "names": {
-        "models-dev": "Claude Sonnet 4.5"
-      },
-      "pricing": {
-        "in_usd_per_m": 3,
-        "out_usd_per_m": 15,
-        "source": "models-dev",
-        "source_url": "https://models.dev/api.json",
-        "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
-        "modified": true
-      },
+      "names": {},
+      "pricing": null,
       "adoption": null,
       "context_tokens": 200000,
       "benchmarks": []
@@ -306,7 +296,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -327,7 +317,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -348,7 +338,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -391,7 +381,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -423,7 +413,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -444,7 +434,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -471,12 +461,12 @@
         "models-dev": "Gemini 4 Argon"
       },
       "pricing": {
-        "in_usd_per_m": 2,
-        "out_usd_per_m": 10,
+        "in_usd_per_m": 4,
+        "out_usd_per_m": 20,
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -519,7 +509,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -540,7 +530,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -561,7 +551,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -582,7 +572,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -603,7 +593,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -679,7 +669,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -700,7 +690,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -721,7 +711,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -742,7 +732,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -807,7 +797,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -828,7 +818,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,
@@ -849,7 +839,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-11-16T06:09:12.284Z",
+        "retrieved_at": "2026-12-07T06:08:30.739Z",
         "modified": true
       },
       "adoption": null,

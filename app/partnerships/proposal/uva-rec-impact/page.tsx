@@ -1,26 +1,27 @@
 import type { Metadata } from 'next'
 import { contractMarkdown } from '@/content/partnerships/proposals/uva-contract-snapshots'
 import CollaborationExperience from '@/components/partnerships/uva/CollaborationExperience'
-import { agentContracts, proposal } from '@/content/partnerships/proposals/uva-rec-impact'
+import { amsterdam } from '@/content/partnerships/proposals/uva-rec-impact-salon'
+import { agentContracts } from '@/content/partnerships/proposals/uva-rec-impact'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'What becomes possible when we build together? | FrankX' },
-  description: proposal.subtitle,
+  title: { absolute: 'Frank Riemer, Impact Fellow at REC Impact | University of Amsterdam' },
+  description: amsterdam.copy,
   robots: {
     index: false, follow: false, noarchive: true, nosnippet: true,
     googleBot: { index: false, follow: false, noarchive: true, nosnippet: true },
   },
   openGraph: {
-    title: 'An independent proposal for a university collaboration',
-    description: 'A founder-authored discussion draft by Frank Riemer. No university endorsement or partnership is implied.',
+    title: 'A fellowship working page by Frank Riemer',
+    description: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
     images: [],
   },
   twitter: {
     card: 'summary',
-    title: 'An independent proposal for a university collaboration',
-    description: 'A discussion draft by Frank Riemer. No university endorsement is implied.',
+    title: 'A fellowship working page by Frank Riemer',
+    description: 'A personal page by Frank Riemer, Impact Fellow at REC Impact. Not an official UvA publication.',
     images: [],
   },
 }
@@ -31,5 +32,5 @@ export default function UvaCollaborationPage() {
     ...agent,
     markdown: contractMarkdown[index],
   }))
-  return <CollaborationExperience contracts={contracts} />
+  return <CollaborationExperience contracts={contracts} amsterdam={amsterdam} />
 }
