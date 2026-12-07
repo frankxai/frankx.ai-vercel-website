@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import ts from "typescript";
 import React, { act } from "react";
-import * as selection from "../../lib/media/companion-selection.mjs";
+import * as selection from "../../lib/companions/companion-selection.mjs";
 
 const require = createRequire(import.meta.url);
 // Reuse the DOM already pinned by the application's sanitizer dependency.
@@ -29,7 +29,7 @@ new Function("require", "module", "exports", compiled)(
     if (name === "next/link")
       return { default: (props) => React.createElement("a", props) };
     if (name.endsWith(".css")) return { default: {} };
-    if (name.startsWith("@/lib/media/"))
+    if (name.startsWith("@/lib/companions/"))
       return {
         ...selection,
         verifyReviewBundle: (...args) =>

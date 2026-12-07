@@ -10,12 +10,12 @@ import {
   exportPlacementBrief,
   importSelection,
   verifyReviewBundle,
-} from "@/lib/media/companion-selection.mjs";
+} from "@/lib/companions/companion-selection.mjs";
 import type {
   Catalog,
   CatalogAsset,
   Selection,
-} from "@/lib/media/companion-selection.mjs";
+} from "@/lib/companions/companion-selection.mjs";
 import styles from "./companion.module.css";
 
 const STORAGE_KEY = "frankx-companion-placement-v1";

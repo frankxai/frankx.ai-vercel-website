@@ -4,7 +4,7 @@
   "include": [
     "next-env.d.ts",
     "app/design-lab/collective/**/*.tsx",
-    "lib/media/companion-selection.d.mts"
+    "lib/companions/companion-selection.d.mts"
   ],
   "exclude": ["node_modules", ".next"]
 }

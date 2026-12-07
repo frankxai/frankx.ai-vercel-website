@@ -27,7 +27,7 @@ new="function shortlist(a,button){const keepFocus=document.activeElement===butto
 assert old in doc;doc=doc.replace(old,new,1)
 old="document.querySelector('#shortlist-view').setAttribute('aria-pressed',String(shortlisted));"
 assert old in doc;doc=doc.replace(old,old+"document.querySelector('#export').disabled=selected.size===0;",1)
-module=re.sub(r'^export ', '', (root/'lib/media/companion-selection.mjs').read_text(), flags=re.M)
+module=re.sub(r'^export ', '', (root/'lib/companions/companion-selection.mjs').read_text(), flags=re.M)
 runtime='''
 const catalog=JSON.parse(document.querySelector('#placement-catalog').textContent);
 const brand=document.querySelector('#placement-brand'),surface=document.querySelector('#placement-surface'),target=document.querySelector('#placement-target'),status=document.querySelector('#placement-status'),storage=document.querySelector('#placement-storage-status');

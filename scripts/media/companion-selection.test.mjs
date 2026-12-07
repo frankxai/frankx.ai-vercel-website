@@ -11,20 +11,20 @@ import {
   importSelection,
   exportPlacementBrief,
   verifyReviewBundle,
-} from "../../lib/media/companion-selection.mjs";
+} from "../../lib/companions/companion-selection.mjs";
 
 test("the deployment retains its catalog while excluding review documents", () => {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const fixture = mkdtempSync(join(tmpdir(), "frankx-companion-ignore-"));
   const catalogPath = "data/media/companion-collection.v2.json";
   const excluded = [
-    "docs/media/collective-20261030/companion-collection.v2.json",
-    "docs/media/collective-20261030/README.md",
-    "docs/media/collective-20261030/REVIEW.md",
-    "docs/media/collective-20261030/integration.patch",
-    "docs/media/collective-20261030/unknown.json",
-    "docs/media/collective-20261030/assets/private.webp",
-    "docs/media/another-collection/private-notes.md",
+    "docs/collective/collective-20261030/companion-collection.v2.json",
+    "docs/collective/collective-20261030/README.md",
+    "docs/collective/collective-20261030/REVIEW.md",
+    "docs/collective/collective-20261030/integration.patch",
+    "docs/collective/collective-20261030/unknown.json",
+    "docs/collective/collective-20261030/assets/private.webp",
+    "docs/collective/another-collection/private-notes.md",
     "docs/architecture/private-notes.md",
   ];
   // Vercel uses gitignore semantics. Runtime data must survive filtering,

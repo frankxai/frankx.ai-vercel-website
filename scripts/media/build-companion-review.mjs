@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   COLLECTION_ID,
   MAX_BUNDLE_BYTES,
-} from "../../lib/media/companion-selection.mjs";
+} from "../../lib/companions/companion-selection.mjs";
 
 const [packet, output] = process.argv.slice(2);
 if (!packet || !output)
