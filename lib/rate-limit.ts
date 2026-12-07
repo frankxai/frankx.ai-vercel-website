@@ -30,6 +30,8 @@ interface ScopeConfig {
 const SCOPES = {
   // /api/intake — public contact form
   intake: { windowMs: 60_000, max: 5, cap: 1024 },
+  // /api/advisor — each request spends model tokens, so the cap is per minute
+  advisor: { windowMs: 60_000, max: 8, cap: 2048 },
 } satisfies Record<string, ScopeConfig>
 
 const stores = new Map<string, Map<string, Bucket>>()
