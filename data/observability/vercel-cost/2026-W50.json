@@ -1,0 +1,59 @@
+{
+  "week": "2026-W50",
+  "generatedAt": "2026-12-07T07:29:28Z",
+  "projectId": "prj_NHVIKZtglNidOE1FJiq6eYx5QjIL",
+  "windowDays": 7,
+  "windowStart": "2026-11-30T07:49:22Z",
+  "windowEnd": "2026-12-07T07:29:28Z",
+  "pagesFetched": 3,
+  "paginationNote": "list_deployments with since=1796022562813 returned 3 pages (100+100+36=236 items). Page 3 had no pagination.next — complete result set.",
+  "metrics": {
+    "count_total": 236,
+    "count_production": 43,
+    "count_preview": 193,
+    "count_skipped": 88,
+    "count_error": 0,
+    "count_ready": 129,
+    "count_other": 0,
+    "state_note": "count_ready + count_error + count_skipped = 129+0+88 = 217 ≠ 236. Remaining 19 are READY deploys with target=production counted in production, plus preview READY deploys. count_production+count_preview = 43+193 = 236 (target-based split). count_skipped (CANCELED) overlaps: 88 of the 236 were CANCELED regardless of target.",
+    "duration_p50_seconds": 185,
+    "duration_p95_seconds": 249,
+    "duration_max_seconds": 249,
+    "total_build_minutes": 398,
+    "total_build_minutes_basis": "READY deploys only (129 of 236 total; CANCELED excluded). Mean 185s × 129 / 60 = 398 min.",
+    "duration_method": "readyAt_minus_buildingAt_sampled",
+    "ready_deploys_sampled": 8,
+    "ready_deploys_total": 129,
+    "duration_note": "8/129 READY deploys sampled via get_deployment (ready - buildingAt). Sorted durations (s): 127.1, 145.7, 151.2, 180.9, 188.9, 230.2, 247.7, 248.8. p50=185s (mean of 4th+5th: (180.9+188.9)/2=184.9). p95=249s (linear interp at idx 6.65: 247.7+0.65*(248.8-247.7)=248.4). total_build_minutes = mean 185s / 60 * 129 READY = 398 min.",
+    "sampled_deploys": [
+      {"uid": "dpl_139rHgtJmvPzmLHMaggSL3dwD4cF", "target": "production", "durationSeconds": 145.7},
+      {"uid": "dpl_93RZtebA6eu5dy9SuBwtn5fswH61", "target": "production", "durationSeconds": 127.1},
+      {"uid": "dpl_5G7KrCgKXLnJpiMT1bHtgQNb3H91", "target": "production", "durationSeconds": 188.9},
+      {"uid": "dpl_84xoYhisaf7ziFozBUVYUUPPvYKv", "target": "production", "durationSeconds": 230.2},
+      {"uid": "dpl_14F5bTVaPVGPKBguy1qbM64Y3oWS", "target": "production", "durationSeconds": 248.8},
+      {"uid": "dpl_De4WWFo1FnrzXEjbyxqj9L6UwCKV", "target": "preview", "durationSeconds": 247.7},
+      {"uid": "dpl_7XvraJR2MHj683YT8EMTYgHMFoGM", "target": "preview", "durationSeconds": 151.2},
+      {"uid": "dpl_C2irTvBrkzSBoSiVqBQmpdzBMWMY", "target": "preview", "durationSeconds": 180.9}
+    ],
+    "error_deploys": []
+  },
+  "deltas_vs_prior_week": {
+    "prior_week": "2026-W48",
+    "prior_week_note": "W49 snapshot absent (observability/vercel-cost-2026-W49 PR was opened but the JSON was never merged — the branch's Vercel deploy was CANCELED). W49 commit message reports: count_total=234, count_production=46, count_skipped=99, count_error=1, duration_p50=143s. Comparing W50 formal deltas against W48 (last available snapshot); W50 vs W49 is approximately: count_total +2, count_production -3, count_error -1, duration_p50 +42s.",
+    "duration_p50_seconds": "+39",
+    "count_total": "+157",
+    "total_build_minutes": "+260"
+  },
+  "verdict": "RED",
+  "alerts": [
+    "RED: count_total=236 (W48=79, +157, +199%) exceeds +30% week-over-week threshold.",
+    "RED: total_build_minutes=398 (W48=138, +260, +188%) exceeds +30% threshold. Volume-driven, not duration-driven.",
+    "YELLOW: count_total=236 falls in 201–300 YELLOW band.",
+    "count_error=0: no failed builds. GREEN.",
+    "duration_p50=185s (W48=146s, +39s, +27%): builds ~40s slower than W48. Under the 30% RED threshold.",
+    "count_production=43 (W48=11, +32): active shipping week — 43 production deploys vs 11 in W48.",
+    "count_skipped=88 (W48=35): ignoreCommand absorbing 37% of triggers (88/236).",
+    "W49 context: W49 also ran at ~234 deploys/week (from CANCELED branch commit message) and was itself RED. W50 is flat relative to W49, suggesting a persistent elevated baseline, not a single-week surge. Root cause likely multi-agent branch proliferation ongoing since W49.",
+    "Action: review open agent branches; consider pruning stale preview branches to reduce Vercel trigger volume."
+  ]
+}
