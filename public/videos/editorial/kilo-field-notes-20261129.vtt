@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.000
+Field Notes shows the Saturday programme.
+
+00:00:02.000 --> 00:00:03.300
+The Code filter shows two sessions.
+
+00:00:03.300 --> 00:00:04.700
+The tester saves Small Machines.
+
+00:00:04.700 --> 00:00:06.100
+Saved only narrows the list to one.
+
+00:00:06.100 --> 00:00:08.720
+After a reload, Saved only still shows Small Machines.

@@ -108,7 +108,8 @@ async function generateManifest() {
 
   // Scan top-level directories
   const topEntries = await readdir(IMAGES_DIR, { withFileTypes: true })
-  const collectionDirs = topEntries.filter(e => e.isDirectory()).map(e => e.name)
+  // Web delivery sizes are catalogued with their masters in the studio edition.
+  const collectionDirs = topEntries.filter(e => e.isDirectory() && e.name !== 'studio-editions').map(e => e.name)
 
   // Also handle root-level images
   const rootFiles = topEntries.filter(e =>

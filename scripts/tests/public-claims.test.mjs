@@ -231,7 +231,11 @@ test('inner-circle waitlist email promises no launch, price, bonus, cap or posit
   for (const phrase of ['100 founding members', 'founding-member bonus', 'small by design', 'capping the first cohort', 'opens June 1', 'June 1 launch', 'May 27', 'May 30', 'T-5', 'T-2', '4 days to decide', 'pricing email', 'Circle tier price', 'one-click checkout', 'open the doors', 'Just the three emails', 'No content marketing', 'waitlist confirmed', 'waitlistPosition', '/labs', 'member-only', 'P.S.']) {
     assert.equal(email.includes(phrase.toLowerCase()), false, phrase)
   }
-  for (const phrase of ["You're on the Inner Circle interest list", 'Inner Circle is not currently open. It is not a paid membership or a live community, and no payment is collected.', 'list=inner-circle']) {
+  for (const phrase of [
+    "You're on the Frontier Lab interest list",
+    'Frontier Lab is in pre-launch and checkout is closed. Zero payment is collected here.',
+    'list=inner-circle',
+  ]) {
     assert.ok(email.includes(phrase.toLowerCase()), phrase)
   }
 })

@@ -385,24 +385,26 @@ export default function ProductsPage() {
         <section className="relative pt-32 pb-16">
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-              className="mb-8 flex items-center gap-4"
+              className="mb-8 flex items-center gap-3"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
-                <Package className="h-5 w-5" />
+              <span className="font-mono text-[11px] tracking-[0.08em] text-emerald-300/80">[01]</span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/15 text-emerald-400">
+                <Package className="h-4 w-4" />
               </div>
-              <span className="font-mono text-xs font-medium tracking-[0.08em] text-slate-400">
+              <span className="font-mono text-xs font-medium tracking-[0.08em] text-slate-300">
                 Digital systems and inspectable starter kits
               </span>
+              <span className="hidden sm:block h-px flex-1 bg-white/10" aria-hidden="true" />
             </motion.div>
 
             <motion.h1
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, delay: shouldReduceMotion ? 0 : 0.05 }}
-              className="mb-6 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+              className="mb-6 max-w-4xl font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl"
             >
               Skill packs, prompt libraries,
               <span className="mt-2 block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300">
@@ -411,12 +413,12 @@ export default function ProductsPage() {
             </motion.h1>
 
             <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, delay: shouldReduceMotion ? 0 : 0.1 }}
-              className="max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl"
+              className="max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
             >
-              Each product lists its files before you get it.
+              Each product lists its exact files, deliverables, and availability status before you commit.
             </motion.p>
           </div>
         </section>
@@ -425,38 +427,50 @@ export default function ProductsPage() {
         {isDefaultAllView && (
           <section className="pb-12">
             <div className="mx-auto max-w-6xl px-6">
-              <div className="mb-6 flex items-center justify-between">
+              <div className="mb-6 flex items-center gap-4">
                 <div>
-                  <p className="font-mono text-xs font-semibold tracking-[0.08em] text-emerald-400 mb-1">
-                    Flagship architectures
-                  </p>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-mono text-[11px] tracking-[0.08em] text-emerald-400">[02]</span>
+                    <p className="font-mono text-xs font-semibold tracking-[0.08em] text-emerald-400">
+                      Flagship architectures
+                    </p>
+                  </div>
                   <h2 className="text-xl font-bold text-white">
                     Primary operational foundations
                   </h2>
                 </div>
+                <span className="hidden sm:block h-px flex-1 bg-white/10" aria-hidden="true" />
               </div>
 
               <div className="grid gap-6 md:grid-cols-3">
-                {flagshipProducts.map((product) => {
+                {flagshipProducts.map((product, fIdx) => {
                   const Icon = product.icon
                   return (
-                    <div
+                    <motion.div
                       key={`spotlight-${product.id}`}
+                      initial={false}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.24,
+                        delay: shouldReduceMotion ? 0 : fIdx * 0.05,
+                      }}
+                      whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                       className="flex flex-col"
                     >
                       <GlowCard
                         color={product.color}
-                        className="group flex flex-col h-full p-7 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.02] hover:border-emerald-500/40 transition-[border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                        className="group relative flex flex-col h-full p-7 rounded-2xl border border-emerald-500/20 bg-[#111216]/85 hover:border-emerald-500/40 transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none"
                       >
-                        <div className="mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#07090e]">
+                        <div className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#07090e]">
                           <Image
                             src={`/images/products/plates/${product.slug}.svg`}
                             alt={`${product.name} schematic plate`}
                             width={640}
                             height={360}
                             unoptimized
-                            className="aspect-video h-auto w-full object-cover"
+                            className="aspect-video h-auto w-full object-cover transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
                           />
+                          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#07090e]/70 to-transparent" />
                         </div>
                         <div className="mb-5 flex items-start justify-between gap-3">
                           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -553,7 +567,7 @@ export default function ProductsPage() {
                           )}
                         </div>
                       </GlowCard>
-                    </div>
+                    </motion.div>
                   )
                 })}
               </div>
@@ -664,7 +678,7 @@ export default function ProductsPage() {
                     return (
                       <motion.div
                         key={product.id}
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                           duration: shouldReduceMotion ? 0 : 0.2,

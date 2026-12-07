@@ -34,7 +34,14 @@ function findElement(node, predicate) {
   }
 }
 
-async function submitWaitlist(intent) {
+function pageText(node) {
+  if (Array.isArray(node)) return node.map(pageText).join(' ')
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (node && typeof node === 'object') return pageText(node.props?.children)
+  return ''
+}
+
+async function submitWaitlist(intent, source) {
   const state = []
   let hookIndex = 0
   const requests = []
@@ -60,9 +67,12 @@ async function submitWaitlist(intent) {
   const { default: WaitlistPage } = loadModule('app/waitlist/page.tsx', {
     '@/components/email-signup': { EmailSignup },
     '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
+    '@/lib/waitlist-sources': loadModule('lib/waitlist-sources.ts', {
+      '@/lib/diagnostic/waitlist-intents': loadModule('lib/diagnostic/waitlist-intents.ts'),
+    }),
     '@/lib/seo': { createMetadata: (value) => value },
   })
-  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent }) })
+  const page = await WaitlistPage({ searchParams: Promise.resolve({ intent, source }) })
   const signup = findElement(page, (element) => element.type === EmailSignup)
   assert.ok(signup, 'the route must render the existing signup form')
   const renderSignup = () => {
@@ -84,7 +94,7 @@ async function submitWaitlist(intent) {
     await forms.at(-1).props.onSubmit({ preventDefault() {} })
     return requests.at(-1)
   }
-  return { props: signup.props, body: requests[0].body, answerDemand }
+  return { page, props: signup.props, body: requests[0].body, answerDemand }
 }
 
 for (const [intent, label] of [['bv-kit', 'Creator BV Kit'], ['prompt-vault', 'Prompt Vault']]) {
@@ -138,4 +148,65 @@ test('creation-chronicles launch-list CTA files the signup under its own list, n
   assert.equal(body.intent, 'creation-chronicles')
   assert.equal(body.listType, 'creation-chronicles')
   assert.equal(body.source, '/waitlist')
+})
+
+test('a referral source tag rides on the signup as referrer and utm_source', async () => {
+  const { body } = await submitWaitlist(undefined, ' Motion-Design-Skills ')
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+  assert.equal(body.utm_source, 'motion-design-skills')
+})
+
+test('a skill-repo source tag routes to that repo\'s next paid product', async () => {
+  const { props, body } = await submitWaitlist(undefined, 'motion-design-skills')
+  assert.equal(body.source, '/waitlist?source=motion-design-skills')
+  assert.equal(body.intent, 'visual-creation-loop')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(props.intentLabel, 'Visual Creation Loop')
+})
+
+test('unknown but well-formed source tags are recorded without changing list routing', async () => {
+  const { body } = await submitWaitlist(undefined, 'Some-Newsletter')
+  assert.equal(body.source, '/waitlist?source=some-newsletter')
+  assert.equal(body.intent, undefined)
+  assert.equal(body.listType, 'courses-waitlist')
+})
+
+test('a referral tag keeps the intent routing intact', async () => {
+  const { body } = await submitWaitlist('bv-kit', 'motion-design-skills')
+  assert.equal(body.intent, 'bv-kit')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(body.utm_source, 'motion-design-skills')
+})
+
+test('an explicit intent for another product replaces the skill-repo offer on the page', async () => {
+  const { page, props } = await submitWaitlist('bv-kit', 'motion-design-skills')
+  const text = pageText(page)
+  assert.equal(props.intentLabel, 'Creator BV Kit')
+  assert.ok(!text.includes('Visual Creation Loop'), 'the page must not promise the repo product')
+  assert.ok(!text.includes('$147'))
+  assert.ok(text.includes('Creator BV Kit'), 'the joined product must be visible')
+})
+
+test('an explicit intent matching the repo product keeps the skill-repo offer', async () => {
+  const { page, body } = await submitWaitlist('visual-creation-loop', 'motion-design-skills')
+  assert.equal(body.intent, 'visual-creation-loop')
+  assert.ok(pageText(page).includes('$147'))
+})
+
+test('source tags that name inherited object keys keep the generic flow', async () => {
+  for (const source of ['constructor', 'tostring', 'hasownproperty', 'valueof']) {
+    const { page, body } = await submitWaitlist(undefined, source)
+    assert.equal(body.source, `/waitlist?source=${source}`)
+    assert.equal(body.intent, undefined)
+    assert.equal(body.listType, 'courses-waitlist')
+    assert.ok(pageText(page).includes('Get launch updates'))
+  }
+})
+
+test('missing, repeated, or unsafe source tags are dropped, not stored', async () => {
+  for (const source of [undefined, ['a', 'b'], '../x', '<script>', 'a'.repeat(80)]) {
+    const { body } = await submitWaitlist(undefined, source)
+    assert.equal(body.source, '/waitlist')
+    assert.equal(body.utm_source, undefined)
+  }
 })

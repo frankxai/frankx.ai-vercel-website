@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { robotsConfig, siteConfig } from '@/lib/seo'
 import NavigationMega from '@/components/NavigationMega'
 import CommandPaletteProvider from '@/components/CommandPaletteProvider'
+import { WebMCPRegistrar } from '@/components/ai/WebMCPRegistrar'
 import Footer from '@/components/Footer'
 import { MusicRuntime } from '@/components/music/MusicRuntime'
 import { getPlayableCatalog } from '@/lib/music-playback-catalog'
@@ -197,6 +198,7 @@ export default function RootLayout({
             </div>
             <NavigationMega />
             <CommandPaletteProvider />
+            <WebMCPRegistrar />
             <div id="main" tabIndex={-1} className="relative z-10 min-h-screen overflow-x-hidden outline-none">
               {children}
             </div>
