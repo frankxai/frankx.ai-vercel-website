@@ -611,7 +611,7 @@ export default function FrontierEditorialWorkbench({
               6-Spoke Estate Distribution · Issue {activeIssueNum}
             </h2>
             <span className="font-mono text-xs text-[#f34e3f]">
-              ALL SPOKES STAGE DRAFTS ONLY · EXPLICIT HUMAN SEND GATE
+              All spokes stage drafts only · explicit human send gate
             </span>
           </div>
 
