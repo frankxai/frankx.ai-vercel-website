@@ -379,6 +379,10 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
   )
   const isRotating = hasHydrated && !shouldReduceMotion
 
+  // Reveal policy: hero *copy* never animates (headline, outcome, bio, quote).
+  // Only the badge chip, the CTA row and the featured-track panel carry
+  // data-hero-arrive, so the message is readable at first paint and the
+  // motion reads as chrome settling rather than content loading.
   // Subtle SSR-safe entrance reveal: never starts at opacity: 0 and only runs
   // when hydration settles within 450ms so late restores never flash LCP elements.
   useEffect(() => {
@@ -452,7 +456,6 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
               </div>
 
               <h1
-                data-hero-arrive
                 className="max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-6xl"
                 aria-label="Build a world you can hear."
               >
@@ -472,7 +475,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 />
               </h1>
 
-              <div data-hero-arrive className="mt-5 flex max-w-2xl items-center gap-3">
+              <div className="mt-5 flex max-w-2xl items-center gap-3">
                 <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/80 sm:text-2xl">
                   {heroOutcome}
                 </p>
@@ -497,12 +500,12 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 </button>
               </div>
 
-              <p data-hero-arrive className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
+              <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
                 I write music with friends, publish books, and architect production AI systems.
                 Start with Star Show Us for the studio sound, or step straight into the blueprints and field guides.
               </p>
 
-              <div data-hero-arrive className="flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <FrankOmegaAvatar size="xs" />
                 <p className="max-w-lg font-serif text-lg italic leading-7 text-white/70">
                   &ldquo;I build to understand. I document so the people I love can build after me.&rdquo;
