@@ -59,7 +59,11 @@ export function getEditorialIssues(): EditorialIssueRecord[] {
       slug: String(data.slug ?? file.replace(/\.mdx?$/, '')),
       subject: String(data.subject ?? 'Untitled issue'),
       preview: String(data.preview ?? ''),
-      date: data.date ? String(data.date).slice(0, 10) : '',
+      date: data.date
+        ? data.date instanceof Date
+          ? data.date.toISOString().slice(0, 10)
+          : String(data.date).slice(0, 10)
+        : '',
       sendAt: data.sendAt ? String(data.sendAt) : '',
       theme: String(data.theme ?? ''),
       status: String(data.status ?? 'draft'),
