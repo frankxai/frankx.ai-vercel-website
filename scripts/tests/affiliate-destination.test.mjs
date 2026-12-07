@@ -2,8 +2,6 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { resolveProgramDestination } from '../../lib/affiliates/resolve-destination.ts'
-import { resolveGoDestination } from '../../lib/tools/go-destination.ts'
-import { recordsFromPrograms } from '../../lib/tools/record.ts'
 
 const partner = { tool: 'Example', aliases: ['example'], hasProgram: true, status: 'active', ourLink: 'https://partner.example/start?ref=issued-id&sig=a%2Bb#offer' }
 const official = { name: 'Example', url: 'https://example.com/product' }
@@ -26,20 +24,6 @@ test('catalog-only programs do not invent a hop without a checked record', () =>
   assert.equal(resolveProgramDestination('Example', [partner]), undefined)
 })
 
-test('approved Apify referral uses the issued destination only while verification is fresh', () => {
-  const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
-  const apify = programs.find(program => program.tool === 'Apify')
-  assert.ok(apify)
-  assert.equal(apify.status, 'active')
-  assert.equal(apify.ourLink, 'https://www.apify.com?fpr=vzmwk5')
-  const now = new Date('2026-11-15T12:00:00Z')
-  assert.deepEqual(resolveProgramDestination('apify', programs, undefined, now), { href: '/go/apify', sponsored: true })
-  assert.deepEqual(resolveGoDestination({ slug: 'apify', records: recordsFromPrograms(programs), now }), { action: 'hop', href: apify.ourLink })
-  const expired = new Date('2027-03-01T12:00:00Z')
-  assert.equal(resolveProgramDestination('apify', programs, undefined, expired).sponsored, false)
-  assert.equal(resolveGoDestination({ slug: 'apify', records: recordsFromPrograms(programs), now: expired }).action, 'stack')
-})
-
 
 test('cached Higgsfield recommendations keep the hop route before and after expiry', () => {
   const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
@@ -49,5 +33,23 @@ test('cached Higgsfield recommendations keep the hop route before and after expi
       { href: '/go/higgsfield', sponsored: true })
     assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-12-01T12:00:00Z')),
       { href: '/go/higgsfield', sponsored: false })
+  }
+})
+
+test('Apify and Riverside referrals preserve issued URLs and expire to official destinations', async () => {
+  const { getOutboundLink } = await import('../../data/outbound-links.ts')
+  const { resolveGoDestination } = await import('../../lib/tools/go-destination.ts')
+  const { recordsFromPrograms } = await import('../../lib/tools/record.ts')
+  const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
+  const records = recordsFromPrograms(programs)
+  for (const [slug, issued, officialUrl] of [
+    ['apify', 'https://www.apify.com?fpr=vzmwk5', 'https://apify.com'],
+    ['riverside', 'https://affiliate.riverside.com/ib1bb4b5kgal', 'https://riverside.com'],
+  ]) {
+    const outboundDestination = getOutboundLink(slug)?.destination
+    assert.equal(outboundDestination, officialUrl)
+    assert.deepEqual(resolveProgramDestination(slug, programs, undefined, new Date('2026-11-17T12:00:00Z')), { href: `/go/${slug}`, sponsored: true })
+    assert.deepEqual(resolveGoDestination({ slug, records, outboundDestination, now: new Date('2026-11-17T12:00:00Z') }), { action: 'hop', href: issued })
+    assert.deepEqual(resolveGoDestination({ slug, records, outboundDestination, now: new Date('2027-02-01T12:00:00Z') }), { action: 'outbound', href: officialUrl })
   }
 })

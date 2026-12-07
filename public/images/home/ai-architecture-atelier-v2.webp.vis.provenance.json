@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "ai-architecture-atelier-v2",
+  "generator": "nb-image",
+  "role": "hub-showcase-artwork",
+  "source": {
+    "tool": "nb-image",
+    "model": "gemini-3.1-flash-image-preview",
+    "prompt_sha256": "existing-verified-repo-asset"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Conceptual computing campus artwork. Not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/images/home/ai-architecture-atelier-v2.webp",
+      "mime_type": "image/webp",
+      "bytes": 186918,
+      "sha256": "37fd4cf423f32d817509bf46c38d9e7f4cedf318e3432afcdb480e483bd7e1a2"
+    }
+  }
+}

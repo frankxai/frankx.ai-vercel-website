@@ -3,7 +3,7 @@
     "id": "ai-writing-system",
     "title": "The Master AI Writing & Prompting System",
     "subtitle": "Architect-level frameworks, production prompt chains, and human-AI writing workflows",
-    "description": "Complete guide & template package for building a high-velocity AI writing engine without slop. Includes 50+ production prompt patterns, style-tuning matrices, and workflow blueprints.",
+    "description": "Complete guide & template package for building a high-velocity AI writing engine with strict editorial quality. Includes 50+ production prompt patterns, style-tuning matrices, and workflow blueprints.",
     "icp": "Human-AI Hybrid Companion / Writer / Creator",
     "category": "Writing & Prompting",
     "format": ["PDF Handbook", "Notion Workspace", "Prompt Bank"],
@@ -18,13 +18,13 @@
       "Anti-AI slop quality gates and brand voice calibration rules",
       "Full Notion workspace template for managing AI content pipelines"
     ],
-    "stats": { "downloadsCount": 4250, "rating": 4.9, "pageCount": 48 }
+    "stats": { "pageCount": 48 }
   },
   {
     "id": "ai-agent-stack-primer",
     "title": "Building Your First Autonomous AI Agent Swarm",
     "subtitle": "The 2026 Blueprint for Agent-to-Agent (A2A) Systems, Multi-Agent Memory, & Model Routing",
-    "description": "The definitive technical primer on designing, deploying, and monitoring autonomous agent swarms with Claude SDK, LangGraph, and AgentDB.",
+    "description": "The technical primer on designing, deploying, and monitoring autonomous agent swarms with Claude SDK, LangGraph, and AgentDB.",
     "icp": "Human AI Architect / Technical Founder",
     "category": "Agent Architecture",
     "format": ["PDF Technical Blueprint", "Notion Hub", "Architecture Spec"],
@@ -37,15 +37,15 @@
     "features": [
       "Multi-agent orchestration topologies: Mesh, Blackboard, and Hierarchical",
       "Subagent state synchronization, memory isolation, and WSL2 safety",
-      "Cost & latency optimization formulas for Opus, Sonnet, & Flash"
+      "Cost & latency formulas across frontier reasoning and fast models"
     ],
-    "stats": { "downloadsCount": 3120, "rating": 5.0, "pageCount": 64 }
+    "stats": { "pageCount": 64 }
   },
   {
     "id": "top-50-ai-prompts",
     "title": "The Top 50 Production AI Prompts for Creators & Architects",
     "subtitle": "Battle-tested prompts for coding, content expansion, strategy, and automated research",
-    "description": "Curated library of 50 elite system prompts used by top AI architects and creators. Copy-paste ready for Claude 3.6, Gemini 3.1 Flash, and GPT-5.",
+    "description": "Curated library of 50 system prompts used by AI architects and creators. Copy-paste ready across Claude, Gemini, and Codex/GPT models.",
     "icp": "All Creators & Engineers",
     "category": "Prompt Engineering",
     "format": ["Notion Prompt Hub", "PDF Vault"],
@@ -60,7 +60,7 @@
       "Structured output enforcement & JSON schema prompt blocks",
       "Includes 2026 Extended Thinking & Chain-of-Thought prompts"
     ],
-    "stats": { "downloadsCount": 6800, "rating": 4.9, "pageCount": 32 }
+    "stats": { "pageCount": 32 }
   },
   {
     "id": "acos-playbook",
@@ -81,7 +81,7 @@
       "Automated audio-to-text and video atomization workflows",
       "Anti-AI slop quality gates and content publishing pipelines"
     ],
-    "stats": { "downloadsCount": 2450, "rating": 5.0, "pageCount": 52 }
+    "stats": { "pageCount": 52 }
   },
   {
     "id": "wordless-laws-book",
@@ -100,15 +100,15 @@
     "features": [
       "12 core laws of clarity, focus, and non-distraction in the AI age",
       "Principles of human sovereignty and intellectual independence",
-      "Beautifully formatted digital edition with custom typography"
+      "Formatted digital edition with clean reading typography"
     ],
-    "stats": { "downloadsCount": 5100, "rating": 5.0, "pageCount": 120 }
+    "stats": { "pageCount": 120 }
   },
   {
     "id": "golden-age-intelligence",
     "title": "The Golden Age of Intelligence",
     "subtitle": "Navigating the paradigm shift from artificial tools to sovereign companions",
-    "description": "An visionary book on how human intelligence and artificial superintelligence converge, transforming industries, art, and personal achievement.",
+    "description": "A visionary book on how human intelligence and frontier AI converge, transforming industries, art, and personal achievement.",
     "icp": "Visionaries & Strategists",
     "category": "Ebook / AI Future",
     "format": ["Full PDF Ebook", "Audio Chapter Preview"],
@@ -119,11 +119,11 @@
     "notionUrl": "https://frankx.notion.site/Golden-Age-Intelligence-Vault",
     "sourceFile": "content/books/golden-age-of-intelligence/README.md",
     "features": [
-      "Analysis of superintelligence economic models and sovereign wealth",
+      "Analysis of frontier intelligence economics and sovereign wealth",
       "Human-in-the-loop governance and ethical agent alignment",
       "Practical roadmaps for building personal AI leverage"
     ],
-    "stats": { "downloadsCount": 3890, "rating": 4.9, "pageCount": 96 }
+    "stats": { "pageCount": 96 }
   },
   {
     "id": "founder-ai-stack-2026",
@@ -140,17 +140,17 @@
     "notionUrl": "https://frankx.notion.site/Founder-AI-Stack-Database",
     "sourceFile": "content/guides/founder-ai-stack-2026.mdx",
     "features": [
-      "Categorized stack comparison: Anthropic, OpenAI, Cursor, Vercel, Resend",
+      "Categorized stack comparison: Anthropic, OpenAI, Google, Cursor, Vercel, Cloudflare",
       "Cost breakdown and API budget optimization formulas",
       "MCP server selection guide and local agent setup steps"
     ],
-    "stats": { "downloadsCount": 4120, "rating": 4.8, "pageCount": 28 }
+    "stats": { "pageCount": 28 }
   },
   {
     "id": "ifs-ai-architecture",
     "title": "Internal Family Systems (IFS) for AI Agent Architecture",
     "subtitle": "Designing multi-faceted agent personalities using psychology & subagent ensembles",
-    "description": "A pioneering blueprint on using IFS psychological models (Managers, Firefighters, Exile subagents) to create balanced, safe, and resilient AI swarms.",
+    "description": "A blueprint on using IFS psychological models (Managers, Protectors, and Synthesizers) to create balanced, safe, and resilient AI swarms.",
     "icp": "AI Architects & Researchers",
     "category": "Agent Architecture",
     "format": ["PDF Blueprint", "Agent Schema Files"],
@@ -165,13 +165,13 @@
       "Self-correction and internal dialogue resolution protocols",
       "Prompt templates for assembling balanced agent councils"
     ],
-    "stats": { "downloadsCount": 1820, "rating": 5.0, "pageCount": 36 }
+    "stats": { "pageCount": 36 }
   },
   {
     "id": "generative-media-playbook",
     "title": "Generative Media Mastery: Visual & Audio AI Playbook",
-    "subtitle": "Nano Banana 2 (Gemini Image), Suno AI v4.5, and Higgsfield Video Workflows",
-    "description": "Step-by-step masterclass on generating commercial-grade visual assets, Suno music tracks, and video b-roll without expensive production studios.",
+    "subtitle": "Nano Banana, Suno AI, and Video Generation Workflows",
+    "description": "Step-by-step guide on generating commercial-grade visual assets, Suno music tracks, and video sequences in a single creator pipeline.",
     "icp": "Creators, Marketers, & Designers",
     "category": "Generative Media",
     "format": ["PDF Playbook", "Prompt Bank", "Audio Samples"],
@@ -183,16 +183,16 @@
     "sourceFile": "content/guides/image-generation-mastery.mdx",
     "features": [
       "Aspect ratio locks, lighting tokens, and style consistency recipes",
-      "Suno AI v4.5 prompt engineering for commercial song generation",
-      "Higgsfield motion generation and video atomization techniques"
+      "Suno AI prompt engineering for commercial song generation",
+      "Motion generation and video atomization techniques"
     ],
-    "stats": { "downloadsCount": 3410, "rating": 4.9, "pageCount": 44 }
+    "stats": { "pageCount": 44 }
   },
   {
     "id": "spartan-mindset-guide",
     "title": "The Spartan Mindset for Creators: Hardship, Focus, & Execution",
     "subtitle": "Unbreakable discipline protocols for building enduring digital assets",
-    "description": "Concise field guide adapting ancient Spartan focus principles for high-output digital creators operating in noisy environments.",
+    "description": "Concise field guide adapting ancient focus principles for high-output digital creators operating in noisy environments.",
     "icp": "High-Performers & Creators",
     "category": "Ebook / Mindset",
     "format": ["PDF Field Guide", "Daily Tracker Template"],
@@ -207,7 +207,7 @@
       "Laconic decision-making framework under uncertainty",
       "Habit tracking Notion template for 90-day focus sprints"
     ],
-    "stats": { "downloadsCount": 2980, "rating": 4.9, "pageCount": 30 }
+    "stats": { "pageCount": 30 }
   },
   {
     "id": "agent-card-a2a-spec-guide",
@@ -228,7 +228,7 @@
       "Authentication, rate limiting, and tollbooth payment wrappers",
       "Sample Python & TypeScript implementations for A2A discovery"
     ],
-    "stats": { "downloadsCount": 1450, "rating": 5.0, "pageCount": 24 }
+    "stats": { "pageCount": 24 }
   },
   {
     "id": "5-day-agent-engine-challenge",
@@ -237,7 +237,7 @@
     "description": "An intensive 5-day email sprint + workspace access. Learn how to wire video, blog, social, and newsletter automation into a sovereign creative engine.",
     "icp": "High-Performance Creator / Founder",
     "category": "Challenge Sprint",
-    "format": ["5-Day Email Series", "Notion Workspace", "Discord Community"],
+    "format": ["5-Day Email Series", "Notion Workspace", "Community"],
     "slug": "5-day-agent-engine-challenge",
     "coverImage": "/images/lead-magnets/challenge-5day-cover.png",
     "badgeText": "5-Day Guided Sprint",
@@ -251,6 +251,6 @@
       "Day 4: Implement Quality Gates & Anti-Slop Audit",
       "Day 5: Launch Continuous Auto-Publishing Loop"
     ],
-    "stats": { "downloadsCount": 1950, "rating": 5.0, "pageCount": 40 }
+    "stats": { "pageCount": 40 }
   }
 ]

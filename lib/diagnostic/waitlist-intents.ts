@@ -113,3 +113,13 @@ export function sanitizeIntent(value: unknown): string {
 export function listTypeForIntent(intent: string | undefined): WaitlistListType {
   return (intent && WAITLIST_INTENTS[intent]?.listType) || 'courses-waitlist'
 }
+
+/**
+ * Referral tag from `/waitlist?source=<tag>`, e.g. `motion-design-skills` from the
+ * awesome-motion-design-agent-skills README. It is written to a contact property and to
+ * the Growth Core row, so it gets the same shape check as an intent: lowercase slug only.
+ */
+export function sanitizeSource(value: unknown): string {
+  const source = typeof value === 'string' ? value.trim().toLowerCase() : ''
+  return /^[a-z0-9][a-z0-9-]{0,63}$/.test(source) ? source : ''
+}

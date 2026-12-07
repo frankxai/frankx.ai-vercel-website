@@ -98,6 +98,7 @@ function scanImages() {
       const fullPath = path.join(dir, item.name)
 
       if (item.isDirectory()) {
+        if (!category && item.name === 'studio-editions') continue
         if (item.name === '_originals' || item.name === '_archive') continue
         const cat = category || item.name
         walkDir(fullPath, cat)
