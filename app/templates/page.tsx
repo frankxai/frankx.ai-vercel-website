@@ -227,7 +227,7 @@ function TemplateCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.08 }}
@@ -300,7 +300,7 @@ export default function TemplatesPage() {
         <section className="pt-32 pb-12">
           <div className="max-w-5xl mx-auto px-6">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
@@ -350,7 +350,7 @@ export default function TemplatesPage() {
         <section className="py-8">
           <div className="max-w-5xl mx-auto px-6">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-zinc-900/70 to-cyan-950/40 p-8 md:p-10 overflow-hidden backdrop-blur-xl"
@@ -456,7 +456,7 @@ export default function TemplatesPage() {
         <section className="py-16 border-t border-white/5">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >

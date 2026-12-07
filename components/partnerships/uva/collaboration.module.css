@@ -339,3 +339,15 @@ body:has(.root) [aria-label="Music player"] { display:none; }
   .intake { gap:28px; padding-top:0; }.formRow { grid-template-columns:1fr; gap:0; }.intakeForm :is(input:not([type=checkbox]),select,textarea) { font-size:16px; }
   .continueLinks { gap:20px; }.experienceTimeline strong { font-size:12px; }.experienceTimeline small { font-size:10px; }.experienceCase>.eyebrow { font-size:11px; }
 }
+
+.more { max-width:1284px; margin:0 auto 80px; padding:0 48px; }
+.more h2 { margin:0 0 20px; font-size:15px; font-weight:600; color:#c2d1c7; }
+.more details { border-top:1px solid var(--line); }
+.more details:last-child { border-bottom:1px solid var(--line); }
+.more summary { display:flex; justify-content:space-between; align-items:center; min-height:64px; cursor:pointer; font-size:clamp(18px,2vw,24px); list-style:none; }
+.more summary::-webkit-details-marker { display:none; }
+.more summary::after { content:'+'; font-size:26px; color:var(--green); }
+.more details[open] summary::after { content:'\2212'; }
+.more summary:hover { color:var(--green); }
+.more .section { padding:24px 0 72px; }
+@media (max-width:700px) { .more { padding:0 20px; } }

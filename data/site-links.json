@@ -238,18 +238,18 @@
     {
       "id": "bv-kit",
       "label": "BV Formation Kit",
-      "kind": "paid-product",
-      "url": "https://frankxai.gumroad.com/l/bv-kit",
+      "kind": "waitlist",
+      "url": "/waitlist?intent=bv-kit",
       "status": "needs-verification",
-      "ownerAction": "Confirm Gumroad account/domain and whether Stripe or LemonSqueezy should replace it."
+      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "prompt-vault",
       "label": "Prompt Vault",
-      "kind": "paid-product",
-      "url": "https://frankxai.gumroad.com/l/prompt-vault",
+      "kind": "waitlist",
+      "url": "/waitlist?intent=prompt-vault",
       "status": "needs-verification",
-      "ownerAction": "Confirm Gumroad account/domain and whether Stripe or LemonSqueezy should replace it."
+      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "ai-architecture-templates",

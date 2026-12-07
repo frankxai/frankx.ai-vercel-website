@@ -331,14 +331,22 @@ function Lightbox({
                 )}
               </div>
             </div>
+            <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href={`/gallery/heroes/${hero.id}`}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-white text-[#0a0a0b] hover:bg-white/90 transition-colors shrink-0"
+            >
+              Image page <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
             {hero.blog && (
               <Link
                 href={hero.blog}
                 className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-colors shrink-0"
               >
-                Read Article <ArrowUpRight className="w-3.5 h-3.5" />
+                Read article <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             )}
+            </div>
           </div>
 
           {/* Prompt */}

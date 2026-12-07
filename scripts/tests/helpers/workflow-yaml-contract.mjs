@@ -92,6 +92,7 @@ const canonicalCiTriggerLines = [
   "      - 'styles/**'",
   "      - 'types/**'",
   "      - 'vendor/google-design-md/**'",
+  "      - 'vendor/**'",
   "      - 'package.json'",
   "      - 'pnpm-lock.yaml'",
   "      - 'pnpm-workspace.yaml'",

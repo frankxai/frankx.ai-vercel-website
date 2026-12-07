@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
   ArrowLeft,
@@ -192,12 +192,11 @@ function TemplateCard({
   index: number
   isPremium: boolean
 }) {
-  const shouldReduceMotion = useReducedMotion()
   const color = categoryColors[template.category] || 'cyan'
 
   const card = (
     <motion.div
-      initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.04, duration: 0.4 }}
@@ -291,7 +290,6 @@ export default function ShopTemplatesPage() {
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
   const [viewMode, setViewMode] = useState<'grid' | 'tiers'>('tiers')
-  const shouldReduceMotion = useReducedMotion()
 
   const filtered = useMemo(() => {
     return templates.filter((t) => {
@@ -331,7 +329,7 @@ export default function ShopTemplatesPage() {
           </div>
 
           <motion.div
-            initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -375,7 +373,7 @@ export default function ShopTemplatesPage() {
 
           {/* Stats bar */}
           <motion.div
-            initial={shouldReduceMotion ? {} : { opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
             className="flex flex-wrap gap-8 border-t border-white/[0.06] pt-6"
