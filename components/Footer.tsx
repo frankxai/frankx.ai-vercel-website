@@ -254,7 +254,7 @@ export default function Footer() {
               <p className="mt-0.5 text-xs text-white/60">Research, builds, field notes, and decisions worth carrying forward.</p>
             </div>
             <div className="w-full sm:w-auto sm:min-w-[300px]">
-              <EmailSignup listType="newsletter" placeholder="your@email.com" buttonText="Subscribe" compact />
+              <EmailSignup listType="newsletter" source="/footer" placeholder="your@email.com" buttonText="Subscribe" compact />
             </div>
           </div>
         </div>
