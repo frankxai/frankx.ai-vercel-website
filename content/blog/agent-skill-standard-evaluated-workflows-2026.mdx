@@ -134,7 +134,7 @@ When organizations build autonomous multi-agent systems, the primary cause of ha
 
 > **Evaluated skill.** A skill is *evaluated* when every step that must not vary is a deterministic script, and the whole workflow is graded by a test suite whose pass rate is recorded. The pass rate is the contract: it tells a supervisor agent what reliability it can assume before it delegates.
 
-That contract is one layer of a larger structure. [The four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) explains why the skill, not the agent, is the fixed point of the stack.
+That contract is one layer of a larger structure. [The four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) explains why the skill is the fixed point of the stack and the agent layers on top of it.
 
 When provided with a certified `refactor-auth-module` skill, the agent's job collapses from **inventing the workflow** to **executing the verified pipeline**:
 
