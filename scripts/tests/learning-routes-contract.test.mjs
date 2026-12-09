@@ -95,7 +95,7 @@ test('Academy learning-path claims stay aligned with the rendered preview cards'
     'utf8',
   )
   const previewBlock = academy.match(
-    /const learningPathPreviews = \[([\s\S]*?)\n\]\n\nconst colorMap/,
+    /const learningPathPreviews(?:\s*:\s*[\s\S]*?)?\s*=\s*\[([\s\S]*?)\n\]\n\nconst colorMap/,
   )?.[1]
 
   assert.ok(previewBlock, 'learningPathPreviews must remain a readable static catalog')
