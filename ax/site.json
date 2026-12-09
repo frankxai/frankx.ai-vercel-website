@@ -1,0 +1,184 @@
+{
+  "id": "frankx",
+  "canonical": "https://www.frankx.ai",
+  "name": "FrankX",
+  "brand": "FrankX",
+  "category": "AI architecture studio, digital products and publications",
+  "status": "live",
+  "oneLiner": "Frank Riemer’s Amsterdam studio for AI architecture systems, packaged operating kits, live cohorts, and books on building with agents.",
+  "audience": "AI architects, founders, and operators building agent systems they can inspect",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "freemium",
+    "currency": "EUR",
+    "freeTier": true,
+    "plans": [
+      {
+        "name": "Layer 0 · Open foundations",
+        "price": 0,
+        "period": "once",
+        "limits": "ACOS open source, six published books with 54 reviews, Starlight Intelligence Protocol"
+      },
+      {
+        "name": "Income Architecture Blueprint",
+        "price": 67,
+        "currency": "USD",
+        "period": "once",
+        "limits": "Four markdown operating kits; pre-stage while Polar checkout is finalised"
+      },
+      {
+        "name": "Stream Pack 01",
+        "price": 47,
+        "currency": "USD",
+        "period": "once",
+        "limits": "Sourced comparison template, disclosure schema, 10-20 hr/mo operating plan"
+      },
+      {
+        "name": "Founding Wave · Obsidian + ACOS Pro",
+        "price": 49,
+        "period": "once",
+        "limits": "Checksummed vault, pro workflows, five PDF field guides"
+      },
+      {
+        "name": "Builder Pro Membership",
+        "price": 149,
+        "period": "year",
+        "limits": "Founding price, 100 seats; €19/mo or €180/yr standard"
+      },
+      {
+        "name": "Solo Founder Agent OS Immersion",
+        "price": 997,
+        "period": "once",
+        "limits": "One-day live build, 12 seats"
+      },
+      {
+        "name": "AI Architect Academy Q1 2027 cohort",
+        "price": 1450,
+        "period": "once",
+        "limits": "Six-week live curriculum, 25 founding seats; €2,250 standard"
+      },
+      {
+        "name": "AI Architecture Assessment",
+        "price": 3000,
+        "period": "once",
+        "limits": "Two-week review, credited toward an implementation sprint within 30 days"
+      },
+      {
+        "name": "Architecture Sprint",
+        "price": 8000,
+        "period": "once",
+        "limits": "One-to-two-week engagement; price is the stated floor"
+      },
+      {
+        "name": "Founder’s Circle Guild",
+        "price": 2997,
+        "period": "once",
+        "limits": "Per quarter, four advisory hours, 10 seats"
+      }
+    ],
+    "note": "Digital kits and cohorts are in a founding pre-sell: no card is charged until Polar self-serve checkout opens."
+  },
+  "answer": {
+    "what": "FrankX publishes inspectable systems for building with AI agents, then sells the packaged editions, live cohorts and advisory time that go deeper. The open substrates (Agentic Creator OS, the Starlight Intelligence Protocol, six books) are free under MIT or open licence; paid layers fund engineering, instruction and direct studio work.",
+    "who": "Founders and operators who are already using AI tools and now need a system they can inspect, hand over and defend.",
+    "notFor": "Teams looking for a certified enterprise vendor, a managed service, or an income guarantee.",
+    "start": [
+      "Inspect the open ACOS repository and the six published books at no cost.",
+      "Read /pricing to choose a layer: kits, cohorts, or studio engagements.",
+      "Join the founding wave list for kit and cohort availability; no card is charged until checkout opens.",
+      "For studio work, open an application with scope and budget range."
+    ],
+    "limits": [
+      "No income or outcome guarantee is made for any paid layer.",
+      "Agent work is human-gated: agents prepare, Frank decides what becomes public.",
+      "Cohort seats are capped and the cap is stated on the pricing page."
+    ],
+    "setupTime": "Digital kits download immediately; the one-day immersion is a single eight-hour session.",
+    "requirements": [
+      "A browser",
+      "For developer layers: Node 20+ and a model API key"
+    ]
+  },
+  "surfaces": {
+    "docs": "/docs",
+    "pricing": "/pricing",
+    "blog": "/blog",
+    "changelog": "/changelog"
+  },
+  "agent": {
+    "mcp": "https://www.frankx.ai/api/mcp",
+    "openapi": "https://www.frankx.ai/openapi.json",
+    "auth": "none",
+    "actions": [
+      "frankx_search_site — Search published pages and return titles, URLs and excerpts",
+      "frankx_get_article — Return one article by slug as structured text",
+      "frankx_list_products — List published products with price and availability"
+    ]
+  },
+  "links": [
+    {
+      "href": "/pricing",
+      "title": "Pricing",
+      "description": "Four layers with a stated price and a stated seat cap.",
+      "group": "Buy"
+    },
+    {
+      "href": "/docs",
+      "title": "Documentation",
+      "description": "How the systems, kits and cohorts fit together.",
+      "group": "Docs"
+    },
+    {
+      "href": "/developers",
+      "title": "Developers",
+      "description": "MCP endpoint, OpenAPI description and agent-facing API paths.",
+      "group": "Docs"
+    },
+    {
+      "href": "/blog",
+      "title": "Field notes",
+      "description": "Research, builds and decisions worth carrying forward.",
+      "group": "Read"
+    },
+    {
+      "href": "/changelog",
+      "title": "Changelog",
+      "description": "What shipped, with dates.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a free tier at FrankX?",
+      "a": "Yes. Layer 0 is €0: Agentic Creator OS on MIT licence, six published books with 54 reviews, and the Starlight Intelligence Protocol open spec."
+    },
+    {
+      "q": "How much does the AI Architecture Assessment cost?",
+      "a": "€3,000 for a two-week architecture, data-boundary and ROI review, fully credited toward an implementation sprint booked within 30 days."
+    },
+    {
+      "q": "Can an agent query FrankX directly?",
+      "a": "Yes. The stateless MCP endpoint at https://www.frankx.ai/api/mcp exposes three read tools: search, article fetch and product listing. No auth is required for reads."
+    }
+  ],
+  "policy": {
+    "privatePaths": [
+      "/api/",
+      "/admin/",
+      "/auth/",
+      "/dashboard/",
+      "/onboarding/",
+      "/command-center/"
+    ],
+    "training": "allow"
+  }
+}

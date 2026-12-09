@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
@@ -157,6 +158,13 @@ export default function PricingPage() {
               View Dec 2026 & 2027 cohorts
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Agent answer block: prices and limits as plain text in the initial HTML (AX-R1, AX-R2) */}
+      <section className="border-b border-white/[0.06] py-12 lg:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <AxAnswerBlock />
         </div>
       </section>
 
