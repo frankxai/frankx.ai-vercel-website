@@ -987,7 +987,7 @@ function BooksShowcase({ books }: { books: BookData[] }) {
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
         >
           <div>
-            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-amber-400/50">
+            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-amber-400/80">
               Frank&apos;s Books
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-3">
@@ -1057,7 +1057,7 @@ function LibraryShowcase({ libraryBooks }: { libraryBooks: LibraryBookData[] }) 
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
         >
           <div>
-            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-emerald-400/60">
+            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-emerald-400/80">
               The Library OS · Open Source
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-3">
@@ -1255,7 +1255,7 @@ function LearningHub() {
           viewport={{ once: true }}
           className="mb-10"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-cyan-400/50">
+          <p className="mb-3 text-xs font-medium tracking-[0.1em] text-cyan-400/80">
             Resources
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
@@ -1477,7 +1477,7 @@ function DigitalTwin() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-blue-400/60">
+            <p className="mb-3 text-xs font-medium tracking-[0.1em] text-blue-400/80">
               Digital Twin
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">

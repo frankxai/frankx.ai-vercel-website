@@ -271,6 +271,7 @@ export function EmailSignup({
       <input
         id={hpId}
         aria-hidden="true"
+        aria-label="Leave this field empty"
         type="text"
         name="website"
         tabIndex={-1}

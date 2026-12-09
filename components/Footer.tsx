@@ -25,7 +25,7 @@ function BackToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      className="group flex items-center gap-1.5 text-xs text-white/55 hover:text-white transition-colors"
+      className="group flex min-h-6 items-center gap-1.5 text-xs text-white/55 hover:text-white transition-colors"
       aria-label="Back to top"
     >
       <ArrowUp className="w-3 h-3 transition-transform group-hover:-translate-y-0.5" />
@@ -215,7 +215,7 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-white/50 hover:text-white transition-colors"
+                    className="inline-flex min-h-6 min-w-6 items-center justify-center text-xs text-white/50 hover:text-white transition-colors"
                   >
                     {s.label}
                   </a>
@@ -263,15 +263,15 @@ export default function Footer() {
         <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <p>&copy; {new Date().getFullYear()} Frank Riemer. All rights reserved.</p>
           <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" aria-label="Legal">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/privacy" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-white transition-colors">Privacy</Link>
             <span className="text-white/20" aria-hidden>·</span>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/terms" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-white transition-colors">Terms</Link>
             <span className="text-white/20" aria-hidden>·</span>
-            <Link href="/legal" className="hover:text-white transition-colors">Legal</Link>
+            <Link href="/legal" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-white transition-colors">Legal</Link>
             <span className="text-white/20" aria-hidden>·</span>
-            <Link href="/licensing" className="hover:text-white transition-colors">Licensing</Link>
+            <Link href="/licensing" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-white transition-colors">Licensing</Link>
             <span className="text-white/20" aria-hidden>·</span>
-            <a href="/rss.xml" className="hover:text-white transition-colors" aria-label="RSS feed">RSS</a>
+            <a href="/rss.xml" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-white transition-colors" aria-label="RSS feed">RSS</a>
           </nav>
           <BackToTop />
         </div>

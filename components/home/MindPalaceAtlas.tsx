@@ -267,17 +267,17 @@ function RoomCard({
         <div className={cn('flex h-10 w-10 items-center justify-center rounded-lg border', accent.icon)}>
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </div>
-        <span className="font-mono text-[10px] text-white/35">{room.coordinate}</span>
+        <span className="font-mono text-[11px] text-white/55">{room.coordinate}</span>
       </div>
 
       <div className="relative mt-5 flex-1">
-        <p className="text-[11px] font-medium text-white/45">{room.role}</p>
+        <p className="text-[11px] font-medium text-white/55">{room.role}</p>
         <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.025em] text-white">{room.name}</h3>
         <p className="mt-2 text-[13px] leading-5 text-white/50">{room.description}</p>
       </div>
 
       <div className="relative mt-4 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
-        <span className="min-w-0 truncate font-mono text-[9px] text-white/30">{room.domain}</span>
+        <span className="min-w-0 truncate font-mono text-[11px] text-white/55">{room.domain}</span>
         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/35 transition-colors group-hover:text-white/75" aria-hidden="true" />
       </div>
     </Link>

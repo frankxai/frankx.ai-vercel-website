@@ -88,14 +88,19 @@ export default function PremiumVisualCarousel({ items }: { items: VisualItem[] }
       </div>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center mt-6">
         {items.map((item, idx) => (
           <button
             key={item.slug}
             onClick={() => goTo(idx)}
-            className={`h-1 rounded-full transition-all ${idx === current ? 'bg-emerald-400 w-8' : 'bg-white/20 w-2 hover:bg-white/40'}`}
+            className="group flex h-6 min-w-6 items-center justify-center px-1"
             aria-label={`Go to slide ${idx + 1}`}
-          />
+          >
+            <span
+              aria-hidden="true"
+              className={`block h-1 rounded-full transition-all ${idx === current ? 'bg-emerald-400 w-8' : 'bg-white/20 w-2 group-hover:bg-white/40'}`}
+            />
+          </button>
         ))}
       </div>
 

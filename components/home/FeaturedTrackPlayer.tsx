@@ -137,7 +137,7 @@ export function FeaturedTrackPlayer({ track }: { track: FeaturedTrackPlayerTrack
 
             {canPlayHere ? (
               <div className="mt-5">
-                <div className="relative flex h-4 items-center">
+                <div className="relative flex h-6 items-center">
                   <div className="absolute h-1 w-full rounded-full bg-white/15" />
                   <div
                     className="absolute h-1 rounded-full bg-emerald-300"
@@ -153,10 +153,10 @@ export function FeaturedTrackPlayer({ track }: { track: FeaturedTrackPlayerTrack
                     onChange={(event) => seek(Number(event.currentTarget.value))}
                     disabled={!isThisTrack || !duration}
                     aria-label={`Seek through ${track.title}`}
-                    className="relative z-10 h-4 w-full cursor-pointer appearance-none bg-transparent accent-emerald-300 disabled:cursor-not-allowed"
+                    className="relative z-10 h-6 w-full cursor-pointer appearance-none bg-transparent accent-emerald-300 disabled:cursor-not-allowed"
                   />
                 </div>
-                <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-white/55">
+                <div className="mt-1 flex items-center justify-between font-mono text-[11px] text-white/55">
                   <span>{formatTime(currentTime)}</span>
                   <span>{duration > 0 ? formatTime(duration) : track.duration}</span>
                 </div>
