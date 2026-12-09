@@ -94,8 +94,11 @@ test('Academy learning-path claims stay aligned with the rendered preview cards'
     path.join(root, 'app/ai-architect-academy/page.tsx'),
     'utf8',
   )
+  // The catalog may carry a TypeScript annotation between the identifier and the
+  // initialiser. Allow that, but still require a literal array initialiser, so a
+  // catalog generated at runtime (a call or a builder) keeps failing this guard.
   const previewBlock = academy.match(
-    /const learningPathPreviews = \[([\s\S]*?)\n\]\n\nconst colorMap/,
+    /const learningPathPreviews\s*(?::[^=]+)?=\s*\[([\s\S]*?)\n\]\n\nconst colorMap/,
   )?.[1]
 
   assert.ok(previewBlock, 'learningPathPreviews must remain a readable static catalog')
