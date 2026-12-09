@@ -10,6 +10,9 @@ import { getProductCards, productPublicPath } from '@/lib/products'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
+import prototypesData from '@/data/ai-architecture/prototypes.json'
+import { buildAiArchitectureLlmsSection } from '../../lib/ai-architecture-llms.mjs'
+import type { ArchitecturePrototype } from '@/types/ai-architecture'
 
 const SITE_URL = siteConfig.url
 
@@ -77,6 +80,16 @@ export async function GET() {
     .map((q) => `- [${q.question}](${SITE_URL}/ask/${q.slug}): ${q.tldr}`)
     .join('\n')
 
+  // Hub, the fixed sub-pages, and one line per blueprint. The blueprint family is
+  // read from the same registry that drives generateStaticParams for
+  // /ai-architecture/[slug], so adding a blueprint does not need an edit here.
+  // Kept in lib/ai-architecture-llms.mjs so the build-time check can assert the
+  // emitted block against every page.tsx on disk.
+  const aiArchitectureLinks = buildAiArchitectureLlmsSection({
+    siteUrl: SITE_URL,
+    blueprints: prototypesData as ArchitecturePrototype[],
+  })
+
   const content = `# FrankX
 
 > Personal hub of Frank X. Riemer, AI Architect and Creator. Songs made with Suno. ${siteConfig.description}
@@ -118,11 +131,7 @@ ${guideLinks}
 - [MCP Doctor (GitHub)](https://github.com/frankxai/mcp-doctor): Diagnostic CLI for Model Context Protocol server configurations
 
 ## AI Architecture & Blueprints
-- [AI Architecture Hub](${SITE_URL}/ai-architecture): Production reference architectures, cost estimators, and governance patterns
-- [Architecture Blueprints](${SITE_URL}/ai-architecture/blueprints): Interactive diagrams and specifications for RAG, multi-agent systems, and LLM gateways
-- [Starter Templates](${SITE_URL}/ai-architecture/templates): Implementation kits and reference topologies
-- [Multi-Cloud AI Comparison](${SITE_URL}/ai-architecture/multi-cloud-comparison): Side-by-side comparison of AWS Bedrock, Azure AI Foundry, Google Vertex AI, and OCI GenAI
-- [Architecture Tools](${SITE_URL}/ai-architecture/tools): Curated frameworks, vector stores, and observability stacks
+${aiArchitectureLinks}
 
 ## Founder Path
 Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
@@ -164,7 +173,6 @@ ${osLinks}
 - [Model Arena](${SITE_URL}/research/model-arena): First-party measured model rounds with published run receipts
 - [Model Arena Receipts JSON](${SITE_URL}/research/model-arena/receipts.json): Machine-readable receipts manifest — lastMeasured: null means nothing measured yet; carry it through rather than substituting a date
 - [Agent Hub](${SITE_URL}/agent-hub): Agent platforms and frameworks compared, every claim carrying an evidence grade
-- [AI Architecture Field Guide & Blueprints](${SITE_URL}/ai-architecture): Production-grade blueprints for multi-agent orchestration, RAG pipelines & MCP meshes
 - [Agent Catalog](${SITE_URL}/agents): The 99-agent Creator OS, packaged as installable artifacts
 - [LLM Hub JSON](${SITE_URL}/llm-hub.json): Model rows with pricing source, scope, API ID and registry evaluation status
 
