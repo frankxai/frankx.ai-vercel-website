@@ -102,6 +102,22 @@ export async function proxy(request: NextRequest) {
   // data/route-index.json to suggest the most likely intended page. It needs
   // the requested pathname, which Next.js doesn't expose to server components
   // by default — so we forward it via header.
+  // 5. Agent content negotiation: a request that asks for markdown gets the same
+  // page as markdown, distilled from its own HTML by /agent-md. The branch above
+  // already answers unknown URLs with the fuzzy-404 document, so reaching here
+  // means the page exists and has passed the auth gate.
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    wantsMarkdownNotFound(request.headers.get('accept')) &&
+    !pathname.startsWith('/agent-md') &&
+    !pathname.startsWith('/.well-known') &&
+    !/\.[a-z0-9]{2,5}$/i.test(pathname)
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/agent-md${pathname === '/' ? '' : pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   const response = NextResponse.next()
   response.headers.set('x-pathname', pathname)
   return response
@@ -124,6 +140,8 @@ export const config = {
     // `.+` rather than `.*`: the homepage `/` is left out. None of the branches above act on `/`
     // (markdown negotiation skips it, it is not gated or localised), so running the proxy there only
     // added a function invocation in front of a prerendered page.
-    '/((?!api/|_next/static|_next/image|_next/data|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|images/|fonts/).+)',
+    // `.*` rather than `.+`: the homepage `/` is included so markdown negotiation
+    // works there too. Every branch above is inert on `/` except that rewrite.
+    '/((?!api/|_next/static|_next/image|_next/data|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|images/|fonts/).*)',
   ],
 }
