@@ -58,7 +58,7 @@ When you open VS Code to "review a file and make changes," you've defaulted to t
 
 Flip it:
 
-```
+```yaml
 Old: You read file → you edit → you save
 New: Claude reads file → Claude edits → Claude commits → you review
 ```
@@ -138,7 +138,7 @@ tmux attach -t frankx
 
 **Real layout I use:**
 
-```
+```text
 Window 1: main Claude Code session (primary feature work)
 Window 2: watch/monitor (deployments, build logs)
 Window 3: git operations (commit, push, status)
@@ -152,7 +152,7 @@ For reviewing proposed changes before locking them as canon (or merging, or appr
 
 When Claude writes lore files, docs, or staged proposals and pushes to GitHub:
 
-```
+```text
 github.com/frankxai/arcanea/blob/main/.arcanea/lore/ELDRIANS_STAGING.md
 ```
 
@@ -160,7 +160,7 @@ Fully rendered. Tables work. Code blocks work. Mobile-readable. No install.
 
 **The approval loop:**
 
-```
+```yaml
 Claude writes file → commits → pushes to GitHub
 You: open GitHub URL in browser
 You: "Approved, lock it" (in terminal)
@@ -223,7 +223,7 @@ alias glp='glow -p'
 
 This is the workflow that replaced all my VS Code reviewing. I use it for lore files, blog drafts, config changes — anything where I need to read carefully before approving.
 
-```
+```text
 Step 1: Claude proposes changes
         "I've written ELDRIANS_STAGING.md and updated CANON_LOCKED.md"
 

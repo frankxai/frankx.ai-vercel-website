@@ -195,7 +195,7 @@ This is a revenue problem masquerading as a technical problem. Every product pag
 
 All audit data flows into seven JSON files and renders in the private `/admin/site-health` dashboard:
 
-```
+```text
 data/
 ├── audit-broken-links.json      # 13 broken links with source pages
 ├── audit-orphan-pages.json       # 97 orphan pages with traffic data
@@ -239,7 +239,7 @@ The text model (Claude, in this case) receives the raw prompt plus the brand vis
 
 The enhanced prompt scores **95/100** on the same rubric. The difference is not the image model — it is the input quality.
 
-```
+```text
 Raw prompt:    "AI agent orchestration hero image"
                 → Score: 49/100
                 → Result: Generic, off-brand, random composition

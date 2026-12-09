@@ -110,7 +110,7 @@ Real, working examples.
 
 No skill file should exceed 500 lines. This enables **progressive disclosure**:
 
-```
+```text
 Level 1: Frontmatter (~50 lines)
   → Claude scans to decide relevance
 
@@ -123,7 +123,7 @@ Level 3: Resources folder (unlimited)
 
 **Directory Structure:**
 
-```
+```text
 ~/.claude/skills/your-skill/
 ├── SKILL.md              # Core instructions (Level 1)
 ├── CLAUDE.md             # Auto-loaded context (Level 2)
@@ -311,7 +311,7 @@ Tokens expire after 30 days. Refresh using:
 POST /api/auth/refresh
 ```
 
-```
+```text
 
 ## Anti-Patterns
 
@@ -324,7 +324,7 @@ POST /api/auth/refresh
 
 Creates a user.
 
-```
+```text
 
 ✅ Good:
 ```
@@ -334,7 +334,7 @@ Creates a user.
 Creates a new user account in your organization.
 The user will receive an email invitation to set their password.
 
-```
+```text
 
 ### Don't: Skip Error Cases
 
@@ -559,7 +559,7 @@ Keep in `~/.claude/skills/`. Works on your machine only.
 
 Add to project's `.claude/skills/`:
 
-```
+```text
 your-project/
 ├── .claude/
 │   └── skills/
