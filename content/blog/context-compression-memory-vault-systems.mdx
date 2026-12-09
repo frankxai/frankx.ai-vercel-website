@@ -30,7 +30,11 @@ One of the greatest illusions in modern AI is the promise of infinite million-to
 
 For long-horizon autonomous agents operating over multi-day refactors or complex software architectures, unbounded context accumulation is fatal.
 
-Resilient architectures employ a **4-Tier Memory Hierarchy** paired with **Dynamic Context Compression**.
+## Why does a long-running agent need memory tiers?
+
+A single context window degrades as it fills: retrieval gets less reliable, instruction following drifts, and every token is paid for again on the next turn. Tiers fix that by keeping the active window small. Working memory holds the current step, episodic memory holds the compressed session, the semantic vault holds durable decisions, and procedural memory holds skills and tools.
+
+Resilient architectures employ a **4-Tier Memory Hierarchy** paired with **Dynamic Context Compression**. Where that layer sits relative to prompts, skills, agents and MCP is laid out in [the four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp).
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -55,10 +59,20 @@ Resilient architectures employ a **4-Tier Memory Hierarchy** paired with **Dynam
 
 ![The 4-Tier Agentic Memory Vault: Episodic Logs, Semantic Markdown Repositories, Working Cache, and Procedural Skills](/images/blog/generated/infographic-context-compression-headroom.jpg)
 
+Tier 4 is where this series meets itself: the packages stored there are [evaluated skills under the Agent Skill Standard](/blog/agent-skill-standard-evaluated-workflows-2026).
 
 ---
 
 ## 1. The Mechanics of Context Compression (Headroom Pattern)
+
+> **4-tier memory.** Four tiers, ordered by how fast they are lost. Working memory is the context window itself and is evicted on the next transition. Episodic memory is the compressed session log. The semantic vault is durable knowledge in plain markdown. Procedural memory is the skill library and the MCP endpoints an agent may call. Each tier feeds the one above it through a transform — compression, extraction or indexing — never a copy.
+
+| Tier | What it holds | How it is written | Where it persists |
+|---|---|---|---|
+| 1 Working memory | Current step payload, active diffs, compiler feedback | Live in the context window | Nowhere — evicted on the next transition |
+| 2 Episodic memory | Compressed step logs, task status, execution receipts | Semantic compaction on transition | JSONL or SQLite |
+| 3 Semantic vault | Architecture specs, brand guidelines, verified system truths | Entity extraction and temporal link analysis | Local markdown and Obsidian vaults |
+| 4 Procedural memory | `SKILL.md` packages and MCP tool definitions | Version-controlled and indexed | The skill library and MCP endpoints |
 
 Context compression treats the prompt stream like a garbage-collected heap. Instead of keeping every raw tool output, the **Headroom Engine** applies three deterministic filters:
 

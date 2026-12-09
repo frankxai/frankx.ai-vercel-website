@@ -32,6 +32,10 @@ In production engineering, this pattern fails 100% of the time. Unstructured nat
 
 Enterprise multi-agent architectures operate as **Deterministic Finite State Machines (FSMs)**.
 
+## Why do chat-based agent swarms fail?
+
+Because natural-language chatter between probabilistic agents compounds error instead of correcting it. Each handoff adds a chance to misread the previous message, and polite agreement hides the misread until the code does not run. A finite state machine replaces the conversation with declared states, typed handoff payloads and a programmatic gate on every transition.
+
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    DETERMINISTIC FSM SWARM ORCHESTRATION                    │
@@ -59,6 +63,15 @@ Enterprise multi-agent architectures operate as **Deterministic Finite State Mac
 
 ![Multi-Agent Finite State Machine Orchestration and Adversarial Santa Loop Consensus](/images/blog/generated/infographic-fsm-swarm-orchestration.jpg)
 
+Each state declares who owns it, what that seat may touch, and what has to be true before the machine advances:
+
+| State | Owning seat | Tool scope | Exit condition |
+|---|---|---|---|
+| 0 Initialization | Supervisor | High-reasoning model, no write tools | Typed goal contract compiled |
+| 1 Research and context scan | `@research-scout` | Read-only | Typed JSON findings artifact returned |
+| 2 Architecture and implementation | `@code-architect` | Write tools, compiler feedback | Git branch and diff manifest produced |
+| 3 Adversarial verification | `@integrity-sentinel` | Zero-trust linter, security auditor | `PASS` verdict, or `REJECT` back to state 2 with a fix log |
+| 4 Production deployment | Supervisor | Deployment access | Terminal success state |
 
 ---
 
@@ -109,9 +122,13 @@ interface SubagentDispatchContract {
 └─────────────────────────────────────────────────────────────┘
 ```
 
+Every seat in that topology is a different layer of the same stack. [The four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) is why the supervisor is allowed to plan while each subagent is handed a contract instead of a conversation.
+
 ---
 
 ## 3. The Adversarial "Santa Loop" Consensus Mechanism
+
+> **Santa loop.** A Santa loop is a verification structure, not a review step. Two seats hold the same task: a fire seat that generates, and a crown seat that audits from an isolated context. The loop closes only when the audit returns a signed pass, so the generating seat cannot declare its own work complete.
 
 High-stakes production code requires independent verification. The **Santa Loop** pairs a generative drafting agent with an adversarial auditing agent:
 
@@ -127,7 +144,7 @@ High-stakes production code requires independent verification. The **Santa Loop*
 Every state in the FSM includes a hard **Max Iterations Limit** (typically 3–5 cycles). If a subagent fails its verification gate after max iterations, the supervisor forces a human-in-the-loop escalation.
 
 ### Should subagents share a single shared memory context?
-No. Sharing a single monolithic context window causes context dilution and prompt poisoning. Subagents should operate in isolated memory sandboxes, passing only summarized JSON artifacts back to the supervisor.
+No. Sharing a single monolithic context window causes context dilution and prompt poisoning. Subagents should operate in isolated memory sandboxes, passing only summarized JSON artifacts back to the supervisor. The tier structure that makes that isolation workable is in [how 4-tier memory and context compression hold a long-horizon agent together](/blog/context-compression-memory-vault-systems).
 
 ---
 
