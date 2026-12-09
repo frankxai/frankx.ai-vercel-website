@@ -37,6 +37,10 @@ series:
 The most common failure mode in modern AI software engineering is **primitive confusion**. Engineering teams build unbounded autonomous agent swarms to solve problems that required a deterministic 5-step skill. Product teams spend weeks tuning complex natural language prompts when an MCP tool call would eliminate hallucination entirely.
 
 
+## What is the difference between skills, agents, prompts and MCP?
+
+A prompt is a single instruction sent to a model. A skill is a version-controlled workflow with its own tests. An agent is an autonomous loop that pursues a goal until a stop condition. MCP is the wire protocol that lets a model call approved tools. They stack rather than compete: model, then MCP, then skill, then agent.
+
 These four concepts do not compete. They form a **strict four-layer operational hierarchy**:
 
 <EcosystemStack
@@ -74,6 +78,8 @@ Understanding what belongs in each layer is the difference between fragile AI pr
 ---
 
 ## 1. The Four Primitives Deconstructed
+
+> **The four-way distinction.** The four primitives differ in what they freeze. A prompt freezes nothing, so it cannot be evaluated. A skill freezes the steps, so it can be versioned and tested. An agent freezes only the goal, so it has to plan its own path. MCP freezes the interface, so any client can call the same tool. Choosing a primitive means choosing how much of the work to freeze.
 
 | Primitive | Core Question | Architectural Role | State & Lifecycle | Failure Mode |
 |---|---|---|---|---|
@@ -252,6 +258,21 @@ Do you need to solve a one-off question right now?
                                             ├── YES ──► Deploy an AGENT
                                             └── NO  ──► Refine into a deterministic SKILL
 ```
+
+---
+
+## The Four Layers, One Post Each
+
+The distinction only earns its keep if each layer is buildable on its own. Four companion posts take one layer each and stop there:
+
+| Layer | Where it goes next |
+|---|---|
+| Evaluated skill | [What an evaluated skill looks like under the Agent Skill Standard](/blog/agent-skill-standard-evaluated-workflows-2026) |
+| MCP tool boundary | [Where MCP draws the tool boundary between model and system](/blog/mcp-protocol-production-architecture-2026) |
+| Agent as FSM | [Why a subagent swarm runs on a finite state machine instead of a chat room](/blog/subagent-swarm-orchestration-fsm-2026) |
+| Memory | [How 4-tier memory and context compression hold a long-horizon agent together](/blog/context-compression-memory-vault-systems) |
+
+Read them in that order if you are building the stack from the bottom up, or start with the agent post if you are already running swarms and cannot say why they drift.
 
 ---
 
