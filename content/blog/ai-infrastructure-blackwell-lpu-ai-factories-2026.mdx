@@ -170,9 +170,9 @@ By utilizing a **passive copper backplane** across the rack, NVIDIA eliminates o
 The fundamental limitation of autoregressive LLM inference is the **Memory Wall**: loading model weights from external DRAM or HBM into compute registers for every generated token.
 
 ### Groq LPU: Deterministic Spatial Processing
-Groq eliminates external HBM entirely, embedding **230 MB of ultra-fast SRAM** directly on each chip with **80 TB/s bandwidth**.
+Groq eliminates external HBM entirely, embedding **230 MB of ultra-fast SRAM** directly on each chip with **80 TB/s bandwidth** (verified as of: [source date OPEN]).
 - **No Cache Misses**: Memory access is scheduled deterministically at compile time.
-- **Latency Advantage**: Delivers time-to-first-token under **15 milliseconds** and sustained generation speeds of **500 to 800 tokens/second**.
+- **Latency Advantage**: Delivers time-to-first-token under **15 milliseconds** and sustained generation speeds of **500 to 800 tokens/second** (verified as of: [source date OPEN]).
 - **Agentic Impact**: Enables autonomous agent swarms to execute 10 sequential tool calls, schema validations, and trajectory corrections in under **3 seconds** (compared to 45 seconds on standard GPU endpoints) (verified as of: [source date OPEN]).
 
 ### Cerebras CS-3: The Wafer-Scale Paradigm
