@@ -98,7 +98,7 @@ export default function PremiumVisualCarousel({ items }: { items: VisualItem[] }
           >
             <span
               aria-hidden="true"
-              className={`block h-1 rounded-full transition-all ${idx === current ? 'bg-emerald-400 w-8' : 'bg-white/20 w-2 group-hover:bg-white/40'}`}
+              className={`block h-1 rounded-full transition-[width,background-color] motion-reduce:transition-none ${idx === current ? 'bg-emerald-400 w-8' : 'bg-white/20 w-2 group-hover:bg-white/40'}`}
             />
           </button>
         ))}
