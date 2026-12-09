@@ -82,6 +82,7 @@ export const LAUNCH_LIST_INTENTS: ReadonlySet<string> = new Set([
   'suno-prompt-library',
   '5-suno-prompts',
   'vibe-os',
+  'creative-ai-toolkit',
   'creation-chronicles',
 ])
 
