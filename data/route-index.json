@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1103,
+    "total": 1126,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 450,
+      "section": 460,
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 293,
+      "blog": 303,
       "research": 23,
-      "guide": 48,
+      "guide": 51,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -418,6 +418,18 @@
         "enterprise",
         "rag",
         "platform"
+      ],
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/founder-stack-planner",
+      "title": "Founder Stack Planner",
+      "tags": [
+        "ai",
+        "architecture",
+        "founder",
+        "stack",
+        "planner"
       ],
       "type": "section"
     },
@@ -1371,6 +1383,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/ai-operating-stack-apps-data-machines",
+      "title": "The AI Operating Stack for Apps, Data, and Machines",
+      "description": "A founder’s reference architecture for AI apps, Postgres, durable work, local and cloud machines, and the proof that a system survives real use.",
+      "tags": [
+        "ai-architecture",
+        "postgres",
+        "workflow-orchestration",
+        "local-ai"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/ai-skills-operating-layer",
       "title": "AI Skills Are the New Operating Layer",
       "description": "Why AI skills are not prompt snippets, but reusable operating knowledge for founders, startups, and enterprise AI teams.",
@@ -1408,6 +1432,54 @@
         "Workshops",
         "Teaching AI",
         "Curriculum"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/apify-actor-api-first-run",
+      "title": "How to run an Apify Actor and verify its dataset",
+      "description": "Run a one-page Apify Actor, retrieve its dataset through the API, and check the source before handing the output to an agent or a teammate.",
+      "tags": [
+        "apify",
+        "web-data",
+        "automation",
+        "ai-architecture"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/apify-mcp-vs-actor-api",
+      "title": "Apify MCP vs Actor API: a research-agent blueprint",
+      "description": "Choose Apify MCP or the Actor API for agent research, with an offline code example, source provenance, cost controls and a Starlight architecture review.",
+      "tags": [
+        "mcp",
+        "ai-agents",
+        "automation",
+        "ai-architecture"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/apify-scheduled-changelog-monitor",
+      "title": "Schedule an Apify Actor to monitor a changelog",
+      "description": "Build a weekly Apify changelog watch with a saved task, a verified baseline, and rules for empty runs, duplicate deliveries, and meaningful updates.",
+      "tags": [
+        "apify",
+        "web-data",
+        "automation",
+        "ai-architecture"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/arcanea-blank-terror-first-mark",
+      "title": "The creature that lives on an empty page",
+      "description": "Meet the Blank Terror in Arcanea’s Bestiary of Creation. A reading note and a drawing exercise for the strange minute before a piece of work begins.",
+      "tags": [
+        "Arcanea",
+        "worldbuilding",
+        "writing",
+        "The Bestiary of Creation"
       ],
       "type": "blog"
     },
@@ -1561,14 +1633,16 @@
     },
     {
       "href": "/blog/best-ai-meeting-assistant-2026",
-      "title": "Best AI Meeting Assistant 2026: Granola vs Otter vs Fathom vs Fireflies",
-      "description": "A results-first comparison of the four AI meeting notetakers worth your money in 2026 — Granola, Otter, Fathom, Fireflies — on accuracy, no-bot vs bot, action items, integrations, privacy, and price.",
+      "title": "Best AI Meeting Assistant 2026: Six Tools Compared",
+      "description": "Compare Granola, Otter, Fathom, Fireflies, Lansy and Wispr on meeting outputs, capture, privacy and workflow fit, with a disclosed vendor benchmark.",
       "tags": [
         "AI meeting assistant",
         "Granola",
         "Otter",
         "Fathom",
         "Fireflies",
+        "Lansy",
+        "Wispr",
         "productivity tools"
       ],
       "type": "blog"
@@ -1820,16 +1894,27 @@
     },
     {
       "href": "/blog/build-proof-before-you-send-the-cv-2026",
-      "title": "Job hunting in November 2026? Build the proof before you send the CV",
-      "description": "The CV pile doubled and AI-polished CVs read alike. Build one working project, publish it with a short video, and use prompts, skills and MCP to do it fast.",
+      "title": "Build the proof before you send the CV",
+      "description": "When applications per opening surge and AI CVs look alike, one inspectable working project with a 90-second walkthrough separates real builders.",
       "tags": [
         "Careers",
         "Job Search",
         "Portfolio",
-        "Side Business",
         "AI Skills",
         "MCP",
-        "Prompts"
+        "Architecture"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/build-the-systems-you-need",
+      "title": "Build the Systems You Need to Do Your Best Work",
+      "description": "Start with recurring friction. Turn an AI workflow into an owned product, then build the data, operating habits and commercial systems that let it grow.",
+      "tags": [
+        "ai-architecture",
+        "product-design",
+        "founder-operations",
+        "agentic-systems"
       ],
       "type": "blog"
     },
@@ -3168,6 +3253,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/mini-frank-echo-music-brief",
+      "title": "What does restless sound like? A music brief with Mini Frank and Echo",
+      "description": "Two illustrated studio sheets turn a mood into percussion, a vocal direction and a change of scale. Use the second sheet to brief a chorus of your own.",
+      "tags": [
+        "Mini Frank",
+        "Echo",
+        "songwriting",
+        "creative direction"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/misinformation-guardian-hackathon-build-log-2026",
       "title": "Misinformation Guardian Hackathon Build Log (February 12, 2026)",
       "description": "How we went from a Custom GPT experiment to a Gemini Gem live demo in 90 minutes, then translated it into a production blueprint for RealityDiffusion.ai.",
@@ -3870,6 +3967,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/sovereign-ai-founder-infrastructure-guide-2026",
+      "title": "The sovereign AI founder infrastructure & startup credits playbook (2026)",
+      "description": "How bootstrapped and funded AI founders combine non-dilutive startup credits, portable Hetzner/OVHcloud/Scaleway infrastructure, OpenAI-compatible routing, and agentic factories without Year-2 bill shock.",
+      "tags": [
+        "ai-architecture",
+        "startup-credits",
+        "sovereign-stack",
+        "agentic-factories"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/sovereign-ai-operating-system-local-cloud-swarm",
       "title": "The Sovereign AI Operating System: Local-Cloud Swarms and On-Premise Mesh",
       "description": "Architecting zero-trust, hybrid local-cloud agent swarms using Ollama, vLLM, and decentralized MCP coordination for total compute independence.",
@@ -3933,6 +4042,18 @@
         "Multimodal Inference",
         "Model Serving",
         "AI Infrastructure"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/star-show-us-two-ways-to-open-a-song",
+      "title": "Star Show Us: two ways into the same song",
+      "description": "Two FrankX recordings share a chorus and a Latin progressive house brief. Play their openings back to back, then try the edit on a song of your own.",
+      "tags": [
+        "Suno",
+        "songwriting",
+        "arrangement",
+        "FrankX music"
       ],
       "type": "blog"
     },
@@ -4501,6 +4622,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/wallets-ledgers-ai-operating-authority",
+      "title": "Wallets, Ledgers, and Authority in an AI Business",
+      "description": "Design checkout, wallets, accounting and agent authority as separate controls, with a practical reconciliation loop and clear human ownership.",
+      "tags": [
+        "ai-architecture",
+        "treasury",
+        "payments",
+        "agent-governance"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/what-is-a-gencreator",
       "title": "What Is a GenCreator? The New Breed of AI-Native Creator",
       "description": "GenCreators use AI as a creative force multiplier. 12 principles, soul.md, daily shipping — the complete framework for the AI-native creator.",
@@ -4772,6 +4905,16 @@
       "title": "Books",
       "tags": [
         "books"
+      ],
+      "type": "section"
+    },
+    {
+      "href": "/books/arcanea-bestiary/chapter-01-creatures-of-beginning",
+      "title": "Creatures of Beginning",
+      "tags": [
+        "arcanea",
+        "bestiary",
+        "creative-practice"
       ],
       "type": "section"
     },
@@ -5215,6 +5358,17 @@
         "brand"
       ],
       "type": "section"
+    },
+    {
+      "href": "/design-lab/collective",
+      "title": "Collective",
+      "tags": [
+        "design",
+        "lab",
+        "collective"
+      ],
+      "type": "section",
+      "sitemap": false
     },
     {
       "href": "/design-lab/design-excellence",
@@ -5791,6 +5945,27 @@
       "type": "section"
     },
     {
+      "href": "/flagship-preview",
+      "title": "Flagship Preview",
+      "tags": [
+        "flagship",
+        "preview"
+      ],
+      "type": "section",
+      "sitemap": false
+    },
+    {
+      "href": "/for/ai-native-founders",
+      "title": "AI Native Founders",
+      "tags": [
+        "for",
+        "ai",
+        "native",
+        "founders"
+      ],
+      "type": "section"
+    },
+    {
       "href": "/for/architects",
       "title": "For AI Architects",
       "type": "core"
@@ -5799,6 +5974,27 @@
       "href": "/for/creators",
       "title": "For Creators",
       "type": "core"
+    },
+    {
+      "href": "/for/forward-deployed-engineers",
+      "title": "Forward Deployed Engineers",
+      "tags": [
+        "for",
+        "forward",
+        "deployed",
+        "engineers"
+      ],
+      "type": "section"
+    },
+    {
+      "href": "/for/funnel-studio",
+      "title": "Funnel Studio",
+      "tags": [
+        "for",
+        "funnel",
+        "studio"
+      ],
+      "type": "section"
     },
     {
       "href": "/founder-playbook",
@@ -6201,6 +6397,20 @@
       "type": "guide"
     },
     {
+      "href": "/guides/billion-dollar-ai-native-company-architecture",
+      "title": "The AI-native company architecture: how small teams build category-scale companies",
+      "description": "An architectural blueprint for founders building high-leverage software, media IP, and digital product businesses with lean teams, isolated agent planes, and owned distribution.",
+      "tags": [
+        "ai-native-founders",
+        "company-architecture",
+        "unit-economics",
+        "content-engine",
+        "cloudflare-workers",
+        "digital-products"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/canva-mcp-for-founders",
       "title": "Canva MCP for Founders: Build a Governed Creative Operating System",
       "description": "A practical architecture guide to Canva's official remote MCP server: setup, permissions, human approval gates, reliability, and a production-ready founder workflow.",
@@ -6306,6 +6516,20 @@
       "type": "guide"
     },
     {
+      "href": "/guides/enterprise-ai-architecture-and-mcp-control-planes",
+      "title": "Enterprise AI architecture & MCP control planes",
+      "description": "Reference topology for separating human trust zones, typed Streamable HTTP MCP boundaries, deterministic evaluation gates, and Cloudflare Workers tenant runtimes.",
+      "tags": [
+        "ai-architecture",
+        "mcp",
+        "control-planes",
+        "cloudflare-workers",
+        "multi-agent-systems",
+        "security"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/first-agent-primer",
       "title": "First Agent Primer — build, deploy, and share an AI agent in an afternoon",
       "description": "The canonical long-form guide to building your first AI agent. Covers the six primitives, a working TypeScript build on Vercel AI SDK, a Google A2A Agent Card, and three eval cases you can run today.",
@@ -6314,6 +6538,20 @@
         "Vercel AI SDK",
         "Agent Card",
         "Getting Started"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/forward-deployed-ai-engineering",
+      "title": "Forward deployed AI engineering: shipping production agents in 5 days",
+      "description": "A five-day field protocol for forward deployed engineers shipping evaluated, spend-capped multi-agent workflows inside customer repositories and operations queues.",
+      "tags": [
+        "forward-deployed-engineering",
+        "multi-agent-systems",
+        "mcp",
+        "evals",
+        "cloudflare-workers",
+        "production-ai"
       ],
       "type": "guide"
     },
@@ -9193,6 +9431,14 @@
       "type": "os"
     },
     {
+      "href": "/outcomes",
+      "title": "Outcomes",
+      "tags": [
+        "outcomes"
+      ],
+      "type": "section"
+    },
+    {
       "href": "/papa",
       "title": "Papa — In Memory",
       "type": "section"
@@ -10843,6 +11089,16 @@
       "type": "tool"
     },
     {
+      "href": "/tools/skill-composer",
+      "title": "Skill Composer",
+      "tags": [
+        "tools",
+        "skill",
+        "composer"
+      ],
+      "type": "section"
+    },
+    {
       "href": "/tools/social-media",
       "title": "Social Media",
       "tags": [
@@ -10861,6 +11117,15 @@
       "href": "/tools/visual-intelligence",
       "title": "Visual Intelligence",
       "type": "tool"
+    },
+    {
+      "href": "/tools/webdesign",
+      "title": "Webdesign",
+      "tags": [
+        "tools",
+        "webdesign"
+      ],
+      "type": "section"
     },
     {
       "href": "/travel",
