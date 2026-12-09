@@ -134,3 +134,17 @@ axe-core 4.14 (`color-contrast`, `target-size`, `button-name`, `link-name`, `lab
 Contrast: relative luminance L = 0.2126 R + 0.7152 G + 0.0722 B on linearised sRGB channels,
 ratio = (L1 + 0.05) / (L2 + 0.05). Alpha colours are composited over the measured background
 first (`c = fg * a + bg * (1 - a)`, rounded to 8-bit).
+
+## Release gate receipt (added after the first push)
+
+- `web-design-guidelines` audit of the changed lines in the 6 files, against the live Vercel
+  guidelines fetched 2026-12-09: 3 findings, 3 fixed, 0 waived.
+  1. `PremiumVisualCarousel.tsx` dot: `transition-all`. Fixed: explicit properties plus `motion-reduce:transition-none`.
+  2. `PremiumVisualCarousel.tsx` dot buttons had no visible focus style. Fixed: `focus-visible:ring-2`.
+  3. `PremiumVisualCarousel.tsx` active dot had no state for assistive tech. Fixed: `aria-current`.
+- `visual-proof` after the last UI edit: 375, 768 and 1440 in light and dark for `/` and `/blog`
+  (12 shots, exit 0). Saved to the git-ignored `.visual-proof/after-home/` and `.visual-proof/after-blog/`.
+  The site uses a dark theme only, so the light and dark captures look the same.
+  The bundled `capture.mjs` cannot find Playwright from the project. It ran from a copy that
+  points at the Playwright installed globally in this environment. The committed before/after
+  captures in this folder use 390 and 1440. No 375/768 before set was captured.
