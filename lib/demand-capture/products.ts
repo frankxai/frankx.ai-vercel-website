@@ -11,4 +11,16 @@ export const WAITLIST_PRODUCTS: ProductConfig[] = [
     stage: 'concept',
     waitlist: { enabled: true, publicCountThreshold: 50, foundingCohort: 25 },
   },
+  // Both rows are the graph's own waitlist block, copied literally. Their checkout
+  // never opened: the G1 receipt records the CTA pointing at a checkout link that 404s.
+  {
+    id: 'creative-ai-toolkit',
+    stage: 'building',
+    waitlist: { enabled: true, publicCountThreshold: 50, foundingCohort: 100 },
+  },
+  {
+    id: 'creation-chronicles',
+    stage: 'building',
+    waitlist: { enabled: true, publicCountThreshold: 50, foundingCohort: 100 },
+  },
 ]

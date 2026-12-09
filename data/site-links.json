@@ -225,7 +225,7 @@
       "kind": "waitlist",
       "url": "/waitlist?intent=creative-ai-toolkit",
       "status": "needs-verification",
-      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
+      "ownerAction": "Waitlist-first: the dead checkout link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "creation-chronicles",
@@ -233,7 +233,7 @@
       "kind": "waitlist",
       "url": "/waitlist?intent=creation-chronicles",
       "status": "needs-verification",
-      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
+      "ownerAction": "Waitlist-first: the dead checkout link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "bv-kit",
@@ -241,7 +241,7 @@
       "kind": "waitlist",
       "url": "/waitlist?intent=bv-kit",
       "status": "needs-verification",
-      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
+      "ownerAction": "Waitlist-first: the dead checkout link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "prompt-vault",
@@ -249,7 +249,7 @@
       "kind": "waitlist",
       "url": "/waitlist?intent=prompt-vault",
       "status": "needs-verification",
-      "ownerAction": "Waitlist-first: the dead Gumroad link was removed. Open checkout only after the product holds a release-gate PASS."
+      "ownerAction": "Waitlist-first: the dead checkout link was removed. Open checkout only after the product holds a release-gate PASS."
     },
     {
       "id": "ai-architecture-templates",

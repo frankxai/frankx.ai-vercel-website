@@ -80,16 +80,6 @@
       "primary": true,
       "verified": true,
       "bio": "Personal Hub for Creator AI Transformation"
-    },
-    {
-      "platform": "gumroad",
-      "username": "frankx",
-      "displayName": "FrankX",
-      "url": "https://frankx.gumroad.com",
-      "brand": "frankx",
-      "primary": true,
-      "verified": false,
-      "bio": "Digital products for creators"
     }
   ]
 }
