@@ -30,7 +30,7 @@ Before the **Model Context Protocol (MCP)**, connecting an AI model to an intern
 
 ## What does MCP actually standardize?
 
-MCP standardizes the wire between a model and the systems it acts on. One server declares its tools, resources and prompt templates over JSON-RPC; any client can then call them without a bespoke wrapper. The protocol removes per-client integration code, not the security work: schema validation, authentication and audit logging stay on the server.
+MCP standardizes the wire between a model and the systems it acts on. One server declares its tools, resources and prompt templates over JSON-RPC; any client can then call them without a bespoke wrapper. The protocol removes per-client integration code. Schema validation, authentication and audit logging stay on the server.
 
 MCP provides an open, standardized **JSON-RPC 2.0 protocol layer** that treats tool execution and resource retrieval like a microservices mesh.
 
