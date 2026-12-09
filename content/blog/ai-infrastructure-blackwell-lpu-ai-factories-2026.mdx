@@ -37,6 +37,8 @@ The industrialization of artificial intelligence is fundamentally a problem of *
 2. **Thermal Dissipation & Fluid Dynamics**: Direct-to-chip liquid cooling manifolds managing 120kW to 140kW per rack.
 3. **Bisection Interconnect Bandwidth**: Massive multi-terabyte-per-second switching fabrics (NVLink 5, RoCEv2, Ultra Ethernet) preventing distributed tensor-parallel stalls.
 
+*verified as of: [source date OPEN]*
+
 This architectural treatise provides a sovereign, vendor-neutral analysis of the global AI compute landscape—spanning NVIDIA Blackwell, Groq LPUs, Cerebras Wafer-Scale systems, hyperscaler custom ASICs, and sovereign on-premise infrastructure.
 
 <EcosystemStack
@@ -72,6 +74,8 @@ This architectural treatise provides a sovereign, vendor-neutral analysis of the
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+*verified as of: [source date OPEN]*
+
 ![Megawatt AI Factory Architecture: Direct-to-Chip Liquid Manifolds, CDUs, and High-Density NVL72 Racks](/images/blog/generated/infographic-ai-factory-thermodynamics.jpg)
 
 
@@ -79,7 +83,7 @@ This architectural treatise provides a sovereign, vendor-neutral analysis of the
 
 ## 1. The Thermodynamics of the Modern AI Factory
 
-Traditional enterprise datacenters were engineered for standard server densities of **8 kW to 15 kW per rack**, relying entirely on chilled air convection. Modern AI clusters like the **NVIDIA GB200 NVL72** draw **120 kW to 140 kW per rack**.
+Traditional enterprise datacenters were engineered for standard server densities of **8 kW to 15 kW per rack**, relying entirely on chilled air convection. Modern AI clusters like the **NVIDIA GB200 NVL72** draw **120 kW to 140 kW per rack** (verified as of: [source date OPEN]).
 
 At this thermal density, air cooling fails due to the physical limits of airflow resistance and fan power consumption. Modern facilities must implement **Direct-to-Chip (D2C) Liquid Cooling**:
 
@@ -100,10 +104,14 @@ At this thermal density, air cooling fails due to the physical limits of airflow
 └─────────────────────────────────────────────────────────────┘
 ```
 
+*verified as of: [source date OPEN]*
+
 ### Key Thermodynamic Metrics:
 - **Power Usage Effectiveness (PUE)**: Modern liquid-cooled AI factories achieve PUE ratings below **1.10**, compared to 1.4–1.6 in legacy air-cooled facilities.
 - **Cooling Distribution Units (CDUs)**: Provide isolated, closed-loop fluid circulation with micro-filtration to eliminate cavitation and galvanic corrosion across copper-nickel heat sinks.
 - **Direct 400V DC Distribution**: Eliminating multiple AC-to-DC rectification steps inside the rack reduces electrical conversion losses by 8–12%.
+
+*verified as of: [source date OPEN]*
 
 <MascotInsight
   character="guardian"
@@ -129,6 +137,8 @@ Different AI workloads exhibit fundamentally different computational profiles. T
 | **Interconnect Fabric** | NVLink 5 (1.8 TB/s Copper) | Proprietary C2C Mesh | On-Wafer 2D Mesh | ICI Interconnect (4.8 Tbps) |
 | **Target Workload** | Massive Pre-Training & Reasoning | Real-Time Voice & Agent Loops | Extreme Inference & Physics | Scalable Enterprise Inference |
 
+*verified as of: [source date OPEN]*
+
 ---
 
 ## 3. NVIDIA Blackwell GB200 NVL72: The Single-Rack Supercomputer
@@ -149,7 +159,9 @@ The Blackwell architecture represents a paradigm shift from modular servers conn
 └─────────────────────────────────────────────────────────────┘
 ```
 
-By utilizing a **passive copper backplane** across the rack, NVIDIA eliminates over 5,000 optical transceivers per cluster. This eliminates the primary point of physical failure in high-density datacenters while reducing rack electrical draw by **20 kW**.
+*verified as of: [source date OPEN]*
+
+By utilizing a **passive copper backplane** across the rack, NVIDIA eliminates over 5,000 optical transceivers per cluster. This eliminates the primary point of physical failure in high-density datacenters while reducing rack electrical draw by **20 kW** (verified as of: [source date OPEN]).
 
 ---
 
@@ -161,12 +173,14 @@ The fundamental limitation of autoregressive LLM inference is the **Memory Wall*
 Groq eliminates external HBM entirely, embedding **230 MB of ultra-fast SRAM** directly on each chip with **80 TB/s bandwidth**.
 - **No Cache Misses**: Memory access is scheduled deterministically at compile time.
 - **Latency Advantage**: Delivers time-to-first-token under **15 milliseconds** and sustained generation speeds of **500 to 800 tokens/second**.
-- **Agentic Impact**: Enables autonomous agent swarms to execute 10 sequential tool calls, schema validations, and trajectory corrections in under **3 seconds** (compared to 45 seconds on standard GPU endpoints).
+- **Agentic Impact**: Enables autonomous agent swarms to execute 10 sequential tool calls, schema validations, and trajectory corrections in under **3 seconds** (compared to 45 seconds on standard GPU endpoints) (verified as of: [source date OPEN]).
 
 ### Cerebras CS-3: The Wafer-Scale Paradigm
 Cerebras manufactures a single continuous silicon wafer containing **4 trillion transistors**, **900,000 AI cores**, and **44 GB of on-wafer SRAM** delivering **21 Petabytes/second** of memory bandwidth.
 - Eliminates board-to-board latency bottlenecks entirely.
 - Executes Llama-3.3-70B at over **2,100 tokens per second**.
+
+*verified as of: [source date OPEN]*
 
 ---
 
@@ -195,6 +209,8 @@ Sovereign technical leadership requires evaluating compute providers across late
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+*verified as of: [source date OPEN]*
+
 ---
 
 ## 6. The Total Cost of Ownership (TCO) Equation
@@ -219,6 +235,10 @@ CPVO = (Hourly Compute Cost × Execution Latency in Hours) / Deterministic Verif
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+*verified as of: [source date OPEN]*
+
+That comparison is one application of [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi). This post supplies the hardware inputs the equation consumes — rack power, memory bandwidth, interconnect width, token latency — and the framework turns them into the figure a finance team signs off on. For the full derivation, the defined terms, and a stepped worked example, read the framework post.
+
 ---
 
 ## Frequently Asked Questions
@@ -230,7 +250,7 @@ During tensor-parallel and pipeline-parallel inference, every layer requires syn
 InfiniBand is a specialized, proprietary low-latency networking fabric designed for high-performance computing (HPC). RoCEv2 (RDMA over Converged Ethernet) brings equivalent remote direct memory access capabilities to standard enterprise Ethernet switches at lower capital cost.
 
 ### Should an enterprise build an on-premise AI factory or rent cloud capacity?
-If continuous GPU utilization exceeds **65% over a 24-month horizon**, building a sovereign on-premise liquid-cooled cluster delivers **40% to 60% lower TCO** than public cloud rental while guaranteeing complete data sovereignty.
+If continuous GPU utilization exceeds **65% over a 24-month horizon**, building a sovereign on-premise liquid-cooled cluster delivers **40% to 60% lower TCO** than public cloud rental while guaranteeing complete data sovereignty (verified as of: [source date OPEN]).
 
 ---
 

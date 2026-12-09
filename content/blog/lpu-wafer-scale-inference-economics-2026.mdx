@@ -28,7 +28,7 @@ series:
 
 In high-throughput deep learning training, GPUs are kings: matrix multiplications ($GEMM$) scale across thousands of Tensor Cores fed by massive external High Bandwidth Memory (HBM).
 
-In interactive autoregressive inference, however, standard GPUs hit the **Memory Wall**. Generating a single token requires transferring gigabytes of weights across memory buses for minimal arithmetic operations (an arithmetic intensity below $1.0$).
+In interactive autoregressive inference, however, standard GPUs hit the **Memory Wall**. Generating a single token requires transferring gigabytes of weights across memory buses for minimal arithmetic operations (an arithmetic intensity below $1.0$) (verified as of: [source date OPEN]).
 
 **Language Processing Units (LPUs)** and **Wafer-Scale Engines (WSE)** invert this paradigm by replacing external HBM with **pure on-chip SRAM**.
 
@@ -46,6 +46,8 @@ In interactive autoregressive inference, however, standard GPUs hit the **Memory
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+*verified as of: [source date OPEN]*
+
 ![Wafer-Scale Spatial Silicon Architecture: Massive On-Chip SRAM Eliminating the Autoregressive Memory Wall](/images/blog/generated/infographic-sram-wafer-scale-silicon.jpg)
 
 
@@ -56,7 +58,7 @@ In interactive autoregressive inference, however, standard GPUs hit the **Memory
 SRAM (Static Random-Access Memory) is physically etched directly alongside computational arithmetic logic units on the silicon die:
 
 - **Zero DRAM Refresh Cycles**: SRAM requires no periodic capacitive refresh, maintaining data deterministically.
-- **Extreme Interconnect Density**: Thousands of parallel interconnect wires connect SRAM blocks directly to execution units, delivering up to **80 Terabytes/second** per chip.
+- **Extreme Interconnect Density**: Thousands of parallel interconnect wires connect SRAM blocks directly to execution units, delivering up to **80 Terabytes/second** per chip (verified as of: [source date OPEN]).
 - **Deterministic Compiler Scheduling**: In Groq's architecture, memory access instructions are scheduled at compile time rather than relying on runtime hardware branch predictors.
 
 ```
@@ -69,6 +71,8 @@ SRAM (Static Random-Access Memory) is physically etched directly alongside compu
 │  10-Turn Agent Workflow Total  35 seconds       2.4 seconds │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+*verified as of: [source date OPEN]*
 
 ![Macro Industrial Photography: Micro-Etched Silicon Die with Luminescent Liquid Cooling Channels](/images/blog/generated/infogenius-photorealistic-silicon-die.jpg)
 
@@ -91,7 +95,9 @@ Rather than slicing a 300mm silicon wafer into hundreds of individual chips conn
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Running frontier open-weight models (Llama 3.3 70B, Qwen 2.5 72B) on wafer-scale hardware enables generation speeds exceeding **2,100 tokens per second**—making agentic chain-of-thought exploration feel instantaneous to end users.
+*verified as of: [source date OPEN]*
+
+Running frontier open-weight models (Llama 3.3 70B, Qwen 2.5 72B) on wafer-scale hardware enables generation speeds exceeding **2,100 tokens per second** (verified as of: [source date OPEN])—making agentic chain-of-thought exploration feel instantaneous to end users.
 
 ---
 
@@ -105,6 +111,10 @@ Total Turns = 5 agents × 3 calls = 15 sequential inference calls
 
 - **On Traditional GPU Clusters**: 15 calls × 3.5s = 52.5 seconds (User experiences unacceptable sluggishness).
 - **On LPU/Wafer-Scale Fabrics**: 15 calls × 0.25s = 3.75 seconds (Real-time fluid interaction).
+
+*verified as of: [source date OPEN]*
+
+Those are latency figures. The financial version of the same argument is [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi). Feed this latency gap into that equation and the cheaper hourly GPU rate stops being the cheaper rate per delivered result.
 
 ---
 
