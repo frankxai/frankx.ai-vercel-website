@@ -90,7 +90,7 @@ Every ACOS session generates a trajectory — a record of what tools were used, 
 
 Experience Replay does something simple but powerful: when you start a new task, it finds the top 2 most similar past trajectories that succeeded and injects them as context. The system doesn't just know _what_ patterns exist — it remembers _how it solved similar problems before_.
 
-```
+```text
 New task: "Deploy blog post to production"
     → Finds: deployment_traj_1771028043282 (86% success)
     → Finds: deployment_traj_1771038376009 (89% success)
@@ -131,7 +131,7 @@ The audit trail is the foundation for the next two systems.
 
 If an agent fails on a specific file 3 times, it gets a warning. At 5 failures, it gets restricted. At 8 failures, the circuit breaks — no more operations on that file until the session resets or a success occurs.
 
-```
+```yaml
 File: components/Navigation.tsx
   Attempt 1: Edit failed (syntax error) → tracked
   Attempt 2: Edit failed (wrong context) → tracked
@@ -174,7 +174,7 @@ The hook reduction from 15 to 7 is a performance story. We removed informational
 
 ACOS v10 ships with a new real-time status line that shows system state at a glance:
 
-```
+```text
 ▊ ACOS v10  FrankX  │  ⎇ main
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ⬡ Skills 22  │  ◆ Agents 8  │  ◈ Profiles 6  │  ⚡ Hooks 7

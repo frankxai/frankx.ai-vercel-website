@@ -32,7 +32,7 @@ In production engineering, this pattern fails 100% of the time. Unstructured nat
 
 Enterprise multi-agent architectures operate as **Deterministic Finite State Machines (FSMs)**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    DETERMINISTIC FSM SWARM ORCHESTRATION                    │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -62,13 +62,13 @@ Enterprise multi-agent architectures operate as **Deterministic Finite State Mac
 
 ---
 
-```
+```text
 System Success Rate = P^(N × M)
 ```
 
 For a 20-step workflow across 3 agents (60 total turns), the success probability drops to:
 
-```
+```text
 0.95^60 ≈ 0.046 (4.6%)
 ```
 
@@ -97,7 +97,7 @@ interface SubagentDispatchContract {
 }
 ```
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 SUPERVISOR CONTROL TOPOLOGY                 │
 ├─────────────────────────────────────────────────────────────┤

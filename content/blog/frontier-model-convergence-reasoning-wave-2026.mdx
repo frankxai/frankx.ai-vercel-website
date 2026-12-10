@@ -25,7 +25,7 @@ The landscape of frontier artificial intelligence has undergone a fundamental ar
 This shift transforms how software architects, engineering leaders, and creators evaluate and route foundational models.
 
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    HYBRID TEST-TIME ROUTING ARCHITECTURE                    │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -52,7 +52,7 @@ This shift transforms how software architects, engineering leaders, and creators
 
 Classical scaling laws (Kaplan et al., Chinchilla) modeled compute scaling as a function of dataset token volume D and parameter size N:
 
-```
+```text
 L(N, D) = (N_c / N)^α_N + (D_c / D)^α_D
 ```
 
@@ -62,7 +62,7 @@ Test-time compute scaling introduces an independent axis: **inference compute bu
 2. **Step-Level Value Scoring**: Evaluating intermediate logical leaps rather than whole-trajectory final outputs.
 3. **Dynamic Backtracking**: Identifying contradictory states and reverting to the nearest verified parent node.
 
-```
+```text
 Zero-Shot Autoregressive: Input -> Token -> Token -> Token -> Output
 Test-Time Reasoning:       Input -> [Hypothesis A] -> Verify -> Contradiction -> [Hypothesis B] -> Verify -> Proof -> Output
 ```

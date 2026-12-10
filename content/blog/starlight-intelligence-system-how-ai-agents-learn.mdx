@@ -45,7 +45,7 @@ SIS — the Starlight Intelligence System — is a standalone TypeScript package
 
 The key word is _distills_. Early versions of the system produced statistical dashboards — "Edit > Read > Bash: 89% success rate." That's a number. It's not an instruction. The current version produces this instead:
 
-```
+```text
 After multi-file changes, run a verification command
 (build, test, or lint) before marking complete.
 — 18 verified sessions, avg 96% success
@@ -59,7 +59,7 @@ That's an instruction an LLM can follow. The difference matters.
 
 SIS is built as a pure Node.js ESM package. No SQLite. No vector database. No runtime dependencies. The entire system runs on `fs`, `path`, and `util.parseArgs`.
 
-```
+```text
 @frankx/starlight-intelligence-system v5.0.0
 ├── memory.ts    — Persistent file-based memory vault with word index
 ├── sync.ts      — ACOS trajectory → SIS memory ETL pipeline
@@ -92,7 +92,7 @@ A vector database would be more accurate for semantic search. But it would also 
 
 Here's the complete data flow:
 
-```
+```text
 Session 1: Claude Code runs with ACOS hooks active
   ↓
 ACOS hooks record a trajectory at session end:
@@ -150,7 +150,7 @@ The thresholds (0.50, 0.85) are intentionally conservative. The 0.50 floor means
 
 This is the module I'm most proud of. Early SIS versions produced statistical summaries:
 
-```
+```text
 Top patterns: Edit > Read > Bash (89%), Read > Edit (85%)
 Weak domains: testing (54%), general tasks (55%)
 ```
@@ -191,7 +191,7 @@ Then it compares against successful sessions in the same domain. If successful d
 
 For domains with an average success rate below 70%, the engine generates a per-domain completion checklist based on what successful sessions do differently:
 
-```
+```text
 **Testing** (54% avg, 3 sessions):
   - Break work into smaller verifiable steps
   - Verify each change before moving to the next
