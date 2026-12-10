@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nocturnal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrankX — The Living Atelier | Flagship Masterplan &amp; Visual Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070a;
+      --bg-elevated: #0e0f14;
+      --bg-card: rgba(18, 19, 26, 0.78);
+      --bg-glass: rgba(12, 13, 18, 0.84);
+      --text: #f3efe6;
+      --text-muted: #b3aca0;
+      --text-soft: #7e786e;
+      --border: rgba(243, 239, 230, 0.11);
+      --border-strong: rgba(200, 162, 106, 0.36);
+      --accent: #c8a26a;
+      --accent-soft: rgba(200, 162, 106, 0.14);
+      --cyan: #7cc4d4;
+      --cyan-soft: rgba(124, 196, 212, 0.12);
+      --copper: #b8653a;
+      --vermilion: #d94e3b;
+      --emerald: #4ca982;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1280px;
+    }
+
+    html[data-theme="daylight"] {
+      --bg: #f7f4ee;
+      --bg-elevated: #efeae0;
+      --bg-card: rgba(255, 253, 249, 0.92);
+      --bg-glass: rgba(247, 244, 238, 0.9);
+      --text: #121214;
+      --text-muted: #4b473f;
+      --text-soft: #767066;
+      --border: rgba(18, 18, 20, 0.12);
+      --border-strong: rgba(140, 90, 43, 0.42);
+      --accent: #8c5a2b;
+      --accent-soft: rgba(140, 90, 43, 0.1);
+      --cyan: #256f82;
+      --cyan-soft: rgba(37, 111, 130, 0.1);
+      --copper: #a0522b;
+      --vermilion: #bf3c2b;
+      --emerald: #267554;
+      --shadow-card: 0 20px 50px rgba(24, 20, 14, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(200, 162, 106, 0.07), transparent 38%),
+        radial-gradient(circle at 86% 24%, rgba(124, 196, 212, 0.06), transparent 42%);
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── Sticky Topbar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .brand-mark strong {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      outline: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn, .pill-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 8px 15px;
+    }
+
+    .btn:hover, .pill-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    html[data-theme="daylight"] .btn-accent {
+      color: #fdfbf7;
+    }
+
+    /* ── Typography & Sections ── */
+    .dossier-hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.06;
+      margin: 0;
+    }
+
+    .dossier-title {
+      font-size: clamp(2.8rem, 6vw, 5.1rem);
+      letter-spacing: -0.02em;
+      max-width: 960px;
+    }
+
+    .dossier-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .dossier-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 22px 0 34px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    section.chapter {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      max-width: 740px;
+    }
+
+    .chapter-head p {
+      max-width: 440px;
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* ── Grids & Cards ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 12px;
+    }
+
+    .tag-cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(124, 196, 212, 0.35);
+    }
+
+    /* ── Live Hero Simulator (Chapter 01) ── */
+    .simulator-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 36px;
+    }
+
+    .sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sim-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .sim-nav {
+      display: flex;
+      gap: 22px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      padding: 42px 36px;
+      align-items: center;
+    }
+
+    .sim-triad {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .sim-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.9rem);
+      line-height: 1.04;
+      margin-bottom: 16px;
+    }
+
+    .sim-headline em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .sim-portrait {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+
+    .sim-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(0.92);
+    }
+
+    .sim-portrait-cap {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(7, 7, 10, 0.78);
+      color: #f3efe6;
+      font-size: 0.76rem;
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .audio-bar {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .wave span {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent);
+      transition: height 0.2s ease;
+    }
+
+    .audio-bar.playing .wave span {
+      animation: pulseBar 0.9s infinite ease-in-out alternate;
+    }
+
+    .audio-bar.playing .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .audio-bar.playing .wave span:nth-child(3) { animation-delay: 0.3s; }
+    .audio-bar.playing .wave span:nth-child(4) { animation-delay: 0.45s; }
+    .audio-bar.playing .wave span:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes pulseBar {
+      from { height: 5px; }
+      to { height: 18px; }
+    }
+
+    /* ── Swatches & Visual Cards ── */
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      margin: 26px 0 36px;
+    }
+
+    .swatch {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .swatch-color {
+      height: 58px;
+    }
+
+    .swatch-meta {
+      padding: 10px 12px;
+    }
+
+    .swatch-meta strong {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+
+    .swatch-meta code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .media-card-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .media-card-body h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .media-card-body p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .media-role {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Tables & Comparison ── */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ── Tabs (Audiences) ── */
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    html[data-theme="daylight"] .tab-btn.active {
+      color: #fdfbf7;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .copy-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .copy-box.good {
+      border-color: var(--border-strong);
+    }
+
+    .copy-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ── Code & Prompt Blocks ── */
+    .code-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    /* ── Interactive Sprint Checklist ── */
+    .sprint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sprint-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .task-list input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .task-list label.done {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* ── Lightbox Modal ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 5, 8, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1040px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      background: #0a0a0c;
+    }
+
+    .lightbox-bar {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 48px 0 72px;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1040px) {
+      .kpi-strip, .grid-4, .media-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .swatch-row { grid-template-columns: repeat(4, 1fr); }
+      .sim-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .kpi-strip, .grid-4, .media-grid, .before-after { grid-template-columns: 1fr; }
+      .swatch-row { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .topbar-inner, .wrap { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <strong>FrankX</strong>
+        <span>Living Atelier · Masterplan</span>
+      </div>
+      <nav class="nav-links" aria-label="Masterplan sections">
+        <a href="#identity">Identity</a>
+        <a href="#worlds">3 Worlds</a>
+        <a href="#visual-system">Mini-Me &amp; DAM</a>
+        <a href="#audiences">Audiences</a>
+        <a href="#funnels">Funnels &amp; Coach</a>
+        <a href="#sprints">Sprints &amp; Board</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="pill-btn" type="button" aria-label="Switch visual atmosphere">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Daylight Reading Room</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ── DOSSIER HERO ── -->
+    <section class="dossier-hero">
+      <div class="kicker">Flagship Transformation Blueprint · 2026-11-30</div>
+      <h1 class="dossier-title">
+        From bloated agent museum to <em>The Living Atelier</em>.
+      </h1>
+      <p class="dossier-lead">
+        A complete creative, editorial, visual, and commercial architecture for <strong>frankx.ai</strong>:
+        humble-luxury positioning for millionaires and visionary builders, a 3-world route split that protects your personal hub,
+        a cohesive Mini-Me Crew &amp; <code>starlight-dam</code> media system, and a 4-sprint build plan ready for GitHub Projects.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-val">565 → ~25</div>
+          <div class="kpi-label">Flagship Surface Compression</div>
+          <div class="kpi-sub">565 live routes audited today; move personal, lab &amp; admin out of the VIP sightline.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">34 → 5</div>
+          <div class="kpi-label">Navigation Clarity</div>
+          <div class="kpi-sub">Replace the 34-item Founder dropdown &amp; mega-menus with 5 calm, museum-grade doors.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">312</div>
+          <div class="kpi-label">Blog Essays Triaged</div>
+          <div class="kpi-sub">Crown 25 (flagship magazine) · Commercial 40 (affiliate engines) · Archive ~245 (noindex thin noise).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">6 + 845</div>
+          <div class="kpi-label">Books &amp; Tracks Ready</div>
+          <div class="kpi-sub">6 published books (49 chapters) + 845 Suno tracks ready to anchor Author, Musician &amp; Speaker authority.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 01: IDENTITY & AUTHORITY ── -->
+    <section id="identity" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 01 · Humble Status &amp; Authority</div>
+          <h2>Keep the triad simple. Let the room prove the stature.</h2>
+        </div>
+        <p>
+          At 29, listing six titles lowers status. Leading with <strong>Founder · AI Architect · Musician</strong> feels
+          grounded and unmistakable—then every room reveals Author, Keynote Speaker, Composer, and Futurist depth.
+        </p>
+      </div>
+
+      <!-- Interactive Front-Door Simulator -->
+      <div class="simulator-frame" aria-label="Interactive preview of the new frankx.ai front door">
+        <div class="sim-bar">
+          <div class="sim-brand">FrankX</div>
+          <div class="sim-nav">
+            <span>Journal</span>
+            <span>Systems</span>
+            <span>Music</span>
+            <span>Books</span>
+            <span>Private</span>
+          </div>
+          <span class="btn btn-accent">Ask Frank</span>
+        </div>
+        <div class="sim-body">
+          <div>
+            <div class="sim-triad">Frank X. Riemer &nbsp;·&nbsp; Founder · AI Architect · Musician</div>
+            <h3 class="sim-headline">Build the future.<br /><em>Keep your soul intact.</em></h3>
+            <p style="color: var(--text-muted); max-width: 540px;">
+              Intelligent systems, original music, books, and field notes for people shaping what comes next—built with the
+              enterprise rigor of a former AI architect and the sensitivity of a classical violinist.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <span class="btn btn-accent">Read the Crown Essays</span>
+              <span class="btn">Private Systems &amp; Advisory</span>
+            </div>
+            <div class="audio-bar" id="audioSim">
+              <button type="button" class="pill-btn" id="audioBtn" style="padding:5px 12px;">▶ Play Studio Session</button>
+              <div class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">
+                Hoffnung · Atelier Session
+              </span>
+            </div>
+          </div>
+          <div class="sim-portrait" data-lightbox="./assets/frank-stage-portrait.jpg" data-title="Real Frank Editorial Anchor (Replace/Expand with 3-Shot Portrait Session)" data-note="Homepage Hero, About, Speaking, and Private Salon use real photography of Frank—never cartoons or glowing AI templates.">
+            <img src="./assets/frank-stage-portrait.jpg" alt="Frank Riemer presenting on stage" />
+            <div class="sim-portrait-cap">
+              <span><strong>Real Frank Only</strong> on Hero, About &amp; Private</span>
+              <span style="font-family:var(--font-mono);">Click to zoom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.9rem; margin-bottom:18px;">The 6 Credibility &amp; Authority Layers</h3>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Layer 01 · Author</span>
+          <h3>The Monograph Shelf (<code>/books</code>)</h3>
+          <p>Elevate your 6 published books (49 chapters) from buried links into physical-feeling hardcover monographs—highlighting <em>The Golden Age of Creators</em>, <em>Soulbook</em>, and <em>Hoffnung</em>, paired with deep essays.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Layer 02 · Keynote Speaker</span>
+          <h3>Stage &amp; Media Kit (<code>/speaking</code>)</h3>
+          <p>Turn <code>/media-kit</code> into a dedicated Keynote &amp; Press showcase: 5 future-facing keynotes, Amsterdam/global availability, clean former-Oracle AI Architect alumni framing, and 1-click booking brief.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Layer 03 · Engineer &amp; Architect</span>
+          <h3>Inspectable Systems (<code>/systems</code>)</h3>
+          <p>Billionaires respect shipped machinery. Show the open-source Starlight Kernel, live benchmarks, and real architecture diagrams instead of abstract adjectives.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Layer 04 · Musician &amp; Composer</span>
+          <h3>Sonic Atelier (<code>/music</code>)</h3>
+          <p>Classical violinist training + 845 Suno tracks + the Five Sanctuaries nervous-system rooms. Your uncopyable rockstar edge made audible on every visit.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Layer 05 · Newsletter &amp; Coach</span>
+          <h3><em>Creation Chronicles</em> + <code>/ask</code></h3>
+          <p>Weekly free editorial letter + €29/mo Pro Membership bundling private studio dispatches, monthly skill drops, and unlimited memory-backed FrankX AI Coach.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Layer 06 · Tools, Brands &amp; People</span>
+          <h3>Verified Instruments (<code>/stack</code>)</h3>
+          <p>No fake "featured in" logo bars. Show the real tools you build on (Claude, Vercel, Cloudflare, ElevenLabs, Suno), public open-source repos, and named collaborators.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 02: THE 3 WORLDS & CONTENT TRIAGE ── -->
+    <section id="worlds" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 02 · Architectural Separation</div>
+          <h2>Three clean worlds. Zero collision between VIP status and your personal lab.</h2>
+        </div>
+        <p>
+          Keep everything you built for family, friends, and live experimentation—simply move it to dedicated subdomains so
+          <code>frankx.ai</code> stays museum-grade.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:34px;">
+        <div class="card" style="border-color: var(--border-strong);">
+          <span class="tag">World 01 · Public Flagship</span>
+          <h3><code>frankx.ai</code></h3>
+          <p><strong>5 Top Doors:</strong> <code>Journal</code> · <code>Systems</code> · <code>Music</code> · <code>Books</code> · <code>Private</code> + <code>Ask Frank</code>.</p>
+          <p>Ultra-curated ~25 flagship routes + clean magazine essays. Instant Stripe/Polar checkout on 3 playbooks. Zero dead waitlists, zero 34-item dropdowns, zero dev jargon.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">World 02 · Family &amp; Inner Circle</span>
+          <h3><code>family.frankx.ai</code></h3>
+          <p><strong>Moves here:</strong> <code>/papa/*</code>, <code>/opa-und-oma</code>, <code>/valentines-day/*</code>, <code>/friends</code>, <code>/ahmad</code>, <code>/witali</code>, <code>/alea</code>, <code>/portal/ana</code>.</p>
+          <p>Auth/invite-gated &amp; <code>noindex</code>. Preserves every heartfelt personal tribute and gift site without diluting enterprise or luxury perception.</p>
+        </div>
+        <div class="card">
+          <span class="tag">World 03 · Personal Builder Hub</span>
+          <h3><code>hub.frankx.ai</code></h3>
+          <p><strong>Moves here:</strong> <code>/design-lab/*</code> (33 routes), <code>/music-lab/*</code> (10 routes), <code>/admin/*</code> (26 routes), prototypes, swarm monitors.</p>
+          <p>Your private command center and creative playground—completely separated from first-time high-net-worth visitors.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.9rem; margin-bottom:16px;">The 312-Blog &amp; 33-Product Cleanup Decision</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset Pool (Measured)</th>
+              <th>Current Problem</th>
+              <th>Flagship Decision</th>
+              <th>Expected Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tier 1: Crown 25 Essays</strong></td>
+              <td>Buried under 287 agent-heavy posts; memo-style "TL;DR worksheet" openings.</td>
+              <td>Humanize openings (Order of Truth), pair custom Mini-Me/Editorial art + audio narration bar, feature on <code>/journal</code>.</td>
+              <td>Immediate intellectual &amp; emotional magnetism for founders and press.</td>
+            </tr>
+            <tr>
+              <td><strong>Tier 2: Commercial 40 Guides</strong></td>
+              <td>Affiliate page only lists 5 tools (1 affiliate link); weak comparison UX.</td>
+              <td>Upgrade with live scored tool tables, transparent disclosures, and <code>/go/[tool]</code> tracked links.</td>
+              <td>Compounding recurring affiliate revenue across 25–35 trusted tools.</td>
+            </tr>
+            <tr>
+              <td><strong>Tier 3: Quiet Archive (~245 posts)</strong></td>
+              <td>Dilutes site-wide domain authority and reader trust.</td>
+              <td>Keep URLs resolving (301 merge true duplicates), remove from main feeds, add <code>noindex</code> to thin agent drafts.</td>
+              <td>Higher Google/AI search authority without breaking backlinks.</td>
+            </tr>
+            <tr>
+              <td><strong>33 Products in <code>products.json</code></strong></td>
+              <td>20+ dead "Join Waitlist" buttons; $19 kits next to €2,997/qtr offers.</td>
+              <td>Retire dead waitlists. Ship 3 instant-buy Playbooks (€149–€199 · €349 All-Access), Pro Membership (€29/mo), &amp; Private (€5k–€25k+).</td>
+              <td>Every visible offer is either free generosity or buyable in 2 clicks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 03: MINI-ME CREW DESIGN SYSTEM & DAM ── -->
+    <section id="visual-system" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 03 · Visual System, Mini-Me Crew &amp; DAM</div>
+          <h2>Tactile luxury worlds—where Mini-Frank, Bots &amp; Real Frank never clash.</h2>
+        </div>
+        <p>
+          Your saved reference sheets already establish an extraordinary tactile studio language: bespoke tailoring,
+          speckled ceramic, hammered copper, brass instruments, and Amsterdam twilight. Here is the exact placement &amp; prompt system.
+        </p>
+      </div>
+
+      <!-- Extracted Palette Swatches -->
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#07070a;"></div>
+          <div class="swatch-meta"><strong>Studio Obsidian</strong><code>#07070A</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f7f4ee;"></div>
+          <div class="swatch-meta"><strong>Archival Ivory</strong><code>#F7F4EE</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c8a26a;"></div>
+          <div class="swatch-meta"><strong>Burnished Brass</strong><code>#C8A26A</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#b8653a;"></div>
+          <div class="swatch-meta"><strong>Hammered Copper</strong><code>#B8653A</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#eae5dc;"></div>
+          <div class="swatch-meta"><strong>Speckled Ceramic</strong><code>#EAE5DC</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#162238;"></div>
+          <div class="swatch-meta"><strong>Amsterdam Dusk</strong><code>#162238</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#d94e3b;"></div>
+          <div class="swatch-meta"><strong>Claw Vermilion</strong><code>#D94E3B</code></div>
+        </div>
+      </div>
+
+      <!-- Embedded 8 Assets Gallery -->
+      <div class="media-grid">
+        <div class="media-card" data-lightbox="./assets/mini-frank-likeness.png" data-title="Mini-Frank Canonical Likeness Sheet" data-note="Anchor character sheet: matte-charcoal tailored suit, tousled chestnut hair, calm expression + sunglasses variants. Lock this file as reference #1 for all Mini-Frank generations.">
+          <img src="./assets/mini-frank-likeness.png" alt="Mini-Frank canonical character turnaround sheet" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Ref Sheet 01 · Protagonist</div>
+              <h4>Mini-Frank Likeness</h4>
+              <p>Front/3-4/profile turnaround + sunglasses expressions. Use inside <code>/ask</code>, onboarding, and editorial spots.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/mini-frank-core-cast.png" data-title="Mini-Frank Core Crew Reference" data-note="Three signature companions with PBR material spheres: Speckled Ceramic Leica Bot (Visual/Camera), Hammered Copper Bot (Research/Architecture), Crimson Lobster (Automation/Claw Swarm).">
+          <img src="./assets/mini-frank-core-cast.png" alt="Core cast robots and lobster turnaround sheet" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Ref Sheet 02 · Core Crew</div>
+              <h4>Ceramic, Copper &amp; Claw</h4>
+              <p>Assign each bot a domain: Ceramic Bot = Visuals/Media, Copper Bot = Research/Books, Lobster = OpenClaw/Automation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/mini-frank-studio-story.png" data-title="Amsterdam Canal Atelier 4-Panel Story" data-note="Four editorial scenes: blueprint sketching, hardware/system assembly, brass mechanical archive, and handing a bound Amsterdam monograph to a female creative partner.">
+          <img src="./assets/mini-frank-studio-story.png" alt="4-panel Amsterdam studio story scenes" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Story Reference · Editorial</div>
+              <h4>Studio 4-Scene Grammar</h4>
+              <p>Blueprint desk, hardware build, mechanical archive, and collaborator handoff—ideal templates for Crown essay headers.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/mini-frank-creation-concept.png" data-title="Meaningful Creation Studio Key Visual" data-note="Wide architectural atelier composition with brass prism, wireframe model, and full crew against twilight Amsterdam canals.">
+          <img src="./assets/mini-frank-creation-concept.png" alt="Mini-Frank building brass geometry model at twilight desk" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Blog Pillar · Systems</div>
+              <h4>Brass Geometry Atelier</h4>
+              <p>Hero visual for AI Systems, Starlight Kernel, and Personal AI Center of Excellence essays.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/mini-frank-book-bridge.png" data-title="Book-Bridge Metaphor Visual" data-note="Mini-Frank and the crew building a wooden bridge across two monumental linen-bound books—direct metaphor for Author &amp; Synthesis essays.">
+          <img src="./assets/mini-frank-book-bridge.png" alt="Mini-Frank crew bridging two giant hardcover books" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Blog Pillar · Books &amp; Essays</div>
+              <h4>The Book Bridge</h4>
+              <p>Anchor visual for <code>/books</code> guides, reading rooms, and synthesis essays bridging timeless wisdom with modern tech.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/midnight-playback-cinema.png" data-title="Midnight Playback — Android Music Cinema" data-note="High-fashion obsidian-and-gold cybernetic listeners in an Amsterdam listening salon with vinyl, cello, and cosmic porthole.">
+          <img src="./assets/midnight-playback-cinema.png" alt="Two androids listening to vinyl in warm velvet Amsterdam studio" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Cinema Pillar · Music &amp; Future</div>
+              <h4>Midnight Playback</h4>
+              <p>Reserve for Music releases, Five Sanctuaries rooms, and poetic Futurist dispatches—zero chibi overlap.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/companion-niche-cast.png" data-title="Companion Niche Cast (8-Cell Ceramic Museum Shelf)" data-note="Secondary cast on warm travertine pedestals—great for learning tracks, interactive badges, and open-source tool cards.">
+          <img src="./assets/companion-niche-cast.png" alt="Eight stylized companion figures in travertine museum niches" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Micro-Cast · Badges &amp; Guides</div>
+              <h4>Museum Niche Cast</h4>
+              <p>8 modular mascot badges for Courses, Assessment results, Skill Packs, and Member Hub achievements.</p>
+            </div>
+          </div>
+        </div>
+        <div class="media-card" data-lightbox="./assets/frank-stage-portrait.jpg" data-title="Real Frank Stage Authority Portrait" data-note="Primary real-human anchor until the 3-shot editorial studio session completes.">
+          <img src="./assets/frank-stage-portrait.jpg" alt="Real portrait of Frank presenting on stage" />
+          <div class="media-card-body">
+            <div>
+              <div class="media-role">Human Anchor · Keynote &amp; VIP</div>
+              <h4>Real Frank Portrait</h4>
+              <p>Mandatory on Homepage Hero, About, Speaking, and Private Salon so HNW clients connect to the real founder.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placement Rules & Anti-Slop Hybrid Infographics -->
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Hybrid Infographic Rule</span>
+          <h3>Never let image models render infographic text</h3>
+          <p>
+            AI-generated charts produce blurry labels and low-status slop. Instead, pair <strong>transparent/ivory spot illustrations</strong>
+            of the Mini-Me Crew on the left or margin with <strong>100% live HTML/SVG typography, tabular numbers, and architectural connectors</strong>:
+          </p>
+          <ul style="color:var(--text-muted); padding-left:18px; margin:0;">
+            <li><strong>Step headers:</strong> Ceramic Bot holds the camera for <em>Capture</em>; Copper Bot holds the blueprint for <em>Design</em>; Lobster carries the gear for <em>Automation</em>.</li>
+            <li><strong>Every label &amp; metric:</strong> Rendered in DOM code (<code>Cormorant Garamond</code> + <code>JetBrains Mono</code>) so text stays crisp at 4K, accessible, and clickable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Proactive Asset Pipeline</span>
+          <h3>Reference → NanoBanana → <code>starlight-dam</code></h3>
+          <p>
+            Deploy your already-tested <strong><code>starlight-dam</code></strong> Worker (81 passing tests, Cloudflare R2 + D1 + Vectorize) as the single media fabric:
+          </p>
+          <ol style="color:var(--text-muted); padding-left:18px; margin:0;">
+            <li><strong>Generate:</strong> Use NanoBanana (<code>nb-image</code>) / Antigravity native with locked ref sheets (<em>Higgsfield strictly behind an approved <code>/hf-plan</code></em>).</li>
+            <li><strong>Gate:</strong> Reject blurry text, inconsistent hair/suits, or off-palette neon.</li>
+            <li><strong>Ingest &amp; Serve:</strong> Upload to R2 once (SHA-256 dedupe), search via Vectorize, render via <code>&lt;AtelierFigure&gt;</code> using <code>/t/:spec/:name</code> AVIF/WebP edge transforms.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Copyable Master Prompt -->
+      <div class="code-card">
+        <div class="code-head">
+          <span>Master Reference Prompt · Mini-Me Crew Blog Header &amp; Infographic Spot Art</span>
+          <button type="button" class="pill-btn copy-btn" data-copy-target="promptCode">Copy Prompt</button>
+        </div>
+        <pre id="promptCode">Style lock: Match the exact character likeness, matte charcoal tailored suit, tousled chestnut-brown hair, warm studio lighting, and tactile PBR materials (speckled matte ceramic, hammered copper, burnished brass, vermilion shell) from Mini-Frank-Canonical-Likeness.png and Mini-Frank-Core-Cast.png.
+Scene: [INSERT CONCEPT — e.g., Mini-Frank and the Copper Bot aligning a floating brass architectural diagram over an open linen monograph in an Amsterdam canal-view atelier at dusk].
+Palette: Deep studio obsidian (#07070A), warm archival ivory (#F7F4EE), burnished brass (#C8A26A), twilight navy (#162238).
+Composition: 16:9 editorial framing, generous negative space on the [left/right] third for clean HTML typography overlay. Zero text, zero letters, zero watermarks, zero neon purple/cyan glow.</pre>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 04: AUDIENCES & EMOTIONAL LANGUAGE ── -->
+    <section id="audiences" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 04 · Audiences &amp; Emotional Resonance</div>
+          <h2>High-status space. Deeply human warmth.</h2>
+        </div>
+        <p>
+          Explore how language, aesthetic warmth, and offer framing adapt across your four core audiences without splitting your soul.
+        </p>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="aud-hnwi">Millionaires &amp; Billionaires</button>
+        <button type="button" class="tab-btn" data-tab="aud-women">Affluent Female Builders</button>
+        <button type="button" class="tab-btn" data-tab="aud-founders">Ambitious Creators &amp; Founders</button>
+        <button type="button" class="tab-btn" data-tab="aud-keynote">Keynote Organizers &amp; Brands</button>
+      </div>
+
+      <div id="aud-hnwi" class="tab-panel active card">
+        <span class="tag">Audience 01 · Capital &amp; Principal Builders</span>
+        <h3>What makes them take a 29-year-old seriously in 5 seconds</h3>
+        <p><strong>What they crave:</strong> Judgment, compression of complexity, taste, discretion, and systems that work without needing their calendar. Zero hype.</p>
+        <p><strong>What repels them:</strong> 34-link menus, "$19 kits" next to advisory offers, countdown timers, and "10x your workflow" clichés.</p>
+        <div class="before-after">
+          <div class="copy-box">
+            <strong>Before (Lowers Status)</strong>
+            <p>"Explore 16 AI architecture links, starter kits, and agent packs to transform your enterprise AI substrate today."</p>
+          </div>
+          <div class="copy-box good">
+            <strong>After (The Living Atelier)</strong>
+            <p>"You don't need another dashboard. You need an isolated agent architecture that handles the operational weight cleanly—with verifiable receipts and your taste intact."</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="aud-women" class="tab-panel card">
+        <span class="tag tag-cyan">Audience 02 · High-Agency Women Building Legacy</span>
+        <h3>Power + Softness + Nervous-System Calm</h3>
+        <p><strong>Why they resonate with you:</strong> Affluent women building companies, funds, and creative houses are tired of cold bro-tech on one hand and empty fluff on the other. Your rare blend—architectural command, emotional intelligence, poetry, and healing music—makes them feel deeply seen.</p>
+        <p><strong>Emotional anchor:</strong> Energetic sovereignty, protected creative flow, warm ivory reading spaces, and studio soundscapes that regulate state.</p>
+        <div class="before-after">
+          <div class="copy-box">
+            <strong>Before (Cold Tech-Bro)</strong>
+            <p>"Deploy a sovereign multi-agent orchestration fleet and optimize creative output velocity."</p>
+          </div>
+          <div class="copy-box good">
+            <strong>After (Resonant &amp; Seen)</strong>
+            <p>"Power without beauty is exhausting. Ambition without calm becomes a cage. Build quiet, intelligent systems behind your work—so your best energy stays on your art, your presence, and the room you're actually in."</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="aud-founders" class="tab-panel card">
+        <span class="tag">Audience 03 · Builders &amp; Creators</span>
+        <h3>"A brilliant friend in the next chair rooting for you"</h3>
+        <p><strong>What they crave:</strong> Honest field notes from someone actually shipping in the trenches, cutting-edge AI insights, transparent tool stacks, and genuine encouragement without fake guru posturing.</p>
+        <div class="before-after">
+          <div class="copy-box">
+            <strong>Before (Abstract Memo)</strong>
+            <p>"TL;DR — Review this 6-pillar governance worksheet before purchasing monthly subscriptions."</p>
+          </div>
+          <div class="copy-box good">
+            <strong>After (Warm &amp; Sharply Practical)</strong>
+            <p>"Most people don't stall because they lack talent—they stall because twenty disconnected tools eat their morning before they write a single line. Here is the exact stack I run, what I cut, and how to build yours in one afternoon."</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="aud-keynote" class="tab-panel card">
+        <span class="tag tag-cyan">Audience 04 · Conferences, Podcasts &amp; Brand Partners</span>
+        <h3>Author · Keynote Speaker · Futurist</h3>
+        <p><strong>What they need:</strong> Instant clarity on stage presence, future-facing thesis, real technical credibility (former Oracle AI Architect), unforgettable cultural storytelling (live AI + classical violin mindset), and zero friction to book.</p>
+        <div class="before-after">
+          <div class="copy-box">
+            <strong>Before (Buried Bio)</strong>
+            <p>"Press page tucked under item #25 of the Founder dropdown."</p>
+          </div>
+          <div class="copy-box good">
+            <strong>After (Dedicated <code>/speaking</code> Door)</strong>
+            <p>"Keynotes on Human-First AI Architecture, Creative State, and Designing the Next Decade—grounded in production engineering, live sound, and six published books."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 05: FUNNELS, PAID NEWSLETTER & OWNED AI COACH ── -->
+    <section id="funnels" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 05 · Revenue Ladder &amp; Owned AI Coach</div>
+          <h2>Hospitality-grade funnels &amp; your Coachvox killer on Vercel + Cloudflare + Slack.</h2>
+        </div>
+        <p>
+          Aligned strictly with <code>TRUTH.md</code>: BYOK/capped compute, Polar/Stripe checkout, recurring affiliate stack,
+          €29/mo Pro Membership, €149–€349 Playbooks, and Managed Agent Teams.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="tag">Rungs 1–2 · Free + Affiliate Stack</span>
+          <h3>Crown Magazine + <code>/stack</code></h3>
+          <p>Every Crown essay &amp; commercial guide embeds an editorial <strong>"Instruments Used Here"</strong> card linking cleanly via <code>/go/[tool]</code> across 25–35 trusted high-LTV partners, with upfront disclosure.</p>
+        </div>
+        <div class="card" style="border-color:var(--border-strong);">
+          <span class="tag">Rungs 3–4 · Recurring + Instant Playbooks</span>
+          <h3>Pro Letter (€29/mo) &amp; Playbooks (€149–€349)</h3>
+          <p><strong>Creation Chronicles Pro (€29/mo · €290/yr):</strong> Paid memos, private studio voice notes, monthly skill drops, and unlimited FrankX AI Coach.<br /><strong>Playbooks:</strong> Instant Polar/Stripe checkout—zero waitlists.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Rung 5 · Private &amp; Keynote</span>
+          <h3>Managed Teams &amp; Speaking</h3>
+          <p>Isolated Cloudflare tenant agent teams (€5k–€25k+ setup + monthly, fixed scope, Kernel receipts), Private Salon, and global keynotes.</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Architecture Diagram -->
+      <div class="card" style="padding:26px;">
+        <div class="kicker" style="margin-bottom:10px;">Owned FrankX AI Coach Architecture (Zero Coachvox Lock-In)</div>
+        <svg viewBox="0 0 1080 270" width="100%" role="img" aria-label="Architecture diagram showing Vercel frontend and Private Slack Bot connecting to Cloudflare Worker Mind Engine backed by Vectorize, D1, and starlight-dam R2">
+          <defs>
+            <linearGradient id="brassLine" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#c8a26a" />
+              <stop offset="100%" stop-color="#7cc4d4" />
+            </linearGradient>
+          </defs>
+          <!-- Left Inputs -->
+          <rect x="16" y="24" width="250" height="92" rx="14" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+          <text x="34" y="54" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">PUBLIC &amp; MEMBER WEB</text>
+          <text x="34" y="80" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">frankx.ai/ask (Vercel AI SDK)</text>
+          <text x="34" y="101" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">FRANK-Ω Avatar · 5 Free Turns → Pro</text>
+
+          <rect x="16" y="150" width="250" height="92" rx="14" fill="var(--bg-elevated)" stroke="var(--cyan)" stroke-opacity="0.5" />
+          <text x="34" y="180" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-size="11">VIP &amp; MANAGED CLIENTS</text>
+          <text x="34" y="206" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Private Slack Bot (@FrankX)</text>
+          <text x="34" y="227" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Embedded in Client Channels</text>
+
+          <!-- Connectors Left -> Center -->
+          <path d="M266 70 L368 122" stroke="url(#brassLine)" stroke-width="2" fill="none" />
+          <path d="M266 196 L368 148" stroke="url(#brassLine)" stroke-width="2" fill="none" />
+
+          <!-- Center Mind Engine -->
+          <rect x="370" y="54" width="320" height="160" rx="16" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.6" />
+          <text x="392" y="86" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">CLOUDFLARE WORKER · MIND ENGINE</text>
+          <text x="392" y="114" fill="var(--text)" font-family="Cormorant Garamond, serif" font-size="24" font-weight="600">FrankX Coach Core</text>
+          <text x="392" y="142" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Voice &amp; Taste Gate (CREATOR.md)</text>
+          <text x="392" y="164" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Hard Spend Caps &amp; Tiered Quotas</text>
+          <text x="392" y="186" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">• Concierge Funnel Brief Generator</text>
+
+          <!-- Connectors Center -> Right -->
+          <path d="M690 95 L778 55" stroke="url(#brassLine)" stroke-width="2" fill="none" />
+          <path d="M690 134 L778 134" stroke="url(#brassLine)" stroke-width="2" fill="none" />
+          <path d="M690 173 L778 213" stroke="url(#brassLine)" stroke-width="2" fill="none" />
+
+          <!-- Right Data Substrates -->
+          <rect x="780" y="18" width="282" height="68" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+          <text x="798" y="45" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">CLOUDFLARE VECTORIZE</text>
+          <text x="798" y="68" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Crown 25 Essays + 6 Books + Frameworks</text>
+
+          <rect x="780" y="100" width="282" height="68" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+          <text x="798" y="127" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-size="11">CLOUDFLARE D1 + POLAR</text>
+          <text x="798" y="150" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Member Memory, Lead Intent &amp; Checkout</text>
+
+          <rect x="780" y="182" width="282" height="68" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+          <text x="798" y="209" fill="var(--copper)" font-family="JetBrains Mono, monospace" font-size="11">STARLIGHT-DAM R2</text>
+          <text x="798" y="232" fill="var(--text-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Visuals, Audio Briefings &amp; Playbook PDFs</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ── CHAPTER 06: GOVERNANCE & 4-SPRINT BACKLOG ── -->
+    <section id="sprints" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <div class="kicker">Chapter 06 · Governance &amp; 4-Sprint Roadmap</div>
+          <h2>Track the build in GitHub Projects. Keep Notion for people &amp; editorial life.</h2>
+        </div>
+        <p>
+          Your AI agents live in git, PRs, and CI. Making <strong>GitHub Issues + Project Board</strong> the single execution spine
+          eliminates drift, while Notion stays your quiet human CRM.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card" style="border-color: var(--border-strong);">
+          <span class="tag">Execution SSOT</span>
+          <h3>GitHub Issues + Project Board (<code>frankx.ai-vercel-website</code>)</h3>
+          <p>All 4 Sprints, UI redesigns, blog triage PRs, <code>starlight-dam</code> migrations, and AI Coach endpoints live as GitHub Issues on one 4-Sprint Project Board—natively bound to <code>pr-gate.mjs</code> and <code>agentic-ops-hub</code> handovers.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Human Studio CRM</span>
+          <h3>Notion (Editorial, Keynotes &amp; Relationships Only)</h3>
+          <p>Keep Notion strictly for conference organizer leads, VIP/private salon notes, podcast pipeline, and long-form book notes—zero duplicated engineering tickets.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Sprint Cards -->
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="sprint-card" data-sprint="s1">
+          <div class="sprint-meta"><span>Sprint 01 · Weeks 1–2</span><span class="sprint-pct">0%</span></div>
+          <h3>The Luxury Reset &amp; 3-World Split</h3>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <ul class="task-list">
+            <li><label><input type="checkbox" data-task="s1-1" /> Replace <code>NavigationMega.tsx</code> with 5 clean doors + Ask Frank CTA.</label></li>
+            <li><label><input type="checkbox" data-task="s1-2" /> Route family/friends &amp; lab experiments to <code>family.</code> &amp; <code>hub.frankx.ai</code> with <code>noindex</code>.</label></li>
+            <li><label><input type="checkbox" data-task="s1-3" /> Retire 20+ dead waitlists in <code>products.json</code>; remove stale consulting nav links.</label></li>
+            <li><label><input type="checkbox" data-task="s1-4" /> Set up GitHub Project Board ("Flagship Living Atelier") + Sprint 1–4 milestones.</label></li>
+          </ul>
+        </div>
+
+        <div class="sprint-card" data-sprint="s2">
+          <div class="sprint-meta"><span>Sprint 02 · Weeks 3–4</span><span class="sprint-pct">0%</span></div>
+          <h3>The Living Atelier Front Door &amp; Authority</h3>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <ul class="task-list">
+            <li><label><input type="checkbox" data-task="s2-1" /> Ship new Nocturnal/Daylight Homepage with Real Frank hero + persistent Studio Audio Bar.</label></li>
+            <li><label><input type="checkbox" data-task="s2-2" /> Elevate <code>/books</code> (6 Monographs Shelf) &amp; launch <code>/speaking</code> keynote booking door.</label></li>
+            <li><label><input type="checkbox" data-task="s2-3" /> Ship <code>/private</code> (HNW &amp; Affluent Female Builders resonance) + <code>/about</code> human story.</label></li>
+            <li><label><input type="checkbox" data-task="s2-4" /> Run 2-hour Real Frank 3-shot editorial photography session to replace placeholder hero.</label></li>
+          </ul>
+        </div>
+
+        <div class="sprint-card" data-sprint="s3">
+          <div class="sprint-meta"><span>Sprint 03 · Weeks 5–7</span><span class="sprint-pct">0%</span></div>
+          <h3>Magazine, Mini-Me DAM &amp; Revenue Engine</h3>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <ul class="task-list">
+            <li><label><input type="checkbox" data-task="s3-1" /> Triage 312 blogs: Crown 25 (art-directed + audio), Commercial 40, Archive ~245 (<code>noindex</code>).</label></li>
+            <li><label><input type="checkbox" data-task="s3-2" /> Deploy <code>starlight-dam</code> Worker; ingest Mini-Me Crew &amp; migrate raw <code>public/images</code>.</label></li>
+            <li><label><input type="checkbox" data-task="s3-3" /> Launch 25–35 tool Affiliate Stack (<code>/stack</code> + <code>/go/*</code>) &amp; hybrid code/3D infographics.</label></li>
+            <li><label><input type="checkbox" data-task="s3-4" /> Wire Polar/Stripe checkout for 3 Playbooks + Creation Chronicles Pro (€29/mo).</label></li>
+          </ul>
+        </div>
+
+        <div class="sprint-card" data-sprint="s4">
+          <div class="sprint-meta"><span>Sprint 04 · Weeks 8–10</span><span class="sprint-pct">0%</span></div>
+          <h3>Owned FrankX AI Coach &amp; Sonic Cinema</h3>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <ul class="task-list">
+            <li><label><input type="checkbox" data-task="s4-1" /> Index Crown 25 + 6 Books into Cloudflare Vectorize; launch <code>/ask</code> with <code>FRANK-Ω</code>.</label></li>
+            <li><label><input type="checkbox" data-task="s4-2" /> Ship 5-turn guest diagnostic → Signal Brief → Pro Membership / Private funnel handoff.</label></li>
+            <li><label><input type="checkbox" data-task="s4-3" /> Launch Private VIP Slack Bot (<code>@FrankX</code>) backed by shared Cloudflare Mind Engine.</label></li>
+            <li><label><input type="checkbox" data-task="s4-4" /> Elevate <code>/music</code> &amp; Five Sanctuaries ambient rooms with <code>Midnight Playback</code> cinema.</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyable GitHub Issue Bootstrap Script -->
+      <div class="code-card">
+        <div class="code-head">
+          <span>GitHub CLI Bootstrap · Run When Ready to Create Sprint Milestones &amp; Epic Issues</span>
+          <button type="button" class="pill-btn copy-btn" data-copy-target="ghScript">Copy Commands</button>
+        </div>
+        <pre id="ghScript">gh label create "flagship-atelier" --repo frankxai/frankx.ai-vercel-website --color "C8A26A" --description "2026 Living Atelier flagship redesign"
+gh issue create --repo frankxai/frankx.ai-vercel-website --label "flagship-atelier" --title "Sprint 1: Luxury 5-Door Nav, 3-World Subdomain Split &amp; Waitlist Cleanup" --body "Replace 34-item Founder mega-menu, gate family/hub routes with noindex, retire dead waitlists in products.json."
+gh issue create --repo frankxai/frankx.ai-vercel-website --label "flagship-atelier" --title "Sprint 2: Living Atelier Homepage, Monograph Shelf (/books), Speaking &amp; Private Salon" --body "Real Frank hero + persistent audio bar, Nocturnal/Daylight atmosphere system, /books, /speaking, /private."
+gh issue create --repo frankxai/frankx.ai-vercel-website --label "flagship-atelier" --title "Sprint 3: 312-Blog Triage, starlight-dam + Mini-Me Infographics, Affiliate Stack &amp; Pro Membership" --body "Crown 25 / Commercial 40 / Quiet Archive triage, deploy starlight-dam, /stack + /go/*, Creation Chronicles Pro (€29/mo)."
+gh issue create --repo frankxai/frankx.ai-vercel-website --label "flagship-atelier" --title "Sprint 4: Owned FrankX AI Coach (/ask + VIP Slack) &amp; Music/Sanctuaries Cinema" --body "Vercel AI SDK + Cloudflare Vectorize/D1 + FRANK-Ω + Private Slack @FrankX + Five Sanctuaries audio rooms."</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>FrankX — The Living Atelier</strong> · Staged on branch <code>agent/antigravity/flagship-masterplan-20261130</code></div>
+      <div>Companion docs: <code>MINI_ME_CREW_PROMPT_SYSTEM.md</code> · <code>SPRINT_BACKLOG.md</code></div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lbTitle" style="display:block; font-family:var(--font-serif); font-size:1.3rem;"></strong>
+          <span id="lbNote" style="font-size:0.85rem; color:var(--text-muted);"></span>
+        </div>
+        <button id="lbClose" class="pill-btn" type="button">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Dual-Atmosphere Toggle (Nocturnal Studio vs Daylight Reading Room)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+      var savedTheme = localStorage.getItem('frankx-masterplan-theme');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (theme === 'daylight') {
+          themeIcon.textContent = '☾';
+          themeLabel.textContent = 'Nocturnal Studio';
+        } else {
+          themeIcon.textContent = '☀';
+          themeLabel.textContent = 'Daylight Reading Room';
+        }
+      }
+
+      if (savedTheme === 'daylight' || savedTheme === 'nocturnal') {
+        applyTheme(savedTheme);
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'daylight' ? 'nocturnal' : 'daylight';
+        applyTheme(next);
+        localStorage.setItem('frankx-masterplan-theme', next);
+      });
+
+      // 2. Audio Bar Visual Toggle
+      var audioSim = document.getElementById('audioSim');
+      var audioBtn = document.getElementById('audioBtn');
+      audioBtn.addEventListener('click', function () {
+        var playing = audioSim.classList.toggle('playing');
+        audioBtn.textContent = playing ? '❚❚ Playing Atelier Preview' : '▶ Play Studio Session';
+      });
+
+      // 3. Audience Tabs
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          tabPanels.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = document.getElementById(targetId);
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // 4. Lightbox Zoom on Visual Assets
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbNote = document.getElementById('lbNote');
+      var lbClose = document.getElementById('lbClose');
+
+      document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          lbImg.src = el.getAttribute('data-lightbox');
+          lbImg.alt = el.getAttribute('data-title') || '';
+          lbTitle.textContent = el.getAttribute('data-title') || '';
+          lbNote.textContent = el.getAttribute('data-note') || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // 5. Interactive Sprint Checklists (persisted in localStorage)
+      var storageKey = 'frankx-masterplan-tasks-v1';
+      var savedTasks = {};
+      try {
+        savedTasks = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (e) {
+        savedTasks = {};
+      }
+
+      function updateSprintProgress() {
+        document.querySelectorAll('.sprint-card').forEach(function (card) {
+          var boxes = card.querySelectorAll('input[type="checkbox"]');
+          var done = 0;
+          boxes.forEach(function (box) {
+            var lbl = box.parentElement;
+            if (box.checked) {
+              done += 1;
+              lbl.classList.add('done');
+            } else {
+              lbl.classList.remove('done');
+            }
+          });
+          var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+          card.querySelector('.sprint-pct').textContent = pct + '%';
+          card.querySelector('.progress-fill').style.width = pct + '%';
+        });
+      }
+
+      document.querySelectorAll('input[data-task]').forEach(function (box) {
+        var id = box.getAttribute('data-task');
+        if (savedTasks[id]) box.checked = true;
+        box.addEventListener('change', function () {
+          savedTasks[id] = box.checked;
+          localStorage.setItem(storageKey, JSON.stringify(savedTasks));
+          updateSprintProgress();
+        });
+      });
+      updateSprintProgress();
+
+      // 6. Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              var orig = btn.textContent;
+              btn.textContent = 'Copied ✓';
+              setTimeout(function () { btn.textContent = orig; }, 1600);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
