@@ -1,0 +1,171 @@
+---
+title: "Manage Hermes Cloud from your terminal with Nous Portal MCP"
+description: "Connect Hermes, Codex or Claude Code to Nous Portal MCP. Create a cloud reviewer, recover a timed-out request and check what a stopped agent still costs."
+date: "2026-12-12"
+updated: "2026-12-12"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["Hermes Cloud","Nous Portal MCP","Hermes Agent","Codex","Claude Code"]
+image: "/images/blog/graph-engineering/three-coupled-graphs.webp"
+---
+
+Your laptop is closing for the night. An editor in another time zone still needs to check a product video. The important question is where that editor will find the exact brief you approved.
+
+Use one cloud agent for this exercise. Give it a copy of the [nine-second lamp brief](/downloads/hermes/brief.json), ask it to flag a continuity error, then stop it and check the remaining charges. If you only need a better model at your own desk, [configure local Hermes with a hosted provider](/guides/hermes-agent-local-setup) and skip the instance.
+
+FrankX may receive a referral benefit if you use [Nous Portal](/go/nous-portal). Check the [official rates](https://portal.nousresearch.com/models) and [program terms](https://portal.nousresearch.com/terms) yourself. The walkthrough uses an example agent and illustrative receipts. No hosted instance was purchased to produce it.
+
+## What connects to what
+
+```text
+Your computer
+  Hermes CLI, Codex or Claude Code
+    | browser sign-in for one organisation
+    v
+  Portal MCP ---- inventory, estimates, usage
+    |
+    +------------ create or stop an instance
+
+Hermes Cloud
+  lamp-review-017
+    | paste the approved brief in its dashboard
+    v
+  continuity report ---- human editor ---- shot log
+```
+
+An MCP connection lets your local client manage the cloud instance. It doesn’t copy the local planner’s memory, files or chat into that instance. You choose the material that crosses over.
+
+There are three different operations here. A model provider answers inference requests. A cloud instance keeps an agent’s workspace available on another computer. Portal MCP gives a supported client access to management operations on your account. You can use the dashboard without connecting MCP at all.
+
+## Connect one client
+
+Choose the terminal you use to supervise work. Connecting every client adds more places with account access. For occasional use, the dashboard alone is a sensible choice.
+
+### Hermes Agent
+
+From a local terminal with Hermes installed, run the command below. If you keep work in a named profile, use that same profile for the add command and the chat.
+
+```sh
+hermes mcp add nous-portal --url https://portal.nousresearch.com/mcp --auth oauth
+```
+
+Start Hermes or run `/reload-mcp` in the current session. Sign in through the browser and select the intended organisation. If you picked the wrong one, run `hermes mcp login nous-portal` to sign in again. For a profile called `lampops`, the equivalent commands start with `hermes -p lampops mcp`.
+
+### Codex CLI
+
+```sh
+codex mcp add nous-portal --url https://portal.nousresearch.com/mcp
+codex mcp login nous-portal
+```
+
+### Claude Code
+
+```sh
+claude mcp add --transport http nous-portal https://portal.nousresearch.com/mcp
+```
+
+Open Claude Code and use `/mcp` to finish authentication. In each client, `nous-portal` is a local name for the server. An account login for inference alone won’t register it.
+
+**Before you connect**, read [Nous’s Portal MCP permission notes](https://portal.nousresearch.com/help/portal-mcp). The connection acts with your account’s permissions in one organisation. There is no read-only mode. A prompt asking for a report cannot enforce a technical restriction. Keep this connection out of an unattended assistant that reads unsolicited messages or documents. Use client-side confirmations where available. If you cannot accept this level of access, use Portal directly.
+
+The browser needs a loopback callback on the computer running the client. A hosted web connector that expects its own web callback won’t finish this flow. Start on your desktop if the alternative is a remote shell you rarely use.
+
+## First call, before any changes
+
+The similarly named tools are easy to mix up. `agents` reads the inventory and estimates. The singular `agent` changes the fleet. `usage` reads account activity. You don’t need team messaging, machine credentials or environment changes for the lamp.
+
+```text
+Use only agents for this request. List visible instances with name,
+ID and current state. Find exact matches for lamp-review-017.
+Show the intended organisation if available. If the organisation
+is unclear, ask me to verify it in Portal. Make no changes.
+```
+
+Compare the response with the dashboard yourself. If an agent already has the name, inspect its ID, owner and current work. A name match alone doesn’t give you permission to reuse someone’s workspace. If you see two matches, pause and reconcile them before touching either.
+
+For a new instance, ask for a quote first.
+
+```text
+Using the read tools only, estimate the smallest available instance
+for one text review. Separate running, stopped and excluded costs.
+Give the units and quote time. If an estimate needs a setting I have
+not chosen, tell me which setting. Do not provision anything.
+```
+
+Use the configuration and price Portal actually displays. A model can supply a persuasive number for a size that isn’t available in your organisation. Check the quote against the [Hermes Cloud page](https://portal.nousresearch.com/cloud) and the account view before approving it.
+
+## Create exactly one reviewer
+
+This step can incur charges. If you’re learning the workflow, you can rehearse the rest with the sample receipt below and leave the create command unsent.
+
+In Portal, open the cloud agents section, choose the option to create an agent, enter `lamp-review-017` and review size, storage and billing. Use the dashboard **or** the following MCP request. Sending both can create two instances.
+
+```text
+Check the inventory again. If the intended organisation is correct,
+there is no matching name and the configuration matches the quote
+I just approved, create one agent named lamp-review-017.
+Otherwise stop and explain the mismatch. Do not retry on timeout.
+Report the returned ID, configuration and observed state. Leave
+messaging, schedules and integrations unchanged.
+```
+
+Save the returned ID in a private job note. Refresh the list and compare the ID to the dashboard. Wait until that instance is ready before handing it work.
+
+**If the client times out, the create operation can still finish.** Look up the exact name in Portal and check again after provisioning has had time to complete. If the result is still ambiguous, leave it unresolved and investigate in Portal. An automatic retry can create a second billable agent. The same rule is useful whenever an automation tool reports a timeout after submitting work.
+
+## Put a real task in the workspace
+
+Open the new agent’s dashboard from Portal. Paste the brief itself into its chat. For a useful test, follow the JSON with this proposed change.
+
+```text
+The director wants a close-up from behind the lamp showing the brass
+switch on the left. Compare that change to the original constraints.
+
+Return job_id, revision, verdict, the conflicting phrase, and one
+replacement shot B that keeps four seconds. Do not use any external
+tools, change the original, generate media or send the result.
+```
+
+A useful reviewer should notice that a reverse angle can change where the switch appears on screen. The product could be physically correct while the edit breaks the viewer’s sense of direction. Keep the camera on the front-right side and let the light widen across the page instead.
+
+An illustrative job note might look like this.
+
+```text
+Brief       lamp-017/r1
+Worker      lamp-review-017
+Instance    [copy the actual ID from Portal]
+Decision    HOLD B
+Reason      reverse angle flips the switch on screen
+Next edit   same camera side, change light only
+Owner       editor to approve the revised shot
+```
+
+Save that note with the project. A screenshot of an agent saying “done” won’t help an editor find the rejected shot. To compare local and cloud reviewers fairly, give both the same two texts in fresh chats. Record whether each found the error, how many corrections were needed and what you were billed. If either misses the planted conflict, keep the shot on hold.
+
+## Resume the job tomorrow
+
+Use the instance ID from your note to look up its current state. If it’s stopped, review the running rate and start that same ID once you approve the cost. If it’s already running, open its dashboard. Ask the reviewer to locate the saved job note if you put one in its workspace, or paste your private copy. Check that the job ID and revision match the editor’s copy before continuing.
+
+A local profile named `lampreview` and a hosted instance named `lamp-review-017` have independent histories. To switch between them, pass a short handoff with the original brief, the disputed change and the latest decision. A complete chat export often carries unrelated files or client details.
+
+If a second editor needs a different cut, keep the same instance and issue a new brief revision. Create a second instance only when simultaneous work or access boundaries justify its running and storage costs. For shared access, check [Portal team roles](https://portal.nousresearch.com/help/teams) before inviting anyone.
+
+## Close the session and check the bill
+
+When the review is saved and nobody else needs the instance, request a stop using its exact ID. Check the state again with `agents`. Stopping preserves the workspace and leaves storage billable. Destruction is a separate, consequential decision. A restart is useful for a stuck instance after you save the work. It won’t fix a brief that contradicts itself.
+
+| Cost | Where to check | Easy mistake |
+| --- | --- | --- |
+| Running compute and storage | Instance estimate and time in each state | Treating a daily estimate as a settled charge |
+| Stopped storage | Stopped rate for the selected disk | Assuming stopped costs zero |
+| Model and tool activity | Portal usage and provider records | Assigning all organisation usage to this job |
+
+Ask `usage` for the latest transactions and the hourly breakdown for the last day. Compare it with the start and stop times you recorded. Check again after daily charges post. The organisation may have other active agents. If the statement can’t isolate this job, record the amount as unknown.
+
+A useful planning estimate is running days times the displayed running rate, plus stopped days times the stopped rate, plus model and tool costs. Apply the provider’s billing units and rounding. For cost per accepted review, divide only the costs you can attribute by the number of reviews the editor accepted. If none passed, report the failed attempt and its cost.
+
+## Where the second agent earns its keep
+
+Keep Portal management in a trusted operator session. Give the cloud reviewer only the material it needs. Keep the decision to render with the editor. If a new revision arrives twice, the [n8n and Supabase intake](/guides/n8n-supabase-agent-workflow) can return a duplicate receipt without paying for another job.
+
+For a visual introduction to MCP, watch [Adrian Twarog at 12:35](https://www.youtube.com/watch?v=4sAmpcSOVEw&t=755s). His example uses another server. The commands above follow the [official Portal MCP reference](https://portal.nousresearch.com/help/portal-mcp), checked on 12 December 2026.

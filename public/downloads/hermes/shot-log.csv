@@ -1,0 +1,4 @@
+job_id,revision,shot,in_frame,out_frame_exclusive,fps,reference,change,quote_credits,charged_credits,provider_job_id,decision,reason
+lamp-017,1,A,0,72,24,front-right,static,,,,pending,
+lamp-017,1,B,72,168,24,detail-right,light widens,,,,pending,
+lamp-017,1,C,168,216,24,front-right,hold,,,,pending,

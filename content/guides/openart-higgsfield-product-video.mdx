@@ -1,0 +1,116 @@
+---
+title: "Make a nine-second product video with OpenArt and Higgsfield"
+description: "Plan a product shot, compare image-to-video with camera controls, cut to an exact frame count and track the cost of each usable second."
+date: "2026-12-12"
+updated: "2026-12-12"
+author: "FrankX"
+category: "AI Tools"
+tags: ["OpenArt","Higgsfield","Cinema Studio","product video","image to video"]
+image: "/images/guides/higgsfield/cinema-4-poster.jpg"
+---
+
+The lamp stays still. A pool of warm light crosses an empty page. By the time the title appears, the viewer understands what the product does.
+
+That’s the whole nine-second film. You can cut it with a product photograph, a motion test and an editor. The most useful comparison between OpenArt and Higgsfield is whether either can deliver the four seconds in the middle without bending the shade or moving the switch.
+
+Download the [three-shot brief](/downloads/hermes/brief.json) and the [frame and credit log](/downloads/hermes/shot-log.csv). The lamp is fictional. These are production instructions and sample prompts. The examples below use illustrative costs. Check the actual quote for your account.
+
+## Pick the cheapest experiment that answers your question
+
+If you have the real lamp, start with a locked phone shot. Set the exposure and white balance manually if your app allows it. Switch the lamp on out of frame. Keep that take as your reference. In a product listing, the real take may be the best final footage, particularly if brightness or colour accuracy affects the purchase.
+
+FrankX may earn a commission through partner links in this guide. Try [OpenArt](/go/openart) when you already have the opening photograph and want to see one movement. [Higgsfield Cinema Studio](/go/higgsfield) is worth a separate test when camera placement or a matched second angle matters. Check the quoted credits on the selected model before you submit. You can finish the edit with either tool alone.
+
+| What has to change? | First attempt | Stop when |
+| --- | --- | --- |
+| Light on the page | Animate the photograph in OpenArt | The lamp changes shape or the camera drifts |
+| Angle of the shot | Use a second approved reference in Cinema Studio | A feature moves to the wrong side |
+| Position of a title | Add type in your editor | The type covers the switch at phone size |
+| Product accuracy | Use actual footage | The generated image suggests a feature you cannot show |
+
+## Make a paper edit before spending credits
+
+Open a 24 fps timeline. Use a vertical sequence for a phone placement or a horizontal sequence for a site hero. Choose the delivery frame before generating. Cropping a wide lamp shot to vertical can remove the hand or the empty space where the title belongs.
+
+```text
+Frame 0          72                     168          216
+      | A  3 sec  | B       4 sec        | C  2 sec  |
+      | identify  | show the light       | hold      |
+      | wide      | close                | title     |
+```
+
+The right boundary belongs to the next shot. Frame 215 is the final visible frame. Set three still images on the timeline and watch the cut at phone size. Can you see where the light will land? Does the title have room to breathe? Fix the framing here.
+
+For a real brand, get permission for the product photography, talent, audio and intended distribution. Keep a clean copy of each original. Record which files you may upload to a service. You can run the entire exercise with a desk object you own and an empty sheet of paper.
+
+## Prepare a reference that can survive the cut
+
+Photograph the lamp from the front right at desk height. Leave the switch visible against the desk. A narrow highlight along the shade will reveal a warped rim sooner than a large soft reflection.
+
+For the fictional exercise, use this still brief if you need to create a reference. Pick one approved image and use it for both tests.
+
+```text
+Cobalt enamel reading lamp on a pale oak desk at blue hour.
+Front-right view at desk height. Three narrow vents in the shade.
+One brass switch on the right of the circular base. A blank open
+notebook sits beneath the shade. Cool window light from the left.
+The lamp is off. Leave the left third clear. No lettering or hands.
+```
+
+Mark the vent count, the side of the switch and the outer rim on a copy of the image. Keep the unmarked original for generation. A different crop can hide a vent. Decide which features must remain visible before judging the result.
+
+## Take one motion test through OpenArt
+
+Open [Image to Video](https://openart.ai/features/ai-image-to-video/). Choose a model that accepts your still. Pick the aspect ratio you framed for and the shortest available duration that can yield four usable seconds. Available controls vary with the model. If the interface offers a final reference, leave it empty on the first attempt so you can judge what happens with one image.
+
+Save the model name, settings and credit quote in the log. Then try the motion prompt.
+
+```text
+Locked camera. The lamp and notebook remain perfectly still.
+Warm light grows from a narrow patch beneath the shade into a
+soft oval across the blank page. The window stays blue. Hold the
+last lighting state. Keep the brass switch on screen right.
+```
+
+Scrub the clip before playing it at speed. Check the first frame, the widest pool of light and the last usable frame. If the room brightens everywhere, the model may have simulated an exposure change. Compare the cool window in all three frames. Try one revision that limits the change to the page.
+
+If the lamp still deforms, stop. A masked lighting adjustment on the original photograph gives you precise control over the size of the light. Use a soft feather, keyframe the opacity and keep the mask off the metal rim. This is also a useful fallback when the client needs another colourway.
+
+## Run a matched test in Higgsfield
+
+Use [Cinema Studio’s reference and camera controls](https://higgsfield.ai/blog/cinema-studio-4-0). Load the same reference and keep the same framing. Use a single shot and a fixed camera for the comparison where the selected setup allows it. Skip optional visual effects. Record any difference in duration or model before comparing the clips.
+
+Use the same motion prompt. If you also want a moving shot, make that a separate experiment. Otherwise a better-looking camera move can hide a worse rendering of the lamp.
+
+```text
+Start at desk height on the front-right side. Move a few centimetres
+toward the brass switch. Finish before the switch reaches the lower
+edge. Keep the base circular, the rim rigid and the window cool.
+```
+
+A push toward the product can give shot A a reason to cut to B. If the platform offers a movement preset, pick one direction and remove conflicting movement language from the prompt. Don’t combine an orbit and a push while you’re still testing continuity.
+
+Watch [Diego Galvao’s Cinema Studio walkthrough](https://www.youtube.com/watch?v=4RTVWL3H_Jc) for interface orientation. Compare the controls with the current model in your own account. The [OpenArt video tutorials](https://openart.ai/suite/tutorials?category=Video+Generation) show other ways to work from a still.
+
+<YouTubeEmbed id="4RTVWL3H_Jc" title="How to use Higgsfield AI Cinema Studio by Diego Galvao" structuredData={false} />
+
+## Choose the cut on evidence
+
+Place one version directly above the other in the editor. Disable the top track repeatedly at the same frame. Look first at the rim and switch, then at the page. A shot that needs a replacement base or a painted switch belongs in the reject column. If both shots preserve the product, compare the light falloff and the time it took to get a usable clip.
+
+Make the decision in the log. Count every charged attempt, including rejects. A fictional example shows why the cheapest quoted generation can be the more expensive cut.
+
+| Attempt | Charged credits | Seconds used | Decision |
+| --- | --- | --- | --- |
+| First take | 12 | 0 | Reject, switch moved |
+| Second take | 12 | 4 | Use, light stays on the page |
+
+That example costs 24 credits for four usable seconds, or six credits per accepted second. A provider’s credits have their own exchange rate. To compare across platforms, use actual attributable spend in the same currency and keep editing time in a separate column. When every take fails, report the cost and zero accepted seconds. There’s no meaningful per-second result yet.
+
+## Finish the nine seconds
+
+Keep the first three seconds quiet. Cut as the light begins to change. Add the sound of the actual switch where the light starts, then let the room tone carry the last two seconds. Use a clean hold for shot C. Add type in the editor, where a spelling change costs no generation credits.
+
+Watch once muted and once with sound. Check that the story reads without the click, the title stays inside the intended placement and the biggest claim is one the product can substantiate. Export a review copy and keep its editable project, rights notes, accepted takes and log together.
+
+When you have more than one person making revisions, [give Hermes the continuity check](/guides/hermes-agent-local-setup) and [record the accepted brief in Supabase](/guides/n8n-supabase-agent-workflow). For faces, camera prompts and longer sequences, use the [full Higgsfield film guide](/guides/higgsfield-ai-video-guide).

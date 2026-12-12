@@ -1,0 +1,23 @@
+{
+  "job_id": "lamp-017",
+  "revision": 1,
+  "subject": "Cobalt desk lamp, three vents, brass switch on the right",
+  "constraint": "Keep the switch on the right. No text in the generated image.",
+  "shots": [
+    {
+      "id": "A",
+      "seconds": 3,
+      "action": "Wide. Static lamp on a pale desk at blue hour."
+    },
+    {
+      "id": "B",
+      "seconds": 4,
+      "action": "Close. The pool of warm light widens across a blank page."
+    },
+    {
+      "id": "C",
+      "seconds": 2,
+      "action": "Locked frame. Leave the left third clear for a title."
+    }
+  ]
+}

@@ -33,6 +33,10 @@ export const outboundLinks: OutboundLink[] = [
     category: 'tool',
     description: 'Official fallback. Issued affiliate destination lives only in data/affiliate/programs.json.',
   },
+  { slug: 'nous-portal', destination: 'https://portal.nousresearch.com/', label: 'Nous Portal', category: 'tool' },
+  { slug: 'n8n', destination: 'https://n8n.io/', label: 'n8n', category: 'tool' },
+  { slug: 'supabase', destination: 'https://supabase.com/', label: 'Supabase', category: 'tool' },
+  { slug: 'openart', destination: 'https://openart.ai/', label: 'OpenArt', category: 'tool' },
   {
     slug: 'higgsfield',
     destination: 'https://higgsfield.ai',

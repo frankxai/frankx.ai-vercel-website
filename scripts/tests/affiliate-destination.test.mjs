@@ -29,9 +29,9 @@ test('cached Higgsfield recommendations keep the hop route before and after expi
   const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
   const fallback = { name: 'Higgsfield', url: 'https://higgsfield.ai' }
   for (const id of ['higgsfield', 'Higgsfield']) {
-    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-10-10T12:00:00Z')),
+    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-12-12T12:00:00Z')),
       { href: '/go/higgsfield', sponsored: true })
-    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-12-01T12:00:00Z')),
+    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2027-01-27T12:00:00Z')),
       { href: '/go/higgsfield', sponsored: false })
   }
 })

@@ -138,11 +138,11 @@ test('Higgsfield routes the issued referral and falls back when verification exp
   const registry = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
   const program = registry.programs.find(entry => entry.tool === 'Higgsfield')
   const records = [programToRecord(program)]
-  assert.deepEqual(resolveGoDestination({slug: 'higgsfield', records, now: new Date('2026-10-10T12:00:00Z')}),
+  assert.deepEqual(resolveGoDestination({slug: 'higgsfield', records, now: new Date('2026-12-12T12:00:00Z')}),
     {action: 'hop', href: 'https://higgsfield.ai?fpr=frank-255866'})
-  assert.deepEqual(resolveGoDestination({slug: 'higgsfield', records, outboundDestination: 'https://higgsfield.ai', now: new Date('2026-12-01T12:00:00Z')}),
+  assert.deepEqual(resolveGoDestination({slug: 'higgsfield', records, outboundDestination: 'https://higgsfield.ai', now: new Date('2027-01-27T12:00:00Z')}),
     {action: 'outbound', href: 'https://higgsfield.ai'})
-  assert.equal(sponsorDecision(records[0], new Date('2026-12-01')).sponsored, false)
+  assert.equal(sponsorDecision(records[0], new Date('2027-01-27')).sponsored, false)
 })
 
 test('unknown imported evidence fails closed instead of authorizing sponsorship', () => {

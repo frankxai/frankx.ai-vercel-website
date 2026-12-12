@@ -1,0 +1,137 @@
+---
+title: "Build a retry-safe agent queue with n8n and Supabase"
+description: "Connect n8n to Supabase Postgres and submit a Hermes brief twice. Get one review row, catch conflicting edits and recover from a timeout."
+date: "2026-12-12"
+updated: "2026-12-12"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["n8n","Supabase","Postgres","Hermes Agent","workflow automation"]
+image: "/images/blog/generated/ultimate-n8n-workflow-2026-premium-hero.png"
+---
+
+A producer clicks Run, waits a minute and gets a timeout. Did the database save the brief? The safest answer is to make the same submission again and get a receipt that tells you whether it was already there.
+
+This workflow accepts a [three-shot JSON brief](/downloads/hermes/brief.json) from a person or a Hermes session. It writes one row for each job and revision. An identical retry returns `duplicate`. A different edit carrying the old revision raises an error and leaves the first copy intact.
+
+You can reproduce the database exercise with [the setup SQL](/downloads/hermes/review.sql). The example was checked with local PostgreSQL via PGlite. Connecting your n8n credentials and verifying your own Supabase environment are separate steps. No image, video or email service runs in this workflow.
+
+## First decide whether you need a queue
+
+For a single editor, the [local file check](/guides/hermes-agent-local-setup) may be enough. If your data stays inside one n8n project, look at [n8n Data Tables](https://docs.n8n.io/data/data-tables/) first. The reason to use Postgres here is that two independent writers can arrive at once. The database enforces a unique pair of values even if both writers thought the queue was empty.
+
+```text
+Manual Trigger
+  -> Edit Fields (one whole brief)
+  -> Postgres (one parameterised call)
+       queued     -> pending human review
+       duplicate  -> end this run
+       error      -> inspect the failed execution
+
+Editor -> read the original row -> decide on a new revision
+```
+
+You might be tempted to search for the job in one node and insert it in the next. Two simultaneous runs could both finish the search before either writes. Put the decision in the database with a primary key on `(job_id, revision)`. A change to the subject or the shot order needs an explicit editorial decision.
+
+## Set up the database in a test project
+
+Use a disposable project where you can create a schema and a role. Check your [Supabase account](/go/supabase) for available capacity first. If you already administer a local Postgres database, you can rehearse the same SQL there.
+
+1. Open [review.sql](/downloads/hermes/review.sql) as text. It creates a role named `lamp_intake`, a schema named `lamp_private`, a review table and one submission function. Use a fresh project if any of those names are already taken.
+2. Run the file once as the database owner in the SQL editor. It wraps setup in a transaction. If a statement fails and your session remains in an aborted transaction, run `rollback;` before investigating. Don’t rerun a successful installation.
+3. Keep the schema outside the schemas exposed by your Data API. The function runs with its owner’s privileges, uses an empty search path and refers to its table by schema and name. The script revokes public execution and grants the intake role permission to call this function. That role has no direct table grants.
+4. Have a database administrator provision a dedicated login for this test with membership in `lamp_intake`, inherited permissions and no wider application privileges. The supplied group role has `NOLOGIN`. Give the login its own credentials through your normal database administration process. Keep the owner account out of n8n.
+
+Use the restricted login to check the permissions before submitting data.
+
+```sql
+select current_user,
+  has_function_privilege(
+    current_user, 'lamp_private.submit(jsonb)', 'execute'
+  ) as can_submit,
+  has_table_privilege(
+    current_user, 'lamp_private.review', 'select'
+  ) as can_read;
+```
+
+Expect `can_submit` to be true and `can_read` to be false. If the second value is true, check inherited roles. The function can still reveal whether a guessed job and revision exist, so keep this exercise inside a trusted team. A multi-customer service needs tenant boundaries and independent access tests.
+
+## Connect n8n to Supabase
+
+In the project’s Connect panel, compare the direct connection with the session pooler. For an IPv4-only automation host and a project whose direct endpoint needs IPv6, the session pooler is the practical starting point. Copy the complete host, port and database from one connection mode. Follow that mode’s username format for your dedicated login. The pooler may require the project identifier as part of the username.
+
+In [n8n](/go/n8n), create a Postgres credential. Enter those connection details, keep the password in the credential store, enable SSL and leave certificate validation on. If the connection fails, compare the host and username with the selected mode before changing anything else. See [Supabase connection options](https://supabase.com/docs/guides/database/connecting-to-postgres) and [n8n’s Postgres credential fields](https://docs.n8n.io/integrations/builtin/credentials/postgres/).
+
+Test the credential and run the permission query above from a temporary Postgres node. Once it passes, replace that query with the intake call below.
+
+For a visual reference, [Yar Malik walks through connecting Supabase Postgres to n8n](https://www.youtube.com/watch?v=OWQ98EZdns0). Use your own project’s connection details and the restricted login above.
+
+<YouTubeEmbed id="OWQ98EZdns0" title="Using Supabase Postgres in n8n with Yar Malik" structuredData={false} />
+
+## Build the three nodes
+
+### 1. Manual Trigger
+
+Create a new workflow. Add **Manual Trigger** and keep the workflow unpublished. This gives you control over each test. A webhook or schedule adds a second source of retries before you’ve checked the first.
+
+### 2. Edit Fields
+
+Choose JSON Output in **Edit Fields (Set)** and paste the contents of [brief.json](/downloads/hermes/brief.json) as a single object. Turn off inclusion of unrelated input fields. Execute the node and inspect its output. The top-level keys should be `job_id`, `revision`, `subject`, `constraint` and `shots`. The revision is a number. The shots are an array of three objects.
+
+If the output contains one field named `body` holding a string, fix the shape here. The next node expects the whole object. Adding a timestamp or a run ID inside the brief would make every retry different.
+
+### 3. Postgres
+
+Choose **Execute Query** and use your restricted credential. Enter this fixed query.
+
+```sql
+select lamp_private.submit($1::jsonb) as receipt;
+```
+
+Under **Options**, add **Query Parameters**, switch the value to Expression and supply one parameter in an array.
+
+```text
+{{ [ JSON.stringify($json) ] }}
+```
+
+Leave the placeholder unquoted in the SQL. Binding the whole object as a parameter keeps punctuation inside the data. A subject such as `Ada's lamp, blue` makes a useful test. See the [Postgres node’s parameter examples](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres/).
+
+Keep the default error behaviour that stops the run. Execute the workflow. The first successful execution in an empty queue returns a single item.
+
+```json
+{ "receipt": "queued" }
+```
+
+## Rehearse the failure that matters
+
+Run these in order, preserving the original file. The last column is what an owner should see in this isolated project.
+
+| Input | Expected result | Rows for lamp-017 |
+| --- | --- | --- |
+| Original revision 1 | queued | 1 |
+| Identical revision 1 | duplicate | 1 |
+| Different subject, still revision 1 | Revision conflict | 1 |
+| Revision 2 with a five-second middle shot | Duration error | 1 |
+| Revision 2 with four seconds restored and the new subject | queued | 2 |
+
+From the owner’s SQL editor, check the actual records.
+
+```sql
+select job_id, revision, brief->>'subject' as subject, received_at
+from lamp_private.review
+where job_id = 'lamp-017'
+order by revision;
+```
+
+The comparison uses Postgres JSONB equality. Object key order and spacing don’t matter. Array order does. The function also checks field names, types, shot IDs and durations. It cannot tell whether the lamp’s switch moved to the wrong side. Send the original and the proposed change to a [continuity reviewer](/guides/nous-portal-mcp-hermes-cloud) for that.
+
+If the database call times out, send the **unchanged** brief again. A duplicate tells you the original reached the table. A conflict means someone submitted different material under that number. Compare both versions and agree on the next revision. Never increment the revision automatically to make a red execution go green.
+
+## What this protects when you add a renderer
+
+A queued row proves that the database accepted a brief. It says nothing about whether a provider rendered the clip. Even a perfectly deduplicated insert can be followed by two expensive render requests if the worker crashes after calling the provider.
+
+Keep the first production handoff manual. In the [shot log](/downloads/hermes/shot-log.csv), record the job, revision, shot, quoted cost and provider job ID. After a timeout, look for the existing provider job before you ask for another render. If you cannot determine whether one exists, hold the shot.
+
+A later automated worker needs an atomic claim, an expiring lease, a retry policy and a provider-side idempotency key where supported. Carry the job, revision, shot and deliberate attempt number into that key. Transport retries reuse it. A human-approved creative alternative gets a new attempt number. Keep those decisions out of the intake function.
+
+For the next step, [cut the approved lamp brief in OpenArt and Higgsfield](/guides/openart-higgsfield-product-video). For the underlying database behaviour, see [PostgreSQL’s conflict handling](https://www.postgresql.org/docs/current/sql-insert.html).
