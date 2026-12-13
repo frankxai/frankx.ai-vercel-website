@@ -99,6 +99,10 @@ and it is never able to overrule a gate. Anything irreversible goes to Frank.
 
 <!-- STARLIGHT:BAND-B:END -->
 
+## Read first: estate strategy pointer
+
+Before swarm, agent-setup, skills or cross-repo work, read the "Read first" section of `AGENTS.md` and `strategy/` in [`frankxai/agentic-ops`](https://github.com/frankxai/agentic-ops). They are proposed strategy (draft PR [#784](https://github.com/frankxai/agentic-ops/pull/784)), not policy. **Kernel status: pending Frank's decision.** This repo's own gates below still win on local build, test and release.
+
 # frankx.ai-vercel-website — AGENTS.md
 
 **Repo:** `frankxai/frankx.ai-vercel-website` (public)
