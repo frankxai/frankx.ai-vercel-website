@@ -17,6 +17,7 @@
     "test:estate-guard": "node --test tests/estate-guard-gate.test.mjs",
     "test:changelog-release": "node scripts/validate-changelog.mjs && node --test scripts/tests/changelog-release-contract.test.mjs",
     "test:delivery": "node --experimental-strip-types scripts/test-delivery.mjs",
+    "test:external-offers": "node --experimental-strip-types --test scripts/tests/external-offers.test.mjs",
     "test:paid-delivery": "node --experimental-strip-types --test scripts/tests/paid-delivery.test.mjs",
     "test:library": "node --experimental-strip-types --test scripts/tests/library-discovery.test.mjs scripts/tests/library-prerender-contract.test.mjs scripts/tests/library-completion.test.mjs scripts/tests/library-music-dock.test.mjs scripts/tests/sacred-depth-contract.test.mjs scripts/tests/library-reading-surface.test.mjs",
     "test:viewer": "node --experimental-strip-types --test scripts/tests/viewer-contract.test.mjs",

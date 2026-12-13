@@ -6,6 +6,7 @@ import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { buildFrankPerson } from '@/lib/frank-person'
 import Link from 'next/link'
+import { FoundingEditionOffer } from '@/components/commerce/FoundingEditionOffer'
 
 const CANONICAL = 'https://www.frankx.ai/ai-architecture'
 const GUIDE_COMMIT = 'dfd96760debe7424655932f6ad5857a3c82f14b3'
@@ -134,6 +135,8 @@ export default function AIArchitecturePage() {
           </p>
         </div>
       </nav>
+
+      <FoundingEditionOffer slug="agentic-architecture-field-guide-founding" />
 
       <PillarGuide />
 
