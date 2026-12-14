@@ -1,0 +1,52 @@
+/*
+ * GlowCard decorative layers (#1369). These were three Tailwind class strings
+ * repeated on every card (~540 B of markup per card); the declarations below
+ * are copied from the compiled Tailwind output, so the layers render the same.
+ */
+
+/* Specular top-edge highlight: top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent */
+.specular {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background-image: linear-gradient(to right, transparent, #ffffff40, transparent);
+}
+
+/* Cursor-following glow: inset-0 rounded-3xl opacity-0 transition-opacity duration-300 */
+.cursorGlow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.3s;
+}
+
+/* Top-edge ambient glow on hover: -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 */
+.hoverGlow {
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+}
+
+:global(.group):hover .hoverGlow {
+  opacity: 1;
+}
+
+/* motion-reduce:transition-none */
+@media (prefers-reduced-motion: reduce) {
+  .cursorGlow,
+  .hoverGlow {
+    transition-property: none;
+  }
+}
