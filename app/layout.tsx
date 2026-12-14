@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Poppins, Playfair_Display, JetBrains_Mono } from 'next/font/google'
+import { inter, poppins, playfair, jetbrains, sourceSerif } from './fonts'
 import './globals.css'
 import './qa-overlay-clearance.css'
 import Script from 'next/script'
@@ -19,7 +19,6 @@ import SessionProvider from '@/components/providers/SessionProvider'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
 import { CursorSpotlight } from '@/components/ui/CursorSpotlight'
 
-
 import { PrivacySafeAnalytics } from "@/components/analytics/PrivacySafeAnalytics"
 import { DatadogRum } from "@/components/analytics/DatadogRum"
 // AIS Plan A Task 21 — Schema.org @graph injected into <head> for AEO/GEO
@@ -31,46 +30,6 @@ const aisSchemaGraph = (() => {
     return null // graceful — if sync-ais hasn't run yet, no script emitted
   }
 })()
-
-// Inter as primary sans-serif (geometric, variable weight, screen-optimized)
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
-})
-
-// Poppins for display headings (≥18px only per brand guidelines)
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-  weight: ['600', '700', '800'],
-})
-
-// Playfair Display for editorial touches (italic quotes only per brand)
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-  style: ['normal', 'italic'],
-})
-
-// JetBrains Mono for code/technical elements
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
-// Playfair Display for editorial/serif register (fallback from Source Serif 4 due to Google Fonts 404s)
-const sourceSerif = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-serif-editorial',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

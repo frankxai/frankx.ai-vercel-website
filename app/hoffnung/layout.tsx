@@ -1,17 +1,6 @@
-import { EB_Garamond, Lora } from 'next/font/google'
+import type { CSSProperties } from 'react'
+import { garamondLatin, garamondLatinExt, loraLatin, loraLatinExt } from '@/app/fonts'
 import type { Metadata } from 'next'
-
-const garamond = EB_Garamond({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-garamond',
-  display: 'swap',
-})
-
-const lora = Lora({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-lora',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Hoffnung — Ein Licht in der Dunkelheit',
@@ -31,6 +20,14 @@ export default function HoffnungLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className={`${garamond.variable} ${lora.variable}`}>{children}</div>
+    <div
+      className={`${garamondLatin.variable} ${garamondLatinExt.variable} ${loraLatin.variable} ${loraLatinExt.variable}`}
+      style={{
+        '--font-garamond': `${garamondLatin.style.fontFamily}, ${garamondLatinExt.style.fontFamily}`,
+        '--font-lora': `${loraLatin.style.fontFamily}, ${loraLatinExt.style.fontFamily}`,
+      } as CSSProperties}
+    >
+      {children}
+    </div>
   )
 }
