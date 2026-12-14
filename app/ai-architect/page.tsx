@@ -260,8 +260,8 @@ export default function AIArchitectPage() {
             One file, no dependencies, no account. Drop it where your harness looks for skills.
           </p>
 
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-white/[0.08] bg-black/40 p-5 sm:p-6">
-            <div className="mb-3 flex items-center gap-2 text-slate-500">
+          <div tabIndex={0} role="region" aria-label="Claude Code install command" className="mt-10 overflow-x-auto rounded-2xl border border-white/[0.08] bg-black/40 p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+            <div className="mb-3 flex items-center gap-2 text-slate-400">
               <Terminal className="h-4 w-4" aria-hidden="true" />
               <span className="font-mono text-xs">Claude Code</span>
             </div>

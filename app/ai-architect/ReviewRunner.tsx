@@ -231,7 +231,7 @@ export default function ReviewRunner() {
                 const made = option.verdict === 'made'
                 return (
                   <li key={decision.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="font-mono text-xs text-slate-500">{decision.index}</span>
+                    <span className="font-mono text-xs text-slate-400">{decision.index}</span>
                     <span className="text-sm font-semibold text-white">{decision.title}</span>
                     <span
                       className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
@@ -285,7 +285,7 @@ export default function ReviewRunner() {
               >
                 View as markdown
               </summary>
-              <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 font-mono text-xs leading-6 text-slate-300">
+              <pre tabIndex={0} aria-label="Review report" className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 font-mono text-xs leading-6 text-slate-300">
                 {report}
               </pre>
             </details>

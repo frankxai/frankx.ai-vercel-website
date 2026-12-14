@@ -1,0 +1,29 @@
+{
+  "$comment": "Serious/critical axe findings tolerated for now, keyed by route + viewport + rule. Every entry names why and what clears it. The gate fails when an entry stops firing, so this list can only shrink.",
+  "allowed": [
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "rule": "color-contrast",
+      "reason": "Homepage label opacity (Signal Router, proof labels): issue #1016, fixed by the stacked contrast PR, which deletes this entry."
+    },
+    {
+      "route": "/",
+      "viewport": "phone",
+      "rule": "color-contrast",
+      "reason": "Same as desktop: issue #1016."
+    },
+    {
+      "route": "/music",
+      "viewport": "desktop",
+      "rule": "color-contrast",
+      "reason": "Catalog and album captions at white/30-45 across app/music/page.tsx. Deferred until open PR #1454 (which rewrites /music) lands, to avoid a conflicting edit."
+    },
+    {
+      "route": "/music",
+      "viewport": "phone",
+      "rule": "color-contrast",
+      "reason": "Same as desktop: after #1454."
+    }
+  ]
+}

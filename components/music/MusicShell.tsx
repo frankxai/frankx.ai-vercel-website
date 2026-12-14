@@ -794,8 +794,9 @@ function AlbumsSection() {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                              aria-label={`Open ${track.title} on Suno (opens in a new tab)`}
                             >
-                              <ExternalLink className="w-3 h-3 text-white/40" />
+                              <ExternalLink className="w-3 h-3 text-white/40" aria-hidden="true" />
                             </a>
                           )}
                         </div>

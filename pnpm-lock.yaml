@@ -312,6 +312,9 @@ importers:
       animejs:
         specifier: ^4.5.0
         version: 4.5.0(@types/three@0.186.0)(three@0.186.1)
+      axe-core:
+        specifier: 4.14.0
+        version: 4.14.0
       eslint:
         specifier: ^9.17.0
         version: 9.39.4(jiti@1.21.7)
