@@ -1,19 +1,6 @@
 import { Metadata } from 'next'
-import { DM_Serif_Display, Outfit } from 'next/font/google'
+import { dmSerif, outfit } from '@/app/fonts'
 import VibeOSContent from './VibeOSContent'
-
-const dmSerif = DM_Serif_Display({
-  weight: ['400'],
-  subsets: ['latin'],
-  variable: '--font-dm-serif',
-  display: 'swap',
-})
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Vibe OS — Multi-Agent Music Creation & AI Orchestration',

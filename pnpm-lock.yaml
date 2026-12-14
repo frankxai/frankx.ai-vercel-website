@@ -41,6 +41,36 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/cormorant-garamond':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/dancing-script':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/eb-garamond':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/inter':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/jetbrains-mono':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/lora':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/outfit':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/playfair-display':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/dm-serif-display':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/poppins':
+        specifier: 5.3.1
+        version: 5.3.1
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.0)(react@19.3.1)
@@ -803,11 +833,41 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/cormorant-garamond@5.3.1':
+    resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
+
+  '@fontsource-variable/dancing-script@5.3.1':
+    resolution: {integrity: sha512-Wj3FWbIH+Dxi4hjvXVgHaBNJjw1TcDaaGH2yBlhR7SeqYwCLtz//tZBusS9oESNj5yVveq3aZQ68V0LghjLVZw==}
+
+  '@fontsource-variable/eb-garamond@5.3.1':
+    resolution: {integrity: sha512-OY6UVQUBqX74jfIQaqS2uIYBEd7Qu1nubjHhh8nuZsXrYDNZYwd3yrXCue2t/0P79RgEDZkPGHLYjOmeaU2BRA==}
+
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+
+  '@fontsource-variable/lora@5.3.1':
+    resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
+
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
+
+  '@fontsource-variable/playfair-display@5.3.1':
+    resolution: {integrity: sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw==}
+
   '@fontsource-variable/recursive@5.3.0':
     resolution: {integrity: sha512-4B4/lWCVeZgdbpJdIIU1sOVO/ECjjM673ohuxvyQ6uCK41TPlGzKRNokKY84noUgGYnpwc//MW4k2KrOMY19jQ==}
 
+  '@fontsource/dm-serif-display@5.3.1':
+    resolution: {integrity: sha512-+Vq8Hb+npY4D/b2kgYMCBFuaMYHM0zfZy/rAdZ032qbt/RHCuvXfEYVbyF7OgK3oq2WaO5ZPf6lnxZUahZnG0w==}
+
   '@fontsource/open-sans@5.3.0':
     resolution: {integrity: sha512-V1bdMlGNyZrJwzrdusshMOw2YR0aqYDL7kOo9dkxUEKl8dFv66A9HLckOOXl572sG/7ohhDQrCrTFGSn9LZcSw==}
+
+  '@fontsource/poppins@5.3.1':
+    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
 
   '@formatjs/fast-memoize@3.1.7':
     resolution: {integrity: sha512-zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==}
@@ -8505,9 +8565,29 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fontsource-variable/cormorant-garamond@5.3.1': {}
+
+  '@fontsource-variable/dancing-script@5.3.1': {}
+
+  '@fontsource-variable/eb-garamond@5.3.1': {}
+
+  '@fontsource-variable/inter@5.3.1': {}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+
+  '@fontsource-variable/lora@5.3.1': {}
+
+  '@fontsource-variable/outfit@5.3.1': {}
+
+  '@fontsource-variable/playfair-display@5.3.1': {}
+
   '@fontsource-variable/recursive@5.3.0': {}
 
+  '@fontsource/dm-serif-display@5.3.1': {}
+
   '@fontsource/open-sans@5.3.0': {}
+
+  '@fontsource/poppins@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.7': {}
 
