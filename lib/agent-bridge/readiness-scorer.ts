@@ -249,18 +249,28 @@ function isBotAllowedInGroups(
   targetPath: string,
 ): boolean {
   const botLower = botName.toLowerCase()
+  const matchingSpecificGroups = groups.filter((group) => group.agents.includes(botLower))
+  const hasSpecificGroup = matchingSpecificGroups.length > 0
   const specificRules: RobotsRule[] = []
   const wildcardRules: RobotsRule[] = []
 
-  for (const group of groups) {
-    if (group.agents.includes(botLower)) {
+  if (hasSpecificGroup) {
+    for (const group of matchingSpecificGroups) {
       specificRules.push(...group.rules)
-    } else if (group.agents.includes('*')) {
-      wildcardRules.push(...group.rules)
+    }
+    if (specificRules.length === 0) {
+      return true
+    }
+  } else {
+    for (const group of groups) {
+      if (group.agents.includes('*')) {
+        wildcardRules.push(...group.rules)
+      }
     }
   }
 
-  const applicable = specificRules.length > 0 ? specificRules : wildcardRules
+  // RFC 9309: consult wildcard '*' groups only when no specific group matched the bot name
+  const applicable = hasSpecificGroup ? specificRules : wildcardRules
   let bestRule: RobotsRule | null = null
 
   for (const rule of applicable) {

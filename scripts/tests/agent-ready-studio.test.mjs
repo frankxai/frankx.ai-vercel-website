@@ -538,6 +538,33 @@ test('readiness-scorer evaluates RFC 9309 robots groups, requires affirmative Pi
     ),
     false,
   )
+  // Explicit named crawler groups with empty Disallow: must override wildcard Disallow: / (RFC 9309) and earn full crawler points
+  const emptyDisallowRobots = [
+    'User-agent: *',
+    'Disallow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Disallow:',
+    '',
+    'User-agent: Claude-SearchBot',
+    'Disallow:',
+    '',
+    'User-agent: PerplexityBot',
+    'Disallow:',
+    '',
+    'User-agent: GPTBot',
+    'Disallow:',
+  ].join('\n')
+  assert.equal(evaluateRobotsForAiSearch(emptyDisallowRobots, '/'), true)
+  const emptyDisallowReport = evaluateReadinessInput({
+    targetLabel: 'https://empty-disallow.example',
+    homepageHtml: '<!doctype html><html><body><h1>Test</h1></body></html>',
+    robotsTxt: emptyDisallowRobots,
+  })
+  const emptyDisallowP1 = emptyDisallowReport.pillars.find((p) => p.number === 1)
+  const crawlerCheck = emptyDisallowP1.checks.find((c) => c.id === 'robots-ai-crawlers')
+  assert.equal(crawlerCheck.passed, true)
+  assert.equal(crawlerCheck.pointsEarned, 8)
 
   // Referrer-Policy parses comma-separated headers by last recognized W3C token
   assert.equal(parseReferrerPolicy('no-referrer, unsafe-url'), 'unsafe-url')
