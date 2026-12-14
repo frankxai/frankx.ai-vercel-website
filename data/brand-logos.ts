@@ -27,7 +27,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-openai',
       title: 'GPT-based intelligence briefs',
-      summary: 'How we synthesize research into briefings and prompt libraries for fast decision loops.',
+      summary: "In this guide I share ChatGPT prompts for drafting, editing, research and image briefs, with links to OpenAI's own pages for current plans and features.",
       href: '/guides/openai-chatgpt-guide',
       cta: 'Read the guide',
     },
@@ -41,7 +41,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-anthropic',
       title: 'Claude-assisted build reviews',
-      summary: 'How we use Claude to stress-test prompts, specs, and agent workflows.',
+      summary: "In this guide I show how I use Claude for writing, coding and research synthesis, including Projects and Artifacts, with links to Anthropic's pages for current plans.",
       href: '/guides/claude-anthropic-guide',
       cta: 'Read the full guide',
     },
@@ -55,7 +55,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-suno',
       title: 'Suno music lab rituals',
-      summary: 'How we prototype soundscapes and creator rituals with rapid iteration loops.',
+      summary: 'In this playbook I cover how Suno prompts are built: style descriptions, structure tags, lyric formatting, licensing and distribution.',
       href: '/guides/suno-prompt-playbook',
       cta: 'Open the playbook',
     },
@@ -69,7 +69,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-midjourney',
       title: 'Visual concepting & storyboards',
-      summary: 'How we explore visual directions and build cinematic mood boards.',
+      summary: 'In this guide I cover Midjourney prompts for blog headers, social graphics, brand imagery and album art, plus parameters, variations and commercial-use basics.',
       href: '/guides/midjourney-guide',
       cta: 'Read the guide',
     },
@@ -83,7 +83,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-perplexity',
       title: 'Research sweeps & source clustering',
-      summary: 'How we gather and map sources for long-form SEO and flagship strategy.',
+      summary: 'In this guide I cover how I use Perplexity to research a topic, fact-check claims against its cited sources, and keep related searches in Collections.',
       href: '/guides/perplexity-ai-guide',
       cta: 'Read the guide',
     },
@@ -97,7 +97,7 @@ export const brandLogos: BrandLogo[] = [
     caseStudy: {
       anchor: 'case-elevenlabs',
       title: 'Voice prototypes for creators',
-      summary: 'How we craft narration tests for lessons, demos, and audio rituals.',
+      summary: 'In this guide I cover turning scripts into narration with ElevenLabs: plan and credit costs, voice-cloning consent, voice settings and API use.',
       href: '/guides/elevenlabs-voice-guide',
       cta: 'Read the guide',
     },
