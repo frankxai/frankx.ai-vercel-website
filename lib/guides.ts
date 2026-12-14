@@ -117,12 +117,16 @@ export function getAllGuides(): GuideDoc[] {
 }
 
 export function getGuide(slug: string): GuideDoc | null {
-  try {
-    const fullPath = path.join(guidesDirectory, `${slug}.mdx`)
-    const fileContents = fs.readFileSync(fullPath, 'utf8')
-    const { data, content } = matter(fileContents)
-    return guideFromFrontmatter(slug, data, content)
-  } catch {
-    return null
+  for (const ext of ['.mdx', '.md']) {
+    try {
+      const fullPath = path.join(guidesDirectory, `${slug}${ext}`)
+      if (!fs.existsSync(fullPath)) continue
+      const fileContents = fs.readFileSync(fullPath, 'utf8')
+      const { data, content } = matter(fileContents)
+      return guideFromFrontmatter(slug, data, content)
+    } catch {
+      continue
+    }
   }
+  return null
 }
