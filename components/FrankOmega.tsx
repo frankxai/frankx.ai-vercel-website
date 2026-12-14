@@ -113,7 +113,8 @@ export default function FrankOmega({
       height={dims.h}
       className={`object-contain ${roundedClass} ${ghostClass} ${dims.cls} ${className}`}
       style={glowStyle}
-      sizes={dims.w <= 80 ? '80px' : dims.w <= 192 ? '192px' : '320px'}
+      // No sizes: the image renders at its fixed width, so Next emits a 1x/2x
+      // srcset (2 candidates) instead of all 15 widths in the page HTML (#1369).
       priority={size === 'hero'}
     />
   )
