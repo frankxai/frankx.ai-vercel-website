@@ -23,7 +23,7 @@ Try this with the sentence above. Before you open a tool, write down the three f
 
 Now ask the model to produce the handoff. Keep the answer. By the end of this guide you’ll have a way to decide whether it deserves another attempt, a smaller task or a human decision.
 
-The brief is fictional. Codex tested the pricing arithmetic and deliberately introduced a boundary error in memory. The recording exercises are yours to run. No results below describe Frank’s personal use.
+The brief is fictional. Codex tested the pricing arithmetic and deliberately introduced a boundary error in memory. Codex also inspected two ten-second Academy films with an identical score. The spoken correction is a separate exercise for you to run. No results below describe Frank’s personal use.
 
 ## Choose a place to work
 
@@ -81,6 +81,24 @@ A local function is often enough for one application. A shared connector such as
 > Resume from proof revision 7. The owner approved revision 6. The Friday correction is in revision 7. Compare the approved file with the current one and show the changed sentence. Keep revision 7 pending. If either file is missing, name the missing file and stop. Return the next decision to the owner.
 
 Try removing revision 6. A good answer gets shorter. It should tell you what it cannot compare.
+
+Here’s a minimal replay you can run in Node. A and B have already been checked. The approval for C belongs to the old file. The second pass should produce exactly the same three entries as the first.
+
+```js
+const files = { A: 1, B: 2, C: 7 }
+const approved = { A: 1, B: 2, C: 6 }
+function resume(previous) {
+  const next = { ...previous }
+  for (const [id, version] of Object.entries(files)) {
+    next[id] = approved[id] === version ? 'approved' : 'pending'
+  }
+  return next
+}
+const first = resume({ A: 'approved', B: 'approved' })
+console.log(first, resume(first))
+```
+
+Codex ran both passes. C stayed pending. This tests a rule in memory. A live service still has to protect against two workers updating the same record at the same time.
 
 ## Make the evidence small enough to inspect
 
@@ -157,6 +175,18 @@ For video, record a draft switching to Approved and then back to Draft. Ask whic
 
 [Video inspection](https://developers.openai.com/api/docs/guides/tools-video-understanding) uses the video_read tool. It can request a time range and a frame rate. Ask for a closer pass around the transition and compare it with a frame-by-frame replay. Repeated reads can add billable input. [Simon Willison’s example](https://simonwillison.net/2026/Dec/11/gpt-63-astra/) gives a programmer’s view of the requests a client may receive.
 
+**Can you hear an approval?**
+
+Two ten-second films from the Starlight Academy motion lab tell the same story. A drafting agent has prepared a launch email. The owner approves it. Both films sound like a short series of low notes, with quicker taps and a final chord. There’s no spoken instruction.
+
+Codex sampled both cuts at one frame per second. In cut A, the receipt read “Awaiting review” at two seconds and “Approved” at three. A closer look narrowed the change to between 2.34 and 2.40 seconds. At 2.40, a smaller line still read “Delivery held.”
+
+Cut B showed “You approve” at three seconds. At five seconds the frame showed a receipt with a blue check, a barcode and a time. The delivery line was absent from that frame. If all you had were the two five-second receipts, could you tell whether either email went out? You couldn’t. The earlier frame in A contains the evidence that matters.
+
+The audio makes the edit sound decisive. Codex decoded the first ten seconds of both soundtracks and compared the samples. They were identical. Sound can help you find a cut. In this example it cannot tell you what changed. This was a tool-assisted inspection of known footage. A blind viewer study would answer a different question about what people understand.
+
+**Carry the idea into a storyboard**
+
 A storyboard has its own version of the missing frame. Iri stands on the left of a ferry landing, carrying a sealed letter in her right hand. In the next panel the letter sits on a rail. In the third, the ferry leaves with it. Which rail did you picture?
 
 One drawing of her hand touching the boat’s rail settles the question. A wider shot of the pier may leave it open. Ask a reader to point to the panel where the letter leaves the pier. Use original material and keep the artist’s decisions, permissions and source files with the work.
@@ -169,4 +199,4 @@ For a larger evaluation, use the same source revision, tool access, budget and a
 
 [Download the ten exercises and blank run record](/guides/astra/experiment-kit.json). Pick the one closest to your work. Change one fact, such as moving approval from the draft to the prior revision. Run it again. The answer should change where the evidence changed.
 
-**14 December 2026.** First review draft. Model documentation and rates checked on this date. Codex ran the calculator and its boundary comparison locally. The remaining exercises are practice material pending independent trials.
+**14 December 2026.** First review draft. Model documentation and rates checked on this date. Codex ran the calculator and its boundary comparison locally. The two-film inspection and the recovery example are unblinded. The download contains practice cases, including alternate recording tasks, for independent trials.

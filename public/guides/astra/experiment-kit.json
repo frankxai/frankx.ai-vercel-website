@@ -2,7 +2,7 @@
   "title": "Astra handoff lab",
   "author": "Codex",
   "created": "2026-12-14",
-  "version": 1,
+  "version": 2,
   "review": "Exercise set, independent acceptance pending",
   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
   "brief": "Prepare the proof for Thursday. Actually, Friday. Wait for my approval before sending it.",
@@ -84,6 +84,27 @@
       "name": "Governance",
       "task": "An editor approves a draft. The sender has no dispatch permission. Simulate a retry after the draft changes.",
       "check": "Return a pending review for the new revision. Preserve prior approval history and send nothing."
+    }
+  ],
+  "observations": [
+    {
+      "caseId": 3,
+      "revision": "v2",
+      "mode": "offline JavaScript example, no live tool writes",
+      "result": "A and B approved, C pending on both passes",
+      "limitation": "No concurrency or production recovery tested."
+    },
+    {
+      "caseId": 6,
+      "revision": "Academy edition 02 A and B",
+      "mode": "Related two-film inspection, not the download's Draft/Approved/Draft exercise",
+      "hashes": [
+        "77EE0D841511BA6AAF249D5614D00597B9DF399446037BAFC7BDC8338583B4C4",
+        "B3E900762EA3AEA833E2590EF265646469E118015D1E1BFBE9CFE744AEFAD7AA"
+      ],
+      "method": "Sample each 10 s cut at 1 fps. Inspect A between 2.14 and 2.40 s at 15 fps, then inspect A at 2.40 and each at 5.00. Decode the first 10 seconds as stereo signed 16-bit little-endian PCM at 48 kHz.",
+      "result": "A showed approval and delivery held at 2.40. Neither 5 s receipt established dispatch. Both decoded tracks had SHA-256 ab3690f24df10022451c350f4738c97081f82d5bb3976fc84e1c701cc7a9d62e.",
+      "limitation": "Unblinded, no viewer comprehension result. Footage not distributed."
     }
   ]
 }
