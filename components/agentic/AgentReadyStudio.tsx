@@ -306,6 +306,12 @@ export function AgentReadyStudio() {
   const [offlineAgentCard, setOfflineAgentCard] = useState(
     SAMPLE_PASSING_BUNDLE.agentCardJson,
   )
+  const [offlineRegistryJson, setOfflineRegistryJson] = useState(
+    SAMPLE_PASSING_BUNDLE.registryJson,
+  )
+  const [offlineSkillMd, setOfflineSkillMd] = useState(
+    SAMPLE_PASSING_BUNDLE.skillMd,
+  )
   const [offlineReport, setOfflineReport] = useState<Readonly<ReadinessReport>>(() =>
     evaluateReadinessInput({
       targetLabel: SAMPLE_PASSING_BUNDLE.targetLabel,
@@ -423,8 +429,8 @@ export function AgentReadyStudio() {
         varyHeader: offlineVary,
         mcpJson: offlineMcpJson,
         agentCardJson: offlineAgentCard,
-        registryJson: '',
-        skillMd: '',
+        registryJson: offlineRegistryJson,
+        skillMd: offlineSkillMd,
       }
       if (bundle) {
         setOfflineTarget(bundle.targetLabel)
@@ -434,6 +440,8 @@ export function AgentReadyStudio() {
         setOfflineVary(bundle.varyHeader)
         setOfflineMcpJson(bundle.mcpJson)
         setOfflineAgentCard(bundle.agentCardJson)
+        setOfflineRegistryJson(bundle.registryJson)
+        setOfflineSkillMd(bundle.skillMd)
       }
       const hasMdSignal =
         /text\/markdown/i.test(src.homepageHtml) ||
@@ -450,8 +458,8 @@ export function AgentReadyStudio() {
         },
         mcpServerCardJson: src.mcpJson,
         agentCardJson: src.agentCardJson,
-        shadcnRegistryJson: bundle ? bundle.registryJson : undefined,
-        agentSkillMd: bundle ? bundle.skillMd : undefined,
+        shadcnRegistryJson: src.registryJson,
+        agentSkillMd: src.skillMd,
         webMcpDeclared: /modelContext/.test(src.homepageHtml),
       })
       setOfflineReport(evaluated)
@@ -461,7 +469,9 @@ export function AgentReadyStudio() {
       offlineHtml,
       offlineLlms,
       offlineMcpJson,
+      offlineRegistryJson,
       offlineRobots,
+      offlineSkillMd,
       offlineTarget,
       offlineVary,
     ],
@@ -966,6 +976,28 @@ export function AgentReadyStudio() {
                   rows={4}
                   value={offlineAgentCard}
                   onChange={(e) => setOfflineAgentCard(e.target.value)}
+                  className="w-full rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-[11px] text-zinc-200 focus:border-cyan-400 focus:outline-none"
+                />
+              </label>
+              <label className="block space-y-1.5 text-xs">
+                <span className="font-medium text-zinc-300">
+                  /r/registry.json (optional)
+                </span>
+                <textarea
+                  rows={4}
+                  value={offlineRegistryJson}
+                  onChange={(e) => setOfflineRegistryJson(e.target.value)}
+                  className="w-full rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-[11px] text-zinc-200 focus:border-cyan-400 focus:outline-none"
+                />
+              </label>
+              <label className="block space-y-1.5 text-xs">
+                <span className="font-medium text-zinc-300">
+                  /.well-known/agent-skills/agent-ready-kit/SKILL.md (optional)
+                </span>
+                <textarea
+                  rows={4}
+                  value={offlineSkillMd}
+                  onChange={(e) => setOfflineSkillMd(e.target.value)}
                   className="w-full rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-[11px] text-zinc-200 focus:border-cyan-400 focus:outline-none"
                 />
               </label>

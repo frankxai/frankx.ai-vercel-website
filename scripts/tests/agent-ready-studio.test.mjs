@@ -500,6 +500,44 @@ test('readiness-scorer evaluates RFC 9309 robots groups, requires affirmative Pi
     ),
     true,
   )
+  // Blocking wildcard * while explicitly allowing all 4 named AI search bots MUST pass
+  assert.equal(
+    evaluateRobotsForAiSearch(
+      [
+        'User-agent: *',
+        'Disallow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        'User-agent: Claude-SearchBot',
+        'Allow: /',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        'User-agent: GPTBot',
+        'Allow: /',
+      ].join('\n'),
+      '/',
+    ),
+    true,
+  )
+  // Missing one named AI search bot when wildcard * blocks / MUST fail
+  assert.equal(
+    evaluateRobotsForAiSearch(
+      [
+        'User-agent: *',
+        'Disallow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        'User-agent: Claude-SearchBot',
+        'Allow: /',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+      ].join('\n'),
+      '/',
+    ),
+    false,
+  )
 
   // Referrer-Policy parses comma-separated headers by last recognized W3C token
   assert.equal(parseReferrerPolicy('no-referrer, unsafe-url'), 'unsafe-url')
@@ -574,9 +612,83 @@ test('Advertised Markdown endpoints, deterministic SSR timestamp, and registry J
   assert.match(flagshipSource, /\/api\/homepage-markdown/)
   assert.match(flagshipSource, /\/llms\.txt/)
 
-  // AgentReadyStudio passes deterministic initialUpdatedAt
+  // AgentReadyStudio passes deterministic initialUpdatedAt and preserves registry & skill inputs in form state
   const studioSource = readRepo('components/agentic/AgentReadyStudio.tsx')
   assert.match(studioSource, /initialUpdatedAt:\s*STUDIO_INITIAL_UPDATED_AT/)
+  assert.match(studioSource, /offlineRegistryJson/)
+  assert.match(studioSource, /offlineSkillMd/)
+  assert.match(studioSource, /shadcnRegistryJson:\s*src\.registryJson/)
+  assert.match(studioSource, /agentSkillMd:\s*src\.skillMd/)
+
+  // Explicit failed Markdown probe must override advertised /llms.txt and <link type="text/markdown"> hints
+  const failedProbeReport = evaluateReadinessInput({
+    targetLabel: 'https://broken-md.example',
+    homepageHtml:
+      '<!doctype html><html><head><link rel="alternate" type="text/markdown" href="/api/md" /></head><body><h1>Broken MD</h1></body></html>',
+    llmsTxt: '# Site\n- [MD](https://broken-md.example/api/md)\n- [A](https://broken-md.example/a)\n- [B](https://broken-md.example/b)\n',
+    markdownNegotiation: { supported: false, varyHeader: '' },
+  })
+  const failedP3 = failedProbeReport.pillars.find((p) => p.number === 3)
+  assert.equal(failedP3.checks[0].passed, false)
+  assert.equal(failedP3.checks[0].pointsEarned, 0)
+
+  // Unprobed input (markdownNegotiation === undefined) still honors advertised /llms.txt links
+  const unprobedReport = evaluateReadinessInput({
+    targetLabel: 'https://unprobed-md.example',
+    homepageHtml: '<!doctype html><html><body><h1>Unprobed MD</h1></body></html>',
+    llmsTxt: '# Site\n- [MD](https://unprobed-md.example/api/md)\n- [A](https://unprobed-md.example/a)\n- [B](https://unprobed-md.example/b)\n',
+  })
+  const unprobedP3 = unprobedReport.pillars.find((p) => p.number === 3)
+  assert.equal(unprobedP3.checks[0].passed, true)
+  assert.equal(unprobedP3.checks[0].pointsEarned, 8)
+
+  // Live probe where only /llms.txt returns 200 (mentioning /api/md) and Markdown endpoints 404 MUST fail Pillar 3
+  const brokenOriginReport = await probeOriginReadiness({
+    baseUrl: 'https://broken-live.example',
+    fetcher: async (url) => {
+      if (String(url).endsWith('/llms.txt')) {
+        return new Response(
+          '# Broken\n- [MD](https://broken-live.example/api/md)\n- [A](https://broken-live.example/a)\n- [B](https://broken-live.example/b)\n',
+          { status: 200, headers: { 'content-type': 'text/plain' } },
+        )
+      }
+      return new Response('Not Found', { status: 404 })
+    },
+  })
+  const brokenOriginP3 = brokenOriginReport.pillars.find((p) => p.number === 3)
+  assert.equal(brokenOriginP3.score, 0)
+  assert.equal(brokenOriginP3.checks[0].passed, false)
+
+  // Live probe where /api/homepage-markdown returns text/markdown + Vary: Accept passes even if / returns Vary: rsc
+  const apiMdOriginReport = await probeOriginReadiness({
+    baseUrl: 'https://frankx-live.example',
+    fetcher: async (url) => {
+      const target = String(url)
+      if (target.endsWith('/api/homepage-markdown')) {
+        return new Response('# FrankX\n', {
+          status: 200,
+          headers: {
+            'content-type': 'text/markdown; charset=utf-8',
+            vary: 'Accept',
+          },
+        })
+      }
+      if (target.endsWith('/')) {
+        return new Response('<!doctype html><html><body><h1>FrankX</h1></body></html>', {
+          status: 200,
+          headers: {
+            'content-type': 'text/html',
+            vary: 'rsc, next-router-state-tree',
+          },
+        })
+      }
+      return new Response('', { status: 404 })
+    },
+  })
+  const apiMdOriginP3 = apiMdOriginReport.pillars.find((p) => p.number === 3)
+  assert.equal(apiMdOriginP3.score, 16)
+  assert.equal(apiMdOriginP3.checks[0].passed, true)
+  assert.equal(apiMdOriginP3.checks[1].passed, true)
 
   // Registry JSON files match exact source file contents on disk
   for (const manifest of [

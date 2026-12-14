@@ -290,7 +290,7 @@ export function evaluateRobotsForAiSearch(
   )
   if (!hasRelevantGroup) return false
 
-  for (const bot of [...AI_SEARCH_BOTS, '*']) {
+  for (const bot of AI_SEARCH_BOTS) {
     if (!isBotAllowedInGroups(groups, bot, targetPath)) {
       return false
     }
@@ -416,12 +416,13 @@ export function evaluateReadinessInput(
   // --------------------------------------------------------------------------
   const p3Checks: PillarCheckResult[] = []
 
-  const mdSupported = Boolean(
-    input.markdownNegotiation?.supported ||
-      /text\/markdown/i.test(input.markdownNegotiation?.contentType ?? '') ||
-      /<link[^>]+type=["']text\/markdown["']/i.test(html) ||
-      /\/api\/(?:md|homepage-markdown)\b/i.test(llms),
-  )
+  const mdSupported =
+    input.markdownNegotiation !== undefined
+      ? Boolean(input.markdownNegotiation.supported)
+      : Boolean(
+          /<link[^>]+type=["']text\/markdown["']/i.test(html) ||
+            /\/api\/(?:md|homepage-markdown)\b/i.test(llms),
+        )
   p3Checks.push({
     id: 'markdown-representation',
     label: 'Clean Markdown representation for Accept: text/markdown or /api/md',
@@ -952,11 +953,17 @@ export async function probeOriginReadiness(options: {
       contentType: negotiatedIsMarkdown
         ? mdNegotiatedRes.headers['content-type']
         : mdApiRes.headers['content-type'],
-      varyHeader:
-        mdNegotiatedRes.headers['vary'] ||
-        homeRes.headers['vary'] ||
-        mdApiRes.headers['vary'] ||
-        '',
+      varyHeader: negotiatedIsMarkdown
+        ? mdNegotiatedRes.headers['vary'] || homeRes.headers['vary'] || ''
+        : apiMdIsMarkdown
+          ? mdApiRes.headers['vary'] || homeRes.headers['vary'] || ''
+          : [
+              mdNegotiatedRes.headers['vary'],
+              homeRes.headers['vary'],
+              mdApiRes.headers['vary'],
+            ]
+              .filter(Boolean)
+              .join(', '),
       markdownSample: (negotiatedIsMarkdown ? mdNegotiatedRes.text : mdApiRes.text).slice(
         0,
         500,
