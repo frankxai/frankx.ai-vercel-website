@@ -4,30 +4,55 @@ import { startNextServer, stopManagedProcess } from './helpers/managed-next-proc
 
 // #1369: the homepage server HTML is the first thing every visitor downloads.
 // This byte budget is a ratchet on what production ships, not on a plain `next start` build.
-// Vercel adds three things to the same HTML: a skew-protection `dpl=dpl_...` query on every
-// /_next/image URL and a few static assets, a `data-dpl-id` attribute on <html>, and an
-// `immutable/` path segment on /_next/static assets. On 2026-12-14 www.frankx.ai served
-// 311,752 B for the build that `next start` renders as 299,001 B: +12,751 B, made of
-// 11,810 B of dpl queries (270 x 41 B on image URLs, 20 x 37 B on svgs), 47 B of data-dpl-id,
-// 660 B of immutable/ (66 asset URLs x 10 B) and ~234 B of longer asset hashes.
-// productionBytes() adds the first three to the local size, so the number compared with the
-// budget tracks the deployed page: it estimated 311,516 B for that build (-236 B, -0.08%).
-// Measured on grok-box after #1369 pass 2: 283,672 B local, 296,217 B production-equivalent
-// (pass 1: 299,001 / 311,516 B; main 934ad2e5: 323,040 B local). The budget sits ~3% above
+// Vercel changes the same HTML in four ways (www.frankx.ai, 2026-12-14, 311,752 B for the build
+// `next start` renders as 299,001 B, so +12,751 B):
+// - skew protection appends `&amp;dpl=dpl_<28>` (41 B) to every /_next/image URL of a public
+//   image: 270 today. /_next/image URLs of static imports (url=%2F_next%2Fstatic...) get no dpl
+//   but gain an encoded `immutable%2F` (12 B): 18 today.
+// - it appends `?dpl=dpl_<28>` (37 B) to public-folder assets in src/srcSet (unoptimized
+//   images and svgs): 20 today. Public hrefs (icons, feeds, page links) are not tagged.
+// - it adds `data-dpl-id="dpl_<28>"` (47 B) to <html>.
+// - /_next/static asset URLs gain an `immutable/` segment (10 B): 66 today.
+// productionBytes() adds those four to the local size: 311,734 B for that build, 18 B under the
+// deployed page (the rest is longer production asset hashes).
+// Measured on grok-box after #1369 pass 2: 283,672 B local, 296,435 B production-equivalent
+// (pass 1: 299,001 / 311,734 B; main 934ad2e5: 323,040 B local). The budget sits ~3% above
 // the production-equivalent size, so growth needs a deliberate budget change in review.
 // Lower it whenever a change makes the page lighter. Target from the issue: < 140 KB.
 export const HOMEPAGE_HTML_BUDGET_BYTES = 305_000
 
 const DPL_ID_BYTES = 28
-const DPL_IMAGE_QUERY_BYTES = '&amp;dpl=dpl_'.length + DPL_ID_BYTES // 41 B per /_next/image URL
+const IMAGE_DPL_BYTES = '&amp;dpl=dpl_'.length + DPL_ID_BYTES // 41 B per public /_next/image URL
+const STATIC_IMPORT_IMAGE_BYTES = 'immutable%2F'.length // 12 B per static-import /_next/image URL
+const PUBLIC_ASSET_DPL_BYTES = '?dpl=dpl_'.length + DPL_ID_BYTES // 37 B per public-folder src
 const DPL_DATA_ATTR_BYTES = ' data-dpl-id="dpl_"'.length + DPL_ID_BYTES // 47 B on <html>
 const IMMUTABLE_SEGMENT_BYTES = 'immutable/'.length // 10 B per /_next/static asset URL
+
+/** Public-folder files referenced from src/srcSet (not /_next, not protocol-relative). */
+export function publicAssetSources(html) {
+  let count = 0
+  for (const match of html.matchAll(/\s(?:src|srcSet|srcset)="([^"]*)"/g)) {
+    for (const candidate of match[1].split(',')) {
+      const url = candidate.trim().split(/\s+/)[0]
+      if (/^\/(?!\/|_next\/)[^?#\s]*\.[a-z0-9]+$/i.test(url)) count++
+    }
+  }
+  return count
+}
 
 /** Local `next start` HTML size plus what Vercel adds when it serves the same page. */
 export function productionBytes(html) {
   const imageUrls = html.match(/\/_next\/image\?url=/g)?.length ?? 0
+  const staticImportImages = html.match(/\/_next\/image\?url=%2F_next%2Fstatic%2F/g)?.length ?? 0
   const staticAssets = html.match(/\/_next\/static\/(?:chunks|media)\//g)?.length ?? 0
-  return Buffer.byteLength(html) + imageUrls * DPL_IMAGE_QUERY_BYTES + staticAssets * IMMUTABLE_SEGMENT_BYTES + DPL_DATA_ATTR_BYTES
+  return (
+    Buffer.byteLength(html) +
+    (imageUrls - staticImportImages) * IMAGE_DPL_BYTES +
+    staticImportImages * STATIC_IMPORT_IMAGE_BYTES +
+    publicAssetSources(html) * PUBLIC_ASSET_DPL_BYTES +
+    staticAssets * IMMUTABLE_SEGMENT_BYTES +
+    DPL_DATA_ATTR_BYTES
+  )
 }
 
 const port = Number(process.env.HTML_BUDGET_PORT || 4360)
