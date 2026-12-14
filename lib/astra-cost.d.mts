@@ -6,3 +6,10 @@ export function quote(input: {
   output: number
   fast?: boolean
 }): number
+
+export type Attempt = { request: Parameters<typeof quote>[0]; usable: boolean }
+export function summarize(attempts: readonly Attempt[]): {
+  accepted: number
+  usd: number
+  perAccepted: number | null
+}

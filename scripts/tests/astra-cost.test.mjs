@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { quote } from '../../lib/astra-cost.mjs'
+import { quote, summarize } from '../../lib/astra-cost.mjs'
 
 const examples = [[{"fresh":272000,"output":10000},2.576],
   [{"fresh":272001,"output":10000},4.952016],
@@ -33,4 +33,24 @@ test('short retention pays on the first complete reuse, long on the second', () 
   assert.ok(short + hit < 2 * fresh)
   assert.ok(long + hit > 2 * fresh)
   assert.ok(long + 2 * hit < 3 * fresh)
+})
+
+const retry = [
+  { request: { fresh: 54000, read: 216000, output: 10000 }, usable: false },
+  { request: { fresh: 54600, read: 218400, output: 10000 }, usable: true },
+]
+test('keep the entire cost when no result is usable', () => {
+  assert.deepEqual(summarize([]), { accepted: 0, usd: 0, perAccepted: null })
+  assert.deepEqual(summarize(retry.slice(0, 1)), { accepted: 0, usd: 0.9184, perAccepted: null })
+})
+test('charge a rejected request and its long-context retry to the accepted result', () => {
+  assert.deepEqual(summarize(retry), { accepted: 1, usd: 2.56672, perAccepted: 2.56672 })
+})
+test('divide by accepted results and preserve fractional costs', () => {
+  const extra = { request: { fresh: 0, read: 1, output: 0, fast: true }, usable: true }
+  assert.deepEqual(summarize([...retry, extra]), { accepted: 2, usd: 2.5667208, perAccepted: 1.2833604 })
+})
+test('reject ungraded or malformed entries', () => {
+  assert.throws(() => summarize([{ request: retry[0].request }]), TypeError)
+  assert.throws(() => summarize([{ request: { fresh: -1, output: 0 }, usable: false }]), TypeError)
 })

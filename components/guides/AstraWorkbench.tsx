@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { quote } from '@/lib/astra-cost.mjs'
+import { quote, summarize, type Attempt } from '@/lib/astra-cost.mjs'
 import styles from './astra.module.css'
 
 const buckets = [
@@ -11,17 +11,29 @@ const buckets = [
 
 const initial = { fresh: '272000', read: '0', write30: '0', write12: '0', output: '10000' }
 
+const example: Attempt[] = [
+  { request: { fresh: 54000, read: 216000, output: 10000 }, usable: false },
+  { request: { fresh: 54600, read: 218400, output: 10000 }, usable: true },
+]
+
+function dollars(value: number) {
+  return '$' + value.toFixed(7).replace(/(\.\d{2,}?)0+$/, '$1')
+}
+
 function Estimate() {
   const [values, setValues] = useState(initial)
   const [fast, setFast] = useState(false)
   const input = Number(values.fresh) + Number(values.read) + Number(values.write30) + Number(values.write12)
+  const [attempts, setAttempts] = useState<Attempt[]>([])
+  const totals = summarize(attempts)
+  const request = {
+    fresh: Number(values.fresh), read: Number(values.read), write30: Number(values.write30),
+    write12: Number(values.write12), output: Number(values.output), fast,
+  }
   let amount: number | undefined
   if (Object.values(values).every(value => /^\d+$/.test(value))) {
     try {
-      amount = quote({
-        fresh: Number(values.fresh), read: Number(values.read), write30: Number(values.write30),
-        write12: Number(values.write12), output: Number(values.output), fast,
-      })
+      amount = quote(request)
     } catch (error) {
       if (!(error instanceof RangeError || error instanceof TypeError)) throw error
     }
@@ -44,7 +56,7 @@ function Estimate() {
       </label>
       <output aria-live="polite">
         {amount === undefined ? 'Use whole numbers. Maximum input is 922,000 and maximum output is 128,000.' :
-          <><strong>${amount.toFixed(7).replace(/(\.\d{2,}?)0+$/, '$1')}</strong> USD, {input.toLocaleString('en-US')} input tokens, {input > 272000 ? 'long' : 'short'} context</>}
+          <><strong>{dollars(amount)}</strong> USD, {input.toLocaleString('en-US')} input tokens, {input > 272000 ? 'long' : 'short'} context</>}
       </output>
       <div className={styles.actions}>
         {[272000, 272001].map(n => <button key={n} type="button" onClick={() => {
@@ -53,6 +65,33 @@ function Estimate() {
         }}>Try {n.toLocaleString('en-US')}</button>)}
       </div>
       <small>Each example resets the other fields. Excludes media, tools and discounts.</small>
+      <h3>What did a usable result cost?</h3>
+      <p>Record each request once. Count a result as accepted only when it passes your checks.
+        This list clears when you reload. It includes text charges only.</p>
+      <div className={styles.actions}>
+        {[false, true].map(usable => (
+          <button type="button" key={String(usable)} disabled={amount === undefined}
+            onClick={() => setAttempts(previous => [...previous, { request, usable }])}>
+            {usable ? 'Add accepted' : 'Add rejected'}
+          </button>
+        ))}
+        {attempts.length === 0
+          ? <button type="button" onClick={() => setAttempts(example)}>Load the two attempts above</button>
+          : <button type="button" onClick={() => setAttempts(previous => previous.slice(0, -1))}>Undo last</button>}
+      </div>
+      {attempts.length > 0 && <ol>{attempts.map((entry, index) => (
+        <li key={index}>{entry.usable ? 'Accepted' : 'Rejected'} · {dollars(quote(entry.request))}</li>
+      ))}</ol>}
+      <p role="status">{attempts.length} recorded, {totals.accepted} accepted.
+        {' '}Total {dollars(totals.usd)}. {totals.perAccepted === null
+          ? 'Cost per accepted result is undefined.'
+          : dollars(totals.perAccepted) + ' per accepted result.'}</p>
+      {attempts.length > 0 && <div className={styles.actions}>
+        <a download="astra-attempts.json" href={'data:application/json;charset=utf-8,' + encodeURIComponent(
+          JSON.stringify({ rateDate: '2026-12-14', basis: 'Estimated text charges in USD', attempts, totals }, null, 2)
+        )}>Save these estimates (.json)</a>
+        <button type="button" onClick={() => setAttempts([])}>Clear list</button>
+      </div>}
     </fieldset>
   )
 }
