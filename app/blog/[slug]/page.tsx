@@ -321,7 +321,7 @@ export default async function BlogPostPage({
 
               {/* MDX Body */}
               <div className="article-prose">
-                <MDXContent source={post.content} />
+                <MDXContent source={post.content} articleTitle={post.title} />
               </div>
 
               {/* Transparent AI studio team provenance */}
