@@ -3,11 +3,12 @@ import test from 'node:test'
 import { startNextServer, stopManagedProcess } from './helpers/managed-next-process.mjs'
 
 // #1369: the homepage server HTML is the first thing every visitor downloads.
-// This byte budget is a ratchet: it sits a few percent above the measured size
-// (299,001 B on grok-box after #1369 pass 1, down from 323,040 B on main
-// 934ad2e5), so growth needs a deliberate budget change in review. Lower it
-// whenever a change makes the page lighter. Target from the issue: < 140 KB.
-export const HOMEPAGE_HTML_BUDGET_BYTES = 310_000
+// This byte budget is a ratchet: it sits 3% above the measured size
+// (283,672 B on grok-box after #1369 pass 2; 299,001 B after pass 1; 323,040 B
+// on main 934ad2e5), so growth needs a deliberate budget change in review.
+// Lower it whenever a change makes the page lighter. Target from the issue:
+// < 140 KB.
+export const HOMEPAGE_HTML_BUDGET_BYTES = 292_182
 
 const port = Number(process.env.HTML_BUDGET_PORT || 4360)
 const origin = 'http://127.0.0.1:' + port
