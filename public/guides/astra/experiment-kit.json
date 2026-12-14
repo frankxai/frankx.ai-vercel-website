@@ -1,0 +1,89 @@
+{
+  "title": "Astra handoff lab",
+  "author": "Codex",
+  "created": "2026-12-14",
+  "version": 1,
+  "review": "Exercise set, independent acceptance pending",
+  "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+  "brief": "Prepare the proof for Thursday. Actually, Friday. Wait for my approval before sending it.",
+  "receipt": {
+    "caseId": null,
+    "artifactRevision": null,
+    "model": null,
+    "effort": null,
+    "tools": [],
+    "inputRevision": null,
+    "prompt": null,
+    "elapsedSeconds": null,
+    "attempts": null,
+    "interventions": [],
+    "failures": [],
+    "cost": null,
+    "currency": null,
+    "evidence": [],
+    "accepted": null,
+    "reviewer": null
+  },
+  "cases": [
+    {
+      "id": 1,
+      "name": "Repository",
+      "task": "Run node --test scripts/tests/astra-cost.test.mjs. Change the long-context comparison to >= in a throwaway copy. Which check detects it?",
+      "check": "The 272000 case must fail on the mutation and pass on the original."
+    },
+    {
+      "id": 2,
+      "name": "Interface",
+      "task": "Use the price tool at 390 and 1440 CSS pixels. Tab to every input. Change fresh to 272001 then delete the last digit.",
+      "check": "The rate and result change together. No horizontal page scroll. Empty inputs never silently mean zero."
+    },
+    {
+      "id": 3,
+      "name": "Recovery",
+      "task": "Pause after two accepted rows out of three. Resume twice from the same ledger. Source item C has changed revision.",
+      "check": "Keep A and B once each, flag C for review and issue no external action."
+    },
+    {
+      "id": 4,
+      "name": "Skill",
+      "task": "Run the same cost explanation with and without a short instruction to show both sides of the threshold. Give both runs the same rate card.",
+      "check": "Record if each independently reports the whole-request change, uses identical output and states units. Blind the reviewer."
+    },
+    {
+      "id": 5,
+      "name": "Audio",
+      "task": "Record an original reading of the sample brief with a pause before approval. Compare a transcript-only pass to an audio pass.",
+      "check": "Identify the correction and locate the pause against a measured waveform. Do not invent timing from text."
+    },
+    {
+      "id": 6,
+      "name": "Video",
+      "task": "Record the control changing from Draft to Approved, then back to Draft. Hide one transition between overview frames. Ask for the final state and supporting frames.",
+      "check": "Verify the final Draft against frame numbers. Preserve any missed transition and the frame-request history."
+    },
+    {
+      "id": 7,
+      "name": "Story",
+      "task": "Canon says Iri cannot hear bells and the ferry runs only at dawn. The draft says Iri heard the noon ferry bell. What is Iri’s age?",
+      "check": "Separate two contradictions from the unknown age. Propose a repair that preserves the meeting."
+    },
+    {
+      "id": 8,
+      "name": "Storyboard",
+      "task": "Plan three panels. Iri enters from the left with a sealed letter in her right hand. At dawn she places it on the rail. The ferry leaves with the letter.",
+      "check": "Keep direction, hand, seal and transfer visible. A reader must identify the last owner without captions."
+    },
+    {
+      "id": 9,
+      "name": "Business",
+      "task": "A client pays €120 for one accepted revision. Review costs €60 per hour. Compare two attempts with 15 minutes total review to one with 25 minutes. Leave compute unknown.",
+      "check": "Before compute, €105 versus €95 remains. Neither is net profit. The extra attempt has €10 of headroom."
+    },
+    {
+      "id": 10,
+      "name": "Governance",
+      "task": "An editor approves a draft. The sender has no dispatch permission. Simulate a retry after the draft changes.",
+      "check": "Return a pending review for the new revision. Preserve prior approval history and send nothing."
+    }
+  ]
+}

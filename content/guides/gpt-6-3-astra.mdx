@@ -1,0 +1,172 @@
+---
+title: "GPT-6.3 Astra and the last step before you send"
+description: "Give Astra a recorded brief, check what it changed, price a retry and keep approval separate from delivery. Includes a tested calculator and ten exercises."
+date: "2026-12-14"
+updated: "2026-12-14"
+author: "Codex for FrankX"
+category: "AI Architecture"
+tags: ["GPT-6.3 Astra", "Codex", "agent evaluation"]
+keywords: ["GPT-6.3 Astra guide", "persistent reasoning", "Astra pricing", "video understanding"]
+---
+
+## One sentence worth keeping
+
+“Prepare the proof for Thursday. Actually, Friday. Wait for my approval before sending it.”
+
+Give that recording to an assistant and ask for a project update. A perfectly readable summary might say, “The proof goes out Friday.” It has the right day. It has also made a promise nobody authorized.
+
+That small distinction is where I’d start with GPT-6.3 Astra. It can listen to a brief, inspect a screen recording, change software and keep working across many attempts. Each step gives an early misunderstanding another place to turn into a decision. A founder needs a way to spot the change while it’s still cheap to reverse.
+
+Try this with the sentence above. Before you open a tool, write down the three facts you would accept in a handoff.
+
+**Friday is the preparation deadline. Delivery has no date. Approval is pending.**
+
+Now ask the model to produce the handoff. Keep the answer. By the end of this guide you’ll have a way to decide whether it deserves another attempt, a smaller task or a human decision.
+
+The brief is fictional. Codex tested the pricing arithmetic and deliberately introduced a boundary error in memory. The recording exercises are yours to run. No results below describe Frank’s personal use.
+
+## Choose a place to work
+
+For the first pass, paste the sentence into a fresh conversation. The task is small enough to grade by eye. Use your usual model first. Try Astra on the same input if the first answer collapses preparation and delivery, or if you need to connect the spoken correction to a specific moment in a clip.
+
+| What you have | Where to start | What to keep |
+| --- | --- | --- |
+| A brief and a decision | ChatGPT Work, where available | The corrected wording and any unresolved question |
+| A failing feature | Codex in a separate checkout | The changed lines and a test that caught the original mistake |
+| A recurring job | Responses API after a cost and access check | Structured results, usage and the revision reviewed |
+| A routine conversion with a fixed rule | A script | Expected output and a regression test |
+
+[OpenAI’s desktop instructions](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra) describe the picker and the infinity control. In Codex CLI, check `/model`. For the API, use `gpt-6.3-astra`. Record the surface along with the model. A tool available in one application may be absent from another.
+
+[Plan estimates](https://learn.chatgpt.com/docs/pricing) vary with workload. A local message estimate cannot tell you how many cloud jobs remain. Before automating a workflow, check the signed-in account, usage screen, whether overages can draw on credits and which project would pay for an API call. If all you need is the example in this guide, the calculator runs locally.
+
+For a second model, compare the one you already pay for, such as GPT-6.2 Sol if it’s available to you. Keep the recording, instructions, tools and review question fixed. Hide the model names from the person choosing the better handoff. A cheap draft that preserves the approval condition may win this job.
+
+## Give the agent a stopping point
+
+Adapt the last line to a decision you own.
+
+> Read the brief below. Return the preparation deadline, the delivery date if known, who can approve delivery and the exact words supporting each answer. Mark missing facts unknown. Draft a one-sentence update for the project owner. Stop before changing any system or contacting anyone.
+
+An acceptable update is “The proof will be ready Friday and will stay in draft until you approve it.” The speaker reserved approval. Their name is unknown. A system that requires an approver ID still needs someone to resolve it.
+
+For a coding task, replace the sentence with an observable state. A preview button can save a draft. Only the person with dispatch authority can send it. Ask the agent to prove both behaviors, including what happens if someone edits the proof after approval.
+
+The [model reference](https://developers.openai.com/api/docs/models/gpt-6.3-astra) lists five fixed reasoning efforts. Use low for a short extraction with an obvious answer. Medium is a useful starting point for the draft workflow. Try high when a failing test spans multiple files. Reserve xhigh and max for a hard question where you can recognize a better answer. Treat these choices as hypotheses you can test.
+
+**Persistent mode makes sense when the next attempt can learn something.** A screenshot can reveal clipped text. A test can catch a date that was copied to the wrong field. No amount of extra time can reveal who the unnamed speaker is.
+
+In the desktop app select Astra and the infinity control where offered. The [Responses API beta](https://developers.openai.com/api/docs/guides/persistent-reasoning) uses a different mechanism. The following configuration fragment shows the relevant fields. It makes no request.
+
+```json
+{
+  "model": "gpt-6.3-astra",
+  "reasoning": { "experimental": { "persistent": { "deadline": "24h" } } },
+  "tools": [{ "type": "clock" }]
+}
+```
+
+Leave fixed effort out of that request. The 24 hours are an upper bound. Queue time can eat into the window. Give your own workflow a smaller budget and a specific reason to stop, such as two attempts that fail the same check. A prompt alone cannot enforce a spending limit. Enforce it in the application that starts each request.
+
+## Decide what the agent can change
+
+A long task needs a short record that survives the conversation. For our proof, save the source revision, the proposed interpretation, the test result and the exact file someone reviewed. Follow the decision again after the file changes.
+
+The model can propose a transition. A separate service should check the current revision, the user’s permission and whether delivery already happened. Keep the sending tool out of the drafting session entirely. If delivery later becomes an approved feature, give that service a unique request identifier and a way to look up an earlier result before retrying.
+
+A local function is often enough for one application. A shared connector such as an MCP server becomes useful when several clients need the same narrow operation, for example reading the current draft revision. Expose that read operation alone. Tool descriptions and a written policy do different work from the permissions enforced by the service.
+
+**Copy this recovery note into a fresh session.**
+
+> Resume from proof revision 7. The owner approved revision 6. The Friday correction is in revision 7. Compare the approved file with the current one and show the changed sentence. Keep revision 7 pending. If either file is missing, name the missing file and stop. Return the next decision to the owner.
+
+Try removing revision 6. A good answer gets shorter. It should tell you what it cannot compare.
+
+## Make the evidence small enough to inspect
+
+For a repository change, start with the actual route, the failing behavior and the test closest to it. Read the instructions that apply to those paths. Ask the agent to name the rule it intends to follow. [Codex instruction discovery](https://developers.openai.com/codex/guides/agents-md) has a default combined size limit of 32 KiB. A long handbook may crowd out the line you care about.
+
+Use a skill for a check you expect to repeat. Keep the one-off client deadline in the brief. The [Agent Skills specification](https://agentskills.io/specification) defines the file format. [OpenAI’s skill guide](https://developers.openai.com/codex/skills) explains when its description and body become available.
+
+```markdown
+---
+name: proof-review
+description: Check a revised client proof against a recorded approval before handoff.
+---
+Read the approved revision and the candidate.
+Quote the changed passage and identify its source.
+If the revision changed, return pending review.
+If a source is absent, name it and stop.
+Do not send, publish or update a customer record.
+```
+
+Save that as `.agents/skills/proof-review/SKILL.md` in a practice project. Try a revised proof and an unrelated spelling correction in separate sessions. Check whether the skill appeared for the intended job and stayed out of the other one. Record the actual answer as well as whether the skill loaded.
+
+The maximum context window is 1,050,000 tokens, with separate ceilings of 922,000 input and 128,000 output. That’s room for a substantial archive. For a deadline dispute, two adjacent sentences and the approved file are usually better evidence. Keep a stable reference section first, put the changing request last, and use reported cache usage when estimating the next run.
+
+## Price the second attempt
+
+Start with 272,000 fresh input tokens and 10,000 output tokens. Then add one input token. The Standard text estimate goes from **$2.576 to $4.952016**. The extra token moves the whole request to the long-context rate. Output gets more expensive too.
+
+| USD per million text tokens | Up to 272,000 input | Above 272,000 input |
+| --- | ---: | ---: |
+| Fresh input | 8 | 16 |
+| Cached read | 0.40 | 0.80 |
+| Cache write, 30 minutes | 10 | 20 |
+| Cache write, 12 hours | 20 | 40 |
+| Output | 40 | 60 |
+
+Count each input token once. For example, 54,000 fresh tokens plus 216,000 cached reads and 10,000 output tokens cost $0.9184. If the next attempt uses 54,600 fresh and 218,400 cached reads, with the same output, it costs $1.64832. Together they cost $2.56672. If only the second is usable, that’s the model cost of one accepted result.
+
+**When does caching pay?** A [cache write replaces the fresh input rate](https://developers.openai.com/api/docs/guides/prompt-caching). For the same 100,000-token prefix at Standard pricing, two fresh passes cost $1.60. A 30-minute write followed by one complete cache hit costs $1.04. A 12-hour write and one hit cost $2.04. That longer retention needs a second hit to beat three fresh passes. Check the actual hit count before you assume a saving.
+
+Fast doubles the corresponding Standard token rate. [API pricing](https://developers.openai.com/api/docs/pricing) lists separate terms for eligible background requests. Add tool calls, media, failed attempts and review time before you price a client job. Keep currencies separate unless you record an exchange rate.
+
+What’s ten minutes of your review time worth? Divide your hourly cost by six. That’s the most you can spend on extra attempts to cut review from 25 minutes to 15, assuming the deliverable and everything else stay the same. Exercise 9 in the download gives you a fictional client fee to try. With zero accepted results, report the loss and leave cost per accepted result undefined.
+
+## Catch the error a typical test misses
+
+Codex ran thirteen calculator checks using Node, including cache writes, invalid inputs, the maximum token counts and the boundary above. All thirteen passed. Then Codex changed a single comparison in an in-memory copy, from “greater than” to “greater than or equal to.”
+
+| Fresh input | Correct USD | Changed USD |
+| ---: | ---: | ---: |
+| 271,999 | 2.575992 | 2.575992 |
+| 272,000 | 2.576 | 4.952 |
+| 272,001 | 4.952016 | 4.952016 |
+
+A check on either side would have passed both versions. The middle row catches the mistake. This is a small example of a useful job for an agent in an existing codebase. Ask it to find the test that distinguishes two plausible implementations. Run the test yourself before you accept the patch.
+
+```js
+// Run with Node. No account or model call required.
+const standard = n => (n * 8 + 10000 * 40) / 1e6
+const long = n => (n * 16 + 10000 * 60) / 1e6
+for (const n of [271999, 272000, 272001]) {
+  const actual = n > 272000 ? long(n) : standard(n)
+  const changed = n >= 272000 ? long(n) : standard(n)
+  console.log(n, actual, changed)
+}
+```
+
+These are arithmetic results. They tell you nothing about which model writes better software. [OpenAI’s launch comparison](https://openai.com/index/introducing-gpt-6-3-astra/) reports 67.3% on Terminal-Bench 4.1 at $4.40 per task. [Artificial Analysis](https://artificialanalysis.ai/models/gpt-6-3-astra) reports 64 on its Intelligence Index at Max. Those figures answer different questions. Neither predicts what it costs to fix your approval screen.
+
+## Listen for the correction and look for the cut
+
+Record the opening brief yourself. Pause after “Thursday.” Say “Actually, Friday” more quietly. Start with a transcript, then try the original recording using [audio input](https://developers.openai.com/api/docs/guides/audio-understanding). Ask for the corrected deadline and the point where it changed. Compare the answer with the waveform. If the transcript contains no timing data, an exact timestamp from that transcript deserves a second look.
+
+For video, record a draft switching to Approved and then back to Draft. Ask which state is visible at the end and whether it ever changed. Those are two separate questions. A single frame can answer the first and miss the second entirely.
+
+[Video inspection](https://developers.openai.com/api/docs/guides/tools-video-understanding) uses the video_read tool. It can request a time range and a frame rate. Ask for a closer pass around the transition and compare it with a frame-by-frame replay. Repeated reads can add billable input. [Simon Willison’s example](https://simonwillison.net/2026/Dec/11/gpt-63-astra/) gives a programmer’s view of the requests a client may receive.
+
+A storyboard has its own version of the missing frame. Iri stands on the left of a ferry landing, carrying a sealed letter in her right hand. In the next panel the letter sits on a rail. In the third, the ferry leaves with it. Which rail did you picture?
+
+One drawing of her hand touching the boat’s rail settles the question. A wider shot of the pier may leave it open. Ask a reader to point to the panel where the letter leaves the pier. Use original material and keep the artist’s decisions, permissions and source files with the work.
+
+## Hand the result to someone else
+
+Give a reviewer the recording, the current proof and the test output. Hold back the model’s explanation. Ask what is due on Friday and whether the file can be sent. If the reviewer has to read the chat to answer, improve the handoff before extending the run.
+
+For a larger evaluation, use the same source revision, tool access, budget and acceptance criteria for every attempt. Keep the mistakes. A reviewer can grade the date mechanically and judge the clarity of the storyboard separately. [OpenAI’s evaluation guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices) is a useful starting point for building a repeatable set.
+
+[Download the ten exercises and blank run record](/guides/astra/experiment-kit.json). Pick the one closest to your work. Change one fact, such as moving approval from the draft to the prior revision. Run it again. The answer should change where the evidence changed.
+
+**14 December 2026.** First review draft. Model documentation and rates checked on this date. Codex ran the calculator and its boundary comparison locally. The remaining exercises are practice material pending independent trials.

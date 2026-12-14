@@ -11,6 +11,7 @@ import AudienceDecisionMatrix from '@/components/guides/AudienceDecisionMatrix'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import AgenticObsidianHero from '@/components/guides/AgenticObsidianHero'
 import CommunityPlatformGuidePage from '@/components/guides/community-platform/CommunityPlatformGuidePage'
+import AstraWorkbench from '@/components/guides/AstraWorkbench'
 import { getCommunityPlatforms } from '@/lib/community-platforms'
 
 // Static generation - content is read at build time
@@ -60,6 +61,25 @@ export async function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
 }
 
+function AstraGuide({ source }: { source: string }) {
+  const links = [
+    ['brief', 'Brief'], ['access', 'Access'], ['effort', 'Effort'],
+    ['approval', 'Approval'], ['skills', 'Skills'], ['cost', 'Cost'],
+    ['test', 'Test'], ['media', 'Media'], ['handoff', 'Handoff'],
+  ]
+  const sections = source.trim().split(/^## /m).slice(1)
+  if (sections.length !== links.length) throw new Error('Refresh Astra chapter navigation')
+  const chapters = sections.map((section, index) => {
+    const [id, label] = links[index]
+    const [title, ...lines] = section.split('\n')
+    const body = lines.join('\n')
+    const copy = body.match(/^> (.+)$/m)?.[1] ??
+      body.match(/^```(?:markdown|js)\r?\n([\s\S]*?)\r?\n```/m)?.[1]
+    return { id, label, title: title.trim(), copy, content: <MDXContent source={body} /> }
+  })
+  return <AstraWorkbench chapters={chapters} />
+}
+
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const guide = getGuide(slug)
@@ -73,7 +93,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     dateModified: guide.updated || guide.date,
     mainEntityOfPage: canonicalUrl,
     url: canonicalUrl,
-    author: { '@type': 'Person', name: guide.author },
+    author: guide.slug === 'gpt-6-3-astra'
+      ? { '@type': 'Organization', name: 'FrankX' }
+      : { '@type': 'Person', name: guide.author },
     publisher: { '@type': 'Organization', name: 'FrankX', url: SITE_URL },
     ...(schemaImage ? { image: schemaImage } : {}),
   }
@@ -95,7 +117,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               ]}
             />
             <h1 className="text-4xl md:text-5xl font-bold text-white mt-6 mb-4">{guide.title}</h1>
-            <div className="text-sm text-slate-400 mb-8 flex items-center gap-3">
+            <div className="text-sm text-slate-400 mb-8 flex flex-wrap items-center gap-3">
               <span>{guide.readingTime}</span>
               <span className="text-slate-600">•</span>
               <span>{new Date(guide.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
@@ -113,9 +135,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 className="mb-10"
               />
             ) : null}
-            <div className="space-y-6 text-base leading-relaxed text-white/75">
-              <MDXContent source={guide.content} />
-            </div>
+            {guide.slug === 'gpt-6-3-astra' ? (
+              <AstraGuide source={guide.content} />
+            ) : (
+              <div className="space-y-6 text-base leading-relaxed text-white/75">
+                <MDXContent source={guide.content} />
+              </div>
+            )}
             {guide.decisions && guide.decisions.length > 0 ? (
               <AudienceDecisionMatrix decisions={guide.decisions} />
             ) : null}

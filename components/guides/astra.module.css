@@ -1,0 +1,69 @@
+.reader {
+  --ink: #e4e6e5;
+  --accent: #82eac0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: clamp(1.0625rem, 1rem + .24vw, 1.1875rem);
+  line-height: 1.75;
+}
+.reader nav {
+  position: sticky;
+  top: 5rem;
+  z-index: 5;
+  display: flex;
+  gap: 1.25rem;
+  scroll-padding-inline: .5rem;
+  overflow-x: auto;
+  background: #0a0a0b;
+  border-block: 1px solid #373b3a;
+  font-size: .925rem;
+}
+.reader nav a { padding: .8rem 0; color: var(--ink); text-decoration: none; }
+.reader section { max-width: 68ch; margin: 0 auto; }
+.reader h2 {
+  scroll-margin-top: 10rem;
+  font-family: var(--font-poppins, system-ui), sans-serif;
+  font-size: clamp(1.9rem, 1.45rem + 1.75vw, 3rem);
+  font-weight: 600;
+  line-height: 1.14;
+  text-wrap: balance;
+  margin: 2em 0 .75em;
+}
+.reader h2:target { color: var(--accent); }
+.reader p { margin-block: 1em; }
+.reader :is(button,input,a):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.reader button, .reader input { min-height: 44px; font-size: 1rem; }
+.reader button { padding: .5rem 1rem; color: #0a2017; background: var(--accent); border-radius: .4rem; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0; }
+.estimate, .diagram { border-block: 1px solid #48544f; margin: 2rem 0; padding: 1.25rem 0; min-width: 0; }
+.estimate legend, .diagram figcaption { font-size: 1.25rem; font-weight: 600; padding-right: .8rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .75rem; }
+.fields label, .fast, .estimate small { font-size: .925rem; }
+.fields input { width: 100%; display: block; color: white; font-variant-numeric: tabular-nums; background: #181c1b; border: 1px solid #707973; padding: .45rem .7rem; border-radius: .35rem; }
+.fast { display: flex; gap: .65rem; align-items: center; margin: .75rem 0; }
+.fast input { width: 1.25rem; accent-color: var(--accent); }
+.estimate output { display: block; font-size: 1rem; }
+.estimate output strong { display: block; font-size: clamp(1.8rem,5vw,3rem); color: var(--accent); font-variant-numeric: tabular-nums; }
+.diagram ol { list-style: decimal inside; padding: 0; }
+.diagram li { padding: .6rem 0; border-top: 1px solid #373b3a; }
+.diagram li:last-child, .reader aside a { color: var(--accent); }
+.reader aside a { text-decoration: underline; }
+@media (min-width: 48rem) {
+  .diagram ol { display: flex; gap: .875rem; list-style: none; }
+  .diagram li { flex: 1; }
+  .diagram li + li::before { content: '→ '; color: var(--accent); }
+}
+@media print {
+  .reader nav, .actions { display: none; }
+}
+.actions button[aria-pressed=false] { background: transparent; color: var(--ink); border: 1px solid #798781; }
+.diagram summary { padding: .65rem 0; cursor: pointer; color: var(--accent); }
+.diagram details { border-top: 1px solid #373b3a; margin-top: 1rem; }
+.diagram summary:focus-visible { outline: 2px solid var(--accent); }
+.reader button, .reader a, .reader summary { touch-action: manipulation; }
+.reader pre { max-width: 100%; }
+@media (max-width: 34rem) {
+  .reader nav { gap: 1rem; }
+  .reader h2 { margin-top: 1.4em; }
+  .reader .actions button { flex-grow: 1; }
+}
