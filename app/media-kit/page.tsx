@@ -1,3 +1,4 @@
+import Sponsorship from './Sponsorship'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -159,7 +160,7 @@ export default function MediaKitPage() {
               Independent project. AI Architect & Creator. FrankX is not affiliated with,
               endorsed by, or sponsored by Oracle.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="mailto:frank@frankx.ai?subject=Media%20or%20speaking%20request"
                 className="group inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600"
@@ -167,6 +168,7 @@ export default function MediaKitPage() {
                 Book or interview Frank
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
+              <a href="#sponsorship" className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/30 px-5 text-white">Sponsor a lesson</a>
               <Link
                 href="/bio"
                 className="inline-flex h-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.08] px-7 py-4 text-sm font-semibold text-white/80 backdrop-blur transition hover:bg-white/10"
@@ -204,6 +206,8 @@ export default function MediaKitPage() {
           </div>
         </div>
       </section>
+
+      <Sponsorship />
 
       <section className="border-t border-white/10 py-16">
         <div className="mx-auto grid max-w-6xl gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4">

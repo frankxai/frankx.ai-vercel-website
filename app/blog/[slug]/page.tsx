@@ -1,3 +1,4 @@
+import SeriesNote from './SeriesNote'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -214,6 +215,7 @@ export default async function BlogPostPage({
               </span>
             </div>
 
+            <SeriesNote slug={post.slug} />
             {/* Title */}
             <h1 className="max-w-4xl text-balance font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] text-white tracking-[-0.03em]">
               {post.title}
