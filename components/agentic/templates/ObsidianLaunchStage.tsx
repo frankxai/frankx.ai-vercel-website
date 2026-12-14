@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import {
   createAgent,
   createSelectionState,
+  createTransition,
   type AgentActReceipt,
   type AgentInstance,
   type AgentSnapshot,
@@ -93,12 +94,21 @@ const TIER_IDS: readonly LaunchTier[] = [
   'architecture-review',
 ]
 
-export function createObsidianLaunchAgent() {
+export interface CreateObsidianLaunchAgentOptions {
+  initialUpdatedAt?: string
+  clock?: () => string
+}
+
+export function createObsidianLaunchAgent(
+  options?: CreateObsidianLaunchAgentOptions,
+) {
   return createAgent({
     id: 'obsidian-launch-stage',
     version: '1.0.0',
     description:
       'Obsidian black-glass launch surface with selective brushed-metal headline and waitlist demand capture.',
+    initialUpdatedAt: options?.initialUpdatedAt ?? '2026-12-14T00:00:00.000Z',
+    ...(options?.clock ? { clock: options.clock } : {}),
     initialState: {
       selectedRole: 'founder' as LaunchRole,
       selectedTier: 'team-edition' as LaunchTier,
@@ -128,13 +138,14 @@ export function createObsidianLaunchAgent() {
             role: { type: 'string', enum: ROLE_IDS },
           },
         },
-        run: (state, args) => ({
-          state: {
-            ...state,
-            selectedRole: args.role as LaunchRole,
-          },
-          result: { selectedRole: args.role },
-        }),
+        run: (state, args) =>
+          createTransition(
+            {
+              ...state,
+              selectedRole: args.role as LaunchRole,
+            },
+            { result: { selectedRole: args.role } },
+          ),
       },
       selectTier: {
         description: 'Highlight one release tier in the spotlight offer panel.',
@@ -146,13 +157,14 @@ export function createObsidianLaunchAgent() {
             tier: { type: 'string', enum: TIER_IDS },
           },
         },
-        run: (state, args) => ({
-          state: {
-            ...state,
-            selectedTier: args.tier as LaunchTier,
-          },
-          result: { selectedTier: args.tier },
-        }),
+        run: (state, args) =>
+          createTransition(
+            {
+              ...state,
+              selectedTier: args.tier as LaunchTier,
+            },
+            { result: { selectedTier: args.tier } },
+          ),
       },
       prepareWaitlistIntent: {
         description:
@@ -167,16 +179,18 @@ export function createObsidianLaunchAgent() {
         run: (state, args) => {
           const armed =
             typeof args.armed === 'boolean' ? args.armed : !state.waitlistPreviewArmed
-          return {
-            state: {
+          return createTransition(
+            {
               ...state,
               waitlistPreviewArmed: armed,
             },
-            result: {
-              waitlistHref: `/waitlist?intent=agentic-web-os&source=${state.selectedRole}`,
-              armed,
+            {
+              result: {
+                waitlistHref: `/waitlist?intent=agentic-web-os&source=${state.selectedRole}`,
+                armed,
+              },
             },
-          }
+          )
         },
       },
     },

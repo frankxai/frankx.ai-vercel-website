@@ -8,10 +8,12 @@ import { fileURLToPath } from 'node:url'
 register('./support/app-module-hooks.mjs', import.meta.url)
 
 const {
+  AGENT_TRANSITION_SYMBOL,
   createAgent,
   createPopupState,
   createRovingFocusState,
   createSelectionState,
+  createTransition,
 } = await import('../../lib/agent-bridge/ui-sdk-core.ts')
 const {
   registerWebMcpSurface,
@@ -20,10 +22,15 @@ const {
 } = await import('../../lib/agent-bridge/webmcp.ts')
 const {
   evaluateReadinessInput,
+  evaluateRobotsForAiSearch,
+  parseReferrerPolicy,
   probeOriginReadiness,
 } = await import('../../lib/agent-bridge/readiness-scorer.ts')
 const { GET: getWellKnownMcp, HEAD: headWellKnownMcp } = await import(
   '../../app/.well-known/mcp.json/route.ts'
+)
+const { GET: getHomepageMarkdown, HEAD: headHomepageMarkdown } = await import(
+  '../../app/api/homepage-markdown/route.ts'
 )
 const { getAllGuides, getGuide } = await import('../../lib/guides.ts')
 
@@ -67,13 +74,14 @@ test('createAgent deep-clones and recursively freezes state, snapshot(), query()
             item: { type: 'string', minLength: 1 },
           },
         },
-        run: (state, args) => ({
-          state: {
-            ...state,
-            items: [...state.items, String(args.item)],
-          },
-          result: { added: args.item, nestedList: [args.item] },
-        }),
+        run: (state, args) =>
+          createTransition(
+            {
+              ...state,
+              items: [...state.items, String(args.item)],
+            },
+            { result: { added: args.item, nestedList: [args.item] } },
+          ),
       },
     },
   })
@@ -139,6 +147,77 @@ test('createAgent deep-clones and recursively freezes state, snapshot(), query()
   const forbidden = agent.act('checkout_payment', {})
   assert.equal(forbidden.ok, false)
   assert.equal(forbidden.code, 'FORBIDDEN_ACTION')
+})
+
+test('createAgent disambiguates TState with a state property from createTransition() envelopes, validates before commit, and isolates subscriber errors', () => {
+  const initialState = { state: { count: 0 }, label: 'keep' }
+  const transitions = []
+  let clockTicks = 0
+
+  const agent = createAgent({
+    id: 'nested-state-key-agent',
+    initialState,
+    initialUpdatedAt: '2026-12-14T00:00:00.000Z',
+    clock: () => `2026-12-14T00:00:0${++clockTicks}.000Z`,
+    actions: {
+      incrementDirect: {
+        description: 'Return TState directly even though TState itself has a state object property.',
+        run: (s) => ({
+          ...s,
+          state: { count: s.state.count + 1 },
+        }),
+      },
+      incrementEnvelope: {
+        description: 'Return explicit createTransition() envelope with result metadata.',
+        run: (s) =>
+          createTransition(
+            {
+              ...s,
+              state: { count: s.state.count + 1 },
+            },
+            { result: { incrementedBy: 1 } },
+          ),
+      },
+      returnInvalid: {
+        description: 'Return invalid primitive output.',
+        run: () => null,
+      },
+    },
+  })
+
+  // Deterministic initialUpdatedAt for SSR/hydration parity
+  assert.equal(agent.snapshot().updatedAt, '2026-12-14T00:00:00.000Z')
+  assert.equal(clockTicks, 0)
+
+  // Throwing subscriber must not abort transition or starve healthy subscribers
+  agent.subscribe(() => {
+    throw new Error('subscriber crashed')
+  })
+  agent.subscribe((snap) => {
+    transitions.push(snap)
+  })
+
+  const directReceipt = agent.act('incrementDirect')
+  assert.equal(directReceipt.ok, true)
+  assert.equal(directReceipt.result, undefined)
+  assert.deepEqual(agent.state, { state: { count: 1 }, label: 'keep' })
+  assert.equal(agent.snapshot().updatedAt, '2026-12-14T00:00:01.000Z')
+  assert.equal(transitions.length, 1)
+
+  const envelope = createTransition({ state: { count: 99 }, label: 'x' }, { result: 'ok' })
+  assert.equal(envelope[AGENT_TRANSITION_SYMBOL], true)
+
+  const envReceipt = agent.act('incrementEnvelope')
+  assert.equal(envReceipt.ok, true)
+  assert.deepEqual(envReceipt.result, { incrementedBy: 1 })
+  assert.deepEqual(agent.state, { state: { count: 2 }, label: 'keep' })
+  assert.equal(transitions.length, 2)
+
+  const invalidReceipt = agent.act('returnInvalid')
+  assert.equal(invalidReceipt.ok, false)
+  assert.equal(invalidReceipt.code, 'ACTION_ERROR')
+  assert.equal(agent.snapshot().revision, 2)
+  assert.deepEqual(agent.state, { state: { count: 2 }, label: 'keep' })
 })
 
 test('headless UI behavior primitives enforce deterministic transitions and frozen snapshots', () => {
@@ -389,6 +468,132 @@ test('readiness-scorer grades compliant surfaces A and enforces Pillar 6 safety 
   assert.ok(requestedUrls.includes('https://www.frankx.ai/.well-known/agent-card.json'))
   assert.ok(requestedUrls.includes('https://www.frankx.ai/.well-known/agent.json'))
   assert.equal(probed.agentCardResolvedFrom, '/.well-known/agent.json')
+})
+
+test('readiness-scorer evaluates RFC 9309 robots groups, requires affirmative Pillar 6 boundaries, and parses Referrer-Policy', () => {
+  // Comments and explicit Disallow: / must fail instead of matching bot names by substring
+  assert.equal(evaluateRobotsForAiSearch('# OAI-SearchBot\n# Allow: /', '/'), false)
+  assert.equal(
+    evaluateRobotsForAiSearch('User-agent: OAI-SearchBot\nDisallow: /', '/'),
+    false,
+  )
+  assert.equal(
+    evaluateRobotsForAiSearch(
+      'User-agent: *\nAllow: /\nUser-agent: OAI-SearchBot\nDisallow: /',
+      '/',
+    ),
+    false,
+  )
+  // Longest-match and $ anchor evaluation
+  assert.equal(
+    evaluateRobotsForAiSearch('User-agent: *\nAllow: /$\nDisallow: /', '/'),
+    true,
+  )
+  assert.equal(
+    evaluateRobotsForAiSearch('User-agent: *\nAllow: /$\nDisallow: /', '/blog'),
+    false,
+  )
+  assert.equal(
+    evaluateRobotsForAiSearch(
+      'User-agent: *\nDisallow: /\nAllow: /agent-ready',
+      '/agent-ready',
+    ),
+    true,
+  )
+
+  // Referrer-Policy parses comma-separated headers by last recognized W3C token
+  assert.equal(parseReferrerPolicy('no-referrer, unsafe-url'), 'unsafe-url')
+  assert.equal(
+    parseReferrerPolicy('unsafe-url, strict-origin-when-cross-origin'),
+    'strict-origin-when-cross-origin',
+  )
+  assert.equal(parseReferrerPolicy('same-origin, unknown-policy'), 'same-origin')
+
+  // Bundle with Disallow: /checkout/, "read-only" in MCP description, and NO affirmative payment gate MUST NOT get 10/10
+  const unverifiedBundle = evaluateReadinessInput({
+    targetLabel: 'https://unverified.example',
+    homepageHtml:
+      '<!doctype html><html><head><link rel="canonical" href="https://unverified.example/" /><script type="application/ld+json">{}</script></head><body><h1>Docs</h1><p>document.modelContext</p></body></html>',
+    robotsTxt: 'User-agent: OAI-SearchBot\nAllow: /\nDisallow: /checkout/\n',
+    llmsTxt:
+      '# Docs\n- [A](https://unverified.example/a)\n- [B](https://unverified.example/b)\n- [C](https://unverified.example/c)\n',
+    markdownNegotiation: {
+      supported: true,
+      contentType: 'text/markdown',
+      varyHeader: 'Accept',
+    },
+    apiCatalogJson: JSON.stringify({ linkset: [{ anchor: 'https://unverified.example/api' }] }),
+    mcpServerCardJson: JSON.stringify({
+      name: 'docs-mcp',
+      description: 'Read-only MCP for docs.',
+      remotes: [{ type: 'streamable-http', url: 'https://unverified.example/api/mcp' }],
+    }),
+    agentCardJson: JSON.stringify({
+      name: 'Docs',
+      description: 'Discovery card without safety boundaries.',
+      url: 'https://unverified.example',
+    }),
+    shadcnRegistryJson: readRepo('public/r/registry.json'),
+    agentSkillMd: '---\nname: unverified-kit\n---\n# Kit\nNo checkout prose only.',
+    webMcpDeclared: true,
+  })
+  const unverifiedP6 = unverifiedBundle.pillars.find((p) => p.number === 6)
+  assert.equal(unverifiedP6.score, 0)
+  assert.notEqual(unverifiedBundle.grade, 'A')
+  assert.equal(unverifiedBundle.classification, 'Safety review required')
+
+  // Explicit negative publicReadOnly: false must fail even when SKILL.md mentions readOnlyHint: true
+  const negativeReadOnly = evaluateReadinessInput({
+    targetLabel: 'https://negative.example',
+    homepageHtml: '<h1>Test</h1>',
+    agentCardJson: JSON.stringify({
+      name: 'Neg',
+      description: 'Explicit negative boundary',
+      url: 'https://negative.example',
+      boundaries: { publicReadOnly: false, humanGateRequired: true },
+    }),
+    agentSkillMd: '---\nname: neg-kit\n---\nreadOnlyHint: true',
+    responseHeaders: { 'referrer-policy': 'strict-origin, unsafe-url' },
+  })
+  assert.ok(negativeReadOnly.unsafeOperabilityFlags.length >= 2)
+  assert.equal(negativeReadOnly.classification, 'Safety review required')
+})
+
+test('Advertised Markdown endpoints, deterministic SSR timestamp, and registry JSON sync are verified', async () => {
+  const mdRes = await getHomepageMarkdown()
+  assert.equal(mdRes.status, 200)
+  assert.match(mdRes.headers.get('content-type') ?? '', /text\/markdown/i)
+  assert.match(mdRes.headers.get('vary') ?? '', /\bAccept\b/i)
+
+  const mdHead = await headHomepageMarkdown()
+  assert.equal(mdHead.status, 200)
+
+  // BlueprintFlagship no longer advertises 404 /api/md?path=/agent-ready
+  const flagshipSource = readRepo('components/agentic/templates/BlueprintFlagship.tsx')
+  assert.doesNotMatch(flagshipSource, /\/api\/md\?path=\/agent-ready/)
+  assert.match(flagshipSource, /\/api\/homepage-markdown/)
+  assert.match(flagshipSource, /\/llms\.txt/)
+
+  // AgentReadyStudio passes deterministic initialUpdatedAt
+  const studioSource = readRepo('components/agentic/AgentReadyStudio.tsx')
+  assert.match(studioSource, /initialUpdatedAt:\s*STUDIO_INITIAL_UPDATED_AT/)
+
+  // Registry JSON files match exact source file contents on disk
+  for (const manifest of [
+    'public/r/agent-bridge.json',
+    'public/r/agent-ready-flagship.json',
+    'public/r/obsidian-funnel-stage.json',
+    'public/r/sovereign-ops-workbench.json',
+  ]) {
+    const parsed = JSON.parse(readRepo(manifest))
+    for (const file of parsed.files) {
+      assert.equal(
+        file.content,
+        readRepo(file.path),
+        `${manifest} embedded content must match ${file.path} exactly`,
+      )
+    }
+  }
 })
 
 test('/.well-known/mcp.json serves valid Server Card with <= 95 char description and ETag 304 support', async () => {

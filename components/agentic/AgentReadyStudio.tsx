@@ -236,11 +236,31 @@ const SAMPLE_UNSAFE_PILLAR6_BUNDLE = {
   ),
 }
 
+const STUDIO_INITIAL_UPDATED_AT = '2026-12-14T00:00:00.000Z'
+
 export function AgentReadyStudio() {
   // Three real deterministic agents — shared between the template viewports and the live WebMCP console
-  const flagshipAgent = useMemo(() => createBlueprintFlagshipAgent(), [])
-  const obsidianAgent = useMemo(() => createObsidianLaunchAgent(), [])
-  const workbenchAgent = useMemo(() => createAutonomousWorkbenchAgent(), [])
+  const flagshipAgent = useMemo(
+    () =>
+      createBlueprintFlagshipAgent({
+        initialUpdatedAt: STUDIO_INITIAL_UPDATED_AT,
+      }),
+    [],
+  )
+  const obsidianAgent = useMemo(
+    () =>
+      createObsidianLaunchAgent({
+        initialUpdatedAt: STUDIO_INITIAL_UPDATED_AT,
+      }),
+    [],
+  )
+  const workbenchAgent = useMemo(
+    () =>
+      createAutonomousWorkbenchAgent({
+        initialUpdatedAt: STUDIO_INITIAL_UPDATED_AT,
+      }),
+    [],
+  )
 
   const [activeTemplate, setActiveTemplate] = useState<TemplateTabId>('flagship')
   const tabRoving = useMemo(
@@ -416,7 +436,8 @@ export function AgentReadyStudio() {
         setOfflineAgentCard(bundle.agentCardJson)
       }
       const hasMdSignal =
-        /text\/markdown/i.test(src.homepageHtml) || /\/api\/md/i.test(src.llmsTxt)
+        /text\/markdown/i.test(src.homepageHtml) ||
+        /\/api\/(?:md|homepage-markdown)\b/i.test(src.llmsTxt)
       const evaluated = evaluateReadinessInput({
         targetLabel: src.targetLabel,
         homepageHtml: src.homepageHtml,

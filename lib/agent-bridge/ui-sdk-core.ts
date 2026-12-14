@@ -483,6 +483,35 @@ export interface AgentActionInputSchema {
   properties?: Record<string, AgentActionInputProperty>
 }
 
+export const AGENT_TRANSITION_SYMBOL = Symbol.for('starlight.ui-sdk.transition')
+
+export interface AgentTransitionMeta<TResult = unknown> {
+  result?: TResult
+}
+
+export interface AgentTransitionEnvelope<
+  TState extends Record<string, unknown>,
+  TResult = unknown,
+> {
+  readonly [AGENT_TRANSITION_SYMBOL]: true
+  readonly state: TState
+  readonly result?: TResult
+}
+
+export function createTransition<
+  TState extends Record<string, unknown>,
+  TResult = unknown,
+>(
+  state: TState,
+  meta?: AgentTransitionMeta<TResult>,
+): AgentTransitionEnvelope<TState, TResult> {
+  return {
+    [AGENT_TRANSITION_SYMBOL]: true,
+    state,
+    ...(meta && meta.result !== undefined ? { result: meta.result } : {}),
+  }
+}
+
 export interface AgentActionDefinition<
   TState extends Record<string, unknown>,
   TArgs extends Record<string, unknown> = Record<string, unknown>,
@@ -494,7 +523,7 @@ export interface AgentActionDefinition<
   run: (
     state: Readonly<TState>,
     args: Readonly<TArgs>,
-  ) => TState | { state: TState; result?: TResult }
+  ) => TState | AgentTransitionEnvelope<TState, TResult>
 }
 
 export interface AgentAllowContext<TState extends Record<string, unknown>> {
@@ -522,6 +551,8 @@ export interface CreateAgentConfig<
   version?: string
   description?: string
   initialState: TState
+  initialUpdatedAt?: string
+  clock?: () => string
   actions: TActions
   queries?: Record<
     string,
@@ -678,16 +709,17 @@ function validateActionInputSchema(
 
 function isTransitionEnvelope<TState extends Record<string, unknown>>(
   candidate: unknown,
-): candidate is { state: TState; result?: unknown } {
+): candidate is AgentTransitionEnvelope<TState> {
   return (
     candidate !== null &&
     typeof candidate === 'object' &&
     !Array.isArray(candidate) &&
-    Object.prototype.hasOwnProperty.call(candidate, 'state') &&
-    (candidate as { state: unknown }).state !== null &&
-    typeof (candidate as { state: unknown }).state === 'object' &&
-    !Array.isArray((candidate as { state: unknown }).state)
+    (candidate as Record<symbol, unknown>)[AGENT_TRANSITION_SYMBOL] === true
   )
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
 export function createAgent<
@@ -698,9 +730,10 @@ export function createAgent<
     throw new Error('createAgent requires a non-empty string id.')
   }
 
+  const now = config.clock ?? (() => new Date().toISOString())
   let internalState: Readonly<TState> = deepCloneAndFreeze(config.initialState)
   let revision = 0
-  let updatedAt = new Date().toISOString()
+  let updatedAt = config.initialUpdatedAt ?? now()
 
   const version = config.version ?? '1.0.0'
   const description = config.description ?? `Deterministic UI agent (${config.id})`
@@ -777,7 +810,7 @@ export function createAgent<
       actionName: (keyof TActions & string) | (string & {}),
       rawArgs: Record<string, unknown> = {},
     ): Readonly<AgentActReceipt<TState>> {
-      const timestamp = new Date().toISOString()
+      const timestamp = now()
       const normalizedArgs =
         rawArgs !== null && typeof rawArgs === 'object' && !Array.isArray(rawArgs)
           ? rawArgs
@@ -874,20 +907,37 @@ export function createAgent<
 
       try {
         const output = definition.run(deepCloneAndFreeze(internalState), frozenArgs)
-        const nextRawState = isTransitionEnvelope<TState>(output)
-          ? output.state
-          : (output as TState)
-        const actionResult = isTransitionEnvelope<TState>(output)
-          ? output.result
-          : undefined
+        const envelope = isTransitionEnvelope<TState>(output)
+        const nextRawState = envelope ? output.state : output
+        const actionResult = envelope ? output.result : undefined
+
+        if (!isPlainRecord(nextRawState)) {
+          throw new Error(
+            'Action must return a plain state object or createTransition() envelope.',
+          )
+        }
+        if (
+          hasUnsafeObjectKeys(nextRawState) ||
+          (actionResult !== undefined && hasUnsafeObjectKeys(actionResult))
+        ) {
+          throw new Error('Action output contains unsafe object keys.')
+        }
+
+        const frozenNextState = deepCloneAndFreeze(nextRawState as TState)
+        const frozenActionResult =
+          actionResult !== undefined ? deepCloneAndFreeze(actionResult) : undefined
 
         if (!definition.readOnly) {
-          internalState = deepCloneAndFreeze(nextRawState)
+          internalState = frozenNextState
           revision += 1
           updatedAt = timestamp
           const snap = buildSnapshot()
           for (const listener of listeners) {
-            listener(snap)
+            try {
+              listener(snap)
+            } catch {
+              // Subscriber errors must not abort or corrupt a committed transition
+            }
           }
         }
 
@@ -899,7 +949,7 @@ export function createAgent<
           revision,
           timestamp,
           state: internalState,
-          ...(actionResult !== undefined ? { result: actionResult } : {}),
+          ...(frozenActionResult !== undefined ? { result: frozenActionResult } : {}),
         })
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Action execution failed.'

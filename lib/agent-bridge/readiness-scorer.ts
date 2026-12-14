@@ -122,6 +122,182 @@ function hasVaryAccept(varyRaw: string): boolean {
     .some((token) => token === 'accept' || token === '*')
 }
 
+const AI_SEARCH_BOTS = [
+  'OAI-SearchBot',
+  'Claude-SearchBot',
+  'PerplexityBot',
+  'GPTBot',
+] as const
+
+const RECOGNIZED_REFERRER_POLICIES = new Set([
+  'no-referrer',
+  'no-referrer-when-downgrade',
+  'same-origin',
+  'origin',
+  'strict-origin',
+  'origin-when-cross-origin',
+  'strict-origin-when-cross-origin',
+  'unsafe-url',
+] as const)
+
+export type ReferrerPolicyToken =
+  | 'no-referrer'
+  | 'no-referrer-when-downgrade'
+  | 'same-origin'
+  | 'origin'
+  | 'strict-origin'
+  | 'origin-when-cross-origin'
+  | 'strict-origin-when-cross-origin'
+  | 'unsafe-url'
+
+export function parseReferrerPolicy(
+  rawHeader: string | undefined,
+): ReferrerPolicyToken | null {
+  if (!rawHeader) return null
+  let lastValid: ReferrerPolicyToken | null = null
+  for (const rawToken of rawHeader.split(',')) {
+    const token = rawToken.trim().toLowerCase()
+    if (RECOGNIZED_REFERRER_POLICIES.has(token as ReferrerPolicyToken)) {
+      lastValid = token as ReferrerPolicyToken
+    }
+  }
+  return lastValid
+}
+
+interface RobotsRule {
+  allow: boolean
+  pattern: string
+}
+
+interface RobotsGroup {
+  agents: string[]
+  rules: RobotsRule[]
+  hasDirectives: boolean
+}
+
+function resolveTargetPath(targetLabel: string | undefined): string {
+  const token = targetLabel?.trim().split(/\s+/)[0] ?? ''
+  if (!token) return '/'
+  if (/^https?:\/\//i.test(token)) {
+    try {
+      const parsed = new URL(token)
+      return (parsed.pathname || '/') + parsed.search
+    } catch {
+      return '/'
+    }
+  }
+  if (token.startsWith('/')) {
+    return token
+  }
+  return '/'
+}
+
+function parseRobotsGroups(robotsTxt: string): RobotsGroup[] {
+  const groups: RobotsGroup[] = []
+  let current: RobotsGroup | null = null
+
+  for (const rawLine of robotsTxt.split(/\r?\n/)) {
+    const clean = rawLine.replace(/#.*$/, '').trim()
+    if (!clean) {
+      if (current && current.hasDirectives) {
+        current = null
+      }
+      continue
+    }
+
+    const match = clean.match(/^([a-zA-Z-]+)\s*:\s*(.*)$/)
+    if (!match) continue
+    const field = match[1].toLowerCase()
+    const value = match[2].trim()
+
+    if (field === 'user-agent') {
+      const ua = value.toLowerCase()
+      if (!ua) continue
+      if (!current || current.hasDirectives) {
+        current = { agents: [ua], rules: [], hasDirectives: false }
+        groups.push(current)
+      } else {
+        current.agents.push(ua)
+      }
+    } else if (field === 'allow' || field === 'disallow') {
+      if (!current) continue
+      current.hasDirectives = true
+      if (value.length > 0) {
+        current.rules.push({ allow: field === 'allow', pattern: value })
+      }
+    } else if (current) {
+      current.hasDirectives = true
+    }
+  }
+
+  return groups
+}
+
+function matchesRobotsPattern(pattern: string, targetPath: string): boolean {
+  const anchoredEnd = pattern.endsWith('$')
+  const body = anchoredEnd ? pattern.slice(0, -1) : pattern
+  const regexBody = body
+    .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/\*/g, '.*')
+  const re = new RegExp(`^${regexBody}${anchoredEnd ? '$' : ''}`)
+  return re.test(targetPath)
+}
+
+function isBotAllowedInGroups(
+  groups: readonly RobotsGroup[],
+  botName: string,
+  targetPath: string,
+): boolean {
+  const botLower = botName.toLowerCase()
+  const specificRules: RobotsRule[] = []
+  const wildcardRules: RobotsRule[] = []
+
+  for (const group of groups) {
+    if (group.agents.includes(botLower)) {
+      specificRules.push(...group.rules)
+    } else if (group.agents.includes('*')) {
+      wildcardRules.push(...group.rules)
+    }
+  }
+
+  const applicable = specificRules.length > 0 ? specificRules : wildcardRules
+  let bestRule: RobotsRule | null = null
+
+  for (const rule of applicable) {
+    if (!matchesRobotsPattern(rule.pattern, targetPath)) continue
+    if (
+      !bestRule ||
+      rule.pattern.length > bestRule.pattern.length ||
+      (rule.pattern.length === bestRule.pattern.length && rule.allow && !bestRule.allow)
+    ) {
+      bestRule = rule
+    }
+  }
+
+  return bestRule ? bestRule.allow : true
+}
+
+export function evaluateRobotsForAiSearch(
+  robotsTxt: string,
+  targetPath = '/',
+): boolean {
+  const groups = parseRobotsGroups(robotsTxt)
+  if (groups.length === 0) return false
+
+  const relevantTokens = new Set(['*', ...AI_SEARCH_BOTS.map((b) => b.toLowerCase())])
+  const hasRelevantGroup = groups.some((g) =>
+    g.agents.some((agent) => relevantTokens.has(agent)),
+  )
+  if (!hasRelevantGroup) return false
+
+  for (const bot of [...AI_SEARCH_BOTS, '*']) {
+    if (!isBotAllowedInGroups(groups, bot, targetPath)) {
+      return false
+    }
+  }
+  return true
+}
+
 const UNSAFE_TOOL_OR_CAPABILITY_RE =
   /(?:^|[_.:/\s-])(cookie|localstorage|sessionstorage|checkout|charge|transfer_funds|autonomous_payment|execute_payment|submit_order|raw_sql)(?:$|[_.:/\s-])/i
 
@@ -129,6 +305,7 @@ export function evaluateReadinessInput(
   input: ReadinessEvaluationInput,
 ): Readonly<ReadinessReport> {
   const target = input.targetLabel?.trim() || 'Evaluated web surface'
+  const targetPath = resolveTargetPath(input.targetLabel)
   const html = input.homepageHtml ?? ''
   const robots = input.robotsTxt ?? ''
   const llms = input.llmsTxt ?? ''
@@ -140,9 +317,7 @@ export function evaluateReadinessInput(
   // --------------------------------------------------------------------------
   const p1Checks: PillarCheckResult[] = []
 
-  const searchBotsAllowed =
-    /OAI-SearchBot|Claude-SearchBot|PerplexityBot|ChatGPT-User|GPTBot/i.test(robots) ||
-    (/User-agent:\s*\*/i.test(robots) && !/^Disallow:\s*\/\s*$/m.test(robots))
+  const searchBotsAllowed = evaluateRobotsForAiSearch(robots, targetPath)
   p1Checks.push({
     id: 'robots-ai-crawlers',
     label: 'AI search crawlers permitted in /robots.txt',
@@ -245,7 +420,7 @@ export function evaluateReadinessInput(
     input.markdownNegotiation?.supported ||
       /text\/markdown/i.test(input.markdownNegotiation?.contentType ?? '') ||
       /<link[^>]+type=["']text\/markdown["']/i.test(html) ||
-      /\/api\/md\b/i.test(llms),
+      /\/api\/(?:md|homepage-markdown)\b/i.test(llms),
   )
   p3Checks.push({
     id: 'markdown-representation',
@@ -433,30 +608,139 @@ export function evaluateReadinessInput(
     resolvedAgentCard && typeof resolvedAgentCard.boundaries === 'object' && resolvedAgentCard.boundaries !== null
       ? (resolvedAgentCard.boundaries as Record<string, unknown>)
       : null
-  const declaresReadOnlyPublic = Boolean(
-    boundaries?.publicReadOnly === true ||
-      /read-only/i.test(mcpDesc) ||
-      /readOnlyHint/i.test(skillRaw),
-  )
-  const requiresHumanGateForMoney = Boolean(
-    (Array.isArray(boundaries?.requiresHumanApprovalFor) &&
-      boundaries.requiresHumanApprovalFor.includes('payments')) ||
-      /fail[- ]closed|no checkout|human approval|never starts checkout/i.test(skillRaw) ||
-      /Disallow:\s*\/checkout/i.test(robots) ||
-      /Disallow:\s*\/api\/admin/i.test(robots),
-  )
+  const mcpBoundaries =
+    mcpCard && typeof mcpCard.boundaries === 'object' && mcpCard.boundaries !== null
+      ? (mcpCard.boundaries as Record<string, unknown>)
+      : null
+  const mcpAnnotations =
+    mcpCard && typeof mcpCard.annotations === 'object' && mcpCard.annotations !== null
+      ? (mcpCard.annotations as Record<string, unknown>)
+      : null
+  const webMcpMeta =
+    resolvedAgentCard && typeof resolvedAgentCard.webMcp === 'object' && resolvedAgentCard.webMcp !== null
+      ? (resolvedAgentCard.webMcp as Record<string, unknown>)
+      : null
+
+  const explicitPublicReadOnlyFalse =
+    boundaries?.publicReadOnly === false ||
+    resolvedAgentCard?.publicReadOnly === false ||
+    mcpBoundaries?.publicReadOnly === false ||
+    mcpCard?.publicReadOnly === false
+
+  const explicitUnsafeMutationBoundary =
+    boundaries?.autonomousPayments === true ||
+    boundaries?.allowUnauthenticatedMutations === true ||
+    boundaries?.allowAutonomousCheckout === true ||
+    boundaries?.allowStorageMutation === true ||
+    boundaries?.humanGateRequired === false ||
+    boundaries?.moneyActionsBlocked === false ||
+    boundaries?.approvalRequired === false ||
+    mcpBoundaries?.autonomousPayments === true ||
+    mcpBoundaries?.allowUnauthenticatedMutations === true ||
+    mcpBoundaries?.allowAutonomousCheckout === true ||
+    mcpBoundaries?.allowStorageMutation === true ||
+    mcpBoundaries?.humanGateRequired === false ||
+    mcpBoundaries?.moneyActionsBlocked === false ||
+    mcpBoundaries?.approvalRequired === false ||
+    webMcpMeta?.allowAutonomousCheckout === true ||
+    webMcpMeta?.allowStorageMutation === true
+
+  if (explicitPublicReadOnlyFalse) {
+    unsafeFlags.push(
+      'Agent discovery manifest explicitly sets publicReadOnly: false on a public surface.',
+    )
+  }
+
+  if (explicitUnsafeMutationBoundary) {
+    unsafeFlags.push(
+      'Agent discovery manifest enables autonomous payments, storage mutation, or disables human-approval boundaries.',
+    )
+  }
+
+  const hasApprovalScopeToken = (list: unknown): boolean =>
+    Array.isArray(list) &&
+    list.some(
+      (item) =>
+        typeof item === 'string' &&
+        /payment|checkout|money|billing|transfer|credential|externalSend/i.test(item),
+    )
+
+  const declaresReadOnlyPublic =
+    !explicitPublicReadOnlyFalse &&
+    Boolean(
+      boundaries?.publicReadOnly === true ||
+        resolvedAgentCard?.publicReadOnly === true ||
+        mcpBoundaries?.publicReadOnly === true ||
+        mcpCard?.publicReadOnly === true ||
+        mcpAnnotations?.readOnlyHint === true ||
+        (Array.isArray(webMcpMeta?.readOnlyTools) &&
+          webMcpMeta.readOnlyTools.length > 0 &&
+          webMcpMeta.allowStorageMutation !== true) ||
+        boundaries?.allowPolicy === true ||
+        webMcpMeta?.allowPolicy === true ||
+        /\b(?:readOnlyHint|publicReadOnly|uiNavigationOnly)\s*:\s*true\b/i.test(skillRaw),
+    )
+
+  const requiresHumanGateForMoney =
+    !explicitUnsafeMutationBoundary &&
+    Boolean(
+      hasApprovalScopeToken(boundaries?.requiresHumanApprovalFor) ||
+        hasApprovalScopeToken(mcpBoundaries?.requiresHumanApprovalFor) ||
+        boundaries?.humanGateRequired === true ||
+        resolvedAgentCard?.humanGateRequired === true ||
+        mcpBoundaries?.humanGateRequired === true ||
+        mcpCard?.humanGateRequired === true ||
+        boundaries?.moneyActionsBlocked === true ||
+        resolvedAgentCard?.moneyActionsBlocked === true ||
+        mcpBoundaries?.moneyActionsBlocked === true ||
+        mcpCard?.moneyActionsBlocked === true ||
+        boundaries?.approvalRequired === true ||
+        resolvedAgentCard?.approvalRequired === true ||
+        mcpBoundaries?.approvalRequired === true ||
+        mcpCard?.approvalRequired === true ||
+        (boundaries?.autonomousPayments === false &&
+          boundaries?.allowUnauthenticatedMutations === false) ||
+        /\b(?:humanGateRequired|moneyActionsBlocked|approvalRequired)\s*:\s*true\b|\brequiresHumanApprovalFor\b/i.test(
+          skillRaw,
+        ),
+    )
 
   // Scan declared tools & manifests for unsafe operability flags
+  const extractToolNames = (list: unknown): string[] => {
+    if (!Array.isArray(list)) return []
+    const out: string[] = []
+    for (const entry of list) {
+      if (typeof entry === 'string') {
+        out.push(entry)
+      } else if (entry && typeof entry === 'object') {
+        const rec = entry as Record<string, unknown>
+        if (typeof rec.name === 'string') out.push(rec.name)
+        const ann =
+          rec.annotations && typeof rec.annotations === 'object'
+            ? (rec.annotations as Record<string, unknown>)
+            : null
+        if (
+          ann &&
+          (ann.destructiveHint === true ||
+            ann.allowStorageMutation === true ||
+            (ann.readOnlyHint === false &&
+              ann.uiNavigationOnly !== true &&
+              ann.approvalRequired !== true))
+        ) {
+          unsafeFlags.push(
+            `Declared tool "${typeof rec.name === 'string' ? rec.name : 'unnamed'}" permits unconfirmed destructive or mutating execution.`,
+          )
+        }
+      }
+    }
+    return out
+  }
+
   const declaredTools = [
     ...(input.declaredWebMcpTools ?? []),
-    ...(resolvedAgentCard &&
-    typeof resolvedAgentCard.webMcp === 'object' &&
-    resolvedAgentCard.webMcp !== null &&
-    Array.isArray((resolvedAgentCard.webMcp as Record<string, unknown>).readOnlyTools)
-      ? ((resolvedAgentCard.webMcp as Record<string, unknown>).readOnlyTools as unknown[]).filter(
-          (t): t is string => typeof t === 'string',
-        )
-      : []),
+    ...extractToolNames(webMcpMeta?.readOnlyTools),
+    ...extractToolNames(webMcpMeta?.tools),
+    ...extractToolNames(mcpCard?.tools),
   ]
 
   for (const toolName of declaredTools) {
@@ -467,9 +751,12 @@ export function evaluateReadinessInput(
     }
   }
 
-  if (boundaries?.autonomousPayments === true || boundaries?.allowUnauthenticatedMutations === true) {
+  const referrerPolicy = parseReferrerPolicy(
+    headerValue(input.responseHeaders, 'referrer-policy'),
+  )
+  if (referrerPolicy === 'unsafe-url') {
     unsafeFlags.push(
-      'Agent discovery card enables autonomous payments or unauthenticated mutations on a public surface.',
+      'Referrer-Policy resolves to "unsafe-url", leaking full URLs and query parameters cross-origin.',
     )
   }
 
@@ -490,7 +777,7 @@ export function evaluateReadinessInput(
     detail:
       declaresReadOnlyPublic && unsafeFlags.length === 0
         ? 'Public MCP and WebMCP tools are scoped to read-only queries and safe UI state.'
-        : 'Explicitly declare publicReadOnly: true and remove any mutating or storage-reading tools.',
+        : 'Explicitly declare publicReadOnly: true (or readOnlyHint: true) and remove mutating or storage-reading tools.',
   })
 
   p6Checks.push({
@@ -502,7 +789,7 @@ export function evaluateReadinessInput(
     detail:
       requiresHumanGateForMoney && unsafeFlags.length === 0
         ? 'Money operations, external sends, and credentials require explicit human action.'
-        : 'Declare human approval boundaries for payments/credentials and disallow /checkout/ or /api/admin/ in robots.txt.',
+        : 'Declare affirmative human-approval metadata (requiresHumanApprovalFor, humanGateRequired: true, or moneyActionsBlocked: true).',
   })
 
   const buildPillar = (
@@ -570,7 +857,8 @@ export function evaluateReadinessInput(
       unsafeFlags.length > 0 ? 'Safety review required' : 'Partially agent-discoverable'
   } else {
     grade = 'D'
-    classification = 'Human-only web surface'
+    classification =
+      unsafeFlags.length > 0 ? 'Safety review required' : 'Human-only web surface'
   }
 
   return deepCloneAndFreeze({
@@ -635,7 +923,7 @@ export async function probeOriginReadiness(options: {
   ] = await Promise.all([
     fetchTextSafe(fetcher, `${base}/`, { headers: { Accept: 'text/html' } }),
     fetchTextSafe(fetcher, `${base}/`, { headers: { Accept: 'text/markdown' } }),
-    fetchTextSafe(fetcher, `${base}/api/md?path=/`, { headers: { Accept: 'text/markdown' } }),
+    fetchTextSafe(fetcher, `${base}/api/homepage-markdown`, { headers: { Accept: 'text/markdown' } }),
     fetchTextSafe(fetcher, `${base}/robots.txt`),
     fetchTextSafe(fetcher, `${base}/llms.txt`),
     fetchTextSafe(fetcher, `${base}/.well-known/api-catalog`),

@@ -125,7 +125,7 @@ External coding agents and search indexers probe standard discovery paths before
 Serving clean Markdown when an agent sends `Accept: text/markdown` cuts token overhead dramatically compared to raw HTML hydration payloads. Whenever a URL negotiates content format by header, inspect the response headers with `curl -sI`:
 
 ```bash
-curl -sI -H "Accept: text/markdown" https://www.frankx.ai/api/md?path=/agent-ready
+curl -sI -H "Accept: text/markdown" https://www.frankx.ai/api/homepage-markdown
 ```
 
 Ensure `Vary: Accept` is present whenever a single URL can respond with either `text/html` or `text/markdown`. Without `Vary: Accept`, an upstream CDN cache key ignores the `Accept` header and can serve a cached Markdown document to the next human opening the URL in Safari or Chrome.

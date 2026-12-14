@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   createAgent,
   createRovingFocusState,
+  createTransition,
   type AgentActReceipt,
   type AgentInstance,
   type AgentSnapshot,
@@ -151,12 +152,25 @@ const TAGS: readonly ('all' | 'protocol' | 'security')[] = [
   'security',
 ]
 
-export function createAutonomousWorkbenchAgent() {
+function getVisibleDocsForTag(tag: WorkbenchState['filterTag']): readonly WorkbenchDoc[] {
+  return WORKBENCH_DOCS.filter((doc) => tag === 'all' || doc.tag === tag)
+}
+
+export interface CreateAutonomousWorkbenchAgentOptions {
+  initialUpdatedAt?: string
+  clock?: () => string
+}
+
+export function createAutonomousWorkbenchAgent(
+  options?: CreateAutonomousWorkbenchAgentOptions,
+) {
   return createAgent({
     id: 'autonomous-org-workbench',
     version: '1.0.0',
     description:
       'Three-pane documentation and organizational knowledge workbench with dual-audience Markdown preview and live state inspector.',
+    initialUpdatedAt: options?.initialUpdatedAt ?? '2026-12-14T00:00:00.000Z',
+    ...(options?.clock ? { clock: options.clock } : {}),
     initialState: {
       activeDocId: 'discovery-manifests' as WorkbenchDocId,
       audienceView: 'human-html' as WorkbenchAudienceView,
@@ -181,13 +195,14 @@ export function createAutonomousWorkbenchAgent() {
             docId: { type: 'string', enum: DOC_IDS },
           },
         },
-        run: (state, args) => ({
-          state: {
-            ...state,
-            activeDocId: args.docId as WorkbenchDocId,
-          },
-          result: { activeDocId: args.docId },
-        }),
+        run: (state, args) =>
+          createTransition(
+            {
+              ...state,
+              activeDocId: args.docId as WorkbenchDocId,
+            },
+            { result: { activeDocId: args.docId } },
+          ),
       },
       setAudienceView: {
         description:
@@ -200,13 +215,14 @@ export function createAutonomousWorkbenchAgent() {
             view: { type: 'string', enum: VIEWS },
           },
         },
-        run: (state, args) => ({
-          state: {
-            ...state,
-            audienceView: args.view as WorkbenchAudienceView,
-          },
-          result: { audienceView: args.view },
-        }),
+        run: (state, args) =>
+          createTransition(
+            {
+              ...state,
+              audienceView: args.view as WorkbenchAudienceView,
+            },
+            { result: { audienceView: args.view } },
+          ),
       },
       setFilterTag: {
         description: 'Filter the left knowledge tree by category tag.',
@@ -220,20 +236,18 @@ export function createAutonomousWorkbenchAgent() {
         },
         run: (state, args) => {
           const nextTag = args.tag as 'all' | 'protocol' | 'security'
-          const matching = WORKBENCH_DOCS.filter(
-            (doc) => nextTag === 'all' || doc.tag === nextTag,
-          )
+          const matching = getVisibleDocsForTag(nextTag)
           const nextActive = matching.some((d) => d.id === state.activeDocId)
             ? state.activeDocId
             : (matching[0]?.id ?? state.activeDocId)
-          return {
-            state: {
+          return createTransition(
+            {
               ...state,
               filterTag: nextTag,
               activeDocId: nextActive,
             },
-            result: { filterTag: nextTag, activeDocId: nextActive },
-          }
+            { result: { filterTag: nextTag, activeDocId: nextActive } },
+          )
         },
       },
     },
@@ -321,16 +335,6 @@ export function AutonomousOrgWorkbench({
 }: AutonomousOrgWorkbenchProps) {
   const internalAgent = useMemo(() => createAutonomousWorkbenchAgent(), [])
   const agent = externalAgent ?? internalAgent
-  const roving = useMemo(
-    () =>
-      createRovingFocusState({
-        items: DOC_IDS,
-        initialActiveId: 'discovery-manifests',
-        orientation: 'vertical',
-        loop: true,
-      }),
-    [],
-  )
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const [snapshot, setSnapshot] = useState<Readonly<AgentSnapshot<WorkbenchState>>>(
@@ -340,12 +344,44 @@ export function AutonomousOrgWorkbench({
     AgentActReceipt<WorkbenchState>
   > | null>(null)
 
+  const visibleDocs = useMemo(
+    () => getVisibleDocsForTag(snapshot.state.filterTag),
+    [snapshot.state.filterTag],
+  )
+  const visibleDocIds = useMemo(
+    () => visibleDocs.map((doc) => doc.id),
+    [visibleDocs],
+  )
+  const visibleDocIdsKey = visibleDocIds.join('|')
+
+  const roving = useMemo(
+    () =>
+      createRovingFocusState({
+        items: visibleDocIds,
+        initialActiveId: visibleDocIds.includes(snapshot.state.activeDocId)
+          ? snapshot.state.activeDocId
+          : visibleDocIds[0],
+        orientation: 'vertical',
+        loop: true,
+      }),
+    // Recreate roving focus state whenever the filtered visibleDocIds list changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [visibleDocIdsKey],
+  )
+
   useEffect(() => {
-    setSnapshot(agent.snapshot())
-    return agent.subscribe((next) => {
+    const syncSnapshot = (next: Readonly<AgentSnapshot<WorkbenchState>>) => {
+      const matching = getVisibleDocsForTag(next.state.filterTag)
+      if (matching.length > 0 && !matching.some((doc) => doc.id === next.state.activeDocId)) {
+        agent.act('openDoc', { docId: matching[0].id })
+        return
+      }
       roving.setActive(next.state.activeDocId)
       setSnapshot(next)
-    })
+    }
+
+    syncSnapshot(agent.snapshot())
+    return agent.subscribe(syncSnapshot)
   }, [agent, roving])
 
   useEffect(() => {
@@ -354,11 +390,10 @@ export function AutonomousOrgWorkbench({
     return () => handle.dispose()
   }, [agent, externalAgent])
 
-  const visibleDocs = WORKBENCH_DOCS.filter(
-    (doc) => snapshot.state.filterTag === 'all' || doc.tag === snapshot.state.filterTag,
-  )
   const activeDoc =
-    WORKBENCH_DOCS.find((doc) => doc.id === snapshot.state.activeDocId) ?? WORKBENCH_DOCS[0]
+    visibleDocs.find((doc) => doc.id === snapshot.state.activeDocId) ??
+    visibleDocs[0] ??
+    WORKBENCH_DOCS[0]
 
   const runAction = (action: string, args: Record<string, unknown> = {}) => {
     const receipt = agent.act(action, args)

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import {
   createAgent,
   createPopupState,
+  createTransition,
   type AgentActReceipt,
   type AgentInstance,
   type AgentSnapshot,
@@ -46,12 +47,12 @@ const MODULES: readonly {
     id: 'negotiation',
     code: 'SPEC-02',
     title: 'Markdown content negotiation',
-    endpoint: '/api/md?path=/agent-ready',
+    endpoint: '/api/homepage-markdown',
     summary:
-      'Serves clean Markdown for retrieval agents while keeping Vary: Accept set so CDN caches stay isolated.',
+      'Serves clean Markdown for retrieval agents via /api/homepage-markdown and /llms.txt while keeping Vary: Accept set so CDN caches stay isolated.',
     headerLine: 'Content-Type: text/markdown; charset=utf-8 · Vary: Accept',
     payloadPreview:
-      '# Agent-ready web studio\\n\\nDeterministic Next.js 16 surfaces for people and browser agents.',
+      '# FrankX\\n\\nGET /api/homepage-markdown -> 200 text/markdown; charset=utf-8\\nGET /llms.txt -> 200 text/plain; charset=utf-8',
   },
   {
     id: 'webmcp',
@@ -72,12 +73,21 @@ const VALID_MODULES: readonly FlagshipModuleId[] = [
   'webmcp',
 ]
 
-export function createBlueprintFlagshipAgent() {
+export interface CreateBlueprintFlagshipAgentOptions {
+  initialUpdatedAt?: string
+  clock?: () => string
+}
+
+export function createBlueprintFlagshipAgent(
+  options?: CreateBlueprintFlagshipAgentOptions,
+) {
   return createAgent({
     id: 'blueprint-flagship',
     version: '1.0.0',
     description:
       'Light sculptural engineering flagship surface with folded-corner blueprint telemetry.',
+    initialUpdatedAt: options?.initialUpdatedAt ?? '2026-12-14T00:00:00.000Z',
+    ...(options?.clock ? { clock: options.clock } : {}),
     initialState: {
       selectedModule: 'discovery' as FlagshipModuleId,
       blueprintRevealed: true as boolean,
@@ -113,14 +123,14 @@ export function createBlueprintFlagshipAgent() {
         run: (state, args) => {
           const nextId = args.moduleId as FlagshipModuleId
           const found = MODULES.find((m) => m.id === nextId) ?? MODULES[0]
-          return {
-            state: {
+          return createTransition(
+            {
               ...state,
               selectedModule: found.id,
               activeEndpoint: found.endpoint,
             },
-            result: { selectedModule: found.id, endpoint: found.endpoint },
-          }
+            { result: { selectedModule: found.id, endpoint: found.endpoint } },
+          )
         },
       },
       toggleBlueprint: {
@@ -135,13 +145,13 @@ export function createBlueprintFlagshipAgent() {
         run: (state, args) => {
           const nextOpen =
             typeof args.open === 'boolean' ? args.open : !state.blueprintRevealed
-          return {
-            state: {
+          return createTransition(
+            {
               ...state,
               blueprintRevealed: nextOpen,
             },
-            result: { blueprintRevealed: nextOpen },
-          }
+            { result: { blueprintRevealed: nextOpen } },
+          )
         },
       },
       setSpecDrawer: {
@@ -156,13 +166,13 @@ export function createBlueprintFlagshipAgent() {
         run: (state, args) => {
           const nextOpen =
             typeof args.open === 'boolean' ? args.open : !state.specDrawerOpen
-          return {
-            state: {
+          return createTransition(
+            {
               ...state,
               specDrawerOpen: nextOpen,
             },
-            result: { specDrawerOpen: nextOpen },
-          }
+            { result: { specDrawerOpen: nextOpen } },
+          )
         },
       },
     },
@@ -229,7 +239,10 @@ export function buildBlueprintFlagshipTools(
       },
       execute: () => ({
         snapshot: agent.snapshot(),
-        endpoints: MODULES.map((m) => ({ id: m.id, endpoint: m.endpoint })),
+        endpoints: [
+          ...MODULES.map((m) => ({ id: m.id, endpoint: m.endpoint })),
+          { id: 'llms-index', endpoint: '/llms.txt' },
+        ],
       }),
     },
   ]
