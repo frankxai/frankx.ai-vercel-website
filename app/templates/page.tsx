@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { v0Studies } from '@/content/v0/foundry'
 import { motion } from 'framer-motion'
 import {
   Gift,
@@ -370,7 +371,7 @@ export default function TemplatesPage() {
                   </p>
                   <div className="flex items-center gap-4 text-xs text-zinc-400">
                     <span className="flex items-center gap-1 text-emerald-400">
-                      <CheckSquare className="w-3.5 h-3.5" /> 19 live studies
+                      <CheckSquare className="w-3.5 h-3.5" /> {v0Studies.length} live studies
                     </span>
                     <span className="flex items-center gap-1 text-cyan-400">
                       <CheckSquare className="w-3.5 h-3.5" /> Next.js 16 Native
@@ -401,7 +402,7 @@ export default function TemplatesPage() {
             <div className="mb-8 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Gift className="w-5 h-5 text-emerald-300" />
-                <h2 className="text-2xl font-semibold text-white">Free Developer &amp; Creator Templates</h2>
+                <h2 className="text-2xl font-semibold text-white">Free developer and creator templates</h2>
               </div>
               <span className="text-xs text-zinc-500 font-medium">100% Free · No Lock-In</span>
             </div>

@@ -166,6 +166,13 @@ banned.push(
   ['app/testimonials/page.tsx', ['Real Stories', 'Real Creators', 'Success Stories', 'creators are using']],
 )
 
+// #1181: stats with no source in the repo, and a title-case label, removed in the copy pass.
+banned.push(
+  ['app/work-with-me/StudioClient.tsx', ["value: '110+'", 'Solution Designs', 'solution designs I contributed to']],
+  ['app/templates/page.tsx', ['19 live studies', 'Free Developer & Creator Templates', 'Free Developer &amp; Creator Templates']],
+  ['app/affiliates/page.tsx', ["expertNote: 'Privacy-focused web analytics.'", "expertNote: 'Hosting platform. This link is an affiliate link.'"]],
+)
+
 for (const [file, phrases] of banned) {
   test(file + ' does not publish an unsupported headcount', () => {
     const text = fs.readFileSync(path.join(root, file), 'utf8').toLowerCase()
@@ -341,4 +348,10 @@ test('no compiled page, component, lib or data file invites visitors to join a c
       assert.equal(hit, null, `${file}: ${hit?.[0]}`)
     }
   }
+})
+
+test('templates page derives its live-studies count from the v0 studies list', () => {
+  const page = fs.readFileSync(path.join(root, 'app/templates/page.tsx'), 'utf8')
+  assert.ok(page.includes("from '@/content/v0/foundry'"))
+  assert.ok(page.includes('{v0Studies.length} live studies'))
 })
