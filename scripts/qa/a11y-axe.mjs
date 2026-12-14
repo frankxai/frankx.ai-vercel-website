@@ -77,7 +77,15 @@ async function audit(browser, route, viewport) {
     const page = await context.newPage()
     await page.setViewport({ ...viewport, deviceScaleFactor: 1 })
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
-    const response = await page.goto(origin + route, { waitUntil: 'networkidle2', timeout: 90_000 })
+    // One retry for navigation-level failures only (a cold server can miss the
+    // first networkidle window). Findings are never retried.
+    let response
+    try {
+      response = await page.goto(origin + route, { waitUntil: 'networkidle2', timeout: 90_000 })
+    } catch (error) {
+      console.warn('navigation retry ' + route + ' [' + viewport.name + ']: ' + error.message)
+      response = await page.goto(origin + route, { waitUntil: 'networkidle2', timeout: 90_000 })
+    }
     assert.equal(response?.status(), 200, `${route} answered ${response?.status()}`)
     // Scroll the whole page once so in-view reveals (framer whileInView, GSAP
     // ScrollTrigger) settle into their final state; axe skips opacity:0 content,
@@ -127,6 +135,9 @@ async function main() {
       server.stderr.on('data', (d) => logs.push(d.toString()))
     }
     await waitForServer(server)
+    // Warm every audited route over plain HTTP first, so the browser pass never
+    // races a cold render.
+    for (const route of ROUTES) await fetch(origin + route, { signal: AbortSignal.timeout(60_000), cache: 'no-store' }).then((r) => r.arrayBuffer()).catch(() => {})
     browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
     for (const route of ROUTES) {
       for (const viewport of VIEWPORTS) {
@@ -145,6 +156,7 @@ async function main() {
     assert.equal(blocking.length, 0, 'Serious or critical accessibility violations (see list above)')
     report.result = 'pass'
   } catch (error) {
+    console.error(String(error?.stack || error))
     report.result = 'fail'
     report.error = String(error?.stack || error)
     throw error
