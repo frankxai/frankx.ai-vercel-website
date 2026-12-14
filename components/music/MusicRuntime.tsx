@@ -59,10 +59,10 @@ export function MusicLoadButton({ sunoId, title, className = '' }: { sunoId: str
   if (!SUNO_ID.test(sunoId)) return null
   const classes = `inline-flex min-h-11 items-center rounded-full border border-emerald-400/30 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 ${className}`
   return music?.canPlay(sunoId) ? (
-    <button type="button" className={classes} onClick={() => music.selectSuno(sunoId, title)} aria-label={`Play ${title}`}>
+    <button type="button" className={classes} onClick={() => music.selectSuno(sunoId, title)} aria-label={`${music.activeSunoId === sunoId ? 'Open player' : 'Play here'}: ${title.trim()}`}>
       {music.activeSunoId === sunoId ? 'Open player' : 'Play here'}
     </button>
-  ) : <a href={`https://suno.com/song/${sunoId}`} target="_blank" rel="noopener noreferrer" onClick={() => music?.stop()} className={classes} aria-label={`Listen to ${title} on Suno`}>Listen on Suno</a>
+  ) : <a href={`https://suno.com/song/${sunoId}`} target="_blank" rel="noopener noreferrer" onClick={() => music?.stop()} className={classes} aria-label={`Listen on Suno: ${title.trim()}`}>Listen on Suno</a>
 }
 
 /** Full catalog (playable and Suno-only tracks) for search. Fetched on first search so it stays out of every page's HTML. */

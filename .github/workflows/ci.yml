@@ -270,6 +270,23 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm run test:owned-canon:rendered
 
+      - name: Accessibility (axe, key routes)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        # axe-core WCAG 2.1 AA on /, /about, /blog, /music and /ai-architect at
+        # 1440px and 390px, reduced motion, after a full scroll. Serious and
+        # critical findings fail unless listed in scripts/qa/a11y-axe-baseline.json.
+        run: pnpm run test:a11y
+        timeout-minutes: 6
+
+      - name: Save accessibility report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: a11y-axe-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/a11y-axe
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Glass input keyboard, touch and motion journey
         run: node scripts/qa/glass-input-journey.mjs
         timeout-minutes: 6
