@@ -195,14 +195,21 @@ export function createAutonomousWorkbenchAgent(
             docId: { type: 'string', enum: DOC_IDS },
           },
         },
-        run: (state, args) =>
-          createTransition(
+        run: (state, args) => {
+          const nextDocId = args.docId as WorkbenchDocId
+          const visibleUnderFilter = getVisibleDocsForTag(state.filterTag).some(
+            (doc) => doc.id === nextDocId,
+          )
+          const nextFilterTag = visibleUnderFilter ? state.filterTag : 'all'
+          return createTransition(
             {
               ...state,
-              activeDocId: args.docId as WorkbenchDocId,
+              activeDocId: nextDocId,
+              filterTag: nextFilterTag,
             },
-            { result: { activeDocId: args.docId } },
-          ),
+            { result: { activeDocId: nextDocId, filterTag: nextFilterTag } },
+          )
+        },
       },
       setAudienceView: {
         description:
@@ -371,11 +378,6 @@ export function AutonomousOrgWorkbench({
 
   useEffect(() => {
     const syncSnapshot = (next: Readonly<AgentSnapshot<WorkbenchState>>) => {
-      const matching = getVisibleDocsForTag(next.state.filterTag)
-      if (matching.length > 0 && !matching.some((doc) => doc.id === next.state.activeDocId)) {
-        agent.act('openDoc', { docId: matching[0].id })
-        return
-      }
       roving.setActive(next.state.activeDocId)
       setSnapshot(next)
     }

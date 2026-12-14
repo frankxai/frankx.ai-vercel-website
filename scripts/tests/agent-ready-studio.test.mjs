@@ -830,4 +830,10 @@ test('shadcn Registry v2 manifests, SKILL.md, 2026 guide, and Guardrail 8.5 copy
     )
     assert.doesNotMatch(content, /\bOracle\b/i, `${rel} must contain zero Oracle claims`)
   }
+
+  // AutonomousOrgWorkbench reconciles filterTag inside openDoc rather than undoing navigation in subscribers
+  const workbenchSrc = readRepo('components/agentic/templates/AutonomousOrgWorkbench.tsx')
+  assert.match(workbenchSrc, /const nextFilterTag = visibleUnderFilter \? state\.filterTag : 'all'/)
+  const workbenchReg = JSON.parse(readRepo('public/r/sovereign-ops-workbench.json'))
+  assert.equal(workbenchReg.files[0].content, workbenchSrc)
 })
