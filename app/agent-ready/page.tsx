@@ -118,8 +118,8 @@ export default function AgentReadyPage() {
           <Image
             src="/images/agent-ready/one-url-two-audiences.jpg"
             alt="One URL, Two Audiences: Human Track vs Agent Track and Fail-Closed Human Approval"
-            width={1376}
-            height={768}
+            width={1344}
+            height={756}
             className="h-auto w-full object-cover"
             priority
           />
