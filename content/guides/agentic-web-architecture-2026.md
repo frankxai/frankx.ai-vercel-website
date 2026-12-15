@@ -56,6 +56,8 @@ You can inspect and test the working implementation of every pattern in this gui
 
 ## The six-pillar architecture at a glance
 
+![One URL, Two Audiences: Human Track vs Agent Track and Fail-Closed Human Approval](/images/agent-ready/one-url-two-audiences.jpg)
+
 An agent-ready web surface does not require a new database or a heavy runtime dependency. In Next.js 16, six small architectural contracts cover discovery, rendering, state transitions, and safety:
 
 | Pillar | Surface / Header | Engineering requirement | Failure mode if omitted |
@@ -66,6 +68,8 @@ An agent-ready web surface does not require a new database or a heavy runtime de
 | **4. Protocol discovery** | `/.well-known/mcp.json` + `/.well-known/api-catalog` | Valid MCP Server Card (`description` `<= 95` chars) + [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html) `application/linkset+json` | Agents scrape HTML tables instead of calling typed read-only endpoints |
 | **5. Portable UI & skills** | `/r/registry.json` + `/.well-known/agent-skills/` | [shadcn Registry v2](https://ui.shadcn.com/docs/registry) items (`dependencies: []`) + portable `SKILL.md` | Builders cannot adopt your UI contracts without vendor lock-in |
 | **6. Fail-closed safety** | `allow()` + WebMCP policy | Block cookie/storage access and keep payments, credentials, and sends human-confirmed | Prompt injection escalates into data leakage or unauthorized transactions |
+
+![The Honest Agentic Funnel: AEO/GEO, Diagnostic, DemandSignal, and Human Commerce](/images/agent-ready/honest-agentic-funnel.jpg)
 
 ---
 
