@@ -1,6 +1,6 @@
 ---
 title: "Agent Card (A2A) spec — the portability contract"
-description: "Field-by-field walkthrough of the Google A2A Agent Card — the JSON document that describes your agent's identity, capabilities, and skills. Used by BCG's enterprise agent playbook and every multi-agent mesh worth shipping."
+description: "Field-by-field walkthrough of the A2A Agent Card — the JSON document that describes your agent's identity, capabilities, and skills."
 date: "2026-04-24"
 author: "Frank"
 category: "AI Agents"
@@ -9,7 +9,9 @@ tags: ["AI Agents", "A2A", "Agent Card", "Interoperability", "Oracle OAS"]
 
 # The Agent Card
 
-The Google [Agent-to-Agent (A2A) protocol](https://a2a-protocol.org/) defines a JSON document called an **Agent Card** that describes an AI agent's identity, capabilities, and how to talk to it. It's served at `/.well-known/agent.json` on the agent's domain. Any A2A-compatible client can fetch it, understand the agent's skills, and know how to make a request.
+> **Updated 15 Dec 2026.** This guide was written against the pre-0.3 A2A spec, and parts are out of date. Since A2A 0.3.0 (30 Jul 2025) the Agent Card is served at `/.well-known/agent-card.json`; the paths below are corrected. A2A 1.0 (12 Mar 2026) also changed the card shape: the agent endpoint moved from `url` into `supportedInterfaces`, and auth is declared with `securitySchemes`. The JSON and zod examples below still show the older shape. Check the [current specification](https://a2a-protocol.org/latest/specification/) before you ship a Card.
+
+The [Agent2Agent (A2A) protocol](https://a2a-protocol.org/) defines a JSON document called an **Agent Card** that describes an AI agent's identity, capabilities, and how to talk to it. It's served at `/.well-known/agent-card.json` on the agent's domain. Any A2A-compatible client can fetch it, understand the agent's skills, and know how to make a request.
 
 This is the portability contract. Ship an Agent Card with your agent and:
 
@@ -17,7 +19,7 @@ This is the portability contract. Ship an Agent Card with your agent and:
 - A multi-agent orchestrator can route requests to you.
 - When you re-implement the agent on a different stack (Claude SDK, Google ADK, n8n), **the Agent Card stays the same.**
 
-BCG's enterprise agent playbook treats the Agent Card as the discovery contract between agents in a mesh. It is, right now in 2026, the cleanest standardized spec for agent identity.
+The Agent Card is the discovery contract between agents in a mesh. It is, right now in 2026, the cleanest standardized spec for agent identity.
 
 This guide walks every field of the A2A Agent Card, with examples, gotchas, and production notes.
 
@@ -205,7 +207,7 @@ Once you publish a skill with `id: "research-with-sources"`, keep it stable. Oth
 
 Two requirements:
 
-1. **Serve it at `/.well-known/agent.json`** on the agent's domain. This is convention; don't put it anywhere else.
+1. **Serve it at `/.well-known/agent-card.json`** on the agent's domain. This is convention; don't put it anywhere else.
 2. **Set the right headers.** Content-Type `application/json` and `Access-Control-Allow-Origin: *` (so cross-origin A2A clients can discover it).
 
 In Next.js:
@@ -216,7 +218,7 @@ export default {
   async headers() {
     return [
       {
-        source: '/.well-known/agent.json',
+        source: '/.well-known/agent-card.json',
         headers: [
           { key: 'Content-Type', value: 'application/json' },
           { key: 'Access-Control-Allow-Origin', value: '*' },
@@ -227,7 +229,7 @@ export default {
 }
 ```
 
-And the file itself goes in `public/.well-known/agent.json`.
+And the file itself goes in `public/.well-known/agent-card.json`.
 
 ---
 
@@ -316,7 +318,7 @@ Callers use `examples` to decide if your skill is the right match for their inte
 
 ### 5. CORS is a common gotcha
 
-If another agent on a different origin tries to fetch your Agent Card and gets a CORS error, they can't discover you. Set `Access-Control-Allow-Origin: *` on `/.well-known/agent.json` unless you have a specific reason not to.
+If another agent on a different origin tries to fetch your Agent Card and gets a CORS error, they can't discover you. Set `Access-Control-Allow-Origin: *` on `/.well-known/agent-card.json` unless you have a specific reason not to.
 
 ---
 
@@ -324,10 +326,10 @@ If another agent on a different origin tries to fetch your Agent Card and gets a
 
 Before exposing an Agent Card in production:
 
-- [ ] All required fields populated (`name`, `description`, `url`, `version`, `capabilities`, `authentication`, `defaultInputModes`, `defaultOutputModes`, `skills`)
+- [ ] All required fields populated (A2A 1.0: `name`, `description`, `supportedInterfaces`, `version`, `capabilities`, `defaultInputModes`, `defaultOutputModes`, `skills`)
 - [ ] At least one skill with `id`, `name`, `description`, and 2+ examples
 - [ ] `url` is reachable from the public internet
-- [ ] Served at `/.well-known/agent.json` with `Content-Type: application/json` and CORS headers
+- [ ] Served at `/.well-known/agent-card.json` with `Content-Type: application/json` and CORS headers
 - [ ] Validated against the A2A schema
 - [ ] No secrets in the Card
 - [ ] Auth scheme is documented — `"none"` is acceptable for open agents but means you **must** add rate limits at a network layer
@@ -340,7 +342,5 @@ Before exposing an Agent Card in production:
 
 - [The six primitives of an AI agent](/blog/six-primitives-ai-agent) — the mental model
 - [First Agent Primer](/guides/first-agent-primer) — ship your first agent end-to-end
-- [Google A2A protocol](https://a2a-protocol.org/) — the authoritative spec
+- [A2A protocol specification](https://a2a-protocol.org/latest/specification/) — the authoritative spec
 - [Build Your First AI Agent workshop](/workshops/build-first-ai-agent) — live version
-
-When you publish your Card, drop the URL at `frankx.ai/workshops/build-first-ai-agent` (gallery section — coming soon) and we'll feature agents with well-crafted Cards.
