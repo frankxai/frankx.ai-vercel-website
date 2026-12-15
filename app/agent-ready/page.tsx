@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
@@ -112,6 +113,21 @@ export default function AgentReadyPage() {
             </a>
           </div>
         </header>
+
+        <figure className="mb-14 overflow-hidden rounded-2xl border border-white/10 bg-[#faf8f5]">
+          <Image
+            src="/images/agent-ready/one-url-two-audiences.jpg"
+            alt="One URL, Two Audiences: Human Track vs Agent Track and Fail-Closed Human Approval"
+            width={1376}
+            height={768}
+            className="h-auto w-full object-cover"
+            priority
+          />
+          <figcaption className="border-t border-zinc-200 bg-[#faf8f5] px-5 py-3 text-xs text-zinc-700">
+            The 6-Pillar Agentic Web architecture: serving visual Next.js 16 surfaces to people and
+            RFC 9727 / SEP-2127 / WebMCP contracts to coding agents on the same canonical URL.
+          </figcaption>
+        </figure>
 
         <AgentReadyStudio />
 
