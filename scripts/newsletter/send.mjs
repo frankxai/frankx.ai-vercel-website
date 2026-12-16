@@ -67,41 +67,52 @@ async function resend(pathname, init = {}) {
   return body
 }
 
-/**
- * Resend renamed Audiences to Segments; the current /broadcasts docs list
- * `segment_id` as required and no longer document `audience_id`, but the estate
- * (including /api/subscribe) is still on the legacy audience model and the
- * migration guide is silent on whether broadcasts still accept the old key.
- * Try the documented field, fall back once, and say which one worked — this is
- * not a hypothetical back-compat branch, it is an unresolved API question that
- * would otherwise surface for the first time mid-send.
- */
+const editionKeys = ['creation-chronicles', 'ai-architect', 'music-lab', 'arcanea', 'investor', 'inner-circle']
+const editionNames = ['Frontier Intelligence', 'AI Architect Dispatch', 'Music Letters', 'The Living Atlas', 'Freedom Engine', 'Frontier Lab']
+function routeFor(edition) {
+  const idx = editionKeys.indexOf(edition)
+  if (idx < 0) return null
+  const topicMode = process.env.FRANKX_EDITION_MODE === 'topics'
+  if (process.env.FRANKX_EDITION_MODE && !['segments','topics'].includes(process.env.FRANKX_EDITION_MODE)) return null
+  const prefix = topicMode ? 'FRANKX_TOPIC_' : 'FRANKX_EDITION_'
+  const values = editionKeys.map(key => process.env[prefix + key.replace(/-/g, '_').toUpperCase()])
+  const id = values[idx]
+  const valid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
+  if (!id || !valid.test(id) || id === IDENTITY.audienceId || id === process.env.RESEND_AUDIENCE_ID ||
+      values.filter(v => v === id).length !== 1) return null
+  const segment = topicMode ? process.env.FRANKX_VERIFIED_POOL : id
+  if (!segment || !valid.test(segment) || (topicMode && values.includes(segment))) return null
+  return { segment, topic: topicMode ? id : null, name: 'FrankX - ' + editionNames[idx] }
+}
+
+async function verifyTarget(id, route) {
+  if (!id) throw new Error('No broadcast id')
+  const draft = await resend('/broadcasts/' + id)
+  if (draft.id !== id || draft.segment_id !== route.segment ||
+      (draft.topic_id ?? null) !== route.topic || draft.status !== 'draft') {
+    throw new Error('Unverified broadcast filters or state. Do not send.')
+  }
+}
+
 async function createBroadcast(n) {
   const { issue, html, text } = renderIssue(n)
-  const base = {
-    from: IDENTITY.from,
-    reply_to: IDENTITY.replyTo,
-    subject: issue.subject,
-    html,
-    text,
-    name: `Issue ${issue.issue} — ${issue.subject}`,
+  const route = routeFor(issue.edition)
+  if (!route) throw new Error('A distinct edition route and explicit issue.edition are required')
+  if (route.topic) {
+    const info = await resend('/topics/' + route.topic)
+    if (info.id !== route.topic || info.name !== route.name || info.default_subscription !== 'opt_out') {
+      throw new Error('Edition requires an exact, opt-out-by-default topic')
+    }
   }
-
-  try {
-    const b = await resend('/broadcasts', {
-      method: 'POST',
-      body: JSON.stringify({ segment_id: IDENTITY.audienceId, ...base }),
-    })
-    return { issue, broadcastId: b.id, keyUsed: 'segment_id' }
-  } catch (err) {
-    if (!/4\d\d/.test(String(err.message))) throw err
-    console.log('segment_id rejected — retrying with legacy audience_id')
-    const b = await resend('/broadcasts', {
-      method: 'POST',
-      body: JSON.stringify({ audience_id: IDENTITY.audienceId, ...base }),
-    })
-    return { issue, broadcastId: b.id, keyUsed: 'audience_id' }
-  }
+  const b = await resend('/broadcasts', {
+    method: 'POST',
+    body: JSON.stringify({
+      segment_id: route.segment, ...(route.topic ? { topic_id: route.topic } : {}), from: IDENTITY.from, reply_to: IDENTITY.replyTo,
+      subject: issue.subject, html, text, name: 'Issue ' + issue.issue + ' — ' + issue.subject,
+    }),
+  })
+  await verifyTarget(b.id, route)
+  return { issue, broadcastId: b.id, keyUsed: route.topic ? 'segment_id + topic_id' : 'segment_id' }
 }
 
 const [mode, num, ...rest] = process.argv.slice(2)
@@ -176,7 +187,7 @@ if (mode === 'stage') {
 if (mode === 'send') {
   requirePostal()
   if (!rest.includes('--confirm')) {
-    console.error('Refusing to broadcast without --confirm. This sends to the full audience.')
+    console.error('Refusing to broadcast without --confirm. Review the edition and its audience first.')
     process.exit(1)
   }
   if (issue.data.gateStatus !== 'pass') {

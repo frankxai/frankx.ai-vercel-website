@@ -1,4 +1,5 @@
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import { createRedisClient } from '@/lib/redis-client'
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { musicPromptsEmail } from '@/lib/email-templates'
 import { welcomeEmail1 } from '@/lib/email-templates-welcome'
@@ -25,6 +26,23 @@ const TOPICS = {
   'product-updates': '811064ed-7444-45db-9a2a-fd8c83a21053',
 } as const
 
+const editionKeys = ['creation-chronicles', 'ai-architect', 'music-lab', 'arcanea', 'investor', 'inner-circle']
+const editionNames = ['Frontier Intelligence', 'AI Architect Dispatch', 'Music Letters', 'The Living Atlas', 'Freedom Engine', 'Frontier Lab']
+function routeFor(edition: string) {
+  const idx = editionKeys.indexOf(edition)
+  if (idx < 0) return null
+  const topicMode = process.env.FRANKX_EDITION_MODE === 'topics'
+  if (process.env.FRANKX_EDITION_MODE && !['segments','topics'].includes(process.env.FRANKX_EDITION_MODE)) return null
+  const prefix = topicMode ? 'FRANKX_TOPIC_' : 'FRANKX_EDITION_'
+  const values = editionKeys.map(key => process.env[prefix + key.replace(/-/g, '_').toUpperCase()])
+  const id = values[idx]
+  const valid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
+  if (!id || !valid.test(id) || id === AUDIENCE_ID || id === process.env.RESEND_AUDIENCE_ID ||
+      values.filter(v => v === id).length !== 1) return null
+  const segment = topicMode ? process.env.FRANKX_VERIFIED_POOL : id
+  if (!segment || !valid.test(segment) || (topicMode && values.includes(segment))) return null
+  return { segment, topic: topicMode ? id : null, name: 'FrankX - ' + editionNames[idx] }
+}
 type TopicKey = keyof typeof TOPICS
 const TOPIC_KEYS = Object.keys(TOPICS) as TopicKey[]
 
@@ -163,6 +181,114 @@ function preferenceSignature(email: string, payload: string) {
   return createHmac('sha256', PREFERENCES_SECRET)
     .update(`${email}\n${payload}`)
     .digest('base64url')
+}
+
+async function editionRequest(email: string, key: string, remove: boolean, token: string) {
+  const route = routeFor(key)
+  const unavailable = () => NextResponse.json({ error: 'Edition preferences unavailable. Nothing confirmed.' }, { status: 503 })
+  if (!route || !PREFERENCES_SECRET) return unavailable()
+  const { segment, topic } = route
+  const headers = { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' }
+  if (topic) {
+    const check = await fetch('https://api.resend.com/topics/' + topic, { headers, cache: 'no-store' })
+    if (!check.ok) return unavailable()
+    const info = await check.json()
+    if (info.id !== topic || info.name !== route.name || info.default_subscription !== 'opt_out') return unavailable()
+  }
+  const operation = JSON.stringify([key, segment, topic, remove])
+  const marker = 'edition:pending:' + preferenceSignature(email, 'edition:' + key)
+  const pending = createRedisClient()
+  if (!token) {
+    const expiry = String(Date.now() + PREFERENCE_TOKEN_TTL_MS)
+    const nonce = randomUUID()
+    const signed = expiry + '.' + nonce + '.' + preferenceSignature(email, operation + expiry + nonce)
+    const stored = await pending.set(marker, nonce, { px: PREFERENCE_TOKEN_TTL_MS }).catch(() => null)
+    if (stored !== 'OK') return unavailable()
+    const params = new URLSearchParams({ edition: key, action: remove ? 'remove' : 'add', verify: signed })
+    await sendEmail({
+      to: email,
+      subject: 'Confirm one FrankX edition',
+      text: [
+        (remove ? 'Remove ' : 'Add ') + route.name + ' only. Other choices stay unchanged.',
+        'Open this link within 30 minutes and re-enter your email to confirm.',
+        siteConfig.url + '/newsletter/preferences?' + params.toString(),
+        'If you did not ask for this change, ignore this email.',
+      ].join('\n'),
+    })
+    return NextResponse.json({ confirmationRequired: true, message: 'Check your email to confirm this edition.' }, { status: 202 })
+  }
+  const [exp, nonce, signature, ...rest] = token.split('.')
+  const expected = preferenceSignature(email, operation + exp + nonce)
+  if (rest.length || !expected || !/^\d{13}$/.test(exp) || Number(exp) <= Date.now() ||
+      !signature || Buffer.byteLength(signature) !== Buffer.byteLength(expected) ||
+      !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+    return NextResponse.json({ error: 'Invalid or expired confirmation.' }, { status: 401 })
+  }
+  // A later request, including an opt-out, invalidates the prior link for this edition only.
+  const isCurrent = async () => {
+    const value = await pending.get<string>(marker).catch(() => null)
+    return value !== null && value === nonce && Number(exp) > Date.now()
+  }
+  if (!(await isCurrent())) return unavailable()
+  const base = 'https://api.resend.com/contacts'
+  const contact = base + '/' + encodeURIComponent(email)
+  const get = () => fetch(contact, { headers, cache: 'no-store' })
+  let found = await get()
+  if (found.status === 404 && !remove) {
+    const created = await fetch(base, { method: 'POST', headers, body: JSON.stringify({
+      email, topics: Object.values(TOPICS).map(id => ({ id, subscription: 'opt_out' })),
+    }) })
+    if (!created.ok && created.status !== 409) return unavailable()
+    found = await get()
+  }
+  if (!found.ok) return unavailable()
+  const current = await found.json()
+  if (!remove && current.unsubscribed !== false) {
+    return NextResponse.json({ error: 'Global email preferences prevent this subscription.' }, { status: 409 })
+  }
+  if (typeof current.id !== 'string' || !current.id) return unavailable()
+  const record = base + '/' + encodeURIComponent(current.id)
+  async function lookup(kind: 'segments' | 'topics', id: string) {
+    let cursor = ''
+    for (let page = 0; page < 10; page++) {
+      const response = await fetch(record + '/' + kind + cursor, { headers, cache: 'no-store' })
+      if (!response.ok) return null
+      const list = await response.json()
+      if (!Array.isArray(list.data)) return null
+      const hit = list.data.find((item: { id: string }) => item.id === id)
+      if (hit && kind === 'segments') return true
+      if (hit) return hit.subscription === 'opt_in' ? true : hit.subscription === 'opt_out' ? false : null
+      if (!list.has_more) return kind === 'segments' ? false : null
+      const last = list.data.at(-1)?.id
+      if (!last) return null
+      cursor = '?after=' + encodeURIComponent(last)
+    }
+    return null
+  }
+  // With topics the shared pool must survive removal of any single edition.
+  if (!topic || !remove) {
+    const before = await lookup('segments', segment)
+    if (before === null) return unavailable()
+    if (before === remove) {
+      if (!(await isCurrent())) return unavailable()
+      const change = await fetch(record + '/segments/' + segment, { method: remove ? 'DELETE' : 'POST', headers })
+      if (!change.ok || (await lookup('segments', segment)) !== !remove) return unavailable()
+    }
+  }
+  if (topic) {
+    const optedIn = await lookup('topics', topic)
+    if (optedIn === null) return unavailable()
+    if (optedIn === remove) {
+      if (!(await isCurrent())) return unavailable()
+      const change = await fetch(record + '/topics', {
+        headers, method: 'PATCH',
+        body: JSON.stringify([{ id: topic, subscription: remove ? 'opt_out' : 'opt_in' }]),
+      })
+      if (!change.ok || (await lookup('topics', topic)) !== !remove) return unavailable()
+    }
+  }
+  if (!(await isCurrent())) return unavailable()
+  return NextResponse.json({ success: true, message: remove ? 'Edition removed.' : 'Edition confirmed.' })
 }
 
 function createPreferenceToken(email: string, topics: TopicKey[]) {
@@ -380,12 +506,12 @@ async function updateContactTopics(email: string, selectedTopicKeys: Array<keyof
         Authorization: `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        topics: Object.entries(TOPICS).map(([key, id]) => ({
+      body: JSON.stringify(
+        Object.entries(TOPICS).map(([key, id]) => ({
           id,
           subscription: selected.has(key as keyof typeof TOPICS) ? 'opt_in' : 'opt_out',
         })),
-      }),
+      ),
     },
   )
 }
@@ -452,6 +578,22 @@ export async function POST(request: NextRequest) {
         { error: 'Email service not configured. Please try again later.' },
         { status: 500 },
       )
+    }
+
+    const edition = typeof raw.listType === 'string' ? raw.listType : ''
+    if (raw.editionAction !== undefined || raw.editionToken !== undefined || source.startsWith('newsletter-track-')) {
+      const action = raw.editionAction ?? 'add'
+      if (!editionKeys.includes(edition) || !['add', 'remove'].includes(String(action)) ||
+          typeof action !== 'string' || hasExplicitTopics || preferenceToken ||
+          (raw.editionToken !== undefined && typeof raw.editionToken !== 'string')) {
+        return NextResponse.json({ error: 'Invalid edition request.' }, { status: 400 })
+      }
+      const confirmation = typeof raw.editionToken === 'string' ? raw.editionToken : ''
+      if (!confirmation && action === 'add' && routeFor(edition) && PREFERENCES_SECRET) {
+        const saved = await captureGrowthLead(request, { email, name, listType: edition, source, intention, raw })
+        if (!saved.ok) return NextResponse.json({ error: 'Request could not be saved.' }, { status: saved.status })
+      }
+      return await editionRequest(email, edition, action === 'remove', confirmation)
     }
 
     if (hasExplicitTopics || preferenceToken) {

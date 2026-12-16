@@ -80,10 +80,11 @@ function TrackRow({ stream }: { stream: NewsletterStream }) {
         body: JSON.stringify({
           email,
           listType: stream.listType,
+          editionAction: 'add',
           source: `newsletter-track-${stream.id}`,
         }),
       })
-      if (res.ok) {
+      if (res.status === 202 && (await res.clone().json()).confirmationRequired === true) {
         trackWaitlistJoin(
           { product: stream.listType, source: `newsletter-track-${stream.id}` },
           await res.clone().json().catch(() => null),
@@ -131,7 +132,7 @@ function TrackRow({ stream }: { stream: NewsletterStream }) {
         {status === 'success' ? (
           <div className="flex items-center gap-2 border border-emerald-500/30 bg-[#0e0e0e] px-4 py-3 text-sm text-[#ededed]">
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            <span>Subscribed to {stream.name}.</span>
+            <span>Check your email to confirm {stream.name}.</span>
           </div>
         ) : (
           <form onSubmit={handleSubscribe} className="flex gap-2">

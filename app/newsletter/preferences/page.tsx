@@ -34,6 +34,9 @@ function tokenTopics(token: string) {
 
 function PreferencesContent() {
   const searchParams = useSearchParams()
+  const [edition, setEdition] = useState(searchParams.get('edition') ?? '')
+  const verification = searchParams.get('verify') ?? ''
+  const action = verification ? searchParams.get('action') : 'remove'
   const preferenceToken = searchParams.get('token') ?? ''
   const confirmedTopics = useMemo(() => tokenTopics(preferenceToken), [preferenceToken])
   const [email, setEmail] = useState('')
@@ -75,8 +78,10 @@ function PreferencesContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
-          topics: selectedTopics,
-          preferenceToken: tokenMatchesSelection ? preferenceToken : undefined,
+          ...(edition ? { listType: edition, editionAction: action, editionToken: verification } : {
+            topics: selectedTopics,
+            preferenceToken: tokenMatchesSelection ? preferenceToken : undefined,
+          }),
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -119,10 +124,10 @@ function PreferencesContent() {
         </div>
 
         <p className="mb-8 text-sm leading-relaxed text-white/50">
-          Saving changes requires email confirmation. FrankX sends a short-lived
+          {edition ? 'Confirm this change by email. Other editions stay unchanged.' : <>Saving changes requires email confirmation. FrankX sends a short-lived
           link with no email address in the URL; open it and re-enter the same
           email to apply the requested topics. This page does not display your
-          current provider settings, so select the complete set you want to receive.
+          current provider settings, so select the complete set you want to receive.</>}
         </p>
 
         {preferenceToken && (
@@ -155,7 +160,20 @@ function PreferencesContent() {
             />
           </div>
 
-          {/* Topic toggles */}
+          <label className="mb-5 block">
+            {verification ? 'Edition to ' + action : 'Manage topics or remove one edition'}
+            <select disabled={Boolean(verification || preferenceToken)} className="mt-2 block min-h-12 w-full rounded-lg bg-neutral-900 p-3 text-white"
+              value={edition} onChange={(e) => { setEdition(e.target.value); setStatus('idle') }}>
+              <option value="">General topics</option>
+              <option value="creation-chronicles">Frontier Intelligence</option>
+              <option value="ai-architect">AI Architect Dispatch</option>
+              <option value="music-lab">FrankX Music Letters</option>
+              <option value="arcanea">The Living Atlas</option>
+              <option value="investor">Freedom Engine</option>
+              <option value="inner-circle">Frontier Lab</option>
+            </select>
+          </label>
+          {!edition && (
           <div className="mb-8 space-y-3">
             {TOPICS.map((topic) => {
               const isOn = selected.has(topic.id)
@@ -195,6 +213,7 @@ function PreferencesContent() {
             })}
           </div>
 
+          )}
           {/* Save button */}
           <button
             type="submit"
@@ -211,6 +230,8 @@ function PreferencesContent() {
                 <Check className="h-4 w-4" aria-hidden="true" />
                 Preferences saved
               </>
+            ) : verification ? (
+              action === 'remove' ? 'Confirm removal' : 'Confirm edition'
             ) : tokenMatchesSelection ? (
               'Confirm preferences'
             ) : (
