@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrankX — Orbital Glass &amp; Liquid Intelligence | Production Design v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       FRANKX PRODUCTION DESIGN DNA v2 (globals.css + liquid.css + orbital-glass)
+       ========================================================================= */
+    :root {
+      color-scheme: dark;
+      --bg-void: #0a0a0b;
+      --bg-space: #111113;
+      --bg-elevated: #1a1a1f;
+
+      --brand-emerald: #10b981;
+      --brand-cyan: #43bfe3;
+      --brand-cyan-deep: #06b6d4;
+      --brand-gold: #f59e0b;
+      --brand-amber-soft: #fbbf24;
+
+      --text-primary: rgba(255, 255, 255, 0.95);
+      --text-secondary: rgba(255, 255, 255, 0.72);
+      --text-tertiary: rgba(255, 255, 255, 0.48);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-default: rgba(255, 255, 255, 0.14);
+
+      /* Two-spectrum defaults: tech */
+      --liquid-tint-1: var(--brand-emerald);
+      --liquid-tint-2: var(--brand-cyan);
+      --liquid-tint-3: var(--brand-cyan-deep);
+      --liquid-glass-bg: rgba(255, 255, 255, 0.06);
+      --liquid-glass-bg-strong: rgba(255, 255, 255, 0.09);
+      --liquid-glass-border: rgba(255, 255, 255, 0.14);
+      --liquid-glass-blur: 18px;
+      --liquid-glass-saturate: 135%;
+      --liquid-radius: 2rem;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+      --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --max-w: 1280px;
+    }
+
+    [data-spectrum="tech"] {
+      --liquid-tint-1: #10b981;
+      --liquid-tint-2: #06b6d4;
+      --liquid-tint-3: #43bfe3;
+    }
+
+    [data-spectrum="soul"] {
+      --liquid-tint-1: #f59e0b;
+      --liquid-tint-2: #fbbf24;
+      --liquid-tint-3: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── Verbatim Liquid Glass Recipe (lib/liquid/liquid.css) ──
+       Hard rule: No drop shadow on glass; inset highlight + meniscus only. */
+    .liquid-glass {
+      position: relative;
+      border-radius: var(--liquid-radius);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--liquid-glass-border);
+      color: var(--text-primary);
+      isolation: isolate;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition:
+        background 350ms var(--ease-emphasized),
+        border-color 350ms var(--ease-emphasized),
+        transform 350ms var(--ease-out);
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .liquid-glass {
+        background: color-mix(in srgb, rgba(17, 17, 19, 0.72) 70%, transparent);
+        -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturate));
+        backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturate));
+      }
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--liquid-tint-2) 48%, transparent),
+        transparent 38%,
+        transparent 62%,
+        color-mix(in srgb, var(--liquid-tint-1) 30%, transparent)
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .liquid-glass--interactive:hover {
+      background: color-mix(in srgb, rgba(255, 255, 255, 0.1) 65%, rgba(17, 17, 19, 0.7));
+      border-color: color-mix(in srgb, var(--liquid-tint-2) 38%, var(--liquid-glass-border));
+    }
+
+    /* Spectrum Text Gradient */
+    .italic-wash {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(120deg, var(--liquid-tint-1), var(--liquid-tint-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--liquid-tint-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--liquid-tint-1), var(--liquid-tint-2));
+    }
+
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      transition: background 220ms var(--ease-emphasized), border-color 220ms var(--ease-emphasized), transform 220ms var(--ease-out);
+    }
+
+    .pill-cta:hover, .pill-cta:focus-visible {
+      border-color: var(--liquid-tint-2);
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .pill-cta--primary {
+      background: linear-gradient(135deg, var(--liquid-tint-1), var(--liquid-tint-2));
+      border-color: transparent;
+      color: #071012;
+      font-weight: 700;
+    }
+
+    .pill-cta--primary:hover, .pill-cta--primary:focus-visible {
+      filter: brightness(1.08);
+      border-color: transparent;
+    }
+
+    .pill-cta--sm {
+      padding: 7px 15px;
+      font-size: 0.78rem;
+    }
+
+    /* ── Prototype Bar ── */
+    .proto-bar {
+      background: #0d0e12;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 70;
+    }
+
+    .proto-bar.hidden { display: none; }
+    .proto-bar a, .proto-bar button {
+      border: 1px solid rgba(67, 191, 227, 0.35);
+      background: rgba(67, 191, 227, 0.08);
+      color: var(--text-primary);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    /* ── Floating Liquid-Glass Pill Navbar ── */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px 10px 22px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-emerald), var(--brand-cyan));
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* ── Act I: Hero + Guided Intent Compass ── */
+    .hero-stage {
+      position: relative;
+      min-height: 92vh;
+      padding: 72px 0 84px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      transform: scale(1.04);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(65% 65% at 18% 28%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(55% 55% at 82% 24%, rgba(6, 182, 212, 0.14), transparent 65%),
+        linear-gradient(180deg, rgba(10, 10, 11, 0.72) 0%, rgba(10, 10, 11, 0.58) 50%, #0a0a0b 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.85rem, 5.6vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin: 0 0 20px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px 8px 8px;
+      border-radius: 9999px;
+      margin-top: 22px;
+    }
+
+    .audio-pill img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(67, 191, 227, 0.4);
+    }
+
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .wave span {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--brand-cyan);
+      display: block;
+    }
+
+    .audio-pill.playing .wave span {
+      animation: eqBar 0.8s infinite ease-in-out alternate;
+    }
+
+    .audio-pill.playing .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .audio-pill.playing .wave span:nth-child(3) { animation-delay: 0.3s; }
+    .audio-pill.playing .wave span:nth-child(4) { animation-delay: 0.2s; }
+    .audio-pill.playing .wave span:nth-child(5) { animation-delay: 0.45s; }
+
+    @keyframes eqBar {
+      from { height: 4px; }
+      to { height: 16px; }
+    }
+
+    /* Guided Intent Compass */
+    .compass-card {
+      border-radius: 2.25rem;
+      padding: 28px;
+    }
+
+    .compass-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .compass-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 200ms var(--ease-emphasized), border-color 200ms var(--ease-emphasized), color 200ms ease;
+    }
+
+    .compass-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(67, 191, 227, 0.55);
+      color: var(--text-primary);
+    }
+
+    .compass-list {
+      margin: 14px 0 18px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .compass-list li { margin-bottom: 6px; }
+
+    .compass-proof {
+      padding: 10px 14px;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--brand-cyan);
+      margin-bottom: 18px;
+    }
+
+    /* ── Act II: LIVE ORBITAL GLASS STAGE (orbital-glass.module.css faithful) ── */
+    .section-pad {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.08;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 440px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .og-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0a0a0b;
+      min-height: 600px;
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      container-name: og-stage;
+    }
+
+    .og-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      scale: 1.05;
+    }
+
+    .og-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .og-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(115% 88% at 50% 50%, rgba(10, 10, 11, 0.34), rgba(10, 10, 11, 0.72));
+    }
+
+    .og-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .og-path {
+      fill: none;
+      stroke: color-mix(in srgb, var(--liquid-tint-2) 44%, transparent);
+      stroke-width: 0.22;
+      stroke-dasharray: 1.2 1.2;
+    }
+
+    /* Central Focal Lens (layer 4) */
+    .og-lens {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 280px;
+      height: 280px;
+      border-radius: 9999px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px;
+      background: rgba(16, 17, 20, 0.62);
+    }
+
+    /* Orbiting Satellite Chips — NO transition:all, NO element opacity animation! */
+    .og-chip {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 204px;
+      padding: 12px 15px;
+      border-radius: 1.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 19, 24, var(--og-a, 0.72));
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      backdrop-filter: blur(16px) saturate(135%);
+      transition: border-color 200ms var(--ease-emphasized), background-color 200ms var(--ease-emphasized);
+      will-change: transform;
+    }
+
+    .og-chip:hover, .og-chip:focus-visible, .og-chip.is-active {
+      border-color: var(--brand-cyan);
+      background: rgba(18, 28, 30, 0.88);
+      outline: none;
+    }
+
+    .og-chip-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--brand-emerald);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .og-chip-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .og-chip-detail {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .og-pause-btn {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      z-index: 6;
+    }
+
+    @media (max-width: 960px) {
+      .og-stage {
+        aspect-ratio: auto;
+        min-height: auto;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .og-svg, .og-pause-btn { display: none; }
+      .og-lens {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+        border-radius: 1.75rem;
+      }
+      .og-chip {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100%;
+      }
+    }
+
+    /* ── Act III: Who We Work With (Rounded Liquid Cards) ── */
+    .vertical-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .vertical-pill {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 1.75rem;
+      cursor: pointer;
+    }
+
+    .vertical-pill.active {
+      border-color: var(--brand-cyan);
+      background: rgba(16, 185, 129, 0.11);
+    }
+
+    .vertical-stage {
+      border-radius: 2.5rem;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .vertical-img {
+      border-radius: 1.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      aspect-ratio: 16 / 10;
+    }
+
+    .vertical-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Act IV: Mind Palace 3x3 Atlas (GSAP ScrollTrigger) ── */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .atlas-room {
+      border-radius: 2rem;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .atlas-room--center {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.08));
+    }
+
+    .atlas-coord {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--brand-cyan);
+      letter-spacing: 0.15em;
+    }
+
+    .private-world-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 16px 22px;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── Act V: Soul Spectrum Band (Gold/Amber) ── */
+    .soul-band {
+      background:
+        radial-gradient(60% 55% at 22% 20%, rgba(245, 158, 11, 0.11), transparent 60%),
+        radial-gradient(50% 50% at 85% 75%, rgba(251, 191, 36, 0.07), transparent 60%),
+        #0a0a0b;
+    }
+
+    .sanctuary-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .sanc-pill {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sanc-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #140e02;
+      border-color: transparent;
+    }
+
+    .book-shelf {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 38px;
+      margin-bottom: 28px;
+    }
+
+    .book-item {
+      border-radius: 1.5rem;
+      padding: 12px;
+    }
+
+    .book-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-bottom: 10px;
+    }
+
+    /* ── Act VI: Mini-Me Editorial, Hybrid Infographic, Stack & Conversion ── */
+    .essay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .essay-card {
+      border-radius: 2rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .essay-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .essay-inner {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .hybrid-panel {
+      border-radius: 2.5rem;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hybrid-panel img {
+      border-radius: 1.5rem;
+      border: 1px solid var(--border-default);
+    }
+
+    .hybrid-row {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .hybrid-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--brand-emerald);
+      text-align: center;
+      padding: 6px;
+      border-radius: 0.8rem;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .stack-item {
+      border-radius: 1.35rem;
+      padding: 16px;
+    }
+
+    .conversion-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .conv-card {
+      border-radius: 2.5rem;
+      padding: 34px;
+    }
+
+    .conv-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .conv-form input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-default);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    /* ── Drawer: Ask Frank (FRANK-Ω) ── */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 6, 8, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: min(490px, 100%);
+      height: 100%;
+      background: #0e1014;
+      border-left: 1px solid rgba(67, 191, 227, 0.28);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chip-prompt {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 1.1rem;
+      border: 1px solid var(--border-default);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .chip-prompt:hover { border-color: var(--brand-cyan); }
+
+    footer {
+      padding: 46px 0 64px;
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .vertical-stage, .hybrid-panel, .conversion-split { grid-template-columns: 1fr; }
+      .atlas-grid, .essay-grid { grid-template-columns: 1fr; }
+      .vertical-grid { grid-template-columns: repeat(2, 1fr); }
+      .book-shelf, .stack-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .wrap { padding: 0 18px; }
+      .compass-pills, .vertical-grid { grid-template-columns: 1fr; }
+      .book-shelf, .stack-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-spectrum="tech">
+  <!-- Prototype Inspection Bar -->
+  <div id="protoBar" class="proto-bar">
+    <span><strong>PRODUCTION DESIGN v2</strong> · Built directly on <code>globals.css</code> + <code>starlight-liquid</code> + <code>OrbitalGlass</code> + GSAP</span>
+    <a href="./frankx-production-prototype.html">Compare v1</a>
+    <a href="./index.html">Masterplan</a>
+    <button type="button" id="hideProtoBar">Hide bar</button>
+  </div>
+
+  <!-- Floating Liquid-Glass 5-Door Pill Navbar -->
+  <div class="nav-shell">
+    <header class="nav-pill liquid-glass">
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span>FrankX</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary doors">
+        <a href="#guided">Guided</a>
+        <a href="#orbit">Orbit</a>
+        <a href="#work">Work</a>
+        <a href="#atlas">Atlas</a>
+        <a href="#soul">Soul &amp; Books</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="#journal" class="pill-cta pill-cta--sm">Journal</a>
+        <button id="openCoachNav" type="button" class="pill-cta pill-cta--primary pill-cta--sm">Ask Frank</button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- ── ACT I: VOID + REAL IMAGERY HERO + GUIDED INTENT COMPASS ── -->
+    <section id="guided" class="hero-stage" data-spectrum="tech">
+      <div class="hero-bg">
+        <img src="./assets/home-atelier.webp" alt="FrankX obsidian and emerald AI architecture studio" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-content">
+        <div class="hero-grid">
+          <div class="gsap-reveal">
+            <div class="eyebrow">Frank X. Riemer · Founder · AI Architect · Musician</div>
+            <h1 class="hero-h1">
+              <span id="heroVerb">Architect</span><br />
+              <span class="italic-wash" id="heroTail">intelligence that compounds.</span>
+            </h1>
+            <p class="hero-sub">
+              Sovereign multi-agent systems, original violin-driven music, published monographs, and guided research for
+              billionaire principals, luxury hotels, universities, and frontier AI teams.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="#orbit" class="pill-cta pill-cta--primary">Enter Orbital System</a>
+              <button type="button" class="pill-cta open-coach">Speak With FRANK-Ω</button>
+            </div>
+
+            <div id="audioPill" class="audio-pill liquid-glass">
+              <img src="./assets/track-star-show-us.jpg" alt="Star Show Us album art" />
+              <div>
+                <strong style="display:block; font-size:0.84rem; line-height:1.2;">Star Show Us — Studio Release</strong>
+                <span style="display:block; font-family:var(--font-mono); font-size:0.68rem; color:var(--text-tertiary);">latin progressive house · violin · jazz · 4:26</span>
+              </div>
+              <div class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <button id="audioToggle" type="button" class="pill-cta pill-cta--sm">▶ Play</button>
+            </div>
+          </div>
+
+          <!-- High-Conversion Guided Intent Compass -->
+          <div class="compass-card liquid-glass gsap-reveal">
+            <div class="eyebrow" style="margin-bottom:8px;">Guided Concierge · Start Where You Build</div>
+            <h2 style="font-size:1.55rem; font-weight:700; margin:0 0 6px; letter-spacing:-0.02em;">What are you building right now?</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+              A rich ecosystem becomes effortless when the first screen routes you straight to the right room:
+            </p>
+
+            <div class="compass-pills" role="tablist">
+              <button type="button" class="compass-btn active" data-guide="billionaires">Billionaires &amp; Founders</button>
+              <button type="button" class="compass-btn" data-guide="hotels">Luxury Hotels &amp; Houses</button>
+              <button type="button" class="compass-btn" data-guide="universities">Universities &amp; Keynotes</button>
+              <button type="button" class="compass-btn" data-guide="startups">AI Startups &amp; Creators</button>
+            </div>
+
+            <h3 id="guideTitle" style="font-size:1.25rem; font-weight:700; margin:0 0 6px;">Private Sovereign Agent Architecture</h3>
+            <ul id="guideBullets" class="compass-list">
+              <li>Isolated Cloudflare tenant agent teams with Kernel receipts.</li>
+              <li>Personal AI Center of Excellence + private Slack concierge (<code>@FrankX</code>).</li>
+              <li>Five Sanctuaries nervous-system &amp; music state protocols.</li>
+            </ul>
+            <div id="guideProof" class="compass-proof">Verified Anchor: Former Oracle AI Architect · Starlight Intelligence</div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="guideCta" href="#work" class="pill-cta pill-cta--primary" style="flex:1; justify-content:center;">Inspect Private Tier →</a>
+              <button type="button" class="pill-cta open-coach">Run 3-Min Diagnostic</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACT II: LIVE ORBITAL GLASS STAGE (orbital-glass.module.css) ── -->
+    <section id="orbit" class="section-pad" data-spectrum="tech">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Orbital Glass Engine · Live Loop</div>
+            <h2>Six layers of one sovereign <span class="italic-wash">operating system.</span></h2>
+          </div>
+          <p>
+            Hover or tap any orbiting glass node to pause the loop and inspect how R&amp;D, Mini-Me visuals, music, books, and conversion work as one organism.
+          </p>
+        </div>
+
+        <div id="ogStage" class="og-stage" aria-label="FrankX Orbital System">
+          <div class="og-backdrop">
+            <img src="./assets/home-atelier.webp" alt="Real atelier backdrop behind orbital glass" />
+          </div>
+          <div class="og-veil" aria-hidden="true"></div>
+          <svg class="og-svg" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse class="og-path" cx="80" cy="45" rx="56" ry="30" />
+          </svg>
+
+          <!-- Central Focal Lens -->
+          <div class="og-lens liquid-glass">
+            <span id="lensEyebrow" class="eyebrow" style="margin-bottom:6px;">Core Architecture</span>
+            <h3 id="lensTitle" style="font-size:1.35rem; font-weight:700; margin:0 0 8px; line-height:1.15;">FrankX Living Studio</h3>
+            <p id="lensBody" style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 12px;">
+              Hover any orbiting satellite to inspect that production pipeline—or pause the ring anytime.
+            </p>
+            <a id="lensHref" href="#work" class="pill-cta pill-cta--sm">Explore Layer →</a>
+          </div>
+
+          <!-- 6 Orbiting Satellite Chips -->
+          <button type="button" class="og-chip" data-orbit-idx="0" data-eyebrow="01 · Human Seed" data-title="Voice &amp; Crown Signal" data-body="Every essay and book begins as a 10-min raw Frank voice note—never generic prompt slop." data-href="#journal">
+            <span class="og-chip-num">01</span>
+            <span class="og-chip-title">Voice &amp; Signal</span>
+            <span class="og-chip-detail">10-min human seed</span>
+          </button>
+
+          <button type="button" class="og-chip" data-orbit-idx="1" data-eyebrow="02 · R&amp;D Observatory" data-title="Primary-Source Research" data-body="Model Arena, Economy Atlas &amp; Conscious AI briefs feed books, startups, and universities." data-href="#atlas">
+            <span class="og-chip-num">02</span>
+            <span class="og-chip-title">Research &amp; R&amp;D</span>
+            <span class="og-chip-detail">Model Arena + Atlas</span>
+          </button>
+
+          <button type="button" class="og-chip" data-orbit-idx="2" data-eyebrow="03 · Kernel &amp; Tenants" data-title="Sovereign Systems" data-body="Open Starlight Kernel + isolated Cloudflare tenants for HNW founders &amp; hotels." data-href="#work">
+            <span class="og-chip-num">03</span>
+            <span class="og-chip-title">Systems &amp; Kernel</span>
+            <span class="og-chip-detail">Vercel + Cloudflare</span>
+          </button>
+
+          <button type="button" class="og-chip" data-orbit-idx="3" data-eyebrow="04 · Visual Fabric" data-title="Mini-Me &amp; starlight-dam" data-body="NanoBanana ref-locked Mini-Crew spot art + R2/D1/Vectorize edge transforms." data-href="#journal">
+            <span class="og-chip-num">04</span>
+            <span class="og-chip-title">Mini-Me &amp; DAM</span>
+            <span class="og-chip-detail">R2 + Vectorize</span>
+          </button>
+
+          <button type="button" class="og-chip" data-orbit-idx="4" data-eyebrow="05 · Nervous System" data-title="Five Sanctuaries &amp; Music" data-body="845 Suno tracks + violinist craft regulating human state for builders." data-href="#soul">
+            <span class="og-chip-num">05</span>
+            <span class="og-chip-title">Sound &amp; State</span>
+            <span class="og-chip-detail">845 tracks · 5 states</span>
+          </button>
+
+          <button type="button" class="og-chip" data-orbit-idx="5" data-eyebrow="06 · Author &amp; Stage" data-title="Books, Letter &amp; Coach" data-body="6 published books, Creation Chronicles Pro (€29/mo) &amp; owned FRANK-Ω coach." data-href="#convert">
+            <span class="og-chip-num">06</span>
+            <span class="og-chip-title">Books &amp; Funnel</span>
+            <span class="og-chip-detail">6 books · €29/mo Pro</span>
+          </button>
+
+          <button id="ogPauseBtn" type="button" class="pill-cta pill-cta--sm og-pause-btn">❚❚ Pause Orbit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACT III: WHO WE WORK WITH (4 LIQUID-GLASS VERTICALS) ── -->
+    <section id="work" class="section-pad" data-spectrum="tech">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Who We Work With</div>
+            <h2>Translucent liquid architecture—built for <span class="italic-wash">real rooms.</span></h2>
+          </div>
+          <p>
+            No hard rectangular card walls (per <code>design.md §3.1</code>). Rounded liquid glass surfaces backed by verified pilots, workshops, and systems.
+          </p>
+        </div>
+
+        <div class="vertical-grid">
+          <button type="button" class="vertical-pill liquid-glass liquid-glass--interactive active" data-vert="billionaires">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-emerald); display:block; margin-bottom:4px;">01 · /private</span>
+            <strong>Billionaires &amp; Principals</strong>
+          </button>
+          <button type="button" class="vertical-pill liquid-glass liquid-glass--interactive" data-vert="hotels">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-cyan); display:block; margin-bottom:4px;">02 · /hospitality-intelligence</span>
+            <strong>Luxury Hotels &amp; Houses</strong>
+          </button>
+          <button type="button" class="vertical-pill liquid-glass liquid-glass--interactive" data-vert="universities">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-emerald); display:block; margin-bottom:4px;">03 · /workshops/for-educators</span>
+            <strong>Universities &amp; Educators</strong>
+          </button>
+          <button type="button" class="vertical-pill liquid-glass liquid-glass--interactive" data-vert="startups">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-cyan); display:block; margin-bottom:4px;">04 · /ai-architecture</span>
+            <strong>AI Startups &amp; Teams</strong>
+          </button>
+        </div>
+
+        <div class="vertical-stage liquid-glass gsap-reveal">
+          <div>
+            <div id="vKicker" class="eyebrow">01 · Private Sovereign Tier</div>
+            <h3 id="vTitle" style="font-size:2rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 12px;">Calm operational command without managing twenty tools.</h3>
+            <p id="vDesc" style="color:var(--text-secondary); margin:0 0 18px;">
+              Isolated Cloudflare Workers for Platforms tenants run research, briefings, and document workflows with hard spend caps and verifiable Kernel receipts.
+            </p>
+            <ul id="vList" style="color:var(--text-secondary); padding-left:18px; margin:0 0 22px;">
+              <li>Private Slack concierge (<code>@FrankX</code>) &amp; encrypted client vault.</li>
+              <li>Dedicated Five Sanctuaries nervous-system &amp; sonic rituals.</li>
+              <li>Fixed-scope setup + monthly stewardship; never hourly billing.</li>
+            </ul>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="pill-cta pill-cta--primary open-coach">Request Private Brief</button>
+              <span id="vProof" class="pill-cta">Ground Truth: Former Oracle AI Architect</span>
+            </div>
+          </div>
+          <div class="vertical-img">
+            <img id="vImg" src="./assets/home-atelier.webp" alt="Private architectural workspace" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACT IV: MIND PALACE 3x3 ATLAS (GSAP SCROLLTRIGGER) ── -->
+    <section id="atlas" class="section-pad" data-spectrum="tech">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Mind Palace Atlas · 3×3 Constellation</div>
+            <h2>Nine living worlds—<span class="italic-wash">one clean map.</span></h2>
+          </div>
+          <p>
+            Adapted directly from your <code>MindPalaceAtlas.tsx</code> geometry: every brand, research wing, and product rung sits in its proper room, while personal hubs stay separated.
+          </p>
+        </div>
+
+        <div class="atlas-grid" id="atlasGrid">
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">A1 · SUBSTRATE</span>
+            <h3 style="margin:0; font-size:1.2rem;">Starlight Intelligence</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Parent entity, Kernel receipts, SIP provenance &amp; sovereign agent memory.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">A2 · SYSTEMS</span>
+            <h3 style="margin:0; font-size:1.2rem;">AI Architecture &amp; CoE</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Blueprints, Multi-Agent Ops Playbooks (€149–€349), and production patterns.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">A3 · ORCHESTRATION</span>
+            <h3 style="margin:0; font-size:1.2rem;">ACOS &amp; OpenClaw</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Agent skills, evaluation loops, and deterministic content/code shipping.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">B1 · STUDIO</span>
+            <h3 style="margin:0; font-size:1.2rem;">GenCreator</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Creator studio turning one human seed into articles, reels, and offers.</p>
+          </div>
+          <div class="atlas-room liquid-glass atlas-room--center">
+            <span class="atlas-coord">B2 · FLAGSHIP GATEWAY</span>
+            <h3 style="margin:0; font-size:1.35rem;">FrankX.AI</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-primary);">Public home where architecture, music, books, keynotes &amp; field notes meet.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">B3 · MUSIC WING</span>
+            <h3 style="margin:0; font-size:1.2rem;">Vibe OS &amp; VibeClubs</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">845-track catalog, Arcanea Records, and creative state engineering.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">C1 · AUTHORSHIP</span>
+            <h3 style="margin:0; font-size:1.2rem;">Books &amp; Library OS</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">6 published books (49 chapters) + open-source study companions.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">C2 · MYTHOS &amp; IP</span>
+            <h3 style="margin:0; font-size:1.2rem;">Arcanea Universe</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Locked worldbuilding canon, Ten Gates Academy &amp; Guardian lore.</p>
+          </div>
+          <div class="atlas-room liquid-glass liquid-glass--interactive">
+            <span class="atlas-coord">C3 · R&amp;D LAB</span>
+            <h3 style="margin:0; font-size:1.2rem;">Research Observatory</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Model Arena, Economy Atlas, Blue Zones Ikigai &amp; Contemplative AI.</p>
+          </div>
+        </div>
+
+        <div class="private-world-bar liquid-glass">
+          <strong style="color:var(--brand-emerald);">Separated Private Realms:</strong>
+          <span><code>family.frankx.ai</code> (Papa, Opa &amp; Oma, Friends · auth + noindex)</span>
+          <span>·</span>
+          <span><code>hub.frankx.ai</code> (33 Design Lab, 10 Music Lab, 26 Admin · builder OS)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACT V: SOUL SPECTRUM (GOLD/AMBER) — SANCTUARIES, MUSIC & BOOKS ── -->
+    <section id="soul" class="section-pad soul-band" data-spectrum="soul">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Soul Spectrum · Music, Sanctuaries &amp; Books</div>
+            <h2>Breath, violin, and books for <span class="italic-wash">people who build with machines.</span></h2>
+          </div>
+          <p>
+            Notice how the glass meniscus shifts cleanly to warm amber/gold (<code>data-spectrum="soul"</code>)—never mixing tech cyan with soul gold on the same band.
+          </p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:28px; align-items:center;" class="vertical-stage liquid-glass">
+          <div>
+            <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brand-amber-soft); letter-spacing:0.14em; text-transform:uppercase;">Starlight Sanctuaries</span>
+            <h3 style="font-size:1.8rem; margin:6px 0 8px;">Breathwork and nervous-system training for people who work with machines.</h3>
+            <div class="sanctuary-pills">
+              <button type="button" class="sanc-pill active" data-sanc="alpine">Alpine</button>
+              <button type="button" class="sanc-pill" data-sanc="jungle">Jungle</button>
+              <button type="button" class="sanc-pill" data-sanc="coast">Coast</button>
+              <button type="button" class="sanc-pill" data-sanc="desert">Desert</button>
+              <button type="button" class="sanc-pill" data-sanc="city">City</button>
+            </div>
+            <div style="padding:18px; border-radius:1.4rem; background:rgba(245,158,11,0.08); border:1px solid rgba(251,191,36,0.28);">
+              <div id="sancMeta" style="font-family:var(--font-mono); font-size:0.72rem; color:#fbbf24; margin-bottom:4px;">01 · Alpine · 432 Hz Violin &amp; Strings · 4-2-6 Nasal Cadence</div>
+              <p id="sancBody" style="margin:0; font-size:0.9rem; color:var(--text-secondary);">High-altitude mental stillness before high-stakes architecture decisions or long writing mornings.</p>
+            </div>
+          </div>
+          <div style="display:grid; gap:12px;">
+            <img src="./assets/midnight-playback-cinema.png" alt="Midnight playback listening room" style="border-radius:1.5rem; border:1px solid rgba(251,191,36,0.25);" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <img src="./assets/sanctuary-hoffnung.webp" alt="Hoffnung forest sanctuary" style="border-radius:1.1rem; aspect-ratio:16/10; object-fit:cover;" />
+              <img src="./assets/home-music-lab.webp" alt="Music lab production room" style="border-radius:1.1rem; aspect-ratio:16/10; object-fit:cover;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Published Books Shelf -->
+        <div class="book-shelf">
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-golden-age.png" alt="The Golden Age of Creators" />
+            <strong style="display:block; font-size:0.88rem;">The Golden Age</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">5 Chapters</span>
+          </div>
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-architects-playbook.png" alt="Architect's Playbook" />
+            <strong style="display:block; font-size:0.88rem;">Architect’s Playbook</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">Systems Field Guide</span>
+          </div>
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-personal-coe.png" alt="Personal AI CoE" />
+            <strong style="display:block; font-size:0.88rem;">Personal AI CoE</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">6-Pillar Governance</span>
+          </div>
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-vibe-os.png" alt="Vibe OS" />
+            <strong style="display:block; font-size:0.88rem;">Vibe OS</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">Creative State</span>
+          </div>
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-love-poetry.png" alt="Love and Poetry" />
+            <strong style="display:block; font-size:0.88rem;">Love &amp; Poetry</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">8 Chapters</span>
+          </div>
+          <div class="book-item liquid-glass liquid-glass--interactive">
+            <img src="./assets/book-hoffnung.png" alt="Hoffnung / Hope" />
+            <strong style="display:block; font-size:0.88rem;">Hoffnung / Hope</strong>
+            <span style="font-size:0.72rem; color:var(--text-tertiary);">8 Chapters · DE/EN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACT VI: CROWN ESSAYS, MINI-ME HYBRID INFOGRAPHIC, STACK & CONVERSION ── -->
+    <section id="journal" class="section-pad" data-spectrum="tech">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Editorial, Mini-Me Crew &amp; Instruments</div>
+            <h2>Human prose paired with <span class="italic-wash">code-crisp infographics.</span></h2>
+          </div>
+          <p>
+            Mini-Frank &amp; the Core Crew bring visual warmth to essays and hybrid infographics, served via <code>starlight-dam</code> R2 transforms.
+          </p>
+        </div>
+
+        <div class="essay-grid">
+          <article class="essay-card liquid-glass liquid-glass--interactive">
+            <img src="./assets/mini-frank-book-bridge.png" alt="Mini-Frank bridging giant books" />
+            <div class="essay-inner">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-emerald); text-transform:uppercase;">Crown Essay · Synthesis</span>
+                <h3 style="margin:6px 0; font-size:1.25rem;">The Quiet Moat When Intelligence Is Free</h3>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Why taste, human memory, and regulated state beat every prompt trick.</p>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brand-cyan);">8 min read · Audio ready</span>
+            </div>
+          </article>
+          <article class="essay-card liquid-glass liquid-glass--interactive">
+            <img src="./assets/mini-frank-creation-concept.png" alt="Mini-Frank building brass model" />
+            <div class="essay-inner">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-emerald); text-transform:uppercase;">Crown Essay · Architecture</span>
+                <h3 style="margin:6px 0; font-size:1.25rem;">Personal AI Center of Excellence</h3>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Six enterprise governance pillars scaled cleanly to a one-person studio.</p>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brand-cyan);">11 min read · Audio ready</span>
+            </div>
+          </article>
+          <article class="essay-card liquid-glass liquid-glass--interactive">
+            <img src="./assets/mini-frank-studio-story.png" alt="Mini-Frank studio scenes" />
+            <div class="essay-inner">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-emerald); text-transform:uppercase;">Crown Essay · Hospitality</span>
+                <h3 style="margin:6px 0; font-size:1.25rem;">Designing Rooms Where People Feel Seen</h3>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Lessons from the Jojo &amp; Harzfenster pilot, violin craft, and liquid UI.</p>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brand-cyan);">9 min read · Audio ready</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hybrid Anti-Slop Infographic -->
+        <div class="hybrid-panel liquid-glass">
+          <img src="./assets/mini-frank-core-cast.png" alt="Ceramic Bot, Copper Bot, and Crimson Lobster reference cast" />
+          <div>
+            <div class="eyebrow">Hybrid Code + 3D Infographic</div>
+            <h3 style="font-size:1.6rem; margin:0 0 12px;">Zero blurry AI chart text—ever.</h3>
+            <div class="hybrid-row">
+              <div class="hybrid-num">01</div>
+              <div><strong>Ceramic Leica Bot · <code>starlight-dam</code></strong><br /><span style="font-size:0.82rem; color:var(--text-secondary);">R2 ingest, SHA-256 dedupe, and responsive AVIF edge transforms.</span></div>
+            </div>
+            <div class="hybrid-row">
+              <div class="hybrid-num">02</div>
+              <div><strong>Hammered Copper Bot · Books &amp; R&amp;D</strong><br /><span style="font-size:0.82rem; color:var(--text-secondary);">Primary-source verification, book outlines, and university curricula.</span></div>
+            </div>
+            <div class="hybrid-row">
+              <div class="hybrid-num">03</div>
+              <div><strong>Crimson Lobster · OpenClaw Automation</strong><br /><span style="font-size:0.82rem; color:var(--text-secondary);">Deterministic newsletter staging, AEO indexing, and quality gates.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instruments / Affiliate Stack -->
+        <div class="eyebrow">Instruments I Build With (<code>/stack</code> · Affiliate &amp; Tool Ledger)</div>
+        <div class="stack-grid">
+          <div class="stack-item liquid-glass"><strong>Claude</strong><span style="font-size:0.78rem; color:var(--text-secondary);">Daily coding &amp; reasoning</span></div>
+          <div class="stack-item liquid-glass"><strong>Vercel</strong><span style="font-size:0.78rem; color:var(--text-secondary);">Next.js 16 edge web</span></div>
+          <div class="stack-item liquid-glass"><strong>Cloudflare</strong><span style="font-size:0.78rem; color:var(--text-secondary);">R2, D1, Vectorize, Tenants</span></div>
+          <div class="stack-item liquid-glass"><strong>ElevenLabs</strong><span style="font-size:0.78rem; color:var(--text-secondary);">Audio briefings (Affiliate)</span></div>
+          <div class="stack-item liquid-glass"><strong>Suno</strong><span style="font-size:0.78rem; color:var(--text-secondary);">845-track music lab</span></div>
+          <div class="stack-item liquid-glass"><strong>Railway</strong><span style="font-size:0.78rem; color:var(--text-secondary);">Workers &amp; infra (Affiliate)</span></div>
+        </div>
+
+        <!-- Conversion Finale -->
+        <div id="convert" class="conversion-split">
+          <div class="conv-card liquid-glass" style="border-color:rgba(16,185,129,0.45);">
+            <div class="eyebrow">Creation Chronicles · Free &amp; Pro (€29/mo)</div>
+            <h3 style="font-size:1.85rem; margin:0 0 10px;">Join the weekly architectural dispatch.</h3>
+            <p style="color:var(--text-secondary); margin:0;">
+              Free weekly letter on systems, music &amp; books. Upgrade to Pro (€29/mo) for private voice memos, monthly skill drops &amp; unlimited memory-backed <code>Ask Frank</code> coach.
+            </p>
+            <form id="subForm" class="conv-form">
+              <input id="subEmail" type="email" placeholder="you@company.com" required aria-label="Email address" />
+              <button type="submit" class="pill-cta pill-cta--primary">Join Free Letter</button>
+            </form>
+            <div id="subMsg" style="margin-top:10px; font-size:0.82rem; color:var(--brand-emerald);"></div>
+          </div>
+
+          <div class="conv-card liquid-glass">
+            <div class="eyebrow">Private Salon &amp; Keynotes</div>
+            <h3 style="font-size:1.85rem; margin:0 0 10px;">Build directly with the studio.</h3>
+            <p style="color:var(--text-secondary); margin:0 0 22px;">
+              For family offices, luxury hospitality houses, universities, and AI startups—plus instant-buy Playbooks (€149–€349) with zero dead waitlists.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="pill-cta pill-cta--primary open-coach">Start Guided Intake</button>
+              <a href="./AGENCY_SUPERINTELLIGENCE_ORCHESTRATION.md" class="pill-cta">Read Orchestration Spec</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div style="display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid var(--border-subtle); padding-top:26px;">
+      <div>
+        <strong style="color:var(--text-primary);">FrankX · Starlight Intelligence</strong> — Amsterdam, Netherlands.
+        Independent project; not affiliated with, endorsed by, or sponsored by Oracle.
+      </div>
+      <div>
+        Compare: <a href="./frankx-production-prototype.html" style="color:var(--brand-cyan);">v1 Editorial</a> ·
+        <a href="./index.html" style="color:var(--brand-emerald);">Strategy Masterplan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Liquid-Glass Ask Frank Drawer -->
+  <div id="coachBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+    <div class="drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--border-subtle);">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="./assets/mini-frank-likeness.png" alt="FRANK-Ω" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:1px solid var(--brand-cyan);" />
+          <div>
+            <strong id="coachTitle" style="display:block; font-size:1.1rem;">Ask Frank · FRANK-Ω</strong>
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--brand-cyan);">Owned Coach · Vercel AI SDK + Cloudflare Vectorize</span>
+          </div>
+        </div>
+        <button id="closeCoach" type="button" class="pill-cta pill-cta--sm">Close ✕</button>
+      </div>
+      <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+        Select a sector question to see how the concierge coach routes visitors into your highest-value offers:
+      </p>
+      <button type="button" class="chip-prompt" data-c="hnwi">“I lead a family office / company and want isolated agent teams.”</button>
+      <button type="button" class="chip-prompt" data-c="hotel">“We run a boutique luxury hotel and want calmer guest preparation.”</button>
+      <button type="button" class="chip-prompt" data-c="uni">“We want Frank for a university workshop or keynote.”</button>
+      <button type="button" class="chip-prompt" data-c="creator">“I’m an AI startup founder / creator looking for your tools &amp; letter.”</button>
+      <div id="coachOutput" class="liquid-glass" style="padding:18px; border-radius:1.4rem; font-size:0.88rem; color:var(--text-secondary);">
+        Tap a prompt above to preview a tailored Signal Brief.
+      </div>
+    </div>
+  </div>
+
+  <!-- Real GSAP 3 + ScrollTrigger (Progressive Enhancement — Never Hides Content Offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      // 1. Prototype Ribbon
+      document.getElementById('hideProtoBar').addEventListener('click', function () {
+        document.getElementById('protoBar').classList.add('hidden');
+      });
+
+      // 2. Hero Cycling Words + Audio Pill
+      var verbs = ['Architect', 'Build', 'Design'];
+      var tails = ['intelligence that compounds.', 'your AI Operating System.', 'systems & sound that free you.'];
+      var idx = 0;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        setInterval(function () {
+          idx = (idx + 1) % verbs.length;
+          document.getElementById('heroVerb').textContent = verbs[idx];
+          document.getElementById('heroTail').textContent = tails[idx];
+        }, 4200);
+      }
+
+      var audioPill = document.getElementById('audioPill');
+      document.getElementById('audioToggle').addEventListener('click', function () {
+        var playing = audioPill.classList.toggle('playing');
+        this.textContent = playing ? '❚❚ Pause' : '▶ Play';
+      });
+
+      // 3. Guided Intent Compass
+      var guides = {
+        billionaires: {
+          title: 'Private Sovereign Agent Architecture',
+          bullets: [
+            'Isolated Cloudflare tenant agent teams with Kernel receipts.',
+            'Personal AI Center of Excellence + private Slack concierge (@FrankX).',
+            'Five Sanctuaries nervous-system & music state protocols.'
+          ],
+          proof: 'Verified Anchor: Former Oracle AI Architect · Starlight Intelligence',
+          cta: 'Inspect Private Tier →'
+        },
+        hotels: {
+          title: 'Hospitality Intelligence for Serious Houses',
+          bullets: [
+            'Turn reservation & celebration notes into calm pre-service briefings.',
+            'Unify rooms, dining, and local recommendations into one house voice.',
+            'Curated Five Sanctuaries soundtracks; private guest data stays private.'
+          ],
+          proof: 'Verified Anchor: Jojo & Harzfenster Hospitality Pilot',
+          cta: 'Explore Hospitality System →'
+        },
+        universities: {
+          title: 'Keynotes, Curricula & Open Library OS',
+          bullets: [
+            'Modular workshops (/workshops/for-educators) with instructor guides.',
+            'Personal AI CoE literacy for students & executive cohorts.',
+            '6 published books (49 chapters) + open-source study companions.'
+          ],
+          proof: 'Verified Anchor: Amsterdam · Global Keynotes & 6 Published Books',
+          cta: 'View Speaking & Workshops →'
+        },
+        startups: {
+          title: 'Frontier Engineering, Playbooks & Tools',
+          bullets: [
+            'Inspectable Starlight Kernel, ACOS orchestration & anti-slop evals.',
+            'Instant-buy Playbooks (€149–€349) + Creation Chronicles Pro (€29/mo).',
+            'Transparent /stack ledger across Claude, Vercel, Cloudflare & ElevenLabs.'
+          ],
+          proof: 'Verified Anchor: 81/81 Passing starlight-dam Tests · Next.js 16 Stack',
+          cta: 'Inspect Systems & Stack →'
+        }
+      };
+
+      document.querySelectorAll('.compass-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var g = guides[btn.getAttribute('data-guide')];
+          if (!g) return;
+          document.querySelectorAll('.compass-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('guideTitle').textContent = g.title;
+          document.getElementById('guideProof').textContent = g.proof;
+          document.getElementById('guideCta').textContent = g.cta;
+          var ul = document.getElementById('guideBullets');
+          ul.innerHTML = '';
+          g.bullets.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            ul.appendChild(li);
+          });
+        });
+      });
+
+      // 4. Live Orbital Glass Physics (orbital-glass.module.css geometry)
+      var stage = document.getElementById('ogStage');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.og-chip'));
+      var pauseBtn = document.getElementById('ogPauseBtn');
+      var lensEyebrow = document.getElementById('lensEyebrow');
+      var lensTitle = document.getElementById('lensTitle');
+      var lensBody = document.getElementById('lensBody');
+      var lensHref = document.getElementById('lensHref');
+      var userPaused = false;
+      var hoverPaused = false;
+      var phase = 0;
+      var lastTs = null;
+
+      function renderOrbit(ts) {
+        if (lastTs === null) lastTs = ts;
+        var dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+
+        var isDesktop = stage.clientWidth >= 960;
+        if (isDesktop) {
+          if (!userPaused && !hoverPaused && !reduceMotion) {
+            phase += (dt * Math.PI * 2) / 55; // 55s smooth revolution
+          }
+          var rx = stage.clientWidth * 0.35;
+          var ry = stage.clientHeight * 0.33;
+          chips.forEach(function (chip, i) {
+            var angle = phase + (i * Math.PI * 2) / chips.length;
+            var x = Math.cos(angle) * rx;
+            var y = Math.sin(angle) * ry;
+            var depth = (Math.sin(angle) + 1) / 2; // 0 far, 1 near
+            var scale = 0.88 + depth * 0.16;
+            chip.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+            chip.style.zIndex = depth > 0.5 ? '5' : '3';
+            chip.style.setProperty('--og-a', (0.58 + depth * 0.24).toFixed(2));
+          });
+        }
+        requestAnimationFrame(renderOrbit);
+      }
+      requestAnimationFrame(renderOrbit);
+
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        this.textContent = userPaused ? '▶ Resume Orbit' : '❚❚ Pause Orbit';
+      });
+
+      function activateChip(chip) {
+        chips.forEach(function (c) { c.classList.remove('is-active'); });
+        chip.classList.add('is-active');
+        lensEyebrow.textContent = chip.getAttribute('data-eyebrow');
+        lensTitle.textContent = chip.getAttribute('data-title');
+        lensBody.textContent = chip.getAttribute('data-body');
+        lensHref.setAttribute('href', chip.getAttribute('data-href'));
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('mouseenter', function () { hoverPaused = true; activateChip(chip); });
+        chip.addEventListener('mouseleave', function () { hoverPaused = false; });
+        chip.addEventListener('focus', function () { hoverPaused = true; activateChip(chip); });
+        chip.addEventListener('blur', function () { hoverPaused = false; });
+        chip.addEventListener('click', function () { activateChip(chip); });
+      });
+
+      // 5. Who We Work With Verticals
+      var verticals = {
+        billionaires: {
+          kicker: '01 · Private Sovereign Tier',
+          title: 'Calm operational command without managing twenty tools.',
+          desc: 'Isolated Cloudflare Workers for Platforms tenants run research, briefings, and document workflows with hard spend caps and verifiable Kernel receipts.',
+          bullets: [
+            'Private Slack concierge (@FrankX) & encrypted client vault.',
+            'Dedicated Five Sanctuaries nervous-system & sonic rituals.',
+            'Fixed-scope setup + monthly stewardship; never hourly billing.'
+          ],
+          proof: 'Ground Truth: Former Oracle AI Architect',
+          img: './assets/home-atelier.webp'
+        },
+        hotels: {
+          kicker: '02 · Luxury Hospitality Houses',
+          title: 'The guest should feel more cared for, not more processed.',
+          desc: 'Modeled on the Jojo & Harzfenster pilot: turning reservations, celebration notes, dining, and rooms into one attentive house rhythm.',
+          bullets: [
+            'Pre-service team briefings without corporate software weight.',
+            'Unified room-to-dining handoffs & aftercare review drafts.',
+            'Private guest data remains private; public stories stay approved.'
+          ],
+          proof: 'Ground Truth: Jojo & Harzfenster Pilot',
+          img: './assets/midnight-playback-cinema.png'
+        },
+        universities: {
+          kicker: '03 · Universities & Academies',
+          title: 'Modular AI literacy built for real classrooms and stages.',
+          desc: 'Structured facilitator notes, difficulty-graded modules, and open Library OS guides from first-year cohorts to executive seminars.',
+          bullets: [
+            'Turnkey modular workshops (/workshops/for-educators).',
+            'Personal AI CoE curriculum teaching source-backed judgment.',
+            'Keynotes bridging production AI, 6 books, and live music.'
+          ],
+          proof: 'Ground Truth: 6 Published Books · 49 Chapters',
+          img: './assets/mini-frank-book-bridge.png'
+        },
+        startups: {
+          kicker: '04 · Frontier AI Startups',
+          title: 'Multi-agent architecture & design craft that ships.',
+          desc: 'Open Starlight Kernel primitives, Cloudflare Vectorize/D1/R2 pipelines, and anti-slop quality gates.',
+          bullets: [
+            'Multi-agent observability, eval harnesses, and cost ceilings.',
+            'Next.js 16 + starlight-liquid UI + starlight-dam media fabric.',
+            'Instant-buy Playbooks (€149–€349) or fixed architectural sprints.'
+          ],
+          proof: 'Ground Truth: 81/81 Passing starlight-dam Tests',
+          img: './assets/mini-frank-creation-concept.png'
+        }
+      };
+
+      document.querySelectorAll('.vertical-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = verticals[btn.getAttribute('data-vert')];
+          if (!v) return;
+          document.querySelectorAll('.vertical-pill').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('vKicker').textContent = v.kicker;
+          document.getElementById('vTitle').textContent = v.title;
+          document.getElementById('vDesc').textContent = v.desc;
+          document.getElementById('vProof').textContent = v.proof;
+          document.getElementById('vImg').src = v.img;
+          var list = document.getElementById('vList');
+          list.innerHTML = '';
+          v.bullets.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            list.appendChild(li);
+          });
+        });
+      });
+
+      // 6. Soul Spectrum: Five Sanctuaries Switcher
+      var sancs = {
+        alpine: { meta: '01 · Alpine · 432 Hz Violin & Strings · 4-2-6 Nasal Cadence', body: 'High-altitude mental stillness before high-stakes architecture decisions or long writing mornings.' },
+        jungle: { meta: '02 · Jungle · Organic Rhythm & Pulse · Vitality Breath', body: 'Creative momentum and physical activation to break inertia during deep build sprints.' },
+        coast: { meta: '03 · Coast · Piano & Tide Harmonics · Down-Regulation', body: 'Softens hyper-vigilance after intense rooms—built for founders and visionary women leaders.' },
+        desert: { meta: '04 · Desert · Minimal Drone & Solo Violin · Long Horizon', body: 'Clears tactical urgency so multi-year strategy and book manuscripts flow cleanly.' },
+        city: { meta: '05 · City · Star Show Us (Latin Progressive + Violin) · Flow', body: 'Nocturnal Amsterdam focus for midnight shipping and studio craft.' }
+      };
+
+      document.querySelectorAll('.sanc-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var s = sancs[btn.getAttribute('data-sanc')];
+          if (!s) return;
+          document.querySelectorAll('.sanc-pill').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('sancMeta').textContent = s.meta;
+          document.getElementById('sancBody').textContent = s.body;
+        });
+      });
+
+      // 7. Newsletter Form Preview
+      document.getElementById('subForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var em = document.getElementById('subEmail').value.trim();
+        document.getElementById('subMsg').textContent = 'Confirmed for ' + em + ' — routes to Resend + €29/mo Pro option in production.';
+      });
+
+      // 8. Ask Frank Coach Drawer
+      var coachBackdrop = document.getElementById('coachBackdrop');
+      var coachOutput = document.getElementById('coachOutput');
+      function openCoach() { coachBackdrop.classList.add('open'); }
+      function closeCoach() { coachBackdrop.classList.remove('open'); }
+
+      document.getElementById('openCoachNav').addEventListener('click', openCoach);
+      document.querySelectorAll('.open-coach').forEach(function (b) { b.addEventListener('click', openCoach); });
+      document.getElementById('closeCoach').addEventListener('click', closeCoach);
+      coachBackdrop.addEventListener('click', function (e) { if (e.target === coachBackdrop) closeCoach(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCoach(); });
+
+      var replies = {
+        hnwi: '<strong>Signal Brief · Sovereign Principal:</strong> Start with an isolated Cloudflare tenant + private Slack concierge (@FrankX) backed by Kernel receipts. Next step: Private Salon brief.',
+        hotel: '<strong>Signal Brief · Luxury Hospitality:</strong> Begin backstage—daily pre-service briefings & unified room/dining handoffs modeled on Jojo & Harzfenster (/hospitality-intelligence).',
+        uni: '<strong>Signal Brief · University & Keynote:</strong> Modular faculty/student AI CoE workshops (/workshops/for-educators) + flagship keynotes on Human Taste & AI Architecture.',
+        creator: '<strong>Signal Brief · Startup & Creator:</strong> Inspect Starlight Kernel, grab the Multi-Agent Ops Playbook (€149), or join Creation Chronicles Pro (€29/mo).'
+      };
+      document.querySelectorAll('.chip-prompt').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-c');
+          if (replies[key]) coachOutput.innerHTML = replies[key];
+        });
+      });
+
+      // 9. GSAP ScrollTrigger Choreography (Strictly Progressive — Never Leaves Content Hidden)
+      if (!reduceMotion && typeof window.gsap !== 'undefined') {
+        try {
+          if (typeof window.ScrollTrigger !== 'undefined') {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+            window.gsap.from('#atlasGrid .atlas-room', {
+              y: 26,
+              duration: 0.65,
+              stagger: 0.06,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: '#atlasGrid', start: 'top 82%', once: true }
+            });
+          }
+          window.gsap.from('.gsap-reveal', {
+            y: 18,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power2.out'
+          });
+        } catch (err) {
+          // Graceful no-op if CDN/plugin unavailable
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
