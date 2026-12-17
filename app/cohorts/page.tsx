@@ -5,27 +5,13 @@ import { EmailSignup } from '@/components/email-signup'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Cohorts and Founding Members — December 2026 and 2027',
+  title: 'Cohorts — AI Architect Academy 2027 founding cohort',
   description:
-    'Live immersions, AI Architect Academy Q1 2027 founding cohort, GenCreator Studio 2027 roadmap, L&D invoice templates, and honest pre-financing terms.',
+    'AI Architect Academy Q1 2027 founding cohort reservation, L&D invoice template, and honest pre-financing terms. No card charged today.',
   path: '/cohorts',
 })
 
 const SCHEDULE = [
-  {
-    window: 'December 2026',
-    title: '1-Day Solo Founder Agent OS Immersion',
-    price: '€997 founding live seat',
-    cap: '12 seats maximum',
-    status: 'Founding Wave reservation open',
-    summary:
-      'Eight-hour live workshop configuring local memory vaults, multi-CLI agent routing, and verifiable testing loops. Recorded live with full starter templates.',
-    bullets: [
-      'Live configuration of ACOS + Starlight Memory across your own repository',
-      'Prompt-cache boundary and model-routing cost optimization walkthrough',
-      'Lifetime access to recording, repository diffs, and updated runbooks',
-    ],
-  },
   {
     window: 'Q1 2027 (Feb – Mar)',
     title: 'AI Architect Academy — Founding Cohort',
@@ -38,20 +24,6 @@ const SCHEDULE = [
       'Weekly live architecture reviews and hands-on coding labs',
       'Lifetime re-join rights to all future cohorts so your curriculum never goes stale',
       'VAT-compliant EU Eenmanszaak invoice and employer L&D approval packet included',
-    ],
-  },
-  {
-    window: 'Q2 2027',
-    title: 'GenCreator Studio — Deterministic Production Cohort',
-    price: '€249 – €349 founding bundle target',
-    cap: 'Founding Wave pricing',
-    status: 'Roadmap · Syllabus in progress',
-    summary:
-      'End-to-end deterministic creative production: uniting Claude Code, ElevenLabs, Suno, and Next.js/Vercel without losing human taste or brand voice.',
-    bullets: [
-      'Audio, visual, and editorial pipelines backed by automated slop & link gates',
-      'Portable skill packs and local asset manifests you control',
-      'Optional community feedback rooms for shipped creator artifacts',
     ],
   },
 ]
@@ -67,10 +39,10 @@ export default function CohortsPage() {
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400">
-            Cohorts & Founding Members · 2026 – 2027
+            Cohorts & Founding Members · 2027
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            Build sovereign AI systems live—with open code before you pay.
+            Build production AI systems live, with open code before you pay.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
             Founding cohorts pair existing open-source repositories with live architectural review. You can inspect our code on GitHub today, reserve a capped founding seat, and expense tuition through corporate L&D budgets.
@@ -97,10 +69,10 @@ export default function CohortsPage() {
       <section className="border-b border-white/[0.06] py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            December 2026 & 2027 Cohort Calendar
+            2027 Cohort Calendar
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Seat caps reflect direct live review bandwidth. Dates and final Polar.sh checkout links go out to the Founding Wave list first.
+            Seat caps reflect direct live review bandwidth. Exact dates and the checkout link go to the reservation list first. Nothing here is charged until both are published.
           </p>
 
           <div className="mt-10 space-y-6">
@@ -158,19 +130,13 @@ export default function CohortsPage() {
                 </span>
               </div>
               <h2 className="mt-4 text-xl font-semibold text-white">
-                How pre-sell and Founding Member price locks work
+                How pre-sell reservations work
               </h2>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-zinc-300">
                 <li className="flex gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
                     <strong className="text-white">30-day guarantee from kickoff:</strong> Your refund clock starts on cohort Day 1 or v1.0 delivery, not on pre-sell payment day.
-                  </span>
-                </li>
-                <li className="flex gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" aria-hidden="true" />
-                  <span>
-                    <strong className="text-white">First-100 Builder Pro Lock (€149/yr):</strong> Locked for as long as your annual subscription stays uninterrupted once Builder Pro launches (standard €19/mo or €180/yr).
                   </span>
                 </li>
                 <li className="flex gap-2.5">
@@ -220,10 +186,10 @@ Open Syllabus: https://aiarchitectacademy.com`}
               No card charged today
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Reserve your Dec 2026 / 2027 Founding Seat
+              Reserve your 2027 Founding Seat
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-              You will receive exact cohort dates, full syllabus links, and first-access Polar.sh checkout links before any public announcement. Want 1:1 executive access sooner? See{' '}
+              You will receive exact cohort dates, the full syllabus and the checkout link before any public announcement. Want 1:1 executive access sooner? See{' '}
               <Link href="/founders-circle/apply" className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200">
                 Founder&apos;s Circle
               </Link>{' '}
@@ -238,7 +204,7 @@ Open Syllabus: https://aiarchitectacademy.com`}
                 listType="courses-waitlist"
                 source="cohorts-2026-2027-founding"
                 intent="cohorts-2026-2027-founding"
-                intentLabel="December 2026 & 2027 Cohorts"
+                intentLabel="2027 Cohorts"
                 buttonText="Reserve founding seat"
                 placeholder="Work or founder email"
                 compact
