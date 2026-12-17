@@ -1,79 +1,297 @@
 .session {
+  --ink: #171915;
+  --blue: #204fc3;
+  --line: #c9c6ba;
   max-width: 94rem;
   margin: auto;
-  padding: clamp(5rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
-  background: #f3efe6;
-  color: #171915;
-  font-family: var(--font-inter, Arial), sans-serif;
+  padding: clamp(6.5rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem) 0;
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
 }
-.session :is(h1, p, figure) { margin: 0; }
+.session :is(h1, h2, p, figure) {
+  margin: 0;
+}
+.spread,
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 5vw;
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+.invitation {
+  align-self: center;
+}
+.label {
+  color: var(--blue);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.label::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.9rem;
+  height: 2px;
+  margin-right: 0.8rem;
+  background: currentColor;
+}
+.session :is(h1, h2) {
+  font-family: inherit;
+  letter-spacing: -0.062em;
+  font-weight: 500;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.session h1 {
+  font-size: clamp(3rem, 6vw, 5.65rem);
+  margin-block: 1.6rem 2rem;
+}
+.session h1 em,
+.signature p:first-child {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+}
+.session h1 em {
+  display: block;
+  color: var(--blue);
+  font-size: 1.08em;
+}
+.session h2 {
+  font-size: clamp(2.2rem, 3.9vw, 3.9rem);
+  margin-block: 1rem 1.4rem;
+  max-width: 15ch;
+}
+.intro,
+.body,
+.process p,
+.session details p,
+.signature div {
+  line-height: 1.62;
+  color: #41443d;
+}
+.intro {
+  font-size: clamp(1.05rem, 1.39vw, 1.27rem);
+  max-width: 43ch;
+}
+.body {
+  max-width: 40ch;
+}
+.session .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 2rem 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.terms span {
+  border-left: 1px solid #96968c;
+  padding-left: 0.75rem;
+}
+.request {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.05rem 1.4rem;
+  background: var(--ink);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.request:hover {
+  background: var(--blue);
+}
+.session :is(a, summary):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.session .note {
+  margin-top: 1rem;
+  color: #52544d;
+  font-size: 0.86rem;
+  line-height: 1.58;
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 1.03;
+  height: 100%;
+  min-height: 28rem;
+  max-height: 42rem;
+  max-width: 100%;
+  overflow: hidden;
+  background: #292b26;
+}
+.portrait img {
+  object-fit: cover;
+  object-position: 26% center;
+  transform: scale(1.29);
+  transform-origin: 28% 51%;
+}
 .session figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: .4rem;
-  font-size: .875rem;
+  gap: 0.4rem;
+  font-size: 0.81rem;
   color: #4e5149;
+  padding-top: 0.7rem;
 }
-.spread {
-  display: grid;
-  gap: clamp(2rem, 5vw, 6rem);
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+.chapter,
+.signature {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3.2rem, 6vw, 6rem);
 }
-.label {
-  font-weight: 600;
-  color: #2157d5;
-  font-size: .95rem;
+.session details {
+  border-bottom: 1px solid var(--line);
 }
-.session h1 {
-  margin-block: 1.25rem;
-  font-size: clamp(2.6rem, 4.65vw, 4.65rem);
+.session summary {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.3rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  font-size: clamp(1rem, 1.42vw, 1.35rem);
   font-weight: 500;
-  letter-spacing: -.055em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  list-style: none;
+}
+.session summary::-webkit-details-marker {
+  display: none;
+}
+.session summary span {
+  font:
+    0.78rem var(--font-mono),
+    monospace;
+  color: var(--blue);
+}
+.session summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--blue);
+  font-weight: 400;
+  font-size: 1.45rem;
+}
+.session details[open] summary::after {
+  content: "−";
+}
+.session summary:hover {
+  color: var(--blue);
+}
+.session details p,
+.process > p {
+  margin-bottom: 1.4rem;
+  max-width: 58ch;
+}
+.process strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.example {
+  white-space: pre-line;
+}
+.session a:not(.request) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.process a {
+  display: inline-block;
+  padding-bottom: 1.25rem;
+}
+.signature p:first-child {
+  font-size: clamp(2.35rem, 4.6vw, 4.5rem);
+  line-height: 1.15;
   text-wrap: balance;
 }
-.session .intro {
-  max-width: 53ch;
-  font-size: clamp(1.05rem, 1.38vw, 1.25rem);
-  color: #39423b;
-  line-height: 1.55;
+.signature p + p {
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  margin-top: 1rem;
 }
-.session .terms { margin: 1.65rem 0 1rem; font-weight: 600; }
-.request {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .85rem;
-  padding: 1rem 1.4rem;
-  background: #171915;
-  color: white;
-  font-size: .95rem;
-  font-weight: 600;
-  text-decoration: none;
+.signature div {
+  margin-block: 2rem 1.25rem;
+  max-width: 65ch;
 }
-.request:hover { background: #2157d5; }
-.session :is(a,summary):focus-visible { outline: 3px solid #2157d5; outline-offset: 4px; }
-.session .note, .session details p {
-  margin: .9rem 0;
-  color: #51554d;
-  font-size: .9rem;
-  line-height: 1.55;
-  max-width: 52ch;
+.signature nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  font-size: 0.96rem;
 }
-.session summary { cursor: pointer; color: #2157d5; padding: .7rem 0; font-size: .95rem; }
-.session img { width: 100%; height: auto; display: block; }
-.session figcaption { padding-top: .8rem; font-size: .8rem; }
 @media (max-width: 899px) {
-  .spread { grid-template-columns: 1fr; gap: 1.5rem; }
-  .session h1 { font-size: clamp(2.45rem, 9.5vw, 4rem); }
+  .spread,
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .session h1 {
+    font-size: clamp(2.4rem, 11.8vw, 4.8rem);
+    margin-block: 1.2rem 1.5rem;
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.5;
+  }
+  .portrait img {
+    transform: scale(1.42);
+    transform-origin: 29% 51%;
+  }
+  .session summary {
+    gap: 0.8rem;
+  }
+  .session .terms {
+    margin-top: 1.35rem;
+  }
 }
-@media (max-width: 480px) {
-  .request { width: 100%; padding-inline: .5rem; }
-  .session { padding-top: 5.5rem; }
-  .session h1 { margin-block: 1rem; }
+@media (max-width: 540px) {
+  .session {
+    padding-top: 5.5rem;
+  }
+  .session .terms,
+  .label {
+    font-size: 0.875rem;
+  }
+  .request {
+    width: 100%;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    padding-inline: 1.1rem;
+  }
+  .portrait {
+    aspect-ratio: 1.16;
+  }
+  .session .note {
+    font-size: 0.82rem;
+  }
+  .signature nav {
+    flex-direction: column;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .request { transition: background-color .18s ease; }
+  .request {
+    transition: background-color 0.18s ease;
+  }
+  .request svg {
+    transition: transform 0.18s ease;
+  }
+  .request:hover svg {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 360px) {
+  .label::before {
+    display: none;
+  }
+  .session .note {
+    font-size: 0.78rem;
+  }
 }
