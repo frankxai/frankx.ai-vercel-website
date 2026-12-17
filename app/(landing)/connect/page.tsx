@@ -104,13 +104,9 @@ export default function ConnectPage() {
       </Suspense>
 
       <section className={styles.session} aria-labelledby="session-title">
-        <header className={styles.masthead}>
-          <Link href="/">FrankX</Link>
-          <span>Frank Riemer · AI Architect</span>
-        </header>
         <div className={styles.spread}>
           <div>
-            <p className={styles.label}>Private AI &amp; business session</p>
+            <p className={styles.label}>Frank Riemer · Private AI &amp; business session</p>
             <h1 id="session-title">Which part of your work would you trust to AI?</h1>
             <p className={styles.intro}>
               Tell me how you write proposals or which task keeps eating

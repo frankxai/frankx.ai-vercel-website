@@ -196,9 +196,9 @@ function HeroSection() {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <PremiumButton href="/connect" variant="primary" size="lg" glow>
+            <PremiumButton href="/connect" variant="primary" size="lg" glow className="w-full px-3 text-sm sm:w-auto sm:px-8 sm:text-lg">
               Private session · 45 min · €300
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight className="hidden h-5 w-5 sm:ml-2 sm:block" />
             </PremiumButton>
             <PremiumButton href="#contact" variant="ghost" size="lg">
               Discuss a team project

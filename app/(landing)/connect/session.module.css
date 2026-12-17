@@ -7,7 +7,7 @@
   font-family: var(--font-inter, Arial), sans-serif;
 }
 .session :is(h1, p, figure) { margin: 0; }
-.masthead, .session figcaption {
+.session figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -15,18 +15,6 @@
   gap: .4rem;
   font-size: .875rem;
   color: #4e5149;
-}
-.masthead {
-  padding-bottom: 1rem;
-  margin-bottom: clamp(2rem, 4vw, 4rem);
-  border-bottom: 1px solid #17191540;
-}
-.masthead a {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -.05em;
-  color: #171915;
-  text-decoration: none;
 }
 .spread {
   display: grid;
@@ -83,8 +71,7 @@
 }
 @media (max-width: 480px) {
   .request { width: 100%; padding-inline: .5rem; }
-  .session { padding-top: 4.5rem; }
-  .masthead { margin-bottom: 1.25rem; }
+  .session { padding-top: 5.5rem; }
   .session h1 { margin-block: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
