@@ -113,7 +113,7 @@ export default function ConnectPage() {
             <p className={styles.label}>Private AI &amp; business session</p>
             <h1 id="session-title">Which part of your work would you trust to AI?</h1>
             <p className={styles.intro}>
-              Show me the last proposal you wrote or a task that keeps eating
+              Tell me how you write proposals or which task keeps eating
               your Friday. We’ll sketch what AI could handle, where you want
               the final say and how to test it on one real example.
             </p>
@@ -126,15 +126,16 @@ export default function ConnectPage() {
               Request a session by email <ArrowRight size={18} aria-hidden />
             </TrackedEmailLink>
             <p className={styles.note}>
-              This opens a draft. Send a short outline without client details.
-              We’ll agree on the question and a time before you pay.
+              The draft opens in your email app. You can also write to
+              {" "}{CONTACT_INFO.email.primary}. Leave out client details. We’ll
+              agree on a time before you pay.
             </p>
             <details>
               <summary>What’s included?</summary>
               <p>
                 We’ll map the workflow together during the call. You keep the
                 sketch and your first test. Implementation and ongoing support
-                are separate. No email app? Write to {CONTACT_INFO.email.primary}.
+                are separate.
               </p>
             </details>
           </div>

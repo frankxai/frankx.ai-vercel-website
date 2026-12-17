@@ -4,7 +4,7 @@
   padding: clamp(5rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
   background: #f3efe6;
   color: #171915;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-inter, Arial), sans-serif;
 }
 .session :is(h1, p, figure) { margin: 0; }
 .masthead, .session figcaption {
@@ -83,6 +83,9 @@
 }
 @media (max-width: 480px) {
   .request { width: 100%; padding-inline: .5rem; }
+  .session { padding-top: 4.5rem; }
+  .masthead { margin-bottom: 1.25rem; }
+  .session h1 { margin-block: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .request { transition: background-color .18s ease; }
