@@ -116,6 +116,10 @@ export default function AIArchitecturePage() {
             </a>
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300">
+            Try the guide on your own project in the{' '}
+            <a href="https://starlightintelligence.academy/arena/build-your-ai-team" className="rounded-sm text-emerald-300 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-void">free Build Your AI Team challenge</a>.
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300">
             By{' '}
             <Link
               href="/frank-riemer"
@@ -185,6 +189,9 @@ export default function AIArchitecturePage() {
             instead of asking you.
           </p>
           <RunItCta />
+          <Link href="/connect" className="mt-6 inline-block py-3 text-emerald-300 underline underline-offset-4">
+            Review a design decision with Frank · 45 minutes · €300
+          </Link>
         </div>
       </section>
     </main>

@@ -13,6 +13,7 @@ import { ConnectNewsletterForm } from "@/components/connect/ConnectNewsletterFor
 import { ConnectSocialsRow } from "@/components/connect/ConnectSocialsRow";
 import { FeaturedWorkGrid } from "@/components/connect/FeaturedWorkGrid";
 import { RolePathCards } from "@/components/connect/RolePathCards";
+import styles from "./session.module.css";
 import { SaveContactButton } from "@/components/connect/SaveContactButton";
 import { TrackedBookingLink } from "@/components/connect/TrackedBookingLink";
 import { TrackedEmailLink } from "@/components/connect/TrackedEmailLink";
@@ -40,7 +41,7 @@ function ConnectJsonLd() {
         '@type': 'WebPage',
         name: "Connect with Frank Riemer",
         description:
-          "Meet Frank Riemer, AI Architect. Explore his work in AI architecture, agent systems, partnerships, university workshops, and applied creative practice.",
+          "Bring one decision about AI in your business to a private 45-minute session with Frank Riemer. €300. Request a time by email.",
         url: CONNECT_URL,
         mainEntity: {
           "@type": "Person",
@@ -62,9 +63,9 @@ function ConnectJsonLd() {
 }
 
 export const metadata: Metadata = createMetadata({
-  title: "Connect with Frank Riemer — AI Architect",
+  title: "Private AI and business session with Frank Riemer",
   description:
-    "Meet Frank Riemer, AI Architect. Explore his work in AI architecture, agent systems, partnerships, university workshops, and applied creative practice.",
+    "Bring one decision about AI in your business to a private 45-minute session with Frank Riemer. €300. Request a time by email.",
   path: "/connect",
   keywords: [
     "frank riemer",
@@ -83,6 +84,18 @@ export default function ConnectPage() {
     "A serious AI question for Frank",
   )}`;
 
+  const requestHref = `mailto:${CONTACT_INFO.email.primary}?subject=${encodeURIComponent(
+    "Private AI and business session (45 minutes)",
+  )}&body=${encodeURIComponent([
+    "Hi Frank,",
+    "",
+    "Here’s what I’m building:",
+    "The decision I’d like to make:",
+    "Times that work for me, including time zone:",
+    "",
+    "Please let me know whether this is a fit.",
+  ].join("\r\n"))}`;
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#f3efe6] text-[#171915] selection:bg-[#2157d5] selection:text-white">
       <ConnectJsonLd />
@@ -90,68 +103,55 @@ export default function ConnectPage() {
         <ConnectLandedTracker />
       </Suspense>
 
-      <section className="relative border-b border-[#171915]/15 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pb-24 lg:pt-36">
-        <div
-          aria-hidden
-          className="absolute right-0 top-0 h-40 w-1/3 border-l border-[#171915]/10 bg-[#ebe3d4]"
-        />
-
-        <div className="relative mx-auto max-w-[1380px]">
-          <div className="mb-10 flex items-center justify-between border-b border-[#171915]/20 pb-4 text-sm sm:mb-14">
-            <Link
-              href="/"
-              className="font-semibold tracking-[-0.02em] text-[#171915] underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2157d5]"
-            >
-              FrankX
-            </Link>
-            <p className="text-right text-[#4e5149]">
-              Frank Riemer · AI Architect
+      <section className={styles.session} aria-labelledby="session-title">
+        <header className={styles.masthead}>
+          <Link href="/">FrankX</Link>
+          <span>Frank Riemer · AI Architect</span>
+        </header>
+        <div className={styles.spread}>
+          <div>
+            <p className={styles.label}>Private AI &amp; business session</p>
+            <h1 id="session-title">Which part of your work would you trust to AI?</h1>
+            <p className={styles.intro}>
+              Show me the last proposal you wrote or a task that keeps eating
+              your Friday. We’ll sketch what AI could handle, where you want
+              the final say and how to test it on one real example.
             </p>
-          </div>
-
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(440px,1.08fr)] lg:items-start lg:gap-16 xl:gap-24">
-            <div>
-              <div className="mb-7 flex items-center gap-3 text-sm font-medium text-[#39423b]">
-                <span className="h-3 w-3 bg-[#2157d5]" aria-hidden />
-                One operator. Systems built to be understood.
-              </div>
-
-              <h1 className="max-w-[760px] text-[clamp(3.2rem,5vw,5.8rem)] font-medium leading-[0.94] tracking-[-0.055em] text-[#11130f]">
-                I turn complex AI decisions into systems people can operate.
-              </h1>
-
-              <ConnectAuthorityFigure className="mt-8 lg:hidden" />
-
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-[#44483f] sm:text-xl sm:leading-9">
-                I work with senior operators, technical teams, university
-                programs, and platform partners on the decisions that make AI
-                useful: architecture, workflows, governance, and adoption. My
-                agents accelerate the work. I own the judgment and the result.
+            <p className={styles.terms}>45 minutes · €300 · One to one</p>
+            <TrackedEmailLink
+              href={requestHref}
+              source="connect_hero"
+              className={styles.request}
+            >
+              Request a session by email <ArrowRight size={18} aria-hidden />
+            </TrackedEmailLink>
+            <p className={styles.note}>
+              This opens a draft. Send a short outline without client details.
+              We’ll agree on the question and a time before you pay.
+            </p>
+            <details>
+              <summary>What’s included?</summary>
+              <p>
+                We’ll map the workflow together during the call. You keep the
+                sketch and your first test. Implementation and ongoing support
+                are separate. No email app? Write to {CONTACT_INFO.email.primary}.
               </p>
-
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <TrackedEmailLink
-                  href={emailHref}
-                  source="connect_hero"
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#171915] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2157d5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2157d5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f3efe6]"
-                >
-                  Bring me a real question
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                    aria-hidden
-                  />
-                </TrackedEmailLink>
-                <SaveContactButton variant="paper" />
-              </div>
-
-              <p className="mt-5 text-sm leading-6 text-[#60645b]">
-                Based in Europe. Working across enterprise AI, creator systems,
-                and partner enablement.
-              </p>
-            </div>
-
-            <ConnectAuthorityFigure className="hidden lg:block" />
+            </details>
           </div>
+          <figure>
+            <Image
+              src="/images/portraits/frank-presenting-oracle-2025.jpg"
+              alt="Frank Riemer presenting the shift from static models to AI-driven actions"
+              width={1920}
+              height={1440}
+              priority
+              sizes="(max-width: 899px) 100vw, 52vw"
+            />
+            <figcaption>
+              <span>How AI moves from answering to acting</span>
+              <span>Oracle presentation, 2025</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -161,9 +161,9 @@ export default function ConnectPage() {
             href="/agents?from=connect"
             className="group border-l border-white/25 pl-4"
           >
-            <p className="text-3xl font-medium tracking-[-0.04em]">85</p>
+            <p className="text-3xl font-medium tracking-[-0.04em]">Agent catalog</p>
             <p className="mt-1 text-sm leading-6 text-white/65 group-hover:text-white">
-              specialist agent roles shipped and documented in public
+              explore the roles and instructions
             </p>
           </Link>
           <Link
@@ -235,13 +235,12 @@ export default function ConnectPage() {
               Universities and learning communities
             </p>
             <h2 className="mt-4 max-w-2xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-5xl">
-              Bring Frank into a room that wants to build, not just listen.
+              What would your students love to build?
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/[0.68] sm:text-lg sm:leading-8">
               For faculty, program directors, innovation labs, incubators, and
               student communities. Start with one useful result participants
-              should carry home; the format follows from the room, not a stock
-              slide deck.
+              should carry home. We’ll shape the workshop around it.
             </p>
 
             <div className="mt-8 grid gap-3 border-y border-white/[0.18] py-5 text-sm text-white/[0.68] sm:grid-cols-3">
@@ -282,11 +281,10 @@ export default function ConnectPage() {
         <div className="mx-auto max-w-[1380px]">
           <div className="grid gap-8 border-b border-[#171915]/20 pb-10 lg:grid-cols-[1fr_1fr] lg:items-end">
             <h2 className="max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-[#171915] sm:text-5xl">
-              Proof should be inspectable.
+              A closer look at my work.
             </h2>
             <p className="max-w-xl text-base leading-7 text-[#555950] lg:justify-self-end">
-              I publish systems, source-led architecture notes, and creative
-              work so you can judge the thinking—not just the biography.
+              Explore the architecture notes and creative projects behind my sessions.
             </p>
           </div>
           <FeaturedWorkGrid />
@@ -318,7 +316,7 @@ export default function ConnectPage() {
         <div className="mx-auto flex max-w-[1380px] flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-2xl font-medium tracking-[-0.035em] text-[#171915]">
-              If we met in person, say where.
+              For other questions, email me directly.
             </p>
             <TrackedEmailLink
               href={emailHref}
@@ -330,6 +328,7 @@ export default function ConnectPage() {
             </TrackedEmailLink>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#555950]">
+            <SaveContactButton variant="paper" />
             <Link
               href="/media-kit"
               className="hover:text-[#171915] hover:underline"
@@ -347,40 +346,5 @@ export default function ConnectPage() {
         </div>
       </section>
     </main>
-  );
-}
-
-function ConnectAuthorityFigure({ className }: { className: string }) {
-  return (
-    <figure className={`relative ${className}`}>
-      <div className="absolute -left-4 top-8 z-10 hidden w-28 border-t-2 border-[#2157d5] pt-3 text-xs leading-5 text-[#373b34] xl:block">
-        From model demos to decisions people can operate.
-      </div>
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#d7d0c3]">
-        <Image
-          src="/images/portraits/frank-presenting-oracle-2025.jpg"
-          alt="Frank Riemer presenting an enterprise AI architecture progression from static models to AI-driven actions"
-          fill
-          priority
-          sizes="(max-width: 1023px) 100vw, 54vw"
-          className="object-cover object-center saturate-[0.82] contrast-[1.03]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent"
-        />
-        <span className="absolute bottom-0 right-0 bg-[#2157d5] px-4 py-2 text-xs font-semibold text-white">
-          Field note 01
-        </span>
-      </div>
-      <figcaption className="mt-3 flex flex-col gap-1 text-xs leading-5 text-[#62665d] sm:flex-row sm:justify-between">
-        <span>
-          Presenting the shift from static models to AI-driven actions, 2025.
-        </span>
-        <span className="sm:text-right">
-          Former Oracle role · no current endorsement implied
-        </span>
-      </figcaption>
-    </figure>
   );
 }

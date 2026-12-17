@@ -191,21 +191,23 @@ function HeroSection() {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed">
-            I architect AI systems, coach builders, and create what doesn&apos;t exist yet.
-            <br className="hidden sm:block" />
-            GenAI, RAG, Agentic AI, and Cloud-Native architectures.
+            Bring a workflow your team repeats every week. We’ll decide where AI
+            can help and what a person should still review.
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <PremiumButton href="#contact" variant="primary" size="lg" glow>
-              Let&apos;s Build Something
+            <PremiumButton href="/connect" variant="primary" size="lg" glow>
+              Private session · 45 min · €300
               <ArrowRight className="ml-2 h-5 w-5" />
             </PremiumButton>
-            <PremiumButton href="/research" variant="ghost" size="lg">
-              View Research
+            <PremiumButton href="#contact" variant="ghost" size="lg">
+              Discuss a team project
               <ArrowRight className="ml-2 h-5 w-5" />
             </PremiumButton>
           </div>
+          <Link href="/research" className="mt-5 inline-block text-sm text-slate-200 underline underline-offset-4">
+            Read my research
+          </Link>
         </motion.div>
 
         <motion.figure

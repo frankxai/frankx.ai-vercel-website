@@ -187,21 +187,19 @@ export default function FoundryPage() {
               FrankX Foundry
             </p>
             <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white md:text-6xl">
-              We install operating systems into businesses we believe in.
+              A website your team can run after we leave.
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-white/60">
-              A website, an AI-agent harness, pre-publish quality gates, and a
-              business memory that compounds — derived from the architecture
-              used to run frankx.ai, adapted for your brand, and owned by you.
-              Installed through a bounded build and designed for a maintainable
-              weekly operating rhythm.
+              Choose one customer journey, like a reader becoming a client. We adapt
+              the publishing tools behind FrankX to your site. Your team owns
+              the code, the AI workflows and the checks that run before a page goes live.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="#apply"
                 className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/90"
               >
-                Apply for an Install
+                Apply for a Foundry build
               </Link>
               <TrackedLink
                 href="/foundry/guide"

@@ -394,7 +394,7 @@ export default function AboutPage() {
               eventProperties={{ placement: "closing" }}
               className={styles.textLink}
             >
-              Contact Frank <ArrowUpRight size={16} aria-hidden="true" />
+              Private AI session with Frank <ArrowUpRight size={16} aria-hidden="true" />
             </TrackedLink>
             <a href={socialLinks.github} className={styles.textLink}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a href={socialLinks.linkedin} className={styles.textLink}>LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
