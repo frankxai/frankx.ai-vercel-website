@@ -92,7 +92,7 @@ export function ConnectNewsletterForm() {
             disabled={status === "submitting" || status === "success"}
             placeholder="you@domain.com"
             aria-describedby="connect-newsletter-status"
-            className="min-h-12 flex-1 border border-[#171915]/30 bg-[#f8f5ee] px-4 py-3 text-base text-[#171915] placeholder:text-[#777b72] focus:border-[#2157d5] focus:outline-none focus:ring-2 focus:ring-[#2157d5]/30 disabled:opacity-60"
+            className="min-h-12 flex-1 border border-[#171915]/30 bg-[#f8f5ee] px-4 py-3 text-base text-[#171915] placeholder:text-[#555950] focus:border-[#2157d5] focus:outline-none focus:ring-2 focus:ring-[#2157d5]/30 disabled:opacity-60"
           />
           <button
             type="submit"
@@ -114,7 +114,7 @@ export function ConnectNewsletterForm() {
         </div>
       </form>
 
-      <p className="mt-3 text-xs leading-5 text-[#666a61]">
+      <p className="mt-3 text-xs leading-5 text-[#51554d]">
         Occasional notes. Unsubscribe anytime. Read the{" "}
         <Link
           href="/privacy"

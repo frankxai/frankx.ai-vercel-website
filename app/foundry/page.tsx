@@ -183,7 +183,7 @@ export default function FoundryPage() {
       <section className="mx-auto max-w-6xl px-6 pb-24 pt-28 lg:pt-36">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr,400px]">
           <div>
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
               FrankX Foundry
             </p>
             <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white md:text-6xl">
@@ -210,7 +210,7 @@ export default function FoundryPage() {
                 Read the operating guide
               </TrackedLink>
             </div>
-            <p className="mt-8 font-mono text-xs text-white/50">
+            <p className="mt-8 font-mono text-xs text-white/65">
               Applications reviewed for fit · priority: sustainable, healthcare,
               and meaningful work
             </p>
@@ -231,7 +231,7 @@ export default function FoundryPage() {
       {/* The architecture — three layers, all inspectable */}
       <section className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             The Architecture
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -254,7 +254,7 @@ export default function FoundryPage() {
                 pattern. Open source at{' '}
                 <a
                   href="https://github.com/frankxai/Starlight-Intelligence-System"
-                  className="text-cyan-400 hover:underline"
+                  className="text-cyan-400 underline underline-offset-4"
                   rel="noopener"
                 >
                   frankxai/Starlight-Intelligence-System
@@ -264,7 +264,7 @@ export default function FoundryPage() {
             </GlowCard>
 
             <GlowCard color="emerald" className="p-7">
-              <p className="font-mono text-xs text-emerald-400/70">LAYER 1 — THE AGENTIC OS FAMILY</p>
+              <p className="font-mono text-xs text-emerald-400">LAYER 1 — THE AGENTIC OS FAMILY</p>
               <h3 className="mt-2 text-lg font-semibold text-white">
                 One architecture, specialized per domain
               </h3>
@@ -275,17 +275,17 @@ export default function FoundryPage() {
                     className="rounded-xl border border-white/5 bg-white/[0.03] p-4"
                   >
                     <p className="font-mono text-[11px] text-white/80">{os.name}</p>
-                    <p className="mt-1 text-xs text-white/50">{os.audience}</p>
+                    <p className="mt-1 text-xs text-white/65">{os.audience}</p>
                     <p
                       className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${
                         os.status === 'live'
                           ? 'bg-emerald-500/15 text-emerald-400'
-                          : 'bg-white/5 text-white/40'
+                          : 'bg-white/5 text-white/65'
                       }`}
                     >
                       {os.status}
                     </p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-white/40">
+                    <p className="mt-2 text-[11px] leading-relaxed text-white/65">
                       {os.note}
                     </p>
                     {os.href ? (
@@ -303,7 +303,7 @@ export default function FoundryPage() {
             </GlowCard>
 
             <GlowCard color="white" className="p-7">
-              <p className="font-mono text-xs text-white/50">
+              <p className="font-mono text-xs text-white/65">
                 LAYER 2 — THE SERVICE
               </p>
               <h3 className="mt-2 text-lg font-semibold text-white">
@@ -322,7 +322,7 @@ export default function FoundryPage() {
       {/* What gets installed */}
       <section className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             What Gets Installed
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -336,7 +336,7 @@ export default function FoundryPage() {
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {contracts.map((c) => (
               <GlowCard key={c.file} color="emerald" className="p-6">
-                <p className="font-mono text-xs text-emerald-400/70">
+                <p className="font-mono text-xs text-emerald-400">
                   {c.file}
                 </p>
                 <h3 className="mt-2 text-base font-semibold text-white">
@@ -348,7 +348,7 @@ export default function FoundryPage() {
               </GlowCard>
             ))}
             <GlowCard color="white" href="/foundry/guide" className="p-6">
-              <p className="font-mono text-xs text-white/50">GUIDE.md</p>
+              <p className="font-mono text-xs text-white/65">GUIDE.md</p>
               <h3 className="mt-2 text-base font-semibold text-white">
                 The operating guide
               </h3>
@@ -364,7 +364,7 @@ export default function FoundryPage() {
       {/* Proof */}
       <section className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             Proof
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -372,7 +372,7 @@ export default function FoundryPage() {
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
             <GlowCard color="emerald" className="p-7">
-              <p className="font-mono text-xs text-white/40">OPEN TEMPLATE</p>
+              <p className="font-mono text-xs text-white/65">OPEN TEMPLATE</p>
               <h3 className="mt-2 text-base font-semibold text-white">
                 Agentic Business OS
               </h3>
@@ -383,7 +383,7 @@ export default function FoundryPage() {
               </p>
             </GlowCard>
             <GlowCard color="cyan" className="p-7">
-              <p className="font-mono text-xs text-white/40">
+              <p className="font-mono text-xs text-white/65">
                 THE UPDATE CHANNEL
               </p>
               <h3 className="mt-2 text-base font-semibold text-white">
@@ -396,7 +396,7 @@ export default function FoundryPage() {
                 <a
                   href="https://github.com/frankxai/agentic-business-os/blob/main/HARNESS.md"
                   rel="noopener"
-                  className="text-cyan-400 hover:underline"
+                  className="text-cyan-400 underline underline-offset-4"
                 >
                   HARNESS.md
                 </a>
@@ -404,7 +404,7 @@ export default function FoundryPage() {
               </p>
             </GlowCard>
             <GlowCard color="white" className="p-7">
-              <p className="font-mono text-xs text-white/40">THE REFERENCE</p>
+              <p className="font-mono text-xs text-white/65">THE REFERENCE</p>
               <h3 className="mt-2 text-base font-semibold text-white">
                 frankx.ai itself
               </h3>
@@ -413,12 +413,12 @@ export default function FoundryPage() {
                 with a public agent catalog at{' '}
                 <Link
                   href="/acos/agents"
-                  className="text-white hover:underline"
+                  className="text-white underline underline-offset-4"
                 >
                   /acos/agents
                 </Link>
                 , and the operating loop documented at{' '}
-                <Link href="/os" className="text-white hover:underline">
+                <Link href="/os" className="text-white underline underline-offset-4">
                   /os
                 </Link>
                 .
@@ -431,7 +431,7 @@ export default function FoundryPage() {
       {/* How it works + evaluation */}
       <section className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             The Process
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -443,7 +443,7 @@ export default function FoundryPage() {
                 key={s.n}
                 className="rounded-2xl border border-white/5 bg-white/[0.03] p-6"
               >
-                <p className="font-mono text-xs text-emerald-400/60">{s.n}</p>
+                <p className="font-mono text-xs text-emerald-400">{s.n}</p>
                 <h3 className="mt-2 text-base font-semibold text-white">
                   {s.title}
                 </h3>
@@ -478,7 +478,7 @@ export default function FoundryPage() {
       {/* Application */}
       <section id="apply" className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-3xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             Apply
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -497,7 +497,7 @@ export default function FoundryPage() {
       {/* FAQ */}
       <section className="border-t border-white/5 py-24 lg:py-32">
         <div className="mx-auto max-w-3xl px-6">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400/60">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-emerald-400">
             FAQ
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -523,14 +523,14 @@ export default function FoundryPage() {
                 eventName="foundry_template_open"
                 eventProperties={{ surface: 'foundry_faq' }}
                 rel="noopener"
-                className="text-emerald-400 hover:underline"
+                className="text-emerald-400 underline underline-offset-4"
               >
                 take it, it&apos;s yours
               </TrackedLink>
               . Or start with the{' '}
               <Link
                 href="/foundry/guide"
-                className="text-emerald-400 hover:underline"
+                className="text-emerald-400 underline underline-offset-4"
               >
                 operating guide
               </Link>

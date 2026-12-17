@@ -12,7 +12,7 @@ const STAGES = [
 ] as const
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/35 transition-colors focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 disabled:opacity-50'
+  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/65 transition-colors focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 disabled:opacity-50'
 
 export function FoundryApplicationForm() {
   const [form, setForm] = useState({
@@ -156,7 +156,7 @@ export function FoundryApplicationForm() {
         </div>
         <div>
           <label htmlFor="foundry-link" className="mb-2 block text-sm font-medium text-white/70">
-            Link <span className="text-white/40">(optional)</span>
+            Link <span className="text-white/65">(optional)</span>
           </label>
           <input
             id="foundry-link"
@@ -192,7 +192,7 @@ export function FoundryApplicationForm() {
           className={inputClass}
           placeholder="The product, the customer, and the honest one-paragraph version…"
         />
-        <p id="foundry-building-limit" className="mt-2 text-xs text-white/45">
+        <p id="foundry-building-limit" className="mt-2 text-xs text-white/65">
           Up to 1,500 characters.
         </p>
       </div>
@@ -215,7 +215,7 @@ export function FoundryApplicationForm() {
           className={inputClass}
           placeholder="Tell Frank why this work matters and who it should serve…"
         />
-        <p id="foundry-why-limit" className="mt-2 text-xs text-white/45">
+        <p id="foundry-why-limit" className="mt-2 text-xs text-white/65">
           Up to 1,500 characters.
         </p>
       </div>
@@ -281,7 +281,7 @@ export function FoundryApplicationForm() {
         )}
       </div>
 
-      <p className="text-xs text-white/40">
+      <p className="text-xs text-white/65">
         Applications are read personally. This form does not add you to a newsletter or marketing
         sequence.
       </p>
