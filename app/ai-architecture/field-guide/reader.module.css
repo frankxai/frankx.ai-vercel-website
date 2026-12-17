@@ -1,0 +1,252 @@
+.reader {
+  background: #f5f2e9;
+  color: #102f2c;
+  font:
+    17px/1.58 Arial,
+    sans-serif;
+  padding: clamp(7rem, 10vw, 10rem) 6vw 6rem;
+  color-scheme: light;
+}
+.reader * {
+  box-sizing: border-box;
+}
+.frame {
+  max-width: 1160px;
+  margin: auto;
+}
+.reader :is(h1, h2, h3, p, blockquote, ol) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+.reader :is(h1, h2, h3, blockquote) {
+  font:
+    normal 1em/1.03 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.reader h1 {
+  font-size: clamp(54px, 7vw, 98px);
+  margin: 32px 0 24px;
+  line-height: 0.96;
+}
+.reader h2 {
+  font-size: clamp(44px, 5.1vw, 76px);
+  margin: 24px 0;
+}
+.reader h3 {
+  font-size: 32px;
+  margin: 18px 0;
+}
+.reader i,
+.reader small {
+  color: #176255;
+}
+.reader small {
+  font: 600 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.reader p {
+  max-width: 46ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.reader .caption {
+  font-size: 14px;
+  color: #425853;
+  margin-top: 16px;
+}
+.hero,
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.hero {
+  padding-bottom: clamp(48px, 7vw, 104px);
+}
+.stage {
+  background: #dce1d7;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.95;
+  container-type: inline-size;
+}
+.book {
+  width: 63%;
+  aspect-ratio: 0.738;
+  position: relative;
+  background: #103e39;
+  color: #fff4da;
+  padding: 5% 4% 5% 8%;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    -4px 4px #0f2926,
+    -7px 8px #f7efdc,
+    -10px 11px #143633,
+    -20px 26px 26px #122d2945,
+    -6px 28px 45px #102f2c30;
+  transform: perspective(1200px) rotateY(-9deg) rotateZ(5deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.book:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 4%;
+  width: 1.2%;
+  box-shadow:
+    inset 2px 0 2px #001c1a80,
+    1px 0 1px #fff3;
+}
+.book div {
+  font:
+    normal 9cqw/0.98 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.book svg {
+  width: 100%;
+  height: auto;
+}
+.book :is(i, small) {
+  color: #beedd8;
+}
+.book small {
+  font-size: 2cqw;
+  letter-spacing: 0.16em;
+}
+.reader a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.reader .cta {
+  display: inline-flex;
+  gap: 32px;
+  background: #103e39;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 28px;
+}
+.reader .cta:hover {
+  background: #226057;
+}
+.reader :is(a, summary):focus-visible {
+  outline: 3px solid #ac481d;
+  outline-offset: 4px;
+}
+.spread,
+.reader footer {
+  border-top: 1px solid #aeb9af;
+  padding: clamp(44px, 6vw, 84px) 0;
+}
+.spread {
+  align-items: start;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+.paper {
+  background: #fffdf6;
+  padding: clamp(20px, 3vw, 48px);
+  box-shadow: 0 6px 22px #1438330a;
+  border: 1px solid #deddd3;
+}
+.paper > div {
+  margin-bottom: 20px;
+}
+.reader summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 14px 0;
+  color: #125546;
+  font-weight: 600;
+  border-top: 1px solid #bdc9bc;
+}
+.reader summary:hover,
+.reader li a:hover strong {
+  text-decoration: underline;
+}
+.reader details p {
+  padding: 0 0 18px;
+}
+.reader ol {
+  list-style: none;
+}
+.reader li a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  text-decoration: none;
+  border-top: 1px solid #bdc9bc;
+  padding: 18px 0;
+  align-items: baseline;
+}
+.reader strong {
+  font-size: 20px;
+}
+.reader li p {
+  font-size: 16px;
+  color: #425853;
+}
+.reader blockquote {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.22;
+  margin: 24px 0;
+}
+.reader footer p {
+  max-width: 70ch;
+  margin: 12px 0;
+}
+.reader code {
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  color: inherit;
+}
+@media (max-width: 780px) {
+  .hero,
+  .spread {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  .reader h1 {
+    font-size: clamp(40px, 12.4vw, 74px);
+    margin: 18px 0;
+  }
+  .reader {
+    font-size: 16px;
+    padding-top: 100px;
+  }
+  .stage {
+    aspect-ratio: 1.12;
+    width: 100%;
+    max-width: 450px;
+    align-self: center;
+  }
+  .book {
+    width: 53%;
+    padding: 4% 3% 4% 7%;
+  }
+  .book div {
+    font-size: 7.5cqw;
+  }
+  .reader li a {
+    gap: 10px;
+  }
+  .reader strong {
+    font-size: 18px;
+  }
+}
+.reader .cta {
+  align-items: center;
+}
+.reader h2 {
+  text-wrap: initial;
+}
