@@ -264,7 +264,7 @@ export default function FoundryPage() {
             </GlowCard>
 
             <GlowCard color="emerald" className="p-7">
-              <p className="font-mono text-xs text-emerald-400">LAYER 1 — THE AGENTIC OS FAMILY</p>
+              <p className="font-mono text-xs text-emerald-400">Layer 1 · The Agentic OS family</p>
               <h3 className="mt-2 text-lg font-semibold text-white">
                 One architecture, specialized per domain
               </h3>
