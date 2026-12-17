@@ -13,6 +13,7 @@ import { ConnectNewsletterForm } from "@/components/connect/ConnectNewsletterFor
 import { ConnectSocialsRow } from "@/components/connect/ConnectSocialsRow";
 import { FeaturedWorkGrid } from "@/components/connect/FeaturedWorkGrid";
 import { RolePathCards } from "@/components/connect/RolePathCards";
+import { example, themes } from "./session";
 import styles from "./session.module.css";
 import { SaveContactButton } from "@/components/connect/SaveContactButton";
 import { TrackedBookingLink } from "@/components/connect/TrackedBookingLink";
@@ -38,10 +39,10 @@ function ConnectJsonLd() {
         ],
       },
       {
-        '@type': 'WebPage',
+        "@type": "WebPage",
         name: "Connect with Frank Riemer",
         description:
-          "Bring one decision about AI in your business to a private 45-minute session with Frank Riemer. €300. Request a time by email.",
+          "Private AI, business and creative strategy with Frank Riemer. Bring a project to a 45-minute working session. Proposed fee €300. Request a time by email.",
         url: CONNECT_URL,
         mainEntity: {
           "@type": "Person",
@@ -63,9 +64,9 @@ function ConnectJsonLd() {
 }
 
 export const metadata: Metadata = createMetadata({
-  title: "Private AI and business session with Frank Riemer",
+  title: "Private Sessions with Frank Riemer",
   description:
-    "Bring one decision about AI in your business to a private 45-minute session with Frank Riemer. €300. Request a time by email.",
+    "Private AI, business and creative strategy with Frank Riemer. Bring a project to a 45-minute working session. Proposed fee €300. Request a time by email.",
   path: "/connect",
   keywords: [
     "frank riemer",
@@ -85,16 +86,18 @@ export default function ConnectPage() {
   )}`;
 
   const requestHref = `mailto:${CONTACT_INFO.email.primary}?subject=${encodeURIComponent(
-    "Private AI and business session (45 minutes)",
-  )}&body=${encodeURIComponent([
-    "Hi Frank,",
-    "",
-    "Here’s what I’m building:",
-    "The decision I’d like to make:",
-    "Times that work for me, including time zone:",
-    "",
-    "Please let me know whether this is a fit.",
-  ].join("\r\n"))}`;
+    "Private session with Frank Riemer (45 minutes)",
+  )}&body=${encodeURIComponent(
+    [
+      "Hi Frank,",
+      "",
+      "Here’s what I’m building (no confidential details):",
+      "The decision I’d like to make:",
+      "Times that work for me, including time zone:",
+      "",
+      "Please let me know whether this is a fit.",
+    ].join("\r\n"),
+  )}`;
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f3efe6] text-[#171915] selection:bg-[#2157d5] selection:text-white">
@@ -105,51 +108,135 @@ export default function ConnectPage() {
 
       <section className={styles.session} aria-labelledby="session-title">
         <div className={styles.spread}>
-          <div>
-            <p className={styles.label}>Frank Riemer · Private AI &amp; business session</p>
-            <h1 id="session-title">Which part of your work would you trust to AI?</h1>
+          <div className={styles.invitation}>
+            <p className={styles.label}>Private Sessions with Frank Riemer</p>
+            <h1 id="session-title">
+              Architect your <em>next move.</em>
+            </h1>
             <p className={styles.intro}>
-              Tell me how you write proposals or which task keeps eating
-              your Friday. We’ll sketch what AI could handle, where you want
-              the final say and how to test it on one real example.
+              Bring me the project you want to move forward. We’ll decide where
+              AI could help, who you need alongside you and what to test first.
             </p>
-            <p className={styles.terms}>45 minutes · €300 · One to one</p>
+            <p className={styles.terms}>
+              45 minutes <span>Proposed fee €300</span>
+            </p>
             <TrackedEmailLink
               href={requestHref}
               source="connect_hero"
               className={styles.request}
             >
-              Request a session by email <ArrowRight size={18} aria-hidden />
+              Request a private session <ArrowRight size={19} aria-hidden />
             </TrackedEmailLink>
             <p className={styles.note}>
-              The draft opens in your email app. You can also write to
-              {" "}{CONTACT_INFO.email.primary}. Leave out client details. We’ll
-              agree on a time before you pay.
+              Opens an email draft to {CONTACT_INFO.email.primary}.<br />
+              We’ll agree on a time and fee before you pay.
             </p>
-            <details>
-              <summary>What’s included?</summary>
-              <p>
-                We’ll map the workflow together during the call. You keep the
-                sketch and your first test. Implementation and ongoing support
-                are separate.
-              </p>
-            </details>
           </div>
           <figure>
-            <Image
-              src="/images/portraits/frank-presenting-oracle-2025.jpg"
-              alt="Frank Riemer presenting the shift from static models to AI-driven actions"
-              width={1920}
-              height={1440}
-              priority
-              sizes="(max-width: 899px) 100vw, 52vw"
-            />
+            <div className={styles.portrait}>
+              <Image
+                src="/images/portraits/frank-presenting-oracle-2025.jpg"
+                alt="Frank Riemer speaking about AI agents at Oracle in 2025"
+                fill
+                priority
+                sizes="(max-width: 899px) 118vw, 72vw"
+              />
+            </div>
             <figcaption>
-              <span>How AI moves from answering to acting</span>
-              <span>Oracle presentation, 2025</span>
+              Frank Riemer <span>On stage at Oracle, 2025</span>
             </figcaption>
           </figure>
         </div>
+
+        <div className={styles.chapter}>
+          <div>
+            <p className={styles.label}>Inside the session</p>
+            <h2>What would you love to build?</h2>
+            <p className={styles.body}>
+              I’m curious what you’d try with the right intelligence, technology
+              and people around you. Here are six places we could start.
+            </p>
+          </div>
+          <div>
+            {themes.map(([title, detail], index) => (
+              <details key={title}>
+                <summary>
+                  <span aria-hidden>0{index + 1}</span>
+                  {title}
+                </summary>
+                <p>{detail}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.chapter}>
+          <div>
+            <p className={styles.label}>One to one</p>
+            <h2>What you take away</h2>
+          </div>
+          <div className={styles.process}>
+            <p>
+              <strong>Before we meet</strong>Send a few lines about your project
+              and the decision you’re facing. Leave out confidential details.
+              I’ll review your brief and prepare options.
+            </p>
+            <p>
+              <strong>Our 45 minutes</strong>We’ll work through the tradeoffs
+              together, choose a direction and design a first test you can run
+              yourself.
+            </p>
+            <p>
+              <strong>Afterwards</strong>I’ll email my recommendations and one
+              AI skill, workflow or blueprint I’ve tested for your project and
+              cleared for your use. Implementation and ongoing support are
+              separate.
+            </p>
+            <details>
+              <summary>Try a sample workflow</summary>
+              <p className={styles.example}>{example}</p>
+              <a
+                download="FrankX-follow-up.txt"
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(example)}`}
+              >
+                Download the example (.txt)
+              </a>
+            </details>
+            <details>
+              <summary>Scheduling and changes</summary>
+              <p>
+                Your email starts a conversation. It doesn’t reserve a time or
+                trigger a charge. I’ll send the available times and cancellation
+                terms before you decide. Reply to that email to request a change
+                or cancellation.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <aside className={styles.signature}>
+          <p>Music in my soul. Magic on my mind.</p>
+          <p>
+            Unlocking human imagination for a better age of superintelligence.
+          </p>
+          <div>
+            I’m an AI architect and musician in Amsterdam. I worked in Oracle’s
+            EMEA AI Center of Excellence and I’m an Impact Fellow at REC Impact,
+            University of Amsterdam. <Link href="/about">More about me</Link>
+          </div>
+          <nav aria-label="Explore my work">
+            <Link href="/workshops/ai-music-masterclass">
+              AI music masterclass
+            </Link>
+            <Link href="/partnerships/universities/source-check">
+              University teaching example
+            </Link>
+            <a href="https://starlightintelligence.academy/events">
+              Starlight Academy experiences
+            </a>
+            <Link href="/community">FrankX community</Link>
+          </nav>
+        </aside>
       </section>
 
       <section className="bg-[#171915] px-5 py-8 text-[#f3efe6] sm:px-8 lg:px-12">
@@ -158,7 +245,9 @@ export default function ConnectPage() {
             href="/agents?from=connect"
             className="group border-l border-white/25 pl-4"
           >
-            <p className="text-3xl font-medium tracking-[-0.04em]">Agent catalog</p>
+            <p className="text-3xl font-medium tracking-[-0.04em]">
+              Agent catalog
+            </p>
             <p className="mt-1 text-sm leading-6 text-white/65 group-hover:text-white">
               explore the roles and instructions
             </p>
@@ -168,7 +257,7 @@ export default function ConnectPage() {
             className="group border-l border-white/25 pl-4"
           >
             <p className="text-3xl font-medium tracking-[-0.04em]">
-              1 field guide
+              AI architecture field guide
             </p>
             <p className="mt-1 text-sm leading-6 text-white/65 group-hover:text-white">
               architecture decisions, constraints, and evidence
@@ -219,7 +308,7 @@ export default function ConnectPage() {
                 Room note 01
               </span>
             </div>
-            <figcaption className="mt-3 flex flex-col gap-1 text-xs leading-5 text-white/[0.55] sm:flex-row sm:justify-between">
+            <figcaption className="mt-3 flex flex-col gap-1 text-xs leading-5 text-white/75 sm:flex-row sm:justify-between">
               <span>Facilitating an applied workshop, 2025.</span>
               <span className="sm:text-right">
                 Former Oracle role · no current endorsement implied
@@ -235,9 +324,9 @@ export default function ConnectPage() {
               What would your students love to build?
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/[0.68] sm:text-lg sm:leading-8">
-              For faculty, program directors, innovation labs, incubators, and
-              student communities. Start with one useful result participants
-              should carry home. We’ll shape the workshop around it.
+              For a talk, masterclass or hands-on workshop, tell me who’s coming
+              and what you’d like them to make. We’ll shape the session around
+              that.
             </p>
 
             <div className="mt-8 grid gap-3 border-y border-white/[0.18] py-5 text-sm text-white/[0.68] sm:grid-cols-3">
@@ -252,7 +341,7 @@ export default function ConnectPage() {
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#f3efe6] px-6 py-3.5 text-sm font-semibold text-[#171915] transition-colors hover:bg-[#8fb0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb0ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#171915]"
               >
                 <CalendarDays className="h-4 w-4" aria-hidden />
-                Book a workshop fit call
+                Meet &amp; Grow · Free networking call
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
                   aria-hidden
@@ -262,13 +351,13 @@ export default function ConnectPage() {
                 href="/workshops"
                 className="inline-flex min-h-12 items-center justify-center px-4 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#8fb0ff] hover:decoration-[#8fb0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb0ff]"
               >
-                Inspect workshop formats
+                Explore workshops
               </Link>
             </div>
 
-            <p className="mt-5 text-xs leading-5 text-white/[0.48]">
-              A fit call covers audience, desired outcome, timing, format, and
-              logistics. No generic proposal before the room is understood.
+            <p className="mt-5 text-xs leading-5 text-white/75">
+              Use Meet &amp; Grow for introductions or to discuss a workshop.
+              For private strategy work, request a session by email above.
             </p>
           </div>
         </div>
@@ -281,7 +370,8 @@ export default function ConnectPage() {
               A closer look at my work.
             </h2>
             <p className="max-w-xl text-base leading-7 text-[#555950] lg:justify-self-end">
-              Explore the architecture notes and creative projects behind my sessions.
+              Explore the architecture notes and creative projects behind my
+              sessions.
             </p>
           </div>
           <FeaturedWorkGrid />
