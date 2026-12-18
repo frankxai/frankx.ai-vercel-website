@@ -145,11 +145,11 @@ test('agent-md fetches same-origin HTML manually and returns public markdown', a
   assert.match(body, /mechanism/)
 })
 
-test('agent-md does not follow or cache redirects', async () => {
+test('agent-md passes upstream redirects through without following or caching', async () => {
   let seen
   globalThis.fetch = async (input, init) => {
     seen = { url: String(input), init }
-    return new Response(null, { status: 307, headers: { location: '/auth/signin' } })
+    return new Response(null, { status: 302, headers: { location: 'https://example.com/go', 'cache-control': 'no-store' } })
   }
 
   const res = await route.GET(
@@ -158,8 +158,36 @@ test('agent-md does not follow or cache redirects', async () => {
   )
 
   assert.equal(seen.init.redirect, 'manual')
-  assert.equal(res.status, 404)
+  assert.equal(res.status, 302)
+  assert.equal(res.headers.get('location'), 'https://example.com/go')
   assert.equal(res.headers.get('cache-control'), 'no-store')
+})
+
+test('agent-md passes non-HTML downloads through unchanged', async () => {
+  globalThis.fetch = async () =>
+    new Response('{"ok":true}', {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'content-disposition': 'attachment; filename="fixture.json"',
+      },
+    })
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/partnerships/universities/source-check/eval-fixtures'),
+    params(['partnerships', 'universities', 'source-check', 'eval-fixtures']),
+  )
+  assert.equal(res.status, 200)
+  assert.match(res.headers.get('content-type') ?? '', /application\/json/)
+  assert.match(res.headers.get('content-disposition') ?? '', /attachment/)
+  assert.equal(await res.text(), '{"ok":true}')
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+})
+
+test('manifest reports the recorded verification date, not build time', () => {
+  const manifest = buildManifest(config)
+  assert.equal(manifest.lastVerified, '2026-12-09')
+  assert.match(buildLlmsTxt(config), /Last verified: 2026-12-09/)
 })
 
 test('agent-md preserves upstream failure statuses so agents can retry', async () => {

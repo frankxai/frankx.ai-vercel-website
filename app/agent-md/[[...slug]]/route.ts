@@ -44,15 +44,19 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     redirect: 'manual',
   })
   if (res.status >= 300 && res.status < 400) {
+    const headers = new Headers()
+    const location = res.headers.get('location')
+    if (location) headers.set('Location', location)
+    const retryAfter = res.headers.get('retry-after')
+    if (retryAfter) headers.set('Retry-After', retryAfter)
+    headers.set('Cache-Control', 'no-store')
     try {
       await res.body?.cancel()
     } catch {
       /* body already consumed */
     }
-    return markdown(
-      `# Not found\n\nThe page ${path} redirects and has no stable markdown rendering.\n`,
-      404,
-    )
+    // Keep the redirect for the caller to follow; do not turn it into a 404.
+    return new Response(null, { status: res.status, headers })
   }
   if (!res.ok) {
     try {
@@ -70,6 +74,21 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       `# Upstream error\n\nThe page ${path} returned ${res.status}. Retry shortly rather than treating the page as missing.\n`,
       res.status,
     )
+  }
+
+  // Some routes on this site already serve non-HTML (JSON downloads, native
+  // markdown). Pass those through unchanged instead of converting them.
+  const contentType = res.headers.get('content-type') || ''
+  if (!/text\/html/i.test(contentType)) {
+    const body = await res.arrayBuffer()
+    const headers = new Headers()
+    for (const name of ['content-type', 'content-disposition', 'etag', 'last-modified']) {
+      const value = res.headers.get(name)
+      if (value) headers.set(name, value)
+    }
+    headers.set('Cache-Control', 'no-store')
+    headers.set('Vary', 'Accept')
+    return new Response(body, { status: res.status, headers })
   }
 
   const html = await res.text()

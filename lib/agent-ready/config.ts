@@ -16,6 +16,7 @@ const config: SiteConfig = {
   "summarySource": "measured:meta-description",
   "audience": "AI architects, ambitious creators, founders, and agentic operators",
   "status": "live",
+  "lastVerified": "2026-12-09",
   "contact": "frank@frankx.ai",
   "contactSource": "measured:mailto",
   "offers": [
