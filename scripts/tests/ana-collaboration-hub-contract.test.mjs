@@ -11,8 +11,32 @@ test('friends/ana remains the public collaboration hub with guides and updates',
   assert.match(page, /Guides &amp; updates|Guides & updates|ana-guides-title/)
   assert.match(page, /Codex Plugins/)
   assert.match(page, /anaLinks\.codexPluginsGuide/)
+  assert.match(page, /anaLinks\.hermesAgentGuide/)
+  assert.match(page, /Hermes Agent for your HR agency/)
   assert.doesNotMatch(page, /Obsidian Second Brain|obsidianSecondBrainGuide/)
   assert.doesNotMatch(page, /redirect\('\/allies\/ana-cancino'\)/)
+})
+
+test('friends/ana/hermes-agent is a calm noindex founder education page', async () => {
+  const page = await read('app/friends/ana/hermes-agent/page.tsx')
+  const content = await read('data/ana-hermes-education.ts')
+  const architecture = await read('data/ana-surface-architecture.ts')
+  const links = await read('data/ana-collaboration.ts')
+
+  assert.match(page, /path: anaHermesEducationMeta\.path|path: '\/friends\/ana\/hermes-agent'/)
+  assert.match(page, /noindex: true/)
+  assert.match(page, /AI prepares\. Ana decides/)
+  assert.match(page, /COMPLEXITY LADDER|ladder/)
+  assert.match(page, /id=\"architecture\"|THE MAP/)
+  assert.match(content, /ladderSteps/)
+  assert.match(content, /toolRoles/)
+  assert.match(architecture, /architectureLayers/)
+  assert.match(architecture, /starlightintelligence\.org/)
+  assert.match(architecture, /explainToAna/)
+  assert.match(links, /hermesAgentGuide: '\/friends\/ana\/hermes-agent'/)
+  assert.match(links, /anaIntelligenceSystem: '\/ana-intelligence-system'/)
+  assert.match(links, /starlightProtocol: 'https:\/\/starlightintelligence\.org\/protocol'/)
+  assert.doesNotMatch(page, /billing@|IBAN|candidate CV|@gmail\.com/i)
 })
 
 test('portal and legacy aliases route into the Ana suite without public indexing leakage', async () => {

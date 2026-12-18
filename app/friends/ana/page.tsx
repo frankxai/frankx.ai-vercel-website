@@ -46,6 +46,15 @@ const principles = [
 
 const guideUpdates = [
   {
+    icon: Sparkles,
+    status: 'Live',
+    title: 'Hermes Agent for your HR agency',
+    detail:
+      'A calm ladder for Ana: Google Drive, SOPs, Hermes vs Codex, multi-site map (frankx + Starlight), and how to scale without overwhelm.',
+    href: anaLinks.hermesAgentGuide,
+    cta: 'Open the guide',
+  },
+  {
     icon: PackageCheck,
     status: 'Live',
     title: 'Codex Plugins for Teams',
@@ -62,6 +71,15 @@ const guideUpdates = [
       'Shared workflow, installable Codex plugin, and the starter kit that keep ownership, approval, and handoff explicit.',
     href: anaLinks.teamPlan,
     cta: 'Open the team workflow',
+  },
+  {
+    icon: HeartHandshake,
+    status: 'Explore',
+    title: 'Ana Intelligence System',
+    detail:
+      'Optional product narrative: People + Event intelligence and self-energy as foundation—sister to Starlight, not a second filing cabinet.',
+    href: anaLinks.anaIntelligenceSystem,
+    cta: 'View AIS',
   },
 ] as const
 

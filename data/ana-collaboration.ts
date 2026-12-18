@@ -24,14 +24,20 @@ export type AnaWorkflowStage = {
  */
 export const anaLinks = {
   // friends/ana = public collaboration hub + guides
+  // friends/ana/hermes-agent = calm founder education (Hermes + ladder)
   // allies/ana-cancino = workflow + plugin install deep-dive
   friendPage: '/friends/ana',
   canonicalHub: '/friends/ana',
+  hermesAgentGuide: '/friends/ana/hermes-agent',
   teamPlan: '/allies/ana-cancino',
   privateWorkspace: '/portal/ana',
   kitDownload: '/allies/ana-cancino#install',
   ceciliaRoom: '/allies/ana-cancino',
   architectureAtlas: '/ai-architecture',
+  anaIntelligenceSystem: '/ana-intelligence-system',
+  starlightIntelligenceSystem: '/starlight-intelligence-system',
+  starlightProtocol: 'https://starlightintelligence.org/protocol',
+  starlightHome: 'https://starlightintelligence.org',
   codexPluginsGuide: '/blog/codex-plugins-for-teams',
   website: 'https://www.anaceciliacancino.com/',
   linkedin: 'https://www.linkedin.com/in/ana-cancino-/',
