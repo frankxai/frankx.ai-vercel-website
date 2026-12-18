@@ -11,6 +11,7 @@ const {
   buildLlmsTxt,
   buildManifest,
   handleJsonRpc,
+  htmlToMarkdown,
   resolveAgentTarget,
 } = await import('../../lib/agent-ready/index.ts')
 const { isProtectedRoute } = await import('../../lib/agent-ready/protected.ts')
@@ -168,4 +169,25 @@ test('MCP JSON-RPC uses the configured tool catalog', () => {
     listed.result.tools.map((t) => t.name),
     manifest.mcp.tools.map((t) => t.name),
   )
+})
+
+test('manifest offers point at the real per-product waitlist routes', () => {
+  const offers = buildManifest(config).offers
+  assert.equal(
+    offers.find((offer) => offer.id === 'creative-ai-toolkit')?.url,
+    'https://www.frankx.ai/waitlist?intent=creative-ai-toolkit',
+  )
+  assert.equal(
+    offers.find((offer) => offer.id === 'creation-chronicles')?.url,
+    'https://www.frankx.ai/waitlist?intent=creation-chronicles',
+  )
+})
+
+test('markdown links resolve against the source page, not /agent-md', () => {
+  const md = htmlToMarkdown(
+    '<html><body><p>Read <a href="related-guide">the guide</a> and <a href="/about">about</a>.</p></body></html>',
+    { url: 'https://www.frankx.ai/blog/field-guide' },
+  )
+  assert.match(md, /\(https:\/\/www\.frankx\.ai\/blog\/related-guide\)/)
+  assert.match(md, /\(https:\/\/www\.frankx\.ai\/about\)/)
 })

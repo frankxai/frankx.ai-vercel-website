@@ -312,7 +312,15 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '';
     if (/^(javascript:|#)/i.test(href)) return text;
-    return `[${text}](${href})`;
+    let resolved = href;
+    if (url) {
+      try {
+        resolved = new URL(href, url).toString();
+      } catch {
+        resolved = href;
+      }
+    }
+    return `[${text}](${resolved})`;
   });
 
   s = s.replace(/<img\s[^>]*alt=["']([^"']+)["'][^>]*>/gi, '![$1]');

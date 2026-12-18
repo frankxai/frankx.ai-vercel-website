@@ -85,6 +85,11 @@ export async function proxy(request: NextRequest) {
 
   const response = NextResponse.next()
   response.headers.set('x-pathname', pathname)
+  // Markdown negotiation varies on Accept; shared caches must key on it too or
+  // they can reuse a cached HTML response for a text/markdown request.
+  const vary = response.headers.get('vary')
+  if (!vary) response.headers.set('vary', 'Accept')
+  else if (!/\baccept\b/i.test(vary)) response.headers.set('vary', `${vary}, Accept`)
   return response
 }
 

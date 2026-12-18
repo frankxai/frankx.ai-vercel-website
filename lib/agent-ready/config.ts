@@ -24,7 +24,7 @@ const config: SiteConfig = {
       "name": "Creative AI Toolkit",
       "state": "waitlist",
       "priceBand": "unpriced",
-      "url": "/#waitlist",
+      "url": "/waitlist?intent=creative-ai-toolkit",
       "note": "Waitlist only. No checkout is open."
     },
     {
@@ -32,7 +32,7 @@ const config: SiteConfig = {
       "name": "Creation Chronicles",
       "state": "waitlist",
       "priceBand": "unpriced",
-      "url": "/#waitlist",
+      "url": "/waitlist?intent=creation-chronicles",
       "note": "Waitlist only. No checkout is open."
     }
   ],
