@@ -1,0 +1,171 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { register } from 'node:module'
+import { dirname, join } from 'node:path'
+import test, { afterEach } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+register('./support/app-module-hooks.mjs', import.meta.url)
+
+const {
+  buildLlmsTxt,
+  buildManifest,
+  handleJsonRpc,
+  resolveAgentTarget,
+} = await import('../../lib/agent-ready/index.ts')
+const { isProtectedRoute } = await import('../../lib/agent-ready/protected.ts')
+const { default: config } = await import('../../lib/agent-ready/config.ts')
+const route = await import('../../app/agent-md/[[...slug]]/route.ts')
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
+const originalFetch = globalThis.fetch
+
+afterEach(() => {
+  globalThis.fetch = originalFetch
+})
+
+function params(slug) {
+  return { params: Promise.resolve({ slug }) }
+}
+
+test('manifest tools match the real POST /api/mcp registrations', () => {
+  const manifest = buildManifest(config)
+  const serverSource = readFileSync(join(root, 'lib/mcp/frankx-server.ts'), 'utf8')
+  const registered = [...serverSource.matchAll(/registerTool\(\s*['"]([a-z0-9_]+)['"]/g)].map((m) => m[1])
+
+  assert.ok(registered.length >= 3)
+  assert.deepEqual(
+    manifest.mcp.tools.map((t) => t.name),
+    registered,
+  )
+  for (const tool of manifest.mcp.tools) {
+    assert.ok(tool.description.length > 20, `${tool.name} needs a description`)
+    assert.equal(tool.inputSchema?.type, 'object', `${tool.name} needs an object schema`)
+  }
+})
+
+test('public manifest and llms.txt carry no internal audit notes', () => {
+  const surfaces = JSON.stringify(buildManifest(config)) + buildLlmsTxt(config)
+  assert.doesNotMatch(surfaces, /G1 FAIL/i)
+  assert.doesNotMatch(surfaces, /disclosure that fails/i)
+})
+
+test('agent markdown target stays on the request origin', () => {
+  const ok = resolveAgentTarget('https://www.frankx.ai', ['blog', 'my-post'], '?x=1')
+  assert.equal(ok?.href, 'https://www.frankx.ai/blog/my-post?x=1')
+
+  assert.equal(resolveAgentTarget('https://www.frankx.ai', []).href, 'https://www.frankx.ai/')
+  assert.equal(resolveAgentTarget('https://www.frankx.ai', ['a?b#c']).href, 'https://www.frankx.ai/a%3Fb%23c')
+
+  for (const bad of [
+    ['/evil.com'],
+    ['//evil.com', 'x'],
+    ['\\evil.com'],
+    ['..', 'admin'],
+    ['a/b'],
+    ['a\\b'],
+    ['a\u0000b'],
+    [''],
+  ]) {
+    assert.equal(resolveAgentTarget('https://www.frankx.ai', bad), null, JSON.stringify(bad))
+  }
+})
+
+test('protected paths include the /agent-md alias and keep exemptions', () => {
+  assert.equal(isProtectedRoute('/dashboard'), true)
+  assert.equal(isProtectedRoute('/agent-md/dashboard'), true)
+  assert.equal(isProtectedRoute('/agent-md/admin/users'), true)
+  assert.equal(isProtectedRoute('/agent-md/partnerships/proposal'), true)
+  assert.equal(isProtectedRoute('/agent-md/about'), false)
+  assert.equal(isProtectedRoute('/agent-md-notes'), false)
+  assert.equal(isProtectedRoute('/partnerships/proposal/uva-rec-impact'), false)
+  assert.equal(isProtectedRoute('/agent-md/partnerships/proposal/uva-rec-impact'), false)
+  assert.equal(isProtectedRoute('/api/admin/upload'), false)
+  assert.equal(isProtectedRoute('/api/admin'), true)
+})
+
+test('agent-md refuses traversal without calling fetch', async () => {
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls += 1
+    return new Response('<html></html>', { status: 200 })
+  }
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/%2Fevil.com/payload'),
+    params(['/evil.com', 'payload']),
+  )
+  assert.equal(res.status, 400)
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+  assert.equal(calls, 0)
+})
+
+test('agent-md never fetches or caches protected pages', async () => {
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls += 1
+    return new Response('<html><title>Sign in</title></html>', { status: 200 })
+  }
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/dashboard'),
+    params(['dashboard']),
+  )
+  assert.equal(res.status, 404)
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+  assert.equal(calls, 0)
+})
+
+test('agent-md fetches same-origin HTML manually and returns public markdown', async () => {
+  let seen
+  globalThis.fetch = async (input, init) => {
+    seen = { url: String(input), init }
+    return new Response(
+      '<html><head><title>Field Guide</title></head><body><h1>Field Guide</h1><p>This page explains the mechanism in enough words to clear the length guard.</p></body></html>',
+      { status: 200, headers: { 'content-type': 'text/html' } },
+    )
+  }
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/blog/field-guide?ref=agent', {
+      headers: { accept: 'text/markdown' },
+    }),
+    params(['blog', 'field-guide']),
+  )
+  const body = await res.text()
+
+  assert.equal(res.status, 200)
+  assert.match(res.headers.get('content-type') ?? '', /text\/markdown/)
+  assert.equal(res.headers.get('cache-control'), 'public, max-age=300')
+  assert.equal(seen.url, 'https://www.frankx.ai/blog/field-guide?ref=agent')
+  assert.equal(seen.init.redirect, 'manual')
+  assert.match(seen.init.headers.accept, /text\/html/)
+  assert.match(body, /Field Guide/)
+  assert.match(body, /mechanism/)
+})
+
+test('agent-md does not follow or cache redirects', async () => {
+  let seen
+  globalThis.fetch = async (input, init) => {
+    seen = { url: String(input), init }
+    return new Response(null, { status: 307, headers: { location: '/auth/signin' } })
+  }
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/links'),
+    params(['links']),
+  )
+
+  assert.equal(seen.init.redirect, 'manual')
+  assert.equal(res.status, 404)
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+})
+
+test('MCP JSON-RPC uses the configured tool catalog', () => {
+  const manifest = buildManifest(config)
+  const listed = handleJsonRpc(config, { jsonrpc: '2.0', id: 1, method: 'tools/list' })[0]
+  assert.deepEqual(
+    listed.result.tools.map((t) => t.name),
+    manifest.mcp.tools.map((t) => t.name),
+  )
+})

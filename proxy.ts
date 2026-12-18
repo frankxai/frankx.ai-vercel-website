@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { routeOwnsMarkdown, wantsMarkdownNotFound } from '@/lib/agent-not-found'
+import { isProtectedRoute } from '@/lib/agent-ready/protected'
 
 // Pages that have a /de/ version available
 const deAvailablePages = ['/valentines-day']
@@ -26,21 +27,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
-  // ─── 1b. Accept: text/markdown negotiation ────────────────
-  // Unknown URLs only. /docs negotiates markdown in its own route handler;
-  // rewriting it here answers "page not found" for a document that exists.
-  if (
-    pathname !== '/' &&
-    !routeOwnsMarkdown(pathname) &&
-    (request.method === 'GET' || request.method === 'HEAD') &&
-    wantsMarkdownNotFound(request.headers.get('accept'))
-  ) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/api/md'
-    url.searchParams.set('path', pathname)
-    return NextResponse.rewrite(url)
-  }
-
   // ─── 2. German language detection (pass-through) ──────────
   if (deAvailablePages.includes(pathname)) {
     const acceptLang = request.headers.get('accept-language') || ''
@@ -59,32 +45,9 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─── 3. Auth protection (existing) ────────────────────────
-  // /api/admin/upload and /api/admin/verify implement their own ADMIN_SECRET
-  // header/body check — they stay out of the session gate below.
-  const selfGatedApiPaths = ['/api/admin/upload', '/api/admin/verify']
-  const protectedPaths = [
-    '/dashboard',
-    '/admin',
-    '/command-center',
-    '/content-studio',
-    '/api/dashboard',
-    '/api/leads',
-    '/api/admin',
-    '/partnerships/proposal',
-    '/partnerships/van-ede',
-  ]
-  // Exact-segment match — `startsWith` alone would also catch a future
-  // public route like /admin-settings or /dashboard-assets.
-  const matchesPath = (path: string) => pathname === path || pathname.startsWith(path + '/')
-  // This exact, public-safe discussion draft is unlisted rather than session-private.
-  // Preserve authentication for every other proposal and all descendant paths.
-  const isPublicDiscussionDraft = pathname === '/partnerships/proposal/uva-rec-impact'
-  const isProtectedRoute =
-    !isPublicDiscussionDraft &&
-    !selfGatedApiPaths.some(matchesPath) &&
-    protectedPaths.some(matchesPath)
-
-  if (isProtectedRoute) {
+  // The protected path list and the /agent-md prefix handling live in
+  // lib/agent-ready/protected.ts so the markdown route applies the same gate.
+  if (isProtectedRoute(pathname)) {
     const token = await getToken({
       req: request,
       secret: process.env.NEXTAUTH_SECRET,
@@ -102,6 +65,24 @@ export async function proxy(request: NextRequest) {
   // data/route-index.json to suggest the most likely intended page. It needs
   // the requested pathname, which Next.js doesn't expose to server components
   // by default — so we forward it via header.
+  // 5. Agent content negotiation: a request that accepts markdown gets the same
+  // page as markdown, distilled from its own HTML by /agent-md. It runs after the
+  // auth gate so a protected page is handled by the session gate and never
+  // rewritten (the internal fetch carries no cookie and would cache a sign-in page).
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    wantsMarkdownNotFound(request.headers.get('accept')) &&
+    !routeOwnsMarkdown(pathname) &&
+    !isProtectedRoute(pathname) &&
+    !pathname.startsWith('/agent-md') &&
+    !pathname.startsWith('/.well-known') &&
+    !/\.[a-z0-9]{2,5}$/i.test(pathname)
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/agent-md${pathname === '/' ? '' : pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   const response = NextResponse.next()
   response.headers.set('x-pathname', pathname)
   return response
@@ -121,9 +102,8 @@ export const config = {
     '/api/dashboard/:path*',
     '/api/leads/:path*',
     '/api/admin/:path*',
-    // `.+` rather than `.*`: the homepage `/` is left out. None of the branches above act on `/`
-    // (markdown negotiation skips it, it is not gated or localised), so running the proxy there only
-    // added a function invocation in front of a prerendered page.
-    '/((?!api/|_next/static|_next/image|_next/data|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|images/|fonts/).+)',
+    // `.*` rather than `.+`: the homepage `/` is included so markdown negotiation
+    // works there too. Every branch above is inert on `/` except that rewrite.
+    '/((?!api/|_next/static|_next/image|_next/data|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|images/|fonts/).*)',
   ],
 }
