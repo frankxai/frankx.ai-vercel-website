@@ -301,6 +301,17 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     .replace(/<(script|style|noscript|svg|iframe|template|head)[\s\S]*?<\/\1>/gi, '')
     .replace(/<(script|style|noscript|svg|iframe|meta|link)[^>]*\/?>/gi, '');
 
+  // Preserve multiline code blocks as fenced markdown before tag stripping.
+  const codeBlocks: string[] = [];
+  s = s.replace(
+    /<pre[^>]*>\s*(?:<code[^>]*>)?([\s\S]*?)(?:<\/code>)?\s*<\/pre>/gi,
+    (_: string, inner: string) => {
+      const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/^\n+|\n+$/g, '');
+      codeBlocks.push(text);
+      return `\n\nSTARLIGHTCODEBLOCK${codeBlocks.length - 1}TOKEN\n\n`;
+    },
+  );
+
   s = s.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_: string, lvl: string, inner: string) => {
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '\n';
@@ -337,6 +348,12 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+
+  s = s.replace(/STARLIGHTCODEBLOCK(\d+)TOKEN/g, (_: string, index: string) => {
+    const code = codeBlocks[Number(index)] ?? '';
+    const fence = code.includes('```') ? '~~~' : '```';
+    return `${fence}\n${code}\n${fence}`;
+  });
 
   const header = [title ? `# ${title}` : '', url ? `Source: ${url}` : ''].filter(Boolean).join('\n\n');
   const body =

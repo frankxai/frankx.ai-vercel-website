@@ -27,6 +27,26 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
+  // ─── 1b. Agent content negotiation ────────────────────────
+  // A request that accepts markdown gets the same page as markdown, distilled
+  // from its own HTML by /agent-md. Runs before the language-banner early return
+  // so an explicit markdown request is never answered with HTML. Protected paths
+  // are excluded so the session gate handles them and no signed-in page leaks
+  // through the cookie-less internal fetch.
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    wantsMarkdownNotFound(request.headers.get('accept')) &&
+    !routeOwnsMarkdown(pathname) &&
+    !isProtectedRoute(pathname) &&
+    !pathname.startsWith('/agent-md') &&
+    !pathname.startsWith('/.well-known') &&
+    !/\.[a-z0-9]{2,5}$/i.test(pathname)
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/agent-md${pathname === '/' ? '' : pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   // ─── 2. German language detection (pass-through) ──────────
   if (deAvailablePages.includes(pathname)) {
     const acceptLang = request.headers.get('accept-language') || ''
@@ -65,24 +85,6 @@ export async function proxy(request: NextRequest) {
   // data/route-index.json to suggest the most likely intended page. It needs
   // the requested pathname, which Next.js doesn't expose to server components
   // by default — so we forward it via header.
-  // 5. Agent content negotiation: a request that accepts markdown gets the same
-  // page as markdown, distilled from its own HTML by /agent-md. It runs after the
-  // auth gate so a protected page is handled by the session gate and never
-  // rewritten (the internal fetch carries no cookie and would cache a sign-in page).
-  if (
-    (request.method === 'GET' || request.method === 'HEAD') &&
-    wantsMarkdownNotFound(request.headers.get('accept')) &&
-    !routeOwnsMarkdown(pathname) &&
-    !isProtectedRoute(pathname) &&
-    !pathname.startsWith('/agent-md') &&
-    !pathname.startsWith('/.well-known') &&
-    !/\.[a-z0-9]{2,5}$/i.test(pathname)
-  ) {
-    const url = request.nextUrl.clone()
-    url.pathname = `/agent-md${pathname === '/' ? '' : pathname}`
-    return NextResponse.rewrite(url)
-  }
-
   const response = NextResponse.next()
   response.headers.set('x-pathname', pathname)
   // Markdown negotiation varies on Accept; shared caches must key on it too or

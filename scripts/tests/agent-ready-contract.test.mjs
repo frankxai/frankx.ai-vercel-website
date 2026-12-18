@@ -191,3 +191,11 @@ test('markdown links resolve against the source page, not /agent-md', () => {
   assert.match(md, /\(https:\/\/www\.frankx\.ai\/blog\/related-guide\)/)
   assert.match(md, /\(https:\/\/www\.frankx\.ai\/about\)/)
 })
+
+test('fenced code blocks survive html to markdown', () => {
+  const md = htmlToMarkdown(
+    '<html><body><pre><code>const a = 1;\nif (a &lt; 2) {\n  console.log("a &amp; b");\n}</code></pre></body></html>',
+    { url: 'https://www.frankx.ai/blog/code' },
+  )
+  assert.match(md, /```\nconst a = 1;\nif \(a < 2\) \{\n  console\.log\("a & b"\);\n\}\n```/)
+})
