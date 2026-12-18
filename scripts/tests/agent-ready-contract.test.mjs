@@ -242,6 +242,15 @@ test('manifest only advertises API routes that exist in this repo', () => {
   assert.equal(readFileSync(join(root, 'app/sitemap.ts'), 'utf8').length > 0, true)
 })
 
+test('markdown preserves image destinations, including linked images', () => {
+  const md = htmlToMarkdown(
+    '<html><body><p><img src="/images/hero.png" alt="Hero"></p><p><a href="/gallery"><img src="figures/one.webp" alt="One"></a></p></body></html>',
+    { url: 'https://www.frankx.ai/blog/field-guide' },
+  )
+  assert.match(md, /!\[Hero\]\(https:\/\/www\.frankx\.ai\/images\/hero\.png\)/)
+  assert.match(md, /\[!\[One\]\(https:\/\/www\.frankx\.ai\/blog\/figures\/one\.webp\)\]\(https:\/\/www\.frankx\.ai\/gallery\)/)
+})
+
 test('fenced code blocks survive html to markdown', () => {
   const md = htmlToMarkdown(
     '<html><body><pre><code>const a = 1;\nif (a &lt; 2) {\n  console.log("a &amp; b");\n}</code></pre></body></html>',

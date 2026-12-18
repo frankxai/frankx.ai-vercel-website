@@ -317,6 +317,26 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     return `\n\n${'#'.repeat(level)} ${text}\n\n`;
   });
 
+  // Convert images before anchors so an image nested inside a link keeps its
+  // destination (`[![alt](src)](href)`).
+  s = s.replace(/<img\b[^>]*>/gi, (tag: string) => {
+    const alt = decodeEntities((tag.match(/\balt=["']([^"']*)["']/i) || [])[1] || '');
+    const rawSrc =
+      (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1] ||
+      (tag.match(/\bdata-src=["']([^"']+)["']/i) || [])[1] ||
+      '';
+    if (!rawSrc || /^data:/i.test(rawSrc)) return alt;
+    let resolved = decodeEntities(rawSrc);
+    if (url) {
+      try {
+        resolved = new URL(resolved, url).toString();
+      } catch {
+        /* keep the original attribute when it cannot be resolved */
+      }
+    }
+    return `![${alt}](${resolved})`;
+  });
+
   s = s.replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_: string, href: string, inner: string) => {
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '';
@@ -332,8 +352,6 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     return `[${text}](${resolved})`;
   });
 
-  s = s.replace(/<img\s[^>]*alt=["']([^"']+)["'][^>]*>/gi, '![$1]');
-  s = s.replace(/<img[^>]*>/gi, '');
   s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_: string, inner: string) => `\n- ${inner.replace(/\s+/g, ' ').trim()}`);
   s = s.replace(/<(strong|b)[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**');
   s = s.replace(/<(em|i)[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*');
