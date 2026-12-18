@@ -11,6 +11,13 @@ const deAvailablePages = ['/valentines-day']
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  const varyByAccept = (response: NextResponse): NextResponse => {
+    const vary = response.headers.get('vary')
+    if (!vary) response.headers.set('vary', 'Accept')
+    else if (!/\baccept\b/i.test(vary)) response.headers.set('vary', `${vary}, Accept`)
+    return response
+  }
+
   // ─── 0. /links → /linktree redirect ─────────────────────
   if (pathname === '/links') {
     const url = request.nextUrl.clone()
@@ -60,7 +67,7 @@ export async function proxy(request: NextRequest) {
         path: '/',
       })
       response.headers.set('x-pathname', pathname)
-      return response
+      return varyByAccept(response)
     }
   }
 
@@ -89,10 +96,7 @@ export async function proxy(request: NextRequest) {
   response.headers.set('x-pathname', pathname)
   // Markdown negotiation varies on Accept; shared caches must key on it too or
   // they can reuse a cached HTML response for a text/markdown request.
-  const vary = response.headers.get('vary')
-  if (!vary) response.headers.set('vary', 'Accept')
-  else if (!/\baccept\b/i.test(vary)) response.headers.set('vary', `${vary}, Accept`)
-  return response
+  return varyByAccept(response)
 }
 
 export const config = {

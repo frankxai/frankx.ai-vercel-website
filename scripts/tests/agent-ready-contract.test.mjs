@@ -242,6 +242,18 @@ test('manifest only advertises API routes that exist in this repo', () => {
   assert.equal(readFileSync(join(root, 'app/sitemap.ts'), 'utf8').length > 0, true)
 })
 
+test('agent markdown responses are noindex alternates', async () => {
+  globalThis.fetch = async () =>
+    new Response(
+      '<html><head><title>Study</title></head><body><p>Protected study copy with more than forty characters of body text here.</p></body></html>',
+      { status: 200, headers: { 'content-type': 'text/html' } },
+    )
+
+  const res = await route.GET(new Request('https://www.frankx.ai/agent-md/study'), params(['study']))
+  assert.equal(res.status, 200)
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex')
+})
+
 test('markdown preserves image destinations, including linked images', () => {
   const md = htmlToMarkdown(
     '<html><body><p><img src="/images/hero.png" alt="Hero"></p><p><a href="/gallery"><img src="figures/one.webp" alt="One"></a></p></body></html>',

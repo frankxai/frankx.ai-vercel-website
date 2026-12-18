@@ -10,6 +10,9 @@ function markdown(body: string, status = 200, cache = 'no-store') {
       'Content-Type': 'text/markdown; charset=utf-8',
       'Cache-Control': cache,
       Vary: 'Accept',
+      // Alternate representation of the canonical HTML page: never index this URL,
+      // including pages whose HTML layout sets noindex.
+      'X-Robots-Tag': 'noindex',
     },
   })
 }
@@ -82,7 +85,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   if (!/text\/html/i.test(contentType)) {
     const body = await res.arrayBuffer()
     const headers = new Headers()
-    for (const name of ['content-type', 'content-disposition', 'etag', 'last-modified']) {
+    for (const name of ['content-type', 'content-disposition', 'etag', 'last-modified', 'x-robots-tag']) {
       const value = res.headers.get(name)
       if (value) headers.set(name, value)
     }
