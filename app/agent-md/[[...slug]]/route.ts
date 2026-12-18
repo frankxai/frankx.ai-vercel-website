@@ -1,41 +1,74 @@
-import { htmlToMarkdown } from '@/lib/agent-ready'
+import { htmlToMarkdown, resolveAgentTarget } from '@/lib/agent-ready'
+import { isProtectedRoute } from '@/lib/agent-ready/protected'
 
 export const dynamic = 'force-dynamic'
+
+function markdown(body: string, status = 200, cache = 'no-store') {
+  return new Response(body, {
+    status,
+    headers: {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Cache-Control': cache,
+      Vary: 'Accept',
+    },
+  })
+}
 
 /**
  * The markdown surface. Middleware rewrites here when a request carries
  * Accept: text/markdown. We fetch our own page as HTML with a distinct Accept
  * so this never loops, then distil it.
+ *
+ * Every fetch target is rebuilt from the request origin with validated,
+ * encoded segments. Redirects are never followed or cached; protected routes
+ * are never fetched from here (the session gate lives in proxy.ts).
  */
 export async function GET(request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params
   const url = new URL(request.url)
-  const path = '/' + (slug && slug.length ? slug.join('/') : '')
-  const target = new URL(path + (url.search || ''), url.origin)
+  const target = resolveAgentTarget(url.origin, slug, url.search)
+  if (!target) {
+    return markdown('# Bad request\n\nThe requested path is not a valid page address.\n', 400)
+  }
+  const path = target.pathname === '/' ? '/' : target.pathname.replace(/\/+$/, '')
+  if (isProtectedRoute(path)) {
+    return markdown(
+      `# Not available\n\nThe page ${path} is not published as public markdown.\n`,
+      404,
+    )
+  }
 
   const res = await fetch(target, {
     headers: { accept: 'text/html', 'user-agent': 'StarlightMarkdown/1.0' },
     cache: 'no-store',
+    redirect: 'manual',
   })
+  if (res.status >= 300 && res.status < 400) {
+    try {
+      await res.body?.cancel()
+    } catch {
+      /* body already consumed */
+    }
+    return markdown(
+      `# Not found\n\nThe page ${path} redirects and has no stable markdown rendering.\n`,
+      404,
+    )
+  }
   if (!res.ok) {
-    return new Response(`# Not found
-
-The page ${path} returned ${res.status} as HTML and has no markdown rendering.
-`, {
-      status: 404,
-      headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-    })
+    try {
+      await res.body?.cancel()
+    } catch {
+      /* body already consumed */
+    }
+    return markdown(
+      `# Not found\n\nThe page ${path} returned ${res.status} as HTML and has no markdown rendering.\n`,
+      404,
+    )
   }
 
   const html = await res.text()
   const title = (html.match(/<title[^>]*>([^<]{1,200})/i) || [])[1]?.trim() || null
   const md = htmlToMarkdown(html, { title, url: target.toString() })
 
-  return new Response(md, {
-    headers: {
-      'Content-Type': 'text/markdown; charset=utf-8',
-      'Cache-Control': 'public, max-age=300',
-      Vary: 'Accept',
-    },
-  })
+  return markdown(md, 200, 'public, max-age=300')
 }

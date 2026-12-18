@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { routeOwnsMarkdown, wantsMarkdownNotFound } from '@/lib/agent-not-found'
+import { isProtectedRoute } from '@/lib/agent-ready/protected'
 
 // Pages that have a /de/ version available
 const deAvailablePages = ['/valentines-day']
@@ -44,32 +45,9 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─── 3. Auth protection (existing) ────────────────────────
-  // /api/admin/upload and /api/admin/verify implement their own ADMIN_SECRET
-  // header/body check — they stay out of the session gate below.
-  const selfGatedApiPaths = ['/api/admin/upload', '/api/admin/verify']
-  const protectedPaths = [
-    '/dashboard',
-    '/admin',
-    '/command-center',
-    '/content-studio',
-    '/api/dashboard',
-    '/api/leads',
-    '/api/admin',
-    '/partnerships/proposal',
-    '/partnerships/van-ede',
-  ]
-  // Exact-segment match — `startsWith` alone would also catch a future
-  // public route like /admin-settings or /dashboard-assets.
-  const matchesPath = (path: string) => pathname === path || pathname.startsWith(path + '/')
-  // This exact, public-safe discussion draft is unlisted rather than session-private.
-  // Preserve authentication for every other proposal and all descendant paths.
-  const isPublicDiscussionDraft = pathname === '/partnerships/proposal/uva-rec-impact'
-  const isProtectedRoute =
-    !isPublicDiscussionDraft &&
-    !selfGatedApiPaths.some(matchesPath) &&
-    protectedPaths.some(matchesPath)
-
-  if (isProtectedRoute) {
+  // The protected path list and the /agent-md prefix handling live in
+  // lib/agent-ready/protected.ts so the markdown route applies the same gate.
+  if (isProtectedRoute(pathname)) {
     const token = await getToken({
       req: request,
       secret: process.env.NEXTAUTH_SECRET,
@@ -89,12 +67,13 @@ export async function proxy(request: NextRequest) {
   // by default — so we forward it via header.
   // 5. Agent content negotiation: a request that accepts markdown gets the same
   // page as markdown, distilled from its own HTML by /agent-md. It runs after the
-  // auth gate so a protected page answers its redirect first, and an unknown URL
-  // reaches /agent-md, which reports the 404 as markdown rather than as a page.
+  // auth gate so a protected page is handled by the session gate and never
+  // rewritten (the internal fetch carries no cookie and would cache a sign-in page).
   if (
     (request.method === 'GET' || request.method === 'HEAD') &&
     wantsMarkdownNotFound(request.headers.get('accept')) &&
     !routeOwnsMarkdown(pathname) &&
+    !isProtectedRoute(pathname) &&
     !pathname.startsWith('/agent-md') &&
     !pathname.startsWith('/.well-known') &&
     !/\.[a-z0-9]{2,5}$/i.test(pathname)

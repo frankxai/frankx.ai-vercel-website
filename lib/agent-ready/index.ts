@@ -87,6 +87,36 @@ const baseOf = (config: SiteConfig): string => config.canonical.replace(/\/$/, '
 const absolute = (base: string, url: string): string =>
   url.startsWith('http') ? url : `${base}${url.startsWith('/') ? '' : '/'}${url}`;
 
+/**
+ * Build the same-origin URL for a markdown request from catch-all slug segments.
+ * Returns null for any traversal or protocol-relative attempt, so a caller must
+ * never fetch. Constructed strictly from the request origin with encoded segments.
+ */
+export function resolveAgentTarget(origin: string, slug: string[] | undefined, search = ''): URL | null {
+  let base: URL;
+  try {
+    base = new URL(origin);
+  } catch {
+    return null;
+  }
+  const segments = slug ?? [];
+  for (const segment of segments) {
+    if (
+      typeof segment !== 'string' ||
+      !segment ||
+      segment === '.' ||
+      segment === '..' ||
+      /[\/\\\u0000-\u001f]/.test(segment)
+    ) {
+      return null;
+    }
+  }
+  const target = new URL(base.origin);
+  target.pathname = '/' + segments.map((segment) => encodeURIComponent(segment)).join('/');
+  target.search = search;
+  return target.origin === base.origin ? target : null;
+}
+
 /* --------------------------------------------------------------- discovery */
 
 const REQUIRED: Array<keyof SiteConfig> = ['name', 'canonical', 'summary'];
