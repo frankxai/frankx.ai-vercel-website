@@ -22,6 +22,15 @@ export function getPlayableCatalog() {
   return getPlaybackCatalog().filter(track => safeMediaUrl(track.streamUrl))
 }
 
+/**
+ * The site-wide player's queue as it ships in every page's HTML: playable tracks
+ * without genre/mood text (#1369). Those fields are long prompt strings that only
+ * search reads, and search loads the full catalog from /api/music/catalog on demand.
+ */
+export function getPlayableQueue() {
+  return getPlayableCatalog().map(track => ({ ...track, genre: [], mood: [] }))
+}
+
 /** Golden Frequencies tracks for /hoffnung, each with an owned stream URL when its export is verified. */
 export function getGoldenFrequencyTracks() {
   return withVerifiedStreams(goldenTracks, registry.tracks, verified.tracks)
