@@ -37,3 +37,12 @@ export function isProtectedRoute(pathname: string): boolean {
   if (selfGatedApiPaths.some((path) => matchesPath(target, path))) return false
   return protectedPaths.some((path) => matchesPath(target, path))
 }
+
+/**
+ * Pages under /ops verify an ADMIN_SECRET header themselves; the internal
+ * markdown fetch never carries it, so negotiation must leave them alone.
+ */
+export function isSelfGatedPage(pathname: string): boolean {
+  const target = pathname === '/agent-md' ? '/' : pathname.startsWith('/agent-md/') ? pathname.slice('/agent-md'.length) : pathname
+  return target === '/ops' || target.startsWith('/ops/')
+}

@@ -14,7 +14,7 @@ const {
   htmlToMarkdown,
   resolveAgentTarget,
 } = await import('../../lib/agent-ready/index.ts')
-const { isProtectedRoute } = await import('../../lib/agent-ready/protected.ts')
+const { isProtectedRoute, isSelfGatedPage } = await import('../../lib/agent-ready/protected.ts')
 const { default: config } = await import('../../lib/agent-ready/config.ts')
 const route = await import('../../app/agent-md/[[...slug]]/route.ts')
 
@@ -240,6 +240,28 @@ test('manifest only advertises API routes that exist in this repo', () => {
   assert.equal('health' in manifest.api, false)
   assert.equal(readFileSync(join(root, 'app/llms.txt/route.ts'), 'utf8').length > 0, true)
   assert.equal(readFileSync(join(root, 'app/sitemap.ts'), 'utf8').length > 0, true)
+})
+
+test('self-gated ops pages are excluded from markdown negotiation', () => {
+  assert.equal(isSelfGatedPage('/ops'), true)
+  assert.equal(isSelfGatedPage('/ops/sites'), true)
+  assert.equal(isSelfGatedPage('/agent-md/ops/calendar'), true)
+  assert.equal(isSelfGatedPage('/ops-notes'), false)
+})
+
+test('agent-md 404 keeps the discovery links for agents', async () => {
+  globalThis.fetch = async () => new Response('<html>missing</html>', { status: 404 })
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/blog/missing'),
+    params(['blog', 'missing']),
+  )
+  const body = await res.text()
+  assert.equal(res.status, 404)
+  assert.match(res.headers.get('content-type') ?? '', /text\/markdown/)
+  assert.match(res.headers.get('cache-control') ?? '', /private/)
+  assert.match(body, /Sitemap/)
+  assert.match(body, /Agent index/)
 })
 
 test('agent markdown responses are noindex alternates', async () => {

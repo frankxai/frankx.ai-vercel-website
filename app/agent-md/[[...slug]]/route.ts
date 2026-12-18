@@ -1,5 +1,6 @@
 import { htmlToMarkdown, resolveAgentTarget } from '@/lib/agent-ready'
-import { isProtectedRoute } from '@/lib/agent-ready/protected'
+import { agentNotFoundResponse } from '@/lib/agent-not-found'
+import { isProtectedRoute, isSelfGatedPage } from '@/lib/agent-ready/protected'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,6 +41,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       404,
     )
   }
+  if (isSelfGatedPage(path)) {
+    return markdown(
+      `# Not available\n\nThe page ${path} requires its own admin header and is not published as public markdown.\n`,
+      404,
+    )
+  }
 
   const res = await fetch(target, {
     headers: { accept: 'text/html', 'user-agent': 'StarlightMarkdown/1.0' },
@@ -68,10 +75,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       /* body already consumed */
     }
     if (res.status === 404 || res.status === 410) {
-      return markdown(
-        `# Not found\n\nThe page ${path} returned ${res.status} as HTML and has no markdown rendering.\n`,
-        404,
-      )
+      return agentNotFoundResponse(request.method, path)
     }
     return markdown(
       `# Upstream error\n\nThe page ${path} returned ${res.status}. Retry shortly rather than treating the page as missing.\n`,

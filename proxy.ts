@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { routeOwnsMarkdown, wantsMarkdownNotFound } from '@/lib/agent-not-found'
-import { isProtectedRoute } from '@/lib/agent-ready/protected'
+import { isProtectedRoute, isSelfGatedPage } from '@/lib/agent-ready/protected'
 
 // Pages that have a /de/ version available
 const deAvailablePages = ['/valentines-day']
@@ -45,6 +45,7 @@ export async function proxy(request: NextRequest) {
     wantsMarkdownNotFound(request.headers.get('accept')) &&
     !routeOwnsMarkdown(pathname) &&
     !isProtectedRoute(pathname) &&
+    !isSelfGatedPage(pathname) &&
     !pathname.startsWith('/agent-md') &&
     !pathname.startsWith('/.well-known') &&
     !/\.[a-z0-9]{2,5}$/i.test(pathname)
