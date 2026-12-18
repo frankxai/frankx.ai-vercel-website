@@ -60,9 +60,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     } catch {
       /* body already consumed */
     }
+    if (res.status === 404 || res.status === 410) {
+      return markdown(
+        `# Not found\n\nThe page ${path} returned ${res.status} as HTML and has no markdown rendering.\n`,
+        404,
+      )
+    }
     return markdown(
-      `# Not found\n\nThe page ${path} returned ${res.status} as HTML and has no markdown rendering.\n`,
-      404,
+      `# Upstream error\n\nThe page ${path} returned ${res.status}. Retry shortly rather than treating the page as missing.\n`,
+      res.status,
     )
   }
 

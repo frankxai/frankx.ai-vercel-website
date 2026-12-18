@@ -162,6 +162,18 @@ test('agent-md does not follow or cache redirects', async () => {
   assert.equal(res.headers.get('cache-control'), 'no-store')
 })
 
+test('agent-md preserves upstream failure statuses so agents can retry', async () => {
+  globalThis.fetch = async () => new Response('<html>busy</html>', { status: 503 })
+
+  const res = await route.GET(
+    new Request('https://www.frankx.ai/agent-md/blog/field-guide'),
+    params(['blog', 'field-guide']),
+  )
+  assert.equal(res.status, 503)
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+  assert.match(await res.text(), /Upstream error/)
+})
+
 test('MCP JSON-RPC uses the configured tool catalog', () => {
   const manifest = buildManifest(config)
   const listed = handleJsonRpc(config, { jsonrpc: '2.0', id: 1, method: 'tools/list' })[0]
@@ -190,6 +202,16 @@ test('markdown links resolve against the source page, not /agent-md', () => {
   )
   assert.match(md, /\(https:\/\/www\.frankx\.ai\/blog\/related-guide\)/)
   assert.match(md, /\(https:\/\/www\.frankx\.ai\/about\)/)
+})
+
+test('manifest only advertises API routes that exist in this repo', () => {
+  const manifest = buildManifest(config)
+  assert.equal(manifest.api.llms, 'https://www.frankx.ai/llms.txt')
+  assert.equal(manifest.api.sitemap, 'https://www.frankx.ai/sitemap.xml')
+  assert.equal('aiPlugin' in manifest.api, false)
+  assert.equal('health' in manifest.api, false)
+  assert.equal(readFileSync(join(root, 'app/llms.txt/route.ts'), 'utf8').length > 0, true)
+  assert.equal(readFileSync(join(root, 'app/sitemap.ts'), 'utf8').length > 0, true)
 })
 
 test('fenced code blocks survive html to markdown', () => {

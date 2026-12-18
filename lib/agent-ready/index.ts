@@ -73,7 +73,7 @@ export type Manifest = {
   inference: { model: string; hosted: boolean; scope: string[]; note: string };
   mcp: { endpoint: string; transport: string; protocol: string; tools: Tool[]; readOnly: boolean };
   offers: Array<Required<Pick<Offer, 'id' | 'name'>> & { state: string; priceBand: string; url: string; note: string | null }>;
-  api: { llms: string; aiPlugin: string; health: string; sitemap: string };
+  api: { llms: string; aiPlugin?: string; health?: string; sitemap: string };
   surfaces: Record<string, string>;
   disclosures: string[];
   contact: string | null;
@@ -205,8 +205,6 @@ export function buildManifest(config: SiteConfig, extras: Record<string, unknown
 
     api: {
       llms: `${base}/llms.txt`,
-      aiPlugin: `${base}/.well-known/ai-plugin.json`,
-      health: `${base}/api/health`,
       sitemap: `${base}/sitemap.xml`,
     },
 
