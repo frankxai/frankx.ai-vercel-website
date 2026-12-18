@@ -17,6 +17,12 @@ const config: SiteConfig = {
   "audience": "AI architects, ambitious creators, founders, and agentic operators",
   "status": "live",
   "lastVerified": "2026-12-09",
+  "inference": {
+    "model": "BYOK chat on /api/byok/chat; Cloudflare Workers AI (@cf/deepseek-ai/deepseek-v4.1-flash-1017) or deterministic indexed-public-fallback on /api/flagship-ask",
+    "hosted": true,
+    "scope": ["/api/byok/chat", "/api/flagship-ask"],
+    "note": "BYOK chat forwards the visitor's own X-User-API-Key and stores nothing. Ask FrankX calls Cloudflare Workers AI only when FLAGSHIP_ASK_WORKERS_AI_ENABLED=true and CLOUDFLARE_API_TOKEN is set; otherwise it returns a deterministic answer grounded in the public index."
+  },
   "contact": "frank@frankx.ai",
   "contactSource": "measured:mailto",
   "offers": [

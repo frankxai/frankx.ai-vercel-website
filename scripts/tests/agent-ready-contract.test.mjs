@@ -184,6 +184,14 @@ test('agent-md passes non-HTML downloads through unchanged', async () => {
   assert.equal(res.headers.get('cache-control'), 'no-store')
 })
 
+test('manifest describes the real inference surfaces and scopes', () => {
+  const inference = buildManifest(config).inference
+  assert.equal(inference.hosted, true)
+  assert.match(inference.model, /BYOK/)
+  assert.deepEqual(inference.scope, ['/api/byok/chat', '/api/flagship-ask'])
+  assert.match(inference.note, /X-User-API-Key/)
+})
+
 test('manifest reports the recorded verification date, not build time', () => {
   const manifest = buildManifest(config)
   assert.equal(manifest.lastVerified, '2026-12-09')
