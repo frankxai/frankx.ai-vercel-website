@@ -1,5 +1,6 @@
 'use client'
 
+import HiggsfieldLab from './HiggsfieldLab'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -194,6 +195,8 @@ export default function LearningPathPage({ path }: { path: LearningPath }) {
           </div>
         </div>
       </section>
+
+      {path.slug === 'higgsfield-mastery' && <HiggsfieldLab />}
 
       {/* Videos (hidden when a path has none, rather than showing an empty section) */}
       {path.videos.length > 0 && (

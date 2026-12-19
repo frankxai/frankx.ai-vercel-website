@@ -2305,6 +2305,7 @@ export const learningPaths: LearningPath[] = [
   {
     id: 'higgsfield-mastery',
     relatedResourceTitles: {
+      '/guides/higgsfield-model-comparison': 'Compare models on one shot',
       '/guides/higgsfield-ai-video-guide': 'Start here: video production',
       '/guides/higgsfield-camera-movement-prompts': 'Camera movement prompts',
       '/guides/higgsfield-soul-id-character-consistency': 'Soul ID and character continuity',
@@ -2313,9 +2314,9 @@ export const learningPaths: LearningPath[] = [
       '/guides/higgsfield-credits-pricing-guide': 'Credits and cost per accepted shot',
       '/blog/ultimate-higgsfield-workflow-2026': 'Agent and MCP connection guide',
     },
-    title: 'Higgsfield video production workshop',
+    title: 'Higgsfield AI tutorial for filmmakers and product creators',
     slug: 'higgsfield-mastery',
-    description: 'Make a three-shot sequence with a shot brief, reference pack, camera test and credit budget. Free guides and an official walkthrough.',
+    description: 'Build a three-shot film in Cinema Studio with five video lessons, copyable prompts and a free shot review kit. Check continuity and track credits per usable take.',
     icon: 'image', difficulty: 'intermediate', color: 'violet', category: 'consumer',
     heroEyebrow: 'Documentation checked October 10, 2026',
     longIntro: 'Start with one story and three shots. This workshop takes you from a written brief to a reviewed sequence using Higgsfield, then helps you diagnose motion, identity and editing problems. The curriculum is free; generating media may require a paid product plan. Product capabilities are documented by the vendor. The production exercises and acceptance rules are FrankX editorial proposals.',
@@ -2331,7 +2332,7 @@ export const learningPaths: LearningPath[] = [
       'Connect a supported agent workflow and inspect job status before retrying',
     ],
     relatedGuides: [
-      '/guides/higgsfield-ai-video-guide', '/guides/higgsfield-camera-movement-prompts',
+      '/guides/higgsfield-model-comparison', '/guides/higgsfield-ai-video-guide', '/guides/higgsfield-camera-movement-prompts',
       '/guides/higgsfield-soul-id-character-consistency', '/guides/higgsfield-ugc-product-video-workflow',
       '/guides/higgsfield-music-video-workflow', '/guides/higgsfield-credits-pricing-guide',
       '/blog/ultimate-higgsfield-workflow-2026',
@@ -2343,6 +2344,66 @@ export const learningPaths: LearningPath[] = [
       duration: 'See YouTube', level: 'beginner',
       description: 'Official short-film walkthrough linked from Higgsfield documentation. Watch reference reuse and scene construction, then write your own shot brief. The interface shown predates Cinema Studio 4.0.',
       tags: ['higgsfield', 'short-film', 'references'],
+    },
+    {
+      "id": "higgsfield-product",
+      "youtubeId": "9OCjtX42iVs",
+      "title": "Master Higgsfield AI in 30 Minutes (Full Tutorial)",
+      "creator": "Higgsfield AI",
+      "creatorChannel": "https://www.youtube.com/@HiggsfieldAI",
+      "duration": "See YouTube",
+      "level": "beginner",
+      "description": "At 07:33 inspect product lettering. Skip to the finished perfume ad at 28:20 and check which details survive motion. Try it with your own bottle.",
+      "tags": [
+        "Higgsfield",
+        "product",
+        "Cinema Studio"
+      ]
+    },
+    {
+      "id": "higgsfield-references",
+      "youtubeId": "4RTVWL3H_Jc",
+      "title": "How to Use Higgsfield AI Cinema Studio",
+      "creator": "Diego Galvao",
+      "creatorChannel": "https://www.youtube.com/watch?v=4RTVWL3H_Jc",
+      "duration": "See YouTube",
+      "level": "intermediate",
+      "description": "Compare the prop sheet at 10:34 with the reference controls at 18:23. Pick one prop and write down three details that must match across cuts.",
+      "tags": [
+        "Higgsfield",
+        "references",
+        "Cinema Studio"
+      ]
+    },
+    {
+      "id": "higgsfield-continuity",
+      "youtubeId": "w3ntgJwdXKE",
+      "title": "How to ACTUALLY Use Higgsfield Cinema Studio (for Cinematic AI Videos)",
+      "creator": "Youri van Hofwegen",
+      "creatorChannel": "https://www.youtube.com/watch?v=w3ntgJwdXKE",
+      "duration": "See YouTube",
+      "level": "intermediate",
+      "description": "Study the handoff between scenes. Use the final frame of a wide shot to plan the direction of movement in a close-up.",
+      "tags": [
+        "Higgsfield",
+        "continuity",
+        "Cinema Studio"
+      ]
+    },
+    {
+      "id": "higgsfield-lighting",
+      "youtubeId": "3rDs6FhFoUQ",
+      "title": "3-Step Workflow To Make Ultra-Realistic AI Ads",
+      "creator": "Higgsfield AI",
+      "creatorChannel": "https://www.youtube.com/@HiggsfieldAI",
+      "duration": "See YouTube",
+      "level": "intermediate",
+      "description": "Pause at the product sheet at 02:04 and the location build at 05:12. Test whether a change of background alters the color of your product.",
+      "tags": [
+        "Higgsfield",
+        "lighting",
+        "Cinema Studio"
+      ]
     }],
     ecosystem: [
       { name: 'Higgsfield platform', category: 'Platform', description: 'Access Higgsfield AI Cinema Studio, model selection, and account settings (referral link).', href: '/go/higgsfield', lastVerified: '2026-10-12' },
