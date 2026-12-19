@@ -1,0 +1,52 @@
+{
+  "week": "2026-W51",
+  "generatedAt": "2026-12-14T07:08:19Z",
+  "projectId": "prj_NHVIKZtglNidOE1FJiq6eYx5QjIL",
+  "windowDays": 7,
+  "windowStart": "2026-12-07T07:08:19Z",
+  "windowEnd": "2026-12-14T07:08:19Z",
+  "metrics": {
+    "count_total": 94,
+    "count_production": 20,
+    "count_preview": 74,
+    "count_skipped": 59,
+    "count_error": 0,
+    "count_ready": 28,
+    "duration_p50_seconds": 121,
+    "duration_p95_seconds": 131,
+    "duration_max_seconds": 132,
+    "total_build_minutes": 57,
+    "duration_method": "readyAt_minus_buildingAt_sampled",
+    "ready_deploys_sampled": 8,
+    "ready_deploys_total": 28,
+    "duration_note": "8/28 READY deploys sampled via get_deployment (ready - buildingAt). Sorted durations (s): 113.3, 114.7, 118.3, 119.6, 121.8, 124.6, 129.4, 131.9. p50=120.7s (rounded 121s). p95=131.0s (rounded 131s). total_build_minutes = mean 121.7s / 60 * 28 READY = 56.8 min (rounded 57). list_deployments list payload: 94 items all in window; 7 entries had string fields truncated by MCP size limit (branch names/URLs) but state/target counts treated as reliable — fork agent estimated +1 READY production from truncated set; using directly-observed 20.",
+    "sampled_deploys": [
+      {"uid": "dpl_6iV92NFwABcwayANDAX1Y2R2g6Sd", "target": "production", "durationSeconds": 129.4},
+      {"uid": "dpl_678fGvWqrdm1QNB53Vh6EVSBgNNT", "target": "production", "durationSeconds": 114.7},
+      {"uid": "dpl_72hBQVnchTQMrRkb54w21GtZRzcW",  "target": "production", "durationSeconds": 124.6},
+      {"uid": "dpl_DgpdxBrDrZT3X887EChbbhZvSQsx",  "target": "production", "durationSeconds": 118.3},
+      {"uid": "dpl_2MunUu8SgUjX9TetyXRpRT72yxbi",  "target": "preview",    "durationSeconds": 113.3},
+      {"uid": "dpl_GtMQKvE1tZxonsxqmjnmLpjiA1X7",  "target": "preview",    "durationSeconds": 121.8},
+      {"uid": "dpl_D4KBXXEbRXhR3YYznQhwjWjmW7Bo",  "target": "preview",    "durationSeconds": 119.6},
+      {"uid": "dpl_KfankGZWzdoAUhjAQqXcExUV1yR5",  "target": "preview",    "durationSeconds": 131.9}
+    ],
+    "error_deploys": []
+  },
+  "deltas_vs_prior_week": {
+    "prior_week": "2026-W50",
+    "duration_p50_seconds": "-64",
+    "count_total": "-142",
+    "total_build_minutes": "-341"
+  },
+  "verdict": "GREEN",
+  "alerts": [
+    "GREEN: count_total=94 (W50=236, -142, -60%) — volume dropped sharply; well below the 201 YELLOW threshold.",
+    "GREEN: duration_p50=121s (W50=185s, -64s, -35%) — builds ~1 min faster; audit gains compounding.",
+    "GREEN: total_build_minutes=57 (W50=398, -341, -86%) — driven by both fewer deploys and faster builds.",
+    "GREEN: count_error=0. No failed builds.",
+    "count_skipped=59 (W50=88, -29): ignoreCommand absorbing 63% of triggers (59/94). Healthy; ignoreCommand working as designed.",
+    "count_production=20 (W50=43, -23): lighter shipping week; still active.",
+    "W50/W49 were RED (high volume, 236/234 deploys). W51 marks a return to normal volume — multi-agent branch proliferation that drove the RED streak appears to have resolved.",
+    "No action required. Continue monitoring for sustained GREEN baseline."
+  ]
+}
