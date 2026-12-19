@@ -1,0 +1,93 @@
+/* Listening sheet. Motion is state (the disc turns only while audio plays) and is removed under reduced motion. */
+
+.fx-player-sheet {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(16, 185, 129, 0.16), transparent 52%),
+    rgba(10, 10, 11, 0.78);
+}
+
+.fx-disc {
+  background:
+    radial-gradient(circle at 50% 50%, #0a0a0b 0 17%, transparent 18.2%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 7px),
+    conic-gradient(from 200deg, rgba(255, 255, 255, 0.08), rgba(110, 231, 183, 0.7), rgba(255, 255, 255, 0.04), rgba(6, 95, 70, 0.85), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+.fx-disc-spin {
+  animation: fx-disc-spin 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-disc-spin {
+    animation: none;
+  }
+}
+
+@keyframes fx-disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fx-scrub:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.fx-scrub:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.fx-scrub::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6ee7b7 var(--fx-progress, 0%), rgba(255, 255, 255, 0.16) var(--fx-progress, 0%));
+}
+
+.fx-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4fff9;
+  box-shadow: 0 0 0 5px rgba(110, 231, 183, 0.18);
+}
+
+.fx-scrub::-moz-range-track {
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.fx-scrub::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: #6ee7b7;
+}
+
+.fx-scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4fff9;
+  box-shadow: 0 0 0 5px rgba(110, 231, 183, 0.18);
+}
