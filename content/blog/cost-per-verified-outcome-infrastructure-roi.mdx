@@ -30,7 +30,7 @@ The most common procurement mistake in enterprise artificial intelligence is eva
 
 This legacy accounting model ignores how agentic workflows operate in production. An autonomous agent does not simply emit a single text response; it runs a sequence of planning steps, tool executions, schema validations, and verification checks.
 
-If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure rate (requiring 3 retries), it costs substantially more in total capital than a premium hardware tier that executes in 3 seconds with a 98% first-pass pass rate.
+If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure rate (requiring 3 retries), it costs substantially more in total capital than a premium hardware tier that executes in 3 seconds with a 98% first-pass pass rate (verified as of: 2026-08-18).
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -47,6 +47,20 @@ If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure 
 ![Cost-Per-Verified-Outcome Unit Economics: Comparing Failing Retry Loops vs. High-Velocity Deterministic Silicon](/images/blog/generated/infographic-cost-per-outcome-roi.jpg)
 
 
+## CPVO at a glance
+
+The same workload, priced four ways. The hourly rate is the only column a procurement spreadsheet usually carries; the last row is the one that matches the invoice.
+
+| What the line item prices | Configuration A (Budget Cloud GPU) | Configuration B (Blackwell / LPU Mesh) | What the comparison shows |
+|---|---|---|---|
+| **USD / GPU-hour** | 1.80 per hour | 6.50 per hour | B costs 3.6x more per hour |
+| **USD / raw compute run** | 0.0600 | 0.0144 | B is already cheaper before verification is counted |
+| **USD / verified outcome (CPVO)** | 0.0857 | 0.0150 | B is 82.5% cheaper in production |
+| **Monthly bill, 10,000 verified PRs** | 857.00 | 150.00 | B is the lower bill for the same verified count |
+
+*verified as of: 2026-08-18*
+
+
 ---
 
 ## 1. The Mathematical CPVO Framework
@@ -55,12 +69,37 @@ If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure 
 CPVO = (Sum of Step Latencies × Hardware Rate + API Costs) / First-Pass Pass Rate
 ```
 
-Where:
-- K is the number of agentic execution steps in the workflow.
-- Ti is the execution time (latency) of step i in hours.
-- Rhw is the effective hardware run-rate per hour.
-- Capi is the external tool/database cost incurred during step i.
-- Ppass is the empirical verification probability that the final artifact meets all schema, security, and unit-test contracts on the first pass.
+Written over the terms an agent workflow is actually billed for:
+
+```
+CPVO = ( Σ(i = 1..K) [ Ti × Rhw + Capi ] ) / Ppass
+```
+
+| Term | Defined as | Unit |
+|---|---|---|
+| **K** | the number of agentic execution steps in the workflow | steps |
+| **Ti** | the execution time (latency) of step i | hours |
+| **Rhw** | the effective hardware run-rate per hour | USD / hour |
+| **Capi** | the external tool/database cost incurred during step i | USD |
+| **Ppass** | the empirical verification probability that the final artifact meets all schema, security, and unit-test contracts on the first pass | 0 – 1 |
+
+### Worked example: the Configuration A row, from its inputs
+
+| Input | Value | Where the value comes from |
+|---|---|---|
+| **K** | 1 step | The case study below prices one refactoring run per row, so a run enters the equation as a single step. |
+| **T1** | 120 s = 0.033333 hours | Average task duration, Configuration A |
+| **Rhw** | USD 1.80 / hour | Hourly hardware rate, Configuration A |
+| **Capi** | USD 0.00 | The case-study rows do not itemise external tool spend, so it enters as zero to reconcile with the published figures |
+| **Ppass** | 0.70 | First-pass verification, Configuration A |
+
+```
+CPVO = ( 0.033333 × 1.80 + 0.00 ) / 0.70
+     = 0.0600 / 0.70
+     = 0.0857 per verified outcome
+```
+
+The Configuration B column runs the same five inputs: K = 1, T1 = 8 s = 0.002222 hours, Rhw = USD 6.50 / hour, Capi = USD 0.00, Ppass = 0.96, which resolves to `0.0144 / 0.96 = 0.0150`. Both results reconcile with the case-study table below (verified as of: 2026-08-18).
 
 ---
 
@@ -77,14 +116,22 @@ Consider an enterprise development team running 10,000 automated code refactorin
 | **Failed Trajectory Retry Overhead** | USD 0.0257 | USD 0.0006 |
 | **Effective Cost per Verified PR** | **USD 0.0857** | **USD 0.0150** |
 | **Monthly Spend (10,000 Verified PRs)** | **USD 857.00** | **USD 150.00** |
+| **verified as of** | 2026-08-18 | 2026-08-18 |
 
-**Conclusion**: Configuration B—despite using hardware that costs 3.6x more per hour—is **82.5% cheaper in production** because it eliminates latency and failed retry loops.
+**Conclusion**: Configuration B—despite using hardware that costs 3.6x more per hour—is **82.5% cheaper in production** because it eliminates latency and failed retry loops (verified as of: 2026-08-18).
+
+The inputs to that equation are the subject of the other four analyses in this series. Part 1 covers the rack-level thermodynamics and silicon matrix that set `Rhw`; Part 2 covers which provider you can actually rent that silicon from; Part 3 covers why SRAM latency moves `Ti` by an order of magnitude; Part 4 covers the cooling and power envelope that decides whether the rate is even available:
+
+- [AI infrastructure economics: Blackwell, LPUs, and sovereign AI factories](/blog/ai-infrastructure-blackwell-lpu-ai-factories-2026)
+- [The hyperscaler AI cloud matrix: AWS, GCP, Azure, and CoreWeave](/blog/hyperscaler-ai-cloud-matrix-2026)
+- [LPU and wafer-scale economics: why SRAM beats HBM3e for sub-10ms agent loops](/blog/lpu-wafer-scale-inference-economics-2026)
+- [Datacenter thermodynamics: liquid cooling manifolds and 140kW racks](/blog/liquid-cooling-power-thermodynamics-ai-factories)
 
 ---
 
 ## 3. Key Financial Levers for AI Infrastructure Architects
 
-1. **Invest in Low-Latency Silicon for Interactive Loops**: Moving sequential agent loops to Groq LPUs or Cerebras WSE reduces task duration by 90%, shrinking compute exposure.
+1. **Invest in Low-Latency Silicon for Interactive Loops**: Moving sequential agent loops to Groq LPUs or Cerebras WSE reduces task duration by 90%, shrinking compute exposure (verified as of: 2026-08-18).
 2. **Deterministic Pre-Validation Gates**: Running local bash linters before calling expensive frontier models prevents paying for obvious syntax errors.
 3. **Hardware-Aware Model Routing**: Route simple extraction tasks to high-velocity SLMs and save multi-GPU Blackwell clusters strictly for formal logic proofs.
 

@@ -28,7 +28,7 @@ series:
 
 The bottleneck of modern artificial intelligence is no longer software architecture alone—it is **thermodynamic heat dissipation**.
 
-When 72 Blackwell GPUs and 36 Grace CPUs are packed into a single **NVIDIA GB200 NVL72 rack**, the total power draw exceeds **130 kilowatts**. To put this in perspective: a single server rack now consumes the same electrical power as a neighborhood of 100 homes and generates enough continuous heat to boil several liters of water per minute.
+When 72 Blackwell GPUs and 36 Grace CPUs are packed into a single **NVIDIA GB200 NVL72 rack**, the total power draw exceeds **130 kilowatts** (verified as of: [source date OPEN]). To put this in perspective: a single server rack now consumes the same electrical power as a neighborhood of 100 homes and generates enough continuous heat to boil several liters of water per minute.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -61,9 +61,11 @@ When 72 Blackwell GPUs and 36 Grace CPUs are packed into a single **NVIDIA GB200
 Q_dot = m_dot × Cp × ΔT
 ```
 
-Because air has a very low density (~1.2 kg/m³) and specific heat capacity (Cp ~ 1.005 kJ/kg·K), cooling a 140 kW rack with air requires moving massive volumes of air at near-hurricane speeds. The fan power required to push that much air exceeds 25 kW per rack, destroying efficiency.
+Because air has a very low density (~1.2 kg/m³) and specific heat capacity (Cp ~ 1.005 kJ/kg·K), cooling a 140 kW rack with air requires moving massive volumes of air at near-hurricane speeds. The fan power required to push that much air exceeds 25 kW per rack, destroying efficiency (verified as of: [source date OPEN]).
 
 **Liquid (water-glycol mixture)** has over **3,000 times the volumetric heat capacity of air**, allowing compact 1-inch tubes to absorb and transport hundreds of kilowatts silently with minimal pumping power.
+
+*verified as of: [source date OPEN]*
 
 ![Leonardo da Vinci Engineering Study: Hydraulic Screws, Vortex Flow Mechanics, and Micro-Channel Heat Transfer](/images/blog/generated/infogenius-davinci-thermodynamics-fluids.jpg)
 
@@ -78,7 +80,9 @@ Because air has a very low density (~1.2 kg/m³) and specific heat capacity (Cp 
 | **Single-Phase Immersion** | Servers submerged in dielectric hydrocarbon fluid | 1.03 – 1.06 | High (fluid handling, crane required) | Requires modified chassis, warranty considerations |
 | **Two-Phase Immersion** | Fluid boils on die surface and condenses on vapor coils | 1.02 – 1.04 | Extreme (PFAS environmental regulations) | Phased out globally due to chemical restrictions |
 
-Direct-to-Chip (D2C) has emerged as the global enterprise standard for 95% of hyperscale AI deployments.
+*verified as of: [source date OPEN]*
+
+Direct-to-Chip (D2C) has emerged as the global enterprise standard for 95% of hyperscale AI deployments (verified as of: [source date OPEN]).
 
 ---
 
@@ -89,6 +93,10 @@ In addition to fluid dynamics, modern AI factories have eliminated legacy 120V/2
 - Eliminates multiple AC/DC power supply bricks per server node.
 - Reduces copper weight by 60%.
 - Eliminates 8% to 12% in cumulative rectification heat losses inside the datacenter hall.
+
+*verified as of: [source date OPEN]*
+
+Those losses sit at the top of the cost stack. What they do to the number a buyer actually cares about is the subject of [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi): power and cooling set the floor of the hourly rate, and verification decides how many of those hours buy a usable result.
 
 ---
 
