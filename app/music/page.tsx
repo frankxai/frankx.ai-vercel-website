@@ -4,9 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
-  Play,
   ExternalLink,
-  Music2,
   Sparkles,
   ArrowRight,
   Disc3,
@@ -39,6 +37,8 @@ import { MusicCoverImage } from '@/components/music/MusicCoverImage'
 import { SunoTrackCTA } from '@/components/music/SunoTrackCTA'
 import { MusicLoadButton } from '@/components/music/MusicRuntime'
 import { SpotifyAlbumEmbed } from '@/components/music/SpotifyAlbumEmbed'
+import { MusicRangeList } from '@/components/music/MusicRangeList'
+import { musicHeroRange as heroRange } from '@/data/music-hero-range'
 
 // ============================================================================
 // DATA FROM LIB
@@ -270,87 +270,40 @@ function MusicBackground() {
 // ============================================================================
 
 function HeroSection() {
-  const heroTrack = topTracks[0]
   return (
-    <section className="relative pt-32 pb-16 px-6">
-      {/* Echo — Sound Weaver character accent */}
-      <div className="pointer-events-none absolute right-6 top-20 hidden w-48 opacity-15 lg:block xl:w-56">
-        <Image src="/images/team/echo-leopard.png" alt="" width={224} height={224} className="object-contain" aria-hidden="true" />
-      </div>
-      <div className="max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-[1fr,1.2fr] gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+    <section aria-labelledby="music-hero-title" className="relative px-6 pb-16 pt-28 sm:pt-32">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] lg:gap-16">
+        <div className="min-w-0 lg:pt-6">
+          <p className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-emerald-300/80">Music · Amsterdam</p>
+
+          <h1
+            id="music-hero-title"
+            className="mb-6 max-w-xl text-balance font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-8">
-              <Music2 className="w-4 h-4 text-emerald-400" />
-              <span className="text-sm font-medium text-emerald-300">AI Music Architecture</span>
-            </div>
+            Start with a song.
+          </h1>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-              <span className="text-white">Architecting Music</span>
-              <br />
-              <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 bg-clip-text text-transparent">
-                for AI Worlds
-              </span>
-            </h1>
+          <p className="mb-4 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+            I make music with Suno: piano pieces with strings, cinematic ballads, Latin house and hip hop with a lot of
+            bass. These four play right here on the page.
+          </p>
+          <p className="mb-8 max-w-xl text-base leading-relaxed text-white/50">
+            Press play on any row. The player stays with you while you read the rest of the site.
+          </p>
 
-            <p className="text-xl text-white/80 mb-3 max-w-xl leading-relaxed">
-              Architecting the future of AI, creation, and digital worlds through music.
-            </p>
-
-            <p className="text-lg text-white/50 mb-8 max-w-lg leading-relaxed">
-              Songs made with Suno. From meditation-inspired soundscapes to orchestral epics
-              to tech house and hip hop. This page now runs as a visual operating system: narrative assets,
-              swarm-owned media pipelines, and platform-ready sales paths.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <a
-                href={musicStats.profileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 bg-white text-black px-7 py-4 rounded-full font-semibold transition-all hover:bg-white/90 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
-              >
-                <Play className="w-5 h-5" />
-                Full Catalog on Suno
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              <Link
-                href="/music/brainstorm"
-                className="inline-flex items-center gap-3 border border-white/20 text-white px-7 py-4 rounded-full font-semibold transition-all hover:bg-white/5"
-              >
-                <Sparkles className="w-4 h-4" />
-                Brainstorm Ideas
-              </Link>
-              <Link
-                href="/infogenius"
-                className="inline-flex items-center gap-3 border border-amber-500/40 text-amber-200 px-7 py-4 rounded-full font-semibold transition-all hover:bg-amber-500/10"
-              >
-                <Radar className="w-4 h-4" />
-                Generate Visuals with InfoGenius
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <a
+            href={musicStats.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
           >
-            <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-br from-emerald-500/20 via-cyan-500/10 to-amber-500/10 blur-3xl opacity-50" />
-              <div className="relative bg-white/[0.02] backdrop-blur-xl border border-white/10 rounded-3xl p-4 overflow-hidden">
-                <p className="text-xs uppercase tracking-[0.2em] text-emerald-400/80 mb-3 px-2">Listen here</p>
-                {heroTrack?.sunoId && (
-                  <MusicLoadButton sunoId={heroTrack.sunoId} title={heroTrack.title} />
-                )}
-              </div>
-            </div>
-          </motion.div>
+            Full catalog on Suno
+            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
+
+        <MusicRangeList tracks={heroRange} label="Four songs that play on this page" />
       </div>
     </section>
   )
