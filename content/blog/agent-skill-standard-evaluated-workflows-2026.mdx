@@ -28,6 +28,10 @@ series:
 
 In software engineering, teams do not allow developers to copy-paste unstructured snippets across repositories without version control, unit tests, or linting. Yet in AI engineering, organizations routinely run mission-critical workflows by copying ad-hoc natural language prompts into chat boxes or embedding loose text strings inside agent orchestrators.
 
+## What is the Agent Skill Standard?
+
+The Agent Skill Standard treats operational AI knowledge as a software package. A conforming skill is a directory holding a `SKILL.md` specification, typed input and output schemas, deterministic scripts for steps that must not vary, and an evaluation suite. The standard exists so a workflow can be versioned, tested and rolled back like any other code.
+
 The **Agent Skill Standard (ASS)** establishes a formal engineering specification for packaging operational AI knowledge into version-controlled, evaluated, and composable modules.
 
 ```
@@ -93,6 +97,12 @@ tools:
 
 A raw skill draft is not ready for production swarms. Under the standard, every skill progresses through three maturity tiers:
 
+| Tier | What it contains | What verifies it |
+|---|---|---|
+| Draft | Markdown instructions authored from an expert trajectory | Manual operator runs and edge-case discovery |
+| Validated | The draft plus shell scripts for every deterministic step | Golden test trajectories run with zero regressions |
+| Production certified | The validated skill wired into CI and bound to a supervisor agent | The automated eval runner, executed in CI |
+
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           SKILL MATURITY PIPELINE                           │
@@ -121,6 +131,10 @@ A raw skill draft is not ready for production swarms. Under the standard, every 
 ## 3. Why Skills Precede Agents in System Design
 
 When organizations build autonomous multi-agent systems, the primary cause of hallucination is lack of operational boundaries. When an agent is told *"refactor our authentication system,"* it must invent every sub-step on the fly.
+
+> **Evaluated skill.** A skill is *evaluated* when every step that must not vary is a deterministic script, and the whole workflow is graded by a test suite whose pass rate is recorded. The pass rate is the contract: it tells a supervisor agent what reliability it can assume before it delegates.
+
+That contract is one layer of a larger structure. [The four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) explains why the skill is the fixed point of the stack and the agent layers on top of it.
 
 When provided with a certified `refactor-auth-module` skill, the agent's job collapses from **inventing the workflow** to **executing the verified pipeline**:
 
