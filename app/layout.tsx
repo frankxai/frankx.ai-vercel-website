@@ -159,6 +159,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <link rel="alternate" type="text/plain" href="https://www.frankx.ai/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://www.frankx.ai/.well-known/ai-catalog.json" />
         {aisSchemaGraph && (
           <Script
             id="ais-schema-graph"

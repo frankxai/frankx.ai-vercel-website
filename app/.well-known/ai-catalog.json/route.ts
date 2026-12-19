@@ -1,4 +1,5 @@
-import { aiCatalogResponse } from '@/lib/mcp-server-card'
+import { methodNotAllowedResponse, readOnlyOptionsResponse } from '@/lib/api-problem'
+import { aiCatalogResponse } from '@/lib/ax-catalog'
 
 export const revalidate = 3600
 
@@ -14,14 +15,15 @@ export function HEAD(request: Request) {
   return read(request, 'HEAD')
 }
 
+function methodNotAllowed(request: Request): Response {
+  return methodNotAllowedResponse(request.method, new URL(request.url).pathname)
+}
+
+export const POST = methodNotAllowed
+export const PUT = methodNotAllowed
+export const PATCH = methodNotAllowed
+export const DELETE = methodNotAllowed
+
 export function OPTIONS() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      Allow: 'GET, HEAD, OPTIONS',
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, If-None-Match',
-    },
-  })
+  return readOnlyOptionsResponse()
 }

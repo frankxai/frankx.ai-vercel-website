@@ -164,6 +164,7 @@ RELEVANT_PATHS=(
   lib
   content
   data
+  ax
   public
   scripts
   styles
