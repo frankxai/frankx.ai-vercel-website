@@ -6,7 +6,8 @@ import { dockClearance } from '../../lib/music-playback.ts'
 const source = fs.readFileSync('components/music/MusicRuntime.tsx', 'utf8')
 const clearanceCss = fs.readFileSync('app/qa-overlay-clearance.css', 'utf8')
 
-test('the library uses the corner music chip until the player is opened', () => {
+test('the library and idle Connect page use the corner music chip until opened', () => {
+  assert.match(source, /const idleOnConnect = pathname === '\/connect' && state === 'idle'/)
   assert.match(
     source,
     /pathname === '\/library' \|\| pathname\.startsWith\('\/library\/'\)/,
@@ -17,7 +18,7 @@ test('the library uses the corner music chip until the player is opened', () => 
   )
   assert.match(
     source,
-    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints\) && !expanded/,
+    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints \|\| idleOnConnect\) && !expanded/,
   )
   assert.match(
     source,

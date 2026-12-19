@@ -191,21 +191,23 @@ function HeroSection() {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed">
-            I architect AI systems, coach builders, and create what doesn&apos;t exist yet.
-            <br className="hidden sm:block" />
-            GenAI, RAG, Agentic AI, and Cloud-Native architectures.
+            Bring a workflow your team repeats every week. We’ll decide where AI
+            can help and what a person should still review.
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <PremiumButton href="#contact" variant="primary" size="lg" glow>
-              Let&apos;s Build Something
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <PremiumButton href="/connect" variant="primary" size="lg" glow className="w-full px-3 text-sm sm:w-auto sm:px-8 sm:text-lg">
+              Private session · 45 min · €300
+              <ArrowRight className="hidden h-5 w-5 sm:ml-2 sm:block" />
             </PremiumButton>
-            <PremiumButton href="/research" variant="ghost" size="lg">
-              View Research
+            <PremiumButton href="#contact" variant="ghost" size="lg">
+              Discuss a team project
               <ArrowRight className="ml-2 h-5 w-5" />
             </PremiumButton>
           </div>
+          <Link href="/research" className="mt-5 inline-block text-sm text-slate-200 underline underline-offset-4">
+            Read my research
+          </Link>
         </motion.div>
 
         <motion.figure
@@ -226,7 +228,7 @@ function HeroSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b]/40 to-transparent" />
           </div>
-          <figcaption className="mt-3 text-xs text-slate-500">
+          <figcaption className="mt-3 text-xs text-slate-400">
             Presenting the shift from static AI models to autonomous agents, 2025.
           </figcaption>
         </motion.figure>
@@ -268,7 +270,7 @@ function ServicesSection() {
                     <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
                       <s.icon className="h-6 w-6 text-white/80" />
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
                       <Clock className="h-3.5 w-3.5" />
                       {s.duration}
                     </div>
@@ -306,7 +308,7 @@ function FoundrySection() {
     <section className="border-t border-white/5 py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-[11px] tracking-[0.25em] uppercase text-emerald-400/60 font-medium mb-3">
+          <p className="text-[11px] tracking-[0.25em] uppercase text-emerald-400 font-medium mb-3">
             Beyond Advisory
           </p>
           <h2 className="text-3xl font-bold text-white tracking-tight mb-3">
@@ -400,7 +402,7 @@ function MethodologySection() {
             {methodology.map((m, i) => (
               <motion.div key={m.step} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
                 <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.14] hover:bg-white/[0.05] transition-all duration-300 group">
-                  <span className="text-xs font-mono text-slate-500 mb-3">{m.step}</span>
+                  <span className="text-xs font-mono text-slate-400 mb-3">{m.step}</span>
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 mb-4 group-hover:border-white/20 transition-colors">
                     <m.icon className="h-6 w-6 text-white/70 group-hover:text-white/90 transition-colors" />
                   </div>
@@ -673,7 +675,7 @@ function FooterLinksSection() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm text-slate-500 hover:text-white transition-colors duration-200 flex items-center gap-1.5"
+              className="text-sm text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-1.5"
             >
               {l.label}
               <ArrowRight className="h-3.5 w-3.5" />

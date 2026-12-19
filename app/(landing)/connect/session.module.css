@@ -1,0 +1,79 @@
+.session {
+  max-width: 94rem;
+  margin: auto;
+  padding: clamp(5rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
+  background: #f3efe6;
+  color: #171915;
+  font-family: var(--font-inter, Arial), sans-serif;
+}
+.session :is(h1, p, figure) { margin: 0; }
+.session figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4rem;
+  font-size: .875rem;
+  color: #4e5149;
+}
+.spread {
+  display: grid;
+  gap: clamp(2rem, 5vw, 6rem);
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+}
+.label {
+  font-weight: 600;
+  color: #2157d5;
+  font-size: .95rem;
+}
+.session h1 {
+  margin-block: 1.25rem;
+  font-size: clamp(2.6rem, 4.65vw, 4.65rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.session .intro {
+  max-width: 53ch;
+  font-size: clamp(1.05rem, 1.38vw, 1.25rem);
+  color: #39423b;
+  line-height: 1.55;
+}
+.session .terms { margin: 1.65rem 0 1rem; font-weight: 600; }
+.request {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  padding: 1rem 1.4rem;
+  background: #171915;
+  color: white;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.request:hover { background: #2157d5; }
+.session :is(a,summary):focus-visible { outline: 3px solid #2157d5; outline-offset: 4px; }
+.session .note, .session details p {
+  margin: .9rem 0;
+  color: #51554d;
+  font-size: .9rem;
+  line-height: 1.55;
+  max-width: 52ch;
+}
+.session summary { cursor: pointer; color: #2157d5; padding: .7rem 0; font-size: .95rem; }
+.session img { width: 100%; height: auto; display: block; }
+.session figcaption { padding-top: .8rem; font-size: .8rem; }
+@media (max-width: 899px) {
+  .spread { grid-template-columns: 1fr; gap: 1.5rem; }
+  .session h1 { font-size: clamp(2.45rem, 9.5vw, 4rem); }
+}
+@media (max-width: 480px) {
+  .request { width: 100%; padding-inline: .5rem; }
+  .session { padding-top: 5.5rem; }
+  .session h1 { margin-block: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .request { transition: background-color .18s ease; }
+}
