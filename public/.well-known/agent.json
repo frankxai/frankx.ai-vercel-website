@@ -11,7 +11,11 @@
     "llmsTxt": "https://www.frankx.ai/llms.txt",
     "llmsFullTxt": "https://www.frankx.ai/llms-full.txt",
     "agentsMd": "https://www.frankx.ai/agents.md",
-    "securityTxt": "https://www.frankx.ai/.well-known/security.txt"
+    "securityTxt": "https://www.frankx.ai/.well-known/security.txt",
+    "mcp": "https://www.frankx.ai/api/mcp",
+    "serverCard": "https://www.frankx.ai/api/mcp/server-card",
+    "aiCatalog": "https://www.frankx.ai/.well-known/ai-catalog.json",
+    "openapi": "https://www.frankx.ai/openapi.json"
   },
   "webMcp": {
     "enabled": true,
