@@ -2,8 +2,8 @@ import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   canonical: './',
-  title: 'Music | AI-Generated Tracks & Production',
-  description: 'Explore AI-generated tracks across genres. From cinematic orchestral to electronic, hip-hop, and experimental music created with AI tools.',
+  title: 'Music by FrankX, made with AI tools',
+  description: 'Original songs from Amsterdam, written and produced with AI tools such as Suno. Listen to the tracks and albums.',
   path: '/music',
 })
 
