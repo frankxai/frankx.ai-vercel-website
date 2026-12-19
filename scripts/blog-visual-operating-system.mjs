@@ -522,8 +522,8 @@ function main() {
       prompt: `FrankX editorial visual for "${post.title}" using dark-first architecture, emerald/cyan spectrum, exact readable title, no stock people, no generic AI shapes.`,
       source: 'design.md + taste.md + post frontmatter',
       generationMode: 'repo-native-svg',
-      reviewStatus: 'accepted',
-      deploymentStatus: 'ready',
+      reviewStatus: 'pending-review',
+      deploymentStatus: 'blocked',
       notes: 'Exact text rendered as SVG to avoid AI text artifacts and extra API costs.',
     })
   })
@@ -532,4 +532,11 @@ function main() {
   console.log(`Generated ${posts.length} headers, ${infographicPosts.length} infographics, ${socialPosts.length * 3} social cards.`)
 }
 
-main()
+if (process.argv.includes('--atelier')) {
+  const { cover } = await import('./visuals/atelier.mjs')
+  const input = process.argv[process.argv.indexOf('--atelier') + 1]
+  const brief = JSON.parse(fs.readFileSync(input, 'utf8'))
+  process.stdout.write(cover(brief))
+} else {
+  main()
+}
