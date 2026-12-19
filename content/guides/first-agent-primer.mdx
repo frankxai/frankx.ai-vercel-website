@@ -1,6 +1,6 @@
 ---
 title: "First Agent Primer — build, deploy, and share an AI agent in an afternoon"
-description: "The canonical long-form guide to building your first AI agent. Covers the six primitives, a working TypeScript build on Vercel AI SDK, a Google A2A Agent Card, and three eval cases you can run today."
+description: "The canonical long-form guide to building your first AI agent. Covers the six primitives, a working TypeScript build on Vercel AI SDK, an A2A Agent Card, and three eval cases you can run today."
 date: "2026-04-24"
 author: "Frank"
 category: "AI Agents"
@@ -9,13 +9,15 @@ tags: ["AI Agents", "Vercel AI SDK", "Agent Card", "Getting Started"]
 
 # First Agent Primer
 
+> **Updated 15 Dec 2026.** Parts of this guide are out of date. The code uses `maxSteps`, which AI SDK 5 replaced with `stopWhen` (see the [AI SDK 5 migration guide](https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0)); the examples have not been rewritten yet. The Agent Card path is corrected to `/.well-known/agent-card.json` (A2A 0.3.0 and later). The linked starter repo was not publicly reachable when we checked on 15 Dec 2026.
+
 This is the written version of the [Build Your First AI Agent workshop](/workshops/build-first-ai-agent). If you prefer live delivery, the 90-minute workshop is faster. If you want the book, read on.
 
 **By the end of this guide you will have:**
 
 - A working research-assistant agent running on your laptop
 - The same agent deployed to a public Vercel URL
-- A valid Google A2A Agent Card served at `/.well-known/agent.json`
+- A valid A2A Agent Card served at `/.well-known/agent-card.json`
 - A 3-case eval harness that tells you when your agent misbehaves
 - The six-primitive mental model you can re-apply to every future agent framework
 
@@ -164,9 +166,9 @@ export async function runAgent({ question, sessionId, provider }) {
 
 The loop is `generateObject` + memory management. `maxSteps: 5` prevents runaway.
 
-### Spec (public/.well-known/agent.json)
+### Spec (the Agent Card)
 
-A Google A2A Agent Card — JSON describing the agent's identity, skills, and endpoint. See the [Agent Card guide](/guides/agent-card-a2a-spec) for field-by-field coverage.
+An A2A Agent Card — JSON describing the agent's identity, skills, and endpoint. See the [Agent Card guide](/guides/agent-card-a2a-spec) for field-by-field coverage.
 
 ### Deploy (next.config.mjs + vercel.json)
 
@@ -255,7 +257,7 @@ Aim for 5-10 cases before you ship to production. More is better, but diminishin
 
 ## Part 7 — Publish the Agent Card
 
-The starter ships an Agent Card template at `public/.well-known/agent.json`. Update three fields for your deploy:
+Serve your Agent Card from `public/.well-known/agent-card.json`. Update three fields for your deploy:
 
 ```json
 {
@@ -268,7 +270,7 @@ The starter ships an Agent Card template at `public/.well-known/agent.json`. Upd
 After deploy, verify:
 
 ```bash
-curl https://your-url.vercel.app/.well-known/agent.json | jq
+curl https://your-url.vercel.app/.well-known/agent-card.json | jq
 ```
 
 Should return valid JSON matching the A2A spec. If you want to validate against the spec:
@@ -358,13 +360,13 @@ Different models have different reliability for structured output. Claude Sonnet
 
 Three common causes:
 
-1. Every request is re-sending a huge system prompt. Use Claude's prompt caching (Claude Agent SDK exposes it cleanly; Vercel AI SDK has caching as of v5 — check docs).
+1. Every request is re-sending a huge system prompt. Use Claude's prompt caching (Claude Agent SDK exposes it cleanly; the AI SDK passes Anthropic cache control through `providerOptions`; see the [Anthropic provider docs](https://ai-sdk.dev/providers/ai-sdk-providers/anthropic)).
 2. `maxSteps` is too high and the agent is looping. Cap at 5 for a simple agent.
 3. Session memory is unbounded. The starter's `memory.ts` prunes at 20 turns — make sure yours does too.
 
 ### "The Agent Card isn't discoverable from another origin"
 
-CORS. Check `next.config.mjs` has the `Access-Control-Allow-Origin: *` header on `/.well-known/agent.json`. The starter does this by default.
+CORS. Check `next.config.mjs` has the `Access-Control-Allow-Origin: *` header on `/.well-known/agent-card.json`.
 
 ---
 
@@ -379,5 +381,3 @@ CORS. Check `next.config.mjs` has the `Access-Control-Allow-Origin: *` header on
 ## License and attribution
 
 This guide is CC-BY-NC 4.0 licensed. The starter repo is MIT licensed — use commercially, fork freely.
-
-When you ship your agent, drop the URL and your Agent Card at `frankx.ai/workshops/build-first-ai-agent#gallery` (coming soon) and we'll feature it.
