@@ -58,7 +58,7 @@ const intelligenceArsenal = [
     category: 'development',
     description: 'Zero-config infrastructure platform for rapid deployment and scaling.',
     url: 'https://railway.app',
-    expertNote: 'Hosting platform. This link is an affiliate link.',
+    expertNote: 'Hosting platform. frankx.ai itself is hosted on Vercel. This link is an affiliate link.',
     rating: 5,
     verified: true,
     hasAffiliate: true
@@ -91,7 +91,7 @@ const intelligenceArsenal = [
     category: 'analytics',
     description: 'Privacy-first analytics without compromising intelligence insights.',
     url: 'https://plausible.io',
-    expertNote: 'Privacy-focused web analytics.',
+    expertNote: 'Privacy-focused web analytics. The site loads it only when configured; see the privacy policy.',
     rating: 5,
     verified: true,
     hasAffiliate: false

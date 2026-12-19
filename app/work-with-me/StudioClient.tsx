@@ -155,7 +155,6 @@ const methodology = [
 ]
 
 const proofPoints = [
-  { value: '110+', label: 'Solution Designs' },
   { value: '11', label: 'Industry Frameworks' },
   { value: '76', label: 'AI Architect Tools' },
   { value: '23', label: 'Books Published' },
@@ -382,7 +381,7 @@ function MethodologySection() {
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Methodology</h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            A five-phase approach drawn from the enterprise solution designs I contributed to.
+            A five-phase approach from discovery to hand-over.
           </p>
         </motion.div>
 
@@ -433,7 +432,7 @@ function ProofPointsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {proofPoints.map((p, i) => (
             <motion.div key={p.label} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
