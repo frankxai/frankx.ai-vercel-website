@@ -104,7 +104,7 @@ const NAV_COLUMNS = [
       { label: 'Licensing', href: '/licensing' },
       { label: 'Newsletter', href: '/newsletter' },
       { label: 'About', href: '/about' },
-      { label: 'Contact', href: '/contact' },
+      { label: 'Support and contact', href: '/contact' },
     ],
   },
 ] as const
