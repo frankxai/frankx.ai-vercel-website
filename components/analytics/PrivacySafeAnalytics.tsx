@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
@@ -36,6 +37,11 @@ export function PrivacySafeAnalytics() {
     <>
       <Analytics beforeSend={privacySafeBeforeSend} />
       <SpeedInsights />
+      <Script
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        strategy="afterInteractive"
+        data-cf-beacon='{"token": "c144b65d6f5b409fbd74827939733f8c"}'
+      />
     </>
   )
 }
