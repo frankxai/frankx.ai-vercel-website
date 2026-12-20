@@ -20,6 +20,10 @@ export default function RefundPage() {
         <p>This consent is requested during checkout. If you did not waive this right, you may request a refund within 14 days of purchase.</p>
       </Section>
 
+      <Section title="Digital kits and cohorts">
+        <p>FrankX digital kits and cohorts carry a 30-day refund window starting on the delivery date or cohort kickoff, never on the pre-sell checkout day. This sits alongside the statutory rights above: if the product does not fit your work, reply to your receipt or email <a href="mailto:frank@frankx.ai" className="text-violet-400">frank@frankx.ai</a> within 30 days of the delivery date or kickoff for a full refund.</p>
+      </Section>
+
       <Section title="Subscriptions">
         <p>Monthly subscriptions can be cancelled at any time. Cancellation takes effect at the end of your current billing period. No partial refunds are issued for the remaining days of a billing period.</p>
         <p>Annual subscriptions may be refunded within 14 days of purchase or renewal if you have not significantly used the service during that period.</p>
