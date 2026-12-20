@@ -36,7 +36,7 @@ A single context window degrades as it fills: retrieval gets less reliable, inst
 
 Resilient architectures employ a **4-Tier Memory Hierarchy** paired with **Dynamic Context Compression**. Where that layer sits relative to prompts, skills, agents and MCP is laid out in [the four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp).
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      4-TIER AGENTIC MEMORY TOPOLOGY                         │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -80,7 +80,7 @@ Context compression treats the prompt stream like a garbage-collected heap. Inst
 2. **Observation Eviction**: Retains only the active diff state and removes outdated intermediate tool responses from the prompt prefix.
 3. **KV-Cache Optimization**: Maintains an immutable static prefix (System Prompt + MCP schemas) to maximize hardware KV-cache reuse and reduce time-to-first-token.
 
-```
+```text
 Raw Trajectory:   [Sys] -> [Tool 1: 5,000 lines] -> [Tool 2: 12,000 lines] -> [Err] -> [Fix]
 Compressed State: [Sys] -> [Summary: Tool 1 & 2 executed clean] -> [Active Diff]
 Token Reduction:  17,000 tokens compressed into 250 tokens (98.5% efficiency).
@@ -92,7 +92,7 @@ Token Reduction:  17,000 tokens compressed into 250 tokens (98.5% efficiency).
 
 In the **Agentic Creator OS (ACOS)**, agents maintain a permanent `MEMORY.md` and temporal vault directory. At the conclusion of each session, a lightweight consolidation pass runs:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 MEMORY COMPACTION LIFECYCLE                 │
 ├─────────────────────────────────────────────────────────────┤

@@ -36,7 +36,7 @@ Enterprise multi-agent architectures operate as **Deterministic Finite State Mac
 
 Because natural-language chatter between probabilistic agents compounds error instead of correcting it. Each handoff adds a chance to misread the previous message, and polite agreement hides the misread until the code does not run. A finite state machine replaces the conversation with declared states, typed handoff payloads and a programmatic gate on every transition.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    DETERMINISTIC FSM SWARM ORCHESTRATION                    │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -75,13 +75,13 @@ Each state declares who owns it, what that seat may touch, and what has to be tr
 
 ---
 
-```
+```text
 System Success Rate = P^(N × M)
 ```
 
 For a 20-step workflow across 3 agents (60 total turns), the success probability drops to:
 
-```
+```text
 0.95^60 ≈ 0.046 (4.6%)
 ```
 
@@ -110,7 +110,7 @@ interface SubagentDispatchContract {
 }
 ```
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 SUPERVISOR CONTROL TOPOLOGY                 │
 ├─────────────────────────────────────────────────────────────┤

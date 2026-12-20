@@ -34,7 +34,7 @@ The Agent Skill Standard treats operational AI knowledge as a software package. 
 
 The **Agent Skill Standard (ASS)** establishes a formal engineering specification for packaging operational AI knowledge into version-controlled, evaluated, and composable modules.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                     THE AGENT SKILL DIRECTORY TOPOLOGY                      │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -103,7 +103,7 @@ A raw skill draft is not ready for production swarms. Under the standard, every 
 | Validated | The draft plus shell scripts for every deterministic step | Golden test trajectories run with zero regressions |
 | Production certified | The validated skill wired into CI and bound to a supervisor agent | The automated eval runner, executed in CI |
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           SKILL MATURITY PIPELINE                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -138,7 +138,7 @@ That contract is one layer of a larger structure. [The four-way distinction betw
 
 When provided with a certified `refactor-auth-module` skill, the agent's job collapses from **inventing the workflow** to **executing the verified pipeline**:
 
-```
+```text
 Agent Reliability = 1 - (1 - Skill Pass Rate)^N
 ```
 

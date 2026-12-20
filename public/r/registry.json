@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "frankx-agent-ready",
+  "homepage": "https://www.frankx.ai/agent-ready",
+  "items": [
+    {
+      "name": "agent-bridge",
+      "type": "registry:lib",
+      "title": "Agent-ready UI SDK & W3C WebMCP bridge",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Zero-dependency headless UI behavior primitives, deep-frozen createAgent state container, and SSR-safe W3C WebMCP bridge.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/agent-bridge/ui-sdk-core.ts",
+          "type": "registry:lib",
+          "target": "lib/agent-bridge/ui-sdk-core.ts"
+        },
+        {
+          "path": "lib/agent-bridge/webmcp.ts",
+          "type": "registry:lib",
+          "target": "lib/agent-bridge/webmcp.ts"
+        }
+      ]
+    },
+    {
+      "name": "agent-ready-flagship",
+      "type": "registry:block",
+      "title": "Blueprint Flagship (Next.js 16 + WebMCP)",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Light sculptural engineering flagship (#fafafa / #171717 / 2px #e6e6e6 grid) with a 48px folded-corner blueprint telemetry reveal.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://www.frankx.ai/r/agent-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "components/agentic/templates/BlueprintFlagship.tsx",
+          "type": "registry:component",
+          "target": "components/agentic/templates/BlueprintFlagship.tsx"
+        }
+      ]
+    },
+    {
+      "name": "obsidian-funnel-stage",
+      "type": "registry:block",
+      "title": "Obsidian Launch Stage (Waitlist-first offer surface)",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Pure #000000 black-glass launch surface with warm pearl #e6e4df type, selective metal headline, #0b0b0d double-shell cards, and #101630 offer spotlight.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://www.frankx.ai/r/agent-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "components/agentic/templates/ObsidianLaunchStage.tsx",
+          "type": "registry:component",
+          "target": "components/agentic/templates/ObsidianLaunchStage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sovereign-ops-workbench",
+      "type": "registry:block",
+      "title": "Autonomous Docs & Org Workbench",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Three-pane documentation workbench with roving-focus knowledge tree, dual-audience HTML/Markdown canvas, and live frozen snapshot() inspector.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://www.frankx.ai/r/agent-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "components/agentic/templates/AutonomousOrgWorkbench.tsx",
+          "type": "registry:component",
+          "target": "components/agentic/templates/AutonomousOrgWorkbench.tsx"
+        }
+      ]
+    }
+  ]
+}

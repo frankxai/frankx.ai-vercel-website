@@ -279,14 +279,36 @@ export const publicOpenApi = {
     },
     '/api/mcp': {
       get: {
-        operationId: 'openMcpSession',
+        operationId: 'readMcpCatalog',
         tags: ['mcp'],
-        summary: 'Not supported: the MCP server is stateless',
+        summary: 'Read the public MCP catalog, or 405 for event-stream clients',
         description:
-          'This endpoint is stateless and has no event stream. Every GET and DELETE returns 405 with Allow: POST and a JSON-RPC error. Send tool calls to POST.',
+          'The server is stateless. A GET without Accept: text/event-stream returns a readable JSON catalog of the endpoint, protocol, transport and discovery manifest. A GET or DELETE that asks for text/event-stream gets 405 with Allow: POST and a JSON-RPC error; send tool calls to POST.',
         responses: {
+          '200': {
+            description: 'Readable MCP endpoint catalog for probes, link previews and humans.',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['endpoint', 'name', 'transport', 'method', 'protocol', 'stateless', 'tools', 'usage', 'manifest'],
+                  properties: {
+                    endpoint: { type: 'string', format: 'uri' },
+                    name: { type: 'string' },
+                    transport: { type: 'string' },
+                    method: { type: 'string' },
+                    protocol: { type: 'string' },
+                    stateless: { type: 'boolean' },
+                    tools: { type: 'string' },
+                    usage: { type: 'string' },
+                    manifest: { type: 'string', format: 'uri' },
+                  },
+                },
+              },
+            },
+          },
           '405': {
-            description: 'Method not allowed. Use POST.',
+            description: 'Method not allowed for event-stream requests. Use POST.',
             headers: {
               Allow: { description: 'Always POST.', schema: { type: 'string', const: 'POST' } },
             },
