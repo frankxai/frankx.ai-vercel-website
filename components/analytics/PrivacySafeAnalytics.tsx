@@ -11,6 +11,9 @@ import { getInboundUtm } from '@/lib/utm'
 
 type PrivacyNavigator = Navigator & { globalPrivacyControl?: boolean }
 
+// Previews, CI and local runs must not count as visits in Cloudflare.
+const PRODUCTION_HOSTS = new Set(['frankx.ai', 'www.frankx.ai'])
+
 /**
  * Privacy-aware wrapper.
  * We now render Analytics and SpeedInsights while respecting DNT and GPC signals.
@@ -37,11 +40,13 @@ export function PrivacySafeAnalytics() {
     <>
       <Analytics beforeSend={privacySafeBeforeSend} />
       <SpeedInsights />
-      <Script
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        strategy="afterInteractive"
-        data-cf-beacon='{"token": "c144b65d6f5b409fbd74827939733f8c"}'
-      />
+      {PRODUCTION_HOSTS.has(window.location.hostname) && (
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          strategy="afterInteractive"
+          data-cf-beacon='{"token": "c144b65d6f5b409fbd74827939733f8c"}'
+        />
+      )}
     </>
   )
 }
