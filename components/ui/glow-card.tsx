@@ -5,6 +5,7 @@ import { useReducedMotion } from 'framer-motion'
 import { useCallback } from 'react'
 import { cn } from '@/lib/utils'
 import { useMouseGlow } from '@/lib/hooks/useMouseGlow'
+import styles from './glow-card.module.css'
 
 // ── Color map: RGB triplets for cursor-following glow ──
 
@@ -86,17 +87,17 @@ export function GlowCard({ children, color = 'teal', href, className, onClick }:
   const glowLayers = (
     <>
       {/* Specular top-edge highlight — the liquid glass signature */}
-      <div className="pointer-events-none absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+      <div className={styles.specular} />
 
       {/* Cursor-following radial glow */}
       <div
         ref={glowRef}
-        className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
+        className={styles.cursorGlow}
       />
 
       {/* Top-edge ambient glow: appears on hover */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+        className={styles.hoverGlow}
         style={{
           background: `radial-gradient(ellipse at 50% 0%, rgba(${rgb}, 0.10), transparent 65%)`,
         }}

@@ -255,7 +255,6 @@ function RoomCard({
       className={cn(
         'group relative flex h-full min-h-[176px] flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0b0f12]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.24)] transition-[border-color,background-color,opacity,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#07090b]',
         'hover:-translate-y-1 hover:border-white/20 hover:bg-[#10161a]',
-        room.position,
         room.center && 'border-emerald-300/30 bg-[linear-gradient(145deg,rgba(16,185,129,0.13),rgba(8,15,18,0.98)_58%)]',
         isActive && accent.active,
         isQuiet && 'opacity-50',
@@ -287,6 +286,13 @@ function RoomCard({
 export function MindPalaceAtlas() {
   const rootRef = useRef<HTMLElement>(null)
   const [activeRoom, setActiveRoom] = useState<string | null>(null)
+
+  // The stacked mobile list never dims sibling rooms; only the desktop atlas
+  // highlights a corridor on hover or focus.
+  const activateOnDesktop = (roomId: string | null) => {
+    if (roomId !== null && !window.matchMedia('(min-width: 1024px)').matches) return
+    setActiveRoom(roomId)
+  }
 
   useGSAP(
     () => {
@@ -406,9 +412,15 @@ export function MindPalaceAtlas() {
           </div>
         </div>
 
-        <div className="relative mt-14 hidden min-h-[650px] lg:block" aria-label="Connected FrankX ventures and systems">
+        {/*
+          One rendering of the rooms serves every breakpoint. Below lg the cards
+          stack along a vertical rail; from lg they sit in the 3x3 atlas with the
+          corridor SVG behind them. Rendering the list twice (one hidden per
+          breakpoint) doubled this section's server HTML (#1369).
+        */}
+        <div className="relative mt-12 lg:mt-14 lg:min-h-[650px]" aria-label="Connected FrankX ventures and systems">
           <svg
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
             viewBox="0 0 900 650"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -438,20 +450,13 @@ export function MindPalaceAtlas() {
             })}
           </svg>
 
-          <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-7">
-            {palaceRooms.map((room) => (
-              <RoomCard key={room.id} room={room} activeRoom={activeRoom} onActivate={setActiveRoom} />
-            ))}
-          </div>
-        </div>
+          <div className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-emerald-200/50 via-cyan-200/25 to-amber-200/20 lg:hidden" aria-hidden="true" />
 
-        <div className="relative mt-12 lg:hidden">
-          <div className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-emerald-200/50 via-cyan-200/25 to-amber-200/20" aria-hidden="true" />
-          <div className="space-y-4">
+          <div className="space-y-4 lg:absolute lg:inset-0 lg:grid lg:grid-cols-3 lg:grid-rows-3 lg:gap-7 lg:space-y-0">
             {palaceRooms.map((room) => (
-              <div key={room.id} className="relative pl-10">
-                <span className="absolute left-[17px] top-7 h-2 w-2 -translate-x-1/2 rounded-full border border-[#07090b] bg-emerald-200 shadow-[0_0_16px_rgba(110,231,183,0.55)]" aria-hidden="true" />
-                <RoomCard room={room} activeRoom={null} onActivate={() => undefined} />
+              <div key={room.id} className={cn('relative pl-10 lg:pl-0', room.position)}>
+                <span className="absolute left-[17px] top-7 h-2 w-2 -translate-x-1/2 rounded-full border border-[#07090b] bg-emerald-200 shadow-[0_0_16px_rgba(110,231,183,0.55)] lg:hidden" aria-hidden="true" />
+                <RoomCard room={room} activeRoom={activeRoom} onActivate={activateOnDesktop} />
               </div>
             ))}
           </div>

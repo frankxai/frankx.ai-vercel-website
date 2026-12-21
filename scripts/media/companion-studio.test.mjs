@@ -20,7 +20,15 @@ const source = readFileSync(
   "utf8",
 );
 const compiled = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  // esModuleInterop must stay off: TypeScript 6 turns it on by default for transpileModule, which
+  // makes it emit __importDefault(require(...)). The next/link and CSS stubs are plain objects like
+  // { default: Link } with no __esModule flag, so the interop wrapper would nest them as
+  // { default: { default: Link } } and React would get an object as the element type.
+  compilerOptions: {
+    module: ts.ModuleKind.CommonJS,
+    jsx: ts.JsxEmit.ReactJSX,
+    esModuleInterop: false,
+  },
 }).outputText;
 const loaded = { exports: {} };
 let verification;
