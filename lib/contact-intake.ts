@@ -395,8 +395,8 @@ export interface IntakeResult {
 }
 
 /**
- * Runs the full intake pipeline. All five stages fire in parallel; none blocks
- * another. The inquiry is considered "reached Frank" — and the form returns
+ * Runs intake delivery and records the outcome. A requester receipt follows
+ * confirmed provider delivery. The inquiry is considered "reached Frank" — and the form returns
  * ok:true — when a provider-backed durable sink succeeded, or a local
  * development log was written outside Vercel:
  *
@@ -411,13 +411,16 @@ export async function processIntake(
   payload: IntakePayload,
   meta: IntakeMeta,
 ): Promise<IntakeResult> {
-  const [notify, ack, notion, slack, audience] = await Promise.all([
+  const [notify, notion, slack, audience] = await Promise.all([
     sendOperatorNotification(payload, meta),
-    sendRequesterAck(payload),
     writeToNotion(payload, meta),
     pingSlack(payload),
     addToAudience(payload),
   ])
+
+  // A failed operator/CRM delivery must not generate a success email.
+  const providerAccepted = notify === 'sent' || notion === 'added'
+  const ack = providerAccepted ? await sendRequesterAck(payload) : 'skipped'
 
   const entry: IntakeLogEntry = {
     ts: new Date().toISOString(),
@@ -450,7 +453,6 @@ export async function processIntake(
   // `/tmp` is instance-ephemeral on Vercel. It may help diagnose a request on
   // the same warm instance, but it must never turn an otherwise lost inquiry
   // into a successful response.
-  const reachedFrank =
-    notify === 'sent' || notion === 'added' || durableLog
+  const reachedFrank = providerAccepted || durableLog
   return { ok: reachedFrank, entry, logged }
 }

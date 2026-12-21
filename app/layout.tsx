@@ -13,7 +13,7 @@ import CommandPaletteProvider from '@/components/CommandPaletteProvider'
 import { WebMCPRegistrar } from '@/components/ai/WebMCPRegistrar'
 import Footer from '@/components/Footer'
 import { MusicRuntime } from '@/components/music/MusicRuntime'
-import { getPlayableCatalog } from '@/lib/music-playback-catalog'
+import { getPlayableQueue } from '@/lib/music-playback-catalog'
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd'
 import SessionProvider from '@/components/providers/SessionProvider'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
@@ -180,7 +180,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SessionProvider>
-          <MusicRuntime catalog={getPlayableCatalog()}>
+          <MusicRuntime catalog={getPlayableQueue()}>
             <OrganizationJsonLd />
             <a
               href="#main"

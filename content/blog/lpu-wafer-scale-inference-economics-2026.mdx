@@ -32,7 +32,7 @@ In interactive autoregressive inference, however, standard GPUs hit the **Memory
 
 **Language Processing Units (LPUs)** and **Wafer-Scale Engines (WSE)** invert this paradigm by replacing external HBM with **pure on-chip SRAM**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    THE MEMORY ARCHITECTURE DICHOTOMY                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -59,7 +59,7 @@ SRAM (Static Random-Access Memory) is physically etched directly alongside compu
 - **Extreme Interconnect Density**: Thousands of parallel interconnect wires connect SRAM blocks directly to execution units, delivering up to **80 Terabytes/second** per chip.
 - **Deterministic Compiler Scheduling**: In Groq's architecture, memory access instructions are scheduled at compile time rather than relying on runtime hardware branch predictors.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    LATENCY PROFILE COMPARISON               │
 ├─────────────────────────────────────────────────────────────┤
@@ -79,7 +79,7 @@ SRAM (Static Random-Access Memory) is physically etched directly alongside compu
 
 Rather than slicing a 300mm silicon wafer into hundreds of individual chips connected by slow circuit boards, Cerebras keeps the **entire wafer intact as a single massive chip**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    CEREBRAS WSE-3 SPEC SHEET                │
 ├─────────────────────────────────────────────────────────────┤
@@ -99,7 +99,7 @@ Running frontier open-weight models (Llama 3.3 70B, Qwen 2.5 72B) on wafer-scale
 
 When building multi-agent architectures (like the **Agentic Creator OS**), an autonomous supervisor may dispatch 5 subagents, each running 3 sequential tool calls and a verification linter:
 
-```
+```text
 Total Turns = 5 agents × 3 calls = 15 sequential inference calls
 ```
 

@@ -163,6 +163,8 @@ jobs:
 
       - name: Lint
         run: pnpm run lint
+      - name: Companion selection and scoped types
+        run: pnpm run test:companion-selection
 
       - name: Language refusal gate
         run: pnpm run ai-slop:audit:strict
@@ -267,6 +269,13 @@ jobs:
       - name: Owned canon rendered (llms.txt, blog canonical and licence)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm run test:owned-canon:rendered
+
+      # Runs only once the test file exists on the branch (it lands with the homepage budget PR),
+      # so this wiring can merge before or after that test without breaking CI.
+      - name: Homepage HTML byte budget (#1369)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && hashFiles('scripts/tests/homepage-html-budget.rendered.test.mjs') != '' }}
+        run: pnpm run test:homepage-html-budget:rendered
+        timeout-minutes: 3
 
       - name: Glass input keyboard, touch and motion journey
         run: node scripts/qa/glass-input-journey.mjs

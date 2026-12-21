@@ -28,9 +28,11 @@ export const homepageFeaturedRelease: HomepageFeaturedRelease = {
   // Cover is repo-hosted on purpose: the previous entry hotlinked cdn2.suno.ai and
   // that URL now 403s, so the homepage shipped a broken cover. Suno rotates CDN
   // variants without notice.
-  // Owned in-browser audio is parked (CTO 2026-09-11): Suno CDN MP3 returns 403.
-  // Do not invent CDN hosts. Restore a public/ MP3 path here when Frank hosts one.
-  audioUrl: '',
+  // Owned export from Frank's Suno account, hosted on this site (2026-12-06):
+  // sha256 5c18d5331604cefffef7d424e3bd2cd9862df75cbdb7a344d42c8346bdf6437b,
+  // 266.352 s, MP3 48 kHz stereo, full decode verified; cover-art stream removed,
+  // audio frames unchanged. Replaces the parked Suno CDN path that returned 403.
+  audioUrl: '/audio/e7d082d3-8ecd-4fdb-a8fa-582026554153.mp3',
   imageUrl: '/images/music/star-show-us.jpg',
   genre: ['latin progressive house', 'violin', 'jazz'],
   duration: '4:26',

@@ -12,6 +12,16 @@ test('Spotify accepts canonical album URLs only and media rejects active schemes
   assert.equal(safeMediaUrl('https://example.com/audio.mp3'), 'https://example.com/audio.mp3')
   assert.equal(safeMediaUrl('javascript:alert(1)'), undefined)
   assert.equal(safeMediaUrl('https://user:password@example.com/audio.mp3'), undefined)
+  assert.equal(safeMediaUrl('/audio/track.mp3'), '/audio/track.mp3')
+  for (const url of ['//evil.example/a.mp3', '/\\evil.example/a.mp3', '/audio/../../etc', 'audio/track.mp3']) assert.equal(safeMediaUrl(url), undefined, url)
+})
+test('an owned homepage release is accepted by the runtime it is handed to', () => {
+  // FeaturedTrackPlayer shows Play for any root-relative audioUrl; MusicRuntime.selectSuno
+  // then requires safeMediaUrl() to accept it and the URL to carry the Suno id.
+  const { audioUrl, sunoId } = homepageFeaturedRelease
+  if (!audioUrl.startsWith('/')) return
+  assert.ok(safeMediaUrl(audioUrl), `runtime rejects ${audioUrl}`)
+  assert.ok(audioUrl.includes(sunoId), 'runtime requires the Suno id in the URL')
 })
 test('recommendations abstain on unknown moods and focus requests exclude untagged vocal tracks', () => {
   const tracks = [

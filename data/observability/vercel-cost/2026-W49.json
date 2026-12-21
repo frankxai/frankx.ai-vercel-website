@@ -1,0 +1,53 @@
+{
+  "week": "2026-W49",
+  "generatedAt": "2026-11-30T07:09:39Z",
+  "projectId": "prj_NHVIKZtglNidOE1FJiq6eYx5QjIL",
+  "windowDays": 7,
+  "windowStart": "2026-11-23T07:09:39Z",
+  "windowEnd": "2026-11-30T07:09:39Z",
+  "pagesFetched": 3,
+  "paginationNote": "list_deployments with since=1795417786000 returned 100 (p1) + 100 (p2) + 34 (p3, last page) = 234 total. All within window. Pagination verified: p1 next=1795839483961, p2 next=1795583457117, p3 no next.",
+  "metrics": {
+    "count_total": 234,
+    "count_production": 46,
+    "count_preview": 188,
+    "count_skipped": 99,
+    "count_error": 1,
+    "count_ready": 121,
+    "count_other": 13,
+    "state_note": "count_ready(121) + count_skipped(99) + count_error(1) + count_other(13) = 234. count_other represents BUILDING/QUEUED/INITIALIZING/BLOCKED states. count_production is target=production (precise grep: 23+22+1 across 3 pages). count_preview = count_total - count_production = 188.",
+    "duration_p50_seconds": 143,
+    "duration_p95_seconds": 196,
+    "duration_max_seconds": 230,
+    "total_build_minutes": 300,
+    "total_build_minutes_basis": "READY deploys only (121 of 234 total; ERROR, CANCELED excluded)",
+    "duration_method": "readyAt_minus_buildingAt_sampled",
+    "ready_deploys_sampled": 10,
+    "ready_deploys_total": 121,
+    "duration_note": "10/121 READY deploys sampled evenly (from p1 only, 63 READY on p1). Sorted durations (s): 122.8, 123.6, 131.0, 139.3, 140.3, 144.7, 146.9, 152.6, 154.3, 230.2. p50=142.5s (mean of 5th+6th). p95=196.0s (linear interp: 154.3+0.55*(230.2-154.3)). max=230.2s (production deploy dpl_CF9fcqJt3sq3sPSqJRH3yJnaTSu2, estate-guard upgrade). mean=148.6s. total_build_minutes = 121×148.6s/60 = 300 min.",
+    "error_deploys": [
+      {
+        "id": "dpl_FEpqM7mwAE4H3VY7kqifL2ASv2HQ",
+        "created": 1795863300064,
+        "branch": "agent/orchestrator/blog-toc",
+        "commitMessage": "Merge blog TOC and duplicate-intro work onto current main"
+      }
+    ]
+  },
+  "deltas_vs_prior_week": {
+    "prior_week": "2026-W48",
+    "duration_p50_seconds": "-3",
+    "count_total": "+155",
+    "total_build_minutes": "+162"
+  },
+  "verdict": "RED",
+  "alerts": [
+    "RED: count_total=234 (W48=79, +155, +196%): deploy volume surged ~3x over W48 — driven by multiple concurrent agent/codex/*, agent/orchestrator/*, and agent/antigravity/* preview branches active this week. Exceeds the +30% week-over-week RED threshold.",
+    "RED: total_build_minutes=300 (W48=138, +162, +117%): build consumption more than doubled. Exceeds the +30% week-over-week RED threshold. Within the 1500 min absolute cap.",
+    "YELLOW: count_total=234 falls in YELLOW band (201–300).",
+    "YELLOW: count_error=1 — dpl_FEpqM7mwAE4H3VY7kqifL2ASv2HQ on branch agent/orchestrator/blog-toc (Merge blog TOC and duplicate-intro work onto current main). Meets YELLOW error threshold.",
+    "INFO: count_production=46 (W48=11, +35): main-branch merge rate tripled. Active shipping week.",
+    "INFO: duration_p50=143s (W48=146s, -3s, -2%): build time flat-to-improving. No regression. Tripwire threshold (271s) not approached.",
+    "INFO: count_skipped=99 (W48=35, +64): ignoreCommand working as expected; high preview branch volume inflates both total and skipped counts."
+  ]
+}
