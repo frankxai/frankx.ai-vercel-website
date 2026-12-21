@@ -1,0 +1,93 @@
+---
+title: "Privacy-first analytics on Cloudflare behind a DNT/GPC gate"
+description: "How frankx.ai added Cloudflare Web Analytics without cookies, loading the beacon only when Do Not Track and Global Privacy Control allow measurement and only on production hosts."
+date: "2026-12-21"
+lastUpdated: "2026-12-21"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["privacy", "cloudflare", "web-analytics", "nextjs"]
+readingGoal: "Add a cookieless analytics beacon that waits for browser privacy signals and gives the content security policy only the hosts it needs."
+tldr: "frankx.ai added Cloudflare Web Analytics to the component that already wraps Vercel Analytics and Speed Insights. The component renders nothing until Do Not Track and Global Privacy Control allow measurement, then loads the Cloudflare beacon only on the two production hostnames. The CSP allows static.cloudflareinsights.com in script-src and cloudflareinsights.com in connect-src. Visitors who decline are not counted, so the figure is a floor."
+keywords: ["privacy-first analytics", "Cloudflare Web Analytics", "cookieless analytics", "Global Privacy Control", "Do Not Track analytics"]
+schema: ["Article"]
+---
+
+On 21 December 2026 the frankx.ai site added a Cloudflare Web Analytics beacon to its analytics component. The Cloudflare zone for the domain was still pending, so Cloudflare's automatic install had never put a beacon on the page. The site had no visitor figure of its own. The change keeps one rule across every analytics script on the page: nothing loads until the browser's privacy signals allow measurement.
+
+## Two gates before any request
+
+The component is a client component called `PrivacySafeAnalytics`. It already wraps Vercel Analytics and Speed Insights behind a Do Not Track and Global Privacy Control check. The Cloudflare beacon sits inside the same gate.
+
+The first gate is the browser signal. A helper called `allowsAnalyticsMeasurement` returns true only when Do Not Track is absent or not an explicit yes and Global Privacy Control is not set. The state starts as `null` and the component returns `null` until the check resolves, so a page never flashes a measuring script while the signal is unknown. Campaign parameters read from the landing page are also skipped when measurement is declined.
+
+The second gate is the hostname. The beacon renders only on `frankx.ai` and `www.frankx.ai`. Preview deployments, CI runs and local development never send visits into the Cloudflare property.
+
+## The component pattern
+
+The abbreviated component below matches the shipped version in `components/analytics/PrivacySafeAnalytics.tsx`, with the site token replaced by a placeholder.
+
+```tsx
+'use client'
+
+import { useEffect, useState } from 'react'
+import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import { allowsAnalyticsMeasurement } from '@/lib/analytics-policy'
+
+type PrivacyNavigator = Navigator & { globalPrivacyControl?: boolean }
+
+const PRODUCTION_HOSTS = new Set(['frankx.ai', 'www.frankx.ai'])
+
+export function PrivacySafeAnalytics() {
+  const [measurementAllowed, setMeasurementAllowed] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    const privacyNavigator = navigator as PrivacyNavigator
+    setMeasurementAllowed(
+      allowsAnalyticsMeasurement(
+        privacyNavigator.doNotTrack,
+        privacyNavigator.globalPrivacyControl,
+      ),
+    )
+  }, [])
+
+  if (measurementAllowed !== true) return null
+
+  return (
+    <>
+      <Analytics />
+      <SpeedInsights />
+      {PRODUCTION_HOSTS.has(window.location.hostname) && (
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          strategy="afterInteractive"
+          data-cf-beacon='{"token": "YOUR_SITE_TOKEN"}'
+        />
+      )}
+    </>
+  )
+}
+```
+
+Two details matter in production. The Cloudflare script waits for `afterInteractive` so it does not compete with first paint. The shipped component also passes its own `beforeSend` filter to Vercel Analytics and records the landing page's campaign parameters before any conversion, both skipped when measurement is declined.
+
+## Open the content security policy for exactly two hosts
+
+The site builds one content security policy in `next.config.mjs`. Adding the script without changing the policy leaves the browser blocking the beacon. The merged change added `https://static.cloudflareinsights.com` to `script-src` and `https://cloudflareinsights.com` to `connect-src`. No other CSP directive changed. Keep the list narrow: every host in `script-src` can run code on the page.
+
+## What the number can and cannot tell you
+
+Cloudflare's beacon sets no cookies. The component's DNT and GPC gate removes every visitor who declines measurement, and a script blocker does the same. The Cloudflare figure therefore counts willing, unblocked visits and reads as a floor. Week-over-week change under the same gate is a fair signal. Treating the number as total readership is not.
+
+The estate already learned the other half of this lesson on Vercel Web Analytics. A `beforeSend` hook changed the page URL to a bare path, and the Vercel script dropped every pageview from 11 July 2026 until the hook returned a full origin and pathname. A privacy filter that changes the event shape can zero the number without any error. Check that events arrive after every change to the gate; confirming the scripts load misses the failure.
+
+## Checks to run after deploy
+
+1. Open `https://frankx.ai` with default browser settings. In the Network panel, confirm one request to `static.cloudflareinsights.com` and its follow-up to `cloudflareinsights.com`.
+2. Check that the beacon request carries no cookies and that no cookie is set by it.
+3. Enable Global Privacy Control or Do Not Track and reload. No request should reach Cloudflare or Vercel analytics.
+4. Load a preview deployment URL. No Cloudflare request should appear.
+5. Watch the console for content security policy errors. A blocked beacon shows up there before it shows up in a report.
+
+The change landed on `main` through the merge gate, with checks green on the branch. [Agent feed privacy](/blog/agent-feed-privacy-first-ai-transparency) covers the related transparency work, and [The AI operating stack](/blog/ai-operating-stack-apps-data-machines) places measurement beside the rest of the app architecture. [Explore FrankX AI architecture](/ai-architecture)
