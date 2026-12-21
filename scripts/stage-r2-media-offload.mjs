@@ -52,6 +52,14 @@ const EXTRA_MEDIA_EXTENSIONS = new Set(['.avif'])
 
 const MEDIA_DIRS = new Set(['images', 'audio', 'videos'])
 
+// starlight-dam's `originBucket` selectors mapped to the R2 buckets this account
+// actually binds. Unknown bucket names fail closed before any upload starts.
+const DAM_TARGETS = {
+  'starlight-media-public': { originBucket: 'public', visibility: 'public' },
+  'starlight-media-private': { originBucket: 'private', visibility: 'private' },
+  'starlight-media-archive': { originBucket: 'archive', visibility: 'private' },
+}
+
 const MIME_BY_EXT = {
   '.png': 'image/png',
   '.webp': 'image/webp',
@@ -383,7 +391,13 @@ function validateApplyGate(options) {
     if (!damUrl || !damToken) {
       throw new Error('Fail-closed: --mode dam requires DAM_URL and DAM_TOKEN environment variables.')
     }
-    return { damUrl: damUrl.replace(/\/+$/, ''), damToken }
+    const damTarget = DAM_TARGETS[options.bucket]
+    if (!damTarget) {
+      throw new Error(
+        `Fail-closed: --mode dam does not support bucket "${options.bucket}". Supported buckets: ${Object.keys(DAM_TARGETS).join(', ')}.`,
+      )
+    }
+    return { damUrl: damUrl.replace(/\/+$/, ''), damToken, ...damTarget }
   }
   const hasCfToken = Boolean((process.env.CLOUDFLARE_API_TOKEN ?? '').trim())
   const hasS3Creds = Boolean(
@@ -399,13 +413,65 @@ function validateApplyGate(options) {
   return { hasCfToken, hasS3Creds }
 }
 
-async function remoteExists(url) {
+async function remoteContentState(entry) {
+  let head
   try {
-    const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10_000) })
-    return res.status === 200
+    head = await fetch(entry.targetUrl, { method: 'HEAD', signal: AbortSignal.timeout(10_000) })
   } catch {
-    return false
+    return { exists: false, matches: false }
   }
+  if (head.status !== 200) return { exists: false, matches: false }
+  const declaredHeader = head.headers.get('content-length')
+  const declaredBytes = declaredHeader === null ? null : Number.parseInt(declaredHeader, 10)
+  const contentEncoding = (head.headers.get('content-encoding') ?? '').trim().toLowerCase()
+  if (
+    (!contentEncoding || contentEncoding === 'identity') &&
+    declaredBytes !== null &&
+    Number.isFinite(declaredBytes) &&
+    declaredBytes !== entry.bytes
+  ) {
+    return {
+      exists: true,
+      matches: false,
+      reason: `remote Content-Length ${declaredBytes} differs from manifest ${entry.bytes}`,
+    }
+  }
+  let res
+  try {
+    res = await fetch(entry.targetUrl, { signal: AbortSignal.timeout(60_000) })
+  } catch (error) {
+    return {
+      exists: true,
+      matches: false,
+      reason: `remote verification failed: ${error instanceof Error ? error.message : String(error)}`,
+    }
+  }
+  if (!res.ok || !res.body) {
+    return { exists: true, matches: false, reason: `remote verification GET returned HTTP ${res.status}` }
+  }
+  const hash = createHash('sha256')
+  let bytes = 0
+  try {
+    for await (const chunk of res.body) {
+      bytes += chunk.byteLength
+      hash.update(chunk)
+    }
+  } catch (error) {
+    return {
+      exists: true,
+      matches: false,
+      reason: `remote body read failed: ${error instanceof Error ? error.message : String(error)}`,
+    }
+  }
+  const sha256 = hash.digest('hex')
+  if (bytes !== entry.bytes || sha256 !== entry.sha256) {
+    return {
+      exists: true,
+      matches: false,
+      reason: `remote bytes differ (sha256 ${sha256.slice(0, 12)}..., ${bytes} B; manifest ${entry.sha256.slice(0, 12)}..., ${entry.bytes} B)`,
+    }
+  }
+  return { exists: true, matches: true }
 }
 
 async function applyUploads(manifest, options, creds) {
@@ -416,28 +482,58 @@ async function applyUploads(manifest, options, creds) {
         manifest.actions.skippedExisting += 1
         continue
       }
-      const bytes = readFileSync(join(options.publicDir, entry.relPath))
-      const res = await fetch(`${creds.damUrl}/ingest`, {
-        method: 'POST',
-        headers: {
-          authorization: `Bearer ${creds.damToken}`,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          brand: options.prefix,
-          originBucket: 'public',
-          visibility: 'public',
-          source: 'migration:frankx.ai-vercel-website',
-          filename: entry.relPath.split('/').pop(),
-          collection: entry.topDir,
-          contentBase64: bytes.toString('base64'),
-        }),
-        signal: AbortSignal.timeout(60_000),
-      })
-      if (res.ok) {
+      try {
+        const bytes = readFileSync(join(options.publicDir, entry.relPath))
+        const res = await fetch(`${creds.damUrl}/ingest`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${creds.damToken}`,
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({
+            brand: options.prefix,
+            originBucket: creds.originBucket,
+            visibility: creds.visibility,
+            source: 'migration:frankx.ai-vercel-website',
+            filename: entry.relPath.split('/').pop(),
+            collection: entry.topDir,
+            contentBase64: bytes.toString('base64'),
+          }),
+          signal: AbortSignal.timeout(60_000),
+        })
+        let body = null
+        try {
+          body = await res.json()
+        } catch {
+          body = null
+        }
+        if (!res.ok) {
+          manifest.actions.failed += 1
+          entry.error = `DAM ingest failed: HTTP ${res.status}${body?.error ? ` (${body.error})` : ''}`
+          continue
+        }
+        const asset = body && typeof body === 'object' ? body.asset : null
+        if (
+          !asset ||
+          typeof asset.id !== 'string' ||
+          !asset.id ||
+          typeof asset.origin_key !== 'string' ||
+          !asset.origin_key
+        ) {
+          manifest.actions.failed += 1
+          entry.error = 'DAM ingest succeeded without asset.id and asset.origin_key; delivery mapping was not recorded.'
+          continue
+        }
         manifest.actions.uploads += 1
-      } else {
+        entry.damAssetId = asset.id
+        entry.damKey = asset.origin_key
+        entry.damDeliveryUrl = `${options.baseUrl}/o/${encodeURIComponent(asset.id)}`
+        entry.damBucket = typeof asset.origin_bucket === 'string' ? asset.origin_bucket : creds.originBucket
+        entry.damVisibility = typeof asset.visibility === 'string' ? asset.visibility : creds.visibility
+        if (typeof body.deduped === 'boolean') entry.damDeduped = body.deduped
+      } catch (error) {
         manifest.actions.failed += 1
+        entry.error = `DAM request failed: ${error instanceof Error ? error.message : String(error)}`
       }
     }
     return
@@ -448,8 +544,14 @@ async function applyUploads(manifest, options, creds) {
       manifest.actions.skippedExisting += 1
       continue
     }
-    if (await remoteExists(entry.targetUrl)) {
+    const remote = await remoteContentState(entry)
+    if (remote.matches) {
       manifest.actions.skippedExisting += 1
+      continue
+    }
+    if (remote.exists) {
+      manifest.actions.failed += 1
+      entry.error = `Remote object conflict: ${remote.reason}. Resolve the differing remote object before retrying.`
       continue
     }
     try {
@@ -469,8 +571,9 @@ async function applyUploads(manifest, options, creds) {
         { stdio: 'inherit' },
       )
       manifest.actions.uploads += 1
-    } catch {
+    } catch (error) {
       manifest.actions.failed += 1
+      entry.error = `R2 upload failed: ${error instanceof Error ? error.message : String(error)}`
     }
   }
 }
@@ -520,6 +623,14 @@ function printHumanSummary(manifest) {
     )
   }
   console.log('')
+  const failedEntries = manifest.entries.filter((item) => item.error)
+  if (failedEntries.length) {
+    console.log('Failures / conflicts (first 10):')
+    for (const item of failedEntries.slice(0, 10)) {
+      console.log(`  ${item.publicPath}: ${item.error}`)
+    }
+    console.log('')
+  }
   console.log(
     `Receipt          : uploads=${manifest.actions.uploads}, skippedExisting=${manifest.actions.skippedExisting}, failed=${manifest.actions.failed}, deletions=${manifest.actions.deletions}`,
   )
@@ -534,14 +645,20 @@ async function main() {
 
   const applyCreds = options.apply ? validateApplyGate(options) : null
   const manifest = await buildInventory(options)
+  let applyError = null
   if (options.apply) {
-    await applyUploads(manifest, options, applyCreds)
+    try {
+      await applyUploads(manifest, options, applyCreds)
+    } catch (error) {
+      applyError = error
+    }
   }
 
   if (options.manifestPath) {
     mkdirSync(dirname(options.manifestPath), { recursive: true })
     writeFileSync(options.manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
   }
+  if (applyError) throw applyError
 
   if (options.jsonStdout) {
     process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`)
@@ -557,10 +674,11 @@ async function main() {
 
 if (process.argv[1] && resolve(process.argv[1]) === __filename) {
   try {
-    const code = await main()
-    process.exit(code)
+    // Set exitCode rather than calling process.exit(): on Windows, exiting while
+    // a fetch keep-alive socket is closing aborts Node with a libuv assertion.
+    process.exitCode = await main()
   } catch (error) {
     console.error(`Error: ${error instanceof Error ? error.message : String(error)}`)
-    process.exit(2)
+    process.exitCode = 2
   }
 }
