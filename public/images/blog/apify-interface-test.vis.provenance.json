@@ -1,0 +1,11 @@
+{
+  "schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "asset": "public/images/blog/apify-interface-test.jpg",
+  "provider": "OpenAI",
+  "model": "Image Generation",
+  "method": "Original generated still with HTML typesetting in Fraunces and DM Sans",
+  "createdAt": "2026-12-15",
+  "prompt": "Still life of precision glass and paper records under a brass loupe",
+  "reviewState": "unreviewed",
+  "sha256": "f8694060dbdcc543a8c66a0bda6074cc8b6764943218e1b6f6d03408000c2721"
+}
