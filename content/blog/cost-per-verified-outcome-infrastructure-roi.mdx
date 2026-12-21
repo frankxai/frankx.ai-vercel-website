@@ -30,7 +30,7 @@ The most common procurement mistake in enterprise artificial intelligence is eva
 
 This legacy accounting model ignores how agentic workflows operate in production. An autonomous agent does not simply emit a single text response; it runs a sequence of planning steps, tool executions, schema validations, and verification checks.
 
-If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure rate (requiring 3 retries), it costs substantially more in total capital than a premium hardware tier that executes in 3 seconds with a 98% first-pass pass rate (verified as of: 2026-08-18).
+If an inexpensive hardware tier takes 45 seconds per turn and has a 20% failure rate (requiring 3 retries), it costs substantially more in total capital than a premium hardware tier that executes in 3 seconds with a 98% first-pass pass rate.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -57,9 +57,6 @@ The same workload, priced four ways. The hourly rate is the only column a procur
 | **USD / raw compute run** | 0.0600 | 0.0144 | B is already cheaper before verification is counted |
 | **USD / verified outcome (CPVO)** | 0.0857 | 0.0150 | B is 82.5% cheaper in production |
 | **Monthly bill, 10,000 verified PRs** | 857.00 | 150.00 | B is the lower bill for the same verified count |
-
-*verified as of: 2026-08-18*
-
 
 ---
 
@@ -99,7 +96,7 @@ CPVO = ( 0.033333 × 1.80 + 0.00 ) / 0.70
      = 0.0857 per verified outcome
 ```
 
-The Configuration B column runs the same five inputs: K = 1, T1 = 8 s = 0.002222 hours, Rhw = USD 6.50 / hour, Capi = USD 0.00, Ppass = 0.96, which resolves to `0.0144 / 0.96 = 0.0150`. Both results reconcile with the case-study table below (verified as of: 2026-08-18).
+The Configuration B column runs the same five inputs: K = 1, T1 = 8 s = 0.002222 hours, Rhw = USD 6.50 / hour, Capi = USD 0.00, Ppass = 0.96, which resolves to `0.0144 / 0.96 = 0.0150`. Both results reconcile with the case-study table below.
 
 ---
 
@@ -116,9 +113,8 @@ Consider an enterprise development team running 10,000 automated code refactorin
 | **Failed Trajectory Retry Overhead** | USD 0.0257 | USD 0.0006 |
 | **Effective Cost per Verified PR** | **USD 0.0857** | **USD 0.0150** |
 | **Monthly Spend (10,000 Verified PRs)** | **USD 857.00** | **USD 150.00** |
-| **verified as of** | 2026-08-18 | 2026-08-18 |
 
-**Conclusion**: Configuration B—despite using hardware that costs 3.6x more per hour—is **82.5% cheaper in production** because it eliminates latency and failed retry loops (verified as of: 2026-08-18).
+**Conclusion**: Configuration B—despite using hardware that costs 3.6x more per hour—is **82.5% cheaper in production** because it eliminates latency and failed retry loops.
 
 The inputs to that equation are the subject of the other four analyses in this series. Part 1 covers the rack-level thermodynamics and silicon matrix that set `Rhw`; Part 2 covers which provider you can actually rent that silicon from; Part 3 covers why SRAM latency moves `Ti` by an order of magnitude; Part 4 covers the cooling and power envelope that decides whether the rate is even available:
 
@@ -131,7 +127,7 @@ The inputs to that equation are the subject of the other four analyses in this s
 
 ## 3. Key Financial Levers for AI Infrastructure Architects
 
-1. **Invest in Low-Latency Silicon for Interactive Loops**: Moving sequential agent loops to Groq LPUs or Cerebras WSE reduces task duration by 90%, shrinking compute exposure (verified as of: 2026-08-18).
+1. **Invest in Low-Latency Silicon for Interactive Loops**: Moving sequential agent loops to Groq LPUs or Cerebras WSE reduces task duration by 90%, shrinking compute exposure.
 2. **Deterministic Pre-Validation Gates**: Running local bash linters before calling expensive frontier models prevents paying for obvious syntax errors.
 3. **Hardware-Aware Model Routing**: Route simple extraction tasks to high-velocity SLMs and save multi-GPU Blackwell clusters strictly for formal logic proofs.
 
