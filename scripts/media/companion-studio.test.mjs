@@ -19,6 +19,8 @@ const source = readFileSync(
   ),
   "utf8",
 );
+// Mocks carry __esModule because TypeScript 6 defaults esModuleInterop on and
+// would otherwise wrap them in a second { default } layer.
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
@@ -27,8 +29,11 @@ let verification;
 new Function("require", "module", "exports", compiled)(
   (name) => {
     if (name === "next/link")
-      return { default: (props) => React.createElement("a", props) };
-    if (name.endsWith(".css")) return { default: {} };
+      return {
+        __esModule: true,
+        default: (props) => React.createElement("a", props),
+      };
+    if (name.endsWith(".css")) return { __esModule: true, default: {} };
     if (name.startsWith("@/lib/companions/"))
       return {
         ...selection,
