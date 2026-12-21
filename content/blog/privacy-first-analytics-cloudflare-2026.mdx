@@ -80,7 +80,7 @@ The site builds one content security policy in `next.config.mjs`. Adding the scr
 
 Cloudflare's beacon sets no cookies. The component's DNT and GPC gate removes every visitor who declines measurement, and a script blocker does the same. The Cloudflare figure therefore counts willing, unblocked visits and reads as a floor. Week-over-week change under the same gate is a fair signal. Treating the number as total readership is not.
 
-The estate already learned the other half of this lesson on Vercel Web Analytics. A `beforeSend` hook changed the page URL to a bare path, and the Vercel script dropped every pageview from 11 July 2026 until the hook returned a full origin and pathname. A privacy filter that changes the event shape can zero the number without any error. Check that events arrive after every change to the gate, not just that the scripts load.
+The estate already learned the other half of this lesson on Vercel Web Analytics. A `beforeSend` hook changed the page URL to a bare path, and the Vercel script dropped every pageview from 11 July 2026 until the hook returned a full origin and pathname. A privacy filter that changes the event shape can zero the number without any error. Check that events arrive after every change to the gate; confirming the scripts load misses the failure.
 
 ## Checks to run after deploy
 
