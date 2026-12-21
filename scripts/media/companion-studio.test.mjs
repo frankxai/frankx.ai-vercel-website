@@ -35,8 +35,11 @@ let verification;
 new Function("require", "module", "exports", compiled)(
   (name) => {
     if (name === "next/link")
-      return { default: (props) => React.createElement("a", props) };
-    if (name.endsWith(".css")) return { default: {} };
+      return {
+        __esModule: true,
+        default: (props) => React.createElement("a", props),
+      };
+    if (name.endsWith(".css")) return { __esModule: true, default: {} };
     if (name.startsWith("@/lib/companions/"))
       return {
         ...selection,
