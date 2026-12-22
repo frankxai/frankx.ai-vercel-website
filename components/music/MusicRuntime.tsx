@@ -126,6 +126,8 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const activeRef = useRef<PlaybackTrack | null>(null)
   const attemptRef = useRef(0)
   const restoreFocusOnCollapseRef = useRef(false)
+  const focusSheetOnExpandRef = useRef(false)
+  const minimizeRef = useRef<HTMLButtonElement>(null)
   const requestId = useId()
   const panelId = useId()
   const pathname = usePathname()
@@ -328,6 +330,16 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
     }
   }, [expanded])
 
+  // When an active track expands on wide-bar routes, the disclosure row is hidden.
+  // Move focus to the visible Minimize control so keyboard users keep focus inside
+  // the aside (Escape still reaches its key handler) instead of falling to document.
+  useLayoutEffect(() => {
+    if (!expanded) { focusSheetOnExpandRef.current = false; return }
+    if (!focusSheetOnExpandRef.current) return
+    focusSheetOnExpandRef.current = false
+    if (active && document.activeElement === disclosureRef.current) minimizeRef.current?.focus()
+  }, [expanded, active])
+
   // Publish measured dock clearance (chrome height + bottom offset + safe-area).
   // Home collapsed: bottom-right chip; full-width emerald CTA must stop short via
   // --music-chip-reserve (qa-overlay-clearance.css) — chip alone cannot clear w-full.
@@ -423,6 +435,7 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
               if (expanded) {
                 collapse()
               } else {
+                focusSheetOnExpandRef.current = true
                 setExpanded(true)
               }
             }}
@@ -451,7 +464,7 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
             onLoadedMetadata={() => { if (audioRef.current && Number.isFinite(audioRef.current.duration)) setDuration(audioRef.current.duration) }}
             onDurationChange={() => { if (audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0) setDuration(audioRef.current.duration) }}
             onError={() => { if (activeRef.current && audioRef.current?.getAttribute('src')) fail('This track is unavailable right now. Try another track or listen on Suno.') }} />
-          <button type="button" onClick={minimize} aria-label="Minimize player" className="mx-auto flex h-11 w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+          <button ref={minimizeRef} type="button" onClick={minimize} aria-label="Minimize player" className="mx-auto flex h-11 w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
             <span aria-hidden="true" className="h-1 w-9 rounded-full bg-white/35" />
           </button>
           {active && (

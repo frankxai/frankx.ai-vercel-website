@@ -134,7 +134,9 @@ test('MusicRuntime restores focus to disclosure element on collapse across full 
   assert.match(runtime, /const restoreFocusOnCollapseRef = useRef\(false\)/)
   assert.match(runtime, /function collapse\(\) \{\s*restoreFocusOnCollapseRef\.current = true\s*setExpanded\(false\)/)
   assert.match(runtime, /useLayoutEffect\(\(\) => \{\s*if \(typeof window === 'undefined'\) return\s*if \(!expanded && restoreFocusOnCollapseRef\.current\) \{\s*restoreFocusOnCollapseRef\.current = false\s*disclosureRef\.current\?\.focus\(\)/)
-  assert.match(runtime, /if \(expanded\) \{\s*collapse\(\)\s*\} else \{\s*setExpanded\(true\)/)
+  assert.match(runtime, /if \(expanded\) \{\s*collapse\(\)\s*\} else \{\s*focusSheetOnExpandRef\.current = true\s*setExpanded\(true\)/)
+  assert.match(runtime, /if \(active && document\.activeElement === disclosureRef\.current\) minimizeRef\.current\?\.focus\(\)/)
+  assert.match(runtime, /<button ref=\{minimizeRef\} type="button" onClick=\{minimize\} aria-label="Minimize player"/)
   assert.match(runtime, /event\.key === 'Escape' && expanded[\s\S]*minimize\(\)/)
 })
 
