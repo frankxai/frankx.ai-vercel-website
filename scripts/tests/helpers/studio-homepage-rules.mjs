@@ -246,7 +246,11 @@ function problemsAt(width, html, release) {
   const button = (to, label) => linksIn('opening').some((link) => link.to === to && link.text.includes(label))
   const inside = (id, pattern) => pattern.test(section[id] ?? '')
   const says = (id, words) => textOf(section[id] ?? '').includes(words)
-  const count = (id, prefix) => new Set([...(section[id] ?? '').matchAll(new RegExp(`href="(${prefix}/[^"#?]+)"`, 'g'))].map((m) => m[1])).size
+  // Entries count when they show something: words, or a cover with a description.
+  const entries = (id, prefix) => {
+    const found = [...(section[id] ?? '').matchAll(/<a\b[^>]*\bhref="([^"#?]*)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)]
+    return new Set(found.filter((m) => m[1].startsWith(`${prefix}/`) && (textOf(m[2]) !== '' || /<img\b[^>]*\salt="[^"]*[^"\s]/.test(m[2]))).map((m) => m[1])).size
+  }
 
   const headings = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({ level: m[1], text: textOf(m[2]) }))
   const first = headings.filter((h) => h.level === '1')
@@ -269,8 +273,8 @@ function problemsAt(width, html, release) {
 
   need(says('release', release), 'the current release is not in its section')
   need(says('cast', 'Mini Frank') && says('cast', 'FRANK-Ω'), 'the cast needs Mini Frank and FRANK-Ω')
-  need(count('books', '/books') >= 3, 'the shelf shows fewer than three books')
-  need(count('writing', '/blog') >= 4, 'fewer than four articles')
+  need(entries('books', '/books') >= 3, 'the shelf shows fewer than three books')
+  need(entries('writing', '/blog') >= 4, 'fewer than four articles')
   const form = (section.letters ?? '').match(/<form\b[\s\S]*?<\/form>/)?.[0] ?? ''
   need(enabled(form.match(/<input\b[^>]*type="email"[^>]*>/)?.[0]), 'the newsletter form has no usable email field')
   need(enabled(form.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0]), 'the newsletter form cannot be sent')
