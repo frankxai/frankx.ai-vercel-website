@@ -2,29 +2,35 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { EMAIL, JOBS, RESULTS, RUNS, WEEKS } from '../../data/orchestrator-lab.ts'
+import { CONTEXT, SETUPS, WEEKS } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
-const record = JSON.parse(readFileSync('public/data/orchestrator-lab/invoices-2026-12-22.json', 'utf8'))
+const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-2026-12-22.json', 'utf8'))
 const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
-const flat = (s) => s.replaceAll(/\s+/g, ' ').trim()
+const week = (name) => WEEKS.find((w) => w.name === name)
 
-test('the email on the page is in the recorded runs, word for word', () => {
-  const said = record.results[0].failed.map(flat)
-  const email = flat(`Subject: ${EMAIL.subject} ${EMAIL.body.map((p) => p.map((s) => s.text).join('')).join(' ')}`)
-  assert.ok(said.some((f) => f.includes(email)))
-  for (const reason of ['repeats nothing private', 'sets no deadline']) assert.ok(said.some((f) => f.includes(reason)), reason)
+test('both charts show the published benchmark', () => {
+  assert.deepEqual(CONTEXT.map((c) => [c.accepted, c.runs]), bench.context.results.map((r) => [r.accepted, r.runs]))
+  assert.deepEqual(
+    SETUPS.map((c) => [c.setup, c.accepted, c.runs, c.seconds, c.usd]),
+    bench.orchestration.sixtyInvoicesAtOnce.results.map((r) => [r.setup, r.accepted, r.runs, r.medianSeconds, r.usdPerRun]),
+  )
 })
 
-test('the published counts match the recorded runs', () => {
-  assert.deepEqual(RESULTS.map((r) => r.right), record.results.map((r) => r.accepted))
-  for (const r of record.results) assert.equal(r.runs, RUNS)
-  assert.equal(RUNS, 6 * record.runsPerMonday)
+test('week four repeats the same measurements', () => {
+  const rows = week('Orchestrate').rows.map(([, v]) => v)
+  bench.orchestration.sixtyInvoicesAtOnce.results.forEach((r, i) => {
+    assert.equal(rows[i], `${r.accepted} of ${r.runs} accepted, ${Math.round(r.medianSeconds)} s, $${r.usdPerRun.toFixed(3)}`)
+  })
 })
 
-test('six weeks and four jobs, each job with its photograph', () => {
+test('six weeks, each with a file and one cited paper', () => {
   assert.deepEqual(WEEKS.map((w) => w.name), ['Direct', 'Remember', 'Equip', 'Orchestrate', 'Prove', 'Operate'])
-  for (const j of JOBS) assert.ok(existsSync(`public/images/orchestrator-lab/job-${j.id}.webp`), j.id)
+  for (const w of WEEKS) {
+    assert.ok(w.rows.length >= 4, w.name)
+    assert.match(w.finding.href, /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{5}$/)
+  }
+  assert.equal(new Set(WEEKS.map((w) => w.finding.href)).size, 6)
 })
 
 test('the approved price, dates and refund terms are on the page', () => {
@@ -32,17 +38,9 @@ test('the approved price, dates and refund terms are on the page', () => {
     'Until 3 March you can leave for any reason and get all your money back',
     'we keep working on it with you until 26 March. If it does not pass then, you get all your money back.',
     '€1,490',
-    'Six live Tuesdays, 18:00 to 19:30 in Amsterdam',
+    'Tuesdays, 18:00 to 19:30 Amsterdam time',
     'All times are Amsterdam time.',
-    'The scenes on this page were made with AI. The photograph of Frank is real.',
   ]) assert.ok(page.includes(line), line)
-})
-
-test('the photographs stay light: under 110 KB each on a phone, 200 KB on a wide screen', () => {
-  for (const n of ['desk-1', 'desk-2', 'desk-3', 'desk-4', 'late', 'canal']) {
-    assert.ok(statSync(`public/images/orchestrator-lab/${n}-tall.webp`).size < 110_000, n)
-    assert.ok(statSync(`public/images/orchestrator-lab/${n}-wide.webp`).size < 200_000, n)
-  }
 })
 
 test('the study list has sixteen distinct talks totalling 6 h 22 min', () => {

@@ -2,55 +2,68 @@
 
 Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Constitution). Brand pack: FrankX. Base revision e511015.
 
-**Reader and job.** Someone who runs a company, a practice or a team, uses AI most days and has their name on the result. The page should make them ask for a 20-minute call.
+**Reader and job.** A founder, an architect or a head of function who uses AI most days and answers for the result. The page should make them ask for a 20-minute call.
 
-**Why it was rebuilt.** Frank, 22 December: the header is good, everything below it makes no sense. The page needs to show that we understand the reader's problems and ambition, with real-looking images, a cinematic scroll and a much clearer offer. The first version put a puzzle, two test tables, six definitions and sixteen talks between the reader and the price. Its screens are in the history of this folder.
+**Why this version.** Frank rejected two earlier ones on 22 December 2026. The first put a puzzle and test tables before the offer. The second told a late-night story with an invented caterer and rhetorical questions. The request: professional, explicit, references to the best programs, and top technology and science.
+
+## References
+
+- **AI Evals For Engineers & PMs** (Maven, $4,500, checked 22 December 2026): outcomes, credentials, a dated syllabus and an exact list of what is included. We follow that order.
+- **Kastle, Eraser, Retool, Exante Labs** (Refero): a system drawing as the main visual on a dark page, thin lines, one accent colour.
 
 ## Three directions
 
 | | What carries the page | Verdict |
 |---|---|---|
-| 1. One desk | The same desk from 22:40 to a clear morning, emptied over six weeks | **Chosen.** It shows the problem, the course and the ambition in one picture. |
-| 2. Four companies | A film strip of four owners, each with a job to hand over | Kept as the job picker. Alone it says who, and never how. |
-| 3. The test | The bad email and the numbers | Kept as the proof. Alone it reads as a lab report. |
+| 1. The system | The member's system assembles in 3D, one layer for each week | **Chosen.** Syllabus, technology and science share one picture. |
+| 2. The paper | The page as a research report with figures | Its figures and citations moved into each week. Alone it hides the offer. |
+| 3. The specification sheet | Facts, tables, price | Kept for the fact row and the offer. Alone it has no visual idea. |
 
 ## The order
 
-1. Hero, unchanged except for its text. The recorded run and its timeline are gone.
-2. Recognition: late night, still correcting the AI.
-3. Proof: one real email with two mistakes, then 0, 9 and 18 of 18.
-4. Job picker. The choice starts the reader's message in the form.
-5. Six weeks, one desk. The set piece.
-6. Frank and the rhythm of a week.
-7. The offer, both refunds, who should come and who should stay away.
-8. Ten questions.
-9. The ambition and the form.
+1. Hero. Frank likes the headline and the forks. The text below them now says what the lab is.
+2. Dates, live hours, seats and price.
+3. Who it is for, and what changes for them.
+4. The system, six layers. Each week shows what you build, its file with real values, and one published result.
+5. Our own benchmark, with its limits and the data.
+6. The formats and tools.
+7. Frank and the weekly rhythm.
+8. The offer with both refunds. Questions. The form.
 
 The talks moved to `/orchestrator-lab/talks`.
 
 ## Decisions
 
-- **One set piece.** Four photographs from one tripod, stacked and changed by opacity while the reader scrolls. The picture is sticky and nothing is pinned. Words scroll normally and are never animated.
-- **Two quiet drifts.** The night and canal photographs move slightly slower than the page. This goes beyond the one-scrubbed-moment rule in `taste.md`, because Frank asked for a cinematic scroll. Transform only.
-- **Sticky and the site shell.** `#main` and `body` hide sideways overflow, which switches off sticky. This page clips instead, through `:has([data-desk])`. No other page changes.
-- **Reduced motion.** The four photographs change at once with the weeks. No drift, no zoom.
+- **Statements instead of questions** in every headline. No scenes and no characters. The reference system's company is called invented once, where its values first appear.
+- **One set piece.** Six plates in CSS 3D, driven by the existing `ScrollScene`. A week scrolling into view lowers its plate and lights it. Only transform and opacity change. No WebGL and no new dependency. Text is never animated.
+- **The etchings mean something:** five fields, dated facts with one replaced, six tools with one behind a gate, one agent and four workers, 35 runs, one repository.
+- **Sticky and the site shell.** `#main` and `body` hide sideways overflow, which switches off sticky. This page clips instead, through `:has([data-system])`. No other page changes.
+- **Reduced motion.** The finished stack stands still and only the light follows the reader.
 - **Soul spectrum only**, two golds from the lit fork. One serif word.
-- **Phones** get their own crops, the picture in the upper two thirds, and the call bar.
-
-## Images
-
-- The desk, the night, the canal and the four jobs were generated on 22 December 2026 with Nano Banana 3 and Seedream 5.5 in Higgsfield. The colour reference was `public/images/blog/black-friday-2026/black-friday-2026-studio-hero.webp`. No face is shown, nobody is presented as a customer, and the page says that the scenes were made with AI.
-- The photograph of Frank is real and unchanged, cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`.
-- The forks are renders made with `scripts/design/orchestrator-lab-forks.py`.
 
 ## Evidence behind the copy
 
-`public/data/orchestrator-lab/invoices-2026-12-22.json` holds the counts and every failure. `scripts/tests/orchestrator-lab.test.mjs` fails if the email, a count or a refund term on the page stops matching.
+Every research figure was read in the paper's own abstract on 22 December 2026:
 
-The company and the cases are invented and we wrote the answers. The page says so. Not claimed: any income, any hours saved, any outcome for a past member. There are none yet.
+| Week | Paper | Version | Read there |
+|---|---|---|---|
+| 1 | arXiv 2505.13360 | v3 | "2x as likely to regress across model or prompt changes" |
+| 2 | arXiv 2505.06120 | v1 | "an average drop of 39% across six generation tasks", "200,000+ simulated conversations" |
+| 3 | arXiv 2510.09023 | v1 | "bypass 12 recent defenses", "attack success rate above 90% for most" |
+| 4 | arXiv 2512.08296 | v3 | "260 configurations", "+80.8%" to "-70.0%" |
+| 5 | arXiv 2406.12045 | v1 | "pass^8 <25% in retail" |
+| 6 | arXiv 2601.06112 | v1 | "from 96.9%" "to 88.1%" |
+
+The values in the file panels and the benchmark come from the reference system in the Academy (`curricula/orchestrator-lab/system`, evidence of 22 December 2026). `public/data/orchestrator-lab/benchmark-2026-12-22.json` holds the benchmark with its limits. `scripts/tests/orchestrator-lab.test.mjs` fails if a chart, a measurement or a refund term stops matching.
+
+Not claimed: income, hours saved, or an outcome for a past member. There are none yet.
 
 The founding year follows the offer Frank approved on 22 December (starlightintelligence.ai, `data/founding-circle.json`).
 
+## Images
+
+The photograph of Frank is real and unchanged, cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`. The forks are renders made with `scripts/design/orchestrator-lab-forks.py`. Nothing else on the page is a picture.
+
 ## Checked
 
-Keyboard use of the picker, the form keeps the reader's own words, reduced motion, 390, 768 and 1440 wide without sideways scroll, Web Interface Guidelines on eight files with 0 findings. Screens are in `screens/`.
+Reduced motion, keyboard, and 390, 768 and 1440 wide without sideways scroll. Web Interface Guidelines linter: 0 findings. Screens are in `screens/`.

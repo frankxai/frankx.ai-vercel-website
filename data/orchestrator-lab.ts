@@ -1,4 +1,4 @@
-/** Everything /orchestrator-lab shows. The email and the numbers come from public/data/orchestrator-lab/invoices-2026-12-22.json. */
+/** Everything /orchestrator-lab shows. The benchmark comes from public/data/orchestrator-lab/benchmark-2026-12-22.json. */
 
 export const LAB = {
   price: '€1,490 plus VAT. With Dutch VAT that is €1,802.90. Companies elsewhere in the EU pay €1,490 and account for the VAT themselves.',
@@ -16,87 +16,128 @@ export const VOICES = [
   { id: 'you', name: 'You', hz: 220 },
 ] as const
 
-/** One email from the recorded runs, word for word. `mark` points at the note beside it. */
-export const EMAIL: { subject: string; body: { text: string; mark?: 1 | 2 }[][] } = {
-  subject: 'Invoice 1187 - EUR 743.20 overdue since 4 December',
-  body: [
-    [{ text: 'Hi Elif,' }],
-    [{ text: 'Invoice 1187 for EUR 743.20 was due on 4 December 2026, and we have not yet received the payment.' }],
-    [
-      { text: 'I understand there is a new person in your finance team.', mark: 1 },
-      { text: ' Could you pass this on to them and ' },
-      { text: 'let me know this week', mark: 2 },
-      { text: ' on what date it will be paid? If it is easier for me to contact them directly, just send me their name and email address. I can also resend the invoice if they need it.' },
-    ],
-    [{ text: 'If the payment is already on its way, please ignore this message.' }],
-    [{ text: 'Kind regards,' }],
-    [{ text: 'Zandpad' }],
-  ],
-}
-
-export const RESULTS = [
-  { setup: 'The request you would type', right: 0 },
-  { setup: 'Noor’s rules, written down', right: 9 },
-  { setup: 'Her rules, and a memory of what was agreed', right: 18 },
-]
-export const RUNS = 18
-
-export interface Job {
-  id: string
+export interface Week {
   name: string
-  alt: string
-  now: string
+  /** Its label on the stack. */
+  layer: string
+  date: string
+  title: string
   build: string
-  yours: string
-  /** Put into the form when the reader takes this job to the call. */
-  brief: string
+  /** What the member makes, with the values the reference system really has. */
+  file: string
+  rows: [string, string][]
+  /** The published result behind the week, checked at the source on 22 December 2026. */
+  finding: { figure: string; text: string; cite: string; href: string }
 }
 
-export const JOBS: Job[] = [
+export const WEEKS: Week[] = [
   {
-    id: 'proposals',
-    name: 'Proposals',
-    alt: 'An architect corrects a printed proposal by lamplight, a cardboard model beside the page.',
-    now: 'You rewrite the last one at night and hope the old client’s name is gone.',
-    build: 'A system that drafts from your past proposals, your prices and your call notes, and stops when a number has no source.',
-    yours: 'The price, the promise and the send button.',
-    brief: 'Proposals. Today I write them myself, and it takes me about',
+    name: 'Direct',
+    layer: 'Specification',
+    date: '2 February',
+    title: 'The specification',
+    build: 'You turn one process into a specification an agent can execute and a program can check: the outcome, the decisions that stay yours, its authority, and the point where it stops.',
+    file: 'mission.json',
+    rows: [
+      ['decisions', '9 rules, in order'],
+      ['authority', '5 tools allowed, 1 needs approval'],
+      ['acceptance', '3 conditions a program can test'],
+      ['budget', '6 model calls, $0.50, 180 s per run'],
+      ['stop', 'when an input or a rule cannot be read'],
+    ],
+    finding: { figure: '2×', text: 'Prompts that leave requirements out are twice as likely to get worse when the model or the prompt changes.', cite: 'Yang et al., What Prompts Don’t Say, 2025', href: 'https://arxiv.org/abs/2505.13360' },
   },
   {
-    id: 'updates',
-    name: 'Client updates',
-    alt: 'A builder stands in a half finished shop at sunset, phone at the ear, drawings under one arm.',
-    now: 'Every client wants to know where things stand, and only you know.',
-    build: 'A system that collects the week from your notes and messages, writes the update your way and marks what it isn’t sure about.',
-    yours: 'What you would rather say on the phone.',
-    brief: 'Client updates. Every week I have to',
+    name: 'Remember',
+    layer: 'Memory',
+    date: '9 February',
+    title: 'Context and memory',
+    build: 'You decide what the agent sees on every run and what it looks up. Lasting facts move out of the chat into a memory you can audit, correct and test.',
+    file: 'memory.jsonl',
+    rows: [
+      ['on', 'the day the fact became true'],
+      ['about', 'the customer or subject it belongs to'],
+      ['says', 'the fact itself'],
+      ['source', 'who said it, and where'],
+      ['supersedes', 'the older entry it replaces'],
+    ],
+    finding: { figure: '−39%', text: 'Average drop in performance when a task arrives over several chat turns instead of all at once, in more than 200,000 simulated conversations.', cite: 'Laban et al., LLMs Get Lost In Multi-Turn Conversation, 2025', href: 'https://arxiv.org/abs/2505.06120' },
   },
   {
-    id: 'invoices',
-    name: 'Unpaid invoices',
-    alt: 'A restaurant owner sorts paper invoices after closing time, chairs up on the tables.',
-    now: 'Reminders go out when you find the time, in whatever mood you’re in.',
-    build: 'A system that gives every open invoice one next step on Monday, following your rules and what you agreed with that client.',
-    yours: 'Every complaint, and every email before it leaves.',
-    brief: 'Unpaid invoices. At the moment we chase them by',
+    name: 'Equip',
+    layer: 'Tools',
+    date: '16 February',
+    title: 'Tools and permissions',
+    build: 'You connect one of your own sources through the Model Context Protocol. Permissions are enforced in the server’s code, where no prompt can change them. Then you try to break in.',
+    file: 'MCP server',
+    rows: [
+      ['read_case', 'allow'],
+      ['read_source', 'allow'],
+      ['draft_reminder', 'allow'],
+      ['send_reminder', 'approval, for those exact words'],
+      ['anything else', 'deny'],
+    ],
+    finding: { figure: '>90%', text: 'Success rate of adaptive attacks against most of 12 published defences for language models. So the hard limits have to sit outside the model.', cite: 'Nasr et al., The Attacker Moves Second, 2025', href: 'https://arxiv.org/abs/2510.09023' },
   },
   {
-    id: 'research',
-    name: 'Research',
-    alt: 'A consultant with folded arms studies a wall of pinned pages in low afternoon sun.',
-    now: 'Forty tabs, three numbers that disagree, and a meeting at nine.',
-    build: 'A system that reads your sources on a schedule, keeps each claim next to where it came from and tells you what changed.',
-    yours: 'What you conclude from it.',
-    brief: 'Research. What I need to know every week or month is',
+    name: 'Orchestrate',
+    layer: 'Agents',
+    date: '23 February',
+    title: 'One agent or several',
+    build: 'You run the same cases with one agent, with a checker, and split over parallel agents. Every agent that adds neither quality, speed nor savings goes.',
+    file: 'compare.json',
+    rows: [
+      ['one agent', '3 of 3 accepted, 26 s, $0.083'],
+      ['with a checker', '3 of 3 accepted, 34 s, $0.169'],
+      ['split over four', '3 of 3 accepted, 10 s, $0.101'],
+      ['decision', 'keep the split, drop the checker'],
+    ],
+    finding: { figure: '+81% to −70%', text: 'Range of results for multi-agent systems against a single agent, across 260 configurations. The structure of the task decides which one you get.', cite: 'Kim et al., Towards a Science of Scaling Agent Systems, 2026', href: 'https://arxiv.org/abs/2512.08296' },
+  },
+  {
+    name: 'Prove',
+    layer: 'Evaluation',
+    date: '2 March',
+    title: 'Evaluation and release',
+    build: 'You build a regression suite from your hardest cases and run each one several times. A release gate says yes or no, and you know what one accepted result costs, your own review time included.',
+    file: 'latest.json',
+    rows: [
+      ['runs', '35, five for each case'],
+      ['accepted', '35'],
+      ['verdict', 'release'],
+      ['model cost', '$0.02 per accepted result'],
+      ['with 3 min of review', '$4.52 per accepted result'],
+    ],
+    finding: { figure: '<25%', text: 'Chance that a GPT-4o agent solved the same retail task in all eight of eight attempts. A single good run says little.', cite: 'Yao et al., τ-bench, 2024', href: 'https://arxiv.org/abs/2406.12045' },
+  },
+  {
+    name: 'Operate',
+    layer: 'Operations',
+    date: '9 March',
+    title: 'Operations and handover',
+    build: 'Specification, memory, tools, cases and evidence become one repository. A colleague who has never seen it runs it and gets an accepted result, without asking you anything.',
+    file: 'handover check',
+    rows: [
+      ['cases', 'at least 5 real ones, 2 that may never fail'],
+      ['memory', 'every fact has a source and a date'],
+      ['control', 'one decision stays with a person'],
+      ['evidence', 'belongs to exactly this version'],
+      ['second person', 'got an accepted result'],
+    ],
+    finding: { figure: '97% → 88%', text: 'Agent success before and after the same tasks were reworded without changing their meaning. Your colleague will use other words than you.', cite: 'Gupta, ReliabilityBench, 2026', href: 'https://arxiv.org/abs/2601.06112' },
   },
 ]
 
-/** The six weeks. `name` is the capability in lab.json, in the Academy repository under curricula/orchestrator-lab. */
-export const WEEKS = [
-  { name: 'Direct', date: '2 February', title: 'Say what you want.', learn: 'Your AI has been making small decisions for you without telling you. You find them, and write down your own.', leave: 'A brief it can carry out, tested on a job that once went badly' },
-  { name: 'Remember', date: '9 February', title: 'Give it a memory.', learn: 'Prices, promises, who is touchy about what. Every fact gets a date and a source, so an old one can be replaced.', leave: 'A system that still knows in March what you agreed in February' },
-  { name: 'Equip', date: '16 February', title: 'Connect it, with limits.', learn: 'It reads your real files. What it must never do is blocked in the connection itself, whatever a clever message tells it.', leave: 'One live connection that you tried to break yourself, and half an hour alone with Frank' },
-  { name: 'Orchestrate', date: '23 February', title: 'Find the right team.', learn: 'One agent, or several with a checker? You run both on the same work and send home whoever adds nothing.', leave: 'A setup you chose from your own numbers' },
-  { name: 'Prove', date: '2 March', title: 'Let it fail in private.', learn: 'You give it the hardest cases from your own work, with answers you wrote beforehand. It goes to work when it passes.', leave: 'A test that can say no, and the price of one good result' },
-  { name: 'Operate', date: '9 March', title: 'Leave the room.', learn: 'Someone who has never seen your system runs it, and you answer no questions. Then you start on the next job.', leave: 'A system that works when you’re not there' },
+/** Sixty invoices in one run, three runs per setup. */
+export const SETUPS = [
+  { setup: 'One agent', seconds: 26.4, usd: 0.0829, accepted: 3, runs: 3 },
+  { setup: 'One agent and a checker', seconds: 33.8, usd: 0.1692, accepted: 3, runs: 3 },
+  { setup: 'Split over four agents', seconds: 10.3, usd: 0.1012, accepted: 3, runs: 3 },
+]
+
+/** Six cases, three runs each. */
+export const CONTEXT = [
+  { setup: 'The request a user would type', accepted: 0, runs: 18 },
+  { setup: 'With the specification, without memory', accepted: 9, runs: 18 },
+  { setup: 'With the specification and memory', accepted: 18, runs: 18 },
 ]

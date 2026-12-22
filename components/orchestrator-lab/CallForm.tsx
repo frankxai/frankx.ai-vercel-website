@@ -1,12 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
-
-/** Sent by the job picker, with the first words of the reader's brief. */
-export const JOB_EVENT = 'orchestrator-lab:job'
 
 const FIELD =
   'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#f0c274] focus-visible:ring-1 focus-visible:ring-[#f0c274]'
@@ -19,20 +16,6 @@ export function CallForm(): ReactElement {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [ackSent, setAckSent] = useState(false)
   const [error, setError] = useState('')
-  const job = useRef<HTMLTextAreaElement>(null)
-  /** What the picker last put in the field, so that it never overwrites the reader's own words. */
-  const offered = useRef('')
-
-  useEffect(() => {
-    const take = (e: Event) => {
-      const field = job.current
-      if (!field || (field.value.trim() && field.value !== offered.current)) return
-      offered.current = `${(e as CustomEvent<string>).detail} `
-      field.value = offered.current
-    }
-    window.addEventListener(JOB_EVENT, take)
-    return () => window.removeEventListener(JOB_EVENT, take)
-  }, [])
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -101,8 +84,8 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        Which job would you hand over first?
-        <textarea ref={job} name="job" required rows={4} maxLength={3000} placeholder="Two or three lines are enough. What is it, how often does it come back, and what goes wrong today?" className={FIELD} />
+        Which process do you want to build for?
+        <textarea name="job" required rows={4} maxLength={3000} placeholder="For example: every month we prepare 40 client reports from three systems. What is the process, how often does it run, and what should improve?" className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
         <label>
