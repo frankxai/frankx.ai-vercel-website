@@ -247,7 +247,7 @@
     "fuse.js": "^7.5.0",
     "glob": "^15.0.0",
     "gray-matter": "^4.0.3",
-    "hast-util-from-html": "^2.0.3",
+    "hast-util-from-html": "^2.1.0",
     "hast-util-sanitize": "^5.0.2",
     "hast-util-to-html": "^9.0.5",
     "hast-util-to-string": "^3.0.1",
