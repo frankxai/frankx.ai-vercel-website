@@ -34,6 +34,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
   const level = useRef<number[]>(VOICES.map(() => 0))
   const target = useRef<number[]>([...REST])
   const frame = useRef(0)
+  const last = useRef(0)
   const run = useRef<{ from: number; sounded: Set<number> } | null>(null)
   const step = useRef<(now: number) => void>(() => {})
   const soundOn = useRef(true)
@@ -51,6 +52,11 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
   useEffect(() => {
     step.current = (now) => {
       frame.current = 0
+      // Fades follow the clock, so they last as long on a slow phone as on a 120 Hz screen.
+      const dt = Math.min(200, last.current ? now - last.current : 16)
+      last.current = now
+      const rise = 1 - Math.exp(-dt / 65)
+      const fall = 1 - Math.exp(-dt / 270)
       const r = run.current
       if (r) {
         const t = ((now - r.from) / 1000) * SPEED
@@ -74,7 +80,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
       let moving = Boolean(run.current)
       level.current = level.current.map((v, i) => {
         const goal = target.current[i]
-        const next = still || Math.abs(goal - v) < 0.004 ? goal : v + (goal - v) * (goal > v ? 0.22 : 0.06)
+        const next = still || Math.abs(goal - v) < 0.004 ? goal : v + (goal - v) * (goal > v ? rise : fall)
         if (next !== goal) moving = true
         const light = lights.current[i]
         const bar = bars.current[i]
@@ -83,6 +89,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
         return next
       })
       if (moving) wake()
+      else last.current = 0
     }
   }, [wake])
 
@@ -197,6 +204,8 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
                 <img src={`/images/orchestrator-lab/tall-${i}.webp`} alt="" width={1080} height={1188} decoding="async" className="h-full w-full" />
               </picture>
             ))}
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[12%] bg-gradient-to-l from-void to-transparent sm:max-lg:block min-[1760px]:block min-[1760px]:w-[5%]" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[12%] bg-gradient-to-r from-void to-transparent sm:max-lg:block min-[1760px]:block min-[1760px]:w-[5%]" />
           {VOICES.map((v, i) => (
             <button
               key={v.id}
@@ -206,7 +215,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
               onBlur={rest}
               aria-label={v.name === 'Write' ? `Sound the fork for writer ${i}` : `Sound the fork for ${v.name.toLowerCase()}`}
               style={{ '--tx': `${TALL[i][0]}%`, '--th': `${TALL[i][1] - 24}%`, '--wx': `${WIDE[i][0]}%`, '--wh': `${WIDE[i][1] - 9}%` } as CSSProperties}
-              className="absolute bottom-[24%] left-[var(--tx)] flex h-[var(--th)] w-[10.4%] -translate-x-1/2 cursor-pointer items-end justify-center rounded-lg pb-[3%] outline-none focus-visible:ring-2 focus-visible:ring-[#f0c274] lg:bottom-[9%] lg:left-[var(--wx)] lg:h-[var(--wh)] lg:w-[6.4%] lg:pb-[1.7%]"
+              className="absolute bottom-[24%] left-[var(--tx)] touch-manipulation flex h-[var(--th)] w-[10.4%] -translate-x-1/2 cursor-pointer items-end justify-center rounded-lg pb-[3%] outline-none focus-visible:ring-2 focus-visible:ring-[#f0c274] lg:bottom-[9%] lg:left-[var(--wx)] lg:h-[var(--wh)] lg:w-[6.4%] lg:pb-[1.7%]"
             >
               <span className={`text-[11px] font-medium sm:text-[13px] ${i === YOU ? 'text-[#f0c274]' : 'text-white/60'}`}>{v.name}</span>
             </button>
@@ -214,7 +223,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto -mt-16 max-w-[1760px] px-6 pb-14 sm:px-10 lg:mt-[-7.4%] lg:px-14 lg:pb-16 xl:px-20">
+      <div className="relative z-10 mx-auto -mt-16 max-w-[1760px] px-6 pb-14 sm:px-10 lg:mt-0 xl:mt-[-6.6%] lg:px-14 lg:pb-16 xl:px-20">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <button
             type="button"
@@ -234,7 +243,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
             {sound ? 'Sound on' : 'Sound off'}
           </button>
           <p aria-live="polite" className="min-h-[3.25rem] w-full text-[17px] leading-relaxed text-white/85 lg:mt-[clamp(0.5rem,1.6vw,2rem)] lg:min-h-0">
-            {phase < 0 ? 'Six agents write a client letter in 33 seconds. Recorded 22 December 2026.' : PHASES[phase].text}
+            {phase < 0 ? 'Six agents write a client letter. Recorded on 22 December 2026, played 2.6 times faster.' : PHASES[phase].text}
             {phase === PHASES.length - 1 && (
               <a href="#letter" className="ml-2 inline-block text-[#f0c274] underline decoration-[#f0c274]/40 underline-offset-4 outline-none hover:decoration-[#f0c274] focus-visible:ring-2 focus-visible:ring-[#f0c274]">
                 Find it
@@ -264,7 +273,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
                 />
               </div>
             ))}
-            <div ref={playhead} className={`absolute inset-0 border-l border-[#f0c274] ${playing ? '' : 'invisible'}`} aria-hidden />
+            <div ref={playhead} className={`absolute inset-0 border-l border-[#f0c274] ${playing ? 'motion-reduce:hidden' : 'invisible'}`} aria-hidden />
           </div>
         </div>
       </div>

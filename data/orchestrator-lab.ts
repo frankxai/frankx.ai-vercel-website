@@ -123,7 +123,7 @@ export const TESTS = [
       { setup: 'One agent, clear brief', clean: 4, seconds: 15, cost: '$0.02' },
       { setup: 'Six agents', clean: 4, seconds: 55, cost: '$0.11' },
     ],
-    verdict: 'The brief did the work. Five extra agents added 40 seconds and about four and a half times the cost.',
+    verdict: 'The clear brief missed once: it named the private dispute in a note under the letter. The six agents missed once too, with the bakers. They took 40 seconds longer and cost about four and a half times as much.',
   },
   {
     job: '200 expense claims against nine rules',
@@ -139,7 +139,7 @@ export const TESTS = [
 export const WEEKS = [
   { name: 'Delegate', learn: 'Write a brief that needs no follow-up questions. Say what finished looks like, and what to leave alone.', leave: 'A one-page brief for your own job' },
   { name: 'Give context', learn: 'Hand over the files a new colleague would ask for: the price list, the last good example, the client who hates exclamation marks.', leave: 'A short context folder' },
-  { name: 'Make it repeat', learn: 'Save what worked as a skill, then try it on five real cases, two of which went badly last time.', leave: 'A skill, and five results' },
+  { name: 'Make it repeat', learn: 'Save what worked as a skill: a folder of instructions the agent opens when the job comes back. Try it on five real cases, including two that went badly.', leave: 'A skill, and five results' },
   { name: 'Check it', learn: 'Build a check that starts from the source. This is the week you learn to catch the bakers.', leave: 'Checks a stranger could mark yes or no' },
   { name: 'Let it run', learn: 'Decide what it may do alone. Block what cannot be undone, set a spending limit, and let it work for a week.', leave: 'A week of real runs, with time and cost' },
   { name: 'Lead with it', learn: 'Keep the one decision that is yours. Drop every agent that did not earn its place.', leave: 'A handover note, so it no longer needs you' },

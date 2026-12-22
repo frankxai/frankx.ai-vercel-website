@@ -24,6 +24,12 @@ Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Cons
 - **No text animation**, no scroll pinning, no countdown, no crossed-out price.
 - **The music dock** uses the existing corner chip on this route, as on `/blueprints`. The wide bar covered the timeline.
 
+- **Phones get a call bar** between the first screen and the form, because the form sits far down the page.
+
+## Independent review, 22 December
+
+A separate reviewer on another model read and used the production build and asked for changes. Fixed: the page did not say it replays the one six-agent run in five that failed; the heading above the measurements claimed too much; the answer appeared off screen; payment terms and entry requirements were missing; phones had a long way to the form; the replay speed was not stated. Not changed: keyboard users pass the seven forks before the play button. The first frame on slow 4G arrives at 3.1 s, held by the site-wide stylesheet, as on `/cohorts`.
+
 ## Evidence behind the copy
 
 `public/data/orchestrator-lab/test-2026-12-22.json` holds every prompt, output, time, cost and grade. `scripts/tests/orchestrator-lab.test.mjs` fails if a number, quote or timing on the page stops matching it.

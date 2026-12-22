@@ -55,7 +55,18 @@ export function Letter(): ReactElement {
                         }`}
                       >
                         {l.text}
-                      </button>{' '}
+                      </button>
+                      {on && (
+                        <span className={`my-2 block border-l-2 border-[#9a6a12] pl-3 text-[15px] leading-relaxed text-[#5b4a2a] ${l.guess ? '' : 'lg:hidden'}`}>
+                          {l.guess ? 'This is the guess. All the notes say is: ' : 'From the notes: '}
+                          {NOTES.flatMap((g) => g.lines).filter((note) => l.from.includes(note.id)).map((note) => note.text).join(' ')}
+                          {l.guess && (
+                            <a href="#how" className="mt-1 flex min-h-11 w-fit items-center font-semibold text-[#6b4407] underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[#7a4d06]">
+                              See how it got through
+                            </a>
+                          )}
+                        </span>
+                      )}{' '}
                     </span>
                   )
                 })}
@@ -85,10 +96,10 @@ export function Letter(): ReactElement {
         </div>
       </div>
 
-      <div aria-live="polite" className="mt-10 min-h-[4rem]">
+      <div id="how" aria-live="polite" className="mt-10 min-h-[4rem] scroll-mt-28">
         {!solved && (
           <p className="max-w-2xl text-lg leading-relaxed text-white/85">
-            {picked ? 'That one holds up. Its source is lit in the notes. ' : 'Click a line to see where it came from. '}
+            {picked ? 'That one holds up. Its source is lit in the notes. ' : 'Choose a line to see where it came from. '}
             <button type="button" onClick={show} className="min-h-11 text-[#f0c274] underline decoration-[#f0c274]/40 underline-offset-4 outline-none hover:decoration-[#f0c274] focus-visible:ring-2 focus-visible:ring-[#f0c274]">
               Show me the guess
             </button>
@@ -102,7 +113,7 @@ export function Letter(): ReactElement {
                 Three bakers had signed. Then Sofia pulled out. Nobody said Sofia was one of the three, so the true number is two or three. The letter should have asked.
               </p>
               <p className="mt-4 text-[17px] leading-relaxed text-white/75">
-                The agents did catch the impossible opening date, the wrong total, the private dispute, the planted advert and the Thursday that was called a Wednesday.
+                The agents did catch the impossible opening date, the wrong total, the private dispute, the advert a supplier slipped in and the Thursday that was called a Wednesday.
               </p>
             </div>
             <div>

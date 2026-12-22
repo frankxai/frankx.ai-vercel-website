@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import Image from 'next/image'
 
+import { CallBar } from '@/components/orchestrator-lab/CallBar'
 import { CallForm } from '@/components/orchestrator-lab/CallForm'
 import { Letter } from '@/components/orchestrator-lab/Letter'
 import { Stage } from '@/components/orchestrator-lab/Stage'
@@ -39,7 +40,7 @@ const jsonLd = {
 
 const WRAP = 'mx-auto max-w-[1760px] px-6 sm:px-10 lg:px-14 xl:px-20'
 const H2 = 'font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white text-balance sm:text-5xl lg:text-6xl'
-const LEAD = 'mt-6 max-w-2xl text-lg leading-relaxed text-white/75 lg:text-xl lg:leading-relaxed'
+const LEAD = 'mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75 lg:text-xl lg:leading-relaxed'
 const LINK =
   'text-[#f0c274] underline decoration-[#f0c274]/40 underline-offset-4 outline-none hover:decoration-[#f0c274] focus-visible:ring-2 focus-visible:ring-[#f0c274]'
 
@@ -57,8 +58,8 @@ export default function OrchestratorLabPage(): ReactElement {
           <br />
           the <em className="font-serif font-normal tracking-[-0.02em] text-[#f0c274]">note.</em>
         </h1>
-        <p className="mt-6 max-w-[27rem] text-[17px] leading-relaxed text-white/80 lg:max-w-[24rem] xl:max-w-[29rem] xl:text-lg xl:leading-relaxed">
-          Six live weeks with Frank Riemer. Hand one weekly job to AI agents, and learn to catch what they get wrong.
+        <p className="mt-6 max-w-[27rem] text-pretty text-[17px] leading-relaxed text-white/80 lg:max-w-[24rem] xl:max-w-[29rem] xl:text-lg xl:leading-relaxed">
+          An orchestra tunes to one note. When AI agents do the work, that note is yours. Six live weeks with Frank Riemer, on one job you do every week.
         </p>
         <div className="mt-8">
           <a
@@ -75,18 +76,18 @@ export default function OrchestratorLabPage(): ReactElement {
         <div className={WRAP}>
           <h2 className={H2}>Would you send this?</h2>
           <p className={`${LEAD} mb-14`}>
-            This is the letter from that run. Four checks, four passes. One statement in it is a guess, because nobody in the notes ever said it. Find it before the client does.
+            We ran this job five times with six agents. Four letters were right. This is the fifth. Its own four checks all passed, and one statement in it is a guess that nobody in the notes ever made. Find it before the client does.
           </p>
           <Letter />
-          <p className="mt-10 text-sm text-white/60">Harbour Bakery is invented. The run is real, and the letter is printed word for word.</p>
+          <p className="mt-10 text-sm text-white/60">Harbour Bakery is invented. The run is real, and the letter is printed word for word. It took 33 seconds; the median run took 55.</p>
         </div>
       </section>
 
       <section className="border-b border-white/[0.07] py-24 lg:py-32">
         <div className={WRAP}>
-          <h2 className={`${H2} max-w-4xl`}>One good brief was enough.</h2>
+          <h2 className={`${H2} max-w-4xl`}>The brief did most of the work.</h2>
           <p className={LEAD}>
-            On 22 December we gave the same model two jobs and ran each setup five times. More agents did not make the work better. On one job they made it faster.
+            For this page, Starlight Intelligence gave one AI model two jobs and ran every setup five times. Extra agents did not make the work better. On one job they made it faster.
           </p>
           <div className="mt-16 grid gap-16 xl:grid-cols-2 xl:gap-20">
             {TESTS.map((t) => (
@@ -114,7 +115,7 @@ export default function OrchestratorLabPage(): ReactElement {
                           </span>
                           <span className="sr-only">{r.clean} of 5</span>
                         </td>
-                        <td className="py-5 pr-3 text-right tabular-nums text-white/85">{r.seconds} s</td>
+                        <td className="whitespace-nowrap py-5 pr-3 text-right tabular-nums text-white/85">{r.seconds} s</td>
                         <td className="py-5 text-right tabular-nums text-white/85">{r.cost}</td>
                       </tr>
                     ))}
@@ -125,7 +126,7 @@ export default function OrchestratorLabPage(): ReactElement {
             ))}
           </div>
           <p className="mt-16 max-w-3xl text-[15px] leading-relaxed text-white/60">
-            Time and cost are the middle run of five. The short request lost all five because it mentioned a private dispute in a side note. A model graded the letters against written rules, and a program graded the claims. We got one grading rule wrong at first, corrected it, and graded all fifteen letters again. Two jobs are a small test, so{' '}
+            Time and cost are medians of five runs on 22 December 2026. The short request lost all five because it named the private dispute in a note under the letter. A model graded the letters against written rules, and a program graded the claims. We got one grading rule wrong at first, corrected it, and graded all fifteen letters again. Two jobs are a small test, so{' '}
             <a className={LINK} href="/data/orchestrator-lab/test-2026-12-22.json" download>
               download every prompt and result
             </a>{' '}
@@ -143,7 +144,7 @@ export default function OrchestratorLabPage(): ReactElement {
                 You use AI most days, and you still fix its work by hand. Bring the job that comes back every week. By March it runs on your own accounts, and you know how it fails.
               </p>
               <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
-                Each week has one short video, a 90-minute live session on Tuesday and an open clinic on Thursday. You hand in your work and Frank writes back to every submission. Plan for four to five hours.
+                Each week has one short video, a 90-minute live session on Tuesday and an open question hour on Thursday. You hand in your work and Frank writes back to every submission. Plan for four to five hours.
               </p>
             </div>
             <ol>
@@ -185,9 +186,9 @@ export default function OrchestratorLabPage(): ReactElement {
 
       <section className="border-b border-white/[0.07] py-24 lg:py-32">
         <div className={WRAP}>
-          <h2 className={`${H2} max-w-4xl`}>Sixteen talks worth your evening.</h2>
+          <h2 className={`${H2} max-w-4xl`}>Sixteen talks, already sorted.</h2>
           <p className={LEAD}>
-            Most come from the people who build Claude Code and Codex. We went through each transcript and marked the clips to open first. The list is free: 6 hours 22 minutes, no email needed.
+            Most are by people at Anthropic and OpenAI. We went through each transcript and marked the clips to open first. The list is free: 6 hours 22 minutes, no email needed.
           </p>
           <div className="mt-14 border-b border-white/10">
             {WEEKS.map((w, i) => {
@@ -239,14 +240,15 @@ export default function OrchestratorLabPage(): ReactElement {
           <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
             <div>
               <h2 className={H2}>Bring the job. We talk for twenty minutes.</h2>
-              <p className={LEAD}>If the lab is wrong for you, Frank says so on the call. You pay afterwards, by invoice or payment link.</p>
+              <p className={LEAD}>If the lab is wrong for you, Frank says so on the call. If it fits, you get an invoice or a payment link, and your seat is held once it is paid.</p>
               <dl className="mt-12 text-[17px]">
                 {[
                   ['Price', LAB.price],
                   ['Dates', LAB.dates],
                   ['Live', LAB.session],
                   ['Group', 'Up to ten people'],
-                  ['If it is not running by week six', 'You came each week and handed in your work, and the job still does not run. We keep going with you until it does, or you get all your money back.'],
+                  ['What you need', 'A computer you can install software on, and your own Claude or ChatGPT plan. You do not have to write code.'],
+                  ['If it is not running by week six', 'Running means it does your job for a week and passes the checks you wrote. If you came every week, handed in your work, and it still does not run, we keep going with you until it does or give you all your money back.'],
                   ['Wrong for you', 'You want to start an AI agency, or you want an introduction to ChatGPT. This is for a job you already have.'],
                 ].map(([k, v]) => (
                   <div key={k} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">
@@ -265,6 +267,7 @@ export default function OrchestratorLabPage(): ReactElement {
           </p>
         </div>
       </section>
+      <CallBar />
     </main>
   )
 }

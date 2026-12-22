@@ -23,7 +23,7 @@ export const TALKS: Talk[] = [
     tool: "Claude Code",
     level: "Anyone",
     idea: "Give the agent a goal and a way to prove its work. Then judge the result, and stop watching each step.",
-    note: "They stopped supervising closely, yet one of them still tries the finished work himself.",
+    note: "They stopped supervising closely, yet one of them still tries out the finished work in person.",
     clips: [
       [
         "3:24",
@@ -73,7 +73,7 @@ export const TALKS: Talk[] = [
     tool: "Claude Code",
     level: "Some setup",
     idea: "Delete “think step by step” and “double-check your work”. Newer models do both unasked, and the extra text costs money.",
-    note: "The first five minutes suit everyone. His evidence is his own test of about 50 tickets.",
+    note: "The first five minutes suit everyone. The evidence is one internal test of about 50 tickets.",
     clips: [
       [
         "1:29",
@@ -98,7 +98,7 @@ export const TALKS: Talk[] = [
     tool: "Codex",
     level: "Some setup",
     idea: "Keep one long conversation per project, have it save notes to files, and schedule it to wake up and check on things.",
-    note: "He speaks from experience with unlimited usage. Your bill will look different.",
+    note: "The speaker has unlimited usage. Your bill will look different.",
     clips: [
       [
         "16:17",
@@ -173,7 +173,7 @@ export const TALKS: Talk[] = [
     tool: "Claude Code",
     level: "Engineer",
     idea: "Main instructions hold only what is needed every time. Occasional procedures move into skills. Test after each move.",
-    note: "He recommends fewer subagents than most people use.",
+    note: "The advice is to use fewer subagents than most people use.",
     clips: [
       [
         "8:36",
@@ -248,7 +248,7 @@ export const TALKS: Talk[] = [
     tool: "Claude Code",
     level: "Some setup",
     idea: "Before you leave an agent alone, block what you cannot undo and set pass-or-fail checks for the rest.",
-    note: "In the study she cites, automatic checks blocked 89% of clearly dangerous commands. Roughly one in ten still got through.",
+    note: "In the study the talk cites, automatic checks blocked 89% of clearly dangerous commands. Roughly one in ten still got through.",
     clips: [
       [
         "3:25",
@@ -298,7 +298,7 @@ export const TALKS: Talk[] = [
     tool: "Claude Code",
     level: "Some setup",
     idea: "For an agent to start work by itself, decide what triggers it, what it can see, and how you check what comes back.",
-    note: "A product demo that never mentions cost. She does advise watching its decisions before letting it act alone.",
+    note: "A product demo that never mentions cost. It does advise watching the agent’s decisions before letting it act alone.",
     clips: [
       [
         "8:40",
@@ -348,7 +348,7 @@ export const TALKS: Talk[] = [
     tool: "Any tool",
     level: "Anyone",
     idea: "When making things is cheap, your value is owning the result and saying precisely what good looks like.",
-    note: "An opinion, with little measurement. Execution is free for him because his usage is unlimited.",
+    note: "An opinion, with little measurement. Execution is free when your usage is unlimited, as it is for the speaker.",
     clips: [
       [
         "6:00",
@@ -406,11 +406,11 @@ export const TALKS: Talk[] = [
       ],
       [
         "11:14",
-        "The faster result he refused to ship"
+        "The faster result that was not shipped"
       ],
       [
         "19:25",
-        "His daily prompts: continue, why, go faster"
+        "Three daily prompts: continue, why, go faster"
       ]
     ]
   }
