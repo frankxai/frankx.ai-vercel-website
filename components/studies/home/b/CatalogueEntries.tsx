@@ -26,7 +26,7 @@ function Entry({ href, title, kind, year, line, image, alt, aspect, className = 
         <div className={`relative w-full overflow-hidden bg-[#e4e4df] ${aspect}`}>
           <Image src={image} alt={alt} fill sizes={sizes} className={imageClassName} />
         </div>
-        <span className="flex items-baseline justify-between gap-4 border-t border-[#121211] pt-2">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-[#121211] pt-2">
           <span className="font-display text-2xl font-semibold tracking-tight underline-offset-4 group-hover:underline sm:text-3xl">
             {title}
           </span>
