@@ -81,4 +81,34 @@ function options(): Response {
   return new Response(null, { status: 204, headers: { allow: 'POST, OPTIONS', 'cache-control': 'no-store' } })
 }
 
-export { methodNotAllowed as DELETE, methodNotAllowed as GET, options as OPTIONS, handle as POST }
+/**
+ * GET is not a stream here: the server runs stateless, so the spec allows 405 and
+ * an MCP client that opens SSE must be told to stay on POST. A probe, a link
+ * preview or a human asking "what is this" sends no text/event-stream, so it gets
+ * a readable catalog instead of a refusal. Same status a client expects, more use
+ * for everything that is not a client yet.
+ */
+function getCatalog(request: Request): Response {
+  if ((request.headers.get('accept') || '').includes('text/event-stream')) return methodNotAllowed()
+  const url = new URL(request.url)
+  return Response.json(
+    {
+      endpoint: url.origin + url.pathname,
+      name: 'FrankX',
+      transport: 'streamable-http',
+      method: 'POST',
+      protocol: '2025-06-18',
+      stateless: true,
+      tools: 'POST tools/list for the current list; POST tools/call to invoke one.',
+      usage:
+        'POST JSON-RPC 2.0. Methods: initialize, tools/list, tools/call, ping. Send Accept: application/json, text/event-stream.',
+      manifest: url.origin + '/.well-known/starlight.json',
+    },
+    {
+      status: 200,
+      headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300', vary: 'Accept' },
+    },
+  )
+}
+
+export { methodNotAllowed as DELETE, getCatalog as GET, options as OPTIONS, handle as POST }

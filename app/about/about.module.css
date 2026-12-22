@@ -26,6 +26,7 @@
 }
 
 .page h1,
+.page .heroTitle,
 .page h2,
 .page h3 {
   font-family: var(--display);
@@ -107,7 +108,8 @@
   padding-block: clamp(2.4rem, 4.8vw, 4.5rem) clamp(2.5rem, 5vw, 4.4rem);
 }
 
-.heroCopy h1 {
+.heroCopy h1,
+.heroCopy .heroTitle {
   font-size: clamp(3.4rem, 6.1vw, 5.8rem);
   font-weight: 700;
   line-height: 1.03;
@@ -115,7 +117,8 @@
   margin: 0.65rem 0 0.9rem;
 }
 
-.heroCopy h1 span {
+.heroCopy h1 span,
+.heroCopy .heroTitle span {
   color: var(--accent);
 }
 
@@ -605,7 +608,8 @@
     gap: 1.25rem;
   }
 
-  .heroCopy h1 {
+  .heroCopy h1,
+  .heroCopy .heroTitle {
     font-size: clamp(3rem, 6.6vw, 4.3rem);
   }
 }
@@ -642,7 +646,8 @@
     padding-block: 1.9rem 2.5rem;
   }
 
-  .heroCopy h1 {
+  .heroCopy h1,
+  .heroCopy .heroTitle {
     font-size: clamp(2.65rem, 11.1vw, 4.75rem);
     margin-block: 0.4rem 0.75rem;
   }
