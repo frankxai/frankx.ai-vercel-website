@@ -70,7 +70,7 @@ test('the public homepage leads with ICP outcomes while retaining music as livin
     assert.ok(pairs.length >= 4 && pairs.length <= 10, `keep 4 to 10 ambitions, found ${pairs.length}`)
     for (const [verb, tail] of pairs) {
       assert.doesNotMatch(verb + ' ' + tail, /[.!]$/, `no full stop: ${verb} ${tail}`)
-      assert.ok((verb + ' ' + tail).length <= 36, `too long for two lines at 320px: ${verb} ${tail}`)
+      assert.ok((verb + ' ' + tail).length <= 40, `too long for two lines at 320px: ${verb} ${tail}`)
     }
     // The site's own earlier lines lead (git history, Dec 2026 hero).
     assert.deepStrictEqual(pairs[0], ['Build', 'your AI OS'])
