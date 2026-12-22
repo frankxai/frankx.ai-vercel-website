@@ -77,7 +77,7 @@ HOW TO CHECK
 - Order fixes by what costs the owner most enquiries: wrong or missing facts first, then the task, then access, then page addresses. Each fix names a page and what to change there. If a missing fact is the owner's to decide, such as a price, ask for the decision and do not invent a value.
 - Use the results below as facts. Do not contradict them or repeat them as a list.
 
-RESULTS FROM THE PROGRAM
+Results from the program
 ${checks.map(check => `- ${check.title} (${check.state}): ${check.detail}`).join('\n')}
 
 HONESTY
