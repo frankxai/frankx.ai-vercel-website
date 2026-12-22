@@ -13,18 +13,19 @@ export type TurnCounter = {
 const allowLocally = createLocalLimiter(HOURLY_PER_VISITOR, 60 * 60_000)
 
 /**
- * Every turn costs money, so production refuses when the shared counter is
- * missing or failing. Other environments count in memory.
+ * Every turn costs money, so every deployment refuses when the shared counter is
+ * missing or failing. That includes previews: they call the paid model as well.
+ * Only a developer's own machine counts in memory.
  */
-export async function admitTurn({ counter, production, visitor, now = new Date(), dailyTotal = DAILY_TOTAL }: {
+export async function admitTurn({ counter, deployed, visitor, now = new Date(), dailyTotal = DAILY_TOTAL }: {
   counter: TurnCounter | null
-  production: boolean
+  deployed: boolean
   visitor: string
   now?: Date
   dailyTotal?: number
 }): Promise<'ok' | 'slow-down' | 'closed'> {
   if (!counter) {
-    if (production) return 'closed'
+    if (deployed) return 'closed'
     return allowLocally(visitor) ? 'ok' : 'slow-down'
   }
   const day = now.toISOString().slice(0, 10)

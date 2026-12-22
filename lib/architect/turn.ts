@@ -2,6 +2,7 @@ import { parsePartialJson, streamText, tool, type LanguageModel, type ModelMessa
 
 import { architectInstructions } from './instructions.ts'
 import { blueprintText } from './blueprint-text.ts'
+import { readableDraft } from './draft.ts'
 import { DEFAULT_OFFER_ID, type ResolvedOffer } from './offers.ts'
 import { blueprintSchema, MAX_QUESTIONS, questionSchema, type Blueprint, type Entry, type Question } from './schema.ts'
 
@@ -97,7 +98,7 @@ async function* attempt({ model, entries, offerIds, resolve, providerOptions, ab
       lastSent = text.length
       const { value } = await parsePartialJson(text)
       if (value && typeof value === 'object' && !Array.isArray(value)) {
-        yield { type: 'draft', blueprint: withoutLinks(value) as Record<string, unknown> }
+        yield { type: 'draft', blueprint: withoutLinks(readableDraft(value)) }
       }
     } else if (part.type === 'tool-call' && !part.invalid) {
       if (part.toolName === 'ask_question') {

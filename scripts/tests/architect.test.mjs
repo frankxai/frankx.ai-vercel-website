@@ -6,6 +6,7 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 
 import { blueprintText } from '../../lib/architect/blueprint-text.ts'
+import { readableDraft } from '../../lib/architect/draft.ts'
 import { admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
 import { architectInstructions } from '../../lib/architect/instructions.ts'
 import { intakeText } from '../../lib/architect/intake.ts'
@@ -137,6 +138,21 @@ test('a blueprint streams as a draft, then arrives whole with links removed', as
   assert.doesNotMatch(JSON.stringify(final.blueprint), /https?:/)
 })
 
+test('a malformed answer never reaches the page as a draft', async () => {
+  const broken = { title: { a: 1 }, outcome: 'Fine.', parts: { name: 'not a list' }, steps: ['Keep', { no: 1 }], risk: 'text', assumptions: 'text', leave_out: ['x'] }
+  const events = await turn(modelAnswering({ tool: 'write_blueprint', input: broken }))
+  const drafts = events.filter(event => event.type === 'draft').map(event => event.blueprint)
+  assert.ok(drafts.length > 1)
+  for (const draft of drafts) {
+    for (const key of ['title', 'parts', 'risk', 'assumptions', 'leave_out']) assert.equal(key in draft, false, key)
+    assert.ok((draft.steps ?? []).every(step => typeof step === 'string'))
+  }
+  assert.equal(drafts.at(-1).outcome, 'Fine.')
+  assert.equal(events.at(-1).type, 'error')
+  assert.deepEqual(readableDraft({ parts: [{ name: 'A', who: 'robot', job: 3 }, 'x', null] }), { parts: [{ name: 'A' }] })
+  assert.deepEqual(readableDraft(null), {})
+})
+
 test('an offer that cannot open is replaced along with its reason', async () => {
   const resolve = id => (id === 'guide-founder-stack' ? resolveOffer(id, records, outbound, now) : null)
   const final = (await turn(modelAnswering({ tool: 'write_blueprint', input: blueprint }), undefined, resolve)).at(-1)
@@ -193,17 +209,19 @@ function memoryCounter() {
   }
 }
 
-test('production closes when the counter is missing or failing', async () => {
-  const base = { production: true, visitor: '1.2.3.4', now }
+test('every deployment closes when the counter is missing or failing', async () => {
+  const base = { deployed: true, visitor: '1.2.3.4', now }
   assert.equal(await admitTurn({ ...base, counter: null }), 'closed')
   const broken = { incr: async () => { throw new Error('down') }, expire: async () => 1 }
   assert.equal(await admitTurn({ ...base, counter: broken }), 'closed')
-  assert.equal(await admitTurn({ ...base, production: false, counter: null }), 'ok')
+  assert.equal(await admitTurn({ ...base, deployed: false, counter: null }), 'ok')
+  // Previews reach the paid model too, so the route may not make an exception for them.
+  assert.match(read('app/api/architect/route.ts'), /deployed: Boolean\(process\.env\.VERCEL\)/)
 })
 
 test('one visitor cannot spend the whole day, and the day has a ceiling', async () => {
   const counter = memoryCounter()
-  const ask = visitor => admitTurn({ counter, production: true, visitor, now, dailyTotal: HOURLY_PER_VISITOR + 1 })
+  const ask = visitor => admitTurn({ counter, deployed: true, visitor, now, dailyTotal: HOURLY_PER_VISITOR + 1 })
   for (let i = 0; i < HOURLY_PER_VISITOR; i++) assert.equal(await ask('a'), 'ok')
   assert.equal(await ask('a'), 'slow-down')
   assert.equal(await ask('b'), 'ok')
