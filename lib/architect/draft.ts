@@ -2,7 +2,7 @@ const WHO = ['person', 'software', 'agent']
 
 const text = (value: unknown) => (typeof value === 'string' ? value : undefined)
 const texts = (value: unknown) => (Array.isArray(value) ? value.filter(item => typeof item === 'string') : undefined)
-const record = (value: unknown) =>
+const record = (value: unknown): Record<string, unknown> | undefined =>
   (value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined)
 
 /**
@@ -14,7 +14,7 @@ export function readableDraft(value: unknown): Record<string, unknown> {
   const build = record(draft.first_build)
   const risk = record(draft.risk)
   const next = record(draft.next_step)
-  const parts = Array.isArray(draft.parts) ? draft.parts.flatMap(item => record(item) ?? []) : undefined
+  const parts = Array.isArray(draft.parts) ? draft.parts.map(record).filter(item => item !== undefined) : undefined
   return withoutEmpty({
     title: text(draft.title),
     outcome: text(draft.outcome),
