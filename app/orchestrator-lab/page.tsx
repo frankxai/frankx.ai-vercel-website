@@ -11,10 +11,10 @@ import { createMetadata, siteConfig } from '@/lib/seo'
 
 const PATH = '/orchestrator-lab'
 const DESCRIPTION =
-  'Six live weeks with Frank Riemer. Hand one weekly job to AI agents and learn to catch what they get wrong. Up to ten people, from 1 February 2027, €1,490 plus VAT.'
+  'Six live weeks with Frank Riemer. Design, direct, evaluate and run an intelligence system of your own. Up to ten people, from 1 February 2027, €1,490 plus VAT.'
 
 export const metadata = createMetadata({
-  title: 'The Orchestrator Lab: six live weeks on one job of yours',
+  title: 'The Orchestrator Lab: build an intelligence system of your own',
   description: DESCRIPTION,
   path: PATH,
   image: '/images/orchestrator-lab/og.jpg',
@@ -59,7 +59,7 @@ export default function OrchestratorLabPage(): ReactElement {
           the <em className="font-serif font-normal tracking-[-0.02em] text-[#f0c274]">note.</em>
         </h1>
         <p className="mt-6 max-w-[27rem] text-pretty text-[17px] leading-relaxed text-white/80 lg:max-w-[24rem] xl:max-w-[29rem] xl:text-lg xl:leading-relaxed">
-          An orchestra tunes to one note. When AI agents do the work, that note is yours. Six live weeks with Frank Riemer, on one job you do every week.
+          An orchestra tunes to one note. When AI agents do the work, that note is yours. In six live weeks with Frank Riemer you build an intelligence system of your own, and learn to direct it.
         </p>
         <div className="mt-8">
           <a
@@ -139,12 +139,12 @@ export default function OrchestratorLabPage(): ReactElement {
         <div className={WRAP}>
           <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className={H2}>Six weeks on one job of yours.</h2>
+              <h2 className={H2}>Six capabilities. One system that is yours.</h2>
               <p className={LEAD}>
-                You use AI most days, and you still fix its work by hand. Bring the job that comes back every week. By March it runs on your own accounts, and you know how it fails.
+                Bring a mission from your own company, one that matters and comes back. Every week adds a working part to your system and a test it has to pass. When the next model arrives, you will know how to test it and where it belongs.
               </p>
               <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
-                Each week has one short video, a 90-minute live session on Tuesday and an open question hour on Thursday. You hand in your work and Frank writes back to every submission. Plan for four to five hours.
+                You start from a reference system with code you can run, open and change. Tuesday is 90 minutes live, mostly spent building. Thursday is an open question hour. You hand in what you built, and Frank answers every submission. Plan for four to five hours a week.
               </p>
             </div>
             <ol>
@@ -239,8 +239,8 @@ export default function OrchestratorLabPage(): ReactElement {
         <div className={WRAP}>
           <div className="grid gap-x-24 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
             <div>
-              <h2 className={H2}>Bring the job. We talk for twenty minutes.</h2>
-              <p className={LEAD}>If the lab is wrong for you, Frank says so on the call. If it fits, you get an invoice or a payment link, and your seat is held once it is paid.</p>
+              <h2 className={H2}>Bring the mission. We talk for twenty minutes.</h2>
+              <p className={LEAD}>Tell Frank in a few lines, and you talk it through for twenty minutes. If the lab is wrong for you, he says so. If it fits, you get an invoice or a payment link, and your seat is held once it is paid.</p>
             </div>
             <div className="mt-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4">
               <CallForm />
@@ -254,10 +254,11 @@ export default function OrchestratorLabPage(): ReactElement {
                   ['Group', 'Up to ten people'],
                   ['Included', 'Six live sessions, with the teaching part recorded, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
                   ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
-                  ['What you need', 'A computer you can install software on, and your own Claude or ChatGPT plan. You do not have to write code.'],
+                  ['What you need', 'A computer you can install software on, and a paid plan that includes Claude Code or Codex. Your agents write the code. You learn to say what it must do and to see whether it does.'],
                   ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
-                  ['If it is not running by week six', 'Running means it does your job for a week and passes the checks you wrote. If you came every week, handed in your work, and it still does not run, we keep working on it with you until 26 March. If it still does not run then, you get all your money back.'],
-                  ['Wrong for you', 'You want to start an AI agency, or you want an introduction to ChatGPT. This is for a job you already have.'],
+                  ['What you keep', 'The repository with your mission, memory, tools, evaluations and handover, and the reference system it started from. It runs on your own accounts and stays yours.'],
+                  ['If it does not pass by week six', 'Passing means your system gets through the evaluation you wrote for your own mission. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
+                  ['Wrong for you', 'You are looking for an introduction to AI, or for someone to build the system for you. This is for people who use AI most days and will answer for what it does.'],
                 ].map(([k, v]) => (
                   <div key={String(k)} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">
                     <dt className="text-white/60">{k}</dt>

@@ -77,7 +77,7 @@ const COHORTS = [
     name: 'The Orchestrator Lab',
     price: '€1,490 plus VAT',
     note: 'Ten people · 1 February to 12 March 2027',
-    detail: 'Six live weeks with Frank on one job you do every week, until it runs through AI agents and you can catch what they get wrong.',
+    detail: 'Six live weeks with Frank. You design, direct, evaluate and run an intelligence system of your own, and keep the repository.',
     href: '/orchestrator-lab',
   },
   {

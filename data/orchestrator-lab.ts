@@ -136,11 +136,12 @@ export const TESTS = [
   },
 ]
 
+/** The six capabilities. The full contract is lab.json in the Academy repository, curricula/orchestrator-lab. */
 export const WEEKS = [
-  { name: 'Delegate', learn: 'Write a brief that needs no follow-up questions. Say what finished looks like, and what to leave alone.', leave: 'A one-page brief for your own job' },
-  { name: 'Give context', learn: 'Hand over the files a new colleague would ask for: the price list, the last good example, the client who hates exclamation marks.', leave: 'A short context folder' },
-  { name: 'Make it repeat', learn: 'Save what worked as a skill: a folder of instructions the agent opens when the job comes back. Try it on five real cases, including two that went badly.', leave: 'A skill, and five results' },
-  { name: 'Check it', learn: 'Build a check that starts from the source. This is the week you learn to catch the bakers.', leave: 'Checks a stranger could mark yes or no' },
-  { name: 'Let it run', learn: 'Decide what it may do alone. Block what cannot be undone, set a spending limit, and let it work for a week.', leave: 'A week of real runs, with time and cost' },
-  { name: 'Lead with it', learn: 'Keep the one decision that is yours. Drop every agent that did not earn its place.', leave: 'A handover note, so it no longer needs you' },
+  { name: 'Direct', learn: 'Mission architecture and delegation. Find the decisions your agent has been making for you, settle them, and set down what it may do, what counts as done and when it stops.', leave: 'A mission an agent can carry out, tested on a case that went badly' },
+  { name: 'Remember', learn: 'Context, knowledge and memory. Give your system the few files that change its work, and a memory in which every fact has a date, a source and a way to be replaced.', leave: 'A memory that still holds in March what you agreed in February' },
+  { name: 'Equip', learn: 'Tools, skills, MCP and the harness around them. Connect one of your own sources, and put your rights in the code, where a persuasive message cannot change them.', leave: 'Your own MCP server and one skill, with every forbidden action refused' },
+  { name: 'Orchestrate', learn: 'Workflows with one agent or several. Run the same mission alone, with a checker and split in parallel. Compare quality, time and price, and drop every agent that adds nothing.', leave: 'A setup you chose from your own measurements' },
+  { name: 'Prove', learn: 'Evaluation, economics and governance. Build an evaluation that can say no, work out what one accepted result costs, and name the person who can switch the system off.', leave: 'A release decision you can defend to a board or a client' },
+  { name: 'Operate', learn: 'The reusable intelligence system. Someone who has never seen your work runs it from your repository alone, and you start your second mission on the same foundation.', leave: 'A system in your own repository that works without you in the room' },
 ]

@@ -30,7 +30,7 @@ export function CallForm(): ReactElement {
           name: text('name'),
           email: text('email'),
           company: text('company'),
-          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe weekly job: ${text('job')}`,
+          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe mission: ${text('job')}`,
           website: text('website'),
           source: '/orchestrator-lab',
           consent: data.get('consent') === 'on',
@@ -75,8 +75,8 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        Which job do you redo every week?
-        <textarea name="job" required rows={3} maxLength={3000} placeholder="Every Monday I turn last week’s call notes into a client update…" className={FIELD} />
+        What should your system take on?
+        <textarea name="job" required rows={3} maxLength={3000} placeholder="Proposals. It drafts them, and knows what we promised last time…" className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
         <label>

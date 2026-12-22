@@ -140,7 +140,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 3,
+    week: 5,
     id: "rjI-Xieb9v8",
     title: "Hill climbing with Claude Code",
     by: "Claude team",
@@ -190,7 +190,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 4,
+    week: 5,
     id: "ghg9q7ptPtg",
     title: "Claude Code Review, explained",
     by: "Morgan and Qing, Code Review team, Anthropic",
@@ -215,7 +215,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 4,
+    week: 5,
     id: "AnsXWH2_EBU",
     title: "How Anthropic Merges 30,000 Code Changes a Day",
     by: "Addy Osmani, Anthropic, and Manish Kapur, Sonar",
@@ -240,7 +240,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 5,
+    week: 6,
     id: "vlfCjWuv4es",
     title: "Rethinking Claude Code Best Practices",
     by: "Lydia Hallie, Anthropic",
@@ -265,7 +265,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 5,
+    week: 3,
     id: "b8SV4U6fEIc",
     title: "How auto mode works with Claude Code",
     by: "Claude team",
@@ -290,7 +290,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 5,
+    week: 4,
     id: "eSP7PLTXNy8",
     title: "Build a proactive agent workflow with Claude Code",
     by: "Maya, Applied AI, Anthropic",
@@ -315,7 +315,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 5,
+    week: 6,
     id: "xHnlzAPD9QI",
     title: "Automate tasks with the Codex app",
     by: "Codex team, OpenAI",
@@ -340,7 +340,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 6,
+    week: 1,
     id: "bFcob2p6u3A",
     title: "Execution Is Free. How Ambitious Are You?",
     by: "Jason Liu, OpenAI",
@@ -365,7 +365,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 6,
+    week: 4,
     id: "u6jJcIFDLE4",
     title: "Why We Killed Our Multi-Agent Pipeline",
     by: "Subbiah Sethuraman and Abhilash Asokan, ZS",
@@ -390,7 +390,7 @@ export const TALKS: Talk[] = [
     ]
   },
   {
-    week: 6,
+    week: 4,
     id: "TvsF67C2F54",
     title: "How to Ship Millions of Lines of Agent-Written Code",
     by: "Jarred Sumner, Anthropic",
