@@ -16,7 +16,7 @@ Why this directly applies to our stack:
 - Lifetime re-join rights to future cohort updates so the training does not go stale
 
 Open curriculum & labs to inspect upfront: https://aiarchitectacademy.com
-Commercial terms: VAT-compliant EU Eenmanszaak invoice included (see https://www.frankx.ai/legal/imprint) + 30-day refund guarantee starting Day 1 of cohort kickoff.
+Commercial terms: VAT-compliant EU Eenmanszaak invoice included (see https://www.frankx.ai/legal/imprint) + 30-day refund guarantee starting Day 1 of cohort kickoff. If the build agreed in week one is not working after the last session, a further month of weekly group reviews is included for participants who completed the weekly work.
 
 Let me know if I can reserve a Founding Wave seat under our training allowance.
 

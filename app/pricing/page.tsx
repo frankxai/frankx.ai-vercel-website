@@ -355,7 +355,7 @@ export default function PricingPage() {
                     <Link href="/legal/refund" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
                       Refund Policy
                     </Link>{' '}
-                    for details. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
+                    for details. One line by email is enough, and you keep the files. Cohort members who joined every weekly session and submitted the work, but whose agreed build is not passing its checks by the last session, can ask within 14 days for another month at no extra cost, once per seat. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
