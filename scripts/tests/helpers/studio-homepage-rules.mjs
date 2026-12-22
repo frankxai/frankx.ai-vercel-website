@@ -129,18 +129,36 @@ function smallSizes(classes, inherited) {
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 const unescape = (value) => value.replace(/&(#?\w+);/g, (all, name) => ENTITIES[name] ?? all)
 
-function isHidden(attributes) {
-  const classes = (attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/)
-  const shownLater = classes.some((token) => /:(?:block|flex|grid|inline(?:-\w+)?|contents)$/.test(token))
-  return (
-    /\shidden(?=[\s=/]|$)/.test(attributes.replace(/"[^"]*"/g, '')) ||
-    /\sstyle="[^"]*(?:display:\s*none|visibility:\s*hidden)/.test(attributes) ||
-    ((classes.includes('hidden') || classes.includes('invisible')) && !shownLater)
-  )
+/** The widths the contract asks to look at: phone, tablet, desktop. */
+const WIDTHS = [375, 768, 1440]
+const BREAKPOINTS = { xs: 475, sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 }
+
+/** From which width a class applies: 0 without a variant, null when it does not apply here. */
+function appliesFrom(token, width) {
+  const variant = token.includes(':') ? token.slice(0, token.lastIndexOf(':')) : ''
+  if (variant === '') return 0
+  const [, max, name, pixels] = variant.match(/^(max-|min-)?(?:(xs|sm|md|lg|xl|2xl)|\[(\d+)px\])$/) ?? []
+  const limit = name ? BREAKPOINTS[name] : Number(pixels)
+  if (!limit) return null
+  if (max === 'max-') return width < limit ? 1 : null
+  return width >= limit ? limit : null
 }
 
-/** The HTML without elements that are hidden at every screen size. */
-function visible(html) {
+function isHidden(attributes, width) {
+  if (/\shidden(?=[\s=/]|$)/.test(attributes.replace(/"[^"]*"/g, ''))) return true
+  if (/\sstyle="[^"]*(?:display:\s*none|visibility:\s*hidden)/.test(attributes)) return true
+  const classes = unescape(attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/)
+  const last = (names) =>
+    classes
+      .map((token) => ({ base: token.slice(token.lastIndexOf(':') + 1).replace(/^!/, ''), from: appliesFrom(token, width) }))
+      .filter((rule) => rule.from !== null && names.test(rule.base))
+      .sort((a, b) => a.from - b.from)
+      .at(-1)?.base
+  return last(/^(?:hidden|block|flex|grid|table|contents|flow-root|inline(?:-\w+)?)$/) === 'hidden' || last(/^(?:visible|invisible)$/) === 'invisible'
+}
+
+/** The HTML without elements that are hidden at this screen width. */
+function visible(html, width) {
   let out = ''
   let skipped = null
   for (const [piece, close, tag, attributes] of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|[^">])*)>|[^<]+|</g)) {
@@ -148,7 +166,7 @@ function visible(html) {
     if (skipped) {
       if (tag === skipped.tag) skipped.depth += close ? -1 : Number(opens)
       if (skipped.depth === 0) skipped = null
-    } else if (tag && !close && isHidden(attributes)) {
+    } else if (tag && !close && isHidden(attributes, width)) {
       if (opens) skipped = { tag, depth: 1 }
     } else {
       out += piece
@@ -206,10 +224,18 @@ const enabled = (tag) => Boolean(tag) && !/\sdisabled(?=[\s=/>])/.test(tag.repla
 
 /** `html` is the served page. `release` is the title in data/homepage-featured-release.ts. */
 export function renderedProblems(html, { release }) {
+  const at = new Map()
+  for (const width of WIDTHS) {
+    for (const problem of problemsAt(width, html, release)) at.set(problem, [...(at.get(problem) ?? []), width])
+  }
+  return [...at].map(([problem, widths]) => (widths.length === WIDTHS.length ? problem : `${problem} (at ${widths.join(' and ')} pixels)`))
+}
+
+function problemsAt(width, html, release) {
   const { found, need } = collector()
   const questions = declaredQuestions(html)
   const clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, '')
-  const main = visible(clean).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
+  const main = visible(clean, width).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
   const text = textOf(main)
 
   const marks = [...main.matchAll(/<section\b[^>]*\bdata-home-section="([^"]+)"/g)]
