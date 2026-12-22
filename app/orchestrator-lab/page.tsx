@@ -253,6 +253,7 @@ export default function OrchestratorLabPage(): ReactElement {
                   ['Live', LAB.session],
                   ['Group', 'Up to ten people'],
                   ['Included', 'Six live sessions, with the teaching part recorded, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
+                  ['A year with Starlight', <>Your place includes the <a className={LINK} href="https://starlightintelligence.ai/founding">founding year of Starlight</a>: eleven live evenings from 27 January 2027 to 26 January 2028. The year opens when at least eight people are in. If you get your lab fee back, the year ends with it, or you can keep it for €1,000.</>],
                   ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
                   ['What you need', 'A computer you can install software on, and a paid Claude plan that includes Claude Code. It writes the code. You learn to say what the code must do and to see whether it does. Your system is plain files, so it can move to another tool later.'],
                   ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
