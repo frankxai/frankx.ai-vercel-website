@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { HEADLINE, ROUTES, SECTIONS, renderedProblems, sourceProblems } from './helpers/studio-homepage-rules.mjs'
+import { HEADLINE, QUESTIONS, ROUTES, SECTIONS, renderedProblems, sourceProblems } from './helpers/studio-homepage-rules.mjs'
 
 // The rules bind once app/page.tsx renders HomeStudio. Until then the two self-tests keep them honest.
 // The served page is checked in homepage-html-budget.rendered.test.mjs, which runs after the build.
@@ -60,6 +60,7 @@ window.setInterval(next, 4000)
 <span>{heroAmbitions[index % heroAmbitions.length][0]}</span>
 <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play changing headline' : 'Pause changing headline'}></button>
 <EmailSignup listType="newsletter" />
+<FeaturedTrackPlayer track={featuredTrack} />
 <audio autoPlay={false} controls />
 <Image src="/images/home/music-lab-studio-v2.webp" />`,
   }
@@ -76,8 +77,11 @@ window.setInterval(next, 4000)
     'pause button without an action': ['parts', 'onClick={() => setPaused(!paused)} ', ''],
     'motion for everyone': ['parts', 'useReducedMotion()', 'false'],
     'plays by itself': ['parts', 'autoPlay={false}', 'autoPlay'],
+    'play button without the player': ['parts', '<FeaturedTrackPlayer track={featuredTrack} />', '<button type="button">Play</button>'],
     'own form instead of the shared one': ['parts', '<EmailSignup listType="newsletter" />', ''],
   })
+  const ownButton = good.parts.replace('<FeaturedTrackPlayer track={featuredTrack} />', () => 'const music = useMusicRuntime()\nmusic.selectSuno(track.sunoId, track.title)')
+  assert.deepEqual(check({ ...good, parts: ownButton }), [], 'a smaller button may drive the same player')
   const swapped = good.home.split('\n')
   ;[swapped[1], swapped[2]] = [swapped[2], swapped[1]]
   assert.notDeepEqual(check({ ...good, home: swapped.join('\n') }), [], 'not caught: wrong order')
@@ -86,20 +90,22 @@ window.setInterval(next, 4000)
 
 test('the page rules accept a correct page and reject each broken one', () => {
   const release = 'Star Show Us'
+  const links = (id) => ROUTES[id].map((route) => `<a href="${route}">Open</a>`).join('')
+  const questions = ['What is FrankX?', "What's next?", ...Array.from({ length: QUESTIONS - 2 }, (_, i) => `Question ${i + 3}?`)]
   const body = {
     opening: `<img src="/_next/image?url=%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp"/><h1 id="t">${HEADLINE}</h1><p><span>Build</span> <span>your AI OS</span></p><button type="button" aria-label="Pause changing headline"></button><a href="/architect">Meet your AI Architect</a><a href="/work-with-me">Work with Frank</a><p>Star Show Us</p><button type="button"><svg></svg>Play Star Show Us</button>`,
-    systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>',
-    release: '<h2>Star Show Us</h2>',
-    cast: '<h2>Meet Mini Frank</h2><p>FRANK-Ω keeps him company.</p>',
-    books: '<h2>Some of it ends up as books</h2><h3>The Wordless Laws: In Practice</h3><a href="/books/a">A</a><a href="/books/b">B</a><a href="/books/c">C</a>',
-    writing: '<a href="/blog/a">A</a><a href="/blog/b">B</a><a href="/blog/c">C</a><a href="/blog/d">D</a>',
-    more: ROUTES.slice(2).map((route) => `<a href="${route}">Open</a>`).join(''),
-    founders: '<p>Not affiliated with, endorsed by, or sponsored by Oracle.</p>',
-    letters: '<form><input class="text-base disabled:opacity-50" type="email"/><button class="disabled:opacity-50" type="submit">Subscribe</button></form>',
-    questions: '<h3>What is FrankX?</h3><h3>What&#x27;s<!-- --> next?</h3>',
+    systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>' + links('systems'),
+    release: '<h2>Star Show Us</h2>' + links('release'),
+    cast: '<h2>Meet Mini Frank</h2><p>FRANK-Ω keeps him company.</p>' + links('cast'),
+    books: '<h2>Some of it ends up as books</h2><h3>The Wordless Laws: In Practice</h3><a href="/books/a">A</a><a href="/books/b">B</a><a href="/books/c">C</a>' + links('books'),
+    writing: '<h2>Recent writing</h2><a href="/blog/a">A</a><a href="/blog/b">B</a><a href="/blog/c">C</a><a href="/blog/d">D</a>' + links('writing'),
+    more: '<h2>More rooms</h2>' + links('more'),
+    founders: '<h2>For founders</h2><p>Not affiliated with, endorsed by, or sponsored by Oracle.</p>' + links('founders'),
+    letters: '<h2>Letters from the studio</h2><form><input class="text-base disabled:opacity-50" type="email"/><button class="disabled:opacity-50" type="submit">Subscribe</button></form>',
+    questions: '<h2>Questions</h2><h3>What is FrankX?</h3><h3>What&#x27;s<!-- --> next?</h3>' + questions.slice(2).map((question) => `<h3>${question}</h3>`).join(''),
   }
   const good = {
-    html: `<body><script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FrankX?"},{"@type":"Question","name":"What's next?"}]}</script><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
+    html: `<body><script type="application/ld+json">${JSON.stringify({ '@type': 'FAQPage', mainEntity: questions.map((name) => ({ '@type': 'Question', name })) })}</script><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
   }
   const check = ({ html }) => renderedProblems(html, { release })
   rejectsEach(good, check, {
@@ -115,6 +121,11 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'other release in its section': ['html', '<h2>Star Show Us</h2>', '<h2>Old song</h2>'],
     'empty shelf': ['html', '<a href="/books/c">C</a>', ''],
     'too few articles': ['html', '<a href="/blog/d">D</a>', ''],
+    'play button switched off': ['html', '<button type="button"><svg></svg>', '<button type="button" disabled=""><svg></svg>'],
+    'systems section empty': ['html', body.systems, ''],
+    'systems links only in another section': ['html', links('systems'), ''],
+    'section without a heading': ['html', '<h2>For founders</h2>', ''],
+    'students link without words': ['html', '<a href="/students">Open</a>', '<a href="/students"></a>'],
     'a question dropped': ['html', '<h3>What is FrankX?</h3>', ''],
     'no newsletter': ['html', 'type="email"', 'type="text"'],
     'email field switched off': ['html', 'type="email"', 'type="email" disabled=""'],
@@ -132,8 +143,24 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'Innovation Architect': ['html', '>Built with care.<', '>Innovation Architect<'],
     'capitals by style': ['html', 'text-4xl', 'text-4xl sm:uppercase'],
     'small text in pixels': ['html', 'text-[17px]', 'text-[15px]'],
+    'small text inherited from a wrapper': ['html', '<p class="text-[17px]">Built with care.</p>', '<div class="text-sm"><p>Built with care.</p></div>'],
+    'small text on phones only': ['html', 'text-[17px]', 'text-sm md:text-base'],
     'small text from a shared part': ['html', 'class="text-base disabled', 'class="text-base sm:text-xs disabled'],
   })
-  const imported = good.html.replace('%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp', '%2F_next%2Fstatic%2Fmedia%2Fmusic-lab-studio-v2.1234abcd.webp')
-  assert.deepEqual(check({ html: imported }), [], 'the studio photo may also come from a static import')
+  const dropped = good.html.replace('<h3>Question 3?</h3>', '').replace('{"@type":"Question","name":"Question 3?"},', '')
+  assert.equal(dropped.includes('Question 3?'), false)
+  assert.notDeepEqual(check({ html: dropped }), [], 'not caught: a question dropped from the page and its data')
+
+  const stillCorrect = {
+    'photo from a static import': ['%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp', '%2F_next%2Fstatic%2Fmedia%2Fmusic-lab-studio-v2.1234abcd.webp'],
+    'button words in two elements': ['Meet your AI Architect</a>', 'Meet <span>your AI Architect</span></a>'],
+    'small default overridden': ['class="text-[17px]"', 'class="text-sm !text-base"'],
+    'small wrapper, normal text': ['<p class="text-[17px]">Built with care.</p>', '<div class="text-sm"><p class="text-base">Built with care.</p></div>'],
+    'small class on an icon': ['<svg></svg>', '<svg class="text-xs"><path d="M0 0"/></svg>'],
+    'small text for screen readers': ['Built with care.', 'Built with care.<span class="sr-only text-xs">Opens here</span>'],
+  }
+  for (const [name, [from, to]] of Object.entries(stillCorrect)) {
+    assert.ok(good.html.includes(from), `${name}: the sample does not contain ${from}`)
+    assert.deepEqual(check({ html: good.html.replace(from, () => to) }), [], `wrongly refused: ${name}`)
+  }
 })

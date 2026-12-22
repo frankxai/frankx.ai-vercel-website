@@ -24,7 +24,7 @@ Asked which opening FrankX should get, he answered: "Combine both."
 | 7 | More rooms | Plain links: the ecosystem, the map, Design Lab, the lab, guides, students, watch, mental models and tools |
 | 8 | Founders | An invitation, with Start here, the Founder Stack Map and the Founder's Circle |
 | 9 | Letters | The newsletter sign-up |
-| 10 | Questions | The current questions and answers |
+| 10 | Questions | The current questions and answers, at least six |
 
 **One change from design A.** Systems moves from fifth place to second. The headline now promises something about AI, and in design A a visitor passed music, characters and books before seeing any. To keep the original order, change `SECTIONS` in `scripts/tests/helpers/studio-homepage-rules.mjs` and this table before merging.
 
@@ -71,8 +71,8 @@ Their own pages stay. The test requires a link to each page on this site that th
 
 The rules live in `scripts/tests/helpers/studio-homepage-rules.mjs`. They do nothing to the current page and apply from the moment `app/page.tsx` shows `HomeStudio`.
 
-- **The code**, in `homepage-studio-contract.test.mjs`, as part of `test:homepage-release`: every room is there and receives its books, articles, questions and release. The rotating line is shown, changes and can be paused. Reduced motion is handled, nothing plays by itself, and pictures have an origin file.
-- **The finished page**, in `homepage-html-budget.rendered.test.mjs`, which already runs after each build: the order of the sections, the headline, the buttons, both characters, real books, articles and questions, a sign-up form that can be sent, all links, headings, Frank's title, prices and text size. Each section carries `data-home-section` with its name. This also covers shared parts such as the sign-up form. The size budget of 305,000 bytes stays.
+- **The code**, in `homepage-studio-contract.test.mjs`, as part of `test:homepage-release`: every room is there and receives its books, articles, questions and release. The rotating line is shown, changes and can be paused. The release plays through the shared music player, the newsletter uses the shared form, reduced motion is handled, nothing plays by itself, and pictures have an origin file.
+- **The finished page**, in `homepage-html-budget.rendered.test.mjs`, which already runs after each build: the order of the sections, the headline, the buttons, both characters, real books, articles and questions, a sign-up form that can be sent, a heading in every section, every link inside its own section, Frank's title, prices and text size. Each section carries `data-home-section` with its name. This also covers shared parts such as the sign-up form. The size budget of 305,000 bytes stays.
 
 Both sets of rules run against a small sample on every release check. They have to accept the correct sample and reject every broken one.
 
@@ -81,7 +81,7 @@ Both sets of rules run against a small sample on every release check. They have 
 These still need a person or a browser before release:
 
 - side-by-side pictures at 375, 768 and 1440 pixels
-- using the pause button, the keyboard and reduced motion
+- playing the release, using the pause button, the keyboard and reduced motion
 - a click on every link
 
 ## Before the page can go live

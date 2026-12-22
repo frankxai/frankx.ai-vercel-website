@@ -20,33 +20,19 @@ export const SECTIONS = [
   ['StudioQuestions', 'questions'],
 ]
 
-export const ROUTES = [
-  '/architect',
-  '/work-with-me',
-  '/acos',
-  '/ai-architecture',
-  '/products',
-  '/music',
-  '/music-lab',
-  '/frankx',
-  '/frank-riemer',
-  '/guides/mini-me-storyboard',
-  '/books',
-  '/blog',
-  '/library',
-  '/ecosystem',
-  '/map',
-  '/design-lab',
-  '/lab',
-  '/guides',
-  '/students',
-  '/watch',
-  '/mental-models',
-  '/tools',
-  '/start',
-  '/founder-stack',
-  '/founders-circle',
-]
+/** What each section has to link to. The opening's two buttons are checked by their words. */
+export const ROUTES = {
+  systems: ['/acos', '/ai-architecture', '/products'],
+  release: ['/music', '/music-lab'],
+  cast: ['/frankx', '/frank-riemer', '/guides/mini-me-storyboard'],
+  books: ['/books'],
+  writing: ['/blog', '/library'],
+  more: ['/ecosystem', '/map', '/design-lab', '/lab', '/guides', '/students', '/watch', '/mental-models', '/tools'],
+  founders: ['/start', '/founder-stack', '/founders-circle'],
+}
+
+/** The homepage answered six questions on 22 December 2026. More is fine, fewer is a loss. */
+export const QUESTIONS = 6
 
 const PROPS = ['books', 'faqs', 'latestPosts', 'featuredTrack']
 const HANDED_ON = [
@@ -92,6 +78,10 @@ export function sourceProblems({ page, home, parts, hasOrigin }) {
   need(/\bonClick=\{/.test(pause), 'the pause button does nothing')
   need(/useReducedMotion|prefers-reduced-motion/.test(all), 'reduced motion is not handled')
   need(/<EmailSignup\b/.test(all), 'the newsletter must use the shared sign-up form')
+  need(
+    /<FeaturedTrackPlayer\b[^>]*\btrack=\{/.test(all) || (/\buseMusicRuntime\(\)/.test(all) && /\.selectSuno\(/.test(all)),
+    'the release must play through the shared music player',
+  )
 
   need(!/\bautoPlay\b(?!=\{false\})|autoplay=(?:1|true)/.test(all), 'media must never start by itself')
   for (const [, image] of all.matchAll(/["'](\/images\/(?:home|flagship-preview)\/[^"']+)["']/g)) {
@@ -118,11 +108,55 @@ function shouts(heading) {
   return later.length > 1 && later.every((word) => /^\p{Lu}/u.test(word))
 }
 
-function tooSmall(token) {
-  const base = token.slice(token.lastIndexOf(':') + 1).replace(/^!/, '')
-  if (base === 'text-xs' || base === 'text-sm') return true
-  const size = base.match(/^text-\[(\d*\.?\d+)(px|rem|em)\]$/)
+const SIZE = /^text-(?:(?:xs|sm|base|lg|\d?xl)(?:\/|$)|\[(?:clamp\(|min\(|max\(|calc\(|length:|[\d.]))/
+function isSmall(base) {
+  if (/^text-(?:xs|sm)(?:\/|$)/.test(base)) return true
+  const size = base.match(/^text-\[(?:clamp\()?(\d*\.?\d+)(px|rem|em)/)
   return Boolean(size) && Number(size[1]) * (size[2] === 'px' ? 1 : 16) < 16
+}
+
+/** Small sizes that apply to an element: its own, plus the ones it inherits and does not replace. */
+function smallSizes(classes, inherited) {
+  let sizes = classes
+    .map((token) => ({ token, variant: token.includes(':'), base: token.slice(token.lastIndexOf(':') + 1) }))
+    .map((size) => ({ ...size, important: size.base.startsWith('!'), base: size.base.replace(/^!/, '') }))
+    .filter((size) => SIZE.test(size.base))
+  if (sizes.some((size) => size.important && !size.variant)) sizes = sizes.filter((size) => size.important)
+  const own = sizes.filter((size) => isSmall(size.base)).map((size) => size.token)
+  return sizes.some((size) => !size.variant) ? own : [...inherited, ...own]
+}
+
+const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
+const unescape = (value) => value.replace(/&(#?\w+);/g, (all, name) => ENTITIES[name] ?? all)
+
+/** Small sizes on text a visitor sees. Icons, empty elements and screen reader text do not count. */
+function smallText(html) {
+  const found = new Set()
+  const open = [{ tag: '', small: [], hidden: false }]
+  for (const [, close, tag, attributes, words] of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|[^">])*)>|([^<]+)/g)) {
+    const parent = open.at(-1)
+    if (words !== undefined) {
+      if (unescape(words).trim() && !parent.hidden) parent.small.forEach((token) => found.add(token))
+      continue
+    }
+    if (close) {
+      const at = open.findLastIndex((element) => element.tag === tag)
+      if (at > 0) open.length = at
+      continue
+    }
+    const classes = unescape(attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/)
+    const element = {
+      tag,
+      small: smallSizes(classes, parent.small),
+      hidden: parent.hidden || tag === 'svg' || classes.includes('sr-only'),
+    }
+    // A form field shows what a visitor types, so its own size counts.
+    if (tag === 'input' && !element.hidden && !/type="(?:hidden|range|checkbox|radio)"/.test(attributes)) {
+      element.small.forEach((token) => found.add(token))
+    }
+    if (!VOID.has(tag) && !attributes.endsWith('/')) open.push(element)
+  }
+  return [...found]
 }
 
 /** The questions the page declares to search engines, whatever way the source writes them. */
@@ -152,6 +186,8 @@ export function renderedProblems(html, { release }) {
   need(marks.map((m) => m[1]).join() === SECTIONS.map(([, id]) => id).join(), `sections on the page: ${marks.map((m) => m[1]).join(', ')}`)
   const section = {}
   marks.forEach((m, i) => (section[m[1]] = main.slice(m.index, marks[i + 1]?.index)))
+  const linksIn = (id) => [...(section[id] ?? '').matchAll(/<a\b[^>]*\bhref="([^"#?]*)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ to: m[1], text: textOf(m[2]) }))
+  const button = (to, label) => linksIn('opening').some((link) => link.to === to && link.text.includes(label))
   const inside = (id, pattern) => pattern.test(section[id] ?? '')
   const says = (id, words) => textOf(section[id] ?? '').includes(words)
   const count = (id, prefix) => new Set([...(section[id] ?? '').matchAll(new RegExp(`href="(${prefix}/[^"#?]+)"`, 'g'))].map((m) => m[1])).size
@@ -169,9 +205,11 @@ export function renderedProblems(html, { release }) {
   need(inside('opening', /<button\b[^>]*aria-label="(?:Pause|Play) changing headline"/), 'the pause button is not in the opening')
   // A static import adds a hash: music-lab-studio-v2.1234abcd.webp.
   need(inside('opening', /music-lab-studio-v2(?:\.[\w-]+)?\.webp/), 'the studio photo is not in the opening')
-  need(inside('opening', /href="\/architect"[^>]*>(?:(?!<\/a>)[\s\S])*Meet your AI Architect/), 'first button missing')
-  need(inside('opening', /href="\/work-with-me"[^>]*>(?:(?!<\/a>)[\s\S])*Work with Frank/), 'second button missing')
-  need(says('opening', release) && inside('opening', /<button\b(?:(?!<\/button>)[\s\S])*\b(?:Play|Listen)\b(?! changing)/), 'the release cannot be played in the opening')
+  need(button('/architect', 'Meet your AI Architect'), 'first button missing')
+  need(button('/work-with-me', 'Work with Frank'), 'second button missing')
+  const buttons = (section.opening ?? '').match(/<button\b[\s\S]*?<\/button>/g) ?? []
+  const play = buttons.filter((html) => /\b(?:Play|Listen)\b(?! changing)/.test(html))
+  need(says('opening', release) && play.some((html) => enabled(html.match(/^<button[^>]*>/)[0])), 'the release cannot be played in the opening')
 
   need(says('release', release), 'the current release is not in its section')
   need(says('cast', 'Mini Frank') && says('cast', 'FRANK-Ω'), 'the cast needs Mini Frank and FRANK-Ω')
@@ -180,10 +218,15 @@ export function renderedProblems(html, { release }) {
   const form = (section.letters ?? '').match(/<form\b[\s\S]*?<\/form>/)?.[0] ?? ''
   need(enabled(form.match(/<input\b[^>]*type="email"[^>]*>/)?.[0]), 'the newsletter form has no usable email field')
   need(enabled(form.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0]), 'the newsletter form cannot be sent')
-  need(questions.length > 0 && questions.every((question) => says('questions', question)), 'a question is missing, on the page or in its structured data')
+  need(questions.length >= QUESTIONS, `expected at least ${QUESTIONS} questions, found ${questions.length}`)
+  need(questions.every((question) => says('questions', question)), 'a declared question is not on the page')
 
-  const links = new Set([...main.matchAll(/href="([^"#?]*)/g)].map((m) => m[1]))
-  for (const route of ROUTES) need(links.has(route), `no link to ${route}`)
+  for (const [, id] of SECTIONS.slice(1)) {
+    const title = (section[id] ?? '').match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? ''
+    need(textOf(title) !== '', `section without a heading: ${id}`)
+    const links = linksIn(id).filter((link) => link.text !== '').map((link) => link.to)
+    for (const route of ROUTES[id] ?? []) need(links.includes(route), `no link to ${route} in ${id}`)
+  }
 
   need(text.includes('Not affiliated with, endorsed by, or sponsored by Oracle'), 'the Oracle sentence is missing')
   need(!/€|\bEUR\b|\$\s?\d/.test(text), 'no prices on the homepage')
@@ -194,7 +237,7 @@ export function renderedProblems(html, { release }) {
 
   const tokens = [...main.matchAll(/\bclass="([^"]*)"/g)].flatMap((m) => m[1].replace(/&amp;/g, '&').split(/\s+/))
   need(!tokens.some((token) => /(?:^|:)uppercase$/.test(token)), 'no all caps')
-  const small = [...new Set(tokens.filter(tooSmall))]
+  const small = smallText(main)
   need(small.length === 0, `text smaller than 16px: ${small.join(', ')}`)
   return found
 }
