@@ -1,9 +1,10 @@
 import { createMetadata } from '@/lib/seo'
+import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 
 export const metadata = createMetadata({
   canonical: './',
-  title: 'ACOS — The Operating System for Generative Creators | 75+ Skills, 38 Agents',
-  description: 'Open-source AI operating system for Claude Code. 75+ auto-activating skills, 38 specialized agents, 35+ commands. Free to clone. Premium support available.',
+  title: 'Agentic Creator OS (ACOS): open-source skills and agents for Claude Code',
+  description: `Open-source skills, agents and commands for Claude Code: ${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands. Free to clone under ${ACOS_SURFACE.license}.`,
   path: '/acos',
   keywords: [
     'agentic creator os',
