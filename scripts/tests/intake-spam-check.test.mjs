@@ -65,3 +65,36 @@ test('every intake form uses the shared field and clears it after a refusal', as
     assert.doesNotMatch(source, /name="website"/, path)
   }
 })
+
+test('newsletter signups refuse a filled spam check openly, and store nothing', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('no provider may be called')
+  })
+  for (const route of ['subscribe', 'newsletter']) {
+    const { POST: signUp } = await import(`../../app/api/${route}/route.ts`)
+    const response = await signUp(
+      new NextRequest(`https://example.com/api/${route}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'visitor@example.com', website: 'https://example.com' }),
+      }),
+    )
+    const json = await response.json()
+    assert.equal(response.status, 422, route)
+    assert.equal(json.code, SPAM_CHECK_CODE, route)
+    assert.match(json.error, /not subscribed/, route)
+    assert.equal(json.success, undefined, route)
+  }
+  assert.equal(fetchMock.mock.callCount(), 0)
+})
+
+test('newsletter forms use the shared field and clear it after a refusal', async () => {
+  for (const path of ['components/email-signup.tsx', 'components/connect/ConnectNewsletterForm.tsx']) {
+    const source = await readFile(new URL(path, root), 'utf8')
+    assert.match(source, /name=\{SPAM_CHECK_FIELD\}/, path)
+    assert.match(source, /aria-label=\{SPAM_CHECK_LABEL\}/, path)
+    assert.match(source, /data\.code === SPAM_CHECK_CODE\) setWebsite\(['"]{2}\)/, path)
+    assert.match(source, /data\.error/, path)
+    assert.doesNotMatch(source, /name="website"/, path)
+  }
+})
