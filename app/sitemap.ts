@@ -232,6 +232,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/newsletter/archive',
     '/workshops',
     '/orchestrator-lab',
+    '/orchestrator-lab/talks',
     '/team',
   ]
 

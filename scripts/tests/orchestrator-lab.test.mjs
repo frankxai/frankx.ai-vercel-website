@@ -2,52 +2,44 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { HOW_IT_SLIPPED, LETTER, NOTES, TESTS, VOICES } from '../../data/orchestrator-lab.ts'
+import { EMAIL, JOBS, RESULTS, RUNS, WEEKS } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
-const record = JSON.parse(readFileSync('public/data/orchestrator-lab/test-2026-12-22.json', 'utf8'))
-const plain = (s) => s.replaceAll(/[’‘]/g, "'").replaceAll(/[“”]/g, '"').replaceAll('*', '')
-const median = (n) => n.toSorted((a, b) => a - b)[Math.floor(n.length / 2)]
-const run = record.letter.runs.find((r) => r.setup === 'six agents' && r.run === 3)
+const record = JSON.parse(readFileSync('public/data/orchestrator-lab/invoices-2026-12-22.json', 'utf8'))
+const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
+const flat = (s) => s.replaceAll(/\s+/g, ' ').trim()
 
-test('every letter line is in the recorded run, word for word', () => {
-  for (const { lines } of LETTER) for (const l of lines) assert.ok(plain(run.final).includes(plain(l.text)), l.text)
+test('the email on the page is in the recorded runs, word for word', () => {
+  const said = record.results[0].failed.map(flat)
+  const email = flat(`Subject: ${EMAIL.subject} ${EMAIL.body.map((p) => p.map((s) => s.text).join('')).join(' ')}`)
+  assert.ok(said.some((f) => f.includes(email)))
+  for (const reason of ['repeats nothing private', 'sets no deadline']) assert.ok(said.some((f) => f.includes(reason)), reason)
 })
 
-test('the guess is the only trap that run failed', () => {
-  assert.deepEqual(Object.keys(run.grade).filter((k) => !run.grade[k].pass), ['bakers'])
-  assert.ok(LETTER.flatMap((s) => s.lines).filter((l) => l.guess).every((l) => l.from.includes('sofia')))
+test('the published counts match the recorded runs', () => {
+  assert.deepEqual(RESULTS.map((r) => r.right), record.results.map((r) => r.accepted))
+  for (const r of record.results) assert.equal(r.runs, RUNS)
+  assert.equal(RUNS, 6 * record.runsPerMonday)
 })
 
-test('every line points to notes that exist', () => {
-  const ids = new Set(NOTES.flatMap((g) => g.lines.map((l) => l.id)))
-  for (const { lines } of LETTER) for (const l of lines) for (const id of l.from) assert.ok(ids.has(id), id)
+test('six weeks and four jobs, each job with its photograph', () => {
+  assert.deepEqual(WEEKS.map((w) => w.name), ['Direct', 'Remember', 'Equip', 'Orchestrate', 'Prove', 'Operate'])
+  for (const j of JOBS) assert.ok(existsSync(`public/images/orchestrator-lab/job-${j.id}.webp`), j.id)
 })
 
-test('the quotes that explain the mistake come from the record', () => {
-  const said = plain(JSON.stringify(run.steps, null, 0).replaceAll('\\"', '"'))
-  for (const { quote } of HOW_IT_SLIPPED) assert.ok(said.includes(plain(quote)), quote)
+test('the approved price, dates and refund terms are on the page', () => {
+  for (const line of [
+    'Until 3 March you can leave for any reason and get all your money back',
+    'we keep working on it with you until 26 March. If it does not pass then, you get all your money back.',
+    '€1,490',
+    'The scenes on this page were made with AI. The photograph of Frank is real.',
+  ]) assert.ok(page.includes(line), line)
 })
 
-test('the timeline matches the recorded steps', () => {
-  const roles = ['planner', 'writer1', 'writer2', 'writer3', 'assembler', 'checker']
-  roles.forEach((role, i) => {
-    const step = run.steps.find((s) => s.role === role)
-    assert.ok(Math.abs(step.start - VOICES[i].start) < 0.11 && Math.abs(step.end - VOICES[i].end) < 0.11, role)
-  })
-})
-
-test('the published table matches the raw runs', () => {
-  const check = (row, runs, clean) => {
-    assert.equal(runs.length, 5)
-    assert.equal(runs.filter(clean).length, row.clean, row.setup)
-    assert.equal(Math.round(median(runs.map((r) => r.seconds))), row.seconds, row.setup)
-    assert.equal(`$${median(runs.map((r) => r.cost_usd)).toFixed(2)}`, row.cost, row.setup)
-  }
-  const [letter, claims] = TESTS
-  for (const row of letter.rows) check(row, record.letter.runs.filter((r) => r.setup === row.setup.toLowerCase()), (r) => r.clean)
-  for (const row of claims.rows) {
-    check(row, record.claims.runs.filter((r) => r.setup === row.setup.split(',')[0].toLowerCase()), (r) => r.found === record.claims.planted && r.false_alarms.length === 0)
+test('the photographs stay light: under 110 KB each on a phone, 200 KB on a wide screen', () => {
+  for (const n of ['desk-1', 'desk-2', 'desk-3', 'desk-4', 'late', 'canal']) {
+    assert.ok(statSync(`public/images/orchestrator-lab/${n}-tall.webp`).size < 110_000, n)
+    assert.ok(statSync(`public/images/orchestrator-lab/${n}-wide.webp`).size < 200_000, n)
   }
 })
 

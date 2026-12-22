@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
+
+/** Sent by the job picker, with the first words of the reader's brief. */
+export const JOB_EVENT = 'orchestrator-lab:job'
 
 const FIELD =
   'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#f0c274] focus-visible:ring-1 focus-visible:ring-[#f0c274]'
@@ -16,6 +19,20 @@ export function CallForm(): ReactElement {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [ackSent, setAckSent] = useState(false)
   const [error, setError] = useState('')
+  const job = useRef<HTMLTextAreaElement>(null)
+  /** What the picker last put in the field, so that it never overwrites the reader's own words. */
+  const offered = useRef('')
+
+  useEffect(() => {
+    const take = (e: Event) => {
+      const field = job.current
+      if (!field || (field.value.trim() && field.value !== offered.current)) return
+      offered.current = `${(e as CustomEvent<string>).detail} `
+      field.value = offered.current
+    }
+    window.addEventListener(JOB_EVENT, take)
+    return () => window.removeEventListener(JOB_EVENT, take)
+  }, [])
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -34,7 +51,7 @@ export function CallForm(): ReactElement {
           name: text('name'),
           email: text('email'),
           company: text('company'),
-          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe mission: ${text('job')}`,
+          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe job: ${text('job')}`,
           website: text(TRAP),
           source: '/orchestrator-lab',
           consent: data.get('consent') === 'on',
@@ -61,7 +78,7 @@ export function CallForm(): ReactElement {
       <div role="status">
         <h3 className="font-display text-3xl font-semibold tracking-tight text-white">Your request is in.</h3>
         <p className="mt-4 text-[17px] leading-relaxed text-white/75">
-          {ackSent ? 'A confirmation is on its way to your inbox. ' : ''}Frank replies with a few times for the call, usually within two working days.
+          {ackSent ? 'A confirmation is on its way to your inbox. ' : ''}Frank writes back with a few times for the call, usually within two working days.
         </p>
       </div>
     )
@@ -84,8 +101,8 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        What should your system take on?
-        <textarea name="job" required rows={3} maxLength={3000} placeholder="Proposals. It drafts them, and knows what we promised last time…" className={FIELD} />
+        Which job would you hand over first?
+        <textarea ref={job} name="job" required rows={4} maxLength={3000} placeholder="Two or three lines are enough. What is it, how often does it come back, and what goes wrong today?" className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
         <label>

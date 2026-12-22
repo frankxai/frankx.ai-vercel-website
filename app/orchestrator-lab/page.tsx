@@ -1,20 +1,23 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { Check } from 'lucide-react'
 
 import { CallBar } from '@/components/orchestrator-lab/CallBar'
 import { CallForm } from '@/components/orchestrator-lab/CallForm'
-import { Letter } from '@/components/orchestrator-lab/Letter'
+import { Desk } from '@/components/orchestrator-lab/Desk'
+import { Jobs } from '@/components/orchestrator-lab/Jobs'
+import { Shot } from '@/components/orchestrator-lab/Shot'
 import { Stage } from '@/components/orchestrator-lab/Stage'
-import { LAB, TESTS, WEEKS } from '@/data/orchestrator-lab'
-import { TALKS } from '@/data/orchestrator-lab-talks'
+import { EMAIL, LAB, RESULTS, RUNS } from '@/data/orchestrator-lab'
 import { createMetadata, siteConfig } from '@/lib/seo'
 
 const PATH = '/orchestrator-lab'
 const DESCRIPTION =
-  'Six live weeks with Frank Riemer. Design, direct, evaluate and run an intelligence system of your own. Up to ten people, from 1 February 2027, €1,490 plus VAT.'
+  'Six live weeks with Frank Riemer. Hand one job that keeps landing on your desk to an AI system you built yourself. Up to ten people, from 1 February 2027, €1,490 plus VAT.'
 
 export const metadata = createMetadata({
-  title: 'The Orchestrator Lab: build an intelligence system of your own',
+  title: 'The Orchestrator Lab: hand one job to AI, and trust it',
   description: DESCRIPTION,
   path: PATH,
   image: '/images/orchestrator-lab/og.jpg',
@@ -39,12 +42,41 @@ const jsonLd = {
 }
 
 const WRAP = 'mx-auto max-w-[1760px] px-6 sm:px-10 lg:px-14 xl:px-20'
-const H2 = 'font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white text-balance sm:text-5xl lg:text-6xl'
-const LEAD = 'mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75 lg:text-xl lg:leading-relaxed'
+const H2 = 'font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white text-balance sm:text-5xl lg:text-[4rem]'
+const LEAD = 'text-pretty text-lg leading-relaxed text-white/80 lg:text-xl lg:leading-relaxed'
 const LINK =
   'text-[#f0c274] underline decoration-[#f0c274]/40 underline-offset-4 outline-none hover:decoration-[#f0c274] focus-visible:ring-2 focus-visible:ring-[#f0c274]'
+const BUTTON =
+  'inline-flex min-h-[52px] items-center rounded-full bg-[#e9b65a] px-8 text-base font-semibold text-[#171107] outline-none transition-[background-color,transform] duration-150 hover:bg-[#f4c87a] focus-visible:ring-2 focus-visible:ring-[#f0c274] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98]'
 
-const seconds = (t: string) => t.split(':').reduce((sum, part) => sum * 60 + Number(part), 0)
+const WEEKLY = [
+  ['Tuesday, 18:00', 'Ninety minutes live, mostly spent building. The teaching part is recorded.'],
+  ['Thursday', 'An open hour for whatever is stuck.'],
+  ['Friday, 12:00', 'You hand in what you built.'],
+  ['Monday, 12:00', 'Frank’s written answer is with you.'],
+]
+
+const INCLUDED = [
+  'Six live evenings, with recordings of the teaching',
+  'A written answer from Frank to everything you hand in',
+  'Half an hour alone with Frank in week three',
+  'The Thursday hour, until the end of June',
+  'A working system to start from, with code you can open and change',
+  'The Starlight founding year: eleven live evenings and a room of people who build, from 27 January 2027 to 26 January 2028',
+]
+
+const QUESTIONS: [string, ReactNode][] = [
+  ['Do I have to write code?', 'No. Claude Code writes it. You learn to say what it must do and to see whether it does. You need a computer you can install software on, and a paid Claude plan that includes Claude Code. Your system is plain files, so it can move to another tool later.'],
+  ['How much time does it take?', 'Four to five hours a week, including the Tuesday evening.'],
+  ['Which job should I bring?', 'One that matters, comes back at least every month and leaves something you can check. For these six weeks, leave out anything that moves money by itself or decides about somebody’s job.'],
+  ['What do I pay?', LAB.price],
+  ['Who can buy?', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
+  ['What if I change my mind?', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
+  ['What if my system isn’t good enough by week six?', 'Passing means your system gets through the evaluation you wrote for your own job in week five, on cases you and Frank agreed. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
+  ['What do I keep?', 'All of it: your brief, memory, tools, tests and handover, and the system it started from. It runs on your own accounts and stays yours.'],
+  ['What is the founding year?', 'Starlight Intelligence opens a year of live evenings on 27 January 2027, and your place is included. If you get your lab fee back, the year ends with it, or you keep it for €1,000. It opens with at least eight people, and lab members count. If it does not open, the lab runs as planned.'],
+  ['Can I learn something before I decide?', <>Yes. We sorted <Link className={LINK} href="/orchestrator-lab/talks">sixteen talks</Link> and marked the clips to open first. They are free, and we don’t ask for your email.</>],
+]
 
 export default function OrchestratorLabPage(): ReactElement {
   return (
@@ -58,219 +90,228 @@ export default function OrchestratorLabPage(): ReactElement {
           <br />
           the <em className="font-serif font-normal tracking-[-0.02em] text-[#f0c274]">note.</em>
         </h1>
-        <p className="mt-6 max-w-[27rem] text-pretty text-[17px] leading-relaxed text-white/80 lg:max-w-[24rem] xl:max-w-[29rem] xl:text-lg xl:leading-relaxed">
-          An orchestra tunes to one note. When AI agents do the work, that note is yours. In six live weeks with Frank Riemer you build an intelligence system of your own, and learn to direct it.
+        <p className="mt-6 max-w-[27rem] text-pretty text-[17px] leading-relaxed text-white/85 lg:max-w-[24rem] xl:max-w-[29rem] xl:text-lg xl:leading-relaxed">
+          Take one job that keeps landing on your desk. In six live weeks with Frank Riemer you build an AI system that does it your way, and you keep the last word.
         </p>
         <div className="mt-8">
-          <a
-            href="#call"
-            className="inline-flex min-h-[52px] items-center rounded-full bg-[#e9b65a] px-8 text-base font-semibold text-[#171107] outline-none transition-[background-color,transform] duration-150 hover:bg-[#f4c87a] focus-visible:ring-2 focus-visible:ring-[#f0c274] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98]"
-          >
-            Ask for a 20-minute call
-          </a>
-          <p className="mt-4 text-[15px] text-white/65">From 1 February. Ten people. €1,490 plus VAT.</p>
+          <a href="#call" className={BUTTON}>Ask for a 20-minute call</a>
+          <p className="mt-4 text-[15px] text-white/70">1 February to 12 March. Ten people. €1,490 plus VAT.</p>
         </div>
       </Stage>
 
-      <section id="letter" className="scroll-mt-20 border-b border-white/[0.07] py-24 lg:py-32">
-        <div className={WRAP}>
-          <h2 className={H2}>Would you send this?</h2>
-          <p className={`${LEAD} mb-14`}>
-            We ran this job five times with six agents. Four letters were right. This is the fifth. Its own four checks all passed, and one statement in it is a guess that nobody in the notes ever made. Find it before the client does.
-          </p>
-          <Letter />
-          <p className="mt-10 text-sm text-white/60">Harbour Bakery is invented. The run is real, and the letter is printed word for word. It took 33 seconds; the median run took 55.</p>
-        </div>
-      </section>
-
-      <section className="border-b border-white/[0.07] py-24 lg:py-32">
-        <div className={WRAP}>
-          <h2 className={`${H2} max-w-4xl`}>The brief did most of the work.</h2>
-          <p className={LEAD}>
-            For this page, Starlight Intelligence gave one AI model two jobs and ran every setup five times. Extra agents did not make the work better. On one job they made it faster.
-          </p>
-          <div className="mt-16 grid gap-16 xl:grid-cols-2 xl:gap-20">
-            {TESTS.map((t) => (
-              <div key={t.job}>
-                <h3 className="text-xl font-medium text-white">{t.job}</h3>
-                <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/60 xl:min-h-[3rem]">{t.rule}</p>
-                <table className="mt-6 w-full text-left">
-                  <thead className="text-sm text-white/60">
-                    <tr>
-                      <th scope="col" className="py-2 pr-3 font-normal">Setup</th>
-                      <th scope="col" className="py-2 pr-3 font-normal">Clean runs</th>
-                      <th scope="col" className="py-2 pr-3 text-right font-normal">Time</th>
-                      <th scope="col" className="py-2 text-right font-normal">Cost</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.rows.map((r) => (
-                      <tr key={r.setup} className="border-t border-white/10">
-                        <th scope="row" className="py-5 pr-3 text-[15px] font-medium leading-snug text-white sm:text-[17px]">{r.setup}</th>
-                        <td className="py-5 pr-3">
-                          <span className="flex gap-1.5" aria-hidden>
-                            {[0, 1, 2, 3, 4].map((n) => (
-                              <span key={n} className={`h-2.5 w-2.5 rounded-full ${n < r.clean ? 'bg-[#e9b65a]' : 'border border-white/35'}`} />
-                            ))}
-                          </span>
-                          <span className="sr-only">{r.clean} of 5</span>
-                        </td>
-                        <td className="whitespace-nowrap py-5 pr-3 text-right tabular-nums text-white/85">{r.seconds} s</td>
-                        <td className="py-5 text-right tabular-nums text-white/85">{r.cost}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="mt-4 max-w-xl border-t border-white/10 pt-6 text-[17px] leading-relaxed text-white/80">{t.verdict}</p>
-              </div>
-            ))}
+      <section id="now" className="relative scroll-mt-20 lg:min-h-[92svh]">
+        <Shot name="late" alt="Someone sits alone at a desk late at night, head in hand, between a laptop and piles of paper." className="h-[72svh] lg:absolute lg:inset-0 lg:h-full" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-void to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(72svh-12rem)] h-48 bg-gradient-to-t from-void to-transparent lg:bottom-0 lg:top-auto" />
+        <div className={`${WRAP} relative -mt-28 pb-20 lg:mt-0 lg:flex lg:min-h-[92svh] lg:items-center lg:py-32`}>
+          <div className="max-w-[35rem]">
+            <h2 className={H2}>22:40, and you’re still correcting the AI.</h2>
+            <p className={`mt-7 ${LEAD}`}>
+              You use it every day. It’s quick, it’s polite, and it has no idea what you promised that client last spring. So you explain your company again, read every line, and fix the parts that sound right and aren’t.
+            </p>
+            <p className="mt-5 text-pretty text-lg leading-relaxed text-white lg:text-xl lg:leading-relaxed">You got faster. The work is still on your desk.</p>
           </div>
-          <p className="mt-16 max-w-3xl text-[15px] leading-relaxed text-white/60">
-            Time and cost are medians of five runs on 22 December 2026. The short request lost all five because it named the private dispute in a note under the letter. A model graded the letters against written rules, and a program graded the claims. We got one grading rule wrong at first, corrected it, and graded all fifteen letters again. Two jobs are a small test, so{' '}
-            <a className={LINK} href="/data/orchestrator-lab/test-2026-12-22.json" download>
-              download every prompt and result
-            </a>{' '}
-            and argue with us.
-          </p>
         </div>
       </section>
 
-      <section className="border-b border-white/[0.07] py-24 lg:py-32">
+      <section className="py-20 lg:py-32">
         <div className={WRAP}>
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className={H2}>Six capabilities. One system that is yours.</h2>
-              <p className={LEAD}>
-                Bring a mission from your own company, one that matters and comes back. Every week adds a working part to your system and a test it has to pass. When the next model arrives, you will know how to test it and where it belongs.
-              </p>
-              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
-                You start from a reference system with code you can run, open and change. Tuesday is 90 minutes live, mostly spent building. Thursday is an open question hour. You hand in what you built, and Frank answers every submission. Plan for four to five hours a week.
+          <div className="grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+            <figure>
+              <div className="rounded-[6px] bg-[#ece6d8] px-6 py-8 text-[#1d1a14] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.9)] sm:px-10 sm:py-10">
+                <p className="border-b border-[#1d1a14]/15 pb-4 font-semibold">{EMAIL.subject}</p>
+                {EMAIL.body.map((parts, i) => (
+                  <p key={i} className={`leading-[1.75] ${i === EMAIL.body.length - 1 ? '' : 'mt-4'}`}>
+                    {parts.map((p) =>
+                      p.mark ? (
+                        <mark key={p.text} className="box-decoration-clone bg-[#efb64b] px-0.5 text-inherit">
+                          {p.text}
+                          <sup className="ml-0.5 font-semibold">{p.mark}</sup>
+                        </mark>
+                      ) : (
+                        <span key={p.text}>{p.text}</span>
+                      ),
+                    )}
+                  </p>
+                ))}
+              </div>
+            </figure>
+            <div>
+              <h2 className={H2}>Would you have sent this?</h2>
+              <p className={`mt-6 ${LEAD}`}>We asked a current Claude model to chase the unpaid invoices of Noor, who runs a catering company we invented. The email is real, word for word.</p>
+              <ol className="mt-8 space-y-6">
+                <li className="grid grid-cols-[2rem_1fr] text-[17px] leading-relaxed text-white/85">
+                  <span className="font-display text-xl font-semibold text-[#f0c274]">1</span>
+                  <span>Noor’s driver overheard that. Now her client knows it was passed on.</span>
+                </li>
+                <li className="grid grid-cols-[2rem_1fr] text-[17px] leading-relaxed text-white/85">
+                  <span className="font-display text-xl font-semibold text-[#f0c274]">2</span>
+                  <span>Noor never sets a deadline. Nobody had told the AI, so it decided for her.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div className="mt-24 grid gap-x-20 gap-y-12 lg:mt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-end">
+            <div>
+              <h2 className={H2}>Then she told it how she works.</h2>
+              <p className={`mt-6 ${LEAD}`}>Same model, same six Mondays, three runs each. Noor’s rules took one page. Her memory was a short list of what she and her clients had agreed. Getting those two right is what you learn here.</p>
+            </div>
+            <div>
+              <dl className="space-y-8">
+                {RESULTS.map((r) => (
+                  <div key={r.setup}>
+                    <div className="flex items-baseline justify-between gap-6">
+                      <dt className="text-[17px] leading-snug text-white/85 sm:text-xl">{r.setup}</dt>
+                      <dd className="shrink-0 font-display text-2xl font-semibold tabular-nums text-white sm:text-3xl">
+                        {r.right} <span className="text-base font-normal text-white/60 sm:text-lg">of {RUNS} right</span>
+                      </dd>
+                    </div>
+                    <div aria-hidden className="mt-3 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-[3px] sm:gap-1.5">
+                      {Array.from({ length: RUNS }, (_, n) => (
+                        <span key={n} className={`h-8 rounded-[3px] sm:h-10 ${n < r.right ? 'bg-[#e9b65a]' : 'bg-white/[0.09]'}`} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-8 text-[15px] leading-relaxed text-white/60">
+                Tested on 22 December 2026. Right means a program found nothing wrong in the whole run. We wrote the cases ourselves and the test is small, so{' '}
+                <a className={LINK} href="/data/orchestrator-lab/invoices-2026-12-22.json" download>look at every mistake</a>.
               </p>
             </div>
-            <ol>
-              {WEEKS.map((w, i) => (
-                <li key={w.name} className="grid gap-x-8 gap-y-3 border-t border-white/10 py-8 sm:grid-cols-[3.5rem_1fr] lg:py-10">
-                  <span className="font-display text-3xl font-semibold tabular-nums leading-none text-[#e9b65a]" aria-label={`Week ${i + 1}`}>{i + 1}</span>
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-white">{w.name}</h3>
-                    <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-white/75">{w.learn}</p>
-                    <p className="mt-4 text-[15px] text-white/60">
-                      You leave with <span className="text-white">{w.leave.charAt(0).toLowerCase() + w.leave.slice(1)}</span>.
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-white/[0.07]">
-        <div className="mx-auto grid max-w-[1760px] lg:grid-cols-2">
+      <section className="py-20 lg:py-32">
+        <div className={WRAP}>
+          <h2 className={`${H2} max-w-4xl`}>What would you hand over first?</h2>
+          <p className={`mb-10 mt-6 max-w-2xl ${LEAD}`}>One job is enough. Pick the one you would miss least.</p>
+          <Jobs />
+        </div>
+      </section>
+
+      <section aria-label="The six weeks">
+        <Desk>
+          <h2 className={`${H2} max-w-2xl`}>Six weeks to clear one desk.</h2>
+          <p className={`mt-6 max-w-[29rem] ${LEAD}`}>Every week your system gets one new part, and a test it has to pass.</p>
+        </Desk>
+      </section>
+
+      <section className="pb-20 lg:py-32">
+        <div className="mx-auto grid max-w-[1760px] lg:grid-cols-2 lg:items-center">
           <Image
             src="/images/orchestrator-lab/frank-teaching.webp"
             alt="Frank Riemer speaking into a microphone to a room, one hand open."
             width={1000}
             height={1000}
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="h-full max-h-[46rem] w-full object-cover object-[50%_30%]"
+            className="aspect-square w-full object-cover object-top sm:aspect-[4/3] lg:aspect-[1/1] lg:max-h-[46rem]"
           />
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 lg:py-24 xl:px-24">
-            <h2 className={H2}>Frank reads everything you hand in.</h2>
-            <p className={LEAD}>
-              Frank Riemer designed enterprise AI Centers of Excellence across EMEA and now builds Starlight Intelligence from Amsterdam. The lab stays at ten people so that one person can read all of it.
-            </p>
+          <div className="px-6 pt-14 sm:px-10 lg:px-16 lg:pt-0 xl:px-24">
+            <h2 className={H2}>Ten people, because Frank reads all of it.</h2>
+            <p className={`mt-6 ${LEAD}`}>Frank Riemer designed enterprise AI Centers of Excellence across EMEA and now builds Starlight Intelligence from Amsterdam.</p>
+            <dl className="mt-10 border-b border-white/[0.12]">
+              {WEEKLY.map(([day, what]) => (
+                <div key={day} className="grid gap-x-6 gap-y-1 border-t border-white/[0.12] py-4 sm:grid-cols-[9.5rem_1fr]">
+                  <dt className="font-medium text-white">{day}</dt>
+                  <dd className="text-[17px] leading-relaxed text-white/80">{what}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-white/[0.07] py-24 lg:py-32">
+      <section id="offer" className="scroll-mt-20 py-20 lg:py-32">
         <div className={WRAP}>
-          <h2 className={`${H2} max-w-4xl`}>Sixteen talks, already sorted.</h2>
-          <p className={LEAD}>
-            Most are by people at Anthropic and OpenAI. We went through each transcript and marked the clips to open first. The list is free: 6 hours 22 minutes, no email needed.
-          </p>
-          <div className="mt-14 border-b border-white/10">
-            {WEEKS.map((w, i) => {
-              const talks = TALKS.filter((t) => t.week === i + 1)
-              return (
-                <details key={w.name} className="group border-t border-white/10" open={i === 0}>
-                  <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-5 outline-none focus-visible:ring-2 focus-visible:ring-[#f0c274] [&::-webkit-details-marker]:hidden">
-                    <span className="w-6 font-display text-xl font-semibold tabular-nums text-[#e9b65a]">{i + 1}</span>
-                    <span className="font-display text-xl font-semibold tracking-tight text-white">{w.name}</span>
-                    <span className="ml-auto text-[15px] text-white/60">{talks.length} talks</span>
-                    <span aria-hidden className="text-2xl font-light text-white/60 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">+</span>
-                  </summary>
-                  <ul className="grid gap-x-14 gap-y-12 pb-14 pt-4 lg:grid-cols-2 lg:pl-11 2xl:grid-cols-3">
-                    {talks.map((t) => (
-                      <li key={t.id}>
-                        <h3 className="text-lg font-medium leading-snug">
-                          <a className={LINK} href={`https://www.youtube.com/watch?v=${t.id}`} target="_blank" rel="noopener noreferrer">{t.title}</a>
-                        </h3>
-                        <p className="mt-1.5 text-sm text-white/60">{t.by}. {t.length}. {t.level}.</p>
-                        <p className="mt-3 text-base leading-relaxed text-white/85">{t.idea}</p>
-                        <p className="mt-2 text-[15px] leading-relaxed text-white/60">{t.note}</p>
-                        <ul className="mt-3">
-                          {t.clips.map(([at, what]) => (
-                            <li key={at}>
-                              <a
-                                className="grid min-h-9 grid-cols-[3.5rem_1fr] items-center text-[15px] text-white/75 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-[#f0c274]"
-                                href={`https://www.youtube.com/watch?v=${t.id}&t=${seconds(at)}s`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <span className="tabular-nums text-[#f0c274]">{at}</span>
-                                {what}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="call" className="scroll-mt-20 py-24 lg:py-32">
-        <div className={WRAP}>
-          <div className="grid gap-x-24 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-            <div>
-              <h2 className={H2}>Bring the mission. We talk for twenty minutes.</h2>
-              <p className={LEAD}>Tell Frank in a few lines, and you talk it through for twenty minutes. If the lab is wrong for you, he says so. If it fits, you get an invoice or a payment link, and your seat is held once it is paid.</p>
+          <div className="rounded-[20px] bg-[#131315] p-7 sm:p-12 xl:p-16">
+            <div className="grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+              <div>
+                <h2 className="text-xl font-medium text-white">The Orchestrator Lab</h2>
+                <p className="mt-4 font-display text-6xl font-semibold tracking-[-0.045em] text-white sm:text-8xl">€1,490</p>
+                <p className="mt-3 text-[17px] text-white/70">plus VAT, for one person</p>
+                <p className="mt-8 max-w-sm text-lg leading-relaxed text-white/85">{LAB.dates}, live online. Up to ten people.</p>
+                <a href="#call" className={`mt-8 ${BUTTON}`}>Ask for a 20-minute call</a>
+                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">You talk first and pay afterwards. Your seat is held once it is paid.</p>
+              </div>
+              <ul className="self-center">
+                {INCLUDED.map((line) => (
+                  <li key={line} className="grid grid-cols-[2.25rem_1fr] py-3 text-lg leading-relaxed text-white/90">
+                    <Check className="mt-1.5 h-5 w-5 text-[#e9b65a]" aria-hidden />
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="mt-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4">
+            <div className="mt-14 grid gap-x-20 gap-y-10 border-t border-white/[0.12] pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-white">Not for you? Leave by 3 March.</h3>
+                <p className="mt-3 max-w-md text-[17px] leading-relaxed text-white/75">For any reason, and you get all your money back.</p>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-white">Your system has to pass your own test.</h3>
+                <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-white/75">If you came every week, handed in your work, and it still does not pass by 26 March, you get all your money back.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-x-20 gap-y-10 lg:mt-20 lg:grid-cols-2">
+            <div>
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-white">Come if</h3>
+              <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-white/80">you run a company, a practice or a team, you use AI most days, and your name is on what it produces.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-white">Stay away if</h3>
+              <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-white/80">you want an introduction to AI, or somebody to build the system for you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-24 lg:pb-36">
+        <div className={`${WRAP} grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]`}>
+          <h2 className={H2}>Before you ask</h2>
+          <div className="border-b border-white/[0.12]">
+            {QUESTIONS.map(([q, a]) => (
+              <details key={q} className="group border-t border-white/[0.12]">
+                <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-[#f0c274] sm:text-xl [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span aria-hidden className="text-2xl font-light text-white/60 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">+</span>
+                </summary>
+                <p className="max-w-2xl pb-7 text-[17px] leading-relaxed text-white/80">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="call" className="relative scroll-mt-0">
+        <div className="relative h-[78svh] overflow-hidden">
+          <Shot name="canal" alt="Someone in a long coat walks along an Amsterdam canal in low spring sun, hands free." className="h-full" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-void to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-void via-void/60 to-transparent" />
+        </div>
+        <div className={`${WRAP} relative -mt-52 pb-24 lg:-mt-64 lg:pb-32`}>
+          <div className="grid gap-x-24 gap-y-14 lg:grid-cols-2">
+            <div>
+              <h2 className={H2}>Friday, 15:00.<br />It’s done, and you didn’t do it.</h2>
+              <p className={`mt-6 max-w-xl ${LEAD}`}>Tell Frank which job you would hand over. You talk it through for twenty minutes, and if the lab is wrong for you, Frank tells you.</p>
+              <ol className="mt-10 max-w-xl space-y-4 text-[17px] leading-relaxed text-white/80">
+                {['You send two or three lines.', 'Frank writes back with a few times, usually within two working days.', 'If it fits, you get an invoice or a payment link after the call.'].map((line, i) => (
+                  <li key={line} className="grid grid-cols-[2rem_1fr]">
+                    <span className="font-display font-semibold text-[#f0c274]">{i + 1}</span>
+                    {line}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="rounded-[20px] bg-[#131315] p-6 sm:p-10">
               <CallForm />
             </div>
-            <div className="lg:col-start-1">
-              <dl className="mt-16 text-[17px] lg:mt-12">
-                {[
-                  ['Price', LAB.price],
-                  ['Dates', LAB.dates],
-                  ['Live', LAB.session],
-                  ['Group', 'Up to ten people'],
-                  ['Included', 'Six live sessions, with the teaching part recorded, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
-                  ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
-                  ['What you need', 'A computer you can install software on, and a paid Claude plan that includes Claude Code. It writes the code. You learn to say what the code must do and to see whether it does. Your system is plain files, so it can move to another tool later.'],
-                  ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
-                  ['What you keep', 'The repository with your mission, memory, tools, evaluations and handover, and the reference system it started from. It runs on your own accounts and stays yours.'],
-                  ['If it does not pass by week six', 'Passing means your system gets through the evaluation you wrote for your own mission in week five, on cases you and Frank agreed. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
-                  ['Wrong for you', 'You are looking for an introduction to AI, or for someone to build the system for you. This is for people who use AI most days and will answer for what it does.'],
-                ].map(([k, v]) => (
-                  <div key={String(k)} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">
-                    <dt className="text-white/60">{k}</dt>
-                    <dd className="leading-relaxed text-white">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
           </div>
-          <p className="mt-20 text-sm leading-relaxed text-white/60">
-            An independent project. The talks belong to the people who made them, and none of them endorses this lab.
-          </p>
+          <p className="mt-20 text-sm leading-relaxed text-white/60">The scenes on this page were made with AI. The photograph of Frank is real.</p>
         </div>
       </section>
       <CallBar />

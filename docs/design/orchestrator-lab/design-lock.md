@@ -1,45 +1,56 @@
 # The Orchestrator Lab, /orchestrator-lab
 
-Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Constitution). Brand pack: FrankX. Base revision 0fa1f77.
+Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Constitution). Brand pack: FrankX. Base revision e511015.
 
-**Reader and job.** A founder, architect or senior professional who uses AI most days and answers for what it does. The page should make them ask for a 20-minute call.
+**Reader and job.** Someone who runs a company, a practice or a team, uses AI most days and has their name on the result. The page should make them ask for a 20-minute call.
 
-**Capture.** The route is new, so there is no earlier version to capture. `/lab`, `/labs` and `/cohorts` are unchanged.
+**Why it was rebuilt.** Frank, 22 December: the header is good, everything below it makes no sense. The page needs to show that we understand the reader's problems and ambition, with real-looking images, a cinematic scroll and a much clearer offer. The first version put a puzzle, two test tables, six definitions and sixteen talks between the reader and the price. Its screens are in the history of this folder.
 
 ## Three directions
 
-| | Opens with | Verdict |
+| | What carries the page | Verdict |
 |---|---|---|
-| 1. The forks | Six steel tuning forks and one gold one | **Chosen.** One object explains the offer: agents do the playing, a person gives the note. It also belongs to Frank, who composes. |
-| 2. The score | The timeline of a real run | Kept as the lower half of the scene. Alone it reads as a project plan. |
-| 3. The letter | A client letter with a guess in it | Kept as the second section. Alone it hides what is for sale. |
+| 1. One desk | The same desk from 22:40 to a clear morning, emptied over six weeks | **Chosen.** It shows the problem, the course and the ambition in one picture. |
+| 2. Four companies | A film strip of four owners, each with a job to hand over | Kept as the job picker. Alone it says who, and never how. |
+| 3. The test | The bad email and the numbers | Kept as the proof. Alone it reads as a lab report. |
+
+## The order
+
+1. Hero, unchanged except for its text. The recorded run and its timeline are gone.
+2. Recognition: late night, still correcting the AI.
+3. Proof: one real email with two mistakes, then 0, 9 and 18 of 18.
+4. Job picker. The choice starts the reader's message in the form.
+5. Six weeks, one desk. The set piece.
+6. Frank and the rhythm of a week.
+7. The offer, both refunds, who should come and who should stay away.
+8. Ten questions.
+9. The ambition and the form.
+
+The talks moved to `/orchestrator-lab/talks`.
 
 ## Decisions
 
-- **Soul spectrum only.** Two golds (`#e9b65a`, `#f0c274`) are sampled from the lit fork, so the button and the metal match. No emerald or cyan in the page body.
-- **One serif word**, "note", in the headline. Poppins and Inter do everything else.
-- **One set piece.** The scene is rendered eight times for each screen shape: once dim, then once for each fork's own light. The page stacks the renders with `screen` and changes opacity, so the light follows the pointer and the recorded run. There is no WebGL and no canvas. All sixteen images together stay under 200 KB.
-- **Sound is asked for.** Forks ring when clicked, or when the reader starts the run. Nothing plays by itself. Pitches are A major; the reader's fork is A.
-- **Reduced motion.** No arrival sweep and no easing between light levels. The run still plays because the reader starts it. Everything readable without it.
-- **No text animation**, no scroll pinning, no countdown, no crossed-out price.
-- **The music dock** uses the existing corner chip on this route, as on `/blueprints`. The wide bar covered the timeline.
+- **One set piece.** Four photographs from one tripod, stacked and changed by opacity while the reader scrolls. The picture is sticky and nothing is pinned. Words scroll normally and are never animated.
+- **Two quiet drifts.** The night and canal photographs move slightly slower than the page. This goes beyond the one-scrubbed-moment rule in `taste.md`, because Frank asked for a cinematic scroll. Transform only.
+- **Sticky and the site shell.** `#main` and `body` hide sideways overflow, which switches off sticky. This page clips instead, through `:has([data-desk])`. No other page changes.
+- **Reduced motion.** The four photographs change at once with the weeks. No drift, no zoom.
+- **Soul spectrum only**, two golds from the lit fork. One serif word.
+- **Phones** get their own crops, the picture in the upper two thirds, and the call bar.
 
-- **Phones get a call bar** between the first screen and the form, because the form sits far down the page.
+## Images
 
-## Independent review, 22 December
-
-A separate reviewer on another model read and used the production build and asked for changes. Fixed: the page did not say it replays the one six-agent run in five that failed; the heading above the measurements claimed too much; the answer appeared off screen; payment terms and entry requirements were missing; phones had a long way to the form; the replay speed was not stated. Not changed: keyboard users pass the seven forks before the play button. The first frame on slow 4G arrives at 3.1 s, held by the site-wide stylesheet, as on `/cohorts`.
+- The desk, the night, the canal and the four jobs were generated on 22 December 2026 with Nano Banana 3 and Seedream 5.5 in Higgsfield. The colour reference was `public/images/blog/black-friday-2026/black-friday-2026-studio-hero.webp`. No face is shown, nobody is presented as a customer, and the page says that the scenes were made with AI.
+- The photograph of Frank is real and unchanged, cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`.
+- The forks are renders made with `scripts/design/orchestrator-lab-forks.py`.
 
 ## Evidence behind the copy
 
-`public/data/orchestrator-lab/test-2026-12-22.json` holds every prompt, output, time, cost and grade. `scripts/tests/orchestrator-lab.test.mjs` fails if a number, quote or timing on the page stops matching it.
+`public/data/orchestrator-lab/invoices-2026-12-22.json` holds the counts and every failure. `scripts/tests/orchestrator-lab.test.mjs` fails if the email, a count or a refund term on the page stops matching.
 
-The first grading rule for the bakers was wrong and was corrected before publication. The page says so.
+The company and the cases are invented and we wrote the answers. The page says so. Not claimed: any income, any hours saved, any outcome for a past member. There are none yet.
 
-Not claimed: that the finding holds beyond these two jobs, any income, any outcome for a past member (there are none yet).
+The founding year follows the offer Frank approved on 22 December (starlightintelligence.ai, `data/founding-circle.json`).
 
-## Sources
+## Checked
 
-- Renders: `scripts/design/orchestrator-lab-forks.py`, made for this page. No stock, no generated imagery.
-- Photo: cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`, already published on `/about`. The slide is outside the crop.
-- Talks: public YouTube videos, linked and not embedded. The list is free and asks for nothing.
+Keyboard use of the picker, the form keeps the reader's own words, reduced motion, 390, 768 and 1440 wide without sideways scroll, Web Interface Guidelines on eight files with 0 findings. Screens are in `screens/`.

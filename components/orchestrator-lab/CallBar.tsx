@@ -8,7 +8,7 @@ export function CallBar(): ReactElement {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const from = document.getElementById('letter')
+    const from = document.getElementById('now')
     const to = document.getElementById('call')
     if (!from || !to) return
     let frame = 0
