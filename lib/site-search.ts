@@ -61,6 +61,36 @@ const MANUAL_ITEMS: SiteSearchItem[] = [
   },
 ]
 
+// The generated route index carries no description and only slug words for
+// these pages, so "consulting" or "book a call" could not find them.
+const SERVICE_PAGES: Partial<Record<string, Pick<SiteSearchItem, 'title' | 'description' | 'tags'>>> = {
+  '/work-with-me': {
+    title: 'Work with me',
+    description: 'AI Architecture Studio services: assessments, architecture sprints and ongoing advisory, with starting prices',
+    tags: ['services', 'consulting', 'consultant', 'hire frank', 'advisory', 'assessment', 'sprint', 'work with frank'],
+  },
+  '/contact': {
+    title: 'Contact',
+    description: 'Send Frank an enquiry about workshops, implementation sprints, partnerships or advisory',
+    tags: ['contact', 'enquiry', 'inquiry', 'email', 'services'],
+  },
+  '/coaching': {
+    title: 'Coaching',
+    description: 'Private 1:1 coaching for AI architects and creators',
+    tags: ['coaching', 'mentoring', 'services', 'advisory'],
+  },
+  '/pricing': {
+    title: 'Pricing',
+    description: 'Free resources, kits, cohort and studio prices on one page',
+    tags: ['pricing', 'prices', 'cost', 'rates', 'services'],
+  },
+  '/connect': {
+    title: 'Connect',
+    description: 'Meet Frank Riemer, AI Architect, and choose how to get in touch',
+    tags: ['connect', 'book a call', 'meeting'],
+  },
+}
+
 const CURATED_HREFS = [
   '/start',
   '/blog',
@@ -146,6 +176,7 @@ function routeToItem(route: RouteIndexRoute): SiteSearchItem {
     group: groupForRoute(route),
     type: route.type || 'page',
     tags: route.tags || [],
+    ...SERVICE_PAGES[route.href],
   }
 }
 
@@ -187,6 +218,8 @@ function scoreItem(item: SiteSearchItem, query: string, tokens: string[]) {
   if (description.includes(query)) score += 35
   if (tags.includes(query)) score += 30
   if (group.includes(query)) score += 15
+  // A visitor who types one of these phrases wants the service page itself.
+  if (SERVICE_PAGES[item.href]?.tags.includes(query)) score += 120
 
   for (const token of tokens) {
     if (!token) continue

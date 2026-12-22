@@ -6,6 +6,7 @@ import { audiences, buildCollaborationMessage, type AudienceId } from '@/content
 import { universityProgrammes, type UniversityProgramme } from '@/content/partnerships/university-programmes'
 import { MEET_AND_GROW_URL } from '@/lib/cta-links'
 import { trackEvent } from '@/lib/analytics'
+import { clearSpamCheck, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 import s from './collaboration.module.css'
 
 export default function CollaborationIntake({ audience, onAudienceChange, challenge, publicBooking, fromSourceCheck = false, programme, onProgrammeChange }: { audience: AudienceId; onAudienceChange: (value: AudienceId) => void; challenge: string; publicBooking?: boolean; fromSourceCheck?: boolean; programme?: UniversityProgramme; onProgrammeChange?: (value?: UniversityProgramme) => void }) {
@@ -37,11 +38,14 @@ export default function CollaborationIntake({ audience, onAudienceChange, challe
           intent: 'partnership', name, email: String(data.get('email') || '').trim(),
           company: String(data.get('company') || '').trim(),
           message: buildCollaborationMessage(audience, format, challenge, detail),
-          source: window.location.pathname, website: String(data.get('website') || ''), consent: data.get('consent') === 'on',
+          source: window.location.pathname, website: String(data.get(SPAM_CHECK_FIELD) || ''), consent: data.get('consent') === 'on',
         }),
       })
       const result = await response.json().catch(() => ({}))
-      if (!response.ok || !result.ok) throw new Error(result.error || 'Your inquiry could not be confirmed. Please try again or email Frank directly.')
+      if (!response.ok || !result.ok) {
+        clearSpamCheck(form, result.code)
+        throw new Error(result.error || 'Your inquiry could not be confirmed. Please try again or email Frank directly.')
+      }
       if (publicBooking) trackEvent('university_inquiry_accepted', { programme: programme?.id ?? 'open', ...(fromSourceCheck ? { case_id: 'source-check' } : {}) })
       setAckSent(Boolean(result.ackSent))
       setStatus('done')
@@ -63,7 +67,7 @@ export default function CollaborationIntake({ audience, onAudienceChange, challe
         {publicBooking && <div className={s.formRow}><label htmlFor="collab-place">Campus or online <span>(optional)</span><input id="collab-place" name="place" maxLength={100} placeholder="City, campus or remote" /></label><label htmlFor="collab-timing">Preferred dates <span>(optional)</span><input id="collab-timing" name="timing" maxLength={70} placeholder="Month, semester or event date" /></label></div>}
         {challenge && <p className={s.selectedChallenge}>Selected challenge: <strong>{challenge}</strong> <a href="#pilot">Change</a></p>}
         <label htmlFor="collab-message">What would you like to explore?<textarea id="collab-message" name="message" required maxLength={publicBooking ? 3200 : 3500} rows={5} placeholder="Your question, the people involved and a useful next step…" /></label>
-        <div className={s.honeypot} aria-hidden="true"><label htmlFor="collab-website">Website<input id="collab-website" name="website" tabIndex={-1} autoComplete="off" maxLength={200} /></label></div>
+        <div className={s.honeypot} aria-hidden="true"><label htmlFor="collab-leave-blank">{SPAM_CHECK_LABEL}<input id="collab-leave-blank" name={SPAM_CHECK_FIELD} tabIndex={-1} autoComplete="off" maxLength={200} /></label></div>
         <label className={s.consent}><input type="checkbox" name="consent" required /><span>I consent to FrankX storing this inquiry to respond. No marketing subscription. <a href="/privacy">Privacy policy</a>.</span></label>
         {status === 'error' && <p className={s.formError} role="alert">{error}</p>}
         <button type="submit" className={s.primary}>{status === 'sending' ? <><Loader2 className={s.spin} size={16} aria-hidden="true" />Sending inquiry…</> : <>Send inquiry to Frank <ArrowRight size={16} aria-hidden="true" /></>}</button>

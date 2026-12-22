@@ -11,6 +11,7 @@ import {
   type TallinnAmplifierRole,
 } from '@/data/tallinn-studio'
 import { trackEvent } from '@/lib/analytics'
+import { clearSpamCheck, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 interface TallinnInterestFormProps {
   defaultRole?: TallinnAmplifierRole
@@ -51,7 +52,7 @@ export function TallinnInterestForm({
         `Desired outcome: ${outcomeLabel}`,
         `Context: ${context || '(not provided)'}`,
       ].join('\n'),
-      website: String(data.get('website') || ''),
+      website: String(data.get(SPAM_CHECK_FIELD) || ''),
       consent: data.get('consent') === 'on',
     }
 
@@ -73,6 +74,7 @@ export function TallinnInterestForm({
       const json = await response.json().catch(() => ({}))
 
       if (!response.ok || !json.ok) {
+        clearSpamCheck(form, json.code)
         throw new Error(json.error || 'Something went wrong. Please try again.')
       }
 
@@ -226,8 +228,8 @@ export function TallinnInterestForm({
       </div>
 
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="tallinn-website">Website</label>
-        <input id="tallinn-website" name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="tallinn-leave-blank">{SPAM_CHECK_LABEL}</label>
+        <input id="tallinn-leave-blank" name={SPAM_CHECK_FIELD} tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-300">

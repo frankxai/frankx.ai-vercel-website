@@ -55,17 +55,13 @@ export const IntakeSchema = z.object({
   email: z.string().trim().email('A valid email is required').max(200),
   company: z.string().trim().max(200).optional().or(z.literal('')),
   message: z.string().trim().min(1, 'A short message is required').max(4000),
-  // Honeypot — bots fill this, humans never see it. Deliberately NOT
-  // constrained to empty here: the route checks `parsed.data.website`
-  // truthiness AFTER validation and pretends success without processing the
-  // submission. If this field rejected non-empty values, a filled honeypot
-  // would fail safeParse() and return a 400 instead — tipping the bot off
-  // and defeating the whole point of a silent drop.
+  // Honeypot: hidden from people, often filled by bots. Deliberately NOT
+  // constrained to empty here: the route checks `parsed.data.website` AFTER
+  // validation and answers with a specific `spam_check` refusal, which the
+  // forms use to clear the field so a real visitor can send again.
   //
-  // Deliberately NO `.trim()`: trimming would normalize a whitespace-only
-  // fill (a single space, a tab) to `''`, which is falsy — the honeypot
-  // check downstream would then treat it as untripped and let the
-  // submission through the full pipeline instead of silently dropping it.
+  // Deliberately NO `.trim()`: trimming would turn a whitespace-only fill into
+  // `''`, and the check downstream would treat it as untripped.
   website: z.string().max(200).optional().or(z.literal('')),
   // Source page (auto-filled by the form) for attribution.
   source: z.string().trim().max(300).optional().or(z.literal('')),
