@@ -137,9 +137,9 @@ export default function AIArchitectPage() {
               The architecture review, as something you can run.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-slate-300">
-              Four checks against a real codebase. Each one names something you can grep, measure, or
-              point at — because a review with no evidence is an opinion. Work through it here, or
-              install it into the coding agent that already has the repository open.
+              Four grep-able checks against a real codebase: model call path, loop shape, trust
+              boundary, and long-run state. Run the MIT skill yourself, or bring the hardest call into
+              the room.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <a
@@ -148,13 +148,13 @@ export default function AIArchitectPage() {
                 className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-100 ${FOCUS_RING}`}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                Get the skill (MIT)
+                Get the review skill (MIT)
               </a>
               <Link
-                href="/ai-architecture"
+                href="/inner-circle"
                 className={`rounded-sm text-sm font-medium text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white ${FOCUS_RING}`}
               >
-                Read the field guide
+                Join the Frontier Lab interest list
               </Link>
             </div>
           </div>
@@ -356,10 +356,10 @@ curl -sSL https://www.frankx.ai${SKILL_PATH} \\
 
           <div className="mt-16 flex flex-wrap items-center gap-5">
             <Link
-              href="/ai-architecture"
+              href="/inner-circle"
               className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-100 ${FOCUS_RING}`}
             >
-              Open the field guide
+              Join the Frontier Lab interest list
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
@@ -367,6 +367,12 @@ curl -sSL https://www.frankx.ai${SKILL_PATH} \\
               className={`rounded-sm text-sm font-medium text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white ${FOCUS_RING}`}
             >
               Inspect the blueprints
+            </Link>
+            <Link
+              href="/founders-circle"
+              className={`rounded-sm text-sm font-medium text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white ${FOCUS_RING}`}
+            >
+              Quarterly architectural judgment: Founders Circle
             </Link>
           </div>
         </div>
