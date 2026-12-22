@@ -1,0 +1,61 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Pause, Play } from 'lucide-react'
+import { focusRing } from './style'
+
+// The first line is the one shown without motion.
+const heroAmbitions = [
+  ['Build', 'your AI OS'],
+  ['Design', 'your AI Center of Excellence'],
+  ['Architect', 'intelligence that compounds'],
+  ['Build', 'your Agentic Creator OS'],
+  ['Build', 'your AI workforce'],
+  ['Become', 'an AI Architect'],
+  ['Get', 'your business agent ready'],
+] as const
+
+export function AmbitionLine() {
+  const reduced = useReducedMotion()
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (reduced || paused) return
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % heroAmbitions.length), 4200)
+    return () => window.clearInterval(timer)
+  }, [reduced, paused])
+
+  return (
+    <div className="flex items-start gap-3">
+      <p className="min-h-[2.5em] min-w-0 font-serif text-[1.6rem] italic leading-tight text-[#f4c588] sm:min-h-[1.3em] sm:text-4xl">
+        {/* Screen readers get one steady line instead of a changing one. */}
+        <span className="sr-only">Build your AI OS</span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={index}
+            aria-hidden="true"
+            className="block"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+          >
+            {heroAmbitions[index][0]} {heroAmbitions[index][1]}
+          </motion.span>
+        </AnimatePresence>
+      </p>
+      {reduced ? null : (
+        <button
+          type="button"
+          onClick={() => setPaused((current) => !current)}
+          aria-label={paused ? 'Play changing headline' : 'Pause changing headline'}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#f6ecdd]/75 transition-colors hover:bg-[#f6ecdd]/10 hover:text-[#f6ecdd] ${focusRing}`}
+        >
+          {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  )
+}
