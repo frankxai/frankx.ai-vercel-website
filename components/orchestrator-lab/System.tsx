@@ -86,7 +86,7 @@ export function System(): ReactElement {
   }, [])
 
   return (
-    <div ref={root} data-system className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-x-12">
+    <div ref={root} data-system className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-x-12">
       {/* The site shell hides sideways overflow, which also switches off `position: sticky`. Clipping does the same job without that. */}
       <style>{'body:has([data-system]),#main:has([data-system]){overflow:visible;overflow-x:clip}'}</style>
 
