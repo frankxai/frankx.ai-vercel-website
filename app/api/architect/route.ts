@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
   const admitted = await admitTurn({
     counter,
-    production: process.env.VERCEL_ENV === 'production',
+    deployed: Boolean(process.env.VERCEL),
     visitor: getClientIdentifier(request),
   })
   if (admitted !== 'ok') return refuse(admitted === 'closed' ? 503 : 429, admitted)

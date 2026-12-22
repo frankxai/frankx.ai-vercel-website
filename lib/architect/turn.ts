@@ -3,12 +3,12 @@ import { parsePartialJson, streamText, tool, type LanguageModel, type ModelMessa
 import { architectInstructions } from './instructions.ts'
 import { blueprintText } from './blueprint-text.ts'
 import { DEFAULT_OFFER_ID, type ResolvedOffer } from './offers.ts'
-import { blueprintSchema, MAX_QUESTIONS, questionSchema, type Blueprint, type Entry, type Question } from './schema.ts'
+import { blueprintSchema, draftSchema, MAX_QUESTIONS, questionSchema, type Blueprint, type Draft, type Entry, type Question } from './schema.ts'
 
 /** Newline-delimited JSON events sent to the page. */
 export type TurnEvent =
   | { type: 'question'; question: Question }
-  | { type: 'draft'; blueprint: Record<string, unknown> }
+  | { type: 'draft'; blueprint: Draft }
   | { type: 'blueprint'; blueprint: Blueprint; offer: ResolvedOffer }
   | { type: 'error' }
 
@@ -96,9 +96,8 @@ async function* attempt({ model, entries, offerIds, resolve, providerOptions, ab
       if (text.length - lastSent < 60) continue
       lastSent = text.length
       const { value } = await parsePartialJson(text)
-      if (value && typeof value === 'object' && !Array.isArray(value)) {
-        yield { type: 'draft', blueprint: withoutLinks(value) as Record<string, unknown> }
-      }
+      const draft = draftSchema.safeParse(value)
+      if (draft.success) yield { type: 'draft', blueprint: withoutLinks(draft.data) }
     } else if (part.type === 'tool-call' && !part.invalid) {
       if (part.toolName === 'ask_question') {
         yield { type: 'question', question: withoutLinks(part.input as Question) }

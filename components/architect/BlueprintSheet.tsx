@@ -5,14 +5,7 @@ import type { ReactNode } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import { WHO_LABEL } from '@/lib/architect/blueprint-text'
 import type { ResolvedOffer } from '@/lib/architect/offers'
-import type { Blueprint } from '@/lib/architect/schema'
-
-/** A page that is still being written can be missing anything, including half of a step. */
-type Draft = {
-  [K in keyof Blueprint]?: Blueprint[K] extends (infer Item)[]
-    ? (Item extends object ? Partial<Item> : Item)[]
-    : Blueprint[K] extends object ? Partial<Blueprint[K]> : Blueprint[K]
-}
+import type { Blueprint, Draft } from '@/lib/architect/schema'
 
 const MARK = {
   person: 'bg-[#171915]',
@@ -58,7 +51,7 @@ function NextStep({ offer, why }: { offer: ResolvedOffer; why: string }) {
 }
 
 export function BlueprintSheet({ blueprint, offer, label, writing = false }: {
-  blueprint: Draft
+  blueprint: Draft & Partial<Pick<Blueprint, 'next_step'>>
   offer?: ResolvedOffer | null
   label: string
   writing?: boolean
