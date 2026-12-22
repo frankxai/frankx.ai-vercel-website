@@ -42,3 +42,13 @@ test('the extra cohort month is bounded and never promises income', () => {
     assert.ok(refund.includes(term), `refund policy must keep: ${term}`)
   }
 })
+
+test('every page that sells the extra month states who qualifies', () => {
+  for (const page of ['app/cohorts/page.tsx', 'app/pricing/page.tsx', 'app/legal/refund/page.tsx']) {
+    const text = fs.readFileSync(page, 'utf8').replace(/\s+/g, ' ')
+    assert.match(text, /weekly session|every session/, `${page}: taking part`)
+    assert.match(text, /submit(ted)? (the|each week&apos;s) (weekly )?work/, `${page}: weekly work`)
+    assert.match(text, /within 14 days/, `${page}: time limit`)
+    assert.match(text, /once per seat/i, `${page}: once per seat`)
+  }
+})

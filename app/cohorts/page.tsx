@@ -136,7 +136,7 @@ export default function CohortsPage() {
               <p className="text-sm font-medium text-emerald-400">After the last session</p>
               <h3 className="mt-2 text-xl font-semibold text-white">Or take another month with me</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                In week one we write down the build you want running and the checks it has to pass. If you did the weekly work and it still isn&apos;t passing them, you get four more weekly group reviews and written feedback on your build, at no extra cost.
+                In week one we write down the build you want running and the checks it has to pass. If you joined every session, live or by recording, and submitted the weekly work, but it still isn&apos;t passing them, you get four more weekly group reviews and written feedback on your build, at no extra cost. Ask within 14 days of the last session. Once per seat.
               </p>
             </div>
           </div>
