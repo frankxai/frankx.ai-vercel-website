@@ -63,3 +63,9 @@ test('all sixteen studio renders ship, under 200 KB together', () => {
   for (const f of files) assert.ok(existsSync(f), f)
   assert.ok(files.reduce((n, f) => n + statSync(f).size, 0) < 200_000)
 })
+
+test('a request the spam check drops is never shown as sent', () => {
+  const form = readFileSync('components/orchestrator-lab/CallForm.tsx', 'utf8')
+  assert.match(form, /ackSent === undefined/)
+  assert.doesNotMatch(form, /name="website"/)
+})
