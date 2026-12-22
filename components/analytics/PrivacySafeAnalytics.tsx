@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
@@ -9,6 +10,9 @@ import { privacySafeBeforeSend } from '@/lib/privacy-safe-analytics-client'
 import { getInboundUtm } from '@/lib/utm'
 
 type PrivacyNavigator = Navigator & { globalPrivacyControl?: boolean }
+
+// Previews, CI and local runs must not count as visits in Cloudflare.
+const PRODUCTION_HOSTS = new Set(['frankx.ai', 'www.frankx.ai'])
 
 /**
  * Privacy-aware wrapper.
@@ -36,6 +40,13 @@ export function PrivacySafeAnalytics() {
     <>
       <Analytics beforeSend={privacySafeBeforeSend} />
       <SpeedInsights />
+      {PRODUCTION_HOSTS.has(window.location.hostname) && (
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          strategy="afterInteractive"
+          data-cf-beacon='{"token": "c144b65d6f5b409fbd74827939733f8c"}'
+        />
+      )}
     </>
   )
 }

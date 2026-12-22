@@ -30,7 +30,7 @@ The bottleneck of modern artificial intelligence is no longer software architect
 
 When 72 Blackwell GPUs and 36 Grace CPUs are packed into a single **NVIDIA GB200 NVL72 rack**, the total power draw exceeds **130 kilowatts**. To put this in perspective: a single server rack now consumes the same electrical power as a neighborhood of 100 homes and generates enough continuous heat to boil several liters of water per minute.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    CLOSED-LOOP LIQUID COOLING TOPOLOGY                      │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -57,7 +57,7 @@ When 72 Blackwell GPUs and 36 Grace CPUs are packed into a single **NVIDIA GB200
 
 ## 1. Why Air Cooling Collapsed at 30 kW
 
-```
+```text
 Q_dot = m_dot × Cp × ΔT
 ```
 
@@ -89,6 +89,8 @@ In addition to fluid dynamics, modern AI factories have eliminated legacy 120V/2
 - Eliminates multiple AC/DC power supply bricks per server node.
 - Reduces copper weight by 60%.
 - Eliminates 8% to 12% in cumulative rectification heat losses inside the datacenter hall.
+
+Those losses sit at the top of the cost stack. What they do to the number a buyer actually cares about is the subject of [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi): power and cooling set the floor of the hourly rate, and verification decides how many of those hours buy a usable result.
 
 ---
 
