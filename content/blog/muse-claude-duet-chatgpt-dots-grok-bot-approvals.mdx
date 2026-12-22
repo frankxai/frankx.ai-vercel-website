@@ -1,0 +1,104 @@
+---
+title: "Muse, Claude Duet, ChatGPT dots and Grok Bot: who approves what"
+description: "Muse, Claude Duet, ChatGPT dots and Grok Bot compared by what each may do alone, when it asks you, and what happens to work while you are away."
+date: "2026-12-22"
+lastUpdated: "2026-12-22"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["Muse", "Claude Duet", "ChatGPT dots", "Grok Bot", "AI Agents"]
+readingGoal: "Give each personal agent one job, based on what it may do without you."
+tldr: "Muse, Claude Duet, ChatGPT dots and Grok Bot can all act in your accounts, and each one asks for permission differently. This comparison uses the vendors' own documentation, checked on 22 December 2026. It covers approvals, unattended work and availability in Europe, then gives a one-page record for passing a job from one agent to another."
+keywords: ["grok bot vs muse", "claude duet vs muse", "chatgpt dots vs muse", "is meta muse safe", "ai agent approvals"]
+schema: ["Article"]
+---
+
+Four personal agents can now work in your accounts while you do something else: Meta's Muse, Anthropic's Claude Duet, OpenAI's dots and Grok Bot. Before you give one of them your inbox, find out what it does when it needs a yes and you are asleep.
+
+The answers below come from each vendor's documentation, read on 22 December 2026. The four agents were not run side by side for this article, so it says nothing about which one does better work.
+
+Your smallest next step: pick one recurring job, give it to one agent, and write down the single action that agent must always ask about.
+
+## The comparison
+
+| | Muse | Claude Duet | ChatGPT dots | Grok Bot |
+|---|---|---|---|---|
+| Who checks an action | A separate agent called Sentinel | Duet asks before important actions | Built-in rules, your Custom Rules and Auto-review | Auto-review, a second model, plus your rules |
+| Can you approve in advance? | Yes, for a session, a task, a period or permanently | Yes, for some actions | Yes, for some actions | Yes, with "Always allow" |
+| When you are away | Meta's pages cited here do not say how long a request waits | Finishes other parts and brings the request back later | Background research can read, but cannot send or change | Requests from unattended work expire after about 30 minutes |
+| In the EU | Available since 7 December 2026 | Not on paid plans billed in the EEA, UK or Switzerland | Available on Plus, Pro and Business plans | The Grok Bot pages cited here state no EU limit |
+
+The sources and the exceptions are in the sections below.
+
+## Muse asks outside the conversation
+
+Meta runs a separate agent, Sentinel, on the host machine. Sentinel decides whether a connector action or a network request is allowed, denied or sent to you. The approval appears in the app's own interface, outside the chat, so text inside the conversation cannot pose as your yes. Meta describes the design in its [Muse safety post](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse), and says there that Muse can still make mistakes.
+
+A permission can last for one action, a session, a task, a set period or indefinitely. Meta's [connector page](https://www.meta.com/help/superintelligence/1687253048996149/) adds that many connectors can be limited to retrieving information. Start a new connector that way.
+
+One setting deserves a look on the first day. "Help improve our AI models" is on by default, according to Meta's [data page](https://www.meta.com/help/superintelligence/2225571704857152/). You can turn it off under Settings, then Data controls.
+
+## Claude Duet comes back with the question
+
+Duet is designed to ask before important actions and before each purchase. If you cannot answer, it finishes the other parts of the job and raises the approval later. Some actions stay off limits even with your approval, including trading securities and moving money between accounts. Duet can also start Claude Code sessions, which makes it a natural fit for engineering work.
+
+Readers in Europe have a limit to plan around. Duet is not available where the paid plan is billed in the EEA, the UK or Switzerland, and Anthropic offers a waitlist. All of this is in the [Duet help article](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). Claude and Claude Code can still take the engineering seat, with you starting the work.
+
+## Dots separate looking from acting
+
+A dot can look for useful updates before you ask. OpenAI calls this proactive research and restricts its tools: they can read connected sources and save private notes, but they cannot message other people, change content through plugins or control a browser. Follow-up actions go through the usual rules.
+
+For the most sensitive actions, such as changing a password or transferring money, you take over and finish the step yourself. Custom Rules can allow, block or require approval for supported actions, but they cannot switch off the core safety requirements. OpenAI lists these in its [dots safety FAQ](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs).
+
+The same page has a limit worth knowing before you connect anything private: you cannot currently view or delete individual dot memories. Deleting the dot starts deletion of its own context. Availability is in OpenAI's [dots announcement](https://openai.com/index/introducing-dots/).
+
+## Grok Bot approvals can run out
+
+Grok Bot uses Auto-review, a second model that checks risky actions before they run. It is on by default, and members can turn it off unless an Enterprise admin enforces it. "Always allow" saves a rule that a model then applies to similar actions, so write narrow rules. The [approvals page](https://docs.grok.com/grok-bot/security/approvals-and-auto-review) explains both.
+
+Two details change how you should organise the work:
+
+- Approval requests from unattended work expire after about 30 minutes, according to the [FAQ](https://docs.grok.com/grok-bot/faq). Schedule jobs that need a yes for hours when you are awake.
+- All your Bots share one computer, and the [security page](https://docs.grok.com/grok-bot/security) says not to use separate Bots as a security boundary. Creating a "finance Bot" does not keep its files away from the others.
+
+## Give each agent one job
+
+This is a starting arrangement based on the documented controls. Change it when your own results disagree.
+
+| Job | Agent | It may do alone | It must ask before |
+|---|---|---|---|
+| Errands, bookings, follow-ups | Muse | Find options and prepare drafts | Sending, booking or paying |
+| Morning brief, planning | ChatGPT dot | Read connected sources and write notes | Contacting anyone |
+| Building and checking software | Claude or Claude Code | Work on a branch and run tests | Merging, deploying or deleting |
+| Watching public conversation | Grok Bot | Collect posts with links | Replying or publishing |
+
+Give each agent only the accounts its job needs. If two agents can both send email from the same address, choose one and set the other to read only where the product allows it.
+
+## Pass work with a written record
+
+Connecting the agents is possible today. [Crosswalk](https://crosswalk.to/agents/muse-and-chatgpt-and-claude-code), for example, offers a shared workspace for Muse, ChatGPT and Claude Code. Its own page says Muse asks for approval on every Crosswalk call, with no "always allow" option, so a scheduled check waits for your tap.
+
+You can start without a connector. Put this record in a note that both agents can read, or paste it across yourself:
+
+```text
+Job:            what should exist when this is finished
+From / to:      which agent did the last step, which does the next
+Inputs:         links to the files and messages that matter
+Already done:   actions taken, with links
+Not allowed:    what the next agent must not do
+Needs my yes:   the exact action, recipient and amount
+Accepted when:  a check a person can make in under a minute
+```
+
+The last line does most of the work. "Research hotels" gives the next agent nothing to check. "Three hotels under €180 with free cancellation, each with a link" can be accepted or sent back in a minute. [Outcome receipts for AI agents](/blog/outcome-receipts-ai-agents-2026) goes further into recording what was delivered.
+
+## Try it with one job this week
+
+1. Choose a job you repeat, such as preparing for a weekly meeting.
+2. Give it to one agent with read-only access.
+3. Fill in the record above, including the acceptance check.
+4. Pass the result to a second agent for one step.
+5. Note every approval request and every mistake.
+
+Add a third agent after the first two have completed the job without a correction. If you are still choosing how much to automate, read [skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) and [what a managed agent team costs](/blog/managed-ai-agent-team-cost-2026).
+
+These products change often. Every statement here was checked against the linked page on 22 December 2026, so open the link before you rely on a limit. None of the four companies sponsored or reviewed this article.
