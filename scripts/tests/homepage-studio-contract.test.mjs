@@ -92,6 +92,7 @@ test('the page rules accept a correct page and reject each broken one', () => {
   const release = 'Star Show Us'
   const links = (id) => ROUTES[id].map((route) => `<a href="${route}">Open</a>`).join('')
   const questions = ['What is FrankX?', "What's next?", ...Array.from({ length: QUESTIONS - 2 }, (_, i) => `Question ${i + 3}?`)]
+  const answers = questions.map((_, i) => (i === 0 ? 'Answer 1, with a link.' : `Answer ${i + 1}.`))
   const body = {
     opening: `<img src="/_next/image?url=%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp"/><h1 id="t">${HEADLINE}</h1><p><span>Build</span> <span>your AI OS</span></p><button type="button" aria-label="Pause changing headline"></button><a href="/architect">Meet your AI Architect</a><a href="/work-with-me">Work with Frank</a><p>Star Show Us</p><button type="button"><svg></svg>Play Star Show Us</button>`,
     systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>' + links('systems'),
@@ -102,10 +103,10 @@ test('the page rules accept a correct page and reject each broken one', () => {
     more: '<h2>More rooms</h2>' + links('more'),
     founders: '<h2>For founders</h2><p>Not affiliated with, endorsed by, or sponsored by Oracle.</p>' + links('founders'),
     letters: '<h2>Letters from the studio</h2><form><input class="text-base disabled:opacity-50" type="email"/><button class="disabled:opacity-50" type="submit">Subscribe</button></form>',
-    questions: '<h2>Questions</h2><h3>What is FrankX?</h3><h3>What&#x27;s<!-- --> next?</h3>' + questions.slice(2).map((question) => `<h3>${question}</h3>`).join(''),
+    questions: '<h2>Questions</h2><h3>What is FrankX?</h3><p>Answer 1, with <a href="/frankx">a link</a>.</p><h3>What&#x27;s<!-- --> next?</h3><p>Answer 2.</p>' + questions.slice(2).map((question, i) => `<h3>${question}</h3><p>${answers[i + 2]}</p>`).join(''),
   }
   const good = {
-    html: `<body><script type="application/ld+json">${JSON.stringify({ '@type': 'FAQPage', mainEntity: questions.map((name) => ({ '@type': 'Question', name })) })}</script><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
+    html: `<body><script type="application/ld+json">${JSON.stringify({ '@type': 'FAQPage', mainEntity: questions.map((name, i) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: answers[i] } })) })}</script><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
   }
   const check = ({ html }) => renderedProblems(html, { release })
   rejectsEach(good, check, {
@@ -130,6 +131,13 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'no newsletter': ['html', 'type="email"', 'type="text"'],
     'email field switched off': ['html', 'type="email"', 'type="email" disabled=""'],
     'form without a send button': ['html', 'type="submit"', 'type="button"'],
+    'question without its answer': ['html', '<p>Answer 2.</p>', ''],
+    'question declared without an answer': ['html', '"text":"Answer 2."', '"text":""'],
+    'whole page hidden': ['html', '<main>', '<main hidden="">'],
+    'section hidden by attribute': ['html', '<section data-home-section="systems">', '<section hidden data-home-section="systems">'],
+    'section hidden by class': ['html', '<section data-home-section="books">', '<section class="mt-4 hidden" data-home-section="books">'],
+    'section hidden by style': ['html', '<section data-home-section="cast">', '<section style="display:none" data-home-section="cast">'],
+    'content hidden inside a section': ['html', body.founders, `<div><div hidden=""><div>x</div>${body.founders}</div></div>`],
     'questions not declared': ['html', 'application/ld+json', 'text/plain'],
     'FRANK-Ω left out': ['html', 'FRANK-Ω keeps', 'A robot keeps'],
     'students page lost': ['html', '<a href="/students">Open</a>', ''],
@@ -147,12 +155,14 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'small text on phones only': ['html', 'text-[17px]', 'text-sm md:text-base'],
     'small text from a shared part': ['html', 'class="text-base disabled', 'class="text-base sm:text-xs disabled'],
   })
-  const dropped = good.html.replace('<h3>Question 3?</h3>', '').replace('{"@type":"Question","name":"Question 3?"},', '')
+  const dropped = good.html.replace('<h3>Question 3?</h3><p>Answer 3.</p>', '').replace(/\{"@type":"Question","name":"Question 3\?".*?\}\},/, '')
   assert.equal(dropped.includes('Question 3?'), false)
   assert.notDeepEqual(check({ html: dropped }), [], 'not caught: a question dropped from the page and its data')
 
   const stillCorrect = {
     'photo from a static import': ['%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp', '%2F_next%2Fstatic%2Fmedia%2Fmusic-lab-studio-v2.1234abcd.webp'],
+    'closed answer': ['<p>Answer 2.</p>', '<div hidden=""><p>Answer 2.</p></div>'],
+    'part shown on wide screens only': ['<p class="text-[17px]">', '<div class="hidden md:block"><p>More</p></div><p class="text-[17px]">'],
     'button words in two elements': ['Meet your AI Architect</a>', 'Meet <span>your AI Architect</span></a>'],
     'small default overridden': ['class="text-[17px]"', 'class="text-sm !text-base"'],
     'small wrapper, normal text': ['<p class="text-[17px]">Built with care.</p>', '<div class="text-sm"><p class="text-base">Built with care.</p></div>'],

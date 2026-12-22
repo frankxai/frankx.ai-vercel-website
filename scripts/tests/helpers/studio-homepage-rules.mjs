@@ -129,6 +129,34 @@ function smallSizes(classes, inherited) {
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 const unescape = (value) => value.replace(/&(#?\w+);/g, (all, name) => ENTITIES[name] ?? all)
 
+function isHidden(attributes) {
+  const classes = (attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/)
+  const shownLater = classes.some((token) => /:(?:block|flex|grid|inline(?:-\w+)?|contents)$/.test(token))
+  return (
+    /\shidden(?=[\s=/]|$)/.test(attributes.replace(/"[^"]*"/g, '')) ||
+    /\sstyle="[^"]*(?:display:\s*none|visibility:\s*hidden)/.test(attributes) ||
+    ((classes.includes('hidden') || classes.includes('invisible')) && !shownLater)
+  )
+}
+
+/** The HTML without elements that are hidden at every screen size. */
+function visible(html) {
+  let out = ''
+  let skipped = null
+  for (const [piece, close, tag, attributes] of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|[^">])*)>|[^<]+|</g)) {
+    const opens = tag && !close && !VOID.has(tag) && !attributes.endsWith('/')
+    if (skipped) {
+      if (tag === skipped.tag) skipped.depth += close ? -1 : Number(opens)
+      if (skipped.depth === 0) skipped = null
+    } else if (tag && !close && isHidden(attributes)) {
+      if (opens) skipped = { tag, depth: 1 }
+    } else {
+      out += piece
+    }
+  }
+  return out
+}
+
 /** Small sizes on text a visitor sees. Icons, empty elements and screen reader text do not count. */
 function smallText(html) {
   const found = new Set()
@@ -159,17 +187,19 @@ function smallText(html) {
   return [...found]
 }
 
-/** The questions the page declares to search engines, whatever way the source writes them. */
+/** The questions and answers the page declares to search engines, whatever way the source writes them. */
 function declaredQuestions(html) {
-  const names = []
+  const declared = []
   const visit = (node) => {
     if (Array.isArray(node)) return node.forEach(visit)
     if (!node || typeof node !== 'object') return
-    if (node['@type'] === 'Question') names.push(String(node.name))
+    if (node['@type'] === 'Question') {
+      declared.push({ question: String(node.name).replace(/\s+/g, ' ').trim(), answer: String(node.acceptedAnswer?.text ?? '') })
+    }
     Object.values(node).forEach(visit)
   }
   for (const [, json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) visit(JSON.parse(json))
-  return names.map((name) => name.replace(/\s+/g, ' ').trim())
+  return declared
 }
 
 const enabled = (tag) => Boolean(tag) && !/\sdisabled(?=[\s=/>])/.test(tag.replace(/\bclass="[^"]*"/g, ''))
@@ -179,7 +209,7 @@ export function renderedProblems(html, { release }) {
   const { found, need } = collector()
   const questions = declaredQuestions(html)
   const clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, '')
-  const main = clean.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
+  const main = visible(clean).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
   const text = textOf(main)
 
   const marks = [...main.matchAll(/<section\b[^>]*\bdata-home-section="([^"]+)"/g)]
@@ -219,7 +249,11 @@ export function renderedProblems(html, { release }) {
   need(enabled(form.match(/<input\b[^>]*type="email"[^>]*>/)?.[0]), 'the newsletter form has no usable email field')
   need(enabled(form.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0]), 'the newsletter form cannot be sent')
   need(questions.length >= QUESTIONS, `expected at least ${QUESTIONS} questions, found ${questions.length}`)
-  need(questions.every((question) => says('questions', question)), 'a declared question is not on the page')
+  need(questions.every(({ question }) => says('questions', question)), 'a declared question is not on the page')
+  // A closed answer may be hidden until a visitor opens it, but it has to be in the page.
+  const squeeze = (value) => value.replace(/\s+/g, '')
+  const last = squeeze(textOf(clean.slice(Math.max(0, clean.indexOf('data-home-section="questions"')))))
+  need(questions.every(({ answer }) => answer.trim() !== '' && last.includes(squeeze(answer))), 'a question has no answer on the page')
 
   for (const [, id] of SECTIONS.slice(1)) {
     const title = (section[id] ?? '').match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? ''
