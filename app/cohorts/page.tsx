@@ -5,15 +5,15 @@ import { EmailSignup } from '@/components/email-signup'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Cohorts — AI Architect Academy 2027 founding cohort',
+  title: 'Cohorts in 2027: Orchestrator Lab and AI Architect Academy',
   description:
-    'AI Architect Academy Q1 2027 founding cohort reservation, L&D invoice template, and honest pre-financing terms. No card charged today.',
+    'The Orchestrator Lab starts 1 February 2027. The AI Architect Academy founding cohort follows later in the year: reservation, L&D invoice template, and honest pre-financing terms. No card charged today.',
   path: '/cohorts',
 })
 
 const SCHEDULE = [
   {
-    window: 'Q1 2027 (Feb – Mar)',
+    window: 'Later in 2027, after the Orchestrator Lab',
     title: 'AI Architect Academy — Founding Cohort',
     price: '€1,450 founding pre-sell (€2,250 standard)',
     cap: '25 seats maximum',
@@ -71,8 +71,15 @@ export default function CohortsPage() {
           <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             2027 Cohort Calendar
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Seat caps reflect direct live review bandwidth. Exact dates and the checkout link go to the reservation list first. Nothing here is charged until both are published.
+          <Link
+            href="/orchestrator-lab"
+            className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/[0.04] p-6 transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:p-8"
+          >
+            <span className="text-xl font-semibold text-white sm:text-2xl">The Orchestrator Lab</span>
+            <span className="text-sm text-zinc-300">1 February to 12 March. Ten people, €1,490 plus VAT.</span>
+          </Link>
+          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            For the AI Architect Academy, exact dates and the checkout link go to the reservation list first. Nothing is charged until both are published.
           </p>
 
           <div className="mt-10 space-y-6">
@@ -188,7 +195,7 @@ export default function CohortsPage() {
                 </span>
               </div>
               <h2 className="mt-4 text-xl font-semibold text-white">
-                Need manager sign-off for Q4 or Q1 training budget?
+                Need manager sign-off for training budget?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                 Every cohort includes a VAT-compliant EU Eenmanszaak invoice (entity details on{' '}
@@ -198,7 +205,7 @@ export default function CohortsPage() {
                 ) and syllabus PDF. Share or copy the manager email below:
               </p>
               <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-black/50 p-4 font-mono text-xs leading-relaxed text-zinc-300">
-{`Program: AI Architect Academy — Q1 2027 Cohort
+{`Program: AI Architect Academy — 2027 Cohort
 Tuition: €1,450 Founding Rate (L&D reimbursable)
 Outcomes: Trust-boundary firewalls, eval admission gates,
   multi-agent cost routing & internal team teardown.
