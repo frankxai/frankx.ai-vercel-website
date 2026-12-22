@@ -91,8 +91,9 @@ export function sourceProblems({ page, home, parts, hasOrigin }) {
   const pause = all.match(/<button\b(?:(?!<\/button>)[\s\S])*?changing headline(?:(?!<\/button>)[\s\S])*/)?.[0] ?? ''
   need(/\bonClick=\{/.test(pause), 'the pause button does nothing')
   need(/useReducedMotion|prefers-reduced-motion/.test(all), 'reduced motion is not handled')
+  need(/<EmailSignup\b/.test(all), 'the newsletter must use the shared sign-up form')
 
-  need(!/\bautoPlay\b|autoplay=(?:1|true)/.test(all), 'media must never start by itself')
+  need(!/\bautoPlay\b(?!=\{false\})|autoplay=(?:1|true)/.test(all), 'media must never start by itself')
   for (const [, image] of all.matchAll(/["'](\/images\/(?:home|flagship-preview)\/[^"']+)["']/g)) {
     need(hasOrigin(image), `no origin file for ${image}`)
   }
@@ -124,9 +125,25 @@ function tooSmall(token) {
   return Boolean(size) && Number(size[1]) * (size[2] === 'px' ? 1 : 16) < 16
 }
 
-/** `html` is the served page. `questions` and `release` come from the files that feed it. */
-export function renderedProblems(html, { questions, release }) {
+/** The questions the page declares to search engines, whatever way the source writes them. */
+function declaredQuestions(html) {
+  const names = []
+  const visit = (node) => {
+    if (Array.isArray(node)) return node.forEach(visit)
+    if (!node || typeof node !== 'object') return
+    if (node['@type'] === 'Question') names.push(String(node.name))
+    Object.values(node).forEach(visit)
+  }
+  for (const [, json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) visit(JSON.parse(json))
+  return names.map((name) => name.replace(/\s+/g, ' ').trim())
+}
+
+const enabled = (tag) => Boolean(tag) && !/\sdisabled(?=[\s=/>])/.test(tag.replace(/\bclass="[^"]*"/g, ''))
+
+/** `html` is the served page. `release` is the title in data/homepage-featured-release.ts. */
+export function renderedProblems(html, { release }) {
   const { found, need } = collector()
+  const questions = declaredQuestions(html)
   const clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, '')
   const main = clean.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
   const text = textOf(main)
@@ -142,24 +159,28 @@ export function renderedProblems(html, { questions, release }) {
   const headings = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({ level: m[1], text: textOf(m[2]) }))
   const first = headings.filter((h) => h.level === '1')
   need(first.length === 1 && first[0].text === HEADLINE, `the h1 must read "${HEADLINE}" and nothing else`)
-  for (const heading of headings) {
+  // Level 3 holds titles of books and articles, which keep their own style. So does the release.
+  for (const heading of headings.filter((h) => h.level !== '3' && h.text !== release)) {
     need(!/\.$/.test(heading.text), `heading ends in a full stop: ${heading.text}`)
-    // Titles of books, articles and releases keep their own capitals.
-    if (heading.level !== '3' && heading.text !== release) need(!shouts(heading.text), `heading is not in sentence case: ${heading.text}`)
+    need(!shouts(heading.text), `heading is not in sentence case: ${heading.text}`)
   }
 
   need(says('opening', 'Build your AI OS'), 'the first rotating line is not in the opening')
   need(inside('opening', /<button\b[^>]*aria-label="(?:Pause|Play) changing headline"/), 'the pause button is not in the opening')
-  need(inside('opening', /music-lab-studio-v2\.webp/), 'the studio photo is not in the opening')
+  // A static import adds a hash: music-lab-studio-v2.1234abcd.webp.
+  need(inside('opening', /music-lab-studio-v2(?:\.[\w-]+)?\.webp/), 'the studio photo is not in the opening')
   need(inside('opening', /href="\/architect"[^>]*>(?:(?!<\/a>)[\s\S])*Meet your AI Architect/), 'first button missing')
   need(inside('opening', /href="\/work-with-me"[^>]*>(?:(?!<\/a>)[\s\S])*Work with Frank/), 'second button missing')
   need(says('opening', release) && inside('opening', /<button\b(?:(?!<\/button>)[\s\S])*\b(?:Play|Listen)\b(?! changing)/), 'the release cannot be played in the opening')
 
   need(says('release', release), 'the current release is not in its section')
+  need(says('cast', 'Mini Frank') && says('cast', 'FRANK-Ω'), 'the cast needs Mini Frank and FRANK-Ω')
   need(count('books', '/books') >= 3, 'the shelf shows fewer than three books')
   need(count('writing', '/blog') >= 4, 'fewer than four articles')
-  need(inside('letters', /<input\b[^>]*type="email"/), 'newsletter sign-up missing')
-  need(questions.length > 0 && questions.every((question) => says('questions', question)), 'a question is missing')
+  const form = (section.letters ?? '').match(/<form\b[\s\S]*?<\/form>/)?.[0] ?? ''
+  need(enabled(form.match(/<input\b[^>]*type="email"[^>]*>/)?.[0]), 'the newsletter form has no usable email field')
+  need(enabled(form.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0]), 'the newsletter form cannot be sent')
+  need(questions.length > 0 && questions.every((question) => says('questions', question)), 'a question is missing, on the page or in its structured data')
 
   const links = new Set([...main.matchAll(/href="([^"#?]*)/g)].map((m) => m[1]))
   for (const route of ROUTES) need(links.has(route), `no link to ${route}`)

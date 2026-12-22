@@ -80,9 +80,8 @@ test('homepage server HTML stays inside its byte budget', async () => {
     console.log('homepage HTML: ' + local + ' B local, ' + bytes + ' B production-equivalent (budget ' + HOMEPAGE_HTML_BUDGET_BYTES + ' B)')
     assert.ok(bytes <= HOMEPAGE_HTML_BUDGET_BYTES, 'homepage HTML is ' + bytes + ' B production-equivalent (' + local + ' B local), over the ' + HOMEPAGE_HTML_BUDGET_BYTES + ' B budget (#1369)')
     if (/<HomeStudio\b/.test(readFileSync('app/page.tsx', 'utf8'))) {
-      const questions = [...readFileSync('app/page.tsx', 'utf8').matchAll(/question: '((?:[^'\\]|\\.)*)'/g)].map((m) => m[1].replace(/\\'/g, "'"))
-      const release = readFileSync('data/homepage-featured-release.ts', 'utf8').match(/\btitle: '([^']+)'/)[1]
-      assert.deepEqual(renderedProblems(html, { questions, release }), [])
+      const release = readFileSync('data/homepage-featured-release.ts', 'utf8').match(/\btitle: (['"`])(.+?)\1/)[2]
+      assert.deepEqual(renderedProblems(html, { release }), [])
       return
     }
     // The Mind Palace rooms render once for every breakpoint, not once per breakpoint.

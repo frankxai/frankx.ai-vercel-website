@@ -59,6 +59,8 @@ const reduced = useReducedMotion()
 window.setInterval(next, 4000)
 <span>{heroAmbitions[index % heroAmbitions.length][0]}</span>
 <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play changing headline' : 'Pause changing headline'}></button>
+<EmailSignup listType="newsletter" />
+<audio autoPlay={false} controls />
 <Image src="/images/home/music-lab-studio-v2.webp" />`,
   }
   const check = (input) => sourceProblems({ hasOrigin: () => true, ...input })
@@ -73,7 +75,8 @@ window.setInterval(next, 4000)
     'rotating line never changes': ['parts', 'window.setInterval(next, 4000)', ''],
     'pause button without an action': ['parts', 'onClick={() => setPaused(!paused)} ', ''],
     'motion for everyone': ['parts', 'useReducedMotion()', 'false'],
-    'plays by itself': ['parts', '<Image', '<audio autoPlay /><Image'],
+    'plays by itself': ['parts', 'autoPlay={false}', 'autoPlay'],
+    'own form instead of the shared one': ['parts', '<EmailSignup listType="newsletter" />', ''],
   })
   const swapped = good.home.split('\n')
   ;[swapped[1], swapped[2]] = [swapped[2], swapped[1]]
@@ -83,23 +86,22 @@ window.setInterval(next, 4000)
 
 test('the page rules accept a correct page and reject each broken one', () => {
   const release = 'Star Show Us'
-  const questions = ['What is FrankX?', "What's next?"]
   const body = {
     opening: `<img src="/_next/image?url=%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp"/><h1 id="t">${HEADLINE}</h1><p><span>Build</span> <span>your AI OS</span></p><button type="button" aria-label="Pause changing headline"></button><a href="/architect">Meet your AI Architect</a><a href="/work-with-me">Work with Frank</a><p>Star Show Us</p><button type="button"><svg></svg>Play Star Show Us</button>`,
     systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>',
     release: '<h2>Star Show Us</h2>',
-    cast: '<h2>Meet Mini Frank</h2>',
+    cast: '<h2>Meet Mini Frank</h2><p>FRANK-Ω keeps him company.</p>',
     books: '<h2>Some of it ends up as books</h2><h3>The Wordless Laws: In Practice</h3><a href="/books/a">A</a><a href="/books/b">B</a><a href="/books/c">C</a>',
     writing: '<a href="/blog/a">A</a><a href="/blog/b">B</a><a href="/blog/c">C</a><a href="/blog/d">D</a>',
     more: ROUTES.slice(2).map((route) => `<a href="${route}">Open</a>`).join(''),
     founders: '<p>Not affiliated with, endorsed by, or sponsored by Oracle.</p>',
-    letters: '<form><input class="text-base" type="email"/></form>',
+    letters: '<form><input class="text-base disabled:opacity-50" type="email"/><button class="disabled:opacity-50" type="submit">Subscribe</button></form>',
     questions: '<h3>What is FrankX?</h3><h3>What&#x27;s<!-- --> next?</h3>',
   }
   const good = {
-    html: `<body><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
+    html: `<body><script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FrankX?"},{"@type":"Question","name":"What's next?"}]}</script><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
   }
-  const check = ({ html }) => renderedProblems(html, { questions, release })
+  const check = ({ html }) => renderedProblems(html, { release })
   rejectsEach(good, check, {
     'section missing': ['html', 'data-home-section="letters"', 'data-home-section="other"'],
     'two sections swapped': ['html', '<section data-home-section="systems">', '<section data-home-section="release"></section><section data-home-section="systems">'],
@@ -115,6 +117,10 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'too few articles': ['html', '<a href="/blog/d">D</a>', ''],
     'a question dropped': ['html', '<h3>What is FrankX?</h3>', ''],
     'no newsletter': ['html', 'type="email"', 'type="text"'],
+    'email field switched off': ['html', 'type="email"', 'type="email" disabled=""'],
+    'form without a send button': ['html', 'type="submit"', 'type="button"'],
+    'questions not declared': ['html', 'application/ld+json', 'text/plain'],
+    'FRANK-Ω left out': ['html', 'FRANK-Ω keeps', 'A robot keeps'],
     'students page lost': ['html', '<a href="/students">Open</a>', ''],
     'Oracle sentence gone': ['html', 'Not affiliated with', 'Friends with'],
     'price shown': ['html', '>Open<', '>€2,997 per quarter<'],
@@ -126,6 +132,8 @@ test('the page rules accept a correct page and reject each broken one', () => {
     'Innovation Architect': ['html', '>Built with care.<', '>Innovation Architect<'],
     'capitals by style': ['html', 'text-4xl', 'text-4xl sm:uppercase'],
     'small text in pixels': ['html', 'text-[17px]', 'text-[15px]'],
-    'small text from a shared part': ['html', 'class="text-base"', 'class="text-base sm:text-xs"'],
+    'small text from a shared part': ['html', 'class="text-base disabled', 'class="text-base sm:text-xs disabled'],
   })
+  const imported = good.html.replace('%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp', '%2F_next%2Fstatic%2Fmedia%2Fmusic-lab-studio-v2.1234abcd.webp')
+  assert.deepEqual(check({ html: imported }), [], 'the studio photo may also come from a static import')
 })

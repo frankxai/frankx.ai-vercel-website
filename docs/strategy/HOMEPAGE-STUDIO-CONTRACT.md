@@ -72,9 +72,9 @@ Their own pages stay. The test requires a link to each page on this site that th
 The rules live in `scripts/tests/helpers/studio-homepage-rules.mjs`. They do nothing to the current page and apply from the moment `app/page.tsx` shows `HomeStudio`.
 
 - **The code**, in `homepage-studio-contract.test.mjs`, as part of `test:homepage-release`: every room is there and receives its books, articles, questions and release. The rotating line is shown, changes and can be paused. Reduced motion is handled, nothing plays by itself, and pictures have an origin file.
-- **The finished page**, in `homepage-html-budget.rendered.test.mjs`, which already runs after each build: the order of the sections, the headline, the buttons, real books, articles and questions, all links, headings, Frank's title, prices and text size. Each section carries `data-home-section` with its name. This also covers shared parts such as the sign-up form. The size budget of 305,000 bytes stays.
+- **The finished page**, in `homepage-html-budget.rendered.test.mjs`, which already runs after each build: the order of the sections, the headline, the buttons, both characters, real books, articles and questions, a sign-up form that can be sent, all links, headings, Frank's title, prices and text size. Each section carries `data-home-section` with its name. This also covers shared parts such as the sign-up form. The size budget of 305,000 bytes stays.
 
-Both sets of rules run against a small sample on every release check. They have to accept the correct sample and reject 39 broken ones.
+Both sets of rules run against a small sample on every release check. They have to accept the correct sample and reject every broken one.
 
 `homepage-mind-palace-contract.test.mjs` insisted that `app/page.tsx` shows `HomePageElite`. It now accepts either page, and exactly one of them. The count of nine atlas rooms applies only to the current page.
 
