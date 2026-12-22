@@ -118,6 +118,38 @@ export default function CohortsPage() {
         </div>
       </section>
 
+      {/* Guarantee */}
+      <section id="guarantee" className="border-b border-white/[0.06] py-16 lg:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            What happens if it doesn&apos;t work for you
+          </h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
+              <p className="text-sm font-medium text-emerald-400">First 30 days</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">Take your money back</h3>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                Write &ldquo;refund&rdquo; in reply to your receipt within 30 days of kickoff. You get the full amount back and you don&apos;t have to explain why.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.03] p-7">
+              <p className="text-sm font-medium text-emerald-400">After the last session</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">Or take another month with me</h3>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                In week one we write down the build you want running and the checks it has to pass. If you did the weekly work and it still isn&apos;t passing them, you get four more weekly group reviews and written feedback on your build, at no extra cost.
+              </p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            This covers the build we agree on. It isn&apos;t a promise of income. The exact terms are in the{' '}
+            <Link href="/legal/refund" className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200">
+              refund policy
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* Founding Members & Pre-Financing Contract */}
       <section className="border-b border-white/[0.06] py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -136,7 +168,7 @@ export default function CohortsPage() {
                 <li className="flex gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">30-day guarantee from kickoff:</strong> Your refund clock starts on cohort Day 1 or v1.0 delivery, not on pre-sell payment day.
+                    <strong className="text-white">30 days from kickoff:</strong> Your refund clock starts on cohort Day 1 or v1.0 delivery, not on pre-sell payment day.
                   </span>
                 </li>
                 <li className="flex gap-2.5">

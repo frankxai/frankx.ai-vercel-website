@@ -20,3 +20,25 @@ test('pricing and the refund policy advertise the same 30-day window for digital
     'refund policy must keep the pre-sell checkout boundary',
   )
 })
+
+test('no page contradicts the 30-day window for kits, templates and cohorts', () => {
+  const pages = [
+    'app/terms/page.tsx',
+    'app/build/template-pack/page.tsx',
+    'app/ai-architecture/templates/page.tsx',
+    'app/cohorts/page.tsx',
+    'app/pricing/page.tsx',
+  ]
+  for (const page of pages) {
+    const text = fs.readFileSync(page, 'utf8')
+    assert.match(text, /30[ -]days?/, `${page} must state the 30-day window`)
+    assert.doesNotMatch(text, /14-day (no-questions )?refund|cannot offer refunds|are non-refundable/, page)
+  }
+})
+
+test('the extra cohort month is bounded and never promises income', () => {
+  const refund = fs.readFileSync('app/legal/refund/page.tsx', 'utf8')
+  for (const term of ['four weekly group reviews', 'within 14 days of the last session', 'once per seat', 'not a promise of income']) {
+    assert.ok(refund.includes(term), `refund policy must keep: ${term}`)
+  }
+})
