@@ -57,7 +57,7 @@ const WEEKLY = [
 ]
 
 const INCLUDED = [
-  'Six live evenings, with recordings of the teaching',
+  'Six live Tuesdays, 18:00 to 19:30 in Amsterdam, with recordings of the teaching',
   'A written answer from Frank to everything you hand in',
   'Half an hour alone with Frank in week three',
   'The Thursday hour, until the end of June',
@@ -220,6 +220,7 @@ export default function OrchestratorLabPage(): ReactElement {
                 </div>
               ))}
             </dl>
+            <p className="mt-4 text-[15px] text-white/60">All times are Amsterdam time.</p>
           </div>
         </div>
       </section>

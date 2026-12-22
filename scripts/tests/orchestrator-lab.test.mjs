@@ -32,6 +32,8 @@ test('the approved price, dates and refund terms are on the page', () => {
     'Until 3 March you can leave for any reason and get all your money back',
     'we keep working on it with you until 26 March. If it does not pass then, you get all your money back.',
     '€1,490',
+    'Six live Tuesdays, 18:00 to 19:30 in Amsterdam',
+    'All times are Amsterdam time.',
     'The scenes on this page were made with AI. The photograph of Frank is real.',
   ]) assert.ok(page.includes(line), line)
 })
