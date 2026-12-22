@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
   const admitted = await admitCheck({
     counter,
-    production: process.env.VERCEL_ENV === 'production',
+    deployed: Boolean(process.env.VERCEL),
     visitor: getClientIdentifier(request),
     site: address.hostname.replace(/^www\./, ''),
   })

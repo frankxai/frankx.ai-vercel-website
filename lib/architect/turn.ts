@@ -4,13 +4,13 @@ import { architectInstructions } from './instructions.ts'
 import { blueprintText } from './blueprint-text.ts'
 import { DEFAULT_OFFER_ID, type ResolvedOffer } from './offers.ts'
 import { journeyById, type JourneyId } from './journeys.ts'
-import { blueprintSchema, questionSchema, type Blueprint, type Entry, type Question } from './schema.ts'
+import { blueprintSchema, draftSchema, questionSchema, type Blueprint, type Draft, type Entry, type Question } from './schema.ts'
 import { withoutLinks } from './without-links.ts'
 
 /** Newline-delimited JSON events sent to the page. */
 export type TurnEvent =
   | { type: 'question'; question: Question }
-  | { type: 'draft'; blueprint: Record<string, unknown> }
+  | { type: 'draft'; blueprint: Draft }
   | { type: 'blueprint'; blueprint: Blueprint; offer: ResolvedOffer }
   | { type: 'error' }
 
@@ -87,9 +87,8 @@ async function* attempt({ model, journey = 'job', entries, offerIds, resolve, pr
       if (text.length - lastSent < 60) continue
       lastSent = text.length
       const { value } = await parsePartialJson(text)
-      if (value && typeof value === 'object' && !Array.isArray(value)) {
-        yield { type: 'draft', blueprint: withoutLinks(value) as Record<string, unknown> }
-      }
+      const draft = draftSchema.safeParse(value)
+      if (draft.success) yield { type: 'draft', blueprint: withoutLinks(draft.data) }
     } else if (part.type === 'tool-call' && !part.invalid) {
       if (part.toolName === 'ask_question') {
         yield { type: 'question', question: withoutLinks(part.input as Question) }

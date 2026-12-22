@@ -28,7 +28,7 @@ Builds on the [first release](../architect/design-lock.md). The desk on the left
 - It submits nothing and says so. It never claims that a task works.
 - It opens public addresses only. Each redirect and each resolved address is checked, and the connection uses the address that was checked.
 - The front page is opened because the visitor asked for it. After that it follows robots.txt.
-- Limits: 6 checks per visitor per hour, 10 per website per hour, 100 per day in total. Production closes when the counter is missing.
+- Limits: 6 checks per visitor per hour, 10 per website per hour, 100 per day in total. Every deployment, previews included, closes when the counter is missing.
 - `/agent-ready` keeps its technical checks for developers and is unchanged.
 
 ## Evidence

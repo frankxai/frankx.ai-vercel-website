@@ -263,13 +263,13 @@ test('a site that refuses or is not there is reported as that', async () => {
 test('checks have their own limits per visitor, per site and per day', async () => {
   const counts = new Map()
   const counter = { incr: async key => counts.set(key, (counts.get(key) ?? 0) + 1).get(key), expire: async () => 1 }
-  const ask = (visitor, at) => admitCheck({ counter, production: true, visitor, site: at })
+  const ask = (visitor, at) => admitCheck({ counter, deployed: true, visitor, site: at })
   for (let i = 0; i < CHECKS_PER_VISITOR; i++) assert.equal(await ask('a', `${i}.example`), 'ok')
   assert.equal(await ask('a', 'x.example'), 'slow-down')
   for (let i = 0; i < CHECKS_PER_SITE; i++) assert.equal(await ask(`s${i}`, 'one.example'), 'ok')
   assert.equal(await ask('late', 'one.example'), 'slow-down')
   for (let i = CHECKS_PER_VISITOR + CHECKS_PER_SITE; i < CHECKS_PER_DAY; i++) assert.equal(await ask(`d${i}`, `d${i}.example`), 'ok')
   assert.equal(await ask('last', 'last.example'), 'closed')
-  assert.equal(await admitCheck({ counter: null, production: true, visitor: 'a', site: 'b' }), 'closed')
+  assert.equal(await admitCheck({ counter: null, deployed: true, visitor: 'a', site: 'b' }), 'closed')
   assert.doesNotMatch([...counts.keys()].join(), /one\.example/)
 })

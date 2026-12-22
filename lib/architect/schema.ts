@@ -42,6 +42,26 @@ export const blueprintSchema = z.object({
   }),
 })
 
+const words = z.string().optional().catch(undefined)
+const wordList = z.array(z.string()).optional().catch(undefined)
+
+/** A page still being written can miss anything. A field of the wrong type counts as missing, so it never reaches the page. */
+export const draftSchema = z.object({
+  title: words,
+  outcome: words,
+  parts: z.array(z.object({
+    name: words,
+    who: blueprintSchema.shape.parts.element.shape.who.optional().catch(undefined),
+    job: words,
+  }).catch({})).optional().catch(undefined),
+  first_build: z.object({ scope: words, done_when: words }).optional().catch(undefined),
+  steps: wordList,
+  risk: z.object({ what: words, guard: words }).optional().catch(undefined),
+  leave_out: words,
+  assumptions: wordList,
+})
+
+export type Draft = z.infer<typeof draftSchema>
 export type Question = z.infer<typeof questionSchema>
 export type Blueprint = z.infer<typeof blueprintSchema>
 

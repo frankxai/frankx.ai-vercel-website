@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics'
 import { INTAKE_KEY, intakeText } from '@/lib/architect/intake'
 import { JOURNEYS, type JourneyId } from '@/lib/architect/journeys'
 import type { ResolvedOffer } from '@/lib/architect/offers'
-import type { Entry, Question } from '@/lib/architect/schema'
+import type { Draft, Entry, Question } from '@/lib/architect/schema'
 import type { TurnEvent } from '@/lib/architect/turn'
 
 import { readEvents } from './readEvents'
@@ -21,7 +21,7 @@ const EMPTY: Session = { journey: 'job', entries: [], question: null, offer: nul
 export function useArchitect() {
   const [session, setSession] = useState<Session>(EMPTY)
   const [text, setText] = useState('')
-  const [draft, setDraft] = useState<Record<string, unknown> | null>(null)
+  const [draft, setDraft] = useState<Draft | null>(null)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<Problem | null>(null)
   const [cleared, setCleared] = useState<Session | null>(null)

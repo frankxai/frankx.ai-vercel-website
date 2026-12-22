@@ -139,6 +139,29 @@ test('a blueprint streams as a draft, then arrives whole with links removed', as
   assert.doesNotMatch(JSON.stringify(final.blueprint), /https?:/)
 })
 
+test('a draft with fields of the wrong type never reaches the page', async () => {
+  const wrong = {
+    title: { text: 'x' }, outcome: 'It works.', parts: 'none', first_build: ['a'], steps: [{ do: 'x' }],
+    risk: 4, assumptions: 'none', leave_out: 'Automatic sending, for now, until the drafts hold up.',
+  }
+  const model = modelAnswering({ tool: 'write_blueprint', input: wrong }, { tool: 'write_blueprint', input: blueprint })
+  const events = await turn(model)
+  const drafts = events.filter(event => event.type === 'draft').map(event => event.blueprint)
+  assert.ok(drafts.some(draft => draft.outcome === 'It works.'), 'the sound fields still show')
+  for (const draft of drafts) {
+    for (const key of ['title', 'outcome', 'leave_out']) assert.ok(['string', 'undefined'].includes(typeof draft[key]), key)
+    for (const key of ['parts', 'steps', 'assumptions']) assert.ok(draft[key] === undefined || Array.isArray(draft[key]), key)
+    for (const step of draft.steps ?? []) assert.equal(typeof step, 'string')
+  }
+  assert.equal(events.at(-1).type, 'blueprint')
+})
+
+test('both routes count every Vercel deployment as deployed', () => {
+  for (const path of ['app/api/architect/route.ts', 'app/api/architect/website/route.ts']) {
+    assert.match(read(path), /deployed: Boolean\(process\.env\.VERCEL\)/)
+  }
+})
+
 test('an offer that cannot open is replaced along with its reason', async () => {
   const resolve = id => (id === 'guide-founder-stack' ? resolveOffer(id, records, outbound, now) : null)
   const final = (await turn(modelAnswering({ tool: 'write_blueprint', input: blueprint }), undefined, resolve)).at(-1)
@@ -209,17 +232,17 @@ function memoryCounter() {
   }
 }
 
-test('production closes when the counter is missing or failing', async () => {
-  const base = { production: true, visitor: '1.2.3.4', now }
+test('a deployment, preview included, closes when the counter is missing or failing', async () => {
+  const base = { deployed: true, visitor: '1.2.3.4', now }
   assert.equal(await admitTurn({ ...base, counter: null }), 'closed')
   const broken = { incr: async () => { throw new Error('down') }, expire: async () => 1 }
   assert.equal(await admitTurn({ ...base, counter: broken }), 'closed')
-  assert.equal(await admitTurn({ ...base, production: false, counter: null }), 'ok')
+  assert.equal(await admitTurn({ ...base, deployed: false, counter: null }), 'ok')
 })
 
 test('one visitor cannot spend the whole day, and the day has a ceiling', async () => {
   const counter = memoryCounter()
-  const ask = visitor => admitTurn({ counter, production: true, visitor, now, dailyTotal: HOURLY_PER_VISITOR + 1 })
+  const ask = visitor => admitTurn({ counter, deployed: true, visitor, now, dailyTotal: HOURLY_PER_VISITOR + 1 })
   for (let i = 0; i < HOURLY_PER_VISITOR; i++) assert.equal(await ask('a'), 'ok')
   assert.equal(await ask('a'), 'slow-down')
   assert.equal(await ask('b'), 'ok')
