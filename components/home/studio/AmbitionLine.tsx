@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Pause, Play } from 'lucide-react'
 import { focusRing } from './style'
@@ -16,8 +16,12 @@ const heroAmbitions = [
   ['Get', 'your business agent ready'],
 ] as const
 
+const subscribeToNothing = () => () => {}
+
 export function AmbitionLine() {
-  const reduced = useReducedMotion()
+  // The server cannot know the preference, so the first render in the browser has to match the server's.
+  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
+  const reduced = useReducedMotion() && hydrated
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 
