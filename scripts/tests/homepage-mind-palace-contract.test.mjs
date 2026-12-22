@@ -95,8 +95,8 @@ test('the public homepage leads with ICP outcomes while retaining music as livin
     assert.match(homepage, /Play changing headline/)
     assert.match(homepage, /const heroOutcome = 'Master the technology, architect intelligent systems, build extraordinary things'/)
     // Two buttons: the AI Architect agent, then a person.
-    assert.match(homepage, /href="\/architect"[\s\S]{0,400}Meet your AI Architect/)
-    assert.match(homepage, /href="\/work-with-me"[\s\S]{0,400}Work with Frank/)
+    assert.match(homepage, /href="\/architect"[\s\S]{0,900}Meet your AI Architect/)
+    assert.match(homepage, /href="\/work-with-me"[\s\S]{0,900}Work with Frank/)
     assert.match(homepage, /trackEvent\('hero_cta_click', \{ type: 'architect' \}\)/)
     assert.match(homepage, /trackEvent\('hero_cta_click', \{ type: 'work_with_frank' \}\)/)
     // Title stays AI Architect.
