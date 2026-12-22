@@ -159,7 +159,7 @@ export function ArchitectDesk() {
       <div className="lg:sticky lg:top-32 lg:self-start print:hidden">
         {stage === 'start' ? (
           <>
-            <h1 className={`${h1} text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.98]`}>Design your AI system.</h1>
+            <h1 className={`${h1} text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.98]`}>Design your AI system</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
               Describe one job you want done differently. The AI Architect asks up to three questions,
               then writes a one-page blueprint that you keep. It is free and asks for no email.
@@ -249,7 +249,7 @@ export function ArchitectDesk() {
 
         {stage === 'done' && blueprint ? (
           <>
-            <h1 ref={heading} tabIndex={-1} className={`${h1} text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.03]`}>Your blueprint is ready.</h1>
+            <h1 ref={heading} tabIndex={-1} className={`${h1} text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.03]`}>Your blueprint is ready</h1>
             <p className="mt-4 max-w-xl leading-7 text-white/75">
               An AI wrote it from what you told it, so check it before you build on it. It stays in this
               browser tab until you close the tab. Copy or download it to keep it.
