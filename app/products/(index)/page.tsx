@@ -5,32 +5,7 @@ import { getBookBySlug, getPublishedBooks } from '@/app/books/lib/books-registry
 import { TrackedLink } from '@/components/analytics/TrackedLink'
 import rawProducts from '@/data/products.json'
 import { ACOS_REPO, ACOS_SURFACE } from '@/lib/acos/public-surface'
-
-interface CatalogRecord {
-  id: string
-  slug: string
-  name: string
-  headline: string
-  brand?: string
-  offer?: { ctaPrimary?: string; ctaPrimaryHref?: string }
-  pricing?: { tiers?: { ctaHref?: string }[] }
-}
-
-/** Records a visitor can use today. Everything else stays off the InStock schema. */
-const LIVE_PUBLIC_SLUGS = new Set([
-  'soulbook',
-  'vibe-os',
-  'love-and-poetry',
-  'spartan-mindset',
-  'self-development',
-  'imagination',
-  'manifestation',
-  'golden-age',
-  'reality-architect-os',
-])
-
-/** Applications with a working form. A record that only says "apply" is still planned. */
-const OPEN_APPLICATION_SLUGS = new Set(['founders-circle'])
+import { sortShelf, type ShelfRecord } from '@/lib/products/shelf'
 
 const BOOK_SLUGS = [
   'golden-age',
@@ -71,33 +46,7 @@ const TOOLS = [
 const FOCUS =
   'outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]'
 
-// The Arcanea record belongs to its own site.
-const catalog = (rawProducts as CatalogRecord[]).filter((product) => product.brand !== 'arcanea')
-
-function isApplication(product: CatalogRecord) {
-  return OPEN_APPLICATION_SLUGS.has(product.slug)
-}
-
-function isWaitlist(product: CatalogRecord) {
-  const tiers = product.pricing?.tiers ?? []
-  const allTiersWaitlist =
-    tiers.length > 0 && tiers.every((tier) => tier.ctaHref?.startsWith('/waitlist'))
-  return (
-    allTiersWaitlist ||
-    /waitlist|launch list/i.test(product.offer?.ctaPrimary ?? '') ||
-    Boolean(product.offer?.ctaPrimaryHref?.startsWith('/waitlist'))
-  )
-}
-
-const available = catalog.filter(
-  (product) => LIVE_PUBLIC_SLUGS.has(product.slug) && !isWaitlist(product)
-)
-// This record's page redirects to /acos, which already leads the shelf.
-const REDIRECTED_SLUG = 'agentic-creator-os'
-const planned = catalog.filter(
-  (product) =>
-    !available.includes(product) && !isApplication(product) && product.slug !== REDIRECTED_SLUG
-)
+const { available, planned } = sortShelf(rawProducts as ShelfRecord[])
 const books = BOOK_SLUGS.flatMap((slug) => getBookBySlug(slug) ?? [])
 const bookCount = getPublishedBooks().length
 
@@ -114,7 +63,8 @@ const structuredData = {
       '@type': 'Product',
       name: getBookBySlug(product.slug)?.title ?? product.name,
       description: product.headline,
-      url: `https://www.frankx.ai/products/${product.slug}`,
+      // Same address as the link on the page: books open in the reader.
+      url: `https://www.frankx.ai/${BOOK_SLUGS.includes(product.slug) ? 'books' : 'products'}/${product.slug}`,
       sku: product.id,
       offers: {
         '@type': 'Offer',
