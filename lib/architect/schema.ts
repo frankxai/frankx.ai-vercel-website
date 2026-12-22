@@ -1,11 +1,12 @@
 import { z } from 'zod'
 
+import { JOURNEY_IDS, JOURNEYS, journeyById } from './journeys.ts'
 import { OFFER_IDS } from './offers.ts'
 
-export const MAX_QUESTIONS = 3
+const MOST_QUESTIONS = Math.max(...JOURNEYS.map(journey => journey.questions))
 export const MAX_REVISIONS = 4
 export const MAX_ENTRY_CHARS = 1500
-export const MAX_ENTRIES = 2 * (MAX_QUESTIONS + MAX_REVISIONS) + 3
+export const MAX_ENTRIES = 2 * (MOST_QUESTIONS + MAX_REVISIONS) + 3
 export const MAX_BODY_BYTES = 80_000
 
 // Limits sit well above the length each description asks for. One long sentence should not fail a turn.
@@ -54,8 +55,9 @@ export type Entry = z.infer<typeof entrySchema>
 
 /** Visitor speaks first and last, and turns alternate. Anything else is not our client. */
 export const requestSchema = z.object({
+  journey: z.enum(JOURNEY_IDS).default('job'),
   entries: z.array(entrySchema).min(1).max(MAX_ENTRIES),
 }).refine(({ entries }) => entries.every((entry, i) => (i % 2 === 0) === (entry.from === 'visitor'))
   && entries.length % 2 === 1, 'Turns must alternate and end with the visitor.')
-  .refine(({ entries }) => entries.filter(e => e.from === 'question').length <= MAX_QUESTIONS
+  .refine(({ journey, entries }) => entries.filter(e => e.from === 'question').length <= journeyById(journey).questions
     && entries.filter(e => e.from === 'blueprint').length <= MAX_REVISIONS, 'Conversation is too long.')

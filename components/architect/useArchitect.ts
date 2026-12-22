@@ -4,30 +4,19 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
 import { INTAKE_KEY, intakeText } from '@/lib/architect/intake'
+import { JOURNEYS, type JourneyId } from '@/lib/architect/journeys'
 import type { ResolvedOffer } from '@/lib/architect/offers'
 import type { Entry, Question } from '@/lib/architect/schema'
 import type { TurnEvent } from '@/lib/architect/turn'
+
+import { readEvents } from './readEvents'
 
 const SESSION_KEY = 'architect-session'
 
 export type Problem = 'closed' | 'slow-down' | 'lost'
 
-type Session = { entries: Entry[]; question: Question | null; offer: ResolvedOffer | null }
-const EMPTY: Session = { entries: [], question: null, offer: null }
-
-async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<TurnEvent> {
-  const reader = body.getReader()
-  const decoder = new TextDecoder()
-  let rest = ''
-  for (;;) {
-    const { value, done } = await reader.read()
-    rest += decoder.decode(value, { stream: !done })
-    const lines = rest.split('\n')
-    rest = lines.pop() ?? ''
-    for (const line of lines) if (line) yield JSON.parse(line) as TurnEvent
-    if (done) return
-  }
-}
+type Session = { journey: JourneyId; entries: Entry[]; question: Question | null; offer: ResolvedOffer | null }
+const EMPTY: Session = { journey: 'job', entries: [], question: null, offer: null }
 
 export function useArchitect() {
   const [session, setSession] = useState<Session>(EMPTY)
@@ -43,11 +32,15 @@ export function useArchitect() {
     const frame = requestAnimationFrame(() => {
       try {
         const saved = window.sessionStorage.getItem(SESSION_KEY)
-        if (saved) setSession(JSON.parse(saved) as Session)
+        if (saved) setSession({ ...EMPTY, ...JSON.parse(saved) as Session })
+        // Another page can link straight to a goal, unless a conversation is already open here.
+        const goal = new URLSearchParams(window.location.search).get('goal')
+        const journey = JOURNEYS.find(item => item.id === goal)?.id
+        if (journey) setSession(now => now.entries.length ? now : { ...now, journey })
         const intake = intakeText(window.sessionStorage.getItem(INTAKE_KEY))
         window.sessionStorage.removeItem(INTAKE_KEY)
         if (intake) {
-          setSession(EMPTY)
+          setSession(now => ({ ...EMPTY, journey: now.entries.length ? EMPTY.journey : now.journey }))
           setText(intake)
         }
       } catch {
@@ -75,7 +68,7 @@ export function useArchitect() {
     const before = session
     const entries: Entry[] = [...before.entries, { from: 'visitor', text: words }]
     const asked = before.entries.filter(entry => entry.from === 'question').length
-    trackEvent(before.entries.length ? 'architect_replied' : 'architect_started', { asked })
+    trackEvent(before.entries.length ? 'architect_replied' : 'architect_started', { asked, journey: before.journey })
 
     const controller = new AbortController()
     request.current = controller
@@ -95,7 +88,7 @@ export function useArchitect() {
       const response = await fetch('/api/architect', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ entries }),
+        body: JSON.stringify({ journey: before.journey, entries }),
         signal: controller.signal,
       })
       if (!response.ok || !response.body) {
@@ -103,19 +96,20 @@ export function useArchitect() {
         return
       }
       let finished = false
-      for await (const event of readEvents(response.body)) {
+      for await (const event of readEvents<TurnEvent>(response.body)) {
         if (event.type === 'draft') {
           setDraft(event.blueprint)
         } else if (event.type === 'question') {
           finished = true
           keep({
+            journey: before.journey,
             entries: [...entries, { from: 'question', text: event.question.question }],
             question: event.question,
             offer: null,
           })
         } else if (event.type === 'blueprint') {
           finished = true
-          keep({ entries: [...entries, { from: 'blueprint', blueprint: event.blueprint }], question: null, offer: event.offer })
+          keep({ journey: before.journey, entries: [...entries, { from: 'blueprint', blueprint: event.blueprint }], question: null, offer: event.offer })
           trackEvent('architect_blueprint', { asked, offer: event.offer.id })
         }
       }
@@ -139,7 +133,7 @@ export function useArchitect() {
     setProblem(null)
     setText('')
     setCleared(session)
-    keep(EMPTY)
+    keep({ ...EMPTY, journey: session.journey })
   }, [keep, session])
 
   // One press clears a page the visitor may not have saved, so it can be undone until they start another.
@@ -150,5 +144,7 @@ export function useArchitect() {
       }
     : null
 
-  return { ...session, text, setText, draft, busy, problem, send, startOver, bringBack }
+  const setJourney = (journey: JourneyId) => setSession(now => ({ ...now, journey }))
+
+  return { ...session, setJourney, text, setText, draft, busy, problem, send, startOver, bringBack }
 }

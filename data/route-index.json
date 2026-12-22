@@ -1,11 +1,11 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1132,
+    "total": 1133,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 462,
+      "section": 463,
       "community": 17,
       "tool": 79,
       "static": 15,
@@ -752,7 +752,13 @@
     {
       "href": "/architect",
       "title": "Design your AI system",
-      "description": "Answer up to three questions and get a free one-page AI blueprint",
+      "description": "Answer a few questions and get a free one-page AI blueprint",
+      "type": "section"
+    },
+    {
+      "href": "/architect/website",
+      "title": "Check your website for AI assistants",
+      "description": "See which buyer questions your pages answer and what to fix first",
       "type": "section"
     },
     {

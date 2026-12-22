@@ -10,6 +10,13 @@ export type TurnCounter = {
   expire(key: string, seconds: number): Promise<unknown>
 }
 
+/** A website check reads several pages and writes a longer answer, so it has its own, lower limits. */
+export const CHECKS_PER_VISITOR = 6
+export const CHECKS_PER_SITE = 10
+export const CHECKS_PER_DAY = 100
+
+const allowCheckLocally = createLocalLimiter(CHECKS_PER_VISITOR, 60 * 60_000)
+const allowSiteLocally = createLocalLimiter(CHECKS_PER_SITE, 60 * 60_000)
 const allowLocally = createLocalLimiter(HOURLY_PER_VISITOR, 60 * 60_000)
 
 /**
@@ -29,8 +36,7 @@ export async function admitTurn({ counter, production, visitor, now = new Date()
   }
   const day = now.toISOString().slice(0, 10)
   const hour = now.toISOString().slice(0, 13)
-  // The address is only needed to tell visitors apart, so it is stored hashed for an hour.
-  const id = createHash('sha256').update(`${day}:${visitor}`).digest('hex').slice(0, 24)
+  const id = hashed(day, visitor)
   try {
     if (await count(counter, `architect:visitor:${hour}:${id}`, 60 * 60) > HOURLY_PER_VISITOR) return 'slow-down'
     if (await count(counter, `architect:day:${day}`, 2 * 24 * 60 * 60) > dailyTotal) return 'closed'
@@ -39,6 +45,33 @@ export async function admitTurn({ counter, production, visitor, now = new Date()
     return 'closed'
   }
 }
+
+/** Also limits how often one site is read, whoever asks for it. */
+export async function admitCheck({ counter, production, visitor, site, now = new Date() }: {
+  counter: TurnCounter | null
+  production: boolean
+  visitor: string
+  site: string
+  now?: Date
+}): Promise<'ok' | 'slow-down' | 'closed'> {
+  if (!counter) {
+    if (production) return 'closed'
+    return allowCheckLocally(visitor) && allowSiteLocally(site) ? 'ok' : 'slow-down'
+  }
+  const day = now.toISOString().slice(0, 10)
+  const hour = now.toISOString().slice(0, 13)
+  try {
+    if (await count(counter, `architect:check:visitor:${hour}:${hashed(day, visitor)}`, 60 * 60) > CHECKS_PER_VISITOR) return 'slow-down'
+    if (await count(counter, `architect:check:site:${hour}:${hashed(day, site)}`, 60 * 60) > CHECKS_PER_SITE) return 'slow-down'
+    if (await count(counter, `architect:check:day:${day}`, 2 * 24 * 60 * 60) > CHECKS_PER_DAY) return 'closed'
+    return 'ok'
+  } catch {
+    return 'closed'
+  }
+}
+
+/** Addresses are only needed to tell visitors apart, so they are stored hashed for an hour. */
+const hashed = (day: string, value: string) => createHash('sha256').update(`${day}:${value}`).digest('hex').slice(0, 24)
 
 async function count(counter: TurnCounter, key: string, seconds: number) {
   const total = await counter.incr(key)

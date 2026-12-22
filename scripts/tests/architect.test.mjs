@@ -9,6 +9,7 @@ import { blueprintText } from '../../lib/architect/blueprint-text.ts'
 import { admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
 import { architectInstructions } from '../../lib/architect/instructions.ts'
 import { intakeText } from '../../lib/architect/intake.ts'
+import { JOURNEYS } from '../../lib/architect/journeys.ts'
 import { OFFERS, openOfferIds, resolveOffer } from '../../lib/architect/offers.ts'
 import { blueprintSchema, MAX_REVISIONS, requestSchema } from '../../lib/architect/schema.ts'
 import { runTurn } from '../../lib/architect/turn.ts'
@@ -72,10 +73,11 @@ function modelAnswering(...answers) {
   })
 }
 
-async function turn(model, entries = [{ from: 'visitor', text: 'Enquiries by email' }], resolve) {
+async function turn(model, entries = [{ from: 'visitor', text: 'Enquiries by email' }], resolve, journey) {
   const events = []
   for await (const event of runTurn({
     model,
+    journey,
     entries,
     offerIds: OFFERS.map(offer => offer.id),
     resolve: resolve ?? (id => resolveOffer(id, records, outbound, now)),
@@ -164,6 +166,20 @@ test('after three questions, or once a blueprint exists, only the blueprint tool
     // Current Claude models answer a forced tool call with a 400.
     assert.equal(model.doStreamCalls[0].toolChoice.type, 'auto')
   }
+})
+
+test('a goal sets how much may be asked and what the model is told', async () => {
+  const asked = count => Array.from({ length: count }, () => [{ from: 'visitor', text: 'a' }, { from: 'question', text: 'q' }]).flat()
+  for (const { id, questions, guidance } of JOURNEYS) {
+    const fits = count => requestSchema.safeParse({ journey: id, entries: [...asked(count), { from: 'visitor', text: 'b' }] }).success
+    assert.ok(fits(questions), id)
+    assert.ok(!fits(questions + 1), id)
+    const model = modelAnswering({ tool: 'ask_question', input: question })
+    await turn(model, [...asked(questions - 1), { from: 'visitor', text: 'b' }], undefined, id)
+    assert.equal(model.doStreamCalls[0].tools.length, 2, id)
+    assert.ok(JSON.stringify(model.doStreamCalls[0].prompt).includes(JSON.stringify(guidance).slice(1, -1)), id)
+  }
+  assert.ok(!requestSchema.safeParse({ journey: 'admin', entries: [{ from: 'visitor', text: 'a' }] }).success)
 })
 
 test('requests must alternate, end with the visitor and stay short', () => {

@@ -1,7 +1,8 @@
-import { MAX_QUESTIONS } from './schema.ts'
+import { journeyById, type JourneyId } from './journeys.ts'
 import { OFFERS } from './offers.ts'
 
-export function architectInstructions({ offerIds, asked, hasBlueprint }: {
+export function architectInstructions({ journey, offerIds, asked, hasBlueprint }: {
+  journey: JourneyId
   offerIds: readonly string[]
   asked: number
   hasBlueprint: boolean
@@ -9,7 +10,8 @@ export function architectInstructions({ offerIds, asked, hasBlueprint }: {
   const offers = OFFERS.filter(offer => offerIds.includes(offer.id))
     .map(offer => `- ${offer.id} (${offer.kind}): ${offer.title}. ${offer.detail} Pick when: ${offer.when}`)
     .join('\n')
-  const left = Math.max(0, MAX_QUESTIONS - asked)
+  const { questions, guidance } = journeyById(journey)
+  const left = Math.max(0, questions - asked)
 
   return `You are the AI Architect on frankx.ai, an AI that Frank Riemer set up. You are not Frank and never speak as Frank. A visitor tells you what they are building or what eats their time. You ask what you need, then write a one-page blueprint for the first version.
 
@@ -21,7 +23,7 @@ ${hasBlueprint
       ? 'You have asked enough. Call write_blueprint now and list what you had to assume.'
       : `You may ask up to ${left} more question${left === 1 ? '' : 's'} with ask_question. Ask only when the answer would change the design. The questions that usually matter are what they run today, how often the work happens, what a mistake costs, and who will build and maintain it. When you know enough, call write_blueprint. If the visitor asks for the blueprint now, write it.`}
 
-HOW TO DESIGN
+${guidance ? `WHAT THEY CHOSE\n${guidance}\nIf what they write points somewhere else, follow what they write.\n\n` : ''}HOW TO DESIGN
 - Start from the work as it happens today. Name their real tools and inputs. Do not add a tool they did not mention unless the design cannot work without it, and then name the kind of tool.
 - Prefer the simplest thing that works: a checklist, a form, a template or a scheduled script before an agent. If they do not need AI, say so in the outcome and design it without AI.
 - Mark a step "agent" only when it needs judgment over messy input. Mark it "software" when rules are enough. Mark it "person" when a mistake costs money, trust or safety, or when the step is the reason their customers choose them.
