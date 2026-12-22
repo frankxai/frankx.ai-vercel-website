@@ -144,7 +144,7 @@ function appliesFrom(token, width) {
   return width >= limit ? limit : null
 }
 
-function isHidden(attributes, width) {
+function isHidden(tag, attributes, width) {
   if (/\shidden(?=[\s=/]|$)/.test(attributes.replace(/"[^"]*"/g, ''))) return true
   if (/\sstyle="[^"]*(?:display:\s*none|visibility:\s*hidden)/.test(attributes)) return true
   const classes = unescape(attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/)
@@ -154,6 +154,10 @@ function isHidden(attributes, width) {
       .filter((rule) => rule.from !== null && names.test(rule.base))
       .sort((a, b) => a.from - b.from)
       .at(-1)?.base
+  // Smaller parts may fade in or speak to screen readers only. The page and its sections may not.
+  if (tag === 'main' || /\sdata-home-section=/.test(attributes)) {
+    if (last(/^(?:not-)?sr-only$/) === 'sr-only' || last(/^opacity-/) === 'opacity-0') return true
+  }
   return last(/^(?:hidden|block|flex|grid|table|contents|flow-root|inline(?:-\w+)?)$/) === 'hidden' || last(/^(?:visible|invisible)$/) === 'invisible'
 }
 
@@ -166,7 +170,7 @@ function visible(html, width) {
     if (skipped) {
       if (tag === skipped.tag) skipped.depth += close ? -1 : Number(opens)
       if (skipped.depth === 0) skipped = null
-    } else if (tag && !close && isHidden(attributes, width)) {
+    } else if (tag && !close && isHidden(tag, attributes, width)) {
       if (opens) skipped = { tag, depth: 1 }
     } else {
       out += piece

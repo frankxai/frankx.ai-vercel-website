@@ -78,8 +78,9 @@ Both sets of rules run against a small sample on every release check. They have 
 
 `homepage-mind-palace-contract.test.mjs` insisted that `app/page.tsx` shows `HomePageElite`. It now accepts either page, and exactly one of them. The count of nine atlas rooms applies only to the current page.
 
-Two known limits:
+Three known limits:
 
+- The HTML cannot prove what a browser shows. Styles from a stylesheet, position, colour or an overlay can still hide a part. The pictures at three sizes below are required for that reason, and nobody may skip them.
 - The code check expects the headline and the rotating lines in single quotes, one line per entry, as the current page writes them. Other spelling fails, although the page would be the same. A clear message names the rule.
 - The check for picture origin files reads paths such as `/images/home/...`. It misses a picture that is loaded with an `import`, so a reviewer has to look for those.
 
