@@ -76,7 +76,7 @@ export function StudioOpening({ featuredTrack }: { featuredTrack: StudioTrack })
       </div>
 
       <div className="border-t border-[#f6ecdd]/10 bg-[#0e0b09]/70 backdrop-blur-md">
-        <ul className={`${shell} flex flex-col gap-x-10 py-4 sm:flex-row sm:flex-wrap sm:justify-between sm:py-5`}>
+        <ul className={`${shell} grid gap-x-8 py-4 sm:grid-cols-3 sm:py-5`}>
           {takeaways.map((item) => (
             <li key={item.href}>
               <Link
