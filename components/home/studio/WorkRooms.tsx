@@ -43,7 +43,7 @@ export function SystemsRoom() {
               what could go wrong. Then it puts all of it on one page that you can copy, download or print.
             </p>
             <p className={`text-pretty text-lg leading-relaxed ${soft}`}>
-              It also shows where you decide. In this example an agent drafts the reply, and a person sends it.
+              It also tells you when you do not need AI yet. This bakery gets a spreadsheet first.
             </p>
           </div>
           <div className="lg:col-span-7">
