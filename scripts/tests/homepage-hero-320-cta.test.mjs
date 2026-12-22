@@ -14,19 +14,22 @@ test('hero identity column and CTAs shrink inside a 320px viewport', async () =>
   )
   assert.match(
     homepage,
-    /className="min-w-0 text-sm text-white\/60">(?:AI architecture · agentic systems · creator intelligence|Frank Riemer · Amsterdam)/,
+    /className="min-w-0 text-sm text-white\/60">(?:AI architecture · agentic systems · creator intelligence|Frank Riemer · Amsterdam|Frank Riemer · AI Architect and founder)/,
   )
   assert.match(
     homepage,
     /className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4"/,
   )
+  // [contract-change] The ambition hero swaps the two hero buttons; both keep the 320px-safe classes.
+  const isAmbitionHero = /const heroHeadline = 'Get extraordinary with AI'/.test(homepage)
+  const [primary, secondary] = isAmbitionHero ? ['\\/architect', '\\/work-with-me'] : ['#featured-track', '\\/ecosystem']
   assert.match(
     homepage,
-    /href="#featured-track"[\s\S]{0,220}className="group flex h-auto min-h-14 w-full min-w-0 max-w-full items-center/,
+    new RegExp(`href="${primary}"[\\s\\S]{0,220}className="group flex h-auto min-h-14 w-full min-w-0 max-w-full items-center`),
   )
   assert.match(
     homepage,
-    /href="\/ecosystem"[\s\S]{0,180}className="flex h-auto min-h-14 w-full min-w-0 max-w-full items-center/,
+    new RegExp(`href="${secondary}"[\\s\\S]{0,180}className="flex h-auto min-h-14 w-full min-w-0 max-w-full items-center`),
   )
   assert.doesNotMatch(
     homepage,
@@ -36,8 +39,10 @@ test('hero identity column and CTAs shrink inside a 320px viewport', async () =>
 
 test('the music chip gutter includes Meet the projects', async () => {
   const css = await readRepoFile('app/qa-overlay-clearance.css')
-  assert.match(
-    css,
-    /\.order-1\.min-w-0 a\[href='#featured-track'\],\s*\.order-1\.min-w-0 a\[href='\/ecosystem'\]/,
-  )
+  const homepage = await readRepoFile('components/home/HomePageElite.tsx')
+  // [contract-change] The ambition hero's buttons get the same gutter.
+  const pattern = /const heroHeadline = 'Get extraordinary with AI'/.test(homepage)
+    ? /\.order-1\.min-w-0 a\[href='\/architect'\],\s*\.order-1\.min-w-0 a\[href='\/work-with-me'\]/
+    : /\.order-1\.min-w-0 a\[href='#featured-track'\],\s*\.order-1\.min-w-0 a\[href='\/ecosystem'\]/
+  assert.match(css, pattern)
 })

@@ -53,60 +53,110 @@ test('the public homepage leads with ICP outcomes while retaining music as livin
   assert.doesNotMatch(homepage, /9cbad174-9276-427f-9aed-1ba00c7db3db/)
   assert.doesNotMatch(homepage, /Music first\./)
   assert.doesNotMatch(homepage, /begin with music/)
-  assert.match(homepage, /const heroOutcome = '(?:Explore your highest-leverage AI move\.|Songs, stories and experiments from Amsterdam\.)'/)
-  // [contract-change] Frank restored the Jan-2026 dual rotation: both H1 lines
-  // change, not just the verb. The prior "exactly one moving element" rule is
-  // deliberately lifted. The lists are meant to grow weekly, so this guards the
-  // structure that keeps growth safe rather than the copy itself.
-  assert.match(homepage, /function SplitFlipLine\(/)
-  assert.doesNotMatch(homepage, /function RotatingHeroOutcome\(/)
-  assert.match(homepage, /const heroVerbs = \['Build', 'Design', 'Architect'\]/)
-  assert.match(homepage, /const heroTails = \[/)
-  assert.match(homepage, /font-serif italic/)
-  // Each line indexes its own list off the shared counter, which is what makes
-  // the cross-product work as the lists grow at different rates.
-  assert.match(homepage, /text=\{heroVerbs\[phraseIndex % heroVerbs\.length\]\}/)
-  assert.match(homepage, /text=\{heroTails\[phraseIndex % heroTails\.length\]\}/)
-  // One index, one interval — a second timer is what desynced the old hero.
-  assert.doesNotMatch(homepage, /setPhraseIndex[\s\S]{0,600}?window\.setInterval[\s\S]{0,600}?window\.setInterval/)
-  // Coprime lengths, or the pairing repeats long before the cross-product is
-  // exhausted (4 verbs x 8 tails yields 8 headlines, not 32). This is the rule
-  // most likely to be broken by someone adding a word in a hurry.
-  {
-    const verbCount = homepage.match(/const heroVerbs = \[([^\]]*)\]/)[1].split(',').length
-    const tailCount = homepage.match(/const heroTails = \[([\s\S]*?)\n\]/)[1].trim().split('\n').length
-    const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b))
-    const reachable = (verbCount * tailCount) / gcd(verbCount, tailCount)
-    assert.strictEqual(
-      gcd(verbCount, tailCount),
-      1,
-      `heroVerbs (${verbCount}) and heroTails (${tailCount}) must be coprime: ` +
-        `only ${reachable} of ${verbCount * tailCount} pairings are reachable. Add or drop one word.`,
-    )
+  // [contract-change] "Get extraordinary with AI" hero (Frank, 22 Dec 2026, direction 1).
+  // The current rotating-H1 hero and the new fixed-headline hero are both valid
+  // until the implementation PR lands; a follow-up removes the old branch.
+  const isAmbitionHero = /const heroHeadline = 'Get extraordinary with AI'/.test(homepage)
+  if (isAmbitionHero) {
+    // The H1 is fixed and server-rendered. Frank asked for no full stops in display text.
+    assert.match(homepage, /<h1\b[^>]*aria-label=\{heroHeadline\}|<h1\b[^>]*aria-label="Get extraordinary with AI"/)
+    assert.doesNotMatch(homepage, /const heroVerbs = \[/)
+    assert.doesNotMatch(homepage, /const heroTails = \[/)
+    // Ambitions are explicit pairs, not a cross-product, so every rotation reads as written.
+    // Index 0 is the anchor rendered on the server, without JS and with reduced motion.
+    const block = homepage.match(/const heroAmbitions = \[([\s\S]*?)\n\]/)
+    assert.ok(block, 'heroAmbitions list is missing')
+    const pairs = [...block[1].matchAll(/\['([^']+)', '([^']+)'\]/g)].map((m) => [m[1], m[2]])
+    assert.ok(pairs.length >= 4 && pairs.length <= 10, `keep 4 to 10 ambitions, found ${pairs.length}`)
+    for (const [verb, tail] of pairs) {
+      assert.doesNotMatch(verb + ' ' + tail, /[.!]$/, `no full stop: ${verb} ${tail}`)
+      assert.ok((verb + ' ' + tail).length <= 34, `too long for two lines at 320px: ${verb} ${tail}`)
+    }
+    // The site's own earlier lines lead (git history, Dec 2026 hero).
+    assert.deepStrictEqual(pairs[0], ['Build', 'your AI OS'])
+    assert.ok(pairs.some(([v, t]) => v === 'Architect' && t === 'intelligence that compounds'))
+    assert.ok(homepage.includes('aria-label={`${heroAmbitions[0][0]} ${heroAmbitions[0][1]}`}'))
+    // The rotating line sits below the H1, never inside it.
+    assert.doesNotMatch(homepage, /<h1\b[\s\S]{0,600}?SplitFlipLine[\s\S]{0,600}?<\/h1>/)
+    assert.match(homepage, /function SplitFlipLine\(/)
+    assert.match(homepage, /font-serif italic/)
+    assert.match(homepage, /text=\{heroAmbitions\[phraseIndex % heroAmbitions\.length\]\[0\]\}/)
+    assert.match(homepage, /text=\{heroAmbitions\[phraseIndex % heroAmbitions\.length\]\[1\]\}/)
+    assert.doesNotMatch(homepage, /setPhraseIndex[\s\S]{0,600}?window\.setInterval[\s\S]{0,600}?window\.setInterval/)
+    assert.match(homepage, /-mb-\[0\.15em\] overflow-hidden pb-\[0\.15em\]/)
+    assert.doesNotMatch(homepage, /mask: '(chars|words|lines)'/)
+    assert.match(homepage, /activeSplit\?\.revert\(\)/)
+    // The line reserves the height of its longest entry, so rotation never moves the page.
+    assert.match(homepage, /min-h-\[2\.3em\]/)
+    assert.match(homepage, /isRotating \? 'visible' : 'invisible'/)
+    assert.match(homepage, /useSyncExternalStore/)
+    assert.match(homepage, /const isRotating = hasHydrated && !shouldReduceMotion/)
+    assert.match(homepage, /Pause changing headline/)
+    assert.match(homepage, /Play changing headline/)
+    assert.match(homepage, /const heroOutcome = 'Master the technology, architect intelligent systems, build extraordinary things'/)
+    // Two buttons: the AI Architect agent, then a person.
+    assert.match(homepage, /href="\/architect"[\s\S]{0,400}Meet your AI Architect/)
+    assert.match(homepage, /href="\/work-with-me"[\s\S]{0,400}Work with Frank/)
+    assert.match(homepage, /trackEvent\('hero_cta_click', \{ type: 'architect' \}\)/)
+    assert.match(homepage, /trackEvent\('hero_cta_click', \{ type: 'work_with_frank' \}\)/)
+    // Title stays AI Architect.
+    assert.doesNotMatch(homepage, /Innovation Architect/)
+  } else {
+    assert.match(homepage, /const heroOutcome = '(?:Explore your highest-leverage AI move\.|Songs, stories and experiments from Amsterdam\.)'/)
+    // [contract-change] Frank restored the Jan-2026 dual rotation: both H1 lines
+    // change, not just the verb. The prior "exactly one moving element" rule is
+    // deliberately lifted. The lists are meant to grow weekly, so this guards the
+    // structure that keeps growth safe rather than the copy itself.
+    assert.match(homepage, /function SplitFlipLine\(/)
+    assert.doesNotMatch(homepage, /function RotatingHeroOutcome\(/)
+    assert.match(homepage, /const heroVerbs = \['Build', 'Design', 'Architect'\]/)
+    assert.match(homepage, /const heroTails = \[/)
+    assert.match(homepage, /font-serif italic/)
+    // Each line indexes its own list off the shared counter, which is what makes
+    // the cross-product work as the lists grow at different rates.
+    assert.match(homepage, /text=\{heroVerbs\[phraseIndex % heroVerbs\.length\]\}/)
+    assert.match(homepage, /text=\{heroTails\[phraseIndex % heroTails\.length\]\}/)
+    // One index, one interval — a second timer is what desynced the old hero.
+    assert.doesNotMatch(homepage, /setPhraseIndex[\s\S]{0,600}?window\.setInterval[\s\S]{0,600}?window\.setInterval/)
+    // Coprime lengths, or the pairing repeats long before the cross-product is
+    // exhausted (4 verbs x 8 tails yields 8 headlines, not 32). This is the rule
+    // most likely to be broken by someone adding a word in a hurry.
+    {
+      const verbCount = homepage.match(/const heroVerbs = \[([^\]]*)\]/)[1].split(',').length
+      const tailCount = homepage.match(/const heroTails = \[([\s\S]*?)\n\]/)[1].trim().split('\n').length
+      const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b))
+      const reachable = (verbCount * tailCount) / gcd(verbCount, tailCount)
+      assert.strictEqual(
+        gcd(verbCount, tailCount),
+        1,
+        `heroVerbs (${verbCount}) and heroTails (${tailCount}) must be coprime: ` +
+          `only ${reachable} of ${verbCount * tailCount} pairings are reachable. Add or drop one word.`,
+      )
+    }
+    // Index 0 of each list is the anchor headline, matched by the H1's aria-label,
+    // so SSR, no-JS, and reduced-motion all render it without hydration.
+    const firstTail = homepage.match(/const heroTails = \[\s*'([^']+)'/)[1]
+    const firstVerb = homepage.match(/const heroVerbs = \['([^']+)'/)[1]
+    const anchor = firstVerb + ' ' + firstTail
+    assert.ok(['Build intelligence that compounds.', 'Build a world you can hear.'].includes(anchor))
+    assert.ok(homepage.includes('aria-label="' + anchor + '"'))
+    // The verb owns line one so a width change never reflows the sentence, and the
+    // clip box is extended so the Playfair descender on every verb is not cut.
+    // SplitText's own `mask` option is NOT used: its per-char box is the tight
+    // 1.02 line box and would reintroduce that clipping.
+    assert.match(homepage, /-mb-\[0\.15em\] overflow-hidden pb-\[0\.15em\]/)
+    assert.doesNotMatch(homepage, /mask: '(chars|words|lines)'/)
+    // Splits are reverted, so rotations cannot accumulate spans in the H1.
+    assert.match(homepage, /activeSplit\?\.revert\(\)/)
+    // The pause control sits outside the H1 and always reserves its space, so
+    // hydration cannot shift the headline.
+    assert.doesNotMatch(homepage, /<button[^>]*>[\s\S]{0,400}?<\/h1>/)
+    assert.match(homepage, /isRotating \? 'visible' : 'invisible'/)
+    assert.match(homepage, /useSyncExternalStore/)
+    assert.match(homepage, /const isRotating = hasHydrated && !shouldReduceMotion/)
+    assert.match(homepage, /Pause changing headline/)
+    assert.match(homepage, /Play changing headline/)
   }
-  // Index 0 of each list is the anchor headline, matched by the H1's aria-label,
-  // so SSR, no-JS, and reduced-motion all render it without hydration.
-  const firstTail = homepage.match(/const heroTails = \[\s*'([^']+)'/)[1]
-  const firstVerb = homepage.match(/const heroVerbs = \['([^']+)'/)[1]
-  const anchor = firstVerb + ' ' + firstTail
-  assert.ok(['Build intelligence that compounds.', 'Build a world you can hear.'].includes(anchor))
-  assert.ok(homepage.includes('aria-label="' + anchor + '"'))
-  // The verb owns line one so a width change never reflows the sentence, and the
-  // clip box is extended so the Playfair descender on every verb is not cut.
-  // SplitText's own `mask` option is NOT used: its per-char box is the tight
-  // 1.02 line box and would reintroduce that clipping.
-  assert.match(homepage, /-mb-\[0\.15em\] overflow-hidden pb-\[0\.15em\]/)
-  assert.doesNotMatch(homepage, /mask: '(chars|words|lines)'/)
-  // Splits are reverted, so rotations cannot accumulate spans in the H1.
-  assert.match(homepage, /activeSplit\?\.revert\(\)/)
-  // The pause control sits outside the H1 and always reserves its space, so
-  // hydration cannot shift the headline.
-  assert.doesNotMatch(homepage, /<button[^>]*>[\s\S]{0,400}?<\/h1>/)
-  assert.match(homepage, /isRotating \? 'visible' : 'invisible'/)
-  assert.match(homepage, /useSyncExternalStore/)
-  assert.match(homepage, /const isRotating = hasHydrated && !shouldReduceMotion/)
-  assert.match(homepage, /Pause changing headline/)
-  assert.match(homepage, /Play changing headline/)
   assert.match(homepage, /Latest studio release · optional listening/)
   assert.match(homepage, /<MindPalaceAtlas \/>/)
   assert.doesNotMatch(homepage, /autoplay=(?:1|true)/i)
