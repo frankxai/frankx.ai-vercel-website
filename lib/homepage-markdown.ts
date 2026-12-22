@@ -2,39 +2,40 @@ const SITE = 'https://www.frankx.ai'
 
 const products = [
   {
-    title: 'Sovereign Business Kits',
+    title: 'AI Architect',
     description:
-      'Modular starter-kit templates (Micro-SaaS, Marketplace, Creator Hub). Launch list open.',
-    href: '/waitlist',
-  },
-  {
-    title: 'Mental Models & Peak OS',
-    description:
-      'The 8 Sovereign Mental Models, cognitive operating systems, and high-performance protocols for operating in Godmode.',
-    href: '/mental-models',
+      'Describe one job. It asks a few questions and writes a free one-page plan: who does what, what to build first and what could go wrong. No email needed.',
+    href: '/architect',
   },
   {
     title: 'Agentic Creator OS',
     description:
-      'An open creator operating system for agent skills, commands, and repeatable workflows running on your own keys.',
+      'The system Frank builds with, open source. Skills and commands for Claude Code.',
     href: '/acos',
   },
   {
-    title: 'AI Architecture Hub',
+    title: 'AI architecture hub',
     description:
-      'Patterns for agent workflows, orchestration, governance, and production-minded system design. Built from Oracle to production.',
+      'Open a working system, see what every part does, and start from its code.',
     href: '/ai-architecture',
   },
   {
+    title: 'Everything you can take home',
+    description:
+      'Code, a workbook, guides and books, all free to open today.',
+    href: '/products',
+  },
+  {
     title: 'Music Lab',
-    description: 'Playable browser instruments (violin, piano, drums, and pads) with guided notes and tabs.',
+    description:
+      'Instruments to play in the browser, with guided notes and tabs.',
     href: '/music-lab',
   },
   {
-    title: 'Sovereign Creator Blueprint',
+    title: 'Founder Stack Map',
     description:
-      'The complete 4-layer architecture connecting local-first agents, digital assets, and independent revenue streams.',
-    href: '/gencreator/blueprints',
+      'Ten private questions that show where a company is stuck. About four minutes, no account.',
+    href: '/founder-stack',
   },
 ]
 
@@ -42,32 +43,32 @@ const faqs = [
   {
     question: 'What is FrankX?',
     answer:
-      "FrankX is Frank Riemer's independent Amsterdam studio for music, books, imagined worlds and practical experiments with AI. It is a personal project and is not affiliated with, endorsed by, or sponsored by Oracle.",
+      'FrankX is Frank Riemer\'s independent studio in Amsterdam. He builds AI systems, makes music and writes books here, and shares much of it for free. It is a personal project and is not affiliated with, endorsed by, or sponsored by Oracle.',
   },
   {
     question: 'Where should I begin?',
     answer:
-      'Play Star Show Us to hear the music. Open the Mini Me storyboard to see how a character travels from one frame to the next. The architecture guides are a good place to begin a technical project.',
+      'Bring one job to the AI Architect and keep the plan it writes. If you would rather look around first, play Star Show Us or open a book.',
+  },
+  {
+    question: 'What do I get from the AI Architect?',
+    answer:
+      'A one-page plan for the job you describe: who does what, what to build first and what could go wrong. You can copy, download or print it. It is free and does not ask for your email.',
+  },
+  {
+    question: 'What can I use for free?',
+    answer:
+      'The Agentic Creator OS is open source. The published book chapters, the guides and the instruments in the Music Lab open in your browser without an account.',
   },
   {
     question: 'How does music fit into FrankX?',
     answer:
-      "Frank writes songs and makes records with friends. The music catalog is open to listeners. The production guides are for anyone who wants to try making a track of their own.",
+      'Frank writes songs and makes records with friends. The music catalog is open to listeners. The production guides are for anyone who wants to try making a track of their own.',
   },
   {
-    question: 'Can I use the systems and tools?',
+    question: 'Can I work with Frank directly?',
     answer:
-      'Yes. FrankX includes public guides and open systems you can inspect first, plus paid packs and guided paths for people who want a more complete or supported route. Each offer should state its scope before asking for a purchase.',
-  },
-  {
-    question: 'Is FrankX an agency or coaching business?',
-    answer:
-      'FrankX is a founder studio rather than a conventional client agency. Some bounded architecture work, programs, or private access may open when the fit is mutual, but the public work and usefulness come first.',
-  },
-  {
-    question: 'How are new music and studio updates chosen?',
-    answer:
-      'A weekly process can prepare candidates, but nothing is featured automatically from a catalog or social feed. Music, copy, links, and rights state are reviewed before a homepage update or public send.',
+      'Yes, on a small number of projects: a review of your AI plans, the design of one system, or ongoing advice. The Founder Stack Map is a private first step that takes about four minutes and needs no account.',
   },
 ]
 
@@ -114,17 +115,15 @@ export function homepageMarkdown(): string {
 
   return `# FrankX
 
-Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.
+Get extraordinary with AI
 
-Build a world you can hear.
+Build your AI OS
 
-Songs, stories and experiments from Amsterdam.
+Tell Frank Riemer's AI Architect about one job and keep the one-page plan it writes. Plus open-source AI systems, music and books from Amsterdam.
 
-Frank makes music with friends, writes books and imagines worlds like Arcanea. Listen to Star Show Us or explore his work in architecture. He previously worked at Oracle. FrankX is a personal project and is not affiliated with Oracle.
+Frank Riemer is an AI Architect and musician in Amsterdam. He previously worked at Oracle. FrankX is a personal project and is not affiliated with Oracle.
 
-## Ways to go further
-
-Start with the open work. Choose a paid tool only when its scope fits the capability you are ready to build next.
+## Start here
 
 ${productBlocks}
 

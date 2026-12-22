@@ -1,16 +1,15 @@
-import HomePageElite from '@/components/home/HomePageElite'
+import HomeStudio from '@/components/home/HomeStudio'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
-import { bookReviews } from '@/data/book-reviews'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
 import { getAllBlogPosts } from '@/lib/blog'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { socialLinks } from '@/lib/social-links'
 
 export const metadata = createMetadata({
-  title: 'FrankX · Music, books and imagined worlds by Frank Riemer',
+  title: 'Get extraordinary with AI | Frank Riemer',
   description:
-    "Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.",
+    "Tell Frank Riemer's AI Architect about one job and keep the one-page plan it writes. Plus open-source AI systems, music and books from Amsterdam.",
   keywords: [
     'Frank Riemer',
     'FrankX',
@@ -103,12 +102,22 @@ const homepageFAQs = [
   {
     question: 'What is FrankX?',
     answer:
-      'FrankX is Frank Riemer\'s independent Amsterdam studio for music, books, imagined worlds and practical experiments with AI. It is a personal project and is not affiliated with, endorsed by, or sponsored by Oracle.',
+      'FrankX is Frank Riemer\'s independent studio in Amsterdam. He builds AI systems, makes music and writes books here, and shares much of it for free. It is a personal project and is not affiliated with, endorsed by, or sponsored by Oracle.',
   },
   {
     question: 'Where should I begin?',
     answer:
-      'Play Star Show Us to hear the music. Open the Mini Me storyboard to see how a character travels from one frame to the next. The architecture guides are a good place to begin a technical project.',
+      'Bring one job to the AI Architect and keep the plan it writes. If you would rather look around first, play Star Show Us or open a book.',
+  },
+  {
+    question: 'What do I get from the AI Architect?',
+    answer:
+      'A one-page plan for the job you describe: who does what, what to build first and what could go wrong. You can copy, download or print it. It is free and does not ask for your email.',
+  },
+  {
+    question: 'What can I use for free?',
+    answer:
+      'The Agentic Creator OS is open source. The published book chapters, the guides and the instruments in the Music Lab open in your browser without an account.',
   },
   {
     question: 'How does music fit into FrankX?',
@@ -116,19 +125,9 @@ const homepageFAQs = [
       'Frank writes songs and makes records with friends. The music catalog is open to listeners. The production guides are for anyone who wants to try making a track of their own.',
   },
   {
-    question: 'Can I use the systems and tools?',
+    question: 'Can I work with Frank directly?',
     answer:
-      'Yes. FrankX includes public guides and open systems you can inspect first, plus paid packs and guided paths for people who want a more complete or supported route. Each offer should state its scope before asking for a purchase.',
-  },
-  {
-    question: 'Is FrankX an agency or coaching business?',
-    answer:
-      'FrankX is a founder studio rather than a conventional client agency. Some bounded architecture work, programs, or private access may open when the fit is mutual, but the public work and usefulness come first.',
-  },
-  {
-    question: 'How are new music and studio updates chosen?',
-    answer:
-      'A weekly process can prepare candidates, but nothing is featured automatically from a catalog or social feed. Music, copy, links, and rights state are reviewed before a homepage update or public send.',
+      'Yes, on a small number of projects: a review of your AI plans, the design of one system, or ongoing advice. The Founder Stack Map is a private first step that takes about four minutes and needs no account.',
   },
 ]
 
@@ -148,7 +147,6 @@ export default function Page() {
     .filter(
       (book): book is typeof book & { coverImage: string } => Boolean(book.coverImage),
     )
-    .slice(0, 6)
     .map((book) => ({
       slug: book.slug,
       title: book.title,
@@ -156,26 +154,12 @@ export default function Page() {
       coverImage: book.coverImage,
     }))
 
-  const libraryBooks = bookReviews
-    .filter((review) => (review.quotes?.length ?? 0) > 0 && (review.chapters?.length ?? 0) > 0)
-    .sort((a, b) => (b.quotes?.length ?? 0) - (a.quotes?.length ?? 0))
-    .slice(0, 5)
-    .map((review) => ({
-      slug: review.slug,
-      title: review.title,
-      author: review.author,
-      coverImage: review.coverImage,
-      quoteCount: review.quotes?.length ?? 0,
-      chapterCount: review.chapters?.length ?? 0,
-    }))
-
   return (
     <>
-      <HomePageElite
+      <HomeStudio
         latestPosts={latestPosts}
         faqs={homepageFAQs}
         books={books}
-        libraryBooks={libraryBooks}
         featuredTrack={homepageFeaturedRelease}
       />
       <JsonLd type="WebSite" data={websiteSchema} />
