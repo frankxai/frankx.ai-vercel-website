@@ -29,6 +29,7 @@ export function CallForm(): ReactElement {
           intent: 'general',
           name: text('name'),
           email: text('email'),
+          company: text('company'),
           message: `Orchestrator Lab, request for a 20-minute call.\n\nThe weekly job: ${text('job')}`,
           website: text('website'),
           source: '/orchestrator-lab',
@@ -69,6 +70,10 @@ export function CallForm(): ReactElement {
           <input name="email" type="email" required maxLength={200} autoComplete="email" spellCheck={false} className={FIELD} />
         </label>
       </div>
+      <label className="block text-[15px] font-medium text-white">
+        Company or trade name
+        <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
+      </label>
       <label className="block text-[15px] font-medium text-white">
         Which job do you redo every week?
         <textarea name="job" required rows={3} maxLength={3000} placeholder="Every Monday I turn last week’s call notes into a client update…" className={FIELD} />

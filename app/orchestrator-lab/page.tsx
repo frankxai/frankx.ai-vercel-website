@@ -11,7 +11,7 @@ import { createMetadata, siteConfig } from '@/lib/seo'
 
 const PATH = '/orchestrator-lab'
 const DESCRIPTION =
-  'Six live weeks with Frank Riemer. Hand one weekly job to AI agents and learn to catch what they get wrong. Up to ten people, from 1 February 2027, €1,490.'
+  'Six live weeks with Frank Riemer. Hand one weekly job to AI agents and learn to catch what they get wrong. Up to ten people, from 1 February 2027, €1,490 plus VAT.'
 
 export const metadata = createMetadata({
   title: 'The Orchestrator Lab: six live weeks on one job of yours',
@@ -27,7 +27,7 @@ const jsonLd = {
   description: DESCRIPTION,
   url: `${siteConfig.url}${PATH}`,
   provider: { '@type': 'Organization', name: siteConfig.shortName, url: siteConfig.url },
-  offers: { '@type': 'Offer', price: '1490', priceCurrency: 'EUR', category: 'Paid', url: `${siteConfig.url}${PATH}#call` },
+  offers: { '@type': 'Offer', price: '1490', priceCurrency: 'EUR', category: 'Paid', priceSpecification: { '@type': 'PriceSpecification', price: '1490', priceCurrency: 'EUR', valueAddedTaxIncluded: false }, url: `${siteConfig.url}${PATH}#call` },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'Online',
@@ -68,7 +68,7 @@ export default function OrchestratorLabPage(): ReactElement {
           >
             Ask for a 20-minute call
           </a>
-          <p className="mt-4 text-[15px] text-white/65">From 1 February. Ten people. €1,490.</p>
+          <p className="mt-4 text-[15px] text-white/65">From 1 February. Ten people. €1,490 plus VAT.</p>
         </div>
       </Stage>
 
@@ -237,29 +237,34 @@ export default function OrchestratorLabPage(): ReactElement {
 
       <section id="call" className="scroll-mt-20 py-24 lg:py-32">
         <div className={WRAP}>
-          <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
+          <div className="grid gap-x-24 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
             <div>
               <h2 className={H2}>Bring the job. We talk for twenty minutes.</h2>
               <p className={LEAD}>If the lab is wrong for you, Frank says so on the call. If it fits, you get an invoice or a payment link, and your seat is held once it is paid.</p>
-              <dl className="mt-12 text-[17px]">
+            </div>
+            <div className="mt-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4">
+              <CallForm />
+            </div>
+            <div className="lg:col-start-1">
+              <dl className="mt-16 text-[17px] lg:mt-12">
                 {[
                   ['Price', LAB.price],
                   ['Dates', LAB.dates],
                   ['Live', LAB.session],
                   ['Group', 'Up to ten people'],
+                  ['Included', 'Six live sessions, recorded for the group, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
+                  ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
                   ['What you need', 'A computer you can install software on, and your own Claude or ChatGPT plan. You do not have to write code.'],
-                  ['If it is not running by week six', 'Running means it does your job for a week and passes the checks you wrote. If you came every week, handed in your work, and it still does not run, we keep going with you until it does or give you all your money back.'],
+                  ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
+                  ['If it is not running by week six', 'Running means it does your job for a week and passes the checks you wrote. If you came every week, handed in your work, and it still does not run, we keep working on it with you until 26 March. If it still does not run then, you get all your money back.'],
                   ['Wrong for you', 'You want to start an AI agency, or you want an introduction to ChatGPT. This is for a job you already have.'],
                 ].map(([k, v]) => (
-                  <div key={k} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">
+                  <div key={String(k)} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">
                     <dt className="text-white/60">{k}</dt>
                     <dd className="leading-relaxed text-white">{v}</dd>
                   </div>
                 ))}
               </dl>
-            </div>
-            <div className="lg:pt-4">
-              <CallForm />
             </div>
           </div>
           <p className="mt-20 text-sm leading-relaxed text-white/60">

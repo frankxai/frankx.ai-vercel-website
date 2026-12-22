@@ -4,7 +4,7 @@
  */
 
 export const LAB = {
-  price: '€1,490',
+  price: '€1,490 plus VAT. With Dutch VAT that is €1,802.90. Companies elsewhere in the EU pay €1,490 and account for the VAT themselves.',
   seats: 'Ten people',
   dates: '1 February to 12 March 2027',
   session: 'Tuesdays, 18:00 Amsterdam, 90 minutes',
