@@ -6,7 +6,7 @@ import { createMetadata } from '@/lib/seo'
 export const metadata = createMetadata({
   title: 'Pricing — Open foundations, founding kits, cohorts, and studio',
   description:
-    'Honest pricing across four layers: free open-source substrates, founding digital kits, December 2026 and 2027 cohorts, and AI Architecture Studio advisory.',
+    'Honest pricing across four layers: free open-source substrates, founding digital kits, the 2027 AI Architect Academy cohort, and AI Architecture Studio advisory.',
   path: '/pricing',
 })
 
@@ -74,20 +74,6 @@ const FOUNDING_KITS = [
 
 const COHORTS = [
   {
-    name: 'FrankX Builder Pro Membership',
-    price: '€149 / year',
-    note: 'Founding price lock while active (100 seats max; €19/mo or €180/yr standard)',
-    detail: 'Private implementation notes, working repository diffs, MCP tooling, and monthly studio teardowns once activated.',
-    href: '/cohorts',
-  },
-  {
-    name: '1-Day Solo Founder Agent OS Immersion',
-    price: '€997',
-    note: 'December 2026 live run · 12 seats max',
-    detail: 'Eight-hour live build session configuring local memory vaults, multi-CLI routing, and clean verification loops.',
-    href: '/cohorts',
-  },
-  {
     name: 'AI Architect Academy — Q1 2027 Founding Cohort',
     price: '€1,450',
     note: 'Founding pre-sell (25 seats max; €2,250 standard) · Includes lifetime cohort re-join rights',
@@ -154,7 +140,7 @@ export default function PricingPage() {
               href="/cohorts"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              View Dec 2026 & 2027 cohorts
+              View the 2027 cohort
             </Link>
           </div>
         </div>
@@ -269,12 +255,12 @@ export default function PricingPage() {
       <section className="border-b border-white/[0.06] py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400">
-            Layer 2 · December 2026 & 2027 Cohorts
+            Layer 2 · 2027 cohort
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Live immersions, academy cohorts, and founding memberships
+            AI Architect Academy founding cohort
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid max-w-2xl gap-4">
             {COHORTS.map((item) => (
               <div
                 key={item.name}
@@ -391,7 +377,7 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Receive direct notice when Polar.sh self-serve checkout opens for December kits and Q1 2027 cohorts. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Receive direct notice when Polar.sh self-serve checkout opens for the founding kits and the Q1 2027 cohort. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup
