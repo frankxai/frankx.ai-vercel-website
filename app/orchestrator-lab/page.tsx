@@ -254,10 +254,10 @@ export default function OrchestratorLabPage(): ReactElement {
                   ['Group', 'Up to ten people'],
                   ['Included', 'Six live sessions, with the teaching part recorded, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
                   ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
-                  ['What you need', 'A computer you can install software on, and a paid plan that includes Claude Code or Codex. Your agents write the code. You learn to say what it must do and to see whether it does.'],
+                  ['What you need', 'A computer you can install software on, and a paid Claude plan that includes Claude Code. It writes the code. You learn to say what the code must do and to see whether it does. Your system is plain files, so it can move to another tool later.'],
                   ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
                   ['What you keep', 'The repository with your mission, memory, tools, evaluations and handover, and the reference system it started from. It runs on your own accounts and stays yours.'],
-                  ['If it does not pass by week six', 'Passing means your system gets through the evaluation you wrote for your own mission. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
+                  ['If it does not pass by week six', 'Passing means your system gets through the evaluation you wrote for your own mission in week five, on cases you and Frank agreed. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
                   ['Wrong for you', 'You are looking for an introduction to AI, or for someone to build the system for you. This is for people who use AI most days and will answer for what it does.'],
                 ].map(([k, v]) => (
                   <div key={String(k)} className="grid gap-x-8 gap-y-1 border-t border-white/10 py-4 sm:grid-cols-[11rem_1fr]">

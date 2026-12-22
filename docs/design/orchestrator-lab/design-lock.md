@@ -2,7 +2,7 @@
 
 Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Constitution). Brand pack: FrankX. Base revision 0fa1f77.
 
-**Reader and job.** A founder, consultant or team lead who uses AI most days and still fixes its work by hand. The page should make them ask for a 20-minute call.
+**Reader and job.** A founder, architect or senior professional who uses AI most days and answers for what it does. The page should make them ask for a 20-minute call.
 
 **Capture.** The route is new, so there is no earlier version to capture. `/lab`, `/labs` and `/cohorts` are unchanged.
 
