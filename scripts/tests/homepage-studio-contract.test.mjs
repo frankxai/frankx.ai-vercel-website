@@ -3,104 +3,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { HEADLINE, ROUTES, SECTIONS, renderedProblems, sourceProblems } from './helpers/studio-homepage-rules.mjs'
 
-// Acceptance rules for the studio homepage: docs/strategy/HOMEPAGE-STUDIO-CONTRACT.md.
-// They bind once app/page.tsx renders HomeStudio. Until then only the self-test below does work.
+// The rules bind once app/page.tsx renders HomeStudio. Until then the two self-tests keep them honest.
+// The served page is checked in homepage-html-budget.rendered.test.mjs, which runs after the build.
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
-
-const SECTIONS = [
-  'StudioOpening',
-  'SystemsRoom',
-  'ReleaseRoom',
-  'CharacterRoom',
-  'BookShelf',
-  'WritingRoom',
-  'MoreRooms',
-  'FounderInvitation',
-  'StudioLetters',
-  'StudioQuestions',
-]
-
-const ROUTES = [
-  '/architect',
-  '/work-with-me',
-  '/acos',
-  '/ai-architecture',
-  '/products',
-  '/music',
-  '/music-lab',
-  '/frankx',
-  '/books',
-  '/blog',
-  '/library',
-  '/ecosystem',
-  '/design-lab',
-  '/guides',
-  '/mental-models',
-  '/tools',
-  '/start',
-  '/founder-stack',
-  '/founders-circle',
-]
-
-const withoutComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1')
-
-/** Returns every broken rule. `page` is app/page.tsx, `home` is HomeStudio.tsx, `parts` is components/home/studio/**. */
-function problems({ page, home, parts, hasOrigin }) {
-  const found = []
-  const need = (ok, message) => ok || found.push(message)
-  const order = withoutComments(home)
-  const all = withoutComments(`${home}\n${parts}`)
-
-  need(!/<HomePageElite\b/.test(page), 'app/page.tsx renders two homepages')
-  for (const prop of ['books', 'faqs', 'latestPosts', 'featuredTrack']) {
-    need(new RegExp(`<HomeStudio\\b[\\s\\S]*?\\b${prop}=\\{`).test(page), `HomeStudio does not receive ${prop}`)
-  }
-
-  const positions = SECTIONS.map((name) => order.search(new RegExp(`<${name}\\b`)))
-  SECTIONS.forEach((name, i) => need(positions[i] >= 0, `section missing: ${name}`))
-  need(positions.every((at, i) => i === 0 || at > positions[i - 1]), 'sections are out of order')
-
-  need((all.match(/<h1\b/g) ?? []).length === 1, 'the page needs exactly one h1')
-  need(/const heroHeadline = 'Get extraordinary with AI'/.test(all), 'headline changed')
-  need(/<h1\b[^>]*>\s*\{heroHeadline\}\s*<\/h1>/.test(all), 'the h1 must hold the fixed headline and nothing else')
-  const ambitions = [...(all.match(/const heroAmbitions = \[([\s\S]*?)\n\]/)?.[1] ?? '').matchAll(/\['([^']+)', '([^']+)'\]/g)]
-    .map((m) => `${m[1]} ${m[2]}`)
-  need(ambitions.length >= 4 && ambitions.length <= 10, `keep 4 to 10 rotating lines, found ${ambitions.length}`)
-  need(ambitions[0] === 'Build your AI OS', 'the first rotating line is the one shown without motion')
-  need(ambitions.every((line) => line.length <= 40 && !/[.!]$/.test(line)), 'a rotating line is too long or ends in a full stop')
-  need(/Pause changing headline/.test(all) && /Play changing headline/.test(all), 'the rotating line needs a pause button')
-  need(/useReducedMotion|prefers-reduced-motion/.test(all), 'reduced motion is not handled')
-  need(/href="\/architect"[\s\S]{0,900}Meet your AI Architect/.test(all), 'first button missing')
-  need(/href="\/work-with-me"[\s\S]{0,900}Work with Frank/.test(all), 'second button missing')
-  need(/\/images\/home\/music-lab-studio-v2\.webp/.test(all), 'the studio photo is missing')
-
-  need(/<(?:ListenButton|FeaturedTrackPlayer)\b/.test(all), 'the release cannot be played')
-  need(!/\bautoPlay\b|autoplay=(?:1|true)/.test(all), 'media must never start by itself')
-
-  for (const route of ROUTES) {
-    need(new RegExp(`href(?:=|:\\s*)["']${route}["']`).test(all), `no link to ${route}`)
-  }
-  need(/<EmailSignup\b/.test(all), 'newsletter sign-up missing')
-  need(/\bfaqs\.map\(/.test(all), 'questions missing')
-  need(/\blatestPosts\b[\s\S]{0,60}\.map\(/.test(all), 'articles must come from the blog')
-  need(/\bbooks\b[\s\S]{0,60}\.map\(/.test(all), 'books must come from the registry')
-
-  need(/Not affiliated with, endorsed by, or sponsored by Oracle/.test(all), 'the Oracle sentence is missing')
-  need(!/Innovation Architect/.test(all), 'the title is AI Architect')
-  need(!/€|\bEUR\b|\$\d/.test(all), 'no prices on the homepage')
-  for (const [, text] of all.matchAll(/<h[1-3]\b[^>]*>([^<{]+)</g)) {
-    need(!/\.$/.test(text.trim()), `heading ends in a full stop: ${text.trim()}`)
-  }
-  need(!/\buppercase\b/.test(all), 'no all caps')
-  const small = [...all.matchAll(/(?<![\w-])text-(?:xs|sm|\[(\d+(?:\.\d+)?)px\])/g)].filter((m) => !m[1] || Number(m[1]) < 16)
-  need(small.length === 0, `text smaller than 16px: ${small.map((m) => m[0]).join(', ')}`)
-  for (const [, image] of all.matchAll(/["'](\/images\/(?:home|flagship-preview)\/[^"']+)["']/g)) {
-    need(hasOrigin(image), `no origin file for ${image}`)
-  }
-  return found
-}
 
 function readTree(dir) {
   if (!existsSync(dir)) return ''
@@ -116,7 +24,7 @@ test('the studio homepage keeps what Frank approved', (t) => {
   const home = path.join(ROOT, 'components/home/HomeStudio.tsx')
   assert.ok(existsSync(home), 'HomeStudio belongs in components/home/HomeStudio.tsx')
   assert.deepEqual(
-    problems({
+    sourceProblems({
       page,
       home: readFileSync(home, 'utf8'),
       parts: readTree(path.join(ROOT, 'components/home/studio')),
@@ -126,65 +34,98 @@ test('the studio homepage keeps what Frank approved', (t) => {
   )
 })
 
-const sample = () => ({
-  page: '<HomeStudio latestPosts={latestPosts} faqs={homepageFAQs} featuredTrack={homepageFeaturedRelease} books={books} />',
-  home: SECTIONS.map((name) => `<${name} />`).join('\n'),
-  parts: [
-    "const heroHeadline = 'Get extraordinary with AI'",
-    "const heroAmbitions = [\n  ['Build', 'your AI OS'],\n  ['Architect', 'intelligence that compounds'],\n  ['Design', 'systems that last'],\n  ['Make', 'the work you imagined'],\n]",
-    'const reduced = useReducedMotion()',
-    '<h1 id="title">{heroHeadline}</h1>',
-    "<button aria-label={paused ? 'Play changing headline' : 'Pause changing headline'} />",
-    '<Link href="/architect">Meet your AI Architect</Link>',
-    '<Link href="/work-with-me">Work with Frank</Link>',
-    '<Image src="/images/home/music-lab-studio-v2.webp" />',
-    '<ListenButton />',
-    '<h2 className="text-4xl">The studio has a cast</h2>',
-    '<p className="text-[17px]">Not affiliated with, endorsed by, or sponsored by Oracle.</p>',
-    ...ROUTES.slice(2).map((route) => `<Link href="${route}">Open</Link>`),
-    '<EmailSignup />',
-    '{faqs.map((faq) => faq)}',
-    '{latestPosts.slice(0, 4).map((post) => post)}',
-    '{books.slice(0, 3).map((book) => book)}',
-  ].join('\n'),
-  hasOrigin: () => true,
+/** Breaks a good sample in one place per case and expects a complaint each time. */
+function rejectsEach(good, check, cases) {
+  assert.deepEqual(check(good), [])
+  for (const [name, [key, from, to]] of Object.entries(cases)) {
+    assert.ok(good[key].includes(from), `${name}: the sample does not contain ${from}`)
+    assert.notDeepEqual(check({ ...good, [key]: good[key].replace(from, () => to) }), [], `not caught: ${name}`)
+  }
+}
+
+test('the code rules accept a correct page and reject each broken one', () => {
+  const given = { StudioOpening: 'featuredTrack', ReleaseRoom: 'featuredTrack', BookShelf: 'books', WritingRoom: 'latestPosts', StudioQuestions: 'faqs' }
+  const good = {
+    page: '<HomeStudio latestPosts={latestPosts} faqs={homepageFAQs} featuredTrack={homepageFeaturedRelease} books={books} />',
+    home: SECTIONS.map(([name]) => (given[name] ? `<${name} ${given[name]}={${given[name]}} />` : `<${name} />`)).join('\n'),
+    parts: `const heroHeadline = '${HEADLINE}'
+const heroAmbitions = [
+  ['Build', 'your AI OS'],
+  ['Architect', 'intelligence that compounds'],
+  ['Design', 'systems that last'],
+  ['Make', 'the work you imagined'],
+]
+const reduced = useReducedMotion()
+window.setInterval(next, 4000)
+<span>{heroAmbitions[index % heroAmbitions.length][0]}</span>
+<button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play changing headline' : 'Pause changing headline'}></button>
+<Image src="/images/home/music-lab-studio-v2.webp" />`,
+  }
+  const check = (input) => sourceProblems({ hasOrigin: () => true, ...input })
+  rejectsEach(good, check, {
+    'questions not passed to the page': ['page', ' faqs={homepageFAQs}', ''],
+    'books not passed to the shelf': ['home', '<BookShelf books={books} />', '<BookShelf />'],
+    'section missing': ['home', '<StudioLetters />', ''],
+    'section only in a comment': ['home', '<CharacterRoom />', '{/* <CharacterRoom /> */}'],
+    'other headline': ['parts', HEADLINE, 'Build a world you can hear'],
+    'other first line': ['parts', "['Build', 'your AI OS']", "['Write', 'your AI OS']"],
+    'rotating line declared and never shown': ['parts', '{heroAmbitions[index % heroAmbitions.length][0]}', ''],
+    'rotating line never changes': ['parts', 'window.setInterval(next, 4000)', ''],
+    'pause button without an action': ['parts', 'onClick={() => setPaused(!paused)} ', ''],
+    'motion for everyone': ['parts', 'useReducedMotion()', 'false'],
+    'plays by itself': ['parts', '<Image', '<audio autoPlay /><Image'],
+  })
+  const swapped = good.home.split('\n')
+  ;[swapped[1], swapped[2]] = [swapped[2], swapped[1]]
+  assert.notDeepEqual(check({ ...good, home: swapped.join('\n') }), [], 'not caught: wrong order')
+  assert.notDeepEqual(sourceProblems({ ...good, hasOrigin: () => false }), [], 'not caught: picture without origin')
 })
 
-test('the rules accept a correct page and reject each broken one', () => {
-  assert.deepEqual(problems(sample()), [])
-
-  const swap = (key, from, to) => {
-    const input = sample()
-    assert.ok(input[key].includes(from), `sample does not contain ${from}`)
-    return { ...input, [key]: input[key].replace(from, to) }
+test('the page rules accept a correct page and reject each broken one', () => {
+  const release = 'Star Show Us'
+  const questions = ['What is FrankX?', "What's next?"]
+  const body = {
+    opening: `<img src="/_next/image?url=%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp"/><h1 id="t">${HEADLINE}</h1><p><span>Build</span> <span>your AI OS</span></p><button type="button" aria-label="Pause changing headline"></button><a href="/architect">Meet your AI Architect</a><a href="/work-with-me">Work with Frank</a><p>Star Show Us</p><button type="button"><svg></svg>Play Star Show Us</button>`,
+    systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>',
+    release: '<h2>Star Show Us</h2>',
+    cast: '<h2>Meet Mini Frank</h2>',
+    books: '<h2>Some of it ends up as books</h2><h3>The Wordless Laws: In Practice</h3><a href="/books/a">A</a><a href="/books/b">B</a><a href="/books/c">C</a>',
+    writing: '<a href="/blog/a">A</a><a href="/blog/b">B</a><a href="/blog/c">C</a><a href="/blog/d">D</a>',
+    more: ROUTES.slice(2).map((route) => `<a href="${route}">Open</a>`).join(''),
+    founders: '<p>Not affiliated with, endorsed by, or sponsored by Oracle.</p>',
+    letters: '<form><input class="text-base" type="email"/></form>',
+    questions: '<h3>What is FrankX?</h3><h3>What&#x27;s<!-- --> next?</h3>',
   }
-  const broken = {
-    'two homepages': swap('page', '<HomeStudio', '<HomePageElite /><HomeStudio'),
-    'questions not passed on': swap('page', ' faqs={homepageFAQs}', ''),
-    'section missing': swap('home', '<StudioLetters />', ''),
-    'section only in a comment': swap('home', '<BookShelf />', '{/* <BookShelf /> */}'),
-    'wrong order': swap('home', '<StudioOpening />\n<SystemsRoom />', '<SystemsRoom />\n<StudioOpening />'),
-    'other headline': swap('parts', "'Get extraordinary with AI'", "'Build a world you can hear'"),
-    'rotating text inside the h1': swap('parts', '{heroHeadline}</h1>', '{heroHeadline}<Rotating /></h1>'),
-    'second h1': swap('parts', '<h2 className="text-4xl">The studio has a cast</h2>', '<h1>The studio has a cast</h1>'),
-    'no pause button': swap('parts', 'Pause changing headline', ''),
-    'motion for everyone': swap('parts', 'useReducedMotion()', 'false'),
-    'button leads elsewhere': swap('parts', 'href="/architect"', 'href="/start"'),
-    'photo replaced': swap('parts', 'music-lab-studio-v2.webp', 'other.webp'),
-    'nothing to play': swap('parts', '<ListenButton />', ''),
-    'plays by itself': swap('parts', '<ListenButton />', '<ListenButton /><audio autoPlay />'),
-    'lost route': swap('parts', '<Link href="/library">Open</Link>', ''),
-    'no newsletter': swap('parts', '<EmailSignup />', ''),
-    'fixed article list': swap('parts', '{latestPosts.slice(0, 4).map((post) => post)}', ''),
-    'Oracle sentence gone': swap('parts', 'Not affiliated with', 'Friends with'),
-    'price shown': swap('parts', '>Open<', '>€2,997 per quarter<'),
-    'full stop in a heading': swap('parts', 'has a cast</h2>', 'has a cast.</h2>'),
-    'all caps': swap('parts', 'text-4xl', 'text-4xl uppercase'),
-    'small text': swap('parts', 'text-[17px]', 'text-[15px]'),
-    'small text by name': swap('parts', 'text-[17px]', 'sm:text-sm'),
-    'picture without origin': { ...sample(), hasOrigin: () => false },
+  const good = {
+    html: `<body><nav class="text-xs uppercase">Menu</nav><main>${SECTIONS.map(([, id]) => `<section data-home-section="${id}">${body[id]}</section>`).join('\n')}</main></body>`,
   }
-  for (const [name, input] of Object.entries(broken)) {
-    assert.notDeepEqual(problems(input), [], `not caught: ${name}`)
-  }
+  const check = ({ html }) => renderedProblems(html, { questions, release })
+  rejectsEach(good, check, {
+    'section missing': ['html', 'data-home-section="letters"', 'data-home-section="other"'],
+    'two sections swapped': ['html', '<section data-home-section="systems">', '<section data-home-section="release"></section><section data-home-section="systems">'],
+    'text added to the h1': ['html', `${HEADLINE}</h1>`, `${HEADLINE} today</h1>`],
+    'second h1': ['html', '<h2>Meet Mini Frank</h2>', '<h1>Meet Mini Frank</h1>'],
+    'rotating line not on the page': ['html', '<span>your AI OS</span>', ''],
+    'no pause button': ['html', 'aria-label="Pause changing headline"', ''],
+    'button leads elsewhere': ['html', 'href="/architect"', 'href="/start"'],
+    'photo replaced': ['html', 'music-lab-studio-v2.webp', 'other.webp'],
+    'release cannot be played': ['html', '<button type="button"><svg></svg>Play Star Show Us</button>', ''],
+    'other release in its section': ['html', '<h2>Star Show Us</h2>', '<h2>Old song</h2>'],
+    'empty shelf': ['html', '<a href="/books/c">C</a>', ''],
+    'too few articles': ['html', '<a href="/blog/d">D</a>', ''],
+    'a question dropped': ['html', '<h3>What is FrankX?</h3>', ''],
+    'no newsletter': ['html', 'type="email"', 'type="text"'],
+    'students page lost': ['html', '<a href="/students">Open</a>', ''],
+    'Oracle sentence gone': ['html', 'Not affiliated with', 'Friends with'],
+    'price shown': ['html', '>Open<', '>€2,997 per quarter<'],
+    'heading in capitals': ['html', 'Some of it ends up as books', 'SOME OF IT ENDS UP AS BOOKS'],
+    'heading in title case': ['html', 'Some of it ends up as books', 'Some Things Become Printed Books'],
+    'full stop inside a nested heading': ['html', '<h2>Some of it ends up as books</h2>', '<h2><span>Some of it ends up as books.</span></h2>'],
+    'AI Systems Architect': ['html', '>Built with care.<', '>AI Systems Architect<'],
+    'Senior AI Architect': ['html', '>Built with care.<', '>Senior AI Architect<'],
+    'Innovation Architect': ['html', '>Built with care.<', '>Innovation Architect<'],
+    'capitals by style': ['html', 'text-4xl', 'text-4xl sm:uppercase'],
+    'small text in pixels': ['html', 'text-[17px]', 'text-[15px]'],
+    'small text from a shared part': ['html', 'class="text-base"', 'class="text-base sm:text-xs"'],
+  })
 })

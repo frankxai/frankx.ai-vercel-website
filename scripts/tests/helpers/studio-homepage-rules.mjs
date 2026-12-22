@@ -1,0 +1,179 @@
+// Rules for the studio homepage: docs/strategy/HOMEPAGE-STUDIO-CONTRACT.md.
+//
+// sourceProblems reads the code and runs without a build. renderedProblems reads the HTML a visitor
+// gets, so it also covers shared components such as EmailSignup. This file sits in helpers/ on
+// purpose: check-contract-guard.mjs refuses a homepage pull request that touches it.
+
+export const HEADLINE = 'Get extraordinary with AI'
+
+// Component name, and the value of data-home-section on the rendered section.
+export const SECTIONS = [
+  ['StudioOpening', 'opening'],
+  ['SystemsRoom', 'systems'],
+  ['ReleaseRoom', 'release'],
+  ['CharacterRoom', 'cast'],
+  ['BookShelf', 'books'],
+  ['WritingRoom', 'writing'],
+  ['MoreRooms', 'more'],
+  ['FounderInvitation', 'founders'],
+  ['StudioLetters', 'letters'],
+  ['StudioQuestions', 'questions'],
+]
+
+export const ROUTES = [
+  '/architect',
+  '/work-with-me',
+  '/acos',
+  '/ai-architecture',
+  '/products',
+  '/music',
+  '/music-lab',
+  '/frankx',
+  '/frank-riemer',
+  '/guides/mini-me-storyboard',
+  '/books',
+  '/blog',
+  '/library',
+  '/ecosystem',
+  '/map',
+  '/design-lab',
+  '/lab',
+  '/guides',
+  '/students',
+  '/watch',
+  '/mental-models',
+  '/tools',
+  '/start',
+  '/founder-stack',
+  '/founders-circle',
+]
+
+const PROPS = ['books', 'faqs', 'latestPosts', 'featuredTrack']
+const HANDED_ON = [
+  ['StudioOpening', 'featuredTrack'],
+  ['ReleaseRoom', 'featuredTrack'],
+  ['BookShelf', 'books'],
+  ['WritingRoom', 'latestPosts'],
+  ['StudioQuestions', 'faqs'],
+]
+
+const withoutComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1')
+
+function collector() {
+  const found = []
+  return { found, need: (ok, message) => ok || found.push(message) }
+}
+
+/** `page` is app/page.tsx, `home` is HomeStudio.tsx, `parts` is everything in components/home/studio. */
+export function sourceProblems({ page, home, parts, hasOrigin }) {
+  const { found, need } = collector()
+  const order = withoutComments(home)
+  const all = withoutComments(`${home}\n${parts}`)
+
+  for (const prop of PROPS) {
+    need(new RegExp(`<HomeStudio\\b[^>]*\\b${prop}=\\{`).test(page), `HomeStudio does not receive ${prop}`)
+  }
+  for (const [room, prop] of HANDED_ON) {
+    need(new RegExp(`<${room}\\b[^>]*\\b${prop}=\\{${prop}\\}`).test(order), `${room} does not receive ${prop}`)
+  }
+  const positions = SECTIONS.map(([name]) => order.search(new RegExp(`<${name}\\b`)))
+  SECTIONS.forEach(([name], i) => need(positions[i] >= 0, `section missing: ${name}`))
+  need(positions.every((at, i) => i === 0 || at > positions[i - 1]), 'sections are out of order')
+
+  need(all.includes(`const heroHeadline = '${HEADLINE}'`), 'headline changed')
+  const ambitions = [...(all.match(/const heroAmbitions = \[([\s\S]*?)\n\]/)?.[1] ?? '').matchAll(/\['([^']+)', '([^']+)'\]/g)]
+    .map((m) => `${m[1]} ${m[2]}`)
+  need(ambitions.length >= 4 && ambitions.length <= 10, `keep 4 to 10 rotating lines, found ${ambitions.length}`)
+  need(ambitions[0] === 'Build your AI OS', 'the first rotating line is the one shown without motion')
+  need(ambitions.every((line) => line.length <= 40 && !/[.!]$/.test(line)), 'a rotating line is too long or ends in a full stop')
+  need(/\{[^{}]*heroAmbitions\[/.test(all), 'the rotating line is never shown')
+  need(/\bset(?:Interval|Timeout)\(/.test(all), 'the rotating line never changes')
+  const pause = all.match(/<button\b(?:(?!<\/button>)[\s\S])*?changing headline(?:(?!<\/button>)[\s\S])*/)?.[0] ?? ''
+  need(/\bonClick=\{/.test(pause), 'the pause button does nothing')
+  need(/useReducedMotion|prefers-reduced-motion/.test(all), 'reduced motion is not handled')
+
+  need(!/\bautoPlay\b|autoplay=(?:1|true)/.test(all), 'media must never start by itself')
+  for (const [, image] of all.matchAll(/["'](\/images\/(?:home|flagship-preview)\/[^"']+)["']/g)) {
+    need(hasOrigin(image), `no origin file for ${image}`)
+  }
+  return found
+}
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#x27': "'", '#39': "'" }
+const textOf = (html) =>
+  html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#?\w+);/g, (all, name) => ENTITIES[name] ?? all)
+    .replace(/\s+/g, ' ')
+    .trim()
+
+const NAMES = new Set(['Frank', 'FrankX', 'Mini', 'Music', 'Design', 'Lab', 'Claude', 'Amsterdam', 'Oracle', 'Arcanea'])
+
+/** True for "Get Extraordinary With AI" and "GET EXTRAORDINARY", false for "Meet Mini Frank". */
+function shouts(heading) {
+  const words = heading.split(' ').map((word) => word.replace(/[^\p{L}]/gu, '')).filter((word) => word.length > 3)
+  if (words.length > 1 && words.every((word) => word === word.toUpperCase())) return true
+  const later = words.slice(1).filter((word) => !NAMES.has(word))
+  return later.length > 1 && later.every((word) => /^\p{Lu}/u.test(word))
+}
+
+function tooSmall(token) {
+  const base = token.slice(token.lastIndexOf(':') + 1).replace(/^!/, '')
+  if (base === 'text-xs' || base === 'text-sm') return true
+  const size = base.match(/^text-\[(\d*\.?\d+)(px|rem|em)\]$/)
+  return Boolean(size) && Number(size[1]) * (size[2] === 'px' ? 1 : 16) < 16
+}
+
+/** `html` is the served page. `questions` and `release` come from the files that feed it. */
+export function renderedProblems(html, { questions, release }) {
+  const { found, need } = collector()
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, '')
+  const main = clean.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? ''
+  const text = textOf(main)
+
+  const marks = [...main.matchAll(/<section\b[^>]*\bdata-home-section="([^"]+)"/g)]
+  need(marks.map((m) => m[1]).join() === SECTIONS.map(([, id]) => id).join(), `sections on the page: ${marks.map((m) => m[1]).join(', ')}`)
+  const section = {}
+  marks.forEach((m, i) => (section[m[1]] = main.slice(m.index, marks[i + 1]?.index)))
+  const inside = (id, pattern) => pattern.test(section[id] ?? '')
+  const says = (id, words) => textOf(section[id] ?? '').includes(words)
+  const count = (id, prefix) => new Set([...(section[id] ?? '').matchAll(new RegExp(`href="(${prefix}/[^"#?]+)"`, 'g'))].map((m) => m[1])).size
+
+  const headings = [...main.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({ level: m[1], text: textOf(m[2]) }))
+  const first = headings.filter((h) => h.level === '1')
+  need(first.length === 1 && first[0].text === HEADLINE, `the h1 must read "${HEADLINE}" and nothing else`)
+  for (const heading of headings) {
+    need(!/\.$/.test(heading.text), `heading ends in a full stop: ${heading.text}`)
+    // Titles of books, articles and releases keep their own capitals.
+    if (heading.level !== '3' && heading.text !== release) need(!shouts(heading.text), `heading is not in sentence case: ${heading.text}`)
+  }
+
+  need(says('opening', 'Build your AI OS'), 'the first rotating line is not in the opening')
+  need(inside('opening', /<button\b[^>]*aria-label="(?:Pause|Play) changing headline"/), 'the pause button is not in the opening')
+  need(inside('opening', /music-lab-studio-v2\.webp/), 'the studio photo is not in the opening')
+  need(inside('opening', /href="\/architect"[^>]*>(?:(?!<\/a>)[\s\S])*Meet your AI Architect/), 'first button missing')
+  need(inside('opening', /href="\/work-with-me"[^>]*>(?:(?!<\/a>)[\s\S])*Work with Frank/), 'second button missing')
+  need(says('opening', release) && inside('opening', /<button\b(?:(?!<\/button>)[\s\S])*\b(?:Play|Listen)\b(?! changing)/), 'the release cannot be played in the opening')
+
+  need(says('release', release), 'the current release is not in its section')
+  need(count('books', '/books') >= 3, 'the shelf shows fewer than three books')
+  need(count('writing', '/blog') >= 4, 'fewer than four articles')
+  need(inside('letters', /<input\b[^>]*type="email"/), 'newsletter sign-up missing')
+  need(questions.length > 0 && questions.every((question) => says('questions', question)), 'a question is missing')
+
+  const links = new Set([...main.matchAll(/href="([^"#?]*)/g)].map((m) => m[1]))
+  for (const route of ROUTES) need(links.has(route), `no link to ${route}`)
+
+  need(text.includes('Not affiliated with, endorsed by, or sponsored by Oracle'), 'the Oracle sentence is missing')
+  need(!/€|\bEUR\b|\$\s?\d/.test(text), 'no prices on the homepage')
+  need(
+    !/\b(?:Senior|Lead|Principal|Chief|Head|Innovation|Systems?|Solutions?|Enterprise|Cloud|Agentic)\s+(?:AI\s+)?Architect\b/.test(text),
+    'the title is AI Architect',
+  )
+
+  const tokens = [...main.matchAll(/\bclass="([^"]*)"/g)].flatMap((m) => m[1].replace(/&amp;/g, '&').split(/\s+/))
+  need(!tokens.some((token) => /(?:^|:)uppercase$/.test(token)), 'no all caps')
+  const small = [...new Set(tokens.filter(tooSmall))]
+  need(small.length === 0, `text smaller than 16px: ${small.join(', ')}`)
+  return found
+}

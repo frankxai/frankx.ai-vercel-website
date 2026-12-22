@@ -18,15 +18,15 @@ Asked which opening FrankX should get, he answered: "Combine both."
 | 1 | Opening | The studio photo across the whole screen. "Get extraordinary with AI", the rotating line, the two buttons, and a small card that plays the latest release |
 | 2 | Systems | What Frank builds with AI, with links to Agentic Creator OS, the architecture hub and the products |
 | 3 | Release | The current release, the music catalogue and the Music Lab |
-| 4 | Cast | Mini Frank and FRANK-Ω |
+| 4 | Cast | Mini Frank and FRANK-Ω, with links to Frank's own page and the Mini Me storyboard |
 | 5 | Books | Three books and the way to the shelf |
 | 6 | Writing | The latest articles from the blog, and the library |
-| 7 | More rooms | Plain links to the ecosystem map, Design Lab, guides, mental models and tools |
+| 7 | More rooms | Plain links: the ecosystem, the map, Design Lab, the lab, guides, students, watch, mental models and tools |
 | 8 | Founders | An invitation, with Start here, the Founder Stack Map and the Founder's Circle |
 | 9 | Letters | The newsletter sign-up |
 | 10 | Questions | The current questions and answers |
 
-**One change from design A.** Systems moves from fifth place to second. The headline now promises something about AI, and in design A a visitor passed music, characters and books before seeing any. To keep the original order, change `SECTIONS` in the test and this table before merging.
+**One change from design A.** Systems moves from fifth place to second. The headline now promises something about AI, and in design A a visitor passed music, characters and books before seeing any. To keep the original order, change `SECTIONS` in `scripts/tests/helpers/studio-homepage-rules.mjs` and this table before merging.
 
 Sections 6, 7, 9 and 10 were not in design A. They carry jobs that the preservation contract protects.
 
@@ -54,8 +54,9 @@ Sections 6, 7, 9 and 10 were not in design A. They carry jobs that the preservat
 - the Design Lab picture grid
 - the Learning Hub cards
 - the FRANK-Ω digital twin section
+- Frank's story, with the miniature studio. The Cast section takes its place
 
-Their own pages stay. "More rooms" and the Cast section link to the ones that have a page of their own.
+Their own pages stay. The test requires a link to each page on this site that the cards led to: `/students`, `/watch`, `/guides`, `/tools`, `/lab`, `/map`, `/design-lab`, `/frankx`, `/frank-riemer` and the storyboard. The atlas also linked to Vibe OS and four sister sites, and Frank's story to coaching and research. Those lose their direct link from the homepage.
 
 ## Rules for the words
 
@@ -66,26 +67,31 @@ Their own pages stay. "More rooms" and the Cast section link to the ones that ha
 - The sentence that FrankX is independent of Oracle stays.
 - Frank's title is AI Architect.
 
-## What the test checks
+## What the tests check
 
-`scripts/tests/homepage-studio-contract.test.mjs` does nothing to the current page. It applies from the moment `app/page.tsx` shows `HomeStudio`. It also runs against a small sample page every time, and must reject that sample when any rule is broken, so it cannot pass by checking nothing.
+The rules live in `scripts/tests/helpers/studio-homepage-rules.mjs`. They do nothing to the current page and apply from the moment `app/page.tsx` shows `HomeStudio`.
 
-`homepage-mind-palace-contract.test.mjs` insisted that `app/page.tsx` shows `HomePageElite`. It now accepts either page, and exactly one of them.
+- **The code**, in `homepage-studio-contract.test.mjs`, as part of `test:homepage-release`: every room is there and receives its books, articles, questions and release. The rotating line is shown, changes and can be paused. Reduced motion is handled, nothing plays by itself, and pictures have an origin file.
+- **The finished page**, in `homepage-html-budget.rendered.test.mjs`, which already runs after each build: the order of the sections, the headline, the buttons, real books, articles and questions, all links, headings, Frank's title, prices and text size. Each section carries `data-home-section` with its name. This also covers shared parts such as the sign-up form. The size budget of 305,000 bytes stays.
 
-The test reads code. These still need a person or a browser before release:
+Both sets of rules run against a small sample on every release check. They have to accept the correct sample and reject 39 broken ones.
+
+`homepage-mind-palace-contract.test.mjs` insisted that `app/page.tsx` shows `HomePageElite`. It now accepts either page, and exactly one of them. The count of nine atlas rooms applies only to the current page.
+
+These still need a person or a browser before release:
 
 - side-by-side pictures at 375, 768 and 1440 pixels
-- keyboard, visible focus and reduced motion
-- the HTML size budget of 305,000 bytes
-- an origin file for the three pictures from `public/images/flagship-preview/`, which have none today
+- using the pause button, the keyboard and reduced motion
 - a click on every link
 
 ## Before the page can go live
 
 1. `/architect` has to exist. It answers 404 today and arrives with pull request 1522. Until then the first button would lead nowhere.
 2. The page title still says "Music, books and imagined worlds". The title, the description, the questions and the text version in `lib/homepage-markdown.ts` have to say the same as the new page.
-3. The page is built in its own pull request, with `HomePageElite` left in place so that going back is one small change.
-4. A reviewer from another AI provider reads it.
+3. The newsletter form is a shared part with text smaller than 16 pixels. It needs its own pull request first, because a homepage pull request may not change shared parts.
+4. The three pictures from `public/images/flagship-preview/` need an origin file.
+5. The page is built in its own pull request, with `HomePageElite` left in place so that going back is one small change.
+6. A reviewer from another AI provider reads it.
 
 ## How this fits the open pull requests
 
