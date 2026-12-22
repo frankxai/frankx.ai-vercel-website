@@ -3,6 +3,7 @@
 import { type ChangeEvent, FormEvent, useRef, useState } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
+import { SPAM_CHECK_CODE, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 const founderContexts = [
   { value: 'founder', label: 'Founder / co-founder' },
@@ -75,8 +76,10 @@ export function FoundersCircleApplicationForm() {
         body: JSON.stringify(form),
       })
       const data = await response.json()
-      if (!response.ok)
+      if (!response.ok) {
+        if (data.code === SPAM_CHECK_CODE) setForm((current) => ({ ...current, website: '' }))
         throw new Error(data.error || 'The application could not be submitted.')
+      }
       setAckSent(data.ackSent === true)
       setStatus('success')
       setForm(initialForm)
@@ -133,10 +136,10 @@ export function FoundersCircleApplicationForm() {
         aria-hidden="true"
         className="absolute -left-[9999px] h-px w-px overflow-hidden"
       >
-        <label htmlFor="circle-website">Website</label>
+        <label htmlFor="circle-leave-blank">{SPAM_CHECK_LABEL}</label>
         <input
-          id="circle-website"
-          name="website"
+          id="circle-leave-blank"
+          name={SPAM_CHECK_FIELD}
           tabIndex={-1}
           autoComplete="off"
           value={form.website}

@@ -4,6 +4,7 @@ import {
   expertAuthorityEngineKeys,
   isExpertAuthorityAnswers,
 } from '@/lib/expert-authority-intelligence'
+import { FORM_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 import { emailRatelimit, getClientIdentifier } from '@/lib/ratelimit'
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
@@ -57,10 +58,14 @@ export async function POST(request: NextRequest) {
       website = '',
     } = payload
 
-    // Check the honeypot before consuming rate-limit capacity. Automated form
-    // fillers receive a neutral success without touching KV or any email path.
+    // Check the honeypot before consuming rate-limit capacity. It is
+    // refused openly, without touching KV or any email path, because autofill and
+    // browsing assistants fill it for real people.
     if (typeof website === 'string' && website.trim() !== '') {
-      return NextResponse.json({ success: true })
+      return NextResponse.json(
+        { error: FORM_SPAM_CHECK_MESSAGE, code: SPAM_CHECK_CODE },
+        { status: 422 },
+      )
     }
 
     // This endpoint sends email. If the limiter cannot make a decision, fail
