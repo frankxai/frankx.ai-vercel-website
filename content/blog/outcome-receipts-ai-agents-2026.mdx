@@ -1,0 +1,72 @@
+---
+title: "Outcome receipts for AI agents: what a buyer can verify"
+description: "A receipt for agent work should tie each outcome to a record the buyer controls, show whether the record changed and account for every input. Here is the draft specification and the questions it gives buyers."
+date: "2026-12-21"
+lastUpdated: "2026-12-21"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["ai-agents", "verification", "receipts", "trust"]
+readingGoal: "Ask a managed agent vendor for proof that ties each outcome to a record you can check in your own systems."
+tldr: "An outcome receipt records one input event an agent handled or skipped, anchored to an ID the customer can look up in their own provider console. A hash chain and Ed25519 signature show whether the record changed. A weekly reconciliation counts every input event and needs a receipt or a stated reason for each. The spec was first drafted on 9 December 2026 and no customer receipt has been issued yet."
+keywords: ["outcome receipt AI agent", "verifiable AI agent work", "AI agent audit trail", "agent proof of work", "per-outcome receipt"]
+schema: ["Article"]
+---
+
+A managed agent vendor can send a weekly report listing hours saved and tasks completed. The buyer has to trust the number, because the vendor wrote it. An outcome receipt changes that arrangement. It puts one signed record beside each input event an agent handled or skipped, and ties the event to a reference the customer can open in their own account.
+
+The specification below was first drafted on 9 December 2026 in the product-plans repository. It has not been issued to a customer, and the draft carries open questions. It is published here because any buyer of agent work can use the three questions it answers, and any builder can copy or challenge the record shape.
+
+## Three questions a receipt answers
+
+### Did this outcome happen
+
+The strongest part of a receipt is an external anchor. The event record names a call ID in the customer's Twilio log, a message ID in the customer's sending provider console, a hash of the Message-ID header, or a file hash in the customer's storage bucket. The customer looks up that reference without involving the vendor. A signature shows the receipt bytes did not change. The anchor shows the event exists in a system the vendor cannot edit.
+
+### Has the record changed since
+
+Each receipt carries a canonical JSON form with keys sorted at every level and no floating point numbers, matching RFC 8785 for these value types. The SHA-256 of those bytes is recomputed by any verifier rather than stored. An Ed25519 signature covers the bytes, and the key ID is the first 16 hex characters of the SHA-256 of the public key in SPKI DER form.
+
+Each receipt also carries `prev_receipt_sha256`, the hash of the previous receipt for the same offer and tenant. Editing or deleting one receipt breaks the chain from that point. When a weekly reconciliation closes, its hash is emailed to the customer's inbox. After that email arrives, a rewrite of the week produces a mismatch the vendor cannot edit away.
+
+### Was anything left out
+
+A weekly reconciliation counts every input event in the customer's system and requires a receipt or a stated reason for each. Skipped items carry their own record with a reason code such as `opted_out`, `blocked_number`, `after_hours_rule`, `duplicate`, `spam` or `out_of_scope`. A vendor that only reports successes fails this check on the first quiet week.
+
+## What a signature proves
+
+The vendor deploys the code that holds the signing key, so a valid signature proves the bytes have not changed since signing. It does not prove the vendor recorded every event. That is why the spec puts weight on the external anchor and the reconciliation count.
+
+Key custody follows the same logic. The key pair is generated inside the customer's Cloudflare account at first deploy and kept as a Worker secret. The public key is written to the customer's R2 bucket at `receipts/keys/<key_id>.pem` and emailed to the customer on day one, so a later key swap is visible. Rotation writes a signed record with the old key naming the new one.
+
+## What one receipt contains
+
+| Field | What it holds | Why it matters |
+| --- | --- | --- |
+| `event` | Source (`twilio.call`, `cloudflare.email-routing`, `intake.folder`, `intake.email`), source reference, observed time, subject reference | Source reference is the ID the customer can look up: a call ID, a Message-ID hash or a file hash |
+| `event.subject_ref` | HMAC of the caller number or sender address, with a salt held only in the customer's account | Phone numbers are guessable, so a plain hash is weak |
+| `action` | Kind (`sms_sent`, `draft_created`, `auto_sent`, `check_completed`, `skipped`, `error`), reason, output hash, output path in customer storage, provider reference | A skipped item leaves its own code, and the provider reference lets the customer check the send in their own console |
+| `maker` and `verifier` | Agent, model vendor, model, run ID; verifier verdict (`pass`, `fail`, `findings`, `not_applicable`), findings with rule ID and note code, count of dropped findings | The producer and the checker are recorded separately |
+| `approval` | Mode (`human`, `pre-approved-template`, `auto-category`, `none-required`), approver reference, approved time, decision, edit ratio | Shows whether a person reviewed or edited the message before it left |
+| `rules_sha256` | Hash of the rules or checklist file in force, kept in the customer's repository | Shows which instructions governed this event |
+| `prev_receipt_sha256`, `key_id`, `signature` | Chain link, key identifier and Ed25519 signature over the canonical bytes | Makes edits, deletions and key swaps visible |
+
+The receipt stores hashes and references. The message body, document or export lives in the customer's R2 bucket at the path named in `output_ref`, so the receipt stays small and the content stays in the customer's account.
+
+## What it costs to produce
+
+Hashing and signing one event in the tenant account takes no model call. Verification is a pure function over the canonical bytes: recompute the hash over the receipt without its signature, check the signature against the published public key, follow the chain and compare the weekly hash with the emailed value. A buyer can run that check in a script or a spreadsheet without asking the vendor for a copy of the data.
+
+The cost lands on the design side. The tenant needs a stable key store, a rules hash tracked per deploy and a weekly job that walks every input event. A missed input event shows up in the reconciliation, which is the point.
+
+## Questions to put to a managed agent vendor
+
+| Question | Evidence that answers it |
+| --- | --- |
+| Can I look up this outcome in my own console? | A provider reference: Twilio message ID, call ID, Message-ID hash or file hash in my storage |
+| Can I verify nothing changed after it was sent? | Canonical bytes, recomputable hash, signature, public key file in my account and a hash chain |
+| Does the weekly count cover every input? | A reconciliation listing each input event with a receipt or a reason code |
+| Who approved this outbound message? | Approval mode, approver reference and edit ratio |
+| Does a skipped item leave a record? | An action with kind `skipped` and a reason code |
+| What happens if the signing key changes? | A signed rotation record from the old key, with the new public key published |
+
+The draft specification covers three initial offers: missed-call text-back, an inbox desk and a document check. Whether the record becomes part of the multi-agent ops kit receipt schema, and whether canonicalization must match its hash helper byte for byte, remain open. [What managed AI agent teams cost in 2026](/blog/managed-ai-agent-team-cost-2026) compares the published prices of services that would issue such receipts. [Cost per verified outcome](/blog/cost-per-verified-outcome-infrastructure-roi) sets out how the receipt changes the arithmetic. [Explore FrankX AI architecture](/ai-architecture)

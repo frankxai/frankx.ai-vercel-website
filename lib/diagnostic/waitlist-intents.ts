@@ -46,6 +46,7 @@ export const WAITLIST_INTENTS: Record<string, WaitlistIntent> = {
   // Product rows in the knowledge-to-offer graph.
   'creative-ai-toolkit': { label: 'Creative AI Toolkit', listType: 'premium-packs' },
   'creation-chronicles': { label: 'Creation Chronicles', listType: 'creation-chronicles' },
+  'agentic-web-os': { label: 'Agentic Web Boilerplate Suite', listType: 'premium-packs' },
   // Pre-existing course intents.
   'course-conscious-ai-foundations': {
     label: 'Conscious AI Foundations',
@@ -82,7 +83,9 @@ export const LAUNCH_LIST_INTENTS: ReadonlySet<string> = new Set([
   'suno-prompt-library',
   '5-suno-prompts',
   'vibe-os',
+  'creative-ai-toolkit',
   'creation-chronicles',
+  'agentic-web-os',
 ])
 
 /**

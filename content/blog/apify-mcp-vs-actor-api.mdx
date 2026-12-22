@@ -2,7 +2,7 @@
 title: "Apify MCP vs Actor API: a research-agent blueprint"
 description: "Choose Apify MCP or the Actor API for agent research, with an offline code example, source provenance, cost controls and a Starlight architecture review."
 date: "2026-11-15"
-lastUpdated: "2026-11-22"
+lastUpdated: "2026-12-15"
 author: "FrankX"
 category: "AI Architecture"
 tags: ["mcp", "ai-agents", "automation", "ai-architecture"]
@@ -10,14 +10,16 @@ keywords: ["Apify MCP vs API", "Apify Actor API", "Apify research agent", "Apify
 featured: false
 image: "/images/blog/apify-research-evidence-hero.webp"
 imageAlt: "AI-generated editorial still life: glass channels carry paper source folios into an emerald-edged evidence tray."
-ogImage: "/images/blog/apify-research-evidence-hero.webp"
+ogImage: "/images/blog/apify-interface-test.jpg"
 canonical: "https://www.frankx.ai/blog/apify-mcp-vs-actor-api"
 readingGoal: "Choose an interface and design a research job whose sources, failures and costs another person can inspect."
 tldr: "Use MCP for interactive Actor discovery. Use the Actor API for recurring research with explicit run recovery. Compare requests, export an evidence receipt and model event costs below. This source-checked Starlight blueprint includes an offline starter; its live Apify integration remains untested."
 schema: ["Article"]
 ---
 
-Use **Apify MCP for interactive research** and the **Actor API for recurring jobs that need explicit execution control**. That is my architectural recommendation. The useful comparison is who chooses the tool, who owns retries, and how a person can inspect the resulting evidence.
+A research agent hands you a price of €24. Yesterday it was €29. Before you alert anyone, open the two source rows. Did the price drop, or did the site switch from monthly billing to an annual commitment expressed per month?
+
+I’d use **Apify MCP** to explore that question with an agent. Once the source and comparison rules are stable, I’d put a recurring job behind the **Actor API** and keep the run ID. The real design choice is who handles an incomplete result when nobody is watching.
 
 For this guide, we checked Apify's documentation and Actor metadata, inspected Starlight's existing research and mission code, and prepared an offline request planner. **No live Actor run or performance benchmark is reported.** The proposed Starlight integration still needs an authorized end-to-end test.
 
@@ -155,6 +157,20 @@ The [Actor input schema](https://apify.com/apify/rag-web-browser) matters: `quer
 
 For MCP, start with documentation and metadata tools during discovery. In an execution session, explicitly select the required tools and enforce the Actor allowlist in the host. Merely hiding a discovery tool cannot prevent a generic execution tool from accepting another Actor name. Use OAuth or server-side secret injection supported by the client; keep tokens out of URLs, source control and generated plans. [MCP configuration](https://docs.apify.com/mcp).
 
+## A five-minute test for the handoff
+
+Take these three invented observations from the same plan. Give the first two to a teammate with the billing column covered. Ask what changed. Then uncover the column.
+
+| Snapshot | Displayed price | Commitment | Decision |
+| --- | --- | --- | --- |
+| A | €29 per month | Monthly | Keep as the baseline |
+| B | €24 per month | Annual | Hold for review |
+| C | €27 per month | Monthly | Report €2 less than A |
+
+A price alert comparing B with C gets the direction wrong. Your model could write a perfectly accurate summary of that bad comparison. Keep one accepted baseline per currency, plan, billing period and commitment. Pass the rejected rows to the reviewer with the reason they failed. You can try this on paper before paying for a run.
+
+<a href="/downloads/apify-research/comparable-offers.csv" download="comparable-offers.csv">Download the five-row comparison exercise</a>. Hide the last three columns and classify each observation. Row D has a missing price. Check that the gap leaves C as the baseline for E.
+
 ## Preserve evidence before asking the model for a conclusion
 
 Each acquired source needs its own receipt. Keep the requested and final URL, retrieval timestamp, content checksum, extraction configuration, input hash, Actor identity and resolved build, run ID, dataset ID, item count, validation findings and cost state.
@@ -222,7 +238,7 @@ The first command prints a request plan with execution disabled. The second chec
 
 Try changing the source path while keeping its host approved. The input hash and dispatch key should change. Then change the host without adding it to the allowlist: the planner should refuse it. Those two checks make a useful starting exercise for your own mission contract.
 
-For an authorized live integration, <AffiliateLink affiliateId="apify" trackingId="apify-research-guide" data-context="article-next-step">inspect Apify and its current plans</AffiliateLink>. This is an affiliate link. Confirm the selected Actor's price, permissions and account entitlement before spending.
+**Affiliate link.** I may earn a commission when you subscribe. For an authorized live integration, <AffiliateLink affiliateId="apify" trackingId="apify-research-guide" data-context="article-next-step">inspect Apify and its current plans</AffiliateLink>. Confirm the selected Actor's price, permissions and account entitlement before spending.
 
 ## FAQ
 
@@ -244,6 +260,10 @@ One approved mission needs a real run ID, retained evidence, validated fields, r
 
 For the surrounding decisions, inspect the [AI architecture resources](/ai-architecture), distinguish extraction from search-demand evidence in [SEO and AEO research](/resources/seo-aeo), and read the [affiliate policy](/affiliates). Start by changing one assumption in the offline mission and inspecting how its request and dispatch key change.
 
+
+## When the handoff needs a second pair of eyes
+
+When different teams own the source, the model and the decision, [send me the workflow](/contact). Include a redacted example of a row that went wrong, who caught it and the decision it nearly changed. Leave out customer data and credentials.
 
 ## Continue with an Actor run
 

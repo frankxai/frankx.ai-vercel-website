@@ -11,7 +11,7 @@ export default function AboutLoading() {
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Amsterdam, Netherlands</p>
-            <h1>Frank Riemer<span>.</span></h1>
+            <p className={styles.heroTitle}>Frank Riemer<span>.</span></p>
             <p className={styles.intro} role="status">Loading Frank’s profile…</p>
           </div>
           <FounderPortrait />

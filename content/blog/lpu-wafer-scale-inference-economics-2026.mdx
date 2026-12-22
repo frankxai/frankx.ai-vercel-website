@@ -32,7 +32,7 @@ In interactive autoregressive inference, however, standard GPUs hit the **Memory
 
 **Language Processing Units (LPUs)** and **Wafer-Scale Engines (WSE)** invert this paradigm by replacing external HBM with **pure on-chip SRAM**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    THE MEMORY ARCHITECTURE DICHOTOMY                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -59,7 +59,7 @@ SRAM (Static Random-Access Memory) is physically etched directly alongside compu
 - **Extreme Interconnect Density**: Thousands of parallel interconnect wires connect SRAM blocks directly to execution units, delivering up to **80 Terabytes/second** per chip.
 - **Deterministic Compiler Scheduling**: In Groq's architecture, memory access instructions are scheduled at compile time rather than relying on runtime hardware branch predictors.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    LATENCY PROFILE COMPARISON               │
 ├─────────────────────────────────────────────────────────────┤
@@ -79,7 +79,7 @@ SRAM (Static Random-Access Memory) is physically etched directly alongside compu
 
 Rather than slicing a 300mm silicon wafer into hundreds of individual chips connected by slow circuit boards, Cerebras keeps the **entire wafer intact as a single massive chip**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    CEREBRAS WSE-3 SPEC SHEET                │
 ├─────────────────────────────────────────────────────────────┤
@@ -99,12 +99,14 @@ Running frontier open-weight models (Llama 3.3 70B, Qwen 2.5 72B) on wafer-scale
 
 When building multi-agent architectures (like the **Agentic Creator OS**), an autonomous supervisor may dispatch 5 subagents, each running 3 sequential tool calls and a verification linter:
 
-```
+```text
 Total Turns = 5 agents × 3 calls = 15 sequential inference calls
 ```
 
 - **On Traditional GPU Clusters**: 15 calls × 3.5s = 52.5 seconds (User experiences unacceptable sluggishness).
 - **On LPU/Wafer-Scale Fabrics**: 15 calls × 0.25s = 3.75 seconds (Real-time fluid interaction).
+
+Those are latency figures. The financial version of the same argument is [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi). Feed this latency gap into that equation and the cheaper hourly GPU rate stops being the cheaper rate per delivered result.
 
 ---
 
