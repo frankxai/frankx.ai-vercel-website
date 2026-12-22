@@ -252,7 +252,7 @@ export default function OrchestratorLabPage(): ReactElement {
                   ['Dates', LAB.dates],
                   ['Live', LAB.session],
                   ['Group', 'Up to ten people'],
-                  ['Included', 'Six live sessions, recorded for the group, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
+                  ['Included', 'Six live sessions, with the teaching part recorded, written feedback every week, half an hour alone with Frank in week three, and the Thursday question hour until the end of June.'],
                   ['Who can buy', 'Companies and self-employed people. You buy as a business and get a business invoice.'],
                   ['What you need', 'A computer you can install software on, and your own Claude or ChatGPT plan. You do not have to write code.'],
                   ['Changed your mind', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
