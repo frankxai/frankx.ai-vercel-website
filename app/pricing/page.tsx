@@ -344,7 +344,11 @@ export default function PricingPage() {
                 <li className="flex gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    30-day refund window on digital kits and cohorts starting on delivery date or cohort kickoff—never on pre-sell checkout day. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
+                    30-day refund window on digital kits and cohorts starting on delivery date or cohort kickoff-never on pre-sell checkout day. See the{' '}
+                    <Link href="/legal/refund" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
+                      Refund Policy
+                    </Link>{' '}
+                    for details. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
