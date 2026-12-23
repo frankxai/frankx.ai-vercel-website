@@ -5,6 +5,16 @@ export const OUR_BOT = 'FrankXSiteCheck'
 type Rule = { allow: boolean; pattern: string }
 export type Robots = { groups: Map<string, Rule[]>; sitemaps: string[] }
 
+/** Rules and addresses can write the same path as "ü" or "%c3%bc", so both are brought to one form first. */
+function oneForm(path: string) {
+  return path
+    .replace(/%[0-9a-f]{2}/gi, code => {
+      const char = String.fromCharCode(parseInt(code.slice(1), 16))
+      return /[\w.~-]/.test(char) ? char : code.toUpperCase()
+    })
+    .replace(/[^\x21-\x7e]|["<>^`{}]/gu, encodeURIComponent)
+}
+
 /** RFC 9309: groups for one agent are combined, and blank lines mean nothing. */
 export function parseRobots(text: string): Robots {
   const groups: Robots['groups'] = new Map()
@@ -24,7 +34,7 @@ export function parseRobots(text: string): Robots {
       if (!groups.has(agent)) groups.set(agent, [])
     } else if (field === 'allow' || field === 'disallow') {
       namingAgents = false
-      if (value) for (const agent of agents) groups.get(agent)?.push({ allow: field === 'allow', pattern: value })
+      if (value) for (const agent of agents) groups.get(agent)?.push({ allow: field === 'allow', pattern: oneForm(value) })
     } else if (field === 'sitemap' && value) {
       sitemaps.push(value)
     }
@@ -52,9 +62,10 @@ function matches(pattern: string, path: string) {
 /** The longest matching rule wins, and allow wins a tie. No rule means allowed. */
 export function mayRead(robots: Robots, bot: string, path: string) {
   const rules = robots.groups.get(bot.toLowerCase()) ?? robots.groups.get('*') ?? []
+  const address = oneForm(path)
   let best: Rule | null = null
   for (const rule of rules) {
-    if (!matches(rule.pattern, path)) continue
+    if (!matches(rule.pattern, address)) continue
     const longer = rule.pattern.length - (best?.pattern.length ?? -1)
     if (longer > 0 || (longer === 0 && rule.allow)) best = rule
   }

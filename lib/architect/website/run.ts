@@ -50,7 +50,7 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
     return
   }
 
-  const home = readPage(front.body, front.url)
+  const home = readPage(front.body, front.url, front.robotsTag)
   yield { type: 'page', url: home.url, note: null }
   const pages: Page[] = [home]
 
@@ -69,7 +69,9 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   // Crawlers stay out while a site cannot say what its rules are (RFC 9309, 2.3.1.4), so only the front page is read.
   const rulesDown = !robotsFile || robotsFile.status >= 500 || robotsFile.status === 429
 
-  const sitemap = rulesDown ? null : await readSitemap(robots?.sitemaps ?? [], front.url, file)
+  const sitemap = rulesDown ? null : await readSitemap(robots?.sitemaps ?? [], front.url, async url => (
+    robots && !mayRead(robots, OUR_BOT, url.pathname) ? null : file(url)
+  ))
   const wanted = pagesToRead({
     home, listed: sitemap?.listed, task, isSameSite: url => sameSite(url, front.url), key: pageKey, limit: MORE_PAGES,
   })
@@ -79,7 +81,7 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
     try {
       const got = await fetcher(url, { signal, stayOn: front.url })
       if (!opened(got)) return `It answered with error ${got.status}.`
-      return isHtml(got) ? readPage(got.body, got.url) : 'It is a file, so it was not read.'
+      return isHtml(got) ? readPage(got.body, got.url, got.robotsTag) : 'It is a file, so it was not read.'
     } catch (error) {
       return whyNot(error)
     }

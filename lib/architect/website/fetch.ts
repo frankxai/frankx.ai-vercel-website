@@ -10,7 +10,7 @@ import { isPublicIp, publicUrl, sameSite } from './address.ts'
 export const USER_AGENT = 'FrankXSiteCheck/1.0 (+https://www.frankx.ai/architect/website)'
 const MAX_REDIRECTS = 4
 
-export type Fetched = { url: URL; status: number; type: string; body: string; cut: boolean }
+export type Fetched = { url: URL; status: number; type: string; body: string; cut: boolean; robotsTag: string }
 type Raw = { status: number; headers: IncomingHttpHeaders; body: Buffer; cut: boolean }
 
 export class FetchProblem extends Error {
@@ -125,7 +125,7 @@ export async function fetchPublic(start: URL, {
       continue
     }
     const type = String(raw.headers['content-type'] ?? '')
-    return { url, status: raw.status, type, body: text(raw.body, type), cut: raw.cut }
+    return { url, status: raw.status, type, body: text(raw.body, type), cut: raw.cut, robotsTag: String(raw.headers['x-robots-tag'] ?? '') }
   }
   throw new FetchProblem('unreachable')
 }

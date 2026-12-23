@@ -38,8 +38,20 @@ function looksHidden(a: Attributes) {
     || classes.some(name => /honey-?pot|^hp-field$/.test(name) || (HIDING.has(name) && !shownSomewhere))
 }
 
-export function readPage(html: string, url: URL): Page {
-  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex: false, text: '', links: [], forms: [] }
+/** A page can ask to stay out of search in its source or in the X-Robots-Tag header. Rules for other crawlers do not count. */
+function staysOut(rules: string) {
+  let agent = ''
+  return rules.toLowerCase().split(',').some(part => {
+    const [, name, rest] = /^\s*([\w-]+)\s*:(.*)$/.exec(part) ?? []
+    // "max-image-preview: none" is about pictures, and the page stays listed.
+    if (name && /^(?:max-|unavailable_after)/.test(name)) return false
+    if (name) agent = name
+    return ['', 'googlebot'].includes(agent) && (rest ?? part).split(/\s+/).some(word => word === 'noindex' || word === 'none')
+  })
+}
+
+export function readPage(html: string, url: URL, robotsTag = ''): Page {
+  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex: staysOut(robotsTag), text: '', links: [], forms: [] }
   const open: Open[] = []
   const labels = new Map<string, string>()
   const ids = new Map<string, string>()
@@ -66,7 +78,7 @@ export function readPage(html: string, url: URL): Page {
       else if (tag === 'meta') {
         const name = (a.name ?? '').toLowerCase()
         if (name === 'description') page.description = tidy(a.content ?? '')
-        if (name === 'robots' && /noindex|none/i.test(a.content ?? '')) page.noindex = true
+        if (name === 'robots' && staysOut(a.content ?? '')) page.noindex = true
       } else if (tag === 'link' && /(^|\s)canonical(\s|$)/i.test(a.rel ?? '')) page.canonical ??= a.href ?? null
       else if (tag === 'img' && a.alt) out.push(` ${a.alt} `)
       else if (tag === 'form') forms.push(form = [])
@@ -80,7 +92,7 @@ export function readPage(html: string, url: URL): Page {
           labelledBy: (a['aria-labelledby'] ?? '').split(/\s+/).filter(Boolean),
           id: a.id ?? '',
           wrap: open.findLast(item => item.label) ?? null,
-          hidden: here.hidden || (a.tabindex === '-1' && kind !== 'radio'),
+          hidden: here.hidden,
         })
       }
     },

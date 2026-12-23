@@ -101,6 +101,11 @@ Sitemap: https://shop.example/map.xml`)
   assert.equal(mayRead(wild, 'x', '/f/one.pdf'), false)
   assert.equal(mayRead(wild, 'x', '/f/one.pdf?x'), true)
   assert.equal(mayRead(wild, 'x', '/a1b2c3'), false)
+  for (const rule of ['/über', '/%C3%BCber', '/%c3%bcber', '/%75nd-über', '/uml-{ü}']) {
+    const path = new URL(rule, 'https://shop.example').pathname
+    assert.equal(mayRead(parseRobots(`User-agent: *\nDisallow: ${rule}`), 'x', path), false, rule)
+  }
+  assert.equal(mayRead(parseRobots('User-agent: *\nDisallow: /a%2Fb'), 'x', '/a/b'), true)
 })
 
 test('fields get the name a person or an assistant would use', () => {
@@ -126,6 +131,8 @@ test('layout classes do not make a field look like a trap', () => {
   assert.equal(page.forms[0][0].hidden, false)
   const check = runChecks([page], { robots: null, sitemap: null }).find(item => item.id === 'forms')
   assert.equal(check.state, 'fine')
+  const skipped = readPage('<form><label>Email<input name=mail tabindex="-1"></label></form>', url('/'))
+  assert.equal(skipped.forms[0][0].hidden, false)
 })
 
 const htmlPage = (path, body, head = '') => readPage(
@@ -146,6 +153,10 @@ test('the checks say what is wrong, and say so when they cannot tell', () => {
   assert.match(state(pages, { ...open, sitemap: { listed: ['https://shop.example/'], complete: true } }, 'addresses').detail, /leaves out \/prices/)
   assert.match(state([readPage('<div id=root></div>', url('/'))], open, 'source').detail, /almost no text/)
   assert.match(state([htmlPage('/', '', '<meta name=robots content=noindex>')], open, 'addresses').detail, /not to list it/)
+  const byHeader = tag => readPage('<link rel=canonical href="/"><p>Hi</p>', url('/'), tag).noindex
+  assert.deepEqual(['noindex', 'nofollow, noindex', 'googlebot: noindex', 'none'].map(byHeader), [true, true, true, true])
+  assert.deepEqual(['', 'nofollow', 'otherbot: noindex', 'max-image-preview: none'].map(byHeader), [false, false, false, false])
+  assert.equal(htmlPage('/', '', '<meta name=robots content="index, max-image-preview:none">').noindex, false)
   const trap = htmlPage('/contact', '<form><label>Email<input name=e></label><label class="sr-only">Website<input name=w></label></form>')
   assert.match(state([trap], open, 'forms').detail, /Website/)
 
@@ -285,6 +296,25 @@ test('while robots.txt is down only the front page is read', async () => {
     assert.ok(pages.length > 1 && pages.slice(1).every(page => /did not answer/.test(page.note)))
     assert.equal(events.at(-1).type, 'report')
   }
+})
+
+test('a sitemap that robots.txt closes off is not opened', async () => {
+  const asked = []
+  await run(modelWriting(raw), async where => {
+    asked.push(where.pathname)
+    return serving({ ...site, '/robots.txt': 'User-agent: *\nDisallow: /', '/sitemap.xml': '<loc>https://shop.example/</loc>' })(where)
+  })
+  assert.deepEqual(asked, ['/', '/robots.txt'])
+})
+
+test('a page kept out of search by its header alone is reported', async () => {
+  const events = await run(modelWriting(raw), async where => ({ ...await serving(site)(where), robotsTag: 'noindex' }))
+  assert.match(events.find(event => event.type === 'checked').checks.find(check => check.id === 'addresses').detail, /not to list/)
+})
+
+test('the fetcher passes on the X-Robots-Tag header', async () => {
+  const page = await fetchPublic(url('/'), { request: async () => ({ status: 200, headers: { 'x-robots-tag': 'noindex' }, body: Buffer.from('ok'), cut: false }) })
+  assert.equal(page.robotsTag, 'noindex')
 })
 
 test('a site that refuses or is not there is reported as that', async () => {
