@@ -4,7 +4,7 @@ import { createLocalLimiter } from '../local-ratelimit.ts'
 
 export const HOURLY_PER_VISITOR = 30
 /** Model calls, not turns: a second attempt costs as much as the first. */
-export const DAILY_CALLS = 200
+export const DAILY_CALLS = 100
 
 export type TurnCounter = {
   incr(key: string): Promise<number>
