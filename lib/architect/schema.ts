@@ -28,12 +28,12 @@ export const blueprintSchema = z.object({
   })).min(3).max(6).describe('The steps in the order the work moves through them.'),
   first_build: z.object({
     scope: z.string().max(800).describe('The smallest version worth running, built from things they already have.'),
-    done_when: z.string().max(900).describe('A test run to the real end, then the result compared with today and what would make them stop. Two or three sentences.'),
+    done_when: z.string().max(900).describe('Three short sentences. One test run to the real end, with the awkward case that is likeliest here. What they count, for how long, against today. The level at which they go on, and the one that makes them stop.'),
   }),
-  steps: z.array(z.string().max(480)).min(3).max(5).describe('What to do this week, in order. One sentence each.'),
+  steps: z.array(z.string().max(700)).min(3).max(5).describe('What to do this week, in order. One sentence each, plus the exact words to use where a message or form is needed.'),
   risk: z.object({
-    what: z.string().max(480).describe('The likeliest way this fails for them.'),
-    guard: z.string().max(480).describe('The specific check or limit that catches it.'),
+    what: z.string().max(480).describe('The worst result that is likely here, and how it would slip through. One or two sentences.'),
+    guard: z.string().max(700).describe('The check at the last moment, then who acts and by when if it finds something. Two or three sentences.'),
   }),
   leave_out: z.string().max(480).describe('One tempting thing not to build yet, and why.'),
   assumptions: z.array(z.string().max(400)).max(3).describe('Things you assumed because they did not say.'),
