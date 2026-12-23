@@ -26,7 +26,7 @@ export const blueprintSchema = z.object({
   })).min(3).max(6).describe('The steps in the order the work moves through them.'),
   first_build: z.object({
     scope: z.string().max(800).describe('The smallest version worth running, built from things they already have.'),
-    done_when: z.string().max(480).describe('An observable check that a stranger could run.'),
+    done_when: z.string().max(900).describe('A test run to the real end, then the result compared with today and what would make them stop. Two or three sentences.'),
   }),
   steps: z.array(z.string().max(480)).min(3).max(5).describe('What to do this week, in order. One sentence each.'),
   risk: z.object({
