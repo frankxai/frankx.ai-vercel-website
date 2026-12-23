@@ -59,6 +59,7 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
   const out: string[] = []
   let form: RawField[] | null = null
   let inTitle = false
+  let base: URL | null = null
 
   const parser = new Parser({
     onopentag(tag, a) {
@@ -75,11 +76,12 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
       if (!INLINE.has(tag)) out.push('\n')
 
       if (tag === 'title' && !page.title) inTitle = true
+      else if (tag === 'base' && a.href) base ??= publicUrl(a.href, url)
       else if (tag === 'meta') {
         const name = (a.name ?? '').toLowerCase()
         if (name === 'description') page.description = tidy(a.content ?? '')
-        if (name === 'robots' && staysOut(a.content ?? '')) page.noindex = true
-      } else if (tag === 'link' && /(^|\s)canonical(\s|$)/i.test(a.rel ?? '')) page.canonical ??= a.href ?? null
+        if ((name === 'robots' || name === 'googlebot') && staysOut(a.content ?? '')) page.noindex = true
+      } else if (tag === 'link' && /(^|\s)canonical(\s|$)/i.test(a.rel ?? '')) page.canonical ??= a.href ? publicUrl(a.href, base ?? url)?.href ?? a.href : null
       else if (tag === 'img' && a.alt) out.push(` ${a.alt} `)
       else if (tag === 'form') forms.push(form = [])
       else if (tag === 'input' || tag === 'select' || tag === 'textarea') {
@@ -116,7 +118,7 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
       if (here.id) ids.set(here.id, text)
       if (here.labelFor) labels.set(here.labelFor, text)
       if (here.link) {
-        const to = publicUrl(here.link, url)
+        const to = publicUrl(here.link, base ?? url)
         if (to) page.links.push({ url: to.href, text })
       }
     },

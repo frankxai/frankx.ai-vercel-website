@@ -14,7 +14,7 @@ export type Fetched = { url: URL; status: number; type: string; body: string; cu
 type Raw = { status: number; headers: IncomingHttpHeaders; body: Buffer; cut: boolean }
 
 export class FetchProblem extends Error {
-  readonly reason: 'not-public' | 'left-site' | 'unreachable'
+  readonly reason: 'not-public' | 'left-site' | 'closed' | 'unreachable'
   constructor(reason: FetchProblem['reason']) {
     super(reason)
     this.reason = reason
@@ -99,9 +99,11 @@ function text(body: Buffer, contentType: string) {
 
 /** Every address on the way is checked again, because a public site can redirect to a private one. */
 export async function fetchPublic(start: URL, {
-  stayOn, signal, request = get, maxBytes = 1_500_000, timeoutMs = 8000,
+  stayOn, mayOpen, signal, request = get, maxBytes = 1_500_000, timeoutMs = 8000,
 }: {
   stayOn?: URL
+  /** The site's own crawler rules, asked again at every redirect. */
+  mayOpen?: (url: URL) => boolean
   signal?: AbortSignal
   request?: typeof get
   maxBytes?: number
@@ -113,6 +115,7 @@ export async function fetchPublic(start: URL, {
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     if (!url) throw new FetchProblem('not-public')
     if (stayOn && !sameSite(url, stayOn)) throw new FetchProblem('left-site')
+    if (mayOpen && !mayOpen(url)) throw new FetchProblem('closed')
     let raw: Raw
     try {
       raw = await request(url, { maxBytes, signal: either })

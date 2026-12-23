@@ -75,6 +75,9 @@ test('redirects are checked at every step', async () => {
   await assert.rejects(fetchPublic(url('/'), { request: answer(302, 'file:///etc/passwd') }), problem('not-public'))
   await assert.rejects(fetchPublic(url('/'), { request: answer(302, 'https://other.example/'), stayOn: url('/') }), problem('left-site'))
   await assert.rejects(fetchPublic(url('/'), { request: answer(302, '/again') }), problem('unreachable'))
+  await assert.rejects(fetchPublic(url('/contact'), {
+    request: answer(302, '/private/contact'), mayOpen: where => !where.pathname.startsWith('/private'),
+  }), problem('closed'))
   assert.equal((await fetchPublic(url('/'), { request: answer(200) })).body, 'ok')
 })
 
@@ -157,6 +160,8 @@ test('the checks say what is wrong, and say so when they cannot tell', () => {
   assert.deepEqual(['noindex', 'nofollow, noindex', 'googlebot: noindex', 'none'].map(byHeader), [true, true, true, true])
   assert.deepEqual(['', 'nofollow', 'otherbot: noindex', 'max-image-preview: none'].map(byHeader), [false, false, false, false])
   assert.equal(htmlPage('/', '', '<meta name=robots content="index, max-image-preview:none">').noindex, false)
+  assert.equal(htmlPage('/', '', '<meta name=Googlebot content=noindex>').noindex, true)
+  assert.equal(htmlPage('/', '', '<meta name=otherbot content=noindex>').noindex, false)
   const trap = htmlPage('/contact', '<form><label>Email<input name=e></label><label class="sr-only">Website<input name=w></label></form>')
   assert.match(state([trap], open, 'forms').detail, /Website/)
 
@@ -165,6 +170,12 @@ test('the checks say what is wrong, and say so when they cannot tell', () => {
   assert.match(state([signup, enquiry], open, 'forms').detail, /A form on \/contact has a field without a label/)
   const footer = path => htmlPage(path, '<form><input name=email></form>')
   assert.equal(state([footer('/'), footer('/prices')], open, 'forms').detail.match(/A form on/g).length, 1)
+})
+
+test('links and the main address follow the base address of the page', () => {
+  const page = readPage('<base href="/"><base href="/no/"><link rel=canonical href="en/"><a href="contact">Contact</a>', url('/en/'))
+  assert.equal(page.links[0].url, 'https://shop.example/contact')
+  assert.equal(page.canonical, 'https://shop.example/en/')
 })
 
 test('it opens the pages a buyer would open for the task', () => {
@@ -230,7 +241,8 @@ const site = {
   '/pricing': '<title>Pricing</title><p>Ask us.</p>',
   '/robots.txt': 'User-agent: FrankXSiteCheck\nDisallow: /services',
 }
-const serving = pages => async where => {
+const serving = pages => async (where, { mayOpen } = {}) => {
+  if (mayOpen && !mayOpen(where)) throw new FetchProblem('closed')
   const body = pages[where.pathname]
   return { url: where, status: body === undefined ? 404 : 200, type: where.pathname === '/robots.txt' ? 'text/plain' : 'text/html', body: body ?? '', cut: false }
 }
@@ -300,9 +312,10 @@ test('while robots.txt is down only the front page is read', async () => {
 
 test('a sitemap that robots.txt closes off is not opened', async () => {
   const asked = []
-  await run(modelWriting(raw), async where => {
+  await run(modelWriting(raw), async (where, options) => {
+    const got = await serving({ ...site, '/robots.txt': 'User-agent: *\nDisallow: /', '/sitemap.xml': '<loc>https://shop.example/</loc>' })(where, options)
     asked.push(where.pathname)
-    return serving({ ...site, '/robots.txt': 'User-agent: *\nDisallow: /', '/sitemap.xml': '<loc>https://shop.example/</loc>' })(where)
+    return got
   })
   assert.deepEqual(asked, ['/', '/robots.txt'])
 })

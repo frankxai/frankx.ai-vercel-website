@@ -25,6 +25,7 @@ const opened = ({ status }: Fetched) => status >= 200 && status < 300
 
 function whyNot(error: unknown) {
   if (error instanceof FetchProblem && error.reason === 'left-site') return 'It leads to another site.'
+  if (error instanceof FetchProblem && error.reason === 'closed') return 'robots.txt asks crawlers to leave it alone, so it was not opened.'
   return 'It did not answer.'
 }
 
@@ -54,9 +55,9 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   yield { type: 'page', url: home.url, note: null }
   const pages: Page[] = [home]
 
-  const file = async (url: URL) => {
+  const file = async (url: URL, mayOpen?: (url: URL) => boolean) => {
     try {
-      return await fetcher(url, { signal, stayOn: front.url, maxBytes: 3_000_000 })
+      return await fetcher(url, { signal, stayOn: front.url, mayOpen, maxBytes: 3_000_000 })
     } catch {
       return null
     }
@@ -66,20 +67,18 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   const robots = !robotsFile || unclear(robotsFile) ? null
     : parseRobots(opened(robotsFile) && !/<html/i.test(robotsFile.body.slice(0, 500)) ? robotsFile.body : '')
 
+  const mayOpen = (url: URL) => !robots || mayRead(robots, OUR_BOT, url.pathname + url.search)
   // Crawlers stay out while a site cannot say what its rules are (RFC 9309, 2.3.1.4), so only the front page is read.
   const rulesDown = !robotsFile || robotsFile.status >= 500 || robotsFile.status === 429
 
-  const sitemap = rulesDown ? null : await readSitemap(robots?.sitemaps ?? [], front.url, async url => (
-    robots && !mayRead(robots, OUR_BOT, url.pathname) ? null : file(url)
-  ))
+  const sitemap = rulesDown ? null : await readSitemap(robots?.sitemaps ?? [], front.url, url => file(url, mayOpen))
   const wanted = pagesToRead({
     home, listed: sitemap?.listed, task, isSameSite: url => sameSite(url, front.url), key: pageKey, limit: MORE_PAGES,
   })
   const results = wanted.map(async (url): Promise<Page | string> => {
     if (rulesDown) return 'robots.txt did not answer, so only the front page was read.'
-    if (robots && !mayRead(robots, OUR_BOT, url.pathname)) return 'robots.txt asks crawlers to leave it alone, so it was not opened.'
     try {
-      const got = await fetcher(url, { signal, stayOn: front.url })
+      const got = await fetcher(url, { signal, stayOn: front.url, mayOpen })
       if (!opened(got)) return `It answered with error ${got.status}.`
       return isHtml(got) ? readPage(got.body, got.url, got.robotsTag) : 'It is a file, so it was not read.'
     } catch (error) {
