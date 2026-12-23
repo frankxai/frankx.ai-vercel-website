@@ -33,7 +33,7 @@ export default function MusePage() {
     <div className="min-h-screen bg-void text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
-      <section className="relative isolate overflow-hidden px-5 pb-20 pt-32 sm:px-8 lg:px-12 lg:pt-40">
+      <section className="relative isolate overflow-hidden px-5 pb-20 pt-32 sm:px-8 lg:px-12 lg:pt-28">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(6,182,212,0.16),transparent_70%)]" />
         <div className="mx-auto max-w-5xl text-center">
           <h1 className="mx-auto max-w-[14ch] text-balance font-display text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
@@ -44,13 +44,13 @@ export default function MusePage() {
           </p>
           <a
             href="#blueprint"
-            className={`mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-emerald-400 px-8 text-base font-semibold text-black transition-colors hover:bg-emerald-300 motion-reduce:transition-none ${FOCUS}`}
+            className={`mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-emerald-400 px-8 text-base font-semibold text-black transition-colors hover:bg-emerald-300 motion-reduce:transition-none ${FOCUS}`}
           >
             Draft my team blueprint
             <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
         </div>
-        <div className="mx-auto mt-14 max-w-5xl">
+        <div className="mx-auto mt-10 max-w-4xl lg:mt-6">
           <Relay />
         </div>
       </section>
