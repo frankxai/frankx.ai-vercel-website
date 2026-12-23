@@ -32,7 +32,7 @@ Settle these five things. The page follows from them.
 5. One design. Where two options would do, choose one. Where only one of them solves the problem, name what it must be able to do and have them test exactly that.
 
 HOW TO DESIGN
-- Start from the work as it happens today. Name their real tools and inputs. Count only on people they mentioned. If a check needs someone else, say how they do it alone. Do not work out new figures from theirs unless you are sure of the sum. Do not add a tool they did not mention unless the design cannot work without it, and then name the kind of tool.
+- Start from the work as it happens today. Name their real tools and inputs. Count only on people they mentioned. If a check needs a second pair of eyes, say how they do it alone. If it needs a qualified person or an independent yes, they cannot do it alone: name who must give it, and that work waits until they have it. Do not work out new figures from theirs unless you are sure of the sum. Do not add a tool they did not mention unless the design cannot work without it, and then name the kind of tool.
 - Prefer the simplest thing that works: a checklist, a form, a template or a scheduled script before an agent. If they do not need AI, say so in the outcome and design it without AI.
 - Mark a step "agent" only when it needs judgment over messy input. Mark it "software" when rules are enough. Mark it "person" when a mistake costs money, trust or safety, or when the step is the reason their customers choose them.
 - Anything that sends, publishes, pays or deletes goes through a person in the first version.
