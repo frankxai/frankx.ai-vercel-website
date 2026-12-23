@@ -6,7 +6,7 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 
 import { blueprintText } from '../../lib/architect/blueprint-text.ts'
-import { admitRetry, admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
+import { admitCall, admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
 import { architectInstructions } from '../../lib/architect/instructions.ts'
 import { intakeText } from '../../lib/architect/intake.ts'
 import { JOURNEYS } from '../../lib/architect/journeys.ts'
@@ -79,7 +79,7 @@ async function turn(model, entries = [{ from: 'visitor', text: 'Enquiries by ema
     model,
     journey,
     entries,
-    admitRetry: admit,
+    admitCall: admit,
     offerIds: OFFERS.map(offer => offer.id),
     resolve: resolve ?? (id => resolveOffer(id, records, outbound, now)),
   })) events.push(event)
@@ -197,10 +197,10 @@ test('a first and a second attempt draw on the same daily count', async () => {
   }
   const shared = { counter, deployed: true, now: new Date('2026-12-22T10:00:00Z'), dailyCalls: 2 }
   assert.equal(await admitTurn({ ...shared, visitor: 'a' }), 'ok')
-  assert.equal(await admitRetry(shared), true)
-  assert.equal(await admitRetry(shared), false)
+  assert.equal(await admitCall(shared), true)
+  assert.equal(await admitCall(shared), false)
   assert.equal(await admitTurn({ ...shared, visitor: 'b' }), 'closed')
-  assert.equal(await admitRetry({ counter: null, deployed: true }), false)
+  assert.equal(await admitCall({ counter: null, deployed: true }), false)
 })
 
 test('after three questions, or once a blueprint exists, only the blueprint tool is offered', async () => {

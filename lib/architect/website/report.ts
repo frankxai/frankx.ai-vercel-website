@@ -150,21 +150,21 @@ export function verified(raw: ModelReport, pages: readonly Page[]): Report {
   }
 }
 
-export async function writeReport({ model, pages, checks, task, offerIds, resolve, admitRetry, providerOptions, abortSignal }: {
+export async function writeReport({ model, pages, checks, task, offerIds, resolve, admitCall, providerOptions, abortSignal }: {
   model: LanguageModel
   pages: readonly Page[]
   checks: readonly Check[]
   task: string
   offerIds: readonly string[]
   resolve: (id: string) => ResolvedOffer | null
-  /** The second attempt is a second paid call, so it needs its own yes. */
-  admitRetry: () => Promise<boolean>
+  /** Every attempt is a paid call, the first one too, so each needs a yes from the daily limit. */
+  admitCall: () => Promise<boolean>
   providerOptions?: Parameters<typeof generateText>[0]['providerOptions']
   abortSignal?: AbortSignal
 }): Promise<{ report: Report; offer: ResolvedOffer } | null> {
   // As on the desk: Claude models reject a forced tool, so prose gets one more try. So does a failed call.
   for (const retry of [false, true]) {
-    if (retry && !await admitRetry()) return null
+    if (!await admitCall()) return null
     try {
       const result = await generateText({
         model,

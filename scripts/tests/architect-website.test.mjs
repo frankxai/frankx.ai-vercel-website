@@ -217,8 +217,8 @@ const serving = pages => async where => {
   const body = pages[where.pathname]
   return { url: where, status: body === undefined ? 404 : 200, type: where.pathname === '/robots.txt' ? 'text/plain' : 'text/html', body: body ?? '', cut: false }
 }
-const run = (model, fetcher = serving(site)) => collect(checkWebsite({
-  address: url('/'), task: 'Book a repair', model, fetcher, admitRetry: async () => true, offerIds: OFFERS.map(offer => offer.id), resolve: id => resolveOffer(id, [], () => undefined),
+const run = (model, fetcher = serving(site), admitCall = async () => true) => collect(checkWebsite({
+  address: url('/'), task: 'Book a repair', model, fetcher, admitCall, offerIds: OFFERS.map(offer => offer.id), resolve: id => resolveOffer(id, [], () => undefined),
 }))
 
 test('a check reads, reports the facts, then the report', async () => {
@@ -249,6 +249,19 @@ test('the facts survive when the model fails', async () => {
   const model = modelWriting(null)
   assert.deepEqual((await run(model)).slice(-2).map(event => event.type), ['checked', 'unread'])
   assert.equal(model.doGenerateCalls.length, 2)
+})
+
+test('every report call, the first one too, asks the shared daily limit', async () => {
+  const none = modelWriting(raw)
+  const events = await run(none, undefined, async () => false)
+  assert.deepEqual(events.slice(-2).map(event => event.type), ['checked', 'unread'])
+  assert.equal(none.doGenerateCalls.length, 0)
+
+  let asked = 0
+  const one = modelWriting(null)
+  await run(one, undefined, async () => ++asked === 1)
+  assert.equal(asked, 2)
+  assert.equal(one.doGenerateCalls.length, 1)
 })
 
 test('a site that refuses or is not there is reported as that', async () => {

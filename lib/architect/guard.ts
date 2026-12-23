@@ -73,8 +73,8 @@ export async function admitCheck({ counter, deployed, visitor, site, now = new D
 /** Addresses are only needed to tell visitors apart, so they are stored hashed for an hour. */
 const hashed = (day: string, value: string) => createHash('sha256').update(`${day}:${value}`).digest('hex').slice(0, 24)
 
-/** Asked before a second attempt, so the daily limit covers it too. */
-export async function admitRetry({ counter, deployed, now = new Date(), dailyCalls = DAILY_CALLS }: {
+/** Asked before a second attempt on the desk and before every website report, so one daily limit covers them all. */
+export async function admitCall({ counter, deployed, now = new Date(), dailyCalls = DAILY_CALLS }: {
   counter: TurnCounter | null
   deployed: boolean
   now?: Date
