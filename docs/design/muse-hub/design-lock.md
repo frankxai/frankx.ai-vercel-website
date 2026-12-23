@@ -47,5 +47,6 @@ The page states no affiliation with Meta. Muse prompts are marked as not run by 
 
 ## Open
 
-- Screens under `screens/` come from the preview build.
+- Screens under `screens/` are from the preview build of `452fd9269`, dark scheme.
+- Checked there: all three widths, and typed words arriving in `/architect`. Keyboard focus order was not walked.
 - Independent review by another provider.
