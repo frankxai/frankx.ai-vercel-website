@@ -13,7 +13,7 @@ type HomeStudioProps = {
 /** Order and jobs of the sections: docs/strategy/HOMEPAGE-STUDIO-CONTRACT.md. */
 export default function HomeStudio({ latestPosts, faqs, books, featuredTrack }: HomeStudioProps) {
   return (
-    <main id="main" tabIndex={-1} className="bg-[#0e0b09] font-sans text-[#f6ecdd] outline-none">
+    <main className="bg-[#0e0b09] font-sans text-[#f6ecdd]">
       <StudioOpening featuredTrack={featuredTrack} />
       <SystemsRoom />
       <ReleaseRoom featuredTrack={featuredTrack} />
