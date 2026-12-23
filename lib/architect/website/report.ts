@@ -150,18 +150,21 @@ export function verified(raw: ModelReport, pages: readonly Page[]): Report {
   }
 }
 
-export async function writeReport({ model, pages, checks, task, offerIds, resolve, providerOptions, abortSignal }: {
+export async function writeReport({ model, pages, checks, task, offerIds, resolve, admitRetry, providerOptions, abortSignal }: {
   model: LanguageModel
   pages: readonly Page[]
   checks: readonly Check[]
   task: string
   offerIds: readonly string[]
   resolve: (id: string) => ResolvedOffer | null
+  /** The second attempt is a second paid call, so it needs its own yes. */
+  admitRetry: () => Promise<boolean>
   providerOptions?: Parameters<typeof generateText>[0]['providerOptions']
   abortSignal?: AbortSignal
 }): Promise<{ report: Report; offer: ResolvedOffer } | null> {
-  // As on the desk: Claude models reject a forced tool, so prose gets one more try.
+  // As on the desk: Claude models reject a forced tool, so prose gets one more try. So does a failed call.
   for (const retry of [false, true]) {
+    if (retry && !await admitRetry()) return null
     try {
       const result = await generateText({
         model,
@@ -170,7 +173,7 @@ export async function writeReport({ model, pages, checks, task, offerIds, resolv
         prompt: pagesForModel(pages, task),
         tools: { write_report: tool({ description: 'Write the complete website report.', inputSchema: modelReportSchema }) },
         maxOutputTokens: 10_000,
-        maxRetries: 1,
+        maxRetries: 0,
         providerOptions,
         abortSignal,
       })
@@ -187,7 +190,6 @@ export async function writeReport({ model, pages, checks, task, offerIds, resolv
       // Only the kind of failure: the full error can quote the site or the visitor.
       const { name, statusCode } = (error ?? {}) as { name?: string; statusCode?: number }
       console.error('Website check model call failed:', name ?? 'unknown', statusCode ?? '')
-      return null
     }
   }
   return null

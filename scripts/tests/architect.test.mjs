@@ -6,7 +6,7 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 
 import { blueprintText } from '../../lib/architect/blueprint-text.ts'
-import { admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
+import { admitRetry, admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
 import { architectInstructions } from '../../lib/architect/instructions.ts'
 import { intakeText } from '../../lib/architect/intake.ts'
 import { JOURNEYS } from '../../lib/architect/journeys.ts'
@@ -73,12 +73,13 @@ function modelAnswering(...answers) {
   })
 }
 
-async function turn(model, entries = [{ from: 'visitor', text: 'Enquiries by email' }], resolve, journey) {
+async function turn(model, entries = [{ from: 'visitor', text: 'Enquiries by email' }], resolve, journey, admit = async () => true) {
   const events = []
   for await (const event of runTurn({
     model,
     journey,
     entries,
+    admitRetry: admit,
     offerIds: OFFERS.map(offer => offer.id),
     resolve: resolve ?? (id => resolveOffer(id, records, outbound, now)),
   })) events.push(event)
@@ -95,6 +96,10 @@ test('every offer opens a page that exists and is published', () => {
       const file = `content/guides/${offer.href.slice('/guides/'.length)}.mdx`
       assert.ok(existsSync(new URL(file, root)), `${file} exists`)
       assert.doesNotMatch(read(file).split('---')[1], /^(draft|noindex):\s*true/m, `${file} is published`)
+      continue
+    }
+    if (offer.href.startsWith('https://')) {
+      assert.equal(resolveOffer(offer.id, records, outbound, now).external, true)
       continue
     }
     const candidates = [`app${offer.href}/page.tsx`, `app/(landing)${offer.href}/page.tsx`]
@@ -157,8 +162,9 @@ test('a draft with fields of the wrong type never reaches the page', async () =>
 })
 
 test('both routes count every Vercel deployment as deployed', () => {
+  assert.match(read('lib/architect/serve.ts'), /const deployed = Boolean\(process\.env\.VERCEL\)/)
   for (const path of ['app/api/architect/route.ts', 'app/api/architect/website/route.ts']) {
-    assert.match(read(path), /deployed: Boolean\(process\.env\.VERCEL\)/)
+    assert.match(read(path), /admit(Turn|Check)\(\{\s+counter,\s+deployed,/)
   }
 })
 
@@ -175,6 +181,26 @@ test('prose gets one more try, then an honest failure', async () => {
   const stuck = modelAnswering({ text: 'Sure!' })
   assert.deepEqual(await turn(stuck), [{ type: 'error' }])
   assert.equal(stuck.doStreamCalls.length, 2)
+})
+
+test('a second attempt needs room in the daily limit', async () => {
+  const model = modelAnswering({ text: 'Some prose' }, { tool: 'write_blueprint', input: blueprint })
+  assert.deepEqual(await turn(model, undefined, undefined, undefined, async () => false), [{ type: 'error' }])
+  assert.equal(model.doStreamCalls.length, 1)
+})
+
+test('a first and a second attempt draw on the same daily count', async () => {
+  const totals = new Map()
+  const counter = {
+    incr: async key => totals.set(key, (totals.get(key) ?? 0) + 1).get(key),
+    expire: async () => 1,
+  }
+  const shared = { counter, deployed: true, now: new Date('2026-12-22T10:00:00Z'), dailyCalls: 2 }
+  assert.equal(await admitTurn({ ...shared, visitor: 'a' }), 'ok')
+  assert.equal(await admitRetry(shared), true)
+  assert.equal(await admitRetry(shared), false)
+  assert.equal(await admitTurn({ ...shared, visitor: 'b' }), 'closed')
+  assert.equal(await admitRetry({ counter: null, deployed: true }), false)
 })
 
 test('after three questions, or once a blueprint exists, only the blueprint tool is offered', async () => {
@@ -242,7 +268,7 @@ test('a deployment, preview included, closes when the counter is missing or fail
 
 test('one visitor cannot spend the whole day, and the day has a ceiling', async () => {
   const counter = memoryCounter()
-  const ask = visitor => admitTurn({ counter, deployed: true, visitor, now, dailyTotal: HOURLY_PER_VISITOR + 1 })
+  const ask = visitor => admitTurn({ counter, deployed: true, visitor, now, dailyCalls: HOURLY_PER_VISITOR + 1 })
   for (let i = 0; i < HOURLY_PER_VISITOR; i++) assert.equal(await ask('a'), 'ok')
   assert.equal(await ask('a'), 'slow-down')
   assert.equal(await ask('b'), 'ok')

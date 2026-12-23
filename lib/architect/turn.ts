@@ -20,18 +20,21 @@ export function toMessages(entries: readonly Entry[]): ModelMessage[] {
     : { role: 'assistant', content: entry.from === 'question' ? entry.text : blueprintText(entry.blueprint) })
 }
 
-export async function* runTurn({ model, journey = 'job', entries, offerIds, resolve, providerOptions, abortSignal }: {
+export async function* runTurn({ model, journey = 'job', entries, offerIds, resolve, admitRetry, providerOptions, abortSignal }: {
   model: LanguageModel
   journey?: JourneyId
   entries: readonly Entry[]
   offerIds: readonly string[]
   resolve: (id: string) => ResolvedOffer | null
+  /** The second attempt is a second paid call, so it needs its own yes. */
+  admitRetry: () => Promise<boolean>
   providerOptions?: Parameters<typeof streamText>[0]['providerOptions']
   abortSignal?: AbortSignal
 }): AsyncGenerator<TurnEvent> {
   // Current Claude models reject a forced tool call, so the model is asked for one
   // and gets a second try when it answers in prose or misses the schema.
   for (const retry of [false, true]) {
+    if (retry && !await admitRetry()) break
     let settled = false
     for await (const event of attempt({ model, journey, entries, offerIds, resolve, providerOptions, abortSignal, retry })) {
       settled = event.type === 'question' || event.type === 'blueprint'
@@ -44,7 +47,7 @@ export async function* runTurn({ model, journey = 'job', entries, offerIds, reso
 }
 
 async function* attempt({ model, journey = 'job', entries, offerIds, resolve, providerOptions, abortSignal, retry }:
-  Parameters<typeof runTurn>[0] & { retry: boolean }): AsyncGenerator<TurnEvent> {
+  Omit<Parameters<typeof runTurn>[0], 'admitRetry'> & { retry: boolean }): AsyncGenerator<TurnEvent> {
   const asked = entries.filter(entry => entry.from === 'question').length
   const hasBlueprint = entries.some(entry => entry.from === 'blueprint')
   const mayAsk = !hasBlueprint && asked < journeyById(journey).questions
@@ -67,7 +70,8 @@ async function* attempt({ model, journey = 'job', entries, offerIds, resolve, pr
     activeTools: mayAsk ? ['ask_question', 'write_blueprint'] : ['write_blueprint'],
     // Thinking counts against this limit as well as the page itself.
     maxOutputTokens: 8000,
-    maxRetries: 1,
+    // The second attempt above covers a failed call, and only that one is counted.
+    maxRetries: 0,
     providerOptions,
     abortSignal,
     // The default handler prints the whole error, which can include the visitor's text.

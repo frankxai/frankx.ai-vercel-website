@@ -218,7 +218,7 @@ const serving = pages => async where => {
   return { url: where, status: body === undefined ? 404 : 200, type: where.pathname === '/robots.txt' ? 'text/plain' : 'text/html', body: body ?? '', cut: false }
 }
 const run = (model, fetcher = serving(site)) => collect(checkWebsite({
-  address: url('/'), task: 'Book a repair', model, fetcher, offerIds: OFFERS.map(offer => offer.id), resolve: id => resolveOffer(id, [], () => undefined),
+  address: url('/'), task: 'Book a repair', model, fetcher, admitRetry: async () => true, offerIds: OFFERS.map(offer => offer.id), resolve: id => resolveOffer(id, [], () => undefined),
 }))
 
 test('a check reads, reports the facts, then the report', async () => {

@@ -1,5 +1,5 @@
 import { admitCheck } from '@/lib/architect/guard'
-import { counter, modelSettings, readInput, refuse, streamEvents } from '@/lib/architect/serve'
+import { counter, deployed, modelSettings, readInput, refuse, streamEvents } from '@/lib/architect/serve'
 import { publicUrl } from '@/lib/architect/website/address'
 import { websiteRequestSchema } from '@/lib/architect/website/request'
 import { checkWebsite } from '@/lib/architect/website/run'
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
   const admitted = await admitCheck({
     counter,
-    deployed: Boolean(process.env.VERCEL),
+    deployed,
     visitor: getClientIdentifier(request),
     site: address.hostname.replace(/^www\./, ''),
   })

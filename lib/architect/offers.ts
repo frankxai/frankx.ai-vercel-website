@@ -132,6 +132,15 @@ export const OFFERS: readonly OfferEntry[] = [
     href: '/acos',
   },
   {
+    id: 'project-multi-agent',
+    kind: 'project',
+    title: 'Multi-agent Ops',
+    detail: "Starlight Intelligence's playbook for having one agent check another's work. It is still being written, so the page has a waiting list and nothing to buy.",
+    action: 'See the waiting list',
+    when: 'They already run two or more agents and the hard part is coordinating them or checking their work.',
+    href: 'https://starlightintelligence.ai/multi-agent-ops',
+  },
+  {
     id: 'tool-apify',
     kind: 'tool',
     title: 'Apify',
@@ -204,7 +213,7 @@ export function resolveOffer(
   if (!offer) return null
   const { kind, title, detail, action } = offer
   if (!offer.toolSlug) {
-    return offer.href ? { id, kind, title, detail, action, href: offer.href, external: false } : null
+    return offer.href ? { id, kind, title, detail, action, href: offer.href, external: offer.href.startsWith('https://') } : null
   }
 
   const destination = resolveGoDestination({

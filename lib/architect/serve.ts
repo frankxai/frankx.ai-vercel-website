@@ -7,13 +7,14 @@ import { createRedisClient } from '@/lib/redis-client'
 import { redisRestConfig } from '@/lib/redis-env'
 import { recordsFromPrograms } from '@/lib/tools/record'
 
-import { isSameOrigin } from './guard'
+import { admitRetry, isSameOrigin } from './guard'
 import { openOfferIds, resolveOffer } from './offers'
 
 const DEFAULT_MODEL = 'anthropic/claude-sonnet-5.6'
 
 const redisConfig = redisRestConfig()
 export const counter = redisConfig.url && redisConfig.token ? createRedisClient(redisConfig) : null
+export const deployed = Boolean(process.env.VERCEL)
 const records = recordsFromPrograms(programs.programs)
 const outbound = (slug: string) => getOutboundLink(slug)?.destination
 
@@ -45,6 +46,7 @@ export const modelSettings = () => ({
   model: gateway(process.env.ARCHITECT_MODEL || DEFAULT_MODEL),
   offerIds: openOfferIds(records, outbound),
   resolve: (id: string) => resolveOffer(id, records, outbound),
+  admitRetry: () => admitRetry({ counter, deployed }),
   providerOptions: {
     gateway: { disallowPromptTraining: true },
     anthropic: { effort: 'low' },

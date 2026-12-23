@@ -1,6 +1,6 @@
 import { admitTurn } from '@/lib/architect/guard'
 import { MAX_BODY_BYTES, requestSchema } from '@/lib/architect/schema'
-import { counter, modelSettings, readInput, refuse, streamEvents } from '@/lib/architect/serve'
+import { counter, deployed, modelSettings, readInput, refuse, streamEvents } from '@/lib/architect/serve'
 import { runTurn } from '@/lib/architect/turn'
 import { getClientIdentifier } from '@/lib/ratelimit'
 
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
   const admitted = await admitTurn({
     counter,
-    deployed: Boolean(process.env.VERCEL),
+    deployed,
     visitor: getClientIdentifier(request),
   })
   if (admitted !== 'ok') return refuse(admitted === 'closed' ? 503 : 429, admitted)
