@@ -66,11 +66,15 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   const robots = !robotsFile || unclear(robotsFile) ? null
     : parseRobots(opened(robotsFile) && !/<html/i.test(robotsFile.body.slice(0, 500)) ? robotsFile.body : '')
 
-  const sitemap = await readSitemap(robots?.sitemaps ?? [], front.url, file)
+  // Crawlers stay out while a site cannot say what its rules are (RFC 9309, 2.3.1.4), so only the front page is read.
+  const rulesDown = !robotsFile || robotsFile.status >= 500 || robotsFile.status === 429
+
+  const sitemap = rulesDown ? null : await readSitemap(robots?.sitemaps ?? [], front.url, file)
   const wanted = pagesToRead({
     home, listed: sitemap?.listed, task, isSameSite: url => sameSite(url, front.url), key: pageKey, limit: MORE_PAGES,
   })
   const results = wanted.map(async (url): Promise<Page | string> => {
+    if (rulesDown) return 'robots.txt did not answer, so only the front page was read.'
     if (robots && !mayRead(robots, OUR_BOT, url.pathname)) return 'robots.txt asks crawlers to leave it alone, so it was not opened.'
     try {
       const got = await fetcher(url, { signal, stayOn: front.url })

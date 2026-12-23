@@ -148,6 +148,12 @@ test('the checks say what is wrong, and say so when they cannot tell', () => {
   assert.match(state([htmlPage('/', '', '<meta name=robots content=noindex>')], open, 'addresses').detail, /not to list it/)
   const trap = htmlPage('/contact', '<form><label>Email<input name=e></label><label class="sr-only">Website<input name=w></label></form>')
   assert.match(state([trap], open, 'forms').detail, /Website/)
+
+  const signup = htmlPage('/', '<form><label>Email<input name=email></label></form>')
+  const enquiry = htmlPage('/contact', '<form><input name=email></form>')
+  assert.match(state([signup, enquiry], open, 'forms').detail, /A form on \/contact has a field without a label/)
+  const footer = path => htmlPage(path, '<form><input name=email></form>')
+  assert.equal(state([footer('/'), footer('/prices')], open, 'forms').detail.match(/A form on/g).length, 1)
 })
 
 test('it opens the pages a buyer would open for the task', () => {
@@ -262,6 +268,23 @@ test('every report call, the first one too, asks the shared daily limit', async 
   await run(one, undefined, async () => ++asked === 1)
   assert.equal(asked, 2)
   assert.equal(one.doGenerateCalls.length, 1)
+})
+
+test('while robots.txt is down only the front page is read', async () => {
+  for (const down of [500, 429, null]) {
+    const asked = []
+    const events = await run(modelWriting(raw), async where => {
+      asked.push(where.pathname)
+      if (where.pathname !== '/robots.txt') return serving(site)(where)
+      if (!down) throw new FetchProblem('unreachable')
+      return { url: where, status: down, type: 'text/plain', body: '', cut: false }
+    })
+    assert.deepEqual(asked, ['/', '/robots.txt'])
+    const pages = events.filter(event => event.type === 'page')
+    assert.equal(pages[0].note, null)
+    assert.ok(pages.length > 1 && pages.slice(1).every(page => /did not answer/.test(page.note)))
+    assert.equal(events.at(-1).type, 'report')
+  }
 })
 
 test('a site that refuses or is not there is reported as that', async () => {

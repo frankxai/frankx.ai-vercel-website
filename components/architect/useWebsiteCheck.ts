@@ -60,6 +60,15 @@ export function useWebsiteCheck() {
       setChecked(null)
       trackEvent('website_check_problem', { reason })
     }
+    const keep = () => {
+      setChecked(now)
+      try {
+        window.sessionStorage.setItem(KEY, JSON.stringify(now))
+      } catch {
+        /* The result stays on screen; it will not survive a reload. */
+      }
+      trackEvent('website_check_done', { written: Boolean(now.report) })
+    }
     try {
       const response = await fetch('/api/architect/website', {
         method: 'POST',
@@ -72,25 +81,20 @@ export function useWebsiteCheck() {
         stop(byStatus[response.status] ?? 'lost')
         return
       }
-      let ended = false
       for await (const event of readEvents<WebsiteEvent>(response.body)) {
         if (event.type === 'page') now = { ...now, pages: [...now.pages, { url: event.url, note: event.note }] }
         else if (event.type === 'checked') now = { ...now, site: event.site, checks: event.checks }
         else if (event.type === 'report') now = { ...now, report: event.report, offer: event.offer }
         else if (event.type === 'stopped') return stop(event.reason)
-        ended = event.type === 'report' || event.type === 'unread'
         setChecked(now)
       }
-      // The facts are worth keeping even when the written part never arrived.
-      if (!ended && !now.site) return stop('lost')
-      try {
-        window.sessionStorage.setItem(KEY, JSON.stringify(now))
-      } catch {
-        /* The result stays on screen; it will not survive a reload. */
-      }
-      trackEvent('website_check_done', { written: Boolean(now.report) })
+      if (now.site) keep()
+      else stop('lost')
     } catch {
-      if (!controller.signal.aborted) stop('lost')
+      if (controller.signal.aborted) return
+      // The facts are worth keeping even when the connection drops before the written part.
+      if (now.site) keep()
+      else stop('lost')
     } finally {
       if (request.current === controller) {
         request.current = null
