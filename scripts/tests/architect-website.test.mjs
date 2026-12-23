@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib'
 
 import { MockLanguageModelV4 } from 'ai/test'
 
-import { admitCheck, CHECKS_PER_DAY, CHECKS_PER_SITE, CHECKS_PER_VISITOR } from '../../lib/architect/guard.ts'
+import { admitCheck, admitSite, readBody, CHECKS_PER_DAY, CHECKS_PER_SITE, CHECKS_PER_VISITOR } from '../../lib/architect/guard.ts'
 import { OFFERS, resolveOffer } from '../../lib/architect/offers.ts'
 import { isPublicIp, pageKey, publicUrl, sameSite } from '../../lib/architect/website/address.ts'
 import { runChecks } from '../../lib/architect/website/checks.ts'
@@ -64,6 +64,7 @@ test('a compressed page is unpacked and cut at the limit', async () => {
   const raw = await get(new URL(`http://big.example:${server.address().port}/`), { lookup, maxBytes: 1000, signal: AbortSignal.timeout(5000) })
   assert.equal(raw.body.length, 1000)
   assert.equal(raw.cut, true)
+  assert.equal((await get(new URL(`http://big.example:${server.address().port}/`), { lookup, maxBytes: 5_000_000, signal: AbortSignal.timeout(5000) })).cut, false)
   server.close()
 })
 
@@ -101,14 +102,14 @@ Sitemap: https://shop.example/map.xml`)
   assert.equal(mayRead(parseRobots(''), 'Googlebot', '/'), true)
   assert.equal(mayRead(parseRobots('User-agent: *\nDisallow:'), 'Googlebot', '/'), true)
   const wild = parseRobots('User-agent: *\nDisallow: /*.pdf$\nDisallow: /a*b*c')
-  assert.equal(mayRead(wild, 'x', '/f/one.pdf'), false)
-  assert.equal(mayRead(wild, 'x', '/f/one.pdf?x'), true)
-  assert.equal(mayRead(wild, 'x', '/a1b2c3'), false)
+  assert.equal(mayRead(wild, 'Googlebot', '/f/one.pdf'), false)
+  assert.equal(mayRead(wild, 'Googlebot', '/f/one.pdf?x'), true)
+  assert.equal(mayRead(wild, 'Googlebot', '/a1b2c3'), false)
   for (const rule of ['/über', '/%C3%BCber', '/%c3%bcber', '/%75nd-über', '/uml-{ü}']) {
     const path = new URL(rule, 'https://shop.example').pathname
-    assert.equal(mayRead(parseRobots(`User-agent: *\nDisallow: ${rule}`), 'x', path), false, rule)
+    assert.equal(mayRead(parseRobots(`User-agent: *\nDisallow: ${rule}`), 'Googlebot', path), false, rule)
   }
-  assert.equal(mayRead(parseRobots('User-agent: *\nDisallow: /a%2Fb'), 'x', '/a/b'), true)
+  assert.equal(mayRead(parseRobots('User-agent: *\nDisallow: /a%2Fb'), 'Googlebot', '/a/b'), true)
 })
 
 test('fields get the name a person or an assistant would use', () => {
@@ -381,13 +382,62 @@ test('a site that refuses or is not there is reported as that', async () => {
 test('checks have their own limits per visitor, per site and per day', async () => {
   const counts = new Map()
   const counter = { incr: async key => counts.set(key, (counts.get(key) ?? 0) + 1).get(key), expire: async () => 1 }
-  const ask = (visitor, at) => admitCheck({ counter, deployed: true, visitor, site: at })
+  const ask = (visitor, at) => admitCheck({ counter, deployed: true, visitor, site: new URL(`https://${at}`) })
   for (let i = 0; i < CHECKS_PER_VISITOR; i++) assert.equal(await ask('a', `${i}.example`), 'ok')
   assert.equal(await ask('a', 'x.example'), 'slow-down')
   for (let i = 0; i < CHECKS_PER_SITE; i++) assert.equal(await ask(`s${i}`, 'one.example'), 'ok')
   assert.equal(await ask('late', 'one.example'), 'slow-down')
   for (let i = CHECKS_PER_VISITOR + CHECKS_PER_SITE; i < CHECKS_PER_DAY; i++) assert.equal(await ask(`d${i}`, `d${i}.example`), 'ok')
   assert.equal(await ask('last', 'last.example'), 'closed')
-  assert.equal(await admitCheck({ counter: null, deployed: true, visitor: 'a', site: 'b' }), 'closed')
+  assert.equal(await admitCheck({ counter: null, deployed: true, visitor: 'a', site: url('/') }), 'closed')
   assert.doesNotMatch([...counts.keys()].join(), /one\.example/)
+})
+
+test('a site is counted where the address leads, not only where it was typed', async () => {
+  const counts = new Map()
+  const counter = { incr: async key => counts.set(key, (counts.get(key) ?? 0) + 1).get(key), expire: async () => 1 }
+  const landing = new URL('https://target.example/')
+  const check = from => collect(checkWebsite({
+    address: new URL(`https://${from}/`), task: 'Book', model: modelWriting(null), admitCall: async () => false, offerIds: [], resolve: () => null,
+    admitSite: site => admitSite({ counter, deployed: true, site }),
+    fetcher: async where => ({ ...await serving(site)(where), url: where.pathname === '/' ? landing : where }),
+  }))
+  for (let i = 0; i < CHECKS_PER_SITE; i++) assert.equal((await check(`d${i}.example`))[0].type, 'page')
+  assert.deepEqual(await check('late.example'), [{ type: 'stopped', reason: 'slow-down' }])
+  // The typed address was counted before the check began, so the same site is not counted twice.
+  assert.equal((await check('www.target.example'))[0].type, 'page')
+})
+
+test('a hostile page, sitemap or robots.txt cannot keep the server busy', async () => {
+  const started = performance.now()
+  const n = 200_000
+  assert.equal(readPage('<b>x'.repeat(n), url('/')).cut, true)
+  assert.equal(readPage(`<form>${'<b>'.repeat(n)}${'<input>'.repeat(n)}`, url('/')).cut, true)
+  readPage(`${'<b>'.repeat(n)}${'</i>'.repeat(n)}`, url('/'))
+  parseRobots(Array.from({ length: 20_000 }, (_, i) => `User-agent: b${i}\n`).join('') + 'Disallow: /a\n'.repeat(20_000))
+  await run(modelWriting(raw), serving({ ...site, '/sitemap.xml': `<loc>${' '.repeat(1_000_000)}` }))
+  assert.ok(performance.now() - started < 10_000)
+})
+
+test('a page cannot fill the model request with its title or description', () => {
+  const page = readPage(`<title>${'a'.repeat(100_000)}</title><meta name=description content="${'b'.repeat(100_000)}">`, url('/'))
+  assert.ok(pagesForModel([page], 'Book').length < 2000)
+})
+
+test('the choices in a list never name it', () => {
+  const page = readPage('<form><label><select name=size><option>Small</option></select></label><label>Note<textarea name=n>Hello</textarea></label></form>', url('/'))
+  assert.deepEqual(page.forms[0].map(field => field.label), ['', 'Note'])
+  assert.match(page.text, /Small/)
+})
+
+test('forms that differ only in the kind of field are both checked', () => {
+  const form = kind => `<form><input aria-label=Mail name=m><div hidden><input type=${kind} name=trap></div></form>`
+  const page = readPage(form('checkbox') + form('text'), url('/'))
+  assert.match(runChecks([page], { robots: null, sitemap: null }).find(check => check.id === 'forms').detail, /people cannot see/)
+})
+
+test('a request is read only up to its limit, counted in bytes', async () => {
+  const post = body => new Request('https://www.frankx.ai/', { method: 'POST', body })
+  assert.equal(await readBody(post('äbc'), 4), 'äbc')
+  assert.equal(await readBody(post('äbcd'), 4), null)
 })

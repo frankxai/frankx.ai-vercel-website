@@ -46,23 +46,34 @@ export async function admitTurn({ counter, deployed, visitor, now = new Date(), 
   }
 }
 
+type SiteCheck = { counter: TurnCounter | null; deployed: boolean; site: URL; now?: Date }
+
+/** Names with and without www are one site. */
+const siteName = (site: URL) => site.hostname.replace(/^www\./, '').replace(/\.$/, '')
+
+/** One site is read only so often, whoever asks and whichever address led there. */
+export async function admitSite({ counter, deployed, site, now = new Date() }: SiteCheck): Promise<'ok' | 'slow-down' | 'closed'> {
+  if (!counter) return deployed ? 'closed' : allowSiteLocally(siteName(site)) ? 'ok' : 'slow-down'
+  const id = hashed(now.toISOString().slice(0, 10), siteName(site))
+  try {
+    return await count(counter, `architect:check:site:${now.toISOString().slice(0, 13)}:${id}`, 60 * 60) > CHECKS_PER_SITE ? 'slow-down' : 'ok'
+  } catch {
+    return 'closed'
+  }
+}
+
 /** Also limits how often one site is read, whoever asks for it. */
-export async function admitCheck({ counter, deployed, visitor, site, now = new Date() }: {
-  counter: TurnCounter | null
-  deployed: boolean
-  visitor: string
-  site: string
-  now?: Date
-}): Promise<'ok' | 'slow-down' | 'closed'> {
+export async function admitCheck({ counter, deployed, visitor, site, now = new Date() }: SiteCheck & { visitor: string }): Promise<'ok' | 'slow-down' | 'closed'> {
   if (!counter) {
     if (deployed) return 'closed'
-    return allowCheckLocally(visitor) && allowSiteLocally(site) ? 'ok' : 'slow-down'
+    return allowCheckLocally(visitor) ? admitSite({ counter, deployed, site, now }) : 'slow-down'
   }
   const day = now.toISOString().slice(0, 10)
   const hour = now.toISOString().slice(0, 13)
   try {
     if (await count(counter, `architect:check:visitor:${hour}:${hashed(day, visitor)}`, 60 * 60) > CHECKS_PER_VISITOR) return 'slow-down'
-    if (await count(counter, `architect:check:site:${hour}:${hashed(day, site)}`, 60 * 60) > CHECKS_PER_SITE) return 'slow-down'
+    const admitted = await admitSite({ counter, deployed, site, now })
+    if (admitted !== 'ok') return admitted
     if (await count(counter, `architect:check:day:${day}`, 2 * 24 * 60 * 60) > CHECKS_PER_DAY) return 'closed'
     return 'ok'
   } catch {
@@ -108,4 +119,21 @@ export function isSameOrigin(headers: Headers) {
   } catch {
     return false
   }
+}
+
+/** Stops reading at the limit, so a large body is never held in memory. Null means it was too large. */
+export async function readBody(request: Request, maxBytes: number): Promise<string | null> {
+  if (!request.body) return ''
+  const chunks: Uint8Array[] = []
+  let size = 0
+  const reader = request.body.getReader()
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    size += part.value.byteLength
+    if (size > maxBytes) {
+      await reader.cancel()
+      return null
+    }
+    chunks.push(part.value)
+  }
+  return Buffer.concat(chunks).toString('utf8')
 }

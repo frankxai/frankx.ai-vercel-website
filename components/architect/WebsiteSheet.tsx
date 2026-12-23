@@ -7,7 +7,7 @@ const STATE_LOOK = { fine: 'text-emerald-800', fix: 'text-[#8a2f12]', unknown: '
 function Quote({ quote, url }: { quote: string; url: string }) {
   return (
     <span className="block text-[#4e5149]">
-      “{quote}” <span className="whitespace-nowrap">on {shownPath(url)}</span>
+      “{quote}” <span className="break-words">on {shownPath(url)}</span>
     </span>
   )
 }

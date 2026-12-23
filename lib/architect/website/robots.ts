@@ -2,6 +2,9 @@
 export const SEARCH_BOTS = ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot'] as const
 export const OUR_BOT = 'FrankXSiteCheck'
 
+/** Only these are ever asked about, so a file that names thousands of crawlers stays cheap to read. */
+const KNOWN = new Set([...SEARCH_BOTS, OUR_BOT, '*'].map(name => name.toLowerCase()))
+
 type Rule = { allow: boolean; pattern: string }
 export type Robots = { groups: Map<string, Rule[]>; sitemaps: string[] }
 
@@ -30,6 +33,7 @@ export function parseRobots(text: string): Robots {
       if (!namingAgents) agents = []
       namingAgents = true
       const agent = value.toLowerCase()
+      if (!KNOWN.has(agent) || agents.includes(agent)) continue
       agents.push(agent)
       if (!groups.has(agent)) groups.set(agent, [])
     } else if (field === 'allow' || field === 'disallow') {

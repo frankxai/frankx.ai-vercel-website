@@ -1,4 +1,4 @@
-import { admitCheck } from '@/lib/architect/guard'
+import { admitCheck, admitSite } from '@/lib/architect/guard'
 import { counter, deployed, modelSettings, readInput, refuse, streamEvents } from '@/lib/architect/serve'
 import { publicUrl } from '@/lib/architect/website/address'
 import { websiteRequestSchema } from '@/lib/architect/website/request'
@@ -17,9 +17,12 @@ export async function POST(request: Request) {
     counter,
     deployed,
     visitor: getClientIdentifier(request),
-    site: address.hostname.replace(/^www\./, ''),
+    site: address,
   })
   if (admitted !== 'ok') return refuse(admitted === 'closed' ? 503 : 429, admitted)
 
-  return streamEvents(checkWebsite({ ...modelSettings(), address, task: read.input.task, signal: request.signal }))
+  return streamEvents(checkWebsite({
+    ...modelSettings(), address, task: read.input.task, signal: request.signal,
+    admitSite: site => admitSite({ counter, deployed, site }),
+  }))
 }

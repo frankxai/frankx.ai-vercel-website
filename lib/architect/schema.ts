@@ -7,7 +7,8 @@ const MOST_QUESTIONS = Math.max(...JOURNEYS.map(journey => journey.questions))
 export const MAX_REVISIONS = 4
 export const MAX_ENTRY_CHARS = 1500
 export const MAX_ENTRIES = 2 * (MOST_QUESTIONS + MAX_REVISIONS) + 3
-export const MAX_BODY_BYTES = 80_000
+/** Bytes, so a long conversation in Cyrillic or Japanese fits as well. */
+export const MAX_BODY_BYTES = 160_000
 
 // Limits sit well above the length each description asks for. One long sentence should not fail a turn.
 export const questionSchema = z.object({

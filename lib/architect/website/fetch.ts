@@ -81,7 +81,7 @@ async function collect(stream: Readable, maxBytes: number) {
   for await (const chunk of stream as AsyncIterable<Buffer>) {
     chunks.push(chunk)
     size += chunk.length
-    if (size >= maxBytes) return { body: Buffer.concat(chunks).subarray(0, maxBytes), cut: true }
+    if (size > maxBytes) return { body: Buffer.concat(chunks).subarray(0, maxBytes), cut: true }
   }
   return { body: Buffer.concat(chunks), cut: false }
 }

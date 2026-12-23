@@ -8,8 +8,12 @@ import { mayRead, OUR_BOT, parseRobots } from './robots.ts'
 
 const MORE_PAGES = 5
 const CHILD_SITEMAPS = 3
+/** Google reads this much of a robots.txt as well. */
+const ROBOTS_BYTES = 500 * 1024
+/** The most addresses one sitemap may hold (sitemaps.org). */
+const SITEMAP_ADDRESSES = 50_000
 
-export type StopReason = 'not-public' | 'unreachable' | 'refused' | 'not-a-page'
+export type StopReason = 'not-public' | 'unreachable' | 'refused' | 'not-a-page' | 'slow-down' | 'closed'
 export type WebsiteEvent =
   | { type: 'page'; url: string; note: string | null }
   | { type: 'checked'; site: string; checks: Check[] }
@@ -29,9 +33,11 @@ function whyNot(error: unknown) {
   return 'It did not answer.'
 }
 
-export async function* checkWebsite({ address, task, fetcher = fetchPublic, signal, ...forModel }: {
+export async function* checkWebsite({ address, task, admitSite, fetcher = fetchPublic, signal, ...forModel }: {
   address: URL
   task: string
+  /** Asked when the address leads to another site, so the limit holds for the site that is read. */
+  admitSite?: (site: URL) => Promise<'ok' | 'slow-down' | 'closed'>
   fetcher?: typeof fetchPublic
   signal?: AbortSignal
 } & Omit<Parameters<typeof writeReport>[0], 'pages' | 'checks' | 'task' | 'abortSignal'>): AsyncGenerator<WebsiteEvent> {
@@ -41,6 +47,13 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   } catch (error) {
     yield { type: 'stopped', reason: error instanceof FetchProblem && error.reason === 'not-public' ? 'not-public' : 'unreachable' }
     return
+  }
+  if (admitSite && !sameSite(front.url, address)) {
+    const admitted = await admitSite(front.url)
+    if (admitted !== 'ok') {
+      yield { type: 'stopped', reason: admitted }
+      return
+    }
   }
   if (!opened(front)) {
     yield { type: 'stopped', reason: [401, 403, 429, 503].includes(front.status) ? 'refused' : 'unreachable', status: front.status }
@@ -55,14 +68,14 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
   yield { type: 'page', url: home.url, note: null }
   const pages: Page[] = [home]
 
-  const file = async (url: URL, mayOpen?: (url: URL) => boolean) => {
+  const file = async (url: URL, mayOpen?: (url: URL) => boolean, maxBytes = 3_000_000) => {
     try {
-      return await fetcher(url, { signal, stayOn: front.url, mayOpen, maxBytes: 3_000_000 })
+      return await fetcher(url, { signal, stayOn: front.url, mayOpen, maxBytes })
     } catch {
       return null
     }
   }
-  const robotsFile = await file(new URL('/robots.txt', front.url))
+  const robotsFile = await file(new URL('/robots.txt', front.url), undefined, ROBOTS_BYTES)
   // A 4xx means the site sets no rules. An HTML page at this address is a missing file in disguise.
   const robots = !robotsFile || unclear(robotsFile) ? null
     : parseRobots(opened(robotsFile) && !/<html/i.test(robotsFile.body.slice(0, 500)) ? robotsFile.body : '')
@@ -105,7 +118,7 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
 }
 
 async function readSitemap(named: string[], site: URL, file: (url: URL) => Promise<Fetched | null>): Promise<SiteFiles['sitemap']> {
-  const locations = (xml: string) => [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/gi)].map(match => match[1].replace(/&amp;/g, '&'))
+  const locations = (xml: string) => [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[\s*)?([^<\]\s]+)/gi)].slice(0, SITEMAP_ADDRESSES).map(match => match[1].replace(/&amp;/g, '&'))
   const at = (address: string) => {
     try {
       return new URL(address, site)

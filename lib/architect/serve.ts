@@ -7,7 +7,7 @@ import { createRedisClient } from '@/lib/redis-client'
 import { redisRestConfig } from '@/lib/redis-env'
 import { recordsFromPrograms } from '@/lib/tools/record'
 
-import { admitCall, isSameOrigin } from './guard'
+import { admitCall, isSameOrigin, readBody } from './guard'
 import { openOfferIds, resolveOffer } from './offers'
 
 const DEFAULT_MODEL = 'anthropic/claude-sonnet-5.6'
@@ -30,8 +30,8 @@ Promise<{ input: z.infer<Schema> } | { refused: Response }> {
   const canCallModel = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL)
   if (process.env.ARCHITECT_ENABLED === 'false' || !canCallModel) return { refused: refuse(503, 'closed') }
 
-  const body = await request.text()
-  if (body.length > maxBytes) return { refused: refuse(413, 'invalid') }
+  const body = await readBody(request, maxBytes)
+  if (body === null) return { refused: refuse(413, 'invalid') }
   let json: unknown
   try {
     json = JSON.parse(body)

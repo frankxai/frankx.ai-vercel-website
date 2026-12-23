@@ -22,10 +22,14 @@ const SILENT = new Set(['script', 'style', 'template', 'noscript', 'svg', 'ifram
 const INLINE = new Set(['a', 'abbr', 'b', 'bdi', 'cite', 'code', 'em', 'font', 'i', 'mark', 's', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'wbr'])
 const NOT_A_FIELD = new Set(['hidden', 'submit', 'button', 'reset', 'image'])
 
+/** Browsers stop nesting here too. Without a limit, a page of nested tags keeps the server busy for seconds. */
+const MAX_DEPTH = 512
+const LABEL_CHARS = 300
+
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 type Attributes = Record<string, string>
-type Open = { silent: boolean; hidden: boolean; id?: string; text?: string; labelFor?: string; label?: boolean; link?: string }
+type Open = { silent: boolean; hidden: boolean; control: boolean; id?: string; text?: string; labelFor?: string; label?: boolean; link?: string }
 type RawField = { kind: string; name: string; named: string; labelledBy: string[]; id: string; wrap: Open | null; hidden: boolean }
 
 const HIDING = new Set(['hidden', 'invisible', 'sr-only', 'visually-hidden', 'screen-reader-text', 'opacity-0'])
@@ -71,11 +75,17 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
       const here: Open = {
         silent: Boolean(above?.silent) || SILENT.has(tag),
         hidden: Boolean(above?.hidden) || looksHidden(a),
+        control: Boolean(above?.control) || tag === 'select' || tag === 'textarea',
       }
       if (a.id) Object.assign(here, { id: a.id, text: '' })
       if (tag === 'label') Object.assign(here, { label: true, labelFor: a.for, text: '' })
       if (tag === 'a' && a.href) Object.assign(here, { link: a.href, text: '' })
       open.push(here)
+      if (open.length > MAX_DEPTH) {
+        page.cut = true
+        parser.pause()
+        return
+      }
       if (here.silent) return
       if (!INLINE.has(tag)) out.push('\n')
 
@@ -96,9 +106,9 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
         if (NOT_A_FIELD.has(kind)) return
         const field: RawField = {
           kind,
-          name: a.name ?? '',
-          named: tidy(a['aria-label'] ?? a.title ?? ''),
-          labelledBy: (a['aria-labelledby'] ?? '').split(/\s+/).filter(Boolean),
+          name: (a.name ?? '').slice(0, 100),
+          named: tidy(a['aria-label'] ?? a.title ?? '').slice(0, LABEL_CHARS),
+          labelledBy: (a['aria-labelledby'] ?? '').split(/\s+/).filter(Boolean).slice(0, 10),
           id: a.id ?? '',
           wrap: open.findLast(item => item.label) ?? null,
           hidden: here.hidden,
@@ -114,7 +124,10 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
         return
       }
       out.push(text)
-      for (const item of open) if (item.text !== undefined && item.text.length < 300) item.text += text
+      // The options of a list and the words in a text box are content, so they never name a field.
+      if (open.at(-1)?.control) return
+      const start = text.slice(0, LABEL_CHARS)
+      for (const item of open) if (item.text !== undefined && item.text.length < LABEL_CHARS) item.text += start
     },
     onclosetag(tag) {
       const here = open.pop()
@@ -134,7 +147,9 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
   })
   parser.end(html)
 
-  page.title = tidy(page.title)
+  // Both go to the model, so a page cannot run up its cost with them.
+  page.title = tidy(page.title).slice(0, 300)
+  page.description = page.description.slice(0, 1000)
   page.text = out.join('').split('\n').map(tidy).filter(Boolean).join('\n')
   // <input form="id"> belongs to that form wherever it stands, also before it.
   for (const { to, field } of joined) formIds.get(to)?.push(field)
