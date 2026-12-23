@@ -1,15 +1,15 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1128,
+    "total": 1132,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 461,
+      "section": 462,
       "community": 17,
       "tool": 79,
       "static": 15,
-      "blog": 303,
+      "blog": 306,
       "research": 23,
       "guide": 52,
       "library": 89,
@@ -748,6 +748,12 @@
       ],
       "type": "section",
       "sitemap": false
+    },
+    {
+      "href": "/architect",
+      "title": "Design your AI system",
+      "description": "Answer up to three questions and get a free one-page AI blueprint",
+      "type": "section"
     },
     {
       "href": "/ask",
@@ -3146,6 +3152,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/managed-ai-agent-team-cost-2026",
+      "title": "What managed AI agent teams cost in 2026",
+      "description": "Published prices for managed AI agent services run from $200 to $5,000 a month at entry, with setup fees from $2,500 to $37,500. Here is what the money buys and what a quote leaves out.",
+      "tags": [
+        "managed-ai-agents",
+        "ai-pricing",
+        "agent-ops",
+        "buyer-guide"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/manifestation-reality-architect-ai-vibe",
       "title": "Manifestation, Honestly: How I Became a Reality Architect",
       "description": "What actually changed after I read The Secret and Think and Grow Rich — imagination, felt state, my own music, and AI as the loop that ships it.",
@@ -3395,7 +3413,7 @@
     },
     {
       "href": "/blog/my-100-month-ai-stack-every-tool-i-actually-use",
-      "title": "My AI Stack: Every Tool I Actually Use",
+      "title": "Every AI Tool I Actually Pay For Each Month",
       "description": "The exact AI tools, subscriptions, and infrastructure I run to ship music, code, content, and products — with monthly costs broken down.",
       "tags": [
         "AI Tools",
@@ -3564,6 +3582,18 @@
       "type": "blog"
     },
     {
+      "href": "/blog/outcome-receipts-ai-agents-2026",
+      "title": "Outcome receipts for AI agents: what a buyer can verify",
+      "description": "A receipt for agent work should tie each outcome to a record the buyer controls, show whether the record changed and account for every input. Here is the draft specification and the questions it gives buyers.",
+      "tags": [
+        "ai-agents",
+        "verification",
+        "receipts",
+        "trust"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/pallyy-vs-metricool-2026",
       "title": "Pallyy vs Metricool (2026): Which Is Better?",
       "description": "Pallyy vs Metricool on price, analytics, publishing, API, MCP, brands, approvals, and founder fit—with a direct 2026 recommendation.",
@@ -3627,6 +3657,18 @@
         "free energy principle",
         "consciousness",
         "ai architecture"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/privacy-first-analytics-cloudflare-2026",
+      "title": "Privacy-first analytics on Cloudflare behind a DNT/GPC gate",
+      "description": "How frankx.ai added Cloudflare Web Analytics without cookies, loading the beacon only when Do Not Track and Global Privacy Control allow measurement and only on production hosts.",
+      "tags": [
+        "privacy",
+        "cloudflare",
+        "web-analytics",
+        "nextjs"
       ],
       "type": "blog"
     },

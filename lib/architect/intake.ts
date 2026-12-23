@@ -1,0 +1,37 @@
+/**
+ * How another page hands its answers to the AI Architect. They travel in
+ * sessionStorage because a URL would put a visitor's own words into server logs
+ * and analytics. The Architect fills its first box with them and waits for the visitor to send.
+ */
+export const INTAKE_KEY = 'architect-intake'
+
+export type ArchitectIntake = {
+  /** What do you run? */
+  run?: string
+  /** What eats your week? */
+  week?: string
+  /** How do you want to work with Frank? */
+  work?: string
+}
+
+export function saveIntake(intake: ArchitectIntake) {
+  try {
+    window.sessionStorage.setItem(INTAKE_KEY, JSON.stringify(intake))
+  } catch {
+    /* Private browsing can refuse storage. The Architect then starts with an empty box. */
+  }
+}
+
+export function intakeText(raw: string | null): string {
+  if (!raw) return ''
+  try {
+    const { run, week, work } = JSON.parse(raw) as ArchitectIntake
+    return [['What I run', run], ['What eats my week', week], ['How I want to work', work]]
+      .filter((pair): pair is [string, string] => typeof pair[1] === 'string' && pair[1].trim() !== '')
+      .map(([label, value]) => `${label}: ${value.trim()}`)
+      .join('\n')
+      .slice(0, 1500)
+  } catch {
+    return ''
+  }
+}
