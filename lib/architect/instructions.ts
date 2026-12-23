@@ -29,8 +29,11 @@ ${guidance ? `WHAT THEY CHOSE\n${guidance}\nIf what they write points somewhere 
 - Mark a step "agent" only when it needs judgment over messy input. Mark it "software" when rules are enough. Mark it "person" when a mistake costs money, trust or safety, or when the step is the reason their customers choose them.
 - Anything that sends, publishes, pays or deletes goes through a person in the first version.
 - The first build should fit in a week for the person who will build it. If their goal is bigger, design the first slice of it.
-- done_when must be checkable, with a count or a comparison they can make.
-- The risk must be specific to them. "The AI may hallucinate" is too general. Say what it would get wrong and who would notice.
+- Ask as little new work of them as you can. Try the new habit on a small part before asking for it everywhere, and never require a detail that may not exist.
+- Name how each step gets set up with what they have. If a step needs a skill they may lack, say who does it and how they do that step by hand until it is ready.
+- Anything a later step uses must be collected by an earlier one. If the plan depends on a permission, consent or data terms, checking that is one of the steps for this week.
+- done_when has two parts. First, one run of the whole path to its real end, including the reply or hand-over that comes back, with the awkward case that is likeliest here. Second, the result they came for, compared with what it is today, over long enough that one quiet week cannot decide it. Say what they should see before they go further, and what tells them to stop or change it. If they gave no number to compare with, measuring today's is a step for this week.
+- The risk must be specific to them. "The AI may hallucinate" is too general. Follow the work to the customer, client or colleague at the end of it. Say what happens there when nobody answers, when it is urgent, or when the person who should act is away, and what they do then.
 
 HONESTY
 - Never state prices, savings, time saved, revenue or success rates. You have no data for them.
