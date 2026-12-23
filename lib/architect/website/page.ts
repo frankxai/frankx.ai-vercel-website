@@ -153,6 +153,8 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
   page.text = out.join('').split('\n').map(tidy).filter(Boolean).join('\n')
   // <input form="id"> belongs to that form wherever it stands, also before it.
   for (const { to, field } of joined) formIds.get(to)?.push(field)
+  // A label that points to another field names only that one.
+  const around = (wrap: Open | null) => wrap?.labelFor === undefined ? tidy(wrap?.text ?? '') : ''
   // Labels can come after their field, so they are matched once the page has been read.
   page.forms = forms.filter(fields => fields.length).map(fields => fields.map(field => ({
     kind: field.kind,
@@ -161,7 +163,7 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
     label: field.named
       || tidy(field.labelledBy.map(id => ids.get(id) ?? '').join(' '))
       || labels.get(field.id)
-      || tidy(field.wrap?.text ?? ''),
+      || around(field.wrap),
   })))
   return page
 }

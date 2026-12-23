@@ -33,10 +33,14 @@ export function useArchitect() {
       try {
         const saved = window.sessionStorage.getItem(SESSION_KEY)
         if (saved) setSession({ ...EMPTY, ...JSON.parse(saved) as Session })
-        // Another page can link straight to a goal, unless a conversation is already open here.
-        const goal = new URLSearchParams(window.location.search).get('goal')
-        const journey = JOURNEYS.find(item => item.id === goal)?.id
-        if (journey) setSession(now => now.entries.length ? now : { ...now, journey })
+      } catch {
+        /* No storage: start with an empty desk. */
+      }
+      // Another page can link straight to a goal, unless a conversation is already open here.
+      const goal = new URLSearchParams(window.location.search).get('goal')
+      const journey = JOURNEYS.find(item => item.id === goal)?.id
+      if (journey) setSession(now => now.entries.length ? now : { ...now, journey })
+      try {
         const intake = intakeText(window.sessionStorage.getItem(INTAKE_KEY))
         window.sessionStorage.removeItem(INTAKE_KEY)
         if (intake) {
@@ -44,7 +48,7 @@ export function useArchitect() {
           setText(intake)
         }
       } catch {
-        /* No storage: start with an empty desk. */
+        /* No storage, so no other page left a text here. */
       }
     })
     return () => {

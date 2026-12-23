@@ -441,3 +441,14 @@ test('a request is read only up to its limit, counted in bytes', async () => {
   assert.equal(await readBody(post('äbc'), 4), 'äbc')
   assert.equal(await readBody(post('äbcd'), 4), null)
 })
+
+test('a short page is not called empty, and a label names only its own field', () => {
+  const files = { robots: null, sitemap: null }
+  const short = readPage('<p>Call 030 123 or visit us at Mill Lane 4, weekdays from nine to five.</p>', url('/contact'))
+  assert.equal(state([short], files, 'source').state, 'unknown')
+  const shell = state([short, readPage('<div id=root></div>', url('/app'))], files, 'source')
+  assert.equal(shell.state, 'fix')
+  assert.doesNotMatch(shell.detail, /contact/)
+  const page = readPage('<form><label for=other>Name<input name=x></label><label for=y>Mail<input id=y name=y></label></form>', url('/'))
+  assert.deepEqual(page.forms[0].map(field => field.label), ['', 'Mail'])
+})

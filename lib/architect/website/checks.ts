@@ -9,6 +9,8 @@ export type Check = { id: string; state: 'fine' | 'fix' | 'unknown'; title: stri
 export type SiteFiles = { robots: Robots | null; sitemap: { listed: string[]; complete: boolean } | null }
 
 const LITTLE_TEXT = 400
+/** Below this only a shell is left. A short page above it can be complete, so it is not called empty. */
+const SHELL_TEXT = 40
 
 const TYPED = new Set(['text', 'email', 'tel', 'url', 'number', 'search', 'textarea'])
 
@@ -41,11 +43,20 @@ function source(pages: Page[]): Check {
   const thin = short.filter(page => !page.cut)
   if (!thin.length && short.length) return { id: 'source', state: 'unknown', title: 'The text is in the page source', detail: tooLarge(short) }
   if (!thin.length) return { id: 'source', state: 'fine', title: 'The text is in the page source', detail: 'Every page checked here has its text before any script runs, so a simple reader can see it.' }
+  const shells = thin.filter(page => page.text.length < SHELL_TEXT)
+  if (!shells.length) {
+    return {
+      id: 'source',
+      state: 'unknown',
+      title: 'Some pages have little text in the source',
+      detail: `${list(thin.map(page => shownPath(page.url)))} ${thin.length === 1 ? 'has' : 'have'} only a few lines. If you see more in your browser, a script adds it, and assistants that do not run scripts miss that part.`,
+    }
+  }
   return {
     id: 'source',
     state: 'fix',
     title: 'Some pages are nearly empty without scripts',
-    detail: `${list(thin.map(page => shownPath(page.url)))} ${thin.length === 1 ? 'has' : 'have'} almost no text in the source. Many assistants do not run scripts and would see an empty page.`,
+    detail: `${list(shells.map(page => shownPath(page.url)))} ${shells.length === 1 ? 'has' : 'have'} almost no text in the source. Many assistants do not run scripts and would see an empty page.`,
   }
 }
 
@@ -90,7 +101,7 @@ function forms(pages: Page[]): Check {
     .filter(({ fields }) => fields.some(field => !field.hidden))
   if (!all.length && large.length) return { id: 'forms', state: 'unknown', title: 'Forms could not be checked in full', detail: tooLarge(large) }
   if (!all.length) {
-    return { id: 'forms', state: 'unknown', title: 'No form found', detail: 'None of these pages has a form in its source. It may load with a script, sit on another site, or not exist.' }
+    return { id: 'forms', state: 'unknown', title: 'No form to fill in was found', detail: 'None of these pages shows a form with fields in its source. It may load with a script, sit on another site, or not exist.' }
   }
   const problems: string[] = []
   const seen = new Set<string>()
