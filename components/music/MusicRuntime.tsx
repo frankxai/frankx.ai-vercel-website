@@ -101,10 +101,12 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const onLibrary = pathname === '/library' || pathname.startsWith('/library/')
   const onBooks = pathname === '/books' || pathname.startsWith('/books/')
   const onBlueprints = pathname === '/blueprints'
+  const onOrchestratorLab = pathname === '/orchestrator-lab'
   // Reading surfaces keep the corner chip until the reader opens the player.
   // A wide bar covers the last shelf row at 375 and 1440.
   // /blueprints uses the same chip so the dock cannot cover a card price.
-  const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints) && !expanded
+  // /orchestrator-lab has its own play control and a timeline in the same corner.
+  const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab) && !expanded
   const dockRef = useRef<HTMLElement>(null)
   const playable = catalog.filter(track => safeMediaUrl(track.streamUrl))
   const results = searched ? suggestTracks(searchCatalog ?? catalog, request) : browseAll ? playable : playable.slice(0, 6)
