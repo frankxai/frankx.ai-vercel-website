@@ -275,7 +275,7 @@ test('the copy a visitor keeps has the quotes, the gaps and the next step', asyn
     pages: events.filter(event => event.type === 'page'), checks: events.find(event => event.type === 'checked').checks,
   }, 'https://www.frankx.ai')
   assert.match(text, /"We repair “city” bikes – fast" \(\/\)/)
-  assert.match(text, /What does it cost\? Not found on these pages\./)
+  assert.match(text, /What does it cost\? Not found in the text we read\./)
   assert.match(text, /https:\/\/www\.frankx\.ai\/guides\/ai-agent-ready-website-checklist/)
 })
 
@@ -344,6 +344,19 @@ test('a dead sitemap in robots.txt does not hide the next one', async () => {
   assert.match(await check(`${old}\nSitemap: https://shop.example/current.xml`, { '/current.xml': listing }), /leaves out \/pricing/)
   assert.match(await check(old, { '/sitemap.xml': listing }), /leaves out \/pricing/)
   assert.match(await check(old, {}), /no sitemap/)
+})
+
+test('a page read only in part is never blamed for what it lacks', () => {
+  const large = readPage('<title>Shop</title><form><input name=email></form>', url('/large'), '', true)
+  const files = { robots: null, sitemap: { listed: [url('/large').href], complete: true } }
+  for (const id of ['source', 'addresses', 'forms']) {
+    const check = runChecks([large], files).find(item => item.id === id)
+    assert.equal(check.state, 'unknown', id)
+    assert.match(check.detail, /\/large is too large to read in full/)
+  }
+  assert.match(pagesForModel([large], 'Book'), /This page goes on/)
+  assert.match(pagesForModel([{ ...large, cut: false, text: 'a'.repeat(9000) }], 'Book'), /This page goes on/)
+  assert.doesNotMatch(pagesForModel([{ ...large, cut: false }], 'Book'), /This page goes on/)
 })
 
 test('a page kept out of search by its header alone is reported', async () => {

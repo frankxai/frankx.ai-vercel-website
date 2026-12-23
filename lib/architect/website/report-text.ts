@@ -62,7 +62,7 @@ export function reportText({ site, task, date, pages, checks, report, offer }: C
     }
     lines.push('## What a buyer asks', '')
     for (const { question, answer, proof } of report.answers) {
-      lines.push(`- ${QUESTION_LABEL[question]} ${proof ? `${answer} "${proof.quote}" (${shownPath(proof.url)})` : 'Not found on these pages.'}`)
+      lines.push(`- ${QUESTION_LABEL[question]} ${proof ? `${answer} "${proof.quote}" (${shownPath(proof.url)})` : 'Not found in the text we read.'}`)
     }
     lines.push('')
   }

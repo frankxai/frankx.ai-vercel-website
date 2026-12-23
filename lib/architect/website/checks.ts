@@ -17,6 +17,8 @@ const path = (url: string) => {
   return pathname + search
 }
 const list = (items: string[]) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
+/** Only what a page shows can be judged on a page read in part, never what it lacks. */
+const tooLarge = (pages: Page[]) => `${list(pages.map(page => shownPath(page.url)))} ${pages.length === 1 ? 'is' : 'are'} too large to read in full, so ${pages.length === 1 ? 'it was' : 'they were'} not judged here.`
 const key = (url: string) => pageKey(new URL(url))
 
 function bots(pages: Page[], { robots }: SiteFiles): Check {
@@ -35,7 +37,9 @@ function bots(pages: Page[], { robots }: SiteFiles): Check {
 }
 
 function source(pages: Page[]): Check {
-  const thin = pages.filter(page => page.text.length < LITTLE_TEXT)
+  const short = pages.filter(page => page.text.length < LITTLE_TEXT)
+  const thin = short.filter(page => !page.cut)
+  if (!thin.length && short.length) return { id: 'source', state: 'unknown', title: 'The text is in the page source', detail: tooLarge(short) }
   if (!thin.length) return { id: 'source', state: 'fine', title: 'The text is in the page source', detail: 'Every page checked here has its text before any script runs, so a simple reader can see it.' }
   return {
     id: 'source',
@@ -58,7 +62,7 @@ function addresses(pages: Page[], { sitemap }: SiteFiles): Check {
     }
   })
   if (elsewhere.length) problems.push(`${list(elsewhere.map(page => shownPath(page.url)))} ${elsewhere.length === 1 ? 'names' : 'name'} a different page as the original.`)
-  const unnamed = pages.filter(page => !page.canonical)
+  const unnamed = pages.filter(page => !page.canonical && !page.cut)
   if (unnamed.length) problems.push(`${list(unnamed.map(page => shownPath(page.url)))} ${unnamed.length === 1 ? 'does' : 'do'} not name a main address (rel="canonical").`)
   if (sitemap?.complete) {
     const listed = new Set(sitemap.listed.flatMap(url => {
@@ -73,14 +77,18 @@ function addresses(pages: Page[], { sitemap }: SiteFiles): Check {
     else if (missing.length) problems.push(`The sitemap leaves out ${list(missing.map(page => shownPath(page.url)))}.`)
   }
   if (problems.length) return { id: 'addresses', state: 'fix', title: 'Page addresses need tidying', detail: problems.join(' ') }
+  const unsure = pages.filter(page => !page.canonical && page.cut)
+  if (unsure.length) return { id: 'addresses', state: 'unknown', title: 'Each page has one main address', detail: tooLarge(unsure) }
   if (!sitemap?.complete) return { id: 'addresses', state: 'unknown', title: 'Each page has one main address', detail: 'The pages name their own address. The sitemap could not be read in full, so it was not compared.' }
   return { id: 'addresses', state: 'fine', title: 'Each page has one main address', detail: 'Every page checked here names its own address and is in the sitemap.' }
 }
 
 function forms(pages: Page[]): Check {
   // A form with nothing visible sits in a closed dialog, so its hidden fields say nothing.
-  const all = pages.flatMap(page => page.forms.map(fields => ({ page, fields })))
+  const large = pages.filter(page => page.cut)
+  const all = pages.filter(page => !page.cut).flatMap(page => page.forms.map(fields => ({ page, fields })))
     .filter(({ fields }) => fields.some(field => !field.hidden))
+  if (!all.length && large.length) return { id: 'forms', state: 'unknown', title: 'Forms could not be checked in full', detail: tooLarge(large) }
   if (!all.length) {
     return { id: 'forms', state: 'unknown', title: 'No form found', detail: 'None of these pages has a form in its source. It may load with a script, sit on another site, or not exist.' }
   }
@@ -98,6 +106,7 @@ function forms(pages: Page[]): Check {
     }
   }
   if (problems.length) return { id: 'forms', state: 'fix', title: 'A form can trip an assistant', detail: problems.slice(0, 4).join(' ') }
+  if (large.length) return { id: 'forms', state: 'unknown', title: 'Forms could not be checked in full', detail: tooLarge(large) }
   return { id: 'forms', state: 'fine', title: 'Form fields have labels', detail: 'Every visible field in the page source has a label. Nothing was submitted, so whether an enquiry arrives is not tested.' }
 }
 

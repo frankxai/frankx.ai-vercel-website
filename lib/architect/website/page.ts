@@ -10,6 +10,8 @@ export type Page = {
   description: string
   canonical: string | null
   noindex: boolean
+  /** Too large to read in full, so what is missing here may stand further down. */
+  cut: boolean
   /** What is in the page source, before any script runs. */
   text: string
   links: { url: string; text: string }[]
@@ -50,8 +52,8 @@ function staysOut(rules: string) {
   })
 }
 
-export function readPage(html: string, url: URL, robotsTag = ''): Page {
-  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex: staysOut(robotsTag), text: '', links: [], forms: [] }
+export function readPage(html: string, url: URL, robotsTag = '', cut = false): Page {
+  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex: staysOut(robotsTag), cut, text: '', links: [], forms: [] }
   const open: Open[] = []
   const labels = new Map<string, string>()
   const ids = new Map<string, string>()

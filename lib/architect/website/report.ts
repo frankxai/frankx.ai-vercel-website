@@ -71,6 +71,7 @@ Call write_report once. Never answer in plain text.
 
 HOW TO CHECK
 - Answer the ten buyer questions only from the pages: ${QUESTION_IDS.map(id => `${id} (${QUESTION_LABEL[id]})`).join(', ')}. Use found: false when a page does not say it. Do not work it out from what is usual in the trade.
+- Where a page ends with a note that it goes on, you see only its first part. Never call a fact missing from that page: say it was not in the part that was read.
 - Every answer needs a quote copied character for character from one page. Quotes are compared with the page by a program, and an answer whose quote is not there is thrown away.
 - List a conflict only when two quotes cannot both be true. Two different offers with two prices are not a conflict.
 - For the task, say how far an assistant gets from these pages and where it stops. Nothing was clicked or submitted, so never say the task works.
@@ -101,7 +102,7 @@ export function pagesForModel(pages: readonly Page[], task: string) {
 Title: ${safe(item.title)}
 Description: ${safe(item.description)}
 
-${safe(item.text.slice(0, PAGE_CHARS))}
+${safe(item.text.slice(0, PAGE_CHARS))}${item.cut || item.text.length > PAGE_CHARS ? '\n[This page goes on. The rest was not read.]' : ''}
 </page>`).join('\n\n')}`
 }
 

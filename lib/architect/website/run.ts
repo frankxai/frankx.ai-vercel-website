@@ -51,7 +51,7 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
     return
   }
 
-  const home = readPage(front.body, front.url, front.robotsTag)
+  const home = readPage(front.body, front.url, front.robotsTag, front.cut)
   yield { type: 'page', url: home.url, note: null }
   const pages: Page[] = [home]
 
@@ -80,7 +80,7 @@ export async function* checkWebsite({ address, task, fetcher = fetchPublic, sign
     try {
       const got = await fetcher(url, { signal, stayOn: front.url, mayOpen })
       if (!opened(got)) return `It answered with error ${got.status}.`
-      return isHtml(got) ? readPage(got.body, got.url, got.robotsTag) : 'It is a file, so it was not read.'
+      return isHtml(got) ? readPage(got.body, got.url, got.robotsTag, got.cut) : 'It is a file, so it was not read.'
     } catch (error) {
       return whyNot(error)
     }

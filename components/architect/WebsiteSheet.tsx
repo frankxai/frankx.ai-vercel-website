@@ -65,7 +65,7 @@ export function WebsiteSheet({ checked, label, writing = false }: { checked: Che
                 {report.answers.map(({ question, answer, proof }) => (
                   <div key={question}>
                     <dt className="font-medium text-[#171915]">{QUESTION_LABEL[question]}</dt>
-                    <dd>{proof ? <>{answer}<Quote {...proof} /></> : <span className="text-[#8a2f12]">Not found on these pages</span>}</dd>
+                    <dd>{proof ? <>{answer}<Quote {...proof} /></> : <span className="text-[#8a2f12]">Not found in the text we read</span>}</dd>
                   </div>
                 ))}
               </dl>
