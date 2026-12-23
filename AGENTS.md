@@ -284,7 +284,7 @@ Brand: **FrankX** (`frankx`)
 - Keep public labels in sentence case.
 - Run the changed-copy editorial audit before release.
 
-Pinned source: https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/851a11be31a0640df64baabcf2b1fc1afb9ce849/brand-packs/frankx/COPY.md
+Pinned source: https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/384c39b4b87c4d75aa98894471edc97c42470da7/brand-packs/frankx/COPY.md
 <!-- STARLIGHT-EDITORIAL:END -->
 
 
