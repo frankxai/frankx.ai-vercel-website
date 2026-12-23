@@ -129,6 +129,6 @@ async function readSitemap(named: string[], site: URL, file: (url: URL) => Promi
   }))
   return {
     listed: read.flatMap(child => child && opened(child) ? locations(child.body) : []),
-    complete: named.length < 2 && children.length <= CHILD_SITEMAPS && read.every(child => child && opened(child) && !child.cut),
+    complete: named.length < 2 && children.length <= CHILD_SITEMAPS && read.every(child => child && opened(child) && !child.cut && /<urlset/i.test(child.body)),
   }
 }

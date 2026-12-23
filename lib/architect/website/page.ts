@@ -56,6 +56,8 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
   const labels = new Map<string, string>()
   const ids = new Map<string, string>()
   const forms: RawField[][] = []
+  const formIds = new Map<string, RawField[]>()
+  const joined: { to: string; field: RawField }[] = []
   const out: string[] = []
   let form: RawField[] | null = null
   let inTitle = false
@@ -83,11 +85,14 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
         if ((name === 'robots' || name === 'googlebot') && staysOut(a.content ?? '')) page.noindex = true
       } else if (tag === 'link' && /(^|\s)canonical(\s|$)/i.test(a.rel ?? '')) page.canonical ??= a.href ? publicUrl(a.href, base ?? url)?.href ?? a.href : null
       else if (tag === 'img' && a.alt) out.push(` ${a.alt} `)
-      else if (tag === 'form') forms.push(form = [])
+      else if (tag === 'form') {
+        forms.push(form = [])
+        if (a.id && !formIds.has(a.id)) formIds.set(a.id, form)
+      }
       else if (tag === 'input' || tag === 'select' || tag === 'textarea') {
         const kind = tag === 'input' ? (a.type ?? 'text').toLowerCase() : tag
         if (NOT_A_FIELD.has(kind)) return
-        form?.push({
+        const field: RawField = {
           kind,
           name: a.name ?? '',
           named: tidy(a['aria-label'] ?? a.title ?? ''),
@@ -95,7 +100,9 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
           id: a.id ?? '',
           wrap: open.findLast(item => item.label) ?? null,
           hidden: here.hidden,
-        })
+        }
+        if (a.form) joined.push({ to: a.form, field })
+        else form?.push(field)
       }
     },
     ontext(text) {
@@ -127,6 +134,8 @@ export function readPage(html: string, url: URL, robotsTag = ''): Page {
 
   page.title = tidy(page.title)
   page.text = out.join('').split('\n').map(tidy).filter(Boolean).join('\n')
+  // <input form="id"> belongs to that form wherever it stands, also before it.
+  for (const { to, field } of joined) formIds.get(to)?.push(field)
   // Labels can come after their field, so they are matched once the page has been read.
   page.forms = forms.filter(fields => fields.length).map(fields => fields.map(field => ({
     kind: field.kind,

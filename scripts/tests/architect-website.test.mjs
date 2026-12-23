@@ -138,6 +138,11 @@ test('layout classes do not make a field look like a trap', () => {
   assert.equal(skipped.forms[0][0].hidden, false)
 })
 
+test('a field can join a form from anywhere on the page', () => {
+  const page = readPage('<input name=early form=enquiry><form id=enquiry><label>Name<input name=n></label></form><input name=email form=enquiry><input name=lost form=gone>', url('/'))
+  assert.deepEqual(page.forms.map(fields => fields.map(field => field.name)), [['n', 'early', 'email']])
+})
+
 const htmlPage = (path, body, head = '') => readPage(
   `<head><title>${path}</title><link rel=canonical href="${path}">${head}</head><body>${body}${'<p>Plain words about repairs. </p>'.repeat(20)}</body>`, url(path))
 const state = (pages, files, id) => runChecks(pages, files).find(check => check.id === id)
@@ -318,6 +323,17 @@ test('a sitemap that robots.txt closes off is not opened', async () => {
     return got
   })
   assert.deepEqual(asked, ['/', '/robots.txt'])
+})
+
+test('a child sitemap that cannot be read leaves the sitemap unknown', async () => {
+  const detail = async child => (await run(modelWriting(raw), serving({
+    ...site,
+    '/sitemap.xml': '<sitemapindex><loc>https://shop.example/a.xml</loc><loc>https://shop.example/b.xml</loc></sitemapindex>',
+    '/a.xml': '<urlset><loc>https://shop.example/</loc></urlset>',
+    '/b.xml': child,
+  }))).find(event => event.type === 'checked').checks.find(check => check.id === 'addresses').detail
+  assert.match(await detail('<urlset></urlset>'), /leaves out \/pricing/)
+  assert.doesNotMatch(await detail('<html>Not here</html>'), /leaves out/)
 })
 
 test('a page kept out of search by its header alone is reported', async () => {
