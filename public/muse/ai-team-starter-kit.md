@@ -7,7 +7,7 @@ The Claude handoff prompt below was run in Claude Code on 22 December 2026. The 
 
 ## 1. Before you share anything (Meta Muse)
 
-- [ ] "Help improve our AI models" is on when you first use Muse. Decide: Settings, then Data controls.
+- [ ] "Help improve our AI models" is on when you first use Muse with a secure virtual machine. Decide: Settings, then Data controls. Meta says it does not use interactions with a Confidential VM for this.
 - [ ] The Interests Connector is connected for sign-ups from 22 December 2026. Decide: Settings, then Connectors.
 - [ ] Sources: https://www.meta.com/en-gb/help/superintelligence/2225571704857152/ and https://www.meta.com/en-gb/help/superintelligence/1687253048996149/
 

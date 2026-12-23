@@ -23,9 +23,9 @@ export const SOURCES = {
 export const SWITCHES = [
   {
     name: 'Help improve our AI models',
-    state: 'On when you first use Muse',
+    state: 'On at first use with a secure virtual machine',
     where: 'Settings, then Data controls',
-    what: 'While it is on, Meta may use your interactions with Muse to train its models.',
+    what: 'While it is on, Meta may use your interactions with Muse to train its models. Meta says it does not use interactions with a Confidential VM for this.',
     source: SOURCES.data,
   },
   {
