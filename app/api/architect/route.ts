@@ -2,7 +2,7 @@ import { gateway } from 'ai'
 
 import programs from '@/data/affiliate/programs.json'
 import { getOutboundLink } from '@/data/outbound-links'
-import { admitTurn, isSameOrigin } from '@/lib/architect/guard'
+import { admitRetry, admitTurn, isSameOrigin } from '@/lib/architect/guard'
 import { openOfferIds, resolveOffer } from '@/lib/architect/offers'
 import { MAX_BODY_BYTES, requestSchema } from '@/lib/architect/schema'
 import { runTurn } from '@/lib/architect/turn'
@@ -41,9 +41,10 @@ export async function POST(request: Request) {
   const parsed = requestSchema.safeParse(input)
   if (!parsed.success) return refuse(400, 'invalid')
 
+  const deployed = Boolean(process.env.VERCEL)
   const admitted = await admitTurn({
     counter,
-    deployed: Boolean(process.env.VERCEL),
+    deployed,
     visitor: getClientIdentifier(request),
   })
   if (admitted !== 'ok') return refuse(admitted === 'closed' ? 503 : 429, admitted)
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
     entries: parsed.data.entries,
     offerIds: openOfferIds(records, outbound),
     resolve: id => resolveOffer(id, records, outbound),
+    admitRetry: () => admitRetry({ counter, deployed }),
     providerOptions: {
       gateway: { disallowPromptTraining: true },
       anthropic: { effort: 'low' },
