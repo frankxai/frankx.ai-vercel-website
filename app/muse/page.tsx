@@ -93,7 +93,7 @@ export default function MusePage() {
             Four seats, one job each
           </h2>
           <p className="mt-5 max-w-[58ch] leading-7 text-white/70">
-            A starting arrangement, not a ranking. These assistants do not control each other. You carry a short written record between them.
+            A starting arrangement. Change it when your own results disagree. These assistants do not control each other. You carry a short written record between them.
           </p>
           <div className="mt-10 space-y-3">
             {ROLES.map((role, i) => (
