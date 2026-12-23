@@ -113,14 +113,21 @@ async function readSitemap(named: string[], site: URL, file: (url: URL) => Promi
       return null
     }
   }
-  const start = at(named[0] ?? '/sitemap.xml')
-  const first = start && await file(start)
-  if (!first || unclear(first)) return null
-  if (!opened(first)) return { listed: [], complete: true }
+  // A dead address in robots.txt says nothing about the next one, or about the usual one.
+  const places = [...named, '/sitemap.xml']
+  let first: Fetched | null = null
+  let tried = 0
+  while (tried < Math.min(places.length, CHILD_SITEMAPS) && !(first && opened(first))) {
+    const place = at(places[tried++])
+    first = place && await file(place)
+    if (!first || unclear(first)) return null
+  }
+  if (!first || !opened(first)) return { listed: [], complete: tried === places.length }
+  const last = tried >= named.length
   // Packed files and pages in disguise open without holding a single address.
   if (!/<loc>/i.test(first.body)) return null
   if (!/<sitemapindex/i.test(first.body)) {
-    return { listed: locations(first.body), complete: !first.cut && named.length < 2 }
+    return { listed: locations(first.body), complete: !first.cut && last }
   }
   const children = locations(first.body)
   const read = await Promise.all(children.slice(0, CHILD_SITEMAPS).map(child => {
@@ -129,6 +136,6 @@ async function readSitemap(named: string[], site: URL, file: (url: URL) => Promi
   }))
   return {
     listed: read.flatMap(child => child && opened(child) ? locations(child.body) : []),
-    complete: named.length < 2 && children.length <= CHILD_SITEMAPS && read.every(child => child && opened(child) && !child.cut && /<urlset/i.test(child.body)),
+    complete: last && !first.cut && children.length <= CHILD_SITEMAPS && read.every(child => child && opened(child) && !child.cut && /<urlset/i.test(child.body)),
   }
 }

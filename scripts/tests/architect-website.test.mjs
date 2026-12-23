@@ -336,6 +336,16 @@ test('a child sitemap that cannot be read leaves the sitemap unknown', async () 
   assert.doesNotMatch(await detail('<html>Not here</html>'), /leaves out/)
 })
 
+test('a dead sitemap in robots.txt does not hide the next one', async () => {
+  const check = async (robots, more) => (await run(modelWriting(raw), serving({ ...site, '/sitemap.xml': undefined, '/robots.txt': robots, ...more })))
+    .find(event => event.type === 'checked').checks.find(check => check.id === 'addresses').detail
+  const listing = '<urlset><loc>https://shop.example/</loc></urlset>'
+  const old = 'Sitemap: https://shop.example/old.xml'
+  assert.match(await check(`${old}\nSitemap: https://shop.example/current.xml`, { '/current.xml': listing }), /leaves out \/pricing/)
+  assert.match(await check(old, { '/sitemap.xml': listing }), /leaves out \/pricing/)
+  assert.match(await check(old, {}), /no sitemap/)
+})
+
 test('a page kept out of search by its header alone is reported', async () => {
   const events = await run(modelWriting(raw), async where => ({ ...await serving(site)(where), robotsTag: 'noindex' }))
   assert.match(events.find(event => event.type === 'checked').checks.find(check => check.id === 'addresses').detail, /not to list/)
