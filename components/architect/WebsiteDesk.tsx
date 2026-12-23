@@ -162,7 +162,7 @@ export function WebsiteDesk() {
 
         <p className="mt-8 max-w-xl text-sm leading-6 text-white/70">
           It opens public pages only, follows your robots.txt after the front page, and never submits a form.
-          The page text goes to an AI model that writes the answer, and this site does not save it.
+          The page text goes to an AI model that writes the answer, and this site does not save it. The report stays in this browser tab.
         </p>
       </div>
 

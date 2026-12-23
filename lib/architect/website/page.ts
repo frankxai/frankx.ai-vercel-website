@@ -49,10 +49,11 @@ function staysOut(rules: string) {
   let agent = ''
   return rules.toLowerCase().split(',').some(part => {
     const [, name, rest] = /^\s*([\w-]+)\s*:(.*)$/.exec(part) ?? []
+    const limit = /^\s*(?:max-|unavailable_after)/
+    if (name && !limit.test(name)) agent = name
+    const rule = name && !limit.test(name) ? rest : part
     // "max-image-preview: none" is about pictures, and the page stays listed.
-    if (name && /^(?:max-|unavailable_after)/.test(name)) return false
-    if (name) agent = name
-    return ['', 'googlebot'].includes(agent) && (rest ?? part).split(/\s+/).some(word => word === 'noindex' || word === 'none')
+    return ['', 'googlebot'].includes(agent) && !limit.test(rule) && rule.split(/\s+/).some(word => word === 'noindex' || word === 'none')
   })
 }
 

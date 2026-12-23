@@ -164,7 +164,8 @@ test('the checks say what is wrong, and say so when they cannot tell', () => {
   assert.match(state([htmlPage('/', '', '<meta name=robots content=noindex>')], open, 'addresses').detail, /not to list it/)
   const byHeader = tag => readPage('<link rel=canonical href="/"><p>Hi</p>', url('/'), tag).noindex
   assert.deepEqual(['noindex', 'nofollow, noindex', 'googlebot: noindex', 'none'].map(byHeader), [true, true, true, true])
-  assert.deepEqual(['', 'nofollow', 'otherbot: noindex', 'max-image-preview: none'].map(byHeader), [false, false, false, false])
+  assert.deepEqual(['', 'nofollow', 'otherbot: noindex', 'max-image-preview: none', 'googlebot: max-image-preview: none'].map(byHeader), [false, false, false, false, false])
+  assert.equal(byHeader('googlebot: max-image-preview: none, noindex'), true)
   assert.equal(htmlPage('/', '', '<meta name=robots content="index, max-image-preview:none">').noindex, false)
   assert.equal(htmlPage('/', '', '<meta name=Googlebot content=noindex>').noindex, true)
   assert.equal(htmlPage('/', '', '<meta name=otherbot content=noindex>').noindex, false)
@@ -433,7 +434,7 @@ test('the choices in a list never name it', () => {
 test('forms that differ only in the kind of field are both checked', () => {
   const form = kind => `<form><input aria-label=Mail name=m><div hidden><input type=${kind} name=trap></div></form>`
   const page = readPage(form('checkbox') + form('text'), url('/'))
-  assert.match(runChecks([page], { robots: null, sitemap: null }).find(check => check.id === 'forms').detail, /people cannot see/)
+  assert.match(runChecks([page], { robots: null, sitemap: null }).find(check => check.id === 'forms').detail, /hidden from people/)
 })
 
 test('a request is read only up to its limit, counted in bytes', async () => {

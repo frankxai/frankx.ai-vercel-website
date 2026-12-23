@@ -113,7 +113,7 @@ function forms(pages: Page[]): Check {
     seen.add(id)
     if (nameless.length) problems.push(`A form on ${shownPath(page.url)} has ${nameless.length === 1 ? 'a field' : `${nameless.length} fields`} without a label${nameless.some(field => field.name) ? ` (${list(nameless.map(field => field.name).filter(Boolean).slice(0, 4))})` : ''}.`)
     for (const trap of fields.filter(field => field.hidden && TYPED.has(field.kind) && (field.label || field.name))) {
-      problems.push(`A form on ${shownPath(page.url)} has a field people cannot see, named “${(trap.label || trap.name).slice(0, 60)}”. If it is a spam trap, an assistant that fills it in may lose the enquiry.`)
+      problems.push(`A form on ${shownPath(page.url)} has a field hidden from people or from screen readers, named “${(trap.label || trap.name).slice(0, 60)}”. If it is a spam trap, an assistant that fills it in may lose the enquiry.`)
     }
   }
   if (problems.length) return { id: 'forms', state: 'fix', title: 'A form can trip an assistant', detail: problems.slice(0, 4).join(' ') }
