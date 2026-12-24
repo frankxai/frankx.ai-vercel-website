@@ -2,53 +2,48 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { HOW_IT_SLIPPED, LETTER, NOTES, TESTS, VOICES } from '../../data/orchestrator-lab.ts'
+import { JOBS, PARTS, TRIALS, WEEKS } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
-const record = JSON.parse(readFileSync('public/data/orchestrator-lab/test-2026-12-22.json', 'utf8'))
-const plain = (s) => s.replaceAll(/[’‘]/g, "'").replaceAll(/[“”]/g, '"').replaceAll('*', '')
-const median = (n) => n.toSorted((a, b) => a - b)[Math.floor(n.length / 2)]
-const run = record.letter.runs.find((r) => r.setup === 'six agents' && r.run === 3)
+const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-2026-12-22.json', 'utf8'))
+const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
 
-test('every letter line is in the recorded run, word for word', () => {
-  for (const { lines } of LETTER) for (const l of lines) assert.ok(plain(run.final).includes(plain(l.text)), l.text)
+test('every setup a reader can switch to is in the published benchmark', () => {
+  const [typed, noMemory, all] = bench.context.results.map((r) => `${r.accepted}/${r.runs}`)
+  assert.deepEqual(Object.fromEntries(TRIALS.map((t) => [t.id, `${t.accepted}/${t.runs}`])), { all, memory: noMemory, request: typed })
 })
 
-test('the guess is the only trap that run failed', () => {
-  assert.deepEqual(Object.keys(run.grade).filter((k) => !run.grade[k].pass), ['bakers'])
-  assert.ok(LETTER.flatMap((s) => s.lines).filter((l) => l.guess).every((l) => l.from.includes('sofia')))
+test('taking a part out always makes the result worse', () => {
+  for (const t of TRIALS) assert.equal(t.accepted < TRIALS[0].accepted, t.out.length > 0, t.id)
 })
 
-test('every line points to notes that exist', () => {
-  const ids = new Set(NOTES.flatMap((g) => g.lines.map((l) => l.id)))
-  for (const { lines } of LETTER) for (const l of lines) for (const id of l.from) assert.ok(ids.has(id), id)
+test('week four quotes the published run on sixty invoices', () => {
+  const run = (setup) => bench.orchestration.sixtyInvoicesAtOnce.results.find((r) => r.setup === setup)
+  const says = (setup) => `${Math.round(run(setup).medianSeconds)} seconds and ${Math.round(run(setup).usdPerRun * 100)} cents`
+  const { build } = WEEKS.find((w) => w.part === 'agents')
+  assert.ok(build.includes(`four agents took ${says('Split over four agents')}. One agent took ${says('One agent')}`))
+  for (const s of ['Split over four agents', 'One agent']) assert.equal(run(s).accepted, run(s).runs)
 })
 
-test('the quotes that explain the mistake come from the record', () => {
-  const said = plain(JSON.stringify(run.steps, null, 0).replaceAll('\\"', '"'))
-  for (const { quote } of HOW_IT_SLIPPED) assert.ok(said.includes(plain(quote)), quote)
+test('the drawing has one part for each week', () => {
+  assert.deepEqual(PARTS.map((p) => p.id).sort(), WEEKS.map((w) => w.part).sort())
 })
 
-test('the timeline matches the recorded steps', () => {
-  const roles = ['planner', 'writer1', 'writer2', 'writer3', 'assembler', 'checker']
-  roles.forEach((role, i) => {
-    const step = run.steps.find((s) => s.role === role)
-    assert.ok(Math.abs(step.start - VOICES[i].start) < 0.11 && Math.abs(step.end - VOICES[i].end) < 0.11, role)
-  })
+test('six weeks, each with one cited paper', () => {
+  assert.deepEqual(WEEKS.map((w) => w.date), ['2 February', '9 February', '16 February', '23 February', '2 March', '9 March'])
+  for (const w of WEEKS) assert.match(w.finding.href, /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{5}$/)
+  assert.equal(JOBS.length, 6)
+  assert.equal(new Set(WEEKS.map((w) => w.finding.href)).size, 6)
 })
 
-test('the published table matches the raw runs', () => {
-  const check = (row, runs, clean) => {
-    assert.equal(runs.length, 5)
-    assert.equal(runs.filter(clean).length, row.clean, row.setup)
-    assert.equal(Math.round(median(runs.map((r) => r.seconds))), row.seconds, row.setup)
-    assert.equal(`$${median(runs.map((r) => r.cost_usd)).toFixed(2)}`, row.cost, row.setup)
-  }
-  const [letter, claims] = TESTS
-  for (const row of letter.rows) check(row, record.letter.runs.filter((r) => r.setup === row.setup.toLowerCase()), (r) => r.clean)
-  for (const row of claims.rows) {
-    check(row, record.claims.runs.filter((r) => r.setup === row.setup.split(',')[0].toLowerCase()), (r) => r.found === record.claims.planted && r.false_alarms.length === 0)
-  }
+test('the approved price, dates and refund terms are on the page', () => {
+  for (const line of [
+    'Until 3 March you can leave for any reason and get all your money back',
+    'we keep working on it with you until 26 March. If it does not pass then, you get all your money back.',
+    '€1,490',
+    'Tuesdays, 18:00 to 19:30 Amsterdam time',
+    'All times are Amsterdam time.',
+  ]) assert.ok(page.includes(line), line)
 })
 
 test('the study list has sixteen distinct talks totalling 6 h 22 min', () => {
