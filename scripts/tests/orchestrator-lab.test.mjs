@@ -9,20 +9,20 @@ const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-20
 const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
 
 test('every setup a reader can switch to is in the published benchmark', () => {
-  const context = bench.context.results.map((r) => `${r.accepted}/${r.runs}`)
-  const [typed, noMemory, all, noFiles] = context
-  const shown = Object.fromEntries(TRIALS.map((t) => [t.id, `${t.accepted}/${t.runs}`]))
-  const sixty = Object.fromEntries(bench.orchestration.sixtyInvoicesAtOnce.results.map((r) => [r.setup, r]))
-  assert.deepEqual(shown, {
-    all, memory: noMemory, files: noFiles, request: typed,
-    four: `${sixty['Split over four agents'].accepted}/${sixty['Split over four agents'].runs}`,
-    checked: `${sixty['One agent and a checker'].accepted}/${sixty['One agent and a checker'].runs}`,
-  })
-  const say = (id) => TRIALS.find((t) => t.id === id).text
-  const cents = (setup) => Math.round(sixty[setup].usdPerRun * 100)
-  const seconds = (setup) => Math.round(sixty[setup].medianSeconds)
-  assert.ok(say('four').includes(`${seconds('Split over four agents')} seconds and ${cents('Split over four agents')} cents. One agent needed ${seconds('One agent')} seconds and ${cents('One agent')} cents`))
-  assert.ok(say('checked').includes(`cost ${cents('One agent and a checker')} cents where one agent cost ${cents('One agent')}`))
+  const [typed, noMemory, all] = bench.context.results.map((r) => `${r.accepted}/${r.runs}`)
+  assert.deepEqual(Object.fromEntries(TRIALS.map((t) => [t.id, `${t.accepted}/${t.runs}`])), { all, memory: noMemory, request: typed })
+})
+
+test('taking a part out always makes the result worse', () => {
+  for (const t of TRIALS) assert.equal(t.accepted < TRIALS[0].accepted, t.out.length > 0, t.id)
+})
+
+test('week four quotes the published run on sixty invoices', () => {
+  const run = (setup) => bench.orchestration.sixtyInvoicesAtOnce.results.find((r) => r.setup === setup)
+  const says = (setup) => `${Math.round(run(setup).medianSeconds)} seconds and ${Math.round(run(setup).usdPerRun * 100)} cents`
+  const { build } = WEEKS.find((w) => w.part === 'agents')
+  assert.ok(build.includes(`four agents took ${says('Split over four agents')}. One agent took ${says('One agent')}`))
+  for (const s of ['Split over four agents', 'One agent']) assert.equal(run(s).accepted, run(s).runs)
 })
 
 test('the drawing has one part for each week', () => {

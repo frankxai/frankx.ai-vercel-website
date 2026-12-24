@@ -17,7 +17,8 @@ Frank asked to study the AI labs and frontier companies first: their language, t
 ## Decisions
 
 - **Drawing.** Six plates, one for each week. Every number beside them belongs to the reference system: nine decisions and one stop in `mission.json`, five entries in `memory.jsonl`, three context files, five allowed actions and one that needs approval, six cases with three runs.
-- **Switches.** Six setups, all measured on 22 December 2026 and published in `benchmark-2026-12-22.json`. No combination is calculated. A test compares the page with the file.
+- **Switches.** Three setups: everything in place, without memory, only the request. Taking a part out always makes the result worse, and a test checks that. The result is said in words first, with the count beside each setup. All were measured on 22 December 2026. The run without the three files and the runs with a second agent stay in the download, and the four-agent run is quoted in week four.
+- **Music button.** On phones it is hidden on this page until a track is loaded, because it covered the labels of the drawing.
 - **Gold.** Only for you, the founder: the top plate, the one action that needs approval, and the gold fork.
 - **Sound.** The forks stay, silent until touched.
 - **Motion.** The plates settle once, a signal runs down the stack, a removed plate slides out. With reduced motion everything stands still.
@@ -30,6 +31,12 @@ Primary: Linear and Vercel, both already named in `taste.md`, for type, tone and
 ## Assets
 
 The photograph of Frank is real and unchanged, cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`. The forks are renders made with `scripts/design/orchestrator-lab-forks.py`. The drawing is SVG in `components/orchestrator-lab/Blueprint.tsx`.
+
+## Blind comparison, 24 December 2026
+
+Two fresh reviewers played founders with 18 and 25 people. They compared this page with the closest competing founder course, on phone and desktop, in opposite order and with brand headers hidden. Both chose this page: 72 and 65 out of 100 sure on the phone, 66 and 70 on the desktop. Reasons: price, dates and refund are visible before the call. The competitor won on named customers and visible instructors. Both hesitated here at "no reviews to show you yet" and at a benchmark we wrote ourselves.
+
+Limits: both reviewers are models from the provider that built the page. One said it could guess the owner, because project instructions name Frank. This does not replace a reviewer from another provider or a founder.
 
 ## Still missing
 

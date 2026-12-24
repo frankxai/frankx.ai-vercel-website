@@ -40,10 +40,9 @@ export function System({ intro, title, note }: { intro: ReactNode; title: ReactN
 
       <div id="blueprint" className="scroll-mt-16 pb-20 pt-12 max-lg:scroll-mt-[calc(46svh+4rem)] lg:flex lg:min-h-[min(100svh,60rem)] lg:flex-col lg:justify-center lg:py-24">
         {title}
-        <div aria-live="polite" className="mt-9 lg:min-h-[9.5rem]">
-          <p className="text-[3.25rem] font-medium leading-none tracking-[-0.05em] tabular-nums lg:text-[4.5rem]">
-            {trial.accepted} of {trial.runs} <span className="text-white/60">right</span>
-          </p>
+        <p className="mt-6 max-w-[33rem] text-pretty text-lg leading-relaxed text-white/85">The system chased unpaid invoices on six different Mondays, three times each.</p>
+        <div aria-live="polite" className="mt-9 min-h-[11rem] lg:min-h-[9rem]">
+          <p className="text-balance text-[2.1rem] font-medium leading-[1.05] tracking-[-0.04em] lg:text-[3rem]">{trial.says}</p>
           <p className="mt-4 max-w-[33rem] text-pretty text-lg leading-relaxed text-white/85">{trial.text}</p>
         </div>
         <fieldset className="mt-7 max-w-[35rem] border-b border-white/20">

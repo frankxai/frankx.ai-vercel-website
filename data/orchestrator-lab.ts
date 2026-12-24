@@ -68,7 +68,7 @@ export const WEEKS: Week[] = [
     part: 'agents',
     name: 'Agents',
     date: '23 February',
-    build: 'One agent or several. You run both on the same work and keep the smaller one that holds up.',
+    build: 'One agent or several. You run both on the same work and keep the smaller one that holds up. On sixty invoices, four agents took 10 seconds and 10 cents. One agent took 26 seconds and 8 cents, and both got everything right.',
     yours: 'A comparison of quality, time and cost',
     finding: { figure: '+81% to −70%', text: 'What several agents did to results compared with one, across 260 setups. It depends on the job.', cite: 'Kim et al., Towards a Science of Scaling Agent Systems, 2026', href: 'https://arxiv.org/abs/2512.08296' },
   },
@@ -103,20 +103,18 @@ export const JOBS = [
 export interface Trial {
   id: string
   name: string
-  /** Parts that were missing in this run. `files` are the three files on the memory plate. */
-  out: (PartId | 'files')[]
-  agents: 'one' | 'four' | 'checked'
+  /** Parts that were missing in this run. */
+  out: PartId[]
   accepted: number
   runs: number
+  /** The result in words, then what happened. */
+  says: string
   text: string
 }
 
 /** Every setup a reader can switch to was measured. None is calculated. */
 export const TRIALS: Trial[] = [
-  { id: 'all', name: 'Everything in place', out: [], agents: 'one', accepted: 18, runs: 18, text: 'Six Mondays of unpaid invoices, three runs each. A program checked every answer.' },
-  { id: 'memory', name: 'Without memory', out: ['memory'], agents: 'one', accepted: 9, runs: 18, text: 'A client had promised by phone to pay on 12 February. The agent didn’t know, and decided to send a reminder.' },
-  { id: 'files', name: 'Without the files', out: ['files'], agents: 'one', accepted: 18, runs: 18, text: 'The result stayed the same, so this system doesn’t need them.' },
-  { id: 'request', name: 'Only the request you’d type', out: ['mission', 'memory'], agents: 'one', accepted: 0, runs: 18, text: 'It set a deadline in 43 emails. The owner never wants one, and had never said so.' },
-  { id: 'four', name: 'Four agents side by side', out: [], agents: 'four', accepted: 3, runs: 3, text: 'Sixty invoices at once took 10 seconds and 10 cents. One agent needed 26 seconds and 8 cents.' },
-  { id: 'checked', name: 'A second agent that checks', out: [], agents: 'checked', accepted: 3, runs: 3, text: 'The same sixty invoices cost 17 cents where one agent cost 8. It had nothing to correct.' },
+  { id: 'all', name: 'Everything in place', out: [], accepted: 18, runs: 18, says: 'Every answer right.', text: 'It knew the owner’s rules and what the company had agreed with each client.' },
+  { id: 'memory', name: 'Without memory', out: ['memory'], accepted: 9, runs: 18, says: 'Only half the answers right.', text: 'A client had promised on the phone to pay on 12 February. The system didn’t know, and decided to send a reminder.' },
+  { id: 'request', name: 'Only the request you’d type', out: ['mission', 'memory'], accepted: 0, runs: 18, says: 'Not one answer right.', text: 'It set a deadline in 43 emails. The owner never wants one, and had never said so.' },
 ]

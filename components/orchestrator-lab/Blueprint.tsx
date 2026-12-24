@@ -41,7 +41,7 @@ function Drawing({ part, trial }: { part: PartId; trial?: Trial }): ReactNode {
         <path d="M20 200H190" opacity={0.4} />
         {[28, 66, 104, 142, 180].map((u, i) => <circle key={u} cx={u} cy={200} r={8} fill={i === 3 ? 'var(--plate)' : 'currentColor'} strokeDasharray={i === 3 ? '3 3' : undefined} />)}
         <path d="M142 189C146 168 176 168 180 189" />
-        <g className="transition-opacity duration-500 motion-reduce:transition-none" opacity={trial?.out.includes('files') ? 0.16 : 1}>
+        <g>
           {[18, 66, 114].map((v) => (
             <g key={v}>
               <path d={`M176 ${v}H214L226 ${v + 12}V${v + 38}H176Z`} fill="var(--plate)" />
@@ -69,20 +69,20 @@ function Drawing({ part, trial }: { part: PartId; trial?: Trial }): ReactNode {
       </g>
     )
   if (part === 'agents') {
-    const mode = trial?.agents ?? 'four'
-    const on = (i: number) => (mode === 'four' ? true : i === 0)
+    // The measured system runs one agent. The week that compares them shows all four.
+    const one = Boolean(trial)
+    const on = (i: number) => !one || i === 0
     return (
       <g stroke="currentColor" {...HAIR}>
         {[16, 62, 108, 154].map((u, i) => (
           <rect key={u} x={u} y={180} width={32} height={32} rx={6} className="transition-[fill,opacity] duration-500 motion-reduce:transition-none" fill={on(i) ? 'currentColor' : 'transparent'} opacity={on(i) ? 1 : 0.4} />
         ))}
-        <path d="M32 226H198V130" opacity={mode === 'one' ? 0.3 : 0.8} />
-        <rect x={178} y={76} width={42} height={42} rx={21} className="transition-[fill,opacity] duration-500 motion-reduce:transition-none" fill={mode === 'one' ? 'transparent' : 'currentColor'} opacity={mode === 'one' ? 0.4 : 1} />
+        <path d="M32 226H198V130" opacity={one ? 0.3 : 0.8} />
+        <rect x={178} y={76} width={42} height={42} rx={21} className="transition-[fill,opacity] duration-500 motion-reduce:transition-none" fill={one ? 'transparent' : 'currentColor'} opacity={one ? 0.4 : 1} />
       </g>
     )
   }
   const lit = trial ? trial.accepted : 18
-  const runs = trial ? trial.runs : 18
   return (
     <g stroke="currentColor" {...HAIR}>
       {Array.from({ length: 18 }, (_, i) => {
@@ -98,7 +98,6 @@ function Drawing({ part, trial }: { part: PartId; trial?: Trial }): ReactNode {
             className="transition-[fill,opacity] duration-300 motion-reduce:transition-none"
             style={{ transitionDelay: `${i * 28}ms` }}
             fill={i < lit ? 'currentColor' : 'transparent'}
-            opacity={i < runs ? 1 : 0.2}
           />
         )
       })}

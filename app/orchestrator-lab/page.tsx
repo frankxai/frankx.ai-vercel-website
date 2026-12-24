@@ -93,8 +93,9 @@ export default function OrchestratorLabPage(): ReactElement {
     <main data-lab className={`${geist.className} bg-[#f5f6f7] text-void`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hides the site’s cursor glow. `clip` stops sideways overflow like `hidden` does, and lets the drawing stay in place while the text scrolls. */}
-      <style>{'body:has([data-lab]) [data-cursor-spotlight]{display:none}html:has([data-lab]),body:has([data-lab]),body:has([data-lab]) #main{overflow-x:clip}'}</style>
+      {/* Hides the site’s cursor glow. `clip` stops sideways overflow like `hidden` does, and lets the drawing stay in place while the text scrolls.
+          On phones the idle music button would sit on the drawing, so it shows only when a track is loaded. */}
+      <style>{'body:has([data-lab]) [data-cursor-spotlight]{display:none}html:has([data-lab]),body:has([data-lab]),body:has([data-lab]) #main{overflow-x:clip}@media(max-width:1023px){body:has([data-lab]) aside[aria-label="Music player"]:has(>button[aria-label="Music by FrankX"]){display:none}}'}</style>
 
       <section className="bg-void text-white">
         <System
@@ -171,7 +172,7 @@ export default function OrchestratorLabPage(): ReactElement {
                 >
                   <span className="text-2xl font-medium leading-tight tracking-[-0.03em] lg:text-[1.75rem]">{job.name}</span>
                   <span className="text-lg text-void/80">{job.does}</span>
-                  <span className="text-lg">You decide {job.keep}</span>
+                  <span className="text-lg">Yours: {job.keep}</span>
                   <span aria-hidden className="hidden text-2xl transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none lg:block">→</span>
                 </a>
               </li>
