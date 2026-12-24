@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
 
 const FIELD =
-  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#f0c274] focus-visible:ring-1 focus-visible:ring-[#f0c274]'
+  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#ff7a55] focus-visible:ring-1 focus-visible:ring-[#ff7a55]'
 
 /** Hidden from people and meant for bots. Not called "website", because browsers fill that in for real visitors. */
 const TRAP = 'leave_blank'
@@ -16,6 +16,19 @@ export function CallForm(): ReactElement {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [ackSent, setAckSent] = useState(false)
   const [error, setError] = useState('')
+  const job = useRef<HTMLTextAreaElement>(null)
+
+  // The job list further up starts the text for the reader.
+  useEffect(() => {
+    const pick = (e: MouseEvent) => {
+      const name = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-job]')?.dataset.job : undefined
+      const field = job.current
+      if (!name || !field) return
+      if (!field.value || /^I’d hand over: [^\n]*$/.test(field.value)) field.value = `I’d hand over: ${name.toLowerCase()}. `
+    }
+    document.addEventListener('click', pick)
+    return () => document.removeEventListener('click', pick)
+  }, [])
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -84,8 +97,8 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        Which process do you want to build for?
-        <textarea name="job" required rows={4} maxLength={3000} placeholder="For example: every month we prepare 40 client reports from three systems. What is the process, how often does it run, and what should improve?" className={FIELD} />
+        Which job would you hand over first?
+        <textarea ref={job} name="job" required rows={4} maxLength={3000} placeholder="For example: we send about 40 quotes a month and I check every one myself." className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
         <label>
@@ -94,14 +107,14 @@ export function CallForm(): ReactElement {
         </label>
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] text-white/75">
-        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-[#e9b65a]" />
+        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-[#ff4a1c]" />
         Frank may write to me about this request.
       </label>
       {error && <p role="alert" className="text-[15px] text-[#ffb4a2]">{error}</p>}
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex min-h-[52px] items-center rounded-full bg-[#e9b65a] px-8 text-base font-semibold text-[#171107] outline-none transition-[background-color,transform] duration-150 hover:bg-[#f4c87a] focus-visible:ring-2 focus-visible:ring-[#f0c274] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
+        className="inline-flex min-h-[52px] items-center rounded-[10px] bg-[#ff4a1c] px-8 text-base font-semibold text-[#0b0d10] outline-none transition-[background-color,transform] duration-150 hover:bg-[#ff6b44] focus-visible:ring-2 focus-visible:ring-[#ff7a55] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Ask for a 20-minute call'}
       </button>

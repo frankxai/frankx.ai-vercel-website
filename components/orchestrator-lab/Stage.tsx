@@ -17,16 +17,17 @@ const REST = VOICES.map((_, i) => (i === YOU ? 0.55 : 0))
 const FADE = '[mask-image:linear-gradient(to_bottom,black_84%,transparent_99%)]'
 const WIDE_QUERY = '(min-width: 1024px)'
 
-const { props: wideBase } = getImageProps({ src: '/images/orchestrator-lab/wide-base.webp', alt: '', width: 2400, height: 1350, sizes: '(min-width: 1760px) 1760px, 100vw', quality: 75, loading: 'eager' })
-const { props: tallBase } = getImageProps({ src: '/images/orchestrator-lab/tall-base.webp', alt: '', width: 1080, height: 1188, sizes: '(min-width: 560px) 560px, 100vw', quality: 75, loading: 'eager' })
+const { props: wideBase } = getImageProps({ src: '/images/orchestrator-lab/wide-base.webp', alt: '', width: 2400, height: 1350, sizes: '(min-width: 1760px) 1760px, 100vw', quality: 75, loading: 'lazy' })
+const { props: tallBase } = getImageProps({ src: '/images/orchestrator-lab/tall-base.webp', alt: '', width: 1080, height: 1188, sizes: '(min-width: 560px) 560px, 100vw', quality: 75, loading: 'lazy' })
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * The opening scene. Each fork was lit alone in a separate studio render; stacking those
+ * The forks a reader can sound. Each fork was lit alone in a separate studio render; stacking those
  * renders with `screen` and changing only their opacity relights the scene without WebGL.
  */
 export function Stage({ children }: { children: ReactNode }): ReactElement {
+  const root = useRef<HTMLElement>(null)
   const lights = useRef<(HTMLElement | null)[]>([])
   const level = useRef<number[]>(VOICES.map(() => 0))
   const target = useRef<number[]>([...REST])
@@ -62,13 +63,16 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
     }
   }, [wake])
 
-  // The light renders wait until the page itself has loaded.
+  // The light renders wait until the forks are close.
   useEffect(() => {
-    const start = () => setLoadLights(true)
-    if (document.readyState === 'complete') start()
-    else window.addEventListener('load', start, { once: true })
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      setLoadLights(true)
+      near.disconnect()
+    }, { rootMargin: '300px 0px' })
+    if (root.current) near.observe(root.current)
     return () => {
-      window.removeEventListener('load', start)
+      near.disconnect()
       cancelAnimationFrame(frame.current)
       frame.current = 0
       damp()
@@ -125,9 +129,9 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
   }
 
   return (
-    <section className="relative overflow-hidden">
+    <section ref={root} className="relative overflow-hidden bg-void">
       <div className="relative mx-auto max-w-[1760px]">
-        <div className="relative z-10 px-6 pt-28 sm:px-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:px-14 lg:pt-[clamp(6rem,8.6vw,10rem)] xl:px-20 [&_a]:pointer-events-auto">
+        <div className="relative z-10 px-6 pt-20 sm:px-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:px-14 lg:pt-[clamp(5rem,7vw,8rem)] xl:px-20 [&_a]:pointer-events-auto">
           {children}
         </div>
 
@@ -138,7 +142,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
         >
           <picture className={`absolute inset-0 mix-blend-screen ${FADE}`}>
             <source media={WIDE_QUERY} srcSet={wideBase.srcSet} sizes={wideBase.sizes} />
-            <img {...tallBase} alt="Six steel tuning forks on a black base, rising towards a taller gold fork that stands alone." width={1080} height={1188} fetchPriority="high" className="h-full w-full" />
+            <img {...tallBase} alt="Six steel tuning forks on a black base, rising towards a taller gold fork that stands alone." width={1080} height={1188} className="h-full w-full" />
           </picture>
           {loadLights &&
             VOICES.map((v, i) => (
@@ -160,7 +164,7 @@ export function Stage({ children }: { children: ReactNode }): ReactElement {
               style={{ '--tx': `${TALL[i][0]}%`, '--th': `${TALL[i][1] - 24}%`, '--wx': `${WIDE[i][0]}%`, '--wh': `${WIDE[i][1] - 9}%` } as CSSProperties}
               className="absolute bottom-[24%] left-[var(--tx)] touch-manipulation flex h-[var(--th)] w-[10.4%] -translate-x-1/2 cursor-pointer items-end justify-center rounded-lg pb-[3%] outline-none focus-visible:ring-2 focus-visible:ring-[#f0c274] lg:bottom-[9%] lg:left-[var(--wx)] lg:h-[var(--wh)] lg:w-[6.4%] lg:pb-[1.7%]"
             >
-              <span className={`text-[11px] font-medium sm:text-[13px] ${i === YOU ? 'text-[#f0c274]' : 'text-white/60'}`}>{v.name}</span>
+              <span className={`text-[13px] font-medium sm:text-[15px] ${i === YOU ? 'text-[#f0c274]' : 'text-white/80'}`}>{v.name}</span>
             </button>
           ))}
         </div>

@@ -2,12 +2,11 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { CONTEXT, SETUPS, WEEKS } from '../../data/orchestrator-lab.ts'
+import { CONTEXT, JOBS, QUOTES, SETUPS, WEEKS, decide } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
 const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-2026-12-22.json', 'utf8'))
 const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
-const week = (name) => WEEKS.find((w) => w.name === name)
 
 test('both charts show the published benchmark', () => {
   assert.deepEqual(CONTEXT.map((c) => [c.accepted, c.runs]), bench.context.results.map((r) => [r.accepted, r.runs]))
@@ -17,19 +16,27 @@ test('both charts show the published benchmark', () => {
   )
 })
 
-test('week four repeats the same measurements', () => {
-  const rows = week('Orchestrate').rows.map(([, v]) => v)
-  bench.orchestration.sixtyInvoicesAtOnce.results.forEach((r, i) => {
-    assert.equal(rows[i], `${r.accepted} of ${r.runs} accepted, ${Math.round(r.medianSeconds)} s, $${r.usdPerRun.toFixed(3)}`)
-  })
+test('the first screen runs a real rule', () => {
+  const at = (limit) => QUOTES.map((q) => decide(q, limit))
+  assert.equal(at(0).filter((v) => v === 'needs-you').length, 3)
+  assert.deepEqual(at(10), ['needs-you', 'ready', 'ready', 'needs-you', 'ask-customer'])
+  assert.equal(at(20).filter((v) => v === 'needs-you').length, 0)
+  for (const limit of [0, 10, 25]) assert.equal(decide({ discount: 0, dated: false }, limit), 'ask-customer')
 })
 
-test('six weeks, each with a file and one cited paper', () => {
-  assert.deepEqual(WEEKS.map((w) => w.name), ['Direct', 'Remember', 'Equip', 'Orchestrate', 'Prove', 'Operate'])
-  for (const w of WEEKS) {
-    assert.ok(w.rows.length >= 4, w.name)
-    assert.match(w.finding.href, /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{5}$/)
-  }
+test('the headlines match the published benchmark', () => {
+  const [typed, , memory] = bench.context.results
+  assert.deepEqual([typed.accepted, memory.accepted, memory.runs], [0, 18, 18])
+  assert.match(page, /0 out of 18[\s\S]*18 out of&nbsp;18/)
+  const split = bench.orchestration.sixtyInvoicesAtOnce.results.find((r) => r.setup === 'Split over four agents')
+  assert.deepEqual([Math.round(split.medianSeconds), Math.round(split.usdPerRun * 100)], [10, 10])
+  assert.match(page, /10 seconds\.<[\s\S]*10 cents\./)
+})
+
+test('six weeks, each with one cited paper', () => {
+  assert.deepEqual(WEEKS.map((w) => w.date), ['2 February', '9 February', '16 February', '23 February', '2 March', '9 March'])
+  for (const w of WEEKS) assert.match(w.finding.href, /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{5}$/)
+  assert.equal(JOBS.length, 6)
   assert.equal(new Set(WEEKS.map((w) => w.finding.href)).size, 6)
 })
 
