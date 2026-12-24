@@ -6,7 +6,7 @@ import type { FormEvent, ReactElement } from 'react'
 import { trackEvent } from '@/lib/analytics'
 
 const FIELD =
-  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#ff7a55] focus-visible:ring-1 focus-visible:ring-[#ff7a55]'
+  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-white focus-visible:ring-1 focus-visible:ring-white'
 
 /** Hidden from people and meant for bots. Not called "website", because browsers fill that in for real visitors. */
 const TRAP = 'leave_blank'
@@ -76,7 +76,7 @@ export function CallForm(): ReactElement {
   if (status === 'done') {
     return (
       <div role="status">
-        <h3 className="font-display text-3xl font-semibold tracking-tight text-white">Your request is in.</h3>
+        <h3 className="text-3xl font-medium tracking-tight text-white">Your request is in.</h3>
         <p className="mt-4 text-[17px] leading-relaxed text-white/75">
           {ackSent ? 'A confirmation is on its way to your inbox. ' : ''}Frank writes back with a few times for the call, usually within two working days.
         </p>
@@ -111,14 +111,14 @@ export function CallForm(): ReactElement {
         </label>
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] text-white/75">
-        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-[#ff4a1c]" />
+        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-white" />
         Frank may write to me about this request.
       </label>
       {error && <p role="alert" className="text-[15px] text-[#ffb4a2]">{error}</p>}
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex min-h-[52px] items-center rounded-[10px] bg-[#ff4a1c] px-8 text-base font-semibold text-[#0b0d10] outline-none transition-[background-color,transform] duration-150 hover:bg-[#ff6b44] focus-visible:ring-2 focus-visible:ring-[#ff7a55] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
+        className="inline-flex min-h-[52px] items-center rounded-full bg-white px-8 text-base font-medium text-[#0a0a0b] outline-none transition-[background-color,transform] duration-150 hover:bg-white/85 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Ask for a 20-minute call'}
       </button>

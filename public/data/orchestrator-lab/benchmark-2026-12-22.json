@@ -21,6 +21,11 @@
     "setup": "With the specification and memory",
     "accepted": 18,
     "runs": 18
+   },
+   {
+    "setup": "With the specification and memory, without the three files",
+    "accepted": 18,
+    "runs": 18
    }
   ]
  },

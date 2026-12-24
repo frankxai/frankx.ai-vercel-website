@@ -2,35 +2,31 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { CONTEXT, JOBS, QUOTES, SETUPS, WEEKS, decide } from '../../data/orchestrator-lab.ts'
+import { JOBS, PARTS, TRIALS, WEEKS } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
 const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-2026-12-22.json', 'utf8'))
 const page = readFileSync('app/orchestrator-lab/page.tsx', 'utf8')
 
-test('both charts show the published benchmark', () => {
-  assert.deepEqual(CONTEXT.map((c) => [c.accepted, c.runs]), bench.context.results.map((r) => [r.accepted, r.runs]))
-  assert.deepEqual(
-    SETUPS.map((c) => [c.setup, c.accepted, c.runs, c.seconds, c.usd]),
-    bench.orchestration.sixtyInvoicesAtOnce.results.map((r) => [r.setup, r.accepted, r.runs, r.medianSeconds, r.usdPerRun]),
-  )
+test('every setup a reader can switch to is in the published benchmark', () => {
+  const context = bench.context.results.map((r) => `${r.accepted}/${r.runs}`)
+  const [typed, noMemory, all, noFiles] = context
+  const shown = Object.fromEntries(TRIALS.map((t) => [t.id, `${t.accepted}/${t.runs}`]))
+  const sixty = Object.fromEntries(bench.orchestration.sixtyInvoicesAtOnce.results.map((r) => [r.setup, r]))
+  assert.deepEqual(shown, {
+    all, memory: noMemory, files: noFiles, request: typed,
+    four: `${sixty['Split over four agents'].accepted}/${sixty['Split over four agents'].runs}`,
+    checked: `${sixty['One agent and a checker'].accepted}/${sixty['One agent and a checker'].runs}`,
+  })
+  const say = (id) => TRIALS.find((t) => t.id === id).text
+  const cents = (setup) => Math.round(sixty[setup].usdPerRun * 100)
+  const seconds = (setup) => Math.round(sixty[setup].medianSeconds)
+  assert.ok(say('four').includes(`${seconds('Split over four agents')} seconds and ${cents('Split over four agents')} cents. One agent needed ${seconds('One agent')} seconds and ${cents('One agent')} cents`))
+  assert.ok(say('checked').includes(`cost ${cents('One agent and a checker')} cents where one agent cost ${cents('One agent')}`))
 })
 
-test('the first screen runs a real rule', () => {
-  const at = (limit) => QUOTES.map((q) => decide(q, limit))
-  assert.equal(at(0).filter((v) => v === 'needs-you').length, 3)
-  assert.deepEqual(at(10), ['needs-you', 'ready', 'ready', 'needs-you', 'ask-customer'])
-  assert.equal(at(20).filter((v) => v === 'needs-you').length, 0)
-  for (const limit of [0, 10, 25]) assert.equal(decide({ discount: 0, dated: false }, limit), 'ask-customer')
-})
-
-test('the headlines match the published benchmark', () => {
-  const [typed, , memory] = bench.context.results
-  assert.deepEqual([typed.accepted, memory.accepted, memory.runs], [0, 18, 18])
-  assert.match(page, /0 out of 18[\s\S]*18 out of&nbsp;18/)
-  const split = bench.orchestration.sixtyInvoicesAtOnce.results.find((r) => r.setup === 'Split over four agents')
-  assert.deepEqual([Math.round(split.medianSeconds), Math.round(split.usdPerRun * 100)], [10, 10])
-  assert.match(page, /10 seconds\.<[\s\S]*10 cents\./)
+test('the drawing has one part for each week', () => {
+  assert.deepEqual(PARTS.map((p) => p.id).sort(), WEEKS.map((w) => w.part).sort())
 })
 
 test('six weeks, each with one cited paper', () => {
