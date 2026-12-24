@@ -17,6 +17,7 @@ export function CallForm(): ReactElement {
   const [ackSent, setAckSent] = useState(false)
   const [error, setError] = useState('')
   const job = useRef<HTMLTextAreaElement>(null)
+  const started = useRef('')
 
   // The job list further up starts the text for the reader.
   useEffect(() => {
@@ -24,7 +25,10 @@ export function CallForm(): ReactElement {
       const name = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-job]')?.dataset.job : undefined
       const field = job.current
       if (!name || !field) return
-      if (!field.value || /^I’d hand over: [^\n]*$/.test(field.value)) field.value = `I’d hand over: ${name.toLowerCase()}. `
+      // Only an empty field or our own untouched text is replaced, never what the reader wrote.
+      if (field.value.trim() && field.value !== started.current) return
+      started.current = `I’d hand over: ${name.toLowerCase()}. `
+      field.value = started.current
     }
     document.addEventListener('click', pick)
     return () => document.removeEventListener('click', pick)
