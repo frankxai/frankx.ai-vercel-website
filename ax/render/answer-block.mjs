@@ -9,7 +9,7 @@
  */
 
 const SYM = { EUR: '€', USD: '$', GBP: '£' }
-const PERIOD = { month: '/mo', year: '/yr', once: ' one-time', seat: '/seat', day: '/day' }
+const PERIOD = { month: '/mo', quarter: ' per quarter', year: '/yr', once: ' one-time', seat: '/seat', day: '/day' }
 
 import { jsonLdGraph } from './jsonld.mjs'
 
@@ -29,7 +29,7 @@ export function pricingFacts(m) {
     for (const plan of p.plans) {
       rows.push({
         plan: plan.name,
-        price: fmt(plan),
+        price: (plan.from ? 'From ' : '') + fmt(plan),
         limits: plan.limits || (plan.includes || []).join('; '),
       })
     }

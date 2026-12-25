@@ -43,7 +43,7 @@
         "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
         "freeTier": { "type": "boolean" },
         "fromPrice": { "type": ["number", "null"] },
-        "period": { "enum": ["month", "year", "once", "seat", "day"] },
+        "period": { "enum": ["month", "quarter", "year", "once", "seat", "day"] },
         "plans": {
           "type": "array",
           "items": {
@@ -54,7 +54,9 @@
               "name": { "type": "string" },
               "price": { "type": ["number", "null"] },
               "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
-              "period": { "enum": ["month", "year", "once", "seat", "day"] },
+              "period": { "enum": ["month", "quarter", "year", "once", "seat", "day"] },
+              "from": { "type": "boolean" },
+              "availability": { "enum": ["InStock", "PreOrder", "OutOfStock", "Discontinued"] },
               "limits": { "type": "string" },
               "includes": { "type": "array", "items": { "type": "string" } }
             }
@@ -111,6 +113,7 @@
         "additionalProperties": false,
         "properties": {
           "href": { "type": "string" },
+          "group": { "type": "string", "minLength": 1 },
           "title": { "type": "string" },
           "description": { "type": "string" }
         }
