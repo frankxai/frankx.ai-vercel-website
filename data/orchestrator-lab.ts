@@ -20,20 +20,21 @@ export const VOICES = [
 export type PartId = 'you' | 'mission' | 'memory' | 'tools' | 'agents' | 'evaluation'
 
 export const PARTS: { id: PartId; name: string; spec: string }[] = [
-  { id: 'you', name: 'You', spec: 'goal and exceptions' },
-  { id: 'mission', name: 'Mission', spec: '9 rules, 1 stopping point' },
-  { id: 'memory', name: 'Memory', spec: '5 facts, 3 files' },
-  { id: 'tools', name: 'Tools', spec: '5 allowed, 1 needs you' },
-  { id: 'agents', name: 'Agents', spec: '1, or 4 side by side' },
-  { id: 'evaluation', name: 'Evaluation', spec: '6 cases, 3 runs each' },
+  { id: 'you', name: 'You', spec: 'goal, approval, exceptions' },
+  { id: 'mission', name: 'Specification', spec: '9 rules, 1 stop condition' },
+  { id: 'memory', name: 'Memory', spec: '5 dated facts, 3 files' },
+  { id: 'tools', name: 'Tools', spec: '5 allowed, 1 needs approval' },
+  { id: 'agents', name: 'Orchestration', spec: '1 agent, or 4 in parallel' },
+  { id: 'evaluation', name: 'Evaluation', spec: '6 test cases, 3 runs each' },
 ]
 
 export interface Week {
   part: PartId
   name: string
   date: string
+  /** What the member does that week, with the technique named. */
   build: string
-  /** What the member takes home that week. */
+  /** The component it adds to the member's own system. */
   yours: string
   /** The published result behind the week, checked at the source on 22 December 2026. */
   finding: { figure: string; text: string; cite: string; href: string }
@@ -42,62 +43,71 @@ export interface Week {
 export const WEEKS: Week[] = [
   {
     part: 'mission',
-    name: 'Mission',
+    name: 'Mission specification',
     date: '2 February',
-    build: 'What done means, what the agents decide, and where they stop.',
-    yours: 'The specification of your system',
+    build: 'You define the outcome, the decision rules, the agent’s authority, the acceptance criteria and the stop condition. Rules you leave out are decided by the model, so week one makes them explicit.',
+    yours: 'A versioned mission specification',
     finding: { figure: '2×', text: 'Prompts that leave requirements out are twice as likely to get worse when the model or the prompt changes.', cite: 'Yang et al., What Prompts Don’t Say, 2025', href: 'https://arxiv.org/abs/2505.13360' },
   },
   {
     part: 'memory',
-    name: 'Memory',
+    name: 'Context engineering and memory',
     date: '9 February',
-    build: 'What your company knows and agreed, with a source and a date on every fact.',
-    yours: 'A memory you can read, correct and search',
+    build: 'You select the information each case needs and store it as facts with a source and a date. An ablation study shows which of it changes the result.',
+    yours: 'A searchable memory with a source for every fact',
     finding: { figure: '−39%', text: 'Average drop in performance when a task arrives over several chat turns instead of all at once.', cite: 'Laban et al., LLMs Get Lost In Multi-Turn Conversation, 2025', href: 'https://arxiv.org/abs/2505.06120' },
   },
   {
     part: 'tools',
-    name: 'Tools',
+    name: 'Tools and containment',
     date: '16 February',
-    build: 'Your data and your software, with permissions enforced in code. Then we attack it.',
-    yours: 'A tool server that refuses what you didn’t allow',
-    finding: { figure: '>90%', text: 'Success rate of attacks against most of 12 published defences. So the hard limits sit outside the AI.', cite: 'Nasr et al., The Attacker Moves Second, 2025', href: 'https://arxiv.org/abs/2510.09023' },
+    build: 'You connect your data through the Model Context Protocol, the open standard for giving models access to tools. The server enforces permissions in code, an approval covers only the exact text you approved, and we test the system with prompt injection attacks.',
+    yours: 'A tool server with enforced permissions',
+    finding: { figure: '>90%', text: 'Success rate of attacks against most of 12 published defences. Hard limits therefore belong outside the model.', cite: 'Nasr et al., The Attacker Moves Second, 2025', href: 'https://arxiv.org/abs/2510.09023' },
   },
   {
     part: 'agents',
-    name: 'Agents',
+    name: 'Orchestration',
     date: '23 February',
-    build: 'One agent or several. You run both on the same work and keep the smaller one that holds up. On sixty invoices, four agents took 10 seconds and 10 cents. One agent took 26 seconds and 8 cents, and both got everything right.',
-    yours: 'A comparison of quality, time and cost',
-    finding: { figure: '+81% to −70%', text: 'What several agents did to results compared with one, across 260 setups. It depends on the job.', cite: 'Kim et al., Towards a Science of Scaling Agent Systems, 2026', href: 'https://arxiv.org/abs/2512.08296' },
+    build: 'You compare one agent with established multi-agent patterns on quality, latency and cost. In our batch of sixty invoices, four parallel agents took 10.3 seconds and $0.10 per run. One agent took 26.4 seconds and $0.08. Both passed all three runs.',
+    yours: 'An architecture chosen on measurements',
+    finding: { figure: '+81% to −70%', text: 'Change in performance when several agents replace one, across 260 configurations. The task decides which.', cite: 'Kim et al., Towards a Science of Scaling Agent Systems, 2026', href: 'https://arxiv.org/abs/2512.08296' },
   },
   {
     part: 'evaluation',
     name: 'Evaluation',
     date: '2 March',
-    build: 'Your hardest cases become the test. The system runs them again and again before anything goes live.',
-    yours: 'A test suite that says release or hold',
-    finding: { figure: '<25%', text: 'Chance that a GPT-4o agent solved the same retail task in all eight of eight attempts. One good run says little.', cite: 'Yao et al., τ-bench, 2024', href: 'https://arxiv.org/abs/2406.12045' },
+    build: 'Your hardest real cases become a test set. The system runs each case repeatedly, graders score every run, and a release threshold decides whether a version goes into use.',
+    yours: 'An evaluation suite with a release gate',
+    finding: { figure: '<25%', text: 'Chance that a GPT-4o agent solved the same retail task in all eight of eight attempts. A single successful run is weak evidence.', cite: 'Yao et al., τ-bench, 2024', href: 'https://arxiv.org/abs/2406.12045' },
   },
   {
     part: 'you',
-    name: 'Handover',
+    name: 'Operations and handover',
     date: '9 March',
-    build: 'Somebody else runs it from your files, without asking you. Your decisions stay yours.',
+    build: 'A second person runs the system from its repository without your help. Every point where they get stuck is a gap in the documentation, and you close it.',
     yours: 'A system your team can operate',
-    finding: { figure: '97% → 88%', text: 'Success before and after the same tasks were reworded. Your colleague will use other words than you.', cite: 'Gupta, ReliabilityBench, 2026', href: 'https://arxiv.org/abs/2601.06112' },
+    finding: { figure: '97% → 88%', text: 'Success before and after the same tasks were reworded. A second operator will phrase requests differently.', cite: 'Gupta, ReliabilityBench, 2026', href: 'https://arxiv.org/abs/2601.06112' },
   },
 ]
 
-/** Jobs a member could bring: what the agents do, and what stays with the founder. */
+/** Published engineering practice the six weeks apply. Every statement was checked at its source on 25 December 2026. */
+export const PRACTICE = [
+  { who: 'Anthropic', topic: 'Orchestration patterns', text: 'Its guide to building agents documents prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer. Week four tests the ones that fit your process.', cite: 'Building effective agents', href: 'https://www.anthropic.com/research/building-effective-agents' },
+  { who: 'Google Research, Google DeepMind and MIT', topic: 'Scaling agent systems', text: 'Across 260 configurations, moving from one agent to several changed performance by between +80.8% and −70.0%, depending on the task. The Lab therefore measures an architecture before adopting it.', cite: 'Towards a Science of Scaling Agent Systems', href: 'https://arxiv.org/abs/2512.08296' },
+  { who: 'OpenAI', topic: 'One agent first', text: 'Its agent track recommends several agents only where tasks are separate and their instructions or tools are complex. The Lab uses the same starting point.', cite: 'Building agents', href: 'https://developers.openai.com/tracks/building-agents' },
+  { who: 'Anthropic', topic: 'Containment', text: 'Its users approved roughly 93% of permission prompts, and attention fell as prompts increased. The Lab puts limits in the tool server and reserves approval for the action that leaves your company.', cite: 'How we contain Claude', href: 'https://www.anthropic.com/research/how-we-contain-claude' },
+  { who: 'Model Context Protocol', topic: 'Tool access', text: 'The reference server is built with the official open-source SDK, so it can connect to any compatible client.', cite: 'Protocol documentation', href: 'https://modelcontextprotocol.io' },
+]
+
+/** Processes a member could bring: what the system does, and which decision stays with the founder. */
 export const JOBS = [
-  { name: 'Quotes', does: 'Reads the request, prices it and writes the offer', keep: 'prices above your limit' },
-  { name: 'Follow-ups', does: 'Tracks who has gone quiet and drafts the next message', keep: 'what goes out under your name' },
-  { name: 'Invoices', does: 'Finds late payers and writes the right reminder', keep: 'disputes and exceptions' },
-  { name: 'Weekly numbers', does: 'Collects the figures and flags what moved', keep: 'what to do about it' },
-  { name: 'Customer questions', does: 'Answers from your own documents, with the source', keep: 'refunds and complaints' },
-  { name: 'Research', does: 'Reads the market and briefs you before a decision', keep: 'what happens next' },
+  { name: 'Quotations', does: 'Reads the request, applies your pricing and drafts the offer', keep: 'prices above your limit' },
+  { name: 'Follow-ups', does: 'Tracks open conversations and drafts the next message', keep: 'what is sent under your name' },
+  { name: 'Accounts receivable', does: 'Finds overdue invoices and drafts the right reminder', keep: 'disputes and exceptions' },
+  { name: 'Weekly reporting', does: 'Collects the figures and flags what changed', keep: 'the response' },
+  { name: 'Customer questions', does: 'Answers from your documents and cites the source', keep: 'refunds and complaints' },
+  { name: 'Market research', does: 'Gathers sources and prepares a decision brief', keep: 'the direction you take' },
 ]
 
 export interface Trial {
@@ -112,9 +122,9 @@ export interface Trial {
   text: string
 }
 
-/** Every setup a reader can switch to was measured. None is calculated. */
+/** The ablation study. Every configuration a reader can switch to was measured. None is calculated. */
 export const TRIALS: Trial[] = [
-  { id: 'all', name: 'Everything in place', out: [], accepted: 18, runs: 18, says: 'Every answer right.', text: 'It knew the owner’s rules and what the company had agreed with each client.' },
-  { id: 'memory', name: 'Without memory', out: ['memory'], accepted: 9, runs: 18, says: 'Only half the answers right.', text: 'A client had promised on the phone to pay on 12 February. The system didn’t know, and decided to send a reminder.' },
-  { id: 'request', name: 'Only the request you’d type', out: ['mission', 'memory'], accepted: 0, runs: 18, says: 'Not one answer right.', text: 'It set a deadline in 43 emails. The owner never wants one, and had never said so.' },
+  { id: 'all', name: 'Complete system', out: [], accepted: 18, runs: 18, says: '18 of 18 runs accepted', text: 'The specification supplies the owner’s decision rules, and memory supplies what was agreed with each client.' },
+  { id: 'memory', name: 'Memory removed', out: ['memory'], accepted: 9, runs: 18, says: '9 of 18 runs accepted', text: 'One client had agreed by phone to pay on 12 February. The agent had no record of it and scheduled a reminder.' },
+  { id: 'request', name: 'Specification and memory removed', out: ['mission', 'memory'], accepted: 0, runs: 18, says: '0 of 18 runs accepted', text: 'Given only a typical one-line request, the agent wrote payment deadlines into 43 emails. The owner’s policy is to set none.' },
 ]

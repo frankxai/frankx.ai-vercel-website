@@ -41,3 +41,12 @@ Limits: both reviewers are models from the provider that built the page. One sai
 ## Still missing
 
 Quotes from real people, with their names. A second provider's visual review. Safari, Firefox and real phones.
+
+## Language, 25 December 2026
+
+Frank rejected the slogans on this page ("take one thing out see what breaks its ai slop") and asked for the method, the techniques and professional explanations.
+
+- **Headings name their subject.** The two-tone heading, a claim with a comeback behind it, produced a slogan in every section. It is replaced by one heading and one explaining paragraph. A test keeps it out.
+- **Use the term of the field, then explain it once.** The switches are an ablation study: remove one layer, repeat the same work, compare the results.
+- **Name the source.** Five published engineering references say what was found and where the Lab applies it. The Lab claims no affiliation.
+- The section above, "A claim, then its meaning in a lighter tone", no longer applies.
