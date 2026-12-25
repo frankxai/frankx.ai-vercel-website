@@ -10,7 +10,6 @@ import BlogCard from '@/components/blog/BlogCard'
 import CategoryDropdown from '@/components/blog/CategoryDropdown'
 import PremiumVisualCarousel from '@/components/blog/PremiumVisualCarousel'
 import { buildBlogIndex, PREMIUM_VISUAL_SLUGS } from '@/lib/blog-index'
-import { cn } from '@/lib/utils'
 
 // ============================================================================
 // TYPES
@@ -43,6 +42,7 @@ interface BlogPageClientProps {
 export default function BlogPageClient({ posts, categories }: BlogPageClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 
+  const articleCount = posts.filter(post => post.category?.toLowerCase() !== 'curated').length
   const getCategoryCount = (category: string) => {
     return posts.filter((post) => post.category?.toLowerCase() === category.toLowerCase()).length
   }
@@ -90,13 +90,13 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
                 </div>
               </div>
               <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-                Inside the build.
+                Studio notes
               </h1>
-              <p className="mt-2 text-base text-white/60">
-                AI systems, creative workflows, and what&apos;s actually shipping.
+              <p className="mt-2 text-base text-white/75">
+                How I design AI teams, make music and test the tools I use.
               </p>
-              <p className="mt-3 text-sm text-white/60">
-                Writing shorter and more often over in the{' '}
+              <p className="mt-3 text-base text-white/75">
+                Shorter notes in the{' '}
                 <Link
                   href="/journal"
                   className="text-emerald-400/80 underline decoration-emerald-400/25 underline-offset-4 transition-colors hover:text-emerald-400 hover:decoration-emerald-400/60"
@@ -107,7 +107,7 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
               </p>
             </div>
             <div className="hidden md:flex items-center gap-5 text-sm text-white/60">
-              <span><span className="font-semibold text-white">{posts.length}</span> articles</span>
+              <span><span className="font-semibold text-white">{articleCount}</span> articles</span>
               <span aria-hidden="true">·</span>
               <span><span className="font-semibold text-white">{categories.length}</span> topics</span>
             </div>
@@ -120,17 +120,17 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12, duration: 0.6 }}
             >
-              <Link href={`/blog/${latestPost.slug}`} className="group block">
+              <Link href={`/blog/${latestPost.slug}`} className="group block rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">
                 <div className="relative rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm overflow-hidden transition-colors duration-300 hover:border-emerald-500/30 hover:bg-white/[0.05]">
                   {latestPost.image ? (
                     <div className="grid md:grid-cols-2 gap-0">
-                      <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[280px] overflow-hidden p-1">
+                      <div className="relative aspect-[16/9] self-center overflow-hidden">
                         <Image
                           src={latestPost.image}
-                          alt={latestPost.title}
+                          alt=""
                           fill
                           sizes="(max-width: 767px) 100vw, 50vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="object-contain"
                         />
                       </div>
                       <div className="p-6 md:p-8 flex flex-col justify-center">
@@ -141,11 +141,11 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
                         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-3 tracking-tight leading-tight">
                           {latestPost.title}
                         </h2>
-                        <p className="text-sm text-white/50 leading-relaxed line-clamp-3">
+                        <p className="text-base text-white/75 leading-relaxed">
                           {latestPost.description}
                         </p>
                         <div className="mt-6 flex items-center gap-2 text-emerald-400 text-sm font-medium">
-                          Read article
+                          Read the article
                           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                         </div>
                       </div>
@@ -159,11 +159,11 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
                       <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 tracking-tight leading-tight">
                         {latestPost.title}
                       </h2>
-                      <p className="text-base text-white/50 max-w-2xl leading-relaxed">
+                      <p className="text-base text-white/75 max-w-2xl leading-relaxed">
                         {latestPost.description}
                       </p>
                       <div className="mt-6 flex items-center gap-2 text-emerald-400 text-sm font-medium">
-                        Read article
+                        Read the article
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
@@ -183,32 +183,32 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
       )}
 
       {/* Category Dropdown & Filter Section */}
-      <section className="pb-8 px-6 sticky top-20 z-40 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5">
+      <section className="px-6 sticky top-20 z-40 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between py-4">
             <CategoryDropdown
               categories={categories}
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
-              totalPosts={posts.length}
+              totalPosts={articleCount}
               getCategoryCount={getCategoryCount}
             />
 
-            <div className="hidden md:flex items-center gap-2 border-l border-white/10 pl-4 ml-4">
-              <span className="text-xs font-medium text-white/60 uppercase tracking-wider">Frameworks:</span>
-              <Link 
-                href="/youtube" 
+            <div className="hidden lg:flex items-center gap-2 border-l border-white/10 pl-4 ml-4">
+              <span className="text-xs font-medium text-white/60 uppercase tracking-wider">Video</span>
+              <Link
+                href="/youtube"
                 className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70 hover:bg-white/10 transition-colors flex items-center gap-1.5"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                Video Intelligence
+                Video library
               </Link>
-              <Link 
-                href="/opus-pro" 
+              <Link
+                href="/opus-pro"
                 className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70 hover:bg-white/10 transition-colors flex items-center gap-1.5"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                Short-Form Nexus
+                Short video editing
               </Link>
             </div>
 
@@ -231,8 +231,8 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center gap-2 mb-8">
               <Sparkles className="w-4 h-4 text-amber-400" />
-              <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-white/60">
-                Featured Articles
+              <h2 className="text-xl font-semibold text-white/90">
+                Editor&rsquo;s picks
               </h2>
             </div>
             <div className="grid gap-6 lg:grid-cols-2">
@@ -252,11 +252,11 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
       )}
 
       {/* All Posts Grid */}
-      <section className="py-12 px-6 pb-24">
+      <section className="pt-8 px-6 pb-24">
         <div className="max-w-6xl mx-auto">
           {selectedCategory && (
             <div className="flex items-center gap-2 mb-8">
-              <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-white/60">
+              <h2 className="text-xl font-semibold text-white/90">
                 {selectedCategory}
               </h2>
               <span className="text-xs text-white/60">
@@ -267,8 +267,8 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
 
           {!selectedCategory && gridPosts.length > 0 && (
             <div className="flex items-center gap-2 mb-8">
-              <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-white/60">
-                More Articles
+              <h2 className="text-xl font-semibold text-white/90">
+                More articles
               </h2>
               <span className="text-xs text-white/60">
                 • {gridPosts.length} {gridPosts.length === 1 ? 'article' : 'articles'}
@@ -321,30 +321,29 @@ export default function BlogPageClient({ posts, categories }: BlogPageClientProp
         <div className="max-w-xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
             <Sparkles className="w-4 h-4 text-emerald-400" />
-            <span className="text-sm text-emerald-400">Weekly Insights</span>
+            <span className="text-sm text-emerald-400">Newsletter</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
             Join Creation Chronicles
           </h2>
           <p className="text-white/50 mb-8">
-            Get weekly insights on AI, creativity, and building in public.
+            Get new experiments, project notes and guides from Frank.
           </p>
           <Link
             href="/newsletter"
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black font-semibold shadow-lg shadow-emerald-500/20 transition-[background-color,box-shadow] hover:shadow-xl hover:shadow-emerald-500/30"
           >
-            Start Here
+            Read the newsletter
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
           <p className="mt-8 text-sm text-white/60">
-            Prefer the raw version?{' '}
+            For shorter updates,{' '}
             <Link
               href="/journal"
               className="text-emerald-400/80 underline decoration-emerald-400/25 underline-offset-4 transition-colors hover:text-emerald-400 hover:decoration-emerald-400/60"
             >
-              Read the journal
-            </Link>{' '}
-            — short, dated notes written as the work happens.
+              read the journal
+            </Link>.
           </p>
         </div>
       </section>

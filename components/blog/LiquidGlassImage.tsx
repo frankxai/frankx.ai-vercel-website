@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Maximize2, Minimize2, ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react'
+import { Maximize2, ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface LiquidGlassImageProps {
@@ -33,25 +33,49 @@ export function LiquidGlassImage({
 }: LiquidGlassImageProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
-  const [isDragging, setIsDragging] = useState(false)
   const imageRef = useRef<HTMLDivElement>(null)
 
-  // Handle ESC key to close modal
+  const opener = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const zoomButton = useRef<HTMLButtonElement>(null)
+
   useEffect(() => {
+    if (!isOpen) return
+    const trigger = opener.current
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButton.current?.focus()
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const first = zoomButton.current
+        const last = closeButton.current
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
+        return
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === 'Escape') {
         setIsOpen(false)
         setZoomLevel(1)
-      } else if (isOpen && (e.key === '+' || e.key === '=')) {
+      } else if (e.key === '+' || e.key === '=') {
         setZoomLevel((prev) => Math.min(prev + 0.5, 3.5))
-      } else if (isOpen && e.key === '-') {
+      } else if (e.key === '-') {
         setZoomLevel((prev) => Math.max(prev - 0.5, 1))
-      } else if (isOpen && e.key === '0') {
+      } else if (e.key === '0') {
         setZoomLevel(1)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = overflow
+      trigger?.focus({ preventScroll: true })
+    }
   }, [isOpen])
 
   const handleOpen = () => {
@@ -85,6 +109,8 @@ export function LiquidGlassImage({
       <figure className="my-10 group relative">
         <button
           type="button"
+          ref={opener}
+          aria-haspopup="dialog"
           onClick={handleOpen}
           aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
           className={cn(
@@ -106,7 +132,7 @@ export function LiquidGlassImage({
               height={height}
               priority={priority}
               sizes="(max-width: 768px) 100vw, 896px"
-              className="w-full h-auto object-cover transform transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+              className="w-full h-auto object-contain"
             />
           </div>
 
@@ -133,6 +159,9 @@ export function LiquidGlassImage({
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image viewer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -140,28 +169,29 @@ export function LiquidGlassImage({
             onClick={handleClose}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#050507]/90 backdrop-blur-3xl"
           >
-            {/* Header Telemetry & Close Bar */}
+            {/* Viewer controls */}
             <div
               className="absolute top-6 left-6 right-6 z-50 flex items-center justify-between"
             >
-              <div className="flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-[#111113]/80 backdrop-blur-xl">
+              <div className="hidden items-center gap-3 px-4 py-2 sm:flex rounded-full border border-white/10 bg-[#111113]/80 backdrop-blur-xl">
                 <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
                   Image viewer
                 </span>
-                <span className="text-xs text-white/40 border-l border-white/10 pl-2">
+                <span className="text-xs text-white/75 border-l border-white/10 pl-2">
                   {Math.round(zoomLevel * 100)}%
                 </span>
               </div>
 
               {/* Top Controls: Zoom + Close */}
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex items-center gap-2">
                 <div className="flex items-center gap-1 p-1 rounded-full border border-white/10 bg-[#111113]/80 backdrop-blur-xl">
                   <button
                     type="button"
+                    ref={zoomButton}
                     onClick={zoomIn}
                     aria-label="Zoom in"
-                    className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-3.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <ZoomIn className="w-4 h-4" />
                   </button>
@@ -169,7 +199,7 @@ export function LiquidGlassImage({
                     type="button"
                     onClick={zoomOut}
                     aria-label="Zoom out"
-                    className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-3.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
@@ -177,7 +207,7 @@ export function LiquidGlassImage({
                     type="button"
                     onClick={resetZoom}
                     aria-label="Reset zoom"
-                    className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-3.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -185,6 +215,7 @@ export function LiquidGlassImage({
 
                 <button
                   type="button"
+                  ref={closeButton}
                   onClick={handleClose}
                   aria-label="Close inspector"
                   className="p-3 rounded-full border border-white/10 bg-[#111113]/80 backdrop-blur-xl text-white/70 hover:text-white hover:bg-white/10 transition-[color,background-color,border-color] duration-200"

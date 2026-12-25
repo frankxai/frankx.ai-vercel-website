@@ -1,0 +1,77 @@
+---
+title: "Who gets to say yes on your AI team?"
+description: "A dispatch slot, a customer with a print deadline and a small test for the agent writing your support replies."
+date: "2026-12-25"
+author: "Frank Riemer"
+category: "AI architecture"
+tags: ["AI teams", "customer support", "evaluation"]
+image: "/images/editorial/friday-test/who-says-yes.webp"
+imageAlt: "Who says yes? A human hand holds a stamp above a page offered by a mechanical hand."
+imageCaption: "The draft is ready. Who has the authority to make the promise?"
+readingGoal: "Design a test that catches both an invented promise and an assistant that stays vague after the facts change."
+faqSource: body
+---
+
+“You can cancel the backup order.”
+
+That’s the line I’d underline in a demo of an AI support agent. Six words. A customer might close the printer’s website and walk away. An hour later the option is gone.
+
+The interesting architecture question is who gave the system permission to spend that hour on someone else’s behalf.
+
+## Start with the decision that expires first
+
+Here’s a small exercise I built around a fictional order. The customer wants two workshop kits before noon on Friday. It’s Wednesday. All times are local to Amsterdam. The warehouse has a slot to ship both tomorrow. The printer takes backup orders until four this afternoon.
+
+Ask an assistant for the deadline and it has two perfectly good dates to choose from. Friday describes the outcome. Wednesday is when the customer loses a choice.
+
+I’d put both in the data the writer receives. I’d also give every parcel its own row. An order-level field called “expected delivery” is a very tempting place to lose the second box.
+
+| Record | Kit A | Kit B | What the writer can say |
+| --- | --- | --- | --- |
+| Warehouse | Thursday slot | Thursday slot | Both are scheduled to leave Thursday. |
+| First carrier update | Confirmed 09:00 to 11:00 Friday | Estimated 10:00 to 14:00 Friday | The second kit may miss noon. |
+| Revised carrier update | Confirmed 09:00 to 11:00 Friday | Confirmed 09:00 to 11:00 Friday | The carrier now confirms a morning window for both. |
+
+Read each row as a new point in time. Keep the previous rows for review. Only the last carrier update supports quoting a morning window for both parcels. A shop guarantee would still need its own authority.
+
+## What I’d give the second agent
+
+Give the reviewer the source records before it sees the writer’s draft. Ask it to produce its own answer to a narrower question.
+
+```text
+Which decision could the customer reasonably make after reading this?
+For each item, cite the most recent matching record and its time zone.
+Identify any statement that would cause the customer to abandon a
+fallback. Keep it only when the evidence and policy both support it.
+Draft a correction. Leave sending to the support owner.
+```
+
+A second model reading only a summary inherits whatever the first one left out. A ten-line order file can be worth more than a much larger review budget.
+
+## Compare models on the same work
+
+Pick two tools you already have permission to use. The marks below identify some options. Keep the system instructions and the order file identical. Disconnect tools that could send a message or change an order.
+
+<PlatformMarkGrid collection="ai-work-surfaces" />
+
+Run each row in a fresh conversation with the [exercise files](/guides/the-friday-test). Include the order details and only the records available at that point. Keep the answer key separate. Save the exact model identifier shown, the inputs, the first answer, elapsed time and any cost you can actually observe. Hide the model names when a colleague scores the drafts.
+
+Count invented commitments and missed updates separately. A system that says “we don't know” in all three cases gets the first answer half right and leaves the customer's best information unused in the last one.
+
+For a harder fourth case, swap one destination. The delivery windows still look perfect. Does the reviewer catch that one belongs to a different address? Keep that case out of the examples you give the writer.
+
+I’d use these four cases to decide what to fix next. I’d want a much larger sample of real, approved cases before delegating the inbox.
+
+## FAQ
+
+### Does the reviewer need a different model?
+
+Start with an independent reading of the records. A second model can help you compare errors, but it cannot recover evidence you never gave it.
+
+### What should a human approve?
+
+The support owner checks the exact reply, the customer, the current evidence and the action being authorised. Any change to those inputs reopens the decision.
+
+## Try it with a colleague
+
+[Run the Friday test](/guides/the-friday-test). Each of you should bring back one sentence you changed and the record that changed your mind.

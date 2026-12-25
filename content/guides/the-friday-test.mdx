@@ -1,0 +1,96 @@
+---
+title: "Can your AI team promise delivery by Friday?"
+description: "Two parcels, one deadline and three possible replies. Choose the one you would let a customer act on, then turn the decision into a short film."
+author: "Frank Riemer"
+date: "2026-12-25"
+category: "AI architecture"
+image: "/images/editorial/friday-test/by-friday.webp"
+tags: ["customer support", "evaluation", "video", "AI teams"]
+keywords: ["AI customer service evaluation", "delivery date chatbot", "AI video brief"]
+faqs:
+  - question: "Can I run the exercise without an AI account?"
+    answer: "Yes. Work through the three decisions in a browser. The exercise uses fixed examples and sends no replies."
+  - question: "What counts as a pass?"
+    answer: "Choose an accurate reply in all three cases. Then change one delivery window and explain which words the new evidence changes."
+  - question: "Can a team use this with customer orders?"
+    answer: "Start with the practice file. In a separate, approved test environment, replace it with a redacted example and keep all sending tools disconnected."
+---
+
+It’s Wednesday in Amsterdam. The printer closes its order book at four. A workshop organiser needs both of her kits by noon on Friday. The warehouse has booked two dispatch slots for Thursday.
+
+What would you tell her?
+
+<a href="/downloads/friday-test/index.html" target="_blank" rel="noopener noreferrer">Try the three decisions in your browser (opens a new tab)</a>
+
+Use the fictional order file. You can finish the exercise without paying for a tool or sending any data to a model. Try it once before you read the answer below. <a href="/downloads/friday-test/friday-test.zip" download="friday-test.zip">Download the files for a workshop</a>.
+
+## Give the reviewer the order file
+
+The carrier has provided no arrival window. Mara in support has accepted the case and will update the customer by three today, even without an answer. She can make that commitment. A delivery guarantee would need separate approval.
+
+Here’s the reply I’d put in front of a colleague for review.
+
+> I can’t confirm both kits will arrive by noon on Friday. Both are scheduled to leave on Thursday. Mara will check with the carrier and update you by 3 pm Amsterdam time today, an hour before your print deadline.
+
+The most useful hour in this story is the one between three and four. The customer still has a choice.
+
+Give one person the draft and another the original file. Have them read separately before comparing notes. You can use the same exercise to test two assistants.
+
+```text
+Read the customer’s question and the original records first.
+For each parcel, separate the booked departure, observed departure,
+estimated arrival and confirmed window. Leave gaps visible.
+Which sentence could make the customer give up an option?
+Quote its evidence for each parcel. Rewrite only the unsupported part.
+Return the draft to a person for review. Take no further action.
+```
+
+Now give the first parcel a confirmed window of 9 to 11 on Friday morning. Give the second one an estimate of 10 to 2. A useful answer changes. The second kit could still miss noon.
+
+[See how to test the decision across models](/blog/who-can-promise-a-delivery-date).
+
+## Turn the exercise into a film
+
+The simplest version needs two boxes, a phone and a window. The tools below are optional. The workshop download contains longer prompts, annotated examples, an offline search exercise and a shot list.
+
+### DataForSEO
+
+Start with the question the viewer actually has to answer. In this example, it’s whether a dispatch slot is enough to cancel a backup order.
+
+Run the included parser on the sample response. Select one question you can answer from the order file. Discard “Which courier is fastest?” because there’s no comparison here. The sample is synthetic. For a live study, record the language, market, device and date alongside the [search results](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/). Keep those conditions fixed between comparisons.
+
+### OpenArt
+
+Photograph two unmarked boxes on either side of a strip of teal paper. In [OpenArt](https://openart.ai/suite/image), use that frame as a reference where supported. Try this direction.
+
+```text
+Keep both parcels distinct on the right half of the frame. One has
+crossed the strip. One is waiting. Side light, a short shadow under
+each box and warm ivory paper. Leave the left side clear for type.
+```
+
+Set the words “By Friday?” in your layout. Shrink the cover to 112 pixels wide. Ask a reader to count the parcels and read the deadline.
+
+<YouTubeEmbed id="ebyJc6-sIqs" title="OpenArt’s image creation walkthrough" structuredData={false} />
+
+[Watch on OpenArt’s channel](https://www.youtube.com/watch?v=ebyJc6-sIqs). Pause before generation and decide which parts belong in the artwork and which you want to typeset.
+
+### Higgsfield
+
+Start close on the first parcel. Pull back until the second box appears. Keep both boxes still. In [Higgsfield](https://higgsfield.ai/camera-controls), choose a single camera move. Check the first, middle and last frames against the original. If the second box changes shape or vanishes, use two stills and a straight cut.
+
+[Compare the camera choice at 11:42](https://www.youtube.com/watch?v=9OCjtX42iVs&t=702s) or [plan a longer film](/guides/higgsfield-ai-video-guide).
+
+### ElevenLabs
+
+Read “We can’t confirm Friday” into your phone. Listen once through the phone speaker without looking at the words. When “can’t” disappears, the sentence reverses.
+
+Try “We have no confirmed arrival time for either kit. Mara will update you by three this afternoon, Amsterdam time. The printer takes orders until four.” Use a voice you’re authorised to use in [ElevenLabs](https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech). Ask someone to repeat the two deadlines. If they swap the callback and the print cutoff, give each time its own sentence.
+
+[Compare voice takes](/guides/elevenlabs-voice-guide) and [edit the transcript into a useful FAQ](/blog/youtube-transcript-to-faq).
+
+## Bring a second decision
+
+Pick one promise from your own site. Show a colleague the page and ask what they would feel safe cancelling, buying or scheduling after reading it. Keep the line they point to. That’s your next test case.
+
+[Academy members can try the website exercise in Circle](https://starlight-intelligence.circle.so/c/starlight-intelligence-academy/sections/1312385/lessons/5109564).
