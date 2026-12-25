@@ -12,15 +12,7 @@ export const SERVER_CARD_PATH = '/.well-known/mcp/server-card.json'
 export function renderServerCard(m) {
   const a = m.agent || {}
   if (!a.actions?.length) return null
-  const tools = a.actions.map((action) => {
-    const [name, ...rest] = action.split('—')
-    const description = rest.join('—').trim()
-    return {
-      name: name.trim().replace(/[^a-z0-9_]+/gi, '_').toLowerCase(),
-      description: description || `${name.trim()} on ${m.name}`,
-      inputSchema: { type: 'object', properties: {}, additionalProperties: true },
-    }
-  })
+  // Static action labels cannot express a validated input schema. Use MCP tools/list.
   return {
     schemaVersion: '2025-06-18',
     protocolVersion: '2025-06-18',
@@ -40,7 +32,6 @@ export function renderServerCard(m) {
           }
         : {}),
     },
-    tools,
     documentation: `${m.canonical}/llms.txt`,
   }
 }

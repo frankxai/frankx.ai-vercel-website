@@ -7,11 +7,16 @@
  */
 import manifest from '@/ax/site.json'
 import { renderAiCatalog } from '@/ax/render/ai-catalog.mjs'
-import { renderServerCard } from '@/ax/render/mcp-card.mjs'
 
 import { aiCatalogContentType, frankxAiCatalog, taggedResponse } from './mcp-server-card.ts'
 
-export const axServerCardContentType = 'application/json; charset=utf-8'
+// Both discovery URLs publish the existing canonical card. The runtime
+// describes the tool arguments and bounds via tools/list.
+export {
+  serverCardContentType as axServerCardContentType,
+  frankxServerCard as axServerCardDocument,
+  serverCardResponse,
+} from './mcp-server-card.ts'
 
 /**
  * The AgentReady ai-catalog, plus the SEP-2127 keys the site already published
@@ -26,13 +31,4 @@ export function axAiCatalogDocument() {
 
 export function aiCatalogResponse(method: 'GET' | 'HEAD', ifNoneMatch: string | null): Response {
   return taggedResponse(method, JSON.stringify(axAiCatalogDocument()), aiCatalogContentType, ifNoneMatch)
-}
-
-/** The three read tools the /api/mcp endpoint actually registers. */
-export function axServerCardDocument() {
-  return renderServerCard(manifest)
-}
-
-export function serverCardResponse(method: 'GET' | 'HEAD', ifNoneMatch: string | null): Response {
-  return taggedResponse(method, JSON.stringify(axServerCardDocument()), axServerCardContentType, ifNoneMatch)
 }

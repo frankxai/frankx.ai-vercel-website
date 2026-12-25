@@ -51,32 +51,23 @@ export function websiteNode(m) {
   }
 }
 
-/**
- * An offer's availability is a claim about whether someone can buy today.
- * `live` is the only status that earns InStock; a parked surface advertising
- * PreOrder tells an agent to send a buyer to a dead checkout.
- */
-function availability(m) {
-  switch (m.status) {
-    case 'live':
-      return 'https://schema.org/InStock'
-    case 'parked':
-    case 'retired':
-      return 'https://schema.org/Discontinued'
-    default:
-      return 'https://schema.org/PreOrder'
-  }
+// A live site can have a mix of free reading, reservations and sales.
+// Only emit Offer nodes for individually verified, fixed, one-time prices.
+function verifiedAvailability(m, plan) {
+  if (m.status !== 'live' || plan.from || plan.period !== 'once') return undefined
+  if (!['InStock', 'PreOrder', 'OutOfStock', 'Discontinued'].includes(plan.availability)) return undefined
+  return 'https://schema.org/' + plan.availability
 }
 
 export function productNode(m) {
   const p = m.pricing || {}
   const isSellable = p.model === 'paid' || p.model === 'freemium'
   const isApp = Boolean(m.category && /software|app|platform|saas|tool/i.test(m.category))
-  const avail = availability(m)
   const offers = []
   if (Array.isArray(p.plans)) {
     for (const plan of p.plans) {
-      if (plan.price == null) continue
+      const avail = verifiedAvailability(m, plan)
+      if (plan.price == null || !avail) continue
       offers.push({
         '@type': 'Offer',
         name: plan.name,
@@ -87,14 +78,6 @@ export function productNode(m) {
         description: plan.limits || plan.includes?.join('; '),
       })
     }
-  } else if (p.fromPrice != null) {
-    offers.push({
-      '@type': 'Offer',
-      price: p.fromPrice,
-      priceCurrency: p.currency || 'EUR',
-      availability: avail,
-      url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
-    })
   }
 
   return {

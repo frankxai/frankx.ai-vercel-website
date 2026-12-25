@@ -20,11 +20,10 @@ export function renderAiCatalog(manifest) {
   if (m.surfaces?.pricing) {
     resources.push({ type: 'text/html', rel: 'pricing', href: abs(m, m.surfaces.pricing), title: 'Pricing', description: 'Plans, limits and prices as text.' })
   }
-  resources.push({ type: 'application/json', rel: 'structured-data', href: `${m.canonical}/`, title: 'schema.org JSON-LD', description: 'Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage.' })
 
   const agent = m.agent || {}
   if (agent.serverCard) {
-    resources.push({ type: 'application/json', rel: 'mcp-server-card', href: abs(m, agent.serverCard), title: 'MCP server card', description: 'Tools this site exposes to an agent.' })
+    resources.push({ type: 'application/mcp-server-card+json', rel: 'mcp-server-card', href: abs(m, agent.serverCard), title: 'MCP server card', description: 'Connect to the read-only server and use tools/list for the current input schemas.' })
   }
   if (agent.mcp) {
     resources.push({ type: 'application/mcp+json', rel: 'mcp', href: abs(m, agent.mcp), title: 'MCP endpoint', description: `Auth: ${agent.auth || 'none'}` })

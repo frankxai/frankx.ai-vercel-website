@@ -25,5 +25,7 @@ export const PATCH = methodNotAllowed
 export const DELETE = methodNotAllowed
 
 export function OPTIONS() {
-  return readOnlyOptionsResponse()
+  const response = readOnlyOptionsResponse()
+  response.headers.set('Access-Control-Allow-Headers', 'Accept, Content-Type, If-None-Match')
+  return response
 }
