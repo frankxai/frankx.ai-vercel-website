@@ -52,7 +52,7 @@ export const WEEKS: Week[] = [
     part: 'memory',
     name: 'Memory',
     date: '9 February',
-    build: 'What your company knows and agreed, with a source and a date on every fact.',
+    build: 'Your company brain: what the company knows and agreed, with a source and a date on every fact.',
     yours: 'A memory you can read, correct and search',
     finding: { figure: '−39%', text: 'Average drop in performance when a task arrives over several chat turns instead of all at once.', cite: 'Laban et al., LLMs Get Lost In Multi-Turn Conversation, 2025', href: 'https://arxiv.org/abs/2505.06120' },
   },

@@ -15,10 +15,10 @@ const geist = Geist({ subsets: ['latin'], display: 'swap' })
 
 const PATH = '/orchestrator-lab'
 const DESCRIPTION =
-  'Six live weeks for founders with Frank Riemer. Design an agent system for one real job, prove that it works and put it to work. Ten seats, from 1 February 2027, €1,490 plus VAT.'
+  'A six-week live residency for founders with Frank Riemer. Put AI agents on one real job in your own company, prove they get it right, and keep the system. Ten seats, from 1 February 2027, €1,490 plus VAT.'
 
 export const metadata = createMetadata({
-  title: 'Orchestrator Lab: build the intelligence your company runs on',
+  title: 'AI-Native Residency: rebuild how your company runs',
   description: DESCRIPTION,
   path: PATH,
   image: '/images/orchestrator-lab/og-blueprint.jpg',
@@ -27,7 +27,7 @@ export const metadata = createMetadata({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: 'The Orchestrator Lab',
+  name: 'AI-Native Residency',
   description: DESCRIPTION,
   url: `${siteConfig.url}${PATH}`,
   provider: { '@type': 'Organization', name: siteConfig.shortName, url: siteConfig.url },
@@ -67,6 +67,7 @@ const INCLUDED = [
 ]
 
 const QUESTIONS: [string, ReactNode][] = [
+  ['Why is it called a residency?', 'You learn on a real case, and someone experienced reviews your work every week. Your case is a job in your own company. Everything is online and you keep running your business. We don’t invest and we take no shares.'],
   ['Do I have to write code?', 'No. Claude Code writes the code, and you specify it and test it. If you do write code, you go further into the server and the evaluation. You need a computer you can install software on, and a paid Claude plan that includes Claude Code. Your system is plain files, so it can move to another tool later.'],
   ['How much time does it take?', 'Four to five hours a week, including the live session.'],
   ['Which job should I bring?', 'One that matters, comes back at least every month and leaves something you can check. For these six weeks, leave out anything that moves money by itself or decides about somebody’s job.'],
@@ -75,7 +76,7 @@ const QUESTIONS: [string, ReactNode][] = [
   ['What if I change my mind?', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
   ['What if my system does not pass by week six?', 'Passing means your system gets through the evaluation you wrote for your own job in week five, on cases you and Frank agreed. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
   ['What do I keep?', 'All of it: your mission, memory, tools, evaluation and handover, and the reference system it started from. It runs on your own accounts and stays yours.'],
-  ['What is the founding year?', 'Starlight Intelligence opens a year of live evenings on 27 January 2027, and your place is included. If you get your lab fee back, the year ends with it, or you keep it for €1,000. It opens with at least eight people, and lab members count. If it does not open, the lab runs as planned.'],
+  ['What is the founding year?', 'Starlight Intelligence opens a year of live evenings on 27 January 2027, and your place is included. If you get your fee back, the year ends with it, or you keep it for €1,000. It opens with at least eight people, and residents count. If it does not open, the residency runs as planned.'],
   ['Can I study something before I decide?', <>Yes. We sorted <Link className={LINK} href="/orchestrator-lab/talks">sixteen talks</Link> and marked the clips to open first. They are free, and we don’t ask for your email.</>],
 ]
 
@@ -101,9 +102,9 @@ export default function OrchestratorLabPage(): ReactElement {
         <System
           intro={
             <>
-              <h1 className="max-w-[9.2em] text-[clamp(2.9rem,5.6vw,5.6rem)] font-medium leading-[0.99] tracking-[-0.055em] text-balance">Build the intelligence your company runs on.</h1>
+              <h1 className="max-w-[7.6em] text-[clamp(2.9rem,5.6vw,5.6rem)] font-medium leading-[0.99] tracking-[-0.055em] text-balance">Rebuild how your company runs.</h1>
               <p className="mt-7 max-w-[33rem] text-pretty text-xl leading-[1.5] text-white/85">
-                Orchestrator Lab is six live weeks for founders. You design an agent system for one real job, prove that it works and put it to work, with Frank Riemer.
+                The AI-Native Residency is six live weeks for founders, with Frank Riemer. You put AI agents on one real job in your own company, prove they get it right, and keep the system.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a href="#call" className={`${BUTTON} bg-white text-void hover:bg-white/85 focus-visible:ring-white focus-visible:ring-offset-void`}>Ask for a 20-minute call</a>
@@ -240,8 +241,8 @@ export default function OrchestratorLabPage(): ReactElement {
             <p className="mt-3 text-pretty text-lg leading-relaxed text-void/80">You set its test in week five. If you came every week, handed in your work, and it still doesn’t pass by 26 March, you get all your money back.</p>
           </div>
           <div>
-            <h3 className="text-2xl font-medium tracking-[-0.03em]">Made for people who answer for the result</h3>
-            <p className="mt-3 text-pretty text-lg leading-relaxed text-void/80">You run a company, a practice or a team, and use AI most days. It is the wrong place for an introduction to AI, or if you want someone to build the system for you.</p>
+            <h3 className="text-2xl font-medium tracking-[-0.03em]">Made for founders who are the bottleneck</h3>
+            <p className="mt-3 text-pretty text-lg leading-relaxed text-void/80">You run a company, a practice or a team. You use AI most days, and too much still waits for you. It is the wrong place for an introduction to AI, or if you want someone to build the system for you.</p>
           </div>
         </div>
       </section>

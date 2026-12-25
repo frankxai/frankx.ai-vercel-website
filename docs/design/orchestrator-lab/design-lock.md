@@ -14,6 +14,16 @@ Frank asked to study the AI labs and frontier companies first: their language, t
 | Regular weight, wide space, one accent with a meaning | Heavy type and orange fields | Medium Geist, black and paper, gold only for the human |
 | A claim, then its meaning in a lighter tone | Headline plus paragraph | The same two tones in every section |
 
+## Name and language, 25 December 2026 (proposal, Frank decides)
+
+Frank doubted every earlier name and asked for the language of buyers, partners and AI labs. We read 146 Reddit posts by owners and founders from the last year, Anthropic's guide for startups, Claude Frontier Academy, Y Combinator's current requests for startups and Garry Tan's talk on company brains.
+
+- Owners say "run my business" (35 of 146 posts), "bottleneck", "AI-native", "company brain". "Orchestrat-" appears in 5, "agentic" in 1. Part of this follows from the search words, so read it as vocabulary and not as a ranking.
+- Anthropic and Y Combinator use "AI-native company", and Anthropic calls its hands-on program a residency: practice on real cases, then a system at your own organization.
+- Proposal: **AI-Native Residency**, with the headline "Rebuild how your company runs." Week two calls memory the company brain, and the offer names founders who are the bottleneck.
+- "Residency" can suggest an accelerator or a place to live, so the first question on the page explains it. No owner used the word.
+- The web address stays `/orchestrator-lab`.
+
 ## Decisions
 
 - **Drawing.** Six plates, one for each week. Every number beside them belongs to the reference system: nine decisions and one stop in `mission.json`, five entries in `memory.jsonl`, three context files, five allowed actions and one that needs approval, six cases with three runs.
