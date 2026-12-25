@@ -1,13 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
-test('the blog streaming fallback links to the catalogue without a client bundle', () => {
-  const page = readFileSync(new URL('../../app/blog/(index)/page.tsx', import.meta.url), 'utf8')
-  const fallback = page.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]
-  assert.ok(fallback, 'The hidden React stream needs an HTML alternative')
-  assert.match(page, /fallback=\{<BlogSkeleton posts=\{allPosts\}/)
-  assert.match(fallback, /\.map\(/)
-  assert.match(fallback, /href=\{.\/blog\/\$\{post.slug\}/)
-  assert.match(fallback, /\{post.title\}/)
+// The route-level loading file creates a second Suspense boundary. Testing
+// only BlogPageClient misses articles left in a hidden React stream.
+test('the blog index sends the article grid without a script-dependent reveal', () => {
+  const route = new URL('../../app/blog/(index)/', import.meta.url)
+  const page = readFileSync(new URL('page.tsx', route), 'utf8')
+  assert.match(page, /<BlogPageClient\s/)
+  assert.match(page, /posts=\{allPosts\}/)
+  assert.doesNotMatch(page, /<Suspense\b/)
+  for (const ext of ['tsx', 'ts', 'jsx', 'js']) {
+    assert.equal(existsSync(new URL(`loading.${ext}`, route)), false)
+  }
 })
