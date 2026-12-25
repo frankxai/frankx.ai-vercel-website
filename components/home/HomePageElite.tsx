@@ -501,8 +501,8 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
               </div>
 
               <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
-                I write music with friends, publish books, and architect production AI systems.
-                Start with Star Show Us for the studio sound, or step straight into the blueprints and field guides.
+                Frank Riemer&rsquo;s Amsterdam studio for production AI architecture, original books,
+                and music. Inspect the live work, or join the builders&rsquo; room.
               </p>
 
               <div className="flex items-center gap-3">
@@ -530,6 +530,25 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 className="flex h-auto min-h-14 w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-center text-base font-medium leading-snug text-white backdrop-blur-xl transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] sm:w-auto sm:px-8 sm:py-0"
               >
                 <span className="text-balance">Meet the projects</span>
+              </Link>
+            </div>
+
+            {/* Circle-first doors: the architecture proof, then the builders' room. */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+              <Link
+                href="/ai-architect"
+                onClick={() => trackEvent('hero_cta_click', { type: 'ai_architect_review' })}
+                className="inline-flex items-center gap-1.5 rounded-sm text-emerald-200 underline decoration-emerald-200/30 underline-offset-4 transition-colors hover:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50"
+              >
+                Inspect the AI Architect review
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/inner-circle"
+                onClick={() => trackEvent('hero_cta_click', { type: 'inner_circle' })}
+                className="rounded-sm text-white/75 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              >
+                Join the Frontier Lab interest list
               </Link>
             </div>
 
@@ -1641,8 +1660,8 @@ export default function HomePageElite({
               href: '/blog/production-agent-patterns-7-pillars',
             },
           ]}
-          ctaLabel="Open the AI Architecture field guide"
-          ctaHref="/ai-architecture"
+          ctaLabel="Join the Frontier Lab interest list"
+          ctaHref="/inner-circle"
           color="emerald"
           mediaSide="right"
         />

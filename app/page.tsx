@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import HomePageElite from '@/components/home/HomePageElite'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
@@ -7,8 +8,12 @@ import { getAllBlogPosts } from '@/lib/blog'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { socialLinks } from '@/lib/social-links'
 
-export const metadata = createMetadata({
-  title: 'FrankX · Music, books and imagined worlds by Frank Riemer',
+// Absolute so the root `%s | FrankX` template does not re-brand the homepage;
+// every other route keeps its template.
+const HOME_TITLE = 'FrankX — AI Architect & Founder | Frank Riemer'
+
+const baseMetadata = createMetadata({
+  title: HOME_TITLE,
   description:
     "Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.",
   keywords: [
@@ -34,6 +39,11 @@ export const metadata = createMetadata({
   ],
   path: '/',
 })
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: { absolute: HOME_TITLE },
+}
 
 const siteUrl = siteConfig.url
 
