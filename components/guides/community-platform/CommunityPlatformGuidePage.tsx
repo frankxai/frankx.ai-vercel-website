@@ -231,7 +231,7 @@ function ResearchReleaseStatus({
         </p>
         <p>
           <span>Independent validation pending</span>
-          Starlight uses Circle. The other rows describe published evidence, not a trial of every product.
+          Starlight uses Circle. For the other platforms, check the dated sources and run your own trial.
         </p>
       </div>
 
