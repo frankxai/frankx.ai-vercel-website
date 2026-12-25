@@ -21,7 +21,7 @@ export type PartId = 'you' | 'mission' | 'memory' | 'tools' | 'agents' | 'evalua
 
 export const PARTS: { id: PartId; name: string; spec: string }[] = [
   { id: 'you', name: 'You', spec: 'goal, approval, exceptions' },
-  { id: 'mission', name: 'Specification', spec: '9 decision rules, 1 stop condition' },
+  { id: 'mission', name: 'Specification', spec: '9 rules, 1 stop condition' },
   { id: 'memory', name: 'Memory', spec: '5 dated facts, 3 files' },
   { id: 'tools', name: 'Tools', spec: '5 allowed, 1 needs approval' },
   { id: 'agents', name: 'Orchestration', spec: '1 agent, or 4 in parallel' },

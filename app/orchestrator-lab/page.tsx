@@ -136,7 +136,8 @@ export default function OrchestratorLabPage(): ReactElement {
               </div>
               <div className="col-span-2 lg:col-span-1 lg:col-start-3">
                 <p className="text-pretty text-lg leading-relaxed text-void/80 lg:hidden">{w.build}</p>
-                <p className="mt-3 max-w-[22rem] text-pretty text-lg font-medium leading-snug lg:mt-0 lg:text-xl lg:leading-snug">{w.yours}</p>
+                <p className="mt-4 text-[17px] text-void/70 lg:mt-0">Component you add</p>
+                <p className="mt-1 max-w-[22rem] text-pretty text-lg font-medium leading-snug lg:text-xl lg:leading-snug">{w.yours}</p>
               </div>
             </li>
           ))}
@@ -205,7 +206,7 @@ export default function OrchestratorLabPage(): ReactElement {
 
       <div className={`${geist.className} text-white`}>
         <Stage>
-          <Heading className="max-w-[9em]">Roles in a multi-agent workflow</Heading>
+          <Heading className="max-w-[9em]">Roles in a <span className="whitespace-nowrap">multi-agent</span> workflow</Heading>
           <p className="mt-6 max-w-[27rem] text-pretty text-xl leading-[1.5] text-white/85">A planner divides the work, three writers run in parallel, one step joins their output and an independent checker tests it. The gold fork is the owner, who approves the result. Each role has its own note.</p>
         </Stage>
       </div>
