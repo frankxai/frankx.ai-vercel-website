@@ -42,7 +42,7 @@ test('shared email capture has a named, labelled field and an inline privacy bou
 
   assert.doesNotMatch(signup, />Leave this field blank</)
   assert.match(signup, /aria-hidden="true"/)
-  assert.match(connectSignup, /name="website"/)
+  assert.match(connectSignup, /name=\{SPAM_CHECK_FIELD\}/)
   assert.match(connectSignup, /tabIndex=\{-1\}/)
   assert.match(connectSignup, /JSON\.stringify\(\{ email, website,/)
 })

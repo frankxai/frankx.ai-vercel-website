@@ -6,6 +6,7 @@ import { ikigaiBrandingEmail } from '@/lib/email-templates-ikigai'
 import { innerCircleWaitlistEmail } from '@/lib/email-templates-inner-circle'
 import { mvuRsvpConfirmation, mvuRsvpAlert } from '@/lib/email-templates-mvu'
 import { sanitizeIntent } from '@/lib/diagnostic/waitlist-intents'
+import { SIGNUP_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 import { emailRatelimit, getClientIdentifier } from '@/lib/ratelimit'
 import { siteConfig } from '@/lib/seo'
 
@@ -398,11 +399,14 @@ export async function POST(request: NextRequest) {
     }
     const raw = body as Record<string, unknown>
 
-    // Honeypot — bots fill hidden fields humans never see. Silently 200 so the
-    // bot believes it succeeded while we create nothing.
+    // Honeypot: a filled hidden field creates nothing. Say so, because autofill
+    // and browsing assistants fill it for real people, who can then try again.
     const honeypot = raw.website ?? raw.company
     if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
-      return NextResponse.json({ success: true, message: 'Successfully subscribed!' })
+      return NextResponse.json(
+        { error: SIGNUP_SPAM_CHECK_MESSAGE, code: SPAM_CHECK_CODE },
+        { status: 422 },
+      )
     }
 
     const email = String(raw.email ?? '').trim().toLowerCase()

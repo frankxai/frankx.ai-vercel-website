@@ -14,6 +14,7 @@ import {
   rolesFor,
   type PriceBand,
 } from '@/lib/diagnostic/demand'
+import { SPAM_CHECK_CODE, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 import { cn } from '@/lib/utils'
 
 interface EmailSignupProps {
@@ -79,8 +80,8 @@ export function EmailSignup({
   const painId = useId()
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
-  // Honeypot — a hidden field real users never see. Bots that auto-fill inputs
-  // trip it, and the API silently discards those submissions.
+  // Honeypot: a hidden field. When it is filled the API refuses the signup, and
+  // the field is emptied so that trying again works.
   const [website, setWebsite] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -122,6 +123,7 @@ export function EmailSignup({
       const data = await response.json()
 
       if (!response.ok) {
+        if (data.code === SPAM_CHECK_CODE) setWebsite('')
         throw new Error(data.error || 'Failed to subscribe')
       }
 
@@ -272,7 +274,8 @@ export function EmailSignup({
         id={hpId}
         aria-hidden="true"
         type="text"
-        name="website"
+        name={SPAM_CHECK_FIELD}
+        aria-label={SPAM_CHECK_LABEL}
         tabIndex={-1}
         autoComplete="off"
         value={website}

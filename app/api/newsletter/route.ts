@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { SIGNUP_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -146,10 +147,13 @@ export async function POST(request: NextRequest) {
       raw = Object.fromEntries(formData.entries())
     }
 
-    // Keep the compatibility route safe for old forms while centralizing storage.
+    // Same hidden spam check as /api/subscribe: store nothing and say so.
     const honeypot = raw.website ?? raw.company
     if (typeof honeypot === 'string' && honeypot.trim()) {
-      return NextResponse.json({ success: true, message: 'Successfully subscribed!' })
+      return NextResponse.json(
+        { error: SIGNUP_SPAM_CHECK_MESSAGE, code: SPAM_CHECK_CODE },
+        { status: 422 },
+      )
     }
 
     const email = String(raw.email ?? '').trim().toLowerCase()

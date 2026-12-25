@@ -60,6 +60,7 @@ async function submitWaitlist(intent, source) {
     '@/lib/track': { trackWaitlistJoin() {} },
     '@/lib/utils': { cn: (...values) => values.filter(Boolean).join(' ') },
     '@/lib/diagnostic/demand': loadModule('lib/diagnostic/demand.ts'),
+    '@/lib/intake-spam-check': loadModule('lib/intake-spam-check.ts'),
   }, async (url, options) => {
     requests.push({ url, method: options.method, body: JSON.parse(options.body) })
     return { ok: true, json: async () => ({ success: true }) }

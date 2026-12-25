@@ -31,6 +31,16 @@ test('exact hub names and useful multiword phrases retain their strongest destin
   assert.equal(searchSiteItems('second brain')[0]?.href, '/guides/agentic-obsidian-second-brain')
 })
 
+test('service words lead to the pages for hiring Frank', () => {
+  const top = (query, limit) => searchSiteItems(query, limit).map((item) => item.href)
+  assert.equal(top('consulting', 1)[0], '/work-with-me')
+  assert.equal(top('hire Frank', 1)[0], '/work-with-me')
+  assert.equal(top('pricing', 1)[0], '/pricing')
+  assert.equal(top('coaching', 1)[0], '/coaching')
+  assert.equal(top('services', 1)[0], '/work-with-me')
+  assert.equal(top('book a call', 1)[0], '/connect')
+})
+
 test('empty queries retain the curated entrance and its requested limit', () => {
   assert.deepEqual(searchSiteItems(''), getCuratedSearchItems(12))
   assert.deepEqual(searchSiteItems(' \t\n ', 3), getCuratedSearchItems(3))
