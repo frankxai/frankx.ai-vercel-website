@@ -26,7 +26,12 @@ export function useWebsiteCheck() {
     const frame = requestAnimationFrame(() => {
       try {
         const saved = window.sessionStorage.getItem(KEY)
-        if (saved) setChecked(JSON.parse(saved) as Checked)
+        if (saved) {
+          const result = JSON.parse(saved) as Checked & { address?: string }
+          // Older reports kept the final URL only, after any redirects.
+          setForm({ address: result.address ?? result.pages[0]?.url ?? result.site, task: result.task })
+          setChecked(result)
+        }
       } catch {
         /* No storage: start with an empty form. */
       }
@@ -63,7 +68,7 @@ export function useWebsiteCheck() {
     const keep = () => {
       setChecked(now)
       try {
-        window.sessionStorage.setItem(KEY, JSON.stringify(now))
+        window.sessionStorage.setItem(KEY, JSON.stringify({ ...now, address }))
       } catch {
         /* The result stays on screen; it will not survive a reload. */
       }
