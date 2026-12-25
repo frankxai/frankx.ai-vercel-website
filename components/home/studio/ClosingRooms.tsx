@@ -73,10 +73,10 @@ export function FounderInvitation() {
           </p>
           <div className="flex flex-col gap-x-8 gap-y-3 sm:flex-row sm:items-center">
             <Link href="/founder-stack" className={`${primaryButton} w-full sm:w-auto`}>
-              Open the Founder Stack Map <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              Founder Stack Map <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link href="/start" className={textLink}>
-              Compare ways to work together
+              Ways to work together
             </Link>
           </div>
         </div>

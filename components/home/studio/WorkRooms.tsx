@@ -100,7 +100,7 @@ export function ReleaseRoom({ featuredTrack }: { featuredTrack: StudioTrack }) {
             {featuredTrack.title}
           </h2>
           <p className={`max-w-xl text-pretty text-lg leading-relaxed ${soft}`}>
-            Latin progressive house with violin and jazz. It keeps playing while you read the rest of the page.
+            Latin progressive house with violin and jazz, 4 minutes 26 seconds.
           </p>
           <ListenButton
             track={featuredTrack}
@@ -144,7 +144,7 @@ export function CharacterRoom() {
           <p className={`max-w-lg text-pretty text-lg leading-relaxed ${soft}`}>
             Mini Frank is an illustrated version of me, made with AI from my own photos. I use him in guides and stories.
             The storyboard guide documents the method: a character sheet that keeps the likeness, one action per scene, a
-            review at phone size and six prompts to copy. FRANK-Ω is my digital twin.
+            review at phone size and six prompts to copy. FRANK-Ω is the second character, drawn as my digital twin.
           </p>
           <div className="flex flex-col">
             <Link href="/frankx" className={textLink}>
