@@ -43,7 +43,7 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
         'bg-white/[0.03] [backdrop-filter:blur(24px)_saturate(150%)]',
         '[box-shadow:0_8px_32px_-8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
         // Transitions
-        'motion-safe:transition-all motion-safe:duration-300',
+        'motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-300',
         // Hover: lift + deeper shadow + emerald tint
         'hover:border-white/[0.18]',
         'motion-safe:hover:-translate-y-1',

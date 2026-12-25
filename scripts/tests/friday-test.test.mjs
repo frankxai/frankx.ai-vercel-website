@@ -14,6 +14,7 @@ for (const route of [guide, ...posts]) {
   test(route + ' compiles with real cover, visible questions and working lesson cross-links', async () => {
     const { data, content } = matter(read('content/' + route + '.mdx').toString())
     await compile(content, { remarkPlugins: [remarkGfm] })
+    assert.ok(!data.title.endsWith('?'))
     assert.equal(data.author, 'Frank Riemer')
     const cover = read('public' + data.image)
     assert.equal(cover.toString('ascii', 8, 12), 'WEBP')
@@ -41,5 +42,10 @@ test('the lab supplies its own fallback, keeps the reading page canonical and do
   const src = page.match(/<img src="([^"]+)"/)[1]
   assert.equal(src, '/images/editorial/friday-test/by-friday.webp')
   assert.ok(read('public' + src).length > 0)
-  assert.equal(read('public/downloads/friday-test/friday-test.zip').toString('ascii', 0, 2), 'PK')
+  assert.doesNotMatch(page, /<h1>[^<]*[?]<[/]h1>/)
+  const files = JSON.parse(read('data/friday-test/workshop.json').toString())
+  assert.equal(Object.keys(files).length, 15)
+  assert.ok(files['SKILL.md'] && files['extract_questions.py'])
+  assert.deepEqual(JSON.parse(files['inputs/cases.json']).map(c => c.answer), [1, 2, 0])
+  assert.match(read('app/downloads/friday-test/friday-test.zip/route.ts').toString(), /createJoeiZip/)
 })
