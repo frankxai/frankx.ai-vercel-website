@@ -84,6 +84,16 @@ const GUIDE_CATEGORIES = [
     slugs: ['modern-guide', 'skills-library-playbook', 'agent-collective-operating-system', 'founder-ai-stack-2026']
   },
   {
+    id: 'community',
+    title: 'Community building',
+    subtitle: 'Choose a platform, teach a first lesson and test an AI coach.',
+    description: 'Community architecture and teaching workflows from Starlight.',
+    icon: GraduationCap,
+    color: 'from-teal-500/20 to-cyan-500/20',
+    iconColor: 'text-teal-400',
+    slugs: ['community-platform-for-creators', 'circle-community-onboarding', 'circle-mcp-ai-coach']
+  },
+  {
     id: 'development',
     title: 'AI Development',
     subtitle: 'Code smarter, ship faster',
