@@ -1,25 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Check, Copy, Download, Printer, RotateCcw } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
+import { useEffect, useId, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 
-import { trackEvent } from '@/lib/analytics'
 import { blueprintText } from '@/lib/architect/blueprint-text'
-import { MAX_ENTRY_CHARS, MAX_QUESTIONS, MAX_REVISIONS, type Blueprint } from '@/lib/architect/schema'
+import { JOURNEYS, journeyById } from '@/lib/architect/journeys'
+import { MAX_ENTRY_CHARS, MAX_REVISIONS } from '@/lib/architect/schema'
 
 import { BlueprintSheet } from './BlueprintSheet'
 import { EXAMPLE } from './example'
+import { FOCUS, HEADING, KeepIt, PRIMARY, QUIET } from './parts'
 import { useArchitect, type Problem } from './useArchitect'
 
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-void'
-const PRIMARY = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-400 px-7 text-base font-semibold text-black transition-colors hover:bg-emerald-300 motion-reduce:transition-none ${FOCUS}`
-const QUIET = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-sm font-medium text-white/85 transition-colors hover:border-white/35 hover:text-white motion-reduce:transition-none ${FOCUS}`
-
-const STARTERS = [
-  'Client enquiries arrive by email and I answer each one by hand.',
-  'I publish every week, and turning one piece into the rest takes two days.',
-  'My team wants an assistant that can search our own documents.',
+const ELSEWHERE = [
+  { href: '/architect/website', name: 'Make my website agent ready', what: 'Get a free check of your pages, with quotes and fixes.' },
+  { href: '/ai-architect-academy', name: 'Become an AI Architect', what: 'See the learning path.' },
 ]
 
 const PROBLEMS: Record<Problem, ReactNode> = {
@@ -34,7 +30,7 @@ const PROBLEMS: Record<Problem, ReactNode> = {
   lost: 'That answer did not come through. Your words are still in the box, so you can send them again.',
 }
 
-function Composer({ label, placeholder, action, value, onChange, onSend, rows = 4, showLabel = true, box, children }: {
+function Composer({ label, placeholder, action, value, onChange, onSend, rows = 4, showLabel = true, children }: {
   label: string
   placeholder: string
   action: string
@@ -43,7 +39,6 @@ function Composer({ label, placeholder, action, value, onChange, onSend, rows = 
   onSend: (value: string) => void
   rows?: number
   showLabel?: boolean
-  box?: Ref<HTMLTextAreaElement>
   children?: ReactNode
 }) {
   const id = useId()
@@ -58,7 +53,6 @@ function Composer({ label, placeholder, action, value, onChange, onSend, rows = 
     <form onSubmit={submit}>
       <label htmlFor={id} className={showLabel ? 'mb-3 block font-medium text-white' : 'sr-only'}>{label}</label>
       <textarea
-        ref={box}
         id={id}
         name="message"
         autoComplete="off"
@@ -82,51 +76,9 @@ function Composer({ label, placeholder, action, value, onChange, onSend, rows = 
   )
 }
 
-function KeepIt({ blueprint, markdown }: { blueprint: Blueprint; markdown: () => string }) {
-  const [copied, setCopied] = useState<'yes' | 'no' | null>(null)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(markdown())
-      setCopied('yes')
-      trackEvent('architect_kept', { method: 'copy' })
-    } catch {
-      setCopied('no')
-    }
-  }
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `${blueprint.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'blueprint'}.md`
-    link.click()
-    URL.revokeObjectURL(url)
-    trackEvent('architect_kept', { method: 'download' })
-  }
-  const print = () => {
-    trackEvent('architect_kept', { method: 'print' })
-    window.print()
-  }
-  return (
-    <div>
-      <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={copy} className={QUIET}>
-          {copied === 'yes' ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-          {copied === 'yes' ? 'Copied' : 'Copy'}
-        </button>
-        <button type="button" onClick={download} className={QUIET}><Download className="h-4 w-4" aria-hidden />Download</button>
-        <button type="button" onClick={print} className={QUIET}><Printer className="h-4 w-4" aria-hidden />Print</button>
-      </div>
-      <p role="status" className="mt-2 text-sm text-white/70">
-        {copied === 'no' ? 'Your browser blocked copying. Use Download.' : ''}
-      </p>
-    </div>
-  )
-}
-
 export function ArchitectDesk() {
-  const { entries, question, offer, text, setText, draft, busy, problem, send, startOver, bringBack } = useArchitect()
+  const { journey, setJourney, entries, question, offer, text, setText, draft, busy, problem, send, startOver, bringBack } = useArchitect()
   const heading = useRef<HTMLHeadingElement>(null)
-  const firstBox = useRef<HTMLTextAreaElement>(null)
 
   const last = entries.at(-1)
   const blueprints = entries.filter(entry => entry.from === 'blueprint')
@@ -151,7 +103,7 @@ export function ArchitectDesk() {
     }
   }, [writing])
 
-  const h1 = 'scroll-mt-32 text-balance font-display font-semibold tracking-[-0.035em] text-white focus:outline-none'
+  const chosen = journeyById(journey)
   const answers = entries.filter(entry => entry.from === 'visitor')
 
   return (
@@ -159,17 +111,30 @@ export function ArchitectDesk() {
       <div className="lg:sticky lg:top-32 lg:self-start print:hidden">
         {stage === 'start' ? (
           <>
-            <h1 className={`${h1} text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.98]`}>Design your AI system</h1>
+            <h1 className={`${HEADING} text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.98]`}>Design your AI system</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
-              Describe one job you want done differently. The AI Architect asks up to three questions,
-              then writes a one-page blueprint that you keep. It is free and asks for no email.
+              Choose a goal and describe your work. The AI Architect asks a few questions, then writes a
+              one-page blueprint that you keep. It is free and asks for no email.
             </p>
-            <div className="mt-8">
+            <fieldset className="mt-8">
+              <legend className="mb-3 font-medium text-white">What do you want to design?</legend>
+              <div className="flex flex-wrap gap-2">
+                {JOURNEYS.map(({ id, name }) => (
+                  <label
+                    key={id}
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/15 px-4 text-sm font-medium text-white/85 transition-colors hover:border-white/35 hover:text-white has-[:checked]:border-emerald-400 has-[:checked]:bg-emerald-400/10 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-400 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-void motion-reduce:transition-none"
+                  >
+                    <input type="radio" name="journey" value={id} checked={id === journey} onChange={() => setJourney(id)} className="sr-only" />
+                    {name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="mt-7">
               <Composer
-                label="What are you building, or what eats your week?"
-                placeholder="I run a small studio. Every Monday I…"
+                label={chosen.label}
+                placeholder={chosen.placeholder}
                 action="Start my blueprint"
-                box={firstBox}
                 value={text}
                 onChange={setText}
                 onSend={send}
@@ -178,21 +143,18 @@ export function ArchitectDesk() {
             {bringBack ? (
               <button type="button" onClick={bringBack} className={`${QUIET} mt-5`}>Bring back what I cleared</button>
             ) : null}
-            <div className="mt-7">
-              <p className="text-sm text-white/70">Or start from one of these</p>
-              <ul className="mt-3 space-y-2">
-                {STARTERS.map(starter => (
-                  <li key={starter}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setText(starter)
-                        firstBox.current?.focus()
-                      }}
-                      className={`w-full rounded-2xl border border-white/10 px-4 py-3 text-left text-[0.95rem] leading-6 text-white/80 transition-colors hover:border-white/30 hover:text-white motion-reduce:transition-none ${FOCUS}`}
-                    >
-                      {starter}
-                    </button>
+            <div className="mt-8 border-t border-white/10 pt-5">
+              <p className="text-sm text-white/70">Two goals have their own page</p>
+              <ul className="mt-1">
+                {ELSEWHERE.map(({ href, name, what }) => (
+                  <li key={href}>
+                    <Link href={href} className={`group flex min-h-14 items-center justify-between gap-4 rounded-xl py-2.5 ${FOCUS}`}>
+                      <span>
+                        <span className="block font-medium text-white">{name}</span>
+                        <span className="block text-sm leading-6 text-white/70">{what}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-white/60 transition-colors group-hover:text-emerald-300 motion-reduce:transition-none" aria-hidden />
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -202,7 +164,7 @@ export function ArchitectDesk() {
 
         {stage === 'working' ? (
           <>
-            <h1 ref={heading} tabIndex={-1} className={`${h1} text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]`}>
+            <h1 ref={heading} tabIndex={-1} className={`${HEADING} text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]`}>
               {writing ? 'Writing your blueprint…' : 'Reading what you wrote…'}
             </h1>
             <span aria-hidden className="mt-8 block h-3 w-3 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
@@ -211,8 +173,8 @@ export function ArchitectDesk() {
 
         {stage === 'question' && question ? (
           <>
-            <p className="text-sm text-white/70">Question {asked} of up to {MAX_QUESTIONS}</p>
-            <h1 ref={heading} tabIndex={-1} className={`${h1} mt-3 text-[clamp(1.75rem,3.2vw,2.9rem)] leading-[1.12]`}>{question.question}</h1>
+            <p className="text-sm text-white/70">Question {asked} of up to {chosen.questions}</p>
+            <h1 ref={heading} tabIndex={-1} className={`${HEADING} mt-3 text-[clamp(1.75rem,3.2vw,2.9rem)] leading-[1.12]`}>{question.question}</h1>
             <p className="mt-4 max-w-xl leading-7 text-white/75">{question.why}</p>
             <ul className="mt-7 space-y-2.5">
               {question.options.map(option => (
@@ -249,7 +211,7 @@ export function ArchitectDesk() {
 
         {stage === 'done' && blueprint ? (
           <>
-            <h1 ref={heading} tabIndex={-1} className={`${h1} text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.03]`}>Your blueprint is ready</h1>
+            <h1 ref={heading} tabIndex={-1} className={`${HEADING} text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.03]`}>Your blueprint is ready</h1>
             <p className="mt-4 max-w-xl leading-7 text-white/75">
               An AI wrote it from what you told it, so check it before you build on it. It stays in this
               browser tab until you close the tab. Copy or download it to keep it.
@@ -257,7 +219,7 @@ export function ArchitectDesk() {
             <div className="mt-6">
               <KeepIt
                 key={blueprints.length}
-                blueprint={blueprint}
+                name={blueprint.title}
                 markdown={() => blueprintText(blueprint, offer ?? undefined, window.location.origin)}
               />
             </div>

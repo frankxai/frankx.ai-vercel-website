@@ -1,12 +1,14 @@
 import { z } from 'zod'
 
+import { JOURNEY_IDS, JOURNEYS, journeyById } from './journeys.ts'
 import { OFFER_IDS } from './offers.ts'
 
-export const MAX_QUESTIONS = 3
+const MOST_QUESTIONS = Math.max(...JOURNEYS.map(journey => journey.questions))
 export const MAX_REVISIONS = 4
 export const MAX_ENTRY_CHARS = 1500
-export const MAX_ENTRIES = 2 * (MAX_QUESTIONS + MAX_REVISIONS) + 3
-export const MAX_BODY_BYTES = 80_000
+export const MAX_ENTRIES = 2 * (MOST_QUESTIONS + MAX_REVISIONS) + 3
+/** Bytes, so a long conversation in Cyrillic or Japanese fits as well. */
+export const MAX_BODY_BYTES = 160_000
 
 // Limits sit well above the length each description asks for. One long sentence should not fail a turn.
 export const questionSchema = z.object({
@@ -26,7 +28,7 @@ export const blueprintSchema = z.object({
   })).min(3).max(6).describe('The steps in the order the work moves through them.'),
   first_build: z.object({
     scope: z.string().max(800).describe('The smallest version worth running, built from things they already have.'),
-    done_when: z.string().max(480).describe('An observable check that a stranger could run.'),
+    done_when: z.string().max(900).describe('A test run to the real end, then the result compared with today and what would make them stop. Two or three sentences.'),
   }),
   steps: z.array(z.string().max(480)).min(3).max(5).describe('What to do this week, in order. One sentence each.'),
   risk: z.object({
@@ -74,8 +76,9 @@ export type Entry = z.infer<typeof entrySchema>
 
 /** Visitor speaks first and last, and turns alternate. Anything else is not our client. */
 export const requestSchema = z.object({
+  journey: z.enum(JOURNEY_IDS).default('job'),
   entries: z.array(entrySchema).min(1).max(MAX_ENTRIES),
 }).refine(({ entries }) => entries.every((entry, i) => (i % 2 === 0) === (entry.from === 'visitor'))
   && entries.length % 2 === 1, 'Turns must alternate and end with the visitor.')
-  .refine(({ entries }) => entries.filter(e => e.from === 'question').length <= MAX_QUESTIONS
+  .refine(({ journey, entries }) => entries.filter(e => e.from === 'question').length <= journeyById(journey).questions
     && entries.filter(e => e.from === 'blueprint').length <= MAX_REVISIONS, 'Conversation is too long.')
