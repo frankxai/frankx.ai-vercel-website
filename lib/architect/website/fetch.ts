@@ -10,7 +10,7 @@ import { isPublicIp, publicUrl, sameSite } from './address.ts'
 export const USER_AGENT = 'FrankXSiteCheck/1.0 (+https://www.frankx.ai/architect/website)'
 const MAX_REDIRECTS = 4
 
-export type Fetched = { url: URL; status: number; type: string; body: string; cut: boolean; robotsTag: string }
+export type Fetched = { url: URL; status: number; type: string; body: string; cut: boolean; robotsTag: string | string[] }
 type Raw = { status: number; headers: IncomingHttpHeaders; body: Buffer; cut: boolean }
 
 export class FetchProblem extends Error {
@@ -56,7 +56,10 @@ export function get(url: URL, { lookup = publicLookup(), maxBytes, signal }: {
     }, response => {
       const status = response.statusCode ?? 0
       const finish = (body: Buffer, cut: boolean) => {
-        resolve({ status, headers: response.headers, body, cut })
+        // Node joins repeated headers with commas, but crawler names only scope one line.
+        const rules = response.headersDistinct['x-robots-tag']
+        const headers = rules && rules.length > 1 ? { ...response.headers, 'x-robots-tag': rules } : response.headers
+        resolve({ status, headers, body, cut })
         response.destroy()
       }
       if (status >= 300 && status < 400) return finish(Buffer.alloc(0), false)
@@ -128,7 +131,7 @@ export async function fetchPublic(start: URL, {
       continue
     }
     const type = String(raw.headers['content-type'] ?? '')
-    return { url, status: raw.status, type, body: text(raw.body, type), cut: raw.cut, robotsTag: String(raw.headers['x-robots-tag'] ?? '') }
+    return { url, status: raw.status, type, body: text(raw.body, type), cut: raw.cut, robotsTag: raw.headers['x-robots-tag'] ?? '' }
   }
   throw new FetchProblem('unreachable')
 }

@@ -108,10 +108,13 @@ function forms(pages: Page[]): Check {
   for (const { page, fields } of all) {
     const nameless = fields.filter(field => !field.hidden && !field.label)
     // The same newsletter form in every footer is one problem. A form that differs in labels or visibility is its own.
-    const id = JSON.stringify(fields.map(({ kind, name, label, hidden }) => [kind, name, label, hidden]))
+    const id = JSON.stringify(fields.map(({ kind, name, label, hidden, ariaHidden }) => [kind, name, label, hidden, ariaHidden]))
     if (seen.has(id)) continue
     seen.add(id)
     if (nameless.length) problems.push(`A form on ${shownPath(page.url)} has ${nameless.length === 1 ? 'a field' : `${nameless.length} fields`} without a label${nameless.some(field => field.name) ? ` (${list(nameless.map(field => field.name).filter(Boolean).slice(0, 4))})` : ''}.`)
+    if (fields.some(field => !field.hidden && field.ariaHidden)) {
+      problems.push(`A form on ${shownPath(page.url)} has a field hidden from screen readers by aria-hidden. Check this setting on the field and its parent elements.`)
+    }
     for (const trap of fields.filter(field => field.hidden && TYPED.has(field.kind) && (field.label || field.name))) {
       problems.push(`A form on ${shownPath(page.url)} has a field hidden from people or from screen readers, named “${(trap.label || trap.name).slice(0, 60)}”. If it is a spam trap, an assistant that fills it in may lose the enquiry.`)
     }
