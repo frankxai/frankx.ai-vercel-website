@@ -11,9 +11,9 @@ import type { StudioTrack } from './types'
 const heroHeadline = 'Get extraordinary with AI'
 
 const takeaways = [
-  { href: '/acos', strong: `${ACOS_SURFACE.skills} open-source skills`, rest: 'to use today' },
+  { href: '/acos', strong: `${ACOS_SURFACE.skills} open-source skills`, rest: 'for Claude Code' },
   { href: '/books', strong: 'Books', rest: 'to read free in your browser' },
-  { href: '/music-lab', strong: 'Instruments', rest: 'to play right on the page' },
+  { href: '/music-lab', strong: 'Instruments', rest: 'to play in your browser' },
 ]
 
 export function StudioOpening({ featuredTrack }: { featuredTrack: StudioTrack }) {
@@ -47,8 +47,8 @@ export function StudioOpening({ featuredTrack }: { featuredTrack: StudioTrack })
           </h1>
           <AmbitionLine />
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-[#eadcc8] sm:text-xl">
-            Tell my AI Architect about one job. It asks a few questions, then writes you a one-page plan to keep.
-            Free, and no email needed.
+            Describe one job to my AI Architect. It asks up to three questions and writes a one-page system blueprint:
+            who does each step, what to build first and how to test it. Free, and no email needed.
           </p>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
             <TrackedLink type="architect" href="/architect" className={primaryButton}>

@@ -9,7 +9,7 @@ import { socialLinks } from '@/lib/social-links'
 export const metadata = createMetadata({
   title: 'Get extraordinary with AI | Frank Riemer',
   description:
-    "Tell Frank Riemer's AI Architect about one job and keep the one-page plan it writes. Plus open-source AI systems, music and books from Amsterdam.",
+    "Describe one job and get a one-page system blueprint from Frank Riemer's AI Architect. Plus open-source skills for Claude Code, architecture starters, books and music.",
   keywords: [
     'Frank Riemer',
     'FrankX',
@@ -107,12 +107,17 @@ const homepageFAQs = [
   {
     question: 'Where should I begin?',
     answer:
-      'Bring one job to the AI Architect and keep the plan it writes. If you would rather look around first, play Star Show Us or open a book.',
+      'Describe one job to the AI Architect and keep the blueprint it writes. If you want code, start with the Agentic Creator OS or the AI architecture hub.',
   },
   {
     question: 'What do I get from the AI Architect?',
     answer:
-      'A one-page plan for the job you describe: who does what, what to build first and what could go wrong. You can copy, download or print it. It is free and does not ask for your email.',
+      'A one-page blueprint. It assigns each step to a person, software or an AI agent, defines the first version and the test it has to pass, and names the likeliest failure with a guard against it. You can copy, download or print it. It is free and does not ask for your email.',
+  },
+  {
+    question: 'What happens to what I type into the AI Architect?',
+    answer:
+      'Your words go to an AI model that writes the answer, and this site does not save them. Leave out passwords and client names. An AI writes the blueprint, so check it before you build on it.',
   },
   {
     question: 'What can I use for free?',

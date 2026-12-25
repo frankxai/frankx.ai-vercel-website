@@ -11,17 +11,17 @@ const systems = [
   {
     href: '/acos',
     title: 'Agentic Creator OS',
-    line: `The system I build with, open source. ${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands for Claude Code.`,
+    line: `The Claude Code setup I build with: ${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands, open source under Apache 2.0.`,
   },
   {
     href: '/ai-architecture',
     title: 'AI architecture hub',
-    line: 'Open a working system, see what every part does, and start from its code.',
+    line: 'Starter code for a retrieval app and an agent team, with a diagram of what each component does.',
   },
   {
     href: '/products',
-    title: 'Everything you can take home',
-    line: 'Code, a workbook, guides and books, all free to open today.',
+    title: 'Free code, guides and books',
+    line: 'What you can use today, with the kits still in development listed separately.',
   },
 ]
 
@@ -36,14 +36,23 @@ export function SystemsRoom() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-6 lg:col-span-5">
             <h2 id="studio-systems" className={heading}>
-              Bring one job, leave with a plan
+              How the AI Architect designs a system
             </h2>
             <p className={`text-pretty text-lg leading-relaxed ${soft}`}>
-              You describe the job in your own words. The AI Architect works out who does what, what to build first and
-              what could go wrong. Then it puts all of it on one page that you can copy, download or print.
+              You describe the work as it happens today. The AI Architect assigns each step to a person, to ordinary
+              software or to an AI agent. An agent gets a step only when it needs judgment over messy input, and
+              anything that sends, publishes, pays or deletes waits for a person.
             </p>
             <p className={`text-pretty text-lg leading-relaxed ${soft}`}>
-              It also tells you when you do not need AI yet. This bakery gets a spreadsheet first.
+              Every blueprint names the first version to build, a test it has to pass and the likeliest failure. It
+              prefers the simplest design that works, the starting point Anthropic recommends in{' '}
+              <a
+                href="https://www.anthropic.com/research/building-effective-agents"
+                className={`underline underline-offset-4 ${ink} ${focusRing}`}
+              >
+                Building effective agents
+              </a>
+              . Some jobs need no AI at all.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -91,8 +100,7 @@ export function ReleaseRoom({ featuredTrack }: { featuredTrack: StudioTrack }) {
             {featuredTrack.title}
           </h2>
           <p className={`max-w-xl text-pretty text-lg leading-relaxed ${soft}`}>
-            Latin progressive house, with violin and a little jazz in it. Press play and it keeps going while you look
-            around.
+            Latin progressive house with violin and jazz. It keeps playing while you read the rest of the page.
           </p>
           <ListenButton
             track={featuredTrack}
@@ -100,10 +108,10 @@ export function ReleaseRoom({ featuredTrack }: { featuredTrack: StudioTrack }) {
           />
           <div className="flex flex-col gap-x-8 gap-y-1 pt-2 sm:flex-row">
             <Link href="/music" className={textLink}>
-              Hear the rest of the music <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Listen to more music <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/music-lab" className={textLink}>
-              Play the violin yourself <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Open the Music Lab instruments <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -131,22 +139,22 @@ export function CharacterRoom() {
         </div>
         <div className="flex flex-col justify-end gap-6 lg:col-span-6 lg:col-start-7">
           <h2 id="studio-cast" className={heading}>
-            The studio has a cast
+            Mini Frank and FRANK-Ω
           </h2>
           <p className={`max-w-lg text-pretty text-lg leading-relaxed ${soft}`}>
-            Mini Frank is the small, animated version of me who turns up in the stories and the artwork. FRANK-Ω is my
-            digital twin. The copper robot looks after the books, and the red lobster decides when something is ready to
-            ship.
+            Mini Frank is an illustrated version of me, made with AI from my own photos. I use him in guides and stories.
+            The storyboard guide documents the method: a character sheet that keeps the likeness, one action per scene, a
+            review at phone size and six prompts to copy. FRANK-Ω is my digital twin.
           </p>
           <div className="flex flex-col">
             <Link href="/frankx" className={textLink}>
               Meet FRANK-Ω <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/guides/mini-me-storyboard" className={textLink}>
-              Make a small version of yourself <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Read the storyboard guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/frank-riemer" className={textLink}>
-              Meet the full-size Frank <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              About Frank Riemer <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -177,14 +185,15 @@ export function BookShelf({ books }: { books: StudioBook[] }) {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-4">
             <h2 id="studio-books" className={heading}>
-              Read one tonight
+              Books you can read online
             </h2>
             <p className={`max-w-lg text-lg leading-relaxed ${soft}`}>
-              Every published chapter opens in your browser, free and without an account.
+              Essays on intelligence and creative work, poetry and fiction. Every published chapter is free and needs no
+              account.
             </p>
           </div>
           <Link href="/books" className={textLink}>
-            See the whole shelf <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            See all books <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
         <ul className="grid gap-10 sm:grid-cols-3 sm:gap-8">
@@ -223,15 +232,15 @@ export function WritingRoom({ latestPosts }: { latestPosts: StudioPost[] }) {
       <div className={`${shell} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="flex flex-col gap-5 lg:col-span-4">
           <h2 id="studio-writing" className={heading}>
-            Notes from the build
+            Articles on AI systems
           </h2>
-          <p className={`text-lg leading-relaxed ${soft}`}>What I tried, what held up and how you can do it too.</p>
+          <p className={`text-lg leading-relaxed ${soft}`}>Agent architecture, published prices, evaluation and the tools I build with.</p>
           <div className="flex flex-col">
             <Link href="/blog" className={textLink}>
               Read all articles <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/library" className={textLink}>
-              Browse the books I learn from <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Browse the book reviews <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

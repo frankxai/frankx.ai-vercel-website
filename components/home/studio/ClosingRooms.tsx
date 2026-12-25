@@ -6,15 +6,15 @@ import { focusRing, heading, ink, lamp, primaryButton, shell, soft, textLink } f
 import type { StudioFaq } from './types'
 
 const rooms = [
-  { href: '/tools', name: 'Tools', line: 'An ROI calculator, a strategy canvas and more, in your browser' },
-  { href: '/guides', name: 'Guides', line: 'Step by step, with the decisions left in' },
-  { href: '/students', name: 'Students', line: 'Free workshops and prompts for learning AI' },
-  { href: '/watch', name: 'Watch', line: 'Videos worth your evening' },
-  { href: '/mental-models', name: 'Mental models', line: 'Eight ways to think a problem through' },
-  { href: '/design-lab', name: 'Design Lab', line: 'AI coding agents, all given the same design brief' },
-  { href: '/lab', name: 'The lab', line: 'Research and infographics from the workshop of FRANK-Ω' },
-  { href: '/ecosystem', name: 'The ecosystem', line: 'Every project, and how they fit together' },
-  { href: '/map', name: 'The map', line: 'Skill packs to install and public work to follow' },
+  { href: '/tools', name: 'Tools', line: 'Free browser tools, including an AI ROI calculator and a strategy canvas' },
+  { href: '/guides', name: 'Guides', line: 'Step-by-step guides to AI writing, image, video, voice and music tools' },
+  { href: '/students', name: 'Students', line: 'Free AI courses from Anthropic, Google, MIT and others, in one list' },
+  { href: '/watch', name: 'Watch', line: 'Selected lectures and talks, from Andrej Karpathy to 3Blue1Brown' },
+  { href: '/mental-models', name: 'Mental models', line: 'Eight thinking models, each applied to AI architecture' },
+  { href: '/design-lab', name: 'Design Lab', line: 'AI coding agents compared on the same design brief' },
+  { href: '/lab', name: 'The lab', line: 'InfoGenius, which researches a topic and draws the infographic' },
+  { href: '/ecosystem', name: 'The ecosystem', line: 'The systems behind FrankX, grouped by purpose' },
+  { href: '/map', name: 'The map', line: 'Public repositories, and skill packs you can install' },
 ]
 
 export function MoreRooms() {
@@ -22,7 +22,7 @@ export function MoreRooms() {
     <section data-home-section="more" aria-labelledby="studio-more" className="bg-[#0e0b09] py-20 sm:py-28">
       <div className={`${shell} flex flex-col gap-10`}>
         <h2 id="studio-more" className={heading}>
-          More doors to try
+          Tools, courses and research
         </h2>
         <ul className="grid gap-x-12 border-t border-[#f6ecdd]/15 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
@@ -63,19 +63,20 @@ export function FounderInvitation() {
       <div className={`${shell} flex flex-col gap-10`}>
         <div className="flex max-w-xl flex-col gap-6">
           <h2 id="studio-founders" className={heading}>
-            If you run a company, come in
+            AI architecture for founders
           </h2>
           <p className={`text-pretty text-lg leading-relaxed ${soft} sm:text-xl`}>
-            I build AI systems inside founders&apos; businesses: the site, the agents, the business memory and the checks
-            that keep the work good. Start with ten private questions. They show you where the company is stuck, in about
-            four minutes.
+            I design and build AI systems inside founders&apos; businesses: the site, the agents, the business memory and
+            the quality checks. Before FrankX I built AI Center of Excellence frameworks for enterprise customers. The
+            Founder Stack Map is a private first step. Ten questions across five areas show what holds the company back,
+            in about four minutes.
           </p>
           <div className="flex flex-col gap-x-8 gap-y-3 sm:flex-row sm:items-center">
             <Link href="/founder-stack" className={`${primaryButton} w-full sm:w-auto`}>
-              Find what is stuck <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              Open the Founder Stack Map <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link href="/start" className={textLink}>
-              See every way to work together
+              Compare ways to work together
             </Link>
           </div>
         </div>
@@ -84,8 +85,8 @@ export function FounderInvitation() {
             Founder&apos;s Circle <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
           <p className={`text-[17px] leading-relaxed ${soft}`}>
-            Four hours with me each quarter for the decisions that shape the company. By application, and I read each one
-            myself.
+            Four hours of my time each quarter for decisions on architecture, product and AI, with a written brief. By
+            application, and I read each one myself.
           </p>
         </div>
         <p className={`max-w-xl text-base leading-relaxed ${soft}`}>
@@ -107,17 +108,17 @@ export function StudioLetters() {
       <div className={`${shell} grid items-center gap-10 lg:grid-cols-2 lg:gap-20`}>
         <div className="flex flex-col gap-5">
           <h2 id="studio-letters" className={heading}>
-            Get the next letter from the studio
+            The FrankX newsletter
           </h2>
           <p className={`max-w-lg text-pretty text-lg leading-relaxed ${soft}`}>
-            New music, new chapters and the systems I am building, with what I learned on the way.
+            New articles, AI systems, book chapters and music.
           </p>
         </div>
         <EmailSignup
           listType="newsletter"
           source="homepage-studio"
           placeholder="your@email.com"
-          buttonText="Send it to me"
+          buttonText="Subscribe"
           compact
           className="[&_button]:bg-[#e9b06a] [&_button]:text-[#1a120a] [&_button:hover]:bg-[#f4c588]"
         />
@@ -131,7 +132,7 @@ export function StudioQuestions({ faqs }: { faqs: StudioFaq[] }) {
     <section data-home-section="questions" aria-labelledby="studio-questions" className="bg-[#0e0b09] py-20 sm:py-28">
       <div className={`${shell} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <h2 id="studio-questions" className={`${heading} lg:col-span-4`}>
-          Before you ask
+          Questions about FrankX
         </h2>
         <div className="border-t border-[#f6ecdd]/15 lg:col-span-8">
           {faqs.map((faq) => (
