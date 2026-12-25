@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { usePathname } from 'next/navigation'
 import { bindMusicMediaSession, updateMusicMediaSessionState } from '@/lib/music-media-session'
 import { SUNO_ID, dockClearance, formatClock, queueNeighbor, routeMusicSuggestion, safeMediaUrl, suggestTracks, type PlaybackTrack } from '@/lib/music-playback'
+import './music-dock.css'
 
 type PlaybackState = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
 interface MusicContextValue {
@@ -29,17 +30,49 @@ function writeStored(key: string, value: string) {
   try { window.localStorage.setItem(key, value) } catch { /* storage blocked: preference lasts for this page only */ }
 }
 
-function TrackTile({ playing }: { playing: boolean }) {
+function trackInitials(title: string) {
+  const letters = title.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]?.toUpperCase() ?? '')
+  return letters.join('') || 'FX'
+}
+
+function ListeningMark({ title, playing, size }: { title: string; playing: boolean; size: 'bar' | 'stage' }) {
+  const stage = size === 'stage'
   return (
-    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-end justify-center gap-[3px] rounded-lg border border-white/10 bg-white/[0.04] pb-2.5">
-      {[0.55, 1, 0.75].map((height, index) => (
-        <span
-          key={index}
-          className={`w-[3px] rounded-full bg-emerald-300 ${playing ? 'motion-safe:animate-pulse' : 'opacity-60'}`}
-          style={{ height: `${Math.round(height * 16)}px`, animationDelay: `${index * 180}ms` }}
-        />
-      ))}
+    <span aria-hidden="true" className={stage ? 'relative grid h-40 w-40 place-items-center' : 'relative grid h-11 w-11 shrink-0 place-items-center'}>
+      <span className={`fx-disc absolute inset-0 rounded-full ${playing ? 'fx-disc-spin' : ''}`} />
+      <span className={`relative font-medium tracking-tight text-white ${stage ? 'font-display text-2xl' : 'font-sans text-[11px]'}`}>{trackInitials(title)}</span>
     </span>
+  )
+}
+
+function ChipGlyph({ playing, progress }: { playing: boolean; progress: number }) {
+  const radius = 16
+  const circumference = 2 * Math.PI * radius
+  return (
+    <svg aria-hidden="true" viewBox="0 0 40 40" className="h-9 w-9">
+      <circle cx="20" cy="20" r={radius} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="2" />
+      <circle
+        cx="20"
+        cy="20"
+        r={radius}
+        fill="none"
+        stroke="#6ee7b7"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray={circumference}
+        strokeDashoffset={circumference * (1 - progress)}
+        transform="rotate(-90 20 20)"
+      />
+      {playing ? (
+        <g fill="#6ee7b7">
+          <rect x="14" y="16" width="2.2" height="8" rx="1" />
+          <rect x="18.9" y="13" width="2.2" height="14" rx="1" />
+          <rect x="23.8" y="17" width="2.2" height="6" rx="1" />
+        </g>
+      ) : (
+        <path fill="#f4fff9" d="M17 13.5v13l10-6.5z" />
+      )}
+    </svg>
   )
 }
 
@@ -93,6 +126,8 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const activeRef = useRef<PlaybackTrack | null>(null)
   const attemptRef = useRef(0)
   const restoreFocusOnCollapseRef = useRef(false)
+  const focusSheetOnExpandRef = useRef(false)
+  const minimizeRef = useRef<HTMLButtonElement>(null)
   const requestId = useId()
   const panelId = useId()
   const pathname = usePathname()
@@ -297,6 +332,16 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
     }
   }, [expanded])
 
+  // When an active track expands on wide-bar routes, the disclosure row is hidden.
+  // Move focus to the visible Minimize control so keyboard users keep focus inside
+  // the aside (Escape still reaches its key handler) instead of falling to document.
+  useLayoutEffect(() => {
+    if (!expanded) { focusSheetOnExpandRef.current = false; return }
+    if (!focusSheetOnExpandRef.current) return
+    focusSheetOnExpandRef.current = false
+    if (active && document.activeElement === disclosureRef.current) minimizeRef.current?.focus()
+  }, [expanded, active])
+
   // Publish measured dock clearance (chrome height + bottom offset + safe-area).
   // Home collapsed: bottom-right chip; full-width emerald CTA must stop short via
   // --music-chip-reserve (qa-overlay-clearance.css) — chip alone cannot clear w-full.
@@ -330,6 +375,9 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   }, [expanded, isHome, collapsedChip, active, state])
 
   const subtitle = state === 'error' ? 'Playback unavailable' : state === 'loading' ? 'Loading audio…' : state === 'playing' ? 'Playing' : 'Paused'
+  const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0
+  const playingNow = state === 'playing' || state === 'loading'
+  const markTitle = active?.title || resumeTrack?.title || 'FrankX'
   return (
     <MusicContext.Provider value={{
       selectSuno,
@@ -355,8 +403,8 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
         onKeyDown={event => { if (event.key === 'Escape' && expanded) { event.preventDefault(); event.stopPropagation(); minimize() } }}
         className={
           collapsedChip
-            ? 'fixed bottom-3 right-3 z-50 flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white'
-            : 'fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white sm:inset-x-auto sm:right-5 sm:w-[min(34rem,calc(100vw-2.5rem))]'
+            ? 'fixed bottom-3 right-3 z-50 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#0a0a0b]/90 text-white shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl'
+            : 'fx-player-sheet fixed inset-x-2 bottom-2 z-50 mx-auto max-w-xl overflow-hidden rounded-[1.75rem] border border-white/10 text-white shadow-[0_28px_80px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 backdrop-blur-2xl sm:inset-x-auto sm:right-4 sm:w-[min(34rem,calc(100vw-2rem))]'
         }
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >
@@ -368,20 +416,20 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
             aria-controls={panelId}
             aria-expanded={expanded}
             aria-label={active?.title || 'Music by FrankX'}
-            className="flex h-12 w-12 flex-col items-center justify-center rounded-2xl text-center focus-visible:outline focus-visible:outline-emerald-300"
+            className="flex h-12 w-12 items-center justify-center rounded-full text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
           >
-            <span className="text-lg leading-none" aria-hidden="true">♪</span>
+            <ChipGlyph playing={playingNow} progress={active ? progress : 0} />
             <span className="sr-only" aria-live="polite">{active ? subtitle : 'Choose a soundtrack'}</span>
           </button>
         ) : (
         <div className="relative">
-        {active && (
-          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-white/10">
-            <span className="block h-full origin-left bg-emerald-300" style={{ transform: `scaleX(${duration ? Math.min(1, currentTime / duration) : 0})` }} />
+        {active && !expanded && (
+          <span aria-hidden="true" className="absolute inset-x-4 top-0 h-px bg-white/10">
+            <span className="block h-full origin-left bg-emerald-300" style={{ transform: `scaleX(${progress})` }} />
           </span>
         )}
-        <div className="flex min-h-16 items-center gap-1 px-3 py-2">
-          <TrackTile playing={state === 'playing'} />
+        <div className={`flex min-h-16 items-center gap-2 px-3 py-2 ${expanded && active ? 'hidden' : ''}`}>
+          <ListeningMark title={markTitle} playing={state === 'playing'} size="bar" />
           <button
             ref={disclosureRef}
             type="button"
@@ -389,6 +437,7 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
               if (expanded) {
                 collapse()
               } else {
+                focusSheetOnExpandRef.current = true
                 setExpanded(true)
               }
             }}
@@ -396,17 +445,16 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
             aria-expanded={expanded}
             className="min-h-11 min-w-0 flex-1 rounded-lg px-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
           >
-            <span className="block truncate text-sm font-medium">{active?.title || (resumeId && resumeTrack?.title) || 'Music by FrankX'}</span>
+            <span className="block truncate font-sans text-sm font-medium tracking-tight">{active?.title || (resumeId && resumeTrack?.title) || 'Music by FrankX'}</span>
             <span className="block truncate text-xs text-white/65" aria-live="polite">{active ? subtitle : resumeId && resumeTrack ? 'Pick up where you left off' : `Choose a soundtrack · ${playable.length} tracks`}</span>
           </button>
-          {active && <button type="button" onClick={() => skip(-1)} aria-label="Previous track" className="hidden min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 sm:flex"><TransportIcon name="previous" /></button>}
-          {(active || resumeTrack) && <button type="button" onClick={toggle} aria-label={state === 'playing' || state === 'loading' ? 'Pause music' : active ? 'Play music' : `Play ${resumeTrack?.title}`} className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-emerald-300 text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"><TransportIcon name={state === 'playing' || state === 'loading' ? 'pause' : 'play'} /></button>}
-          {active && <button type="button" onClick={() => skip(1)} aria-label="Next track" className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"><TransportIcon name="next" /></button>}
-          {expanded && <button type="button" onClick={minimize} aria-label="Minimize player" className="min-h-11 min-w-11 rounded-lg text-xl text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">−</button>}
+          {!(expanded && active) && active && <button type="button" onClick={() => skip(-1)} aria-label="Previous track" className="hidden min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 sm:flex"><TransportIcon name="previous" /></button>}
+          {!(expanded && active) && (active || resumeTrack) && <button type="button" onClick={toggle} aria-label={playingNow ? 'Pause music' : active ? 'Play music' : `Play ${resumeTrack?.title}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-300 text-[#0a0a0b] shadow-[0_8px_24px_rgba(110,231,183,0.28)] transition-transform hover:bg-emerald-200 active:scale-95 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"><TransportIcon name={playingNow ? 'pause' : 'play'} /></button>}
+          {!(expanded && active) && active && <button type="button" onClick={() => skip(1)} aria-label="Next track" className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"><TransportIcon name="next" /></button>}
         </div>
         </div>
         )}
-        <div id={panelId} hidden={!expanded} className="max-h-[55dvh] overflow-y-auto overscroll-contain border-t border-white/10 p-4">
+        <div id={panelId} hidden={!expanded} className="max-h-[min(40rem,78dvh)] overflow-y-auto overscroll-contain border-t border-white/10 px-4 pb-4">
           {/* Always mounted; no src exists before a verified track is selected. The visible controls below drive it. */}
           <audio ref={audioRef} preload="none" hidden
             onPlay={() => { if (activeRef.current) { yieldOtherMedia(); setState('loading') } }}
@@ -418,8 +466,17 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
             onLoadedMetadata={() => { if (audioRef.current && Number.isFinite(audioRef.current.duration)) setDuration(audioRef.current.duration) }}
             onDurationChange={() => { if (audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0) setDuration(audioRef.current.duration) }}
             onError={() => { if (activeRef.current && audioRef.current?.getAttribute('src')) fail('This track is unavailable right now. Try another track or listen on Suno.') }} />
+          <button ref={minimizeRef} type="button" onClick={minimize} aria-label="Minimize player" className="mx-auto flex h-11 w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+            <span aria-hidden="true" className="h-1 w-9 rounded-full bg-white/35" />
+          </button>
           {active && (
-            <div className="mb-4">
+            <div className="mb-5">
+              <div className="flex flex-col items-center px-2 pb-2 text-center">
+                <ListeningMark title={active.title} playing={state === 'playing'} size="stage" />
+                <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-200/80">Now playing</p>
+                <p className="mt-1 max-w-full text-balance font-display text-2xl font-medium leading-tight tracking-tight">{active.title}</p>
+                <p className="mt-1 text-sm text-white/65" aria-live="polite">{subtitle}</p>
+              </div>
               <input
                 type="range"
                 min={0}
@@ -430,32 +487,37 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
                 disabled={!duration}
                 aria-label={`Seek in ${active.title}`}
                 aria-valuetext={`${formatClock(currentTime)} of ${formatClock(duration)}`}
-                className="h-11 w-full cursor-pointer accent-emerald-300 disabled:cursor-default disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+                className="fx-scrub"
+                style={{ ['--fx-progress' as string]: `${Math.round(progress * 100)}%` }}
               />
-              <div className="flex justify-between text-xs tabular-nums text-white/65">
+              <div className="flex justify-between px-0.5 font-sans text-xs tabular-nums text-white/65">
                 <span>{formatClock(currentTime)}</span>
                 <span>{duration ? formatClock(duration) : '–:––'}</span>
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button type="button" onClick={() => skip(-1)} className="min-h-11 rounded-full border border-white/20 px-3 text-sm sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">Previous</button>
-                <button type="button" role="switch" aria-checked={autoNext} onClick={toggleAutoNext} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
-                  <span aria-hidden="true" className={`relative h-4 w-7 rounded-full transition-colors ${autoNext ? 'bg-emerald-300' : 'bg-white/20'}`}>
-                    <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-[#0a0a0b] transition-transform motion-reduce:transition-none ${autoNext ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
+              <div className="mt-2 flex items-center justify-center gap-6">
+                <button type="button" onClick={() => skip(-1)} aria-label="Previous track" className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"><TransportIcon name="previous" /></button>
+                <button type="button" onClick={toggle} aria-label={playingNow ? 'Pause music' : 'Play music'} className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0a0a0b] shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-transform hover:bg-emerald-100 active:scale-95 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"><TransportIcon name={playingNow ? 'pause' : 'play'} /></button>
+                <button type="button" onClick={() => skip(1)} aria-label="Next track" className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"><TransportIcon name="next" /></button>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button type="button" role="switch" aria-checked={autoNext} onClick={toggleAutoNext} className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+                  <span aria-hidden="true" className={`relative h-5 w-9 shrink-0 overflow-hidden rounded-full transition-colors motion-reduce:transition-none ${autoNext ? 'bg-emerald-300' : 'bg-white/20'}`}>
+                    <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#0a0a0b] motion-reduce:transition-none ${autoNext ? 'left-4' : 'left-0.5'}`} />
                   </span>
-                  Autoplay next
+                  <span>Autoplay next</span>
                 </button>
                 <button type="button" onClick={stop} className="min-h-11 rounded-full px-3 text-sm text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300" aria-label="Stop music">Stop</button>
-                <a href={`https://suno.com/song/${active.sunoId}`} target="_blank" rel="noopener noreferrer" onClick={stop} className="ml-auto inline-flex min-h-11 items-center text-sm text-emerald-200 underline underline-offset-4">Listen on Suno</a>
+                <a href={`https://suno.com/song/${active.sunoId}`} target="_blank" rel="noopener noreferrer" onClick={stop} className="ml-auto inline-flex min-h-11 items-center text-sm text-emerald-200 underline-offset-4 hover:underline">Listen on Suno</a>
               </div>
             </div>
           )}
           {error && <p role="status" className="mb-3 text-sm text-amber-200">{error}</p>}
           {suggestion && <button type="button" className="mb-3 min-h-11 rounded-full border border-white/20 px-3 text-sm" onClick={() => search(suggestion)}>Suggest {suggestion}</button>}
           <form onSubmit={event => { event.preventDefault(); search() }}>
-            <label htmlFor={requestId} className="mb-2 block text-sm text-white/80">Find a soundtrack</label>
+            <label htmlFor={requestId} className="mb-2 block text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">Find a soundtrack</label>
             <div className="flex gap-2">
-              <input ref={searchRef} id={requestId} value={request} onChange={event => setRequest(event.target.value)} onFocus={loadSearchCatalog} placeholder="Piano, Arcanea, tech house…" className="min-h-11 min-w-0 flex-1 rounded-xl border border-white/25 bg-white/5 px-3 text-base focus-visible:outline focus-visible:outline-emerald-300" />
-              <button type="submit" className="min-h-11 rounded-full bg-white/10 px-4 text-sm">Find</button>
+              <input ref={searchRef} id={requestId} value={request} onChange={event => setRequest(event.target.value)} onFocus={loadSearchCatalog} placeholder="Piano, Arcanea, tech house…" className="min-h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-white/[0.06] px-4 text-base text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-emerald-300" />
+              <button type="submit" className="min-h-11 rounded-full bg-white px-4 text-sm font-medium text-[#0a0a0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">Find</button>
             </div>
           </form>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -463,11 +525,11 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
             {searched && <button type="button" onClick={clearSearch} className="min-h-11 rounded-full px-3 text-sm text-white/80 focus-visible:outline focus-visible:outline-emerald-300">Clear search</button>}
           </div>
           <p className="mt-4 text-xs text-white/65">{searched ? 'Matching tracks' : browseAll ? `${playable.length} tracks to play here` : 'Play here'}</p>
-          <ul className="mt-1 divide-y divide-white/10">
+          <ul className="mt-2 flex flex-col gap-1">
             {results.map(track => <li key={track.sunoId}>
-              {track.streamUrl ? <button type="button" onClick={() => select(track)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-2 py-3 text-left hover:bg-white/5 focus-visible:outline focus-visible:outline-emerald-300" aria-label={`Play ${track.title}`} aria-current={active?.sunoId === track.sunoId ? 'true' : undefined}>
-                <span className="min-w-0 text-sm">{track.title}{active?.sunoId === track.sunoId && <span className="ml-2 text-xs text-emerald-200">Current track</span>}</span><span className="shrink-0 text-xs text-white/65">{track.duration}</span>
-              </button> : <a href={`https://suno.com/song/${track.sunoId}`} target="_blank" rel="noopener noreferrer" onClick={stop} className="flex min-h-12 items-center justify-between gap-3 rounded-lg px-2 py-3 text-sm text-white/80">
+              {track.streamUrl ? <button type="button" onClick={() => select(track)} className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl px-3 py-3 text-left focus-visible:outline focus-visible:outline-emerald-300 ${active?.sunoId === track.sunoId ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]'}`} aria-label={`Play ${track.title}`} aria-current={active?.sunoId === track.sunoId ? 'true' : undefined}>
+                <span className="min-w-0 text-sm"><span className="line-clamp-2">{track.title}</span>{active?.sunoId === track.sunoId && <span className="mt-0.5 block text-xs text-emerald-200">Current track</span>}</span><span className="shrink-0 font-sans text-xs tabular-nums text-white/65">{track.duration}</span>
+              </button> : <a href={`https://suno.com/song/${track.sunoId}`} target="_blank" rel="noopener noreferrer" onClick={stop} className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-3 py-3 text-sm text-white/80 hover:bg-white/[0.04]">
                 <span className="min-w-0">{track.title}</span><span className="shrink-0 text-xs text-emerald-200">On Suno ↗</span>
               </a>}
             </li>)}
