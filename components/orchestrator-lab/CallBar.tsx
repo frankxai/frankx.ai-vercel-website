@@ -38,7 +38,7 @@ export function CallBar(): ReactElement {
         show ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >
-      Ask for a 20-minute call
+      Request a 20-minute call
     </a>
   )
 }

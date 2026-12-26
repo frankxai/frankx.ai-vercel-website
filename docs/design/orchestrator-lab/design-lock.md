@@ -41,3 +41,26 @@ Limits: both reviewers are models from the provider that built the page. One sai
 ## Still missing
 
 Quotes from real people, with their names. A second provider's visual review. Safari, Firefox and real phones.
+
+## Language, 25 December 2026
+
+Frank rejected the slogans on this page ("take one thing out see what breaks its ai slop") and asked for the method, the techniques and professional explanations.
+
+- **Headings name their subject.** The two-tone heading, a claim with a comeback behind it, produced a slogan in every section. It is replaced by one heading and one explaining paragraph. A test keeps it out.
+- **Use the term of the field, then explain it once.** The switches are an ablation study: remove one layer, repeat the same work, compare the results.
+- **Name the source.** Five published engineering references say what was found and where the Lab applies it. The Lab claims no affiliation.
+- The section above, "A claim, then its meaning in a lighter tone", no longer applies.
+
+## How the work is divided, 26 December 2026 (proposal, Frank decides)
+
+Frank asked to go much deeper into what we do and how, and to align with the website review on agenticincome.ai.
+
+- **One method, stated once.** Software handles what has one right answer, AI handles what needs judgement, and a person decides what has consequences. The AI's answer sits between two checks. This is how the website review and the reference system both work in code, so the page shows them step by step next to each other.
+- **The only dark row is the AI.** It makes the order readable at a glance: rules, lookup, AI, check, decision.
+- **Results include the errors.** The review was wrong in 8 of 40 statements, and the page says so beside the 18 of 18.
+- **The buyer's own process gets the same division.** Each of the six examples names what the AI does, what software checks and what the owner decides.
+- **Headline.** "Build an AI system that runs one real part of your company" replaces "Engineer the agent system your company runs on". It names the thing and its size.
+- **The name stays Orchestrator Lab.** The proposal of 25 December to call it a residency is withdrawn. Four programme names are in use already.
+- **A free step before the call.** The website review is linked once, below the comparison.
+
+Sources of the statements: `lib/site-review/engine/reading.mjs` and `session.mjs` in agenticincome (quotations are looked up, sending is blocked), its page `/workbench/site-review` (the 40 statements), and case 02 of the reference system (invoice 1187).
