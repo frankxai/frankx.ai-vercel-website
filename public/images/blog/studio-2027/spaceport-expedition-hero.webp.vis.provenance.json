@@ -1,0 +1,22 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/spaceport-expedition-hero.webp",
+  "source_file": "Sunrise Spaceport Robot Expedition-1.png",
+  "source_sha256": "7338795b30dc89eff880f58ee19ec6bb9eece287ee84dd08f0ac4eebe447d030",
+  "rendition_sha256": "3bead1df75b88398888cd68041d75629d026729e4b8b387cd2d9823faf143458",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 219.3,
+  "transform": "softExtend_16x9_y0.42",
+  "characters": [
+    "mini-frank",
+    "core-cast"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2026_12_26",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 \u2014 Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/Sunrise Spaceport Robot Expedition-1.png",
+  "created_at": "2026-12-26",
+  "tool": "ffmpeg-8.1.1-libwebp"
+}

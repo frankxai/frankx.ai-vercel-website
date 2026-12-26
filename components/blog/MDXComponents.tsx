@@ -11,6 +11,9 @@ import type { MDXComponents } from 'mdx/types'
 import AffiliateLink from '@/components/affiliates/AffiliateLink'
 import { editorialLinkRel } from '@/lib/affiliates/link-builder'
 import Diagram from '@/components/blog/Diagram'
+import ArchitectureDiagram from '@/components/blog/ArchitectureDiagram'
+import PartnerDealModule from '@/components/blog/PartnerDealModule'
+import EstateCrossLink from '@/components/blog/EstateCrossLink'
 import { FunnelCTA } from '@/components/funnel/FunnelCTA'
 import { LeadMagnetCard } from '@/components/blog/LeadMagnetCard'
 import { buildInlineVideoSchema } from '@/lib/video-schema'
@@ -335,6 +338,9 @@ export const mdxComponents: MDXComponents = {
   ArticleRecommendation,
   InfographicImage: LiquidGlassImage,
   Diagram,
+  ArchitectureDiagram,
+  PartnerDealModule,
+  EstateCrossLink,
   PlatformMarkGrid,
   Callout,
   AffiliateLink,

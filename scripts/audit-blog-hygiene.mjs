@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/**
+ * audit-blog-hygiene.mjs — enforces structural, SEO, and curation invariants
+ * across content/blog/*.mdx without touching protected FRANK_PATHS files.
+ *
+ * Usage: node scripts/audit-blog-hygiene.mjs
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import matter from 'gray-matter'
+
+const ROOT = process.cwd()
+const BLOG_DIR = path.join(ROOT, 'content', 'blog')
+const HERO_MANIFEST = new Set(
+  JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'blog-hero-manifest.json'), 'utf8'))
+)
+
+const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.mdx')).sort()
+
+const stats = {
+  total: files.length,
+  editorial: 0,
+  buyerGuide: 0,
+  deals: 0,
+  archiveNoindex: 0,
+  featured: 0,
+  flagship: 0,
+}
+
+const errors = []
+const warnings = []
+
+function stripFencedBlocks(body) {
+  return body.replace(/```[\s\S]*?```/g, '')
+}
+
+for (const file of files) {
+  const slug = file.replace(/\.mdx$/, '')
+  const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8')
+  const { data, content } = matter(raw)
+
+  const lane = data.lane || 'editorial'
+  const isNoindex = data.noindex === true
+  const isUnlisted = data.unlisted === true
+  const isDraft = data.draft === true
+
+  if (isDraft) continue
+
+  if (isNoindex) stats.archiveNoindex++
+  else if (lane === 'deals') stats.deals++
+  else if (lane === 'buyer-guide') stats.buyerGuide++
+  else stats.editorial++
+
+  if (data.featured === true && !isNoindex && !isUnlisted) stats.featured++
+  if (data.flagship === true && !isNoindex) stats.flagship++
+
+  // Structural checks apply strictly to indexed posts
+  if (!isNoindex) {
+    const cleanBody = stripFencedBlocks(content)
+    const bodyH1 = cleanBody.match(/^#\s+.+$/m)
+    if (bodyH1) {
+      errors.push(`[dup-h1] ${slug}: body contains H1 "${bodyH1[0].slice(0, 60)}"`)
+    }
+
+    if (data.tldr && /^\*\*TL;DR/m.test(cleanBody.trimStart().slice(0, 450))) {
+      errors.push(`[dup-tldr] ${slug}: leading **TL;DR duplicates frontmatter tldr`)
+    }
+
+    if (
+      data.architectNote &&
+      typeof data.architectNote === 'object' &&
+      !String(data.architectNote.recommendation || '').trim()
+    ) {
+      errors.push(`[empty-architect-note] ${slug}: architectNote.recommendation is empty`)
+    }
+
+    if (!data.image || typeof data.image !== 'string') {
+      errors.push(`[missing-image] ${slug}: indexed post lacks frontmatter image`)
+    } else if (data.image.startsWith('/images/blog/') && !HERO_MANIFEST.has(data.image)) {
+      errors.push(`[unlisted-manifest-hero] ${slug}: ${data.image} missing from blog-hero-manifest.json`)
+    }
+
+    if (data.title && data.title.length > 75) {
+      warnings.push(`[long-title] ${slug}: ${data.title.length} chars`)
+    }
+    if (data.description && (data.description.length < 40 || data.description.length > 175)) {
+      warnings.push(`[desc-len] ${slug}: ${data.description.length} chars`)
+    }
+  } else {
+    // Every noindex archive post must also stay unlisted from /blog showcase
+    if (!isUnlisted) {
+      errors.push(`[noindex-not-unlisted] ${slug}: noindex post should also set unlisted: true`)
+    }
+  }
+}
+
+if (stats.featured > 12) {
+  errors.push(`[featured-cap] ${stats.featured} featured posts (max allowed: 12)`)
+}
+
+console.log('=== BLOG HYGIENE AUDIT ===')
+console.log(JSON.stringify(stats, null, 2))
+console.log(`Warnings: ${warnings.length}`)
+if (warnings.length) {
+  for (const w of warnings.slice(0, 15)) console.log('  WARN', w)
+  if (warnings.length > 15) console.log(`  ...and ${warnings.length - 15} more warnings`)
+}
+
+if (errors.length) {
+  console.error(`\nERRORS (${errors.length}):`)
+  for (const e of errors.slice(0, 40)) console.error('  ERR', e)
+  if (errors.length > 40) console.error(`  ...and ${errors.length - 40} more errors`)
+  process.exit(1)
+}
+
+console.log('\nPASS: blog hygiene audit clean (0 errors)')

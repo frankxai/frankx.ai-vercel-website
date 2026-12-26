@@ -1,0 +1,305 @@
+---
+title: "Cost per verified outcome: multi-model routing for 2027"
+description: "Stop pricing AI agents per token. Route across Tier 0 flash, Tier 1 build, and Tier 2 frontier models with real retry, caching, and verifier math."
+date: "2026-12-26"
+lastUpdated: "2026-12-26"
+lastModified: "2026-12-26"
+author: "Frank Riemer"
+category: "AI Architecture"
+lane: "editorial"
+tags: ["ai-architecture", "model-routing", "unit-economics", "evals", "agents", "2027"]
+image: "/images/blog/studio-2027/holographic-lab-workshop-hero.webp"
+ogImage: "/images/blog/studio-2027/cost-per-verified-outcome-2027-og.jpg"
+imageAlt: "Mini Frank and four tactile robot companions reviewing a holographic spacecraft blueprint in a bright engineering workshop"
+thumbnailHook: "Stop pricing per token. Price per verified PR."
+featured: true
+flagship: true
+flagshipOrder: 1
+readingGoal: "Compute cost per verified outcome across tiered Dec 2026 models and wire a fail-closed routing policy with retry limits."
+tldr: "Per-token pricing misleads agent budgets because retries, context bloat, and QA overhead dominate total spend. Route roughly 75-85% of mechanical tasks to fast low-cost models (DeepSeek V4.1-Flash, Claude Haiku 5.5, Gemini 3.8 Flash), reserve Tier 1/2 models (Sonnet 5.6, GPT-6.2 Sol, Fable 5.2, Opus 5.6, GPT-6.2 Astra, Gemini 4) for ambiguity and synthesis, and measure every run as total cost per accepted artifact."
+keywords: ["cost per verified outcome", "multi-model routing 2027", "llm routing architecture", "ai agent unit economics", "deepseek v4.1 flash vs claude"]
+researchHubs: ["enterprise-governance", "frontier-ai"]
+architectNote:
+  recommendation: "Instrument retry multiplier and verification cost before optimizing list token prices. A model that costs 6x less per million tokens loses money if it forces three repair rounds."
+  coePillar: "FinOps & Model Routing"
+  personas:
+    - persona: "Staff / AI Lab Engineer"
+      pick: "Track CPVO by task tier and enforce deterministic pass/fail gates before escalating."
+    - persona: "Founder / Solo Builder"
+      pick: "Default ~80% of mechanical edits to Flash-class models and spend frontier quota on architecture and review."
+stewardship:
+  note: "Architecture thesis and routing constraints by Frank Riemer; drafted with Orchestrator (Neon) and scheduled for cross-vendor Codex review before merge."
+  humanLead: "Frank Riemer"
+  roles: ["AI Architect", "Drafting Agent", "Cross-Vendor Checker"]
+  models: ["gemini-pro-orchestrator", "gpt-6.3-astra"]
+  verifiedAt: "2026-12-26"
+---
+
+Most teams compare AI models using a vendor rate card: dollars per million input tokens, dollars per million output tokens. That number answers the wrong accounting question. A rate card prices raw text generation, while an engineering team buys merged pull requests, passing migrations, verified extractions, and reviewed research briefs.
+
+When an agent loops inside a coding harness, three costs quickly dwarf list token pricing: repeated retry turns with expanding context, independent verification passes, and human repair time whenever a plausible diff breaks an unstated invariant. The metric that exposes those hidden multipliers is **cost per verified outcome (CPVO)**.
+
+<ArchitectureDiagram variant="routing-economics" caption="Three-tier routing architecture across Dec 2026 frontier and Flash-class models, gated by an independent verifier." />
+
+## Why per-token spreadsheets break in production
+
+Consider two tasks inside the same Next.js repository. Task A updates metadata frontmatter across 40 Markdown files with a strict schema check. Task B rewrites the canonical `robots` handling across dynamic App Router pages while keeping legacy redirects at HTTP 200 and preserving existing unit tests.
+
+Running Task A on a top-tier frontier model wastes capital on deterministic edits. Running Task B on the cheapest fast endpoint can look cheap on turn one and turn expensive by turn four, after failed type checks, hallucinated imports, and 20 minutes of engineer cleanup.
+
+A practical formula captures all four cost terms:
+
+```text
+CPVO = (C_route + E[attempts] * C_attempt + C_verifier + (1 - p_gate) * C_human_repair) / N_accepted
+```
+
+Where:
+
+- `C_route` is classifier or router overhead (ideally deterministic rules and near zero dollars).
+- `C_attempt` is the token cost per attempt, adjusted for prompt cache hits: `(T_in * (1 - h) * r_in) + (T_in * h * r_cache) + (T_out * r_out)`.
+- `E[attempts]` captures how many tries the model consumes before deterministic checks pass or the retry budget expires. With independent per-attempt pass probability `p` and max attempts `K`, the truncated geometric mean is `sum_{i=0}^{K-1} (1 - p)^i`.
+- `C_verifier` is the cost of running automated CI plus an opposing-vendor review pass on the exact diff. See [Maker != Checker: cross-vendor agent verification](/blog/maker-checker-cross-vendor-agent-verification-2027).
+- `p_gate` is the fraction of tasks cleared automatically without human debugging.
+- `C_human_repair` is loaded engineer hourly cost multiplied by median cleanup minutes when a task falls out of the loop.
+
+Notice what dominates `CPVO` as soon as `C_human_repair` is non-zero. If an engineer bills at $150/hour internally, a single 12-minute manual rescue adds **$30** to one task. That single rescue erases tens of millions of saved Flash tokens.
+
+### Illustrative worked example
+
+*Important label: the rates below are illustrative ratios for teaching the algebra, not quoted live vendor invoices. Check each provider's current pricing sheet and [the FrankX Model Hub](/llm-hub) before locking a budget.*
+
+Assume a bounded multi-file refactor sending 60K input tokens and generating 4K output tokens per attempt, with 50% prompt cache hit rate (cache reads priced at 10% of input), a max retry cap of `K = 3`, a fixed `$0.35` cross-vendor verifier pass, and `$30` engineer rescue cost when all 3 attempts fail deterministic checks:
+
+| Policy (illustrative rates) | First-pass `p` | `E[attempts]` | Est. `C_attempt` | Fail-out `(1-p)^3` | Verifier + rescue | Illustrative CPVO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tier 0 Flash (`$0.20 / $0.80` per 1M) | 0.45 | 1.85 | $0.010 | 16.6% | $0.35 + $4.99 | **$5.36** |
+| Tier 1 Build (`$2.00 / $10.00` per 1M) | 0.78 | 1.27 | $0.106 | 1.1% | $0.35 + $0.32 | **$0.80** |
+| Tier 2 Frontier (`$5.00 / $25.00` per 1M) | 0.90 | 1.11 | $0.265 | 0.1% | $0.35 + $0.03 | **$0.67** |
+| Escalate Tier 0 -> Tier 2 on 1st fail | 0.45 then 0.90 | 1.00 + 0.55 | $0.156 | 5.5% (capped) | $0.35 + $0.17 | **$0.68** |
+
+Read the bottom row twice. When the task is easy, Tier 0 finishes for a penny. When the task fails a single deterministic check, escalating straight to Tier 2 saves retries and human cleanup while beating flat Tier 0 by nearly **8x**. That is why a router needs a **strict escalation trigger** rather than letting a weak model spin for five turns.
+
+## December 2026 model routing tiers
+
+Across production workloads inside my local `starlight-router` design, routing starts from four operational tiers plus a mandatory data-classification boundary. Compare models live in [Model Arena](/research/model-arena) and check local memory tradeoffs in [Best Local LLM by RAM](/blog/best-local-llm-2026).
+
+| Tier | Typical volume share | Late-2026 model families | Best-fit workloads | Escalation rule |
+| --- | ---: | --- | --- | --- |
+| **Tier 0: Flash / Economy** | ~75–85% | DeepSeek V4.1-Flash, Claude Haiku 5.5, Gemini 3.8 Flash, Gemini 4 Hydrogen | Bulk formatting, schema migrations, narrow unit tests, log parsing, metadata updates | Escalate after 1 failed deterministic check or >=10 touched files |
+| **Tier 1: Build / Synthesis** | ~10–20% | Claude Sonnet 5.6, GPT-6.2 Sol, Gemini 4 Neon, Qwen 3.8 Max | Feature implementation, API integrations, refactoring with existing tests, structured writing | Escalate on cross-package design ambiguity, auth/billing logic, or 2 failures |
+| **Tier 2: Frontier / Judgment** | ~5% | Claude Fable 5.2, Claude Opus 5.6, GPT-6.2 Astra, Gemini 4 Carbon | Architecture decisions, security review, subtle concurrency bugs, multi-source synthesis | Never bypass deterministic CI or human approval for irreversible actions |
+| **Local / Sovereign** | Variable | Qwen 3.8 (8B/14B/27B), Gemma 4 (E4B/12B/31B), DeepSeek V4 distills | Offline work, privacy-bound drafts, zero-marginal-cost classification loops | Keep RAM headroom at 25–30%; fall back to paid subscription CLI for hard reasoning |
+
+Two extra signals belong inside a real router:
+
+1. **Data Class fail-closed routing.** In my own workspace policy, tasks are labeled Class 1 (secrets, credentials, money, billing, identity, private canon), Class 2 (internal repos, non-public drafts), or Class 3 (public code and docs). Class 1 tasks never touch pay-per-token economy endpoints or third-party relays; they stay on local models or approved paid subscription CLIs with explicit audit trails.
+2. **Expiring capacity harvesting.** If you already pay for weekly subscription windows across Claude, OpenAI Codex, or Google Antigravity, an unused weekly quota approaching reset has zero salvage value. A quota-aware router tracks remaining percentage and hours to reset, shifting ambitious synthesis and verification tasks into healthy surplus windows before they expire while skipping any window above 85% utilization.
+
+## Concrete routing contract: zero-dependency TypeScript exercise
+
+Paste this module into any Node 24 or TypeScript runner to test deterministic routing, CPVO calculation, and loop-bound enforcement before wiring live API calls.
+
+```ts
+export type Tier = 'tier0_flash' | 'tier1_build' | 'tier2_frontier'
+export type DataClass = 1 | 2 | 3
+
+export interface TaskSpec {
+  id: string
+  filesTouched: number
+  dataClass: DataClass
+  touchesProtectedPath: boolean
+  ambiguousDesign: boolean
+  priorFailures: number
+  makerFamily?: string
+  isVerification?: boolean
+}
+
+export interface RouteDecision {
+  tier: Tier
+  allowedLanes: Array<'subscription_cli' | 'local' | 'economy_api'>
+  maxAttempts: number
+  requiresHumanGate: boolean
+  reason: string
+}
+
+export function routeTask(task: TaskSpec): RouteDecision {
+  if (task.dataClass === 1 || task.touchesProtectedPath) {
+    return {
+      tier: task.priorFailures >= 1 ? 'tier2_frontier' : 'tier1_build',
+      allowedLanes: ['subscription_cli', 'local'],
+      maxAttempts: 2,
+      requiresHumanGate: true,
+      reason: 'Class 1 data or protected path: economy API blocked, human gate required.',
+    }
+  }
+
+  if (task.isVerification || task.ambiguousDesign || task.priorFailures >= 2) {
+    return {
+      tier: 'tier2_frontier',
+      allowedLanes: ['subscription_cli', 'local'],
+      maxAttempts: 2,
+      requiresHumanGate: false,
+      reason: 'Verification, ambiguous architecture, or repeated failure triggers Tier 2.',
+    }
+  }
+
+  if (task.filesTouched >= 10 || task.priorFailures === 1) {
+    return {
+      tier: 'tier1_build',
+      allowedLanes: ['subscription_cli', 'economy_api', 'local'],
+      maxAttempts: 2,
+      requiresHumanGate: false,
+      reason: 'Wide blast radius or single Tier 0 failure escalates to Tier 1.',
+    }
+  }
+
+  return {
+    tier: 'tier0_flash',
+    allowedLanes: ['economy_api', 'subscription_cli', 'local'],
+    maxAttempts: 1,
+    requiresHumanGate: false,
+    reason: 'Bounded mechanical task eligible for Flash tier with 1-shot gate.',
+  }
+}
+
+export function assertNoEscalationLoop(history: Tier[], maxTotalCalls = 4): void {
+  if (history.length > maxTotalCalls) {
+    throw new Error(`Escalation budget exceeded (${history.length} > ${maxTotalCalls}). Stop and inspect manually.`)
+  }
+  const rank: Record<Tier, number> = { tier0_flash: 0, tier1_build: 1, tier2_frontier: 2 }
+  for (let i = 1; i < history.length; i++) {
+    if (rank[history[i]] < rank[history[i - 1]]) {
+      throw new Error(`Invalid downgrade from ${history[i - 1]} to ${history[i]} after failure.`)
+    }
+  }
+}
+
+export interface CpvoInput {
+  routeOverheadUsd: number
+  inputTokens: number
+  outputTokens: number
+  cacheHitRate: number
+  inputRatePer1M: number
+  cacheRatePer1M: number
+  outputRatePer1M: number
+  firstPassProbability: number
+  maxAttempts: number
+  verifierCostUsd: number
+  humanRepairCostUsd: number
+}
+
+export function computeCpvo(m: CpvoInput): {
+  costPerAttempt: number
+  expectedAttempts: number
+  failOutProbability: number
+  cpvoUsd: number
+} {
+  const uncachedIn = m.inputTokens * (1 - m.cacheHitRate)
+  const cachedIn = m.inputTokens * m.cacheHitRate
+  const costPerAttempt =
+    (uncachedIn / 1_000_000) * m.inputRatePer1M +
+    (cachedIn / 1_000_000) * m.cacheRatePer1M +
+    (m.outputTokens / 1_000_000) * m.outputRatePer1M
+
+  let expectedAttempts = 0
+  for (let i = 0; i < m.maxAttempts; i++) {
+    expectedAttempts += Math.pow(1 - m.firstPassProbability, i)
+  }
+  const failOutProbability = Math.pow(1 - m.firstPassProbability, m.maxAttempts)
+  const cpvoUsd =
+    m.routeOverheadUsd +
+    expectedAttempts * costPerAttempt +
+    m.verifierCostUsd +
+    failOutProbability * m.humanRepairCostUsd
+
+  return { costPerAttempt, expectedAttempts, failOutProbability, cpvoUsd }
+}
+```
+
+### Eval rubric for testing policy changes (`promptfoo`-style)
+
+Never change router thresholds on intuition. Gate policy changes against a small regression suite of historical tasks you already solved:
+
+```yaml
+description: "Routing policy regression suite (fail-closed + CPVO sanity)"
+providers:
+  - file://./route-adapter.mjs
+tests:
+  - vars:
+      id: "frontmatter-batch-40"
+      filesTouched: 4
+      dataClass: 3
+      touchesProtectedPath: false
+      ambiguousDesign: false
+      priorFailures: 0
+    assert:
+      - type: javascript
+        value: "output.tier === 'tier0_flash' && output.maxAttempts === 1"
+  - vars:
+      id: "billing-webhook-secret"
+      filesTouched: 1
+      dataClass: 1
+      touchesProtectedPath: true
+      ambiguousDesign: false
+      priorFailures: 0
+    assert:
+      - type: javascript
+        value: "!output.allowedLanes.includes('economy_api') && output.requiresHumanGate === true"
+  - vars:
+      id: "flaky-refactor-retry"
+      filesTouched: 12
+      dataClass: 2
+      touchesProtectedPath: false
+      ambiguousDesign: false
+      priorFailures: 1
+    assert:
+      - type: javascript
+        value: "output.tier === 'tier1_build' || output.tier === 'tier2_frontier'"
+```
+
+Run this eval alongside your real outcome ledger so you catch regressions whenever a model update alters first-pass accuracy or retry length.
+
+## Instrumenting the feedback loop
+
+A router without an outcome log decays into static guesses. Record five fields per completed task in an append-only JSONL ledger:
+
+1. `task_tier` and `data_class`
+2. `maker_model` and `checker_model`
+3. `deterministic_pass_first_try` (boolean)
+4. `attempts_used` and `escalated_from`
+5. `outcome` (`pass`, `fail`, `escalated`, `human_rescued`)
+
+After 50 real receipts in one task category, recompute `p` and `CPVO` per model. Drop any Tier 0 model whose effective `CPVO` exceeds Tier 1 on that category, even if its token rate looks attractive.
+
+## Counter-argument: when multi-model routing costs more than flat frontier
+
+Strong engineering admits where an abstraction loses money. Multi-model routing introduces four real taxes:
+
+1. **Cold-cache penalty.** Switching vendors mid-task drops provider prompt caching. If a Tier 1 session already holds 120K cached repository tokens, re-sending that entire context cold to another model on escalation can cost more than staying inside the warm cache for one extra turn.
+2. **Handoff loss.** A short summary passed from a Flash model to a Frontier model drops subtle constraints, edge cases, and earlier dead ends. Re-reading the codebase from scratch adds latency and tokens.
+3. **Tail latency and failure surface.** More providers mean more API outages, rate-limit states, schema differences, and SDK quirks to maintain. A small team shipping 20 tasks a week may spend more engineering hours maintaining a router than they ever save on tokens.
+4. **Hard greenfield ambiguity.** When a problem lacks a crisp specification or automated test oracle, routing adds friction with little upside. Running a single strong Tier 1 or Tier 2 model straight through the session typically yields lower total wall-clock and human repair cost.
+
+Use a router once task volume is high, deterministic checks exist (`type-check`, `lint`, unit tests, build), and you can classify bounded work reliably. Until then, keep the stack simple and measure `CPVO` manually on a handful of real PRs.
+
+## How to roll this out in one week
+
+- **Day 1:** Add `outcome`, `attempts_used`, and `maker_model` to your PR or task completion log.
+- **Day 2:** Tag your protected paths (workflows, auth, billing, dependencies, credentials) so Class 1 work fails closed.
+- **Day 3:** Route mechanical doc/test/schema work to one Tier 0 model with `maxAttempts = 1`.
+- **Day 4:** Add an independent cross-vendor checker before merging any multi-file PR.
+- **Day 5:** Compare actual weekly spend per accepted PR against the prior week running flat frontier. Keep the router only if `CPVO` improves or defects drop.
+
+## FAQ
+
+### How many tasks per week justify building a model router?
+
+Once you run more than roughly 100 agent executions per week with repeating mechanical patterns and automated test gates, routing saves meaningful budget. Below that threshold, spend the time writing better deterministic checks and keeping one strong model warm with prompt caching.
+
+### Should you use the cheapest model as the code reviewer?
+
+Avoid pairing a weaker checker with a stronger maker on high-risk diffs. Match or raise capability on the verifier side, and always use a different model family so correlated blind spots stay low.
+
+### Does local inference always beat Flash-class cloud APIs on CPVO?
+
+Only when privacy rules forbid cloud transport or your hardware already runs fast enough to keep retry cycles short. For non-sensitive bulk work, fast hosted Flash endpoints often win on wall-clock throughput once electricity, GPU depreciation, and slower iteration speed are included.

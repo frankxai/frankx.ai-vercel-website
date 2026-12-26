@@ -1,0 +1,23 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/coastal-innovation-promenade-hero.webp",
+  "source_file": "Futuristic Coastal Innovation Promenade-4.png",
+  "source_sha256": "0cc20efda61d38b75eaa3583ad0b33afd5207bdcb5cbb90b222a18d73cb7d19e",
+  "rendition_sha256": "ba4e98323507e6309010154b7ef746309fe96c85e82bc62f9aeced444f2135ce",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 247.1,
+  "transform": "softExtend_16x9_y0.48",
+  "characters": [
+    "mini-frank",
+    "core-cast",
+    "collaborators"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2026_12_26",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 \u2014 Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/Futuristic Coastal Innovation Promenade-4.png",
+  "created_at": "2026-12-26",
+  "tool": "ffmpeg-8.1.1-libwebp"
+}
