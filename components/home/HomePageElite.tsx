@@ -280,6 +280,66 @@ function useReservedLineHeight(
   return reservedHeight
 }
 
+// The rotating line is two inline-block masks (verb, then tail) side by side.
+// At narrow widths a long tail wraps inside its own mask and drops below the
+// verb, so one pair can take three lines while another takes one. Measuring
+// each half alone misses that, so measure every full pair in a clone of the
+// paragraph at its real width and reserve the tallest.
+function useReservedPairHeight(
+  ref: React.RefObject<HTMLParagraphElement | null>,
+  pairs: readonly (readonly [string, string])[],
+) {
+  const [reservedHeight, setReservedHeight] = useState<number>()
+
+  useEffect(() => {
+    const line = ref.current
+    if (!line?.parentElement) return
+    const host = line.parentElement
+
+    const measure = () => {
+      const probe = line.cloneNode(true) as HTMLParagraphElement
+      probe.setAttribute('aria-hidden', 'true')
+      probe.removeAttribute('data-rotating-line')
+      probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:${line.clientWidth}px`
+      const halves = probe.querySelectorAll<HTMLElement>('[data-flip-text]')
+      probe.querySelectorAll<HTMLElement>('[data-flip-mask]').forEach((mask) => {
+        mask.style.minHeight = '0'
+      })
+      host.appendChild(probe)
+      let tallest = 0
+      if (halves.length === 2) {
+        for (const [verb, tail] of pairs) {
+          halves[0].textContent = verb
+          halves[1].textContent = tail
+          tallest = Math.max(tallest, probe.getBoundingClientRect().height)
+        }
+      }
+      probe.remove()
+      setReservedHeight(tallest || undefined)
+    }
+
+    measure()
+    void document.fonts?.ready.then(measure)
+
+    let lastWidth = line.clientWidth
+    const remeasureIfResized = () => {
+      if (line.clientWidth === lastWidth) return
+      lastWidth = line.clientWidth
+      measure()
+    }
+    const observer = new ResizeObserver(remeasureIfResized)
+    observer.observe(line)
+    window.addEventListener('resize', remeasureIfResized)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', remeasureIfResized)
+    }
+  }, [ref, pairs])
+
+  return reservedHeight
+}
+
 // SplitText replaces the whole-word crossfade with a per-character wipe: the old
 // line leaves upward on a stagger while the new one arrives from below, so the
 // eye reads a rolling shutter instead of two words dissolving into each other.
@@ -364,8 +424,9 @@ function SplitFlipLine({
       className={heroLineMaskClassName}
       style={reservedHeight ? { minHeight: reservedHeight } : undefined}
       aria-hidden="true"
+      data-flip-mask
     >
-      <span ref={ref} className={`inline-block ${className}`}>
+      <span ref={ref} className={`inline-block ${className}`} data-flip-text>
         {initialText}
       </span>
     </span>
@@ -374,6 +435,8 @@ function SplitFlipLine({
 
 function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
   const heroRef = useRef<HTMLElement>(null)
+  const rotatingLineRef = useRef<HTMLParagraphElement>(null)
+  const rotatingLineHeight = useReservedPairHeight(rotatingLineRef, heroAmbitions)
   const [isHeadlinePaused, setIsHeadlinePaused] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
@@ -469,6 +532,8 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
 
               <div className="flex max-w-2xl items-start gap-3">
                 <p
+                  ref={rotatingLineRef}
+                  style={rotatingLineHeight ? { minHeight: rotatingLineHeight } : undefined}
                   data-rotating-line
                   className="min-h-[2.3em] min-w-0 flex-1 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-white/90 sm:text-3xl"
                   aria-label={`${heroAmbitions[0][0]} ${heroAmbitions[0][1]}`}
