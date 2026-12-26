@@ -89,5 +89,5 @@ test('the results in the comparison are the published ones', () => {
   const [none, noMemory, full] = [run('The request a user would type'), run('With the specification, without memory'), run('With the specification and memory')]
   assert.ok(page.includes(`${full.accepted} of ${full.runs} runs passed every check. Without the stored promise and the other facts, ${noMemory.accepted} of ${noMemory.runs} did.`))
   assert.ok(page.includes(`passed in ${none.accepted} of ${none.runs} runs`))
-  assert.ok(page.includes('all 40 statements') && page.includes('24 were right, 8 were a matter of taste and 8 were wrong'))
+  assert.ok(page.includes('all 40 statements') && page.includes('24 were right, 8 were a matter of taste and 8 were wrong. Of the twelve shown first, two were wrong.'))
 })

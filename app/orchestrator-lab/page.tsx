@@ -154,7 +154,7 @@ export default function OrchestratorLabPage(): ReactElement {
               ))}
               <tr className="block border-y-2 border-void px-5 py-6 align-top lg:table-row lg:p-0">
                 <th scope="row" className="block text-2xl font-medium tracking-[-0.03em] lg:table-cell lg:py-7 lg:pl-6 lg:text-[1.75rem] lg:leading-tight">Measured</th>
-                <td className="mt-3 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-12"><span className="block font-medium lg:hidden">Website review</span>On four of our own sites, a second AI compared all 40 statements with the pages. 24 were right, 8 were a matter of taste and 8 were wrong. That is why the last step belongs to a person.</td>
+                <td className="mt-3 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-12"><span className="block font-medium lg:hidden">Website review</span>On four of our own sites, a second AI compared all 40 statements with the pages. 24 were right, 8 were a matter of taste and 8 were wrong. Of the twelve shown first, two were wrong. We have corrected faults since and not measured again, so the last step belongs to a person.</td>
                 <td className="mt-4 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-6"><span className="block font-medium lg:hidden">Overdue invoices</span>18 of 18 runs passed every check. Without the stored promise and the other facts, 9 of 18 did. We wrote these cases ourselves, so your process needs its own test.</td>
               </tr>
             </tbody>
