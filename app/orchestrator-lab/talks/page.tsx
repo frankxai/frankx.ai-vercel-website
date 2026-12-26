@@ -24,7 +24,7 @@ export default function OrchestratorLabTalksPage(): ReactElement {
         <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-balance lg:text-7xl">Sixteen talks, already sorted.</h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75 lg:text-xl lg:leading-relaxed">
           Most are by people at Anthropic and OpenAI. We went through each transcript and marked the clips to open first. The list is free: 6 hours 22 minutes, no email needed. It follows the six weeks of the{' '}
-          <Link className={LINK} href="/orchestrator-lab">AI-Native Residency</Link>.
+          <Link className={LINK} href="/orchestrator-lab">Orchestrator Lab</Link>.
         </p>
         <div className="mt-14 border-b border-white/10">
           {WEEKS.map((w, i) => {

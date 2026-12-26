@@ -100,14 +100,32 @@ export const PRACTICE = [
   { who: 'Model Context Protocol', topic: 'Tool access', text: 'The reference server is built with the official open-source SDK, so it can connect to any compatible client.', cite: 'Protocol documentation', href: 'https://modelcontextprotocol.io' },
 ]
 
-/** Processes a member could bring: what the system does, and which decision stays with the founder. */
+/** Where the three kinds of work go. */
+export const ROLES = [
+  { who: 'Software', text: 'Handles everything with one right answer: dates, sums, permissions and limits. It gives the same result every time, and nobody can talk it into an exception.' },
+  { who: 'AI', text: 'Handles what is worded differently every time: reading a message, comparing two texts, writing a reply. Its answer is a proposal until it passes the checks.' },
+  { who: 'You', text: 'Write the rules, settle the exceptions and approve what leaves the company. Your attention goes to the few cases that need it.' },
+] as const
+
+export const REVIEW_URL = 'https://www.agenticincome.ai/workbench/site-review'
+
+/** The same five steps in two systems we built. Review: agenticincome lib/site-review. Invoices: case 02 of the reference system. */
+export const DIVISION: { who: (typeof ROLES)[number]['who']; review: string; invoices: string }[] = [
+  { who: 'You', review: 'The owner gives the address and confirms the check is allowed. What counts as urgent is fixed beforehand: anything that stops a customer comes first.', invoices: 'The owner writes nine decision rules. One of them: if a customer promised a payment date, wait until that date has passed.' },
+  { who: 'Software', review: 'Opens three pages on a phone and a computer screen, tries the forms and presses the buttons. Anything that would really be sent is blocked.', invoices: 'Looks up what was known on that Monday. Brightwater Accountants promised by phone to pay invoice 1187 on 12 February.' },
+  { who: 'AI', review: 'Reads the pages as a customer would and finds two that disagree: “Join the waitlist” and “The waitlist is closed right now.”', invoices: 'Reads the invoice, the rules and the promise. The invoice is 66 days late, and the answer is still to wait.' },
+  { who: 'Software', review: 'Looks up both quotations on the page. A finding that quotes words which are not there is dropped. The rest are put in the fixed order.', invoices: 'Checks that every invoice has exactly one action, and that every email names the right amount and sets no deadline.' },
+  { who: 'You', review: 'The owner sees three fixes, each with a picture of the place, and decides what to change.', invoices: 'The owner approves each email. The approval covers those exact words. If one word changes, the system asks again.' },
+]
+
+/** Processes a member could bring, divided the same way. */
 export const JOBS = [
-  { name: 'Quotations', does: 'Reads the request, applies your pricing and drafts the offer', keep: 'prices above your limit' },
-  { name: 'Follow-ups', does: 'Tracks open conversations and drafts the next message', keep: 'what is sent under your name' },
-  { name: 'Accounts receivable', does: 'Finds overdue invoices and drafts the right reminder', keep: 'disputes and exceptions' },
-  { name: 'Weekly reporting', does: 'Collects the figures and flags what changed', keep: 'the response' },
-  { name: 'Customer questions', does: 'Answers from your documents and cites the source', keep: 'refunds and complaints' },
-  { name: 'Market research', does: 'Gathers sources and prepares a decision brief', keep: 'the direction you take' },
+  { name: 'Quotations', does: 'Reads the request and drafts the offer', checks: 'every price and total against your list', keep: 'prices above your limit' },
+  { name: 'Follow-ups', does: 'Reads the conversation and drafts the next message', checks: 'who is due, and that nobody hears twice', keep: 'what is sent under your name' },
+  { name: 'Accounts receivable', does: 'Reads the replies and drafts the right reminder', checks: 'amounts, due dates and payments received', keep: 'disputes and exceptions' },
+  { name: 'Weekly reporting', does: 'Explains what changed and drafts the report', checks: 'every figure against its source', keep: 'the response' },
+  { name: 'Customer questions', does: 'Finds the answer in your documents and writes it', checks: 'that every quoted passage exists', keep: 'refunds and complaints' },
+  { name: 'Market research', does: 'Compares the sources and drafts a decision brief', checks: 'that every quotation is in its source', keep: 'the direction you take' },
 ]
 
 export interface Trial {

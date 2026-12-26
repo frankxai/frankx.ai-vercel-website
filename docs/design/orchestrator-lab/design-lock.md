@@ -14,16 +14,6 @@ Frank asked to study the AI labs and frontier companies first: their language, t
 | Regular weight, wide space, one accent with a meaning | Heavy type and orange fields | Medium Geist, black and paper, gold only for the human |
 | A claim, then its meaning in a lighter tone | Headline plus paragraph | The same two tones in every section |
 
-## Name and language, 25 December 2026 (proposal, Frank decides)
-
-Frank doubted every earlier name and asked for the language of buyers, partners and AI labs. We read 146 Reddit posts by owners and founders from the last year, Anthropic's guide for startups, Claude Frontier Academy, Y Combinator's current requests for startups and Garry Tan's talk on company brains.
-
-- Owners say "run my business" (35 of 146 posts), "bottleneck", "AI-native", "company brain". "Orchestrat-" appears in 5, "agentic" in 1. Part of this follows from the search words, so read it as vocabulary and not as a ranking.
-- Anthropic and Y Combinator use "AI-native company", and Anthropic calls its hands-on program a residency: practice on real cases, then a system at your own organization.
-- Proposal: **AI-Native Residency**, with the headline "Rebuild how your company runs." Week two calls memory the company brain, and the offer names founders who are the bottleneck.
-- "Residency" can suggest an accelerator or a place to live, so the first question on the page explains it. No owner used the word.
-- The web address stays `/orchestrator-lab`.
-
 ## Decisions
 
 - **Drawing.** Six plates, one for each week. Every number beside them belongs to the reference system: nine decisions and one stop in `mission.json`, five entries in `memory.jsonl`, three context files, five allowed actions and one that needs approval, six cases with three runs.
@@ -60,3 +50,17 @@ Frank rejected the slogans on this page ("take one thing out see what breaks its
 - **Use the term of the field, then explain it once.** The switches are an ablation study: remove one layer, repeat the same work, compare the results.
 - **Name the source.** Five published engineering references say what was found and where the Lab applies it. The Lab claims no affiliation.
 - The section above, "A claim, then its meaning in a lighter tone", no longer applies.
+
+## How the work is divided, 26 December 2026 (proposal, Frank decides)
+
+Frank asked to go much deeper into what we do and how, and to align with the website review on agenticincome.ai.
+
+- **One method, stated once.** Software handles what has one right answer, AI handles what needs judgement, and a person decides what has consequences. The AI's answer sits between two checks. This is how the website review and the reference system both work in code, so the page shows them step by step next to each other.
+- **The only dark row is the AI.** It makes the order readable at a glance: rules, lookup, AI, check, decision.
+- **Results include the errors.** The review was wrong in 8 of 40 statements, and the page says so beside the 18 of 18.
+- **The buyer's own process gets the same division.** Each of the six examples names what the AI does, what software checks and what the owner decides.
+- **Headline.** "Build an AI system that runs one real part of your company" replaces "Engineer the agent system your company runs on". It names the thing and its size.
+- **The name stays Orchestrator Lab.** The proposal of 25 December to call it a residency is withdrawn. Four programme names are in use already.
+- **A free step before the call.** The website review is linked once, below the comparison.
+
+Sources of the statements: `lib/site-review/engine/reading.mjs` and `session.mjs` in agenticincome (quotations are looked up, sending is blocked), its page `/workbench/site-review` (the 40 statements), and case 02 of the reference system (invoice 1187).

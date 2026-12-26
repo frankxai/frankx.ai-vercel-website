@@ -51,7 +51,7 @@ export function CallForm(): ReactElement {
           name: text('name'),
           email: text('email'),
           company: text('company'),
-          message: `AI-Native Residency, request for a 20-minute call.\n\nThe job: ${text('job')}`,
+          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe job: ${text('job')}`,
           website: text(TRAP),
           source: '/orchestrator-lab',
           consent: data.get('consent') === 'on',

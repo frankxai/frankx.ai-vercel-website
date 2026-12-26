@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 
-import { JOBS, PARTS, PRACTICE, TRIALS, WEEKS } from '../../data/orchestrator-lab.ts'
+import { JOBS, PARTS, PRACTICE, TRIALS, WEEKS, DIVISION, ROLES } from '../../data/orchestrator-lab.ts'
 import { TALKS } from '../../data/orchestrator-lab-talks.ts'
 
 const bench = JSON.parse(readFileSync('public/data/orchestrator-lab/benchmark-2026-12-22.json', 'utf8'))
@@ -76,4 +76,18 @@ test('a request the spam check drops is never shown as sent', () => {
   const form = readFileSync('components/orchestrator-lab/CallForm.tsx', 'utf8')
   assert.match(form, /ackSent === undefined/)
   assert.doesNotMatch(form, /name="website"/)
+})
+
+test('both systems show the AI between a check before it and a check after it', () => {
+  assert.deepEqual(DIVISION.map((d) => d.who), ['You', 'Software', 'AI', 'Software', 'You'])
+  assert.deepEqual(ROLES.map((r) => r.who).sort(), ['AI', 'Software', 'You'])
+  for (const job of JOBS) assert.ok(job.does && job.checks && job.keep, job.name)
+})
+
+test('the results in the comparison are the published ones', () => {
+  const run = (setup) => bench.context.results.find((r) => r.setup === setup)
+  const [none, noMemory, full] = [run('The request a user would type'), run('With the specification, without memory'), run('With the specification and memory')]
+  assert.ok(page.includes(`${full.accepted} of ${full.runs} runs passed every check. Without the stored promise and the other facts, ${noMemory.accepted} of ${noMemory.runs} did.`))
+  assert.ok(page.includes(`passed in ${none.accepted} of ${none.runs} runs`))
+  assert.ok(page.includes('all 40 statements') && page.includes('24 were right, 8 were a matter of taste and 8 were wrong'))
 })

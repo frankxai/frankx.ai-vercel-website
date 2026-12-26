@@ -5,15 +5,15 @@ import { EmailSignup } from '@/components/email-signup'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Cohorts in 2027: AI-Native Residency and AI Architect Academy',
+  title: 'Cohorts in 2027: Orchestrator Lab and AI Architect Academy',
   description:
-    'The AI-Native Residency starts 1 February 2027. The AI Architect Academy founding cohort follows later in the year: reservation, L&D invoice template, and honest pre-financing terms. No card charged today.',
+    'The Orchestrator Lab starts 1 February 2027. The AI Architect Academy founding cohort follows later in the year: reservation, L&D invoice template, and honest pre-financing terms. No card charged today.',
   path: '/cohorts',
 })
 
 const SCHEDULE = [
   {
-    window: 'Later in 2027, after the AI-Native Residency',
+    window: 'Later in 2027, after the Orchestrator Lab',
     title: 'AI Architect Academy — Founding Cohort',
     price: '€1,450 founding pre-sell (€2,250 standard)',
     cap: '25 seats maximum',
@@ -75,7 +75,7 @@ export default function CohortsPage() {
             href="/orchestrator-lab"
             className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/[0.04] p-6 transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:p-8"
           >
-            <span className="text-xl font-semibold text-white sm:text-2xl">AI-Native Residency</span>
+            <span className="text-xl font-semibold text-white sm:text-2xl">The Orchestrator Lab</span>
             <span className="text-sm text-zinc-300">1 February to 12 March. Ten people, €1,490 plus VAT.</span>
           </Link>
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-zinc-400">

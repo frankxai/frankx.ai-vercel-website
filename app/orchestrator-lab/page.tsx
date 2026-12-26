@@ -8,17 +8,17 @@ import { CallBar } from '@/components/orchestrator-lab/CallBar'
 import { CallForm } from '@/components/orchestrator-lab/CallForm'
 import { Stage } from '@/components/orchestrator-lab/Stage'
 import { System } from '@/components/orchestrator-lab/System'
-import { JOBS, LAB, PRACTICE, WEEKS } from '@/data/orchestrator-lab'
+import { DIVISION, JOBS, LAB, PRACTICE, REVIEW_URL, ROLES, WEEKS } from '@/data/orchestrator-lab'
 import { createMetadata, siteConfig } from '@/lib/seo'
 
 const geist = Geist({ subsets: ['latin'], display: 'swap' })
 
 const PATH = '/orchestrator-lab'
 const DESCRIPTION =
-  'A six-week engineering programme for founders with Frank Riemer. Build the agent system for one recurring process: specification, memory, tools, orchestration, evaluation and operations. Ten seats, from 1 February 2027, €1,490 plus VAT.'
+  'Six live weeks for founders with Frank Riemer. Build an AI system for one recurring job: software checks, AI judges, you decide. Ten seats, from 1 February 2027, €1,490 plus VAT.'
 
 export const metadata = createMetadata({
-  title: 'Orchestrator Lab: engineer the agent system your company runs on',
+  title: 'Orchestrator Lab: an AI system for one real part of your company',
   description: DESCRIPTION,
   path: PATH,
   image: '/images/orchestrator-lab/og-blueprint.jpg',
@@ -27,7 +27,7 @@ export const metadata = createMetadata({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: 'AI-Native Residency',
+  name: 'The Orchestrator Lab',
   description: DESCRIPTION,
   url: `${siteConfig.url}${PATH}`,
   provider: { '@type': 'Organization', name: siteConfig.shortName, url: siteConfig.url },
@@ -67,7 +67,7 @@ const INCLUDED = [
 ]
 
 const QUESTIONS: [string, ReactNode][] = [
-  ['Why is it called a residency?', 'You learn on a real case, and someone experienced reviews your work every week. Your case is a job in your own company. Everything is online and you keep running your business. We don’t invest and we take no shares.'],
+  ['How is this different from asking Claude or ChatGPT?', 'A chat works from what you typed that day and fills the gaps itself. Here your rules, facts and checks are files that apply every time. In our invoice test, the request an owner would normally type passed in 0 of 18 runs, because the AI had to guess rules nobody had written down. With the rules and the facts, the same model passed in 18 of 18.'],
   ['Do I have to write code?', 'No. Claude Code writes the code, and you specify it and test it. If you do write code, you go further into the server and the evaluation. You need a computer you can install software on, and a paid Claude plan that includes Claude Code. Your system is plain files, so it can move to another tool later.'],
   ['How much time does it take?', 'Four to five hours a week, including the live session.'],
   ['Which process should I bring?', 'One that matters, recurs at least monthly and produces a result you can check. For these six weeks, leave out processes that move money automatically or decide about somebody’s employment.'],
@@ -76,8 +76,8 @@ const QUESTIONS: [string, ReactNode][] = [
   ['What if I change my mind?', <>Until 3 March you can leave for any reason and get all your money back, as our <a className={LINK} href="/legal/refund">refund policy</a> says.</>],
   ['What if my system does not pass by week six?', 'Passing means your system gets through the evaluation you wrote for your own process in week five, on cases you and Frank agreed. If you came every week, handed in your work, and it still does not pass, we keep working on it with you until 26 March. If it does not pass then, you get all your money back.'],
   ['What do I keep?', 'All of it: your mission, memory, tools, evaluation and handover, and the reference system it started from. It runs on your own accounts and stays yours.'],
-  ['What is the founding year?', 'Starlight Intelligence opens a year of live evenings on 27 January 2027, and your place is included. If you get your fee back, the year ends with it, or you keep it for €1,000. It opens with at least eight people, and residents count. If it does not open, the residency runs as planned.'],
-  ['Can I study something before I decide?', <>Yes. We sorted <Link className={LINK} href="/orchestrator-lab/talks">sixteen talks</Link> and marked the clips to open first. They are free, and we don’t ask for your email.</>],
+  ['What is the founding year?', 'Starlight Intelligence opens a year of live evenings on 27 January 2027, and your place is included. If you get your lab fee back, the year ends with it, or you keep it for €1,000. It opens with at least eight people, and lab members count. If it does not open, the lab runs as planned.'],
+  ['Can I study something before I decide?', <>Yes. We sorted <Link className={LINK} href="/orchestrator-lab/talks">sixteen talks</Link> and marked the clips to open first. They are free, and we don’t ask for your email. The Academy also has <a className={LINK} href="https://starlightintelligence.academy/learn">six free lessons</a> on directing AI agents.</>],
 ]
 
 /** A heading that names its subject, and a paragraph that explains it. */
@@ -103,13 +103,13 @@ export default function OrchestratorLabPage(): ReactElement {
         <System
           intro={
             <>
-              <h1 className="max-w-[10em] text-[clamp(2.7rem,5.2vw,5.2rem)] font-medium leading-[0.99] tracking-[-0.055em] text-balance">Engineer the agent system your company runs on</h1>
+              <h1 className="max-w-[11em] text-[clamp(2.6rem,4.7vw,4.7rem)] font-medium leading-[1] tracking-[-0.055em] text-balance">Build an AI system that runs one real part of your company</h1>
               <p className="mt-7 max-w-[36rem] text-pretty text-lg leading-[1.5] text-white/85 sm:text-xl">
-                Orchestrator Lab is a six-week engineering programme for founders. You take one recurring process and build its agent system end to end: specification, memory, tools, orchestration, evaluation and operations. By week six it handles the routine cases and brings you the exceptions. Frank Riemer reviews your work every week.
+                Orchestrator Lab is six live weeks for founders with Frank Riemer. You take one recurring job, such as quotes or overdue invoices, and divide it: software checks what can be checked, AI handles what needs judgement, and you decide what has consequences. You leave with the working system, its test results and the files to run it.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a href="#call" className={`${BUTTON} bg-white text-void hover:bg-white/85 focus-visible:ring-white focus-visible:ring-offset-void`}>Request a 20-minute call</a>
-                <a href="#weeks" className="inline-flex min-h-11 items-center text-[17px] font-medium outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-white">See the method<span aria-hidden className="ml-2">↓</span></a>
+                <a href="#method" className="inline-flex min-h-11 items-center text-[17px] font-medium outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-white">See how it works<span aria-hidden className="ml-2">↓</span></a>
               </div>
               <p className="mt-9 text-[17px] text-white/75">1 February to 12 March 2027. Ten seats. €1,490 plus VAT.</p>
             </>
@@ -124,8 +124,50 @@ export default function OrchestratorLabPage(): ReactElement {
         />
       </section>
 
+      <section id="method" className="scroll-mt-16 bg-white">
+        <div className={`${WRAP} ${SECTION}`}>
+          <Heading className="max-w-[17em]" lead="Every system we build divides the work the same way. The AI’s answer always sits between your rules and a check, so a wrong answer has to get past both before it reaches a customer.">How a job is divided between software, AI and you</Heading>
+          <dl className="mt-14 grid gap-x-14 gap-y-8 lg:mt-20 lg:grid-cols-3">
+            {ROLES.map((r) => (
+              <div key={r.who} className="border-t-2 border-void pt-5">
+                <dt className="text-2xl font-medium tracking-[-0.03em] lg:text-[1.75rem]">{r.who}</dt>
+                <dd className="mt-3 max-w-[30rem] text-pretty text-lg leading-relaxed text-void/80">{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-20 max-w-[22em] text-3xl font-medium leading-tight tracking-[-0.035em] text-balance lg:mt-28 lg:text-[2.4rem]">The same five steps in two systems we built</h3>
+          <table className="mt-8 block w-full text-left lg:mt-10 lg:table lg:table-fixed lg:border-collapse">
+            <thead className="hidden lg:table-header-group">
+              <tr className="align-bottom text-lg">
+                <th scope="col" className="w-[11rem] py-5 pl-6 font-medium">Who</th>
+                <th scope="col" className="py-5 pr-12 font-medium">A review of our own website</th>
+                <th scope="col" className="py-5 pr-6 font-medium">Overdue invoices of an invented caterer</th>
+              </tr>
+            </thead>
+            <tbody className="block lg:table-row-group">
+              {DIVISION.map((d, i) => (
+                <tr key={i} className={`block border-t px-5 py-6 align-top lg:table-row lg:p-0 ${d.who === 'AI' ? 'border-void bg-void text-white' : 'border-void/20'}`}>
+                  <th scope="row" className="block text-2xl font-medium tracking-[-0.03em] lg:table-cell lg:py-7 lg:pl-6 lg:text-[1.75rem] lg:leading-tight">{d.who}</th>
+                  <td className="mt-3 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-12"><span className="block font-medium lg:hidden">Website review</span>{d.review}</td>
+                  <td className="mt-4 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-6"><span className="block font-medium lg:hidden">Overdue invoices</span>{d.invoices}</td>
+                </tr>
+              ))}
+              <tr className="block border-y-2 border-void px-5 py-6 align-top lg:table-row lg:p-0">
+                <th scope="row" className="block text-2xl font-medium tracking-[-0.03em] lg:table-cell lg:py-7 lg:pl-6 lg:text-[1.75rem] lg:leading-tight">Measured</th>
+                <td className="mt-3 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-12"><span className="block font-medium lg:hidden">Website review</span>On four of our own sites, a second AI compared all 40 statements with the pages. 24 were right, 8 were a matter of taste and 8 were wrong. That is why the last step belongs to a person.</td>
+                <td className="mt-4 block text-pretty text-lg leading-relaxed lg:mt-0 lg:table-cell lg:py-7 lg:pr-6"><span className="block font-medium lg:hidden">Overdue invoices</span>18 of 18 runs passed every check. Without the stored promise and the other facts, 9 of 18 did. We wrote these cases ourselves, so your process needs its own test.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-8 max-w-[44rem] text-pretty text-lg leading-relaxed text-void/80">
+            You can have the first system look at your own site for free. You send the address by email and receive the three fixes that matter most.{' '}
+            <a className={`${LINK} text-void`} href={REVIEW_URL}>Request a website review</a>
+          </p>
+        </div>
+      </section>
+
       <section id="weeks" className={`${WRAP} ${SECTION} scroll-mt-16`}>
-        <Heading className="max-w-[18em]" lead="Each week covers one discipline, the techniques behind it and one working component of your own system. Claude Code writes the code. You specify, test and approve it.">The method: six engineering disciplines, one working system</Heading>
+        <Heading className="max-w-[18em]" lead="Weeks one to three build what stands in front of the AI: your rules, your facts and its limits. Week four sets up the AI’s part, week five builds the check behind it, and in week six someone else runs it. Claude Code writes the code. You specify, test and approve it.">The method: six engineering disciplines, one working system</Heading>
         <ol className="mt-14 [--plate:#f5f6f7] [--you:#a06a10] lg:mt-20">
           {WEEKS.map((w, i) => (
             <li key={w.name} className="grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-x-6 gap-y-4 border-t border-void/20 py-8 lg:grid-cols-[11rem_minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-x-14 lg:py-9">
@@ -185,18 +227,20 @@ export default function OrchestratorLabPage(): ReactElement {
 
       <section className="bg-white">
         <div className={`${WRAP} ${SECTION}`}>
-          <Heading className="max-w-[20em]" lead="A good first process recurs at least monthly and produces a result you can check. The consequential decision stays with you.">Processes suited to a first system</Heading>
-          <ul className="mt-14 border-b border-void/20 lg:mt-20">
+          <Heading className="max-w-[20em]" lead="A good first process recurs at least monthly and produces a result you can check. These six show how the work could be divided.">Processes suited to a first system</Heading>
+          <div aria-hidden className="mt-20 hidden grid-cols-[1fr_1.35fr_1.35fr_1.1fr_2rem] gap-x-10 pb-4 text-lg font-medium lg:grid"><span>Process</span><span>AI</span><span>Software checks</span><span>You decide</span></div>
+          <ul className="mt-14 border-b border-void/20 lg:mt-0">
             {JOBS.map((job) => (
               <li key={job.name} className="border-t border-void/20">
                 <a
                   href="#call"
                   data-job={job.name}
-                  className="group grid gap-x-10 gap-y-1 py-6 outline-none transition-colors duration-150 hover:bg-[#f5f6f7] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-void lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.3fr)_2rem] lg:items-baseline lg:py-7"
+                  className="group grid gap-x-10 gap-y-1 py-6 outline-none transition-colors duration-150 hover:bg-[#f5f6f7] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-void lg:grid-cols-[1fr_1.35fr_1.35fr_1.1fr_2rem] lg:items-baseline lg:py-7"
                 >
                   <span className="text-2xl font-medium leading-tight tracking-[-0.03em] lg:text-[1.75rem]">{job.name}</span>
-                  <span className="text-lg text-void/80">{job.does}</span>
-                  <span className="text-lg">You decide: {job.keep}</span>
+                  <span className="mt-1 text-lg text-void/80 lg:mt-0"><span className="lg:sr-only">AI: </span>{job.does}</span>
+                  <span className="text-lg text-void/80"><span className="lg:sr-only">Software checks: </span>{job.checks}</span>
+                  <span className="text-lg"><span className="lg:sr-only">You decide: </span>{job.keep}</span>
                   <span aria-hidden className="hidden text-2xl transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none lg:block">→</span>
                 </a>
               </li>
