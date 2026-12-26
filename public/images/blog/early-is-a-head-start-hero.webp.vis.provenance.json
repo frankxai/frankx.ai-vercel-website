@@ -1,0 +1,49 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:ebd82c137b791e26",
+    "version_id": "v1-crew-crop",
+    "media_type": "image",
+    "sha256": "ebd82c137b791e2655bffce987103dd46c8a3ddda282ac837f4146bc33becb78",
+    "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\early-is-a-head-start-hero.webp",
+    "relative_path": "public/images/blog/early-is-a-head-start-hero.webp"
+  },
+  "generation": {
+    "provider": "frank-supplied-still + ffmpeg",
+    "model": "16:9 crop and WebP export of Frank-selected 'ai crew' still (Starlight Intelligence Team Studio-4.png)",
+    "prompt": "Derived hero from C:\\Users\\frank\\Downloads\\Starlight Intelligence Team Studio-4.png (sha256:f8db2b5a05c5283bcf6fd8321d6b82a3fff1ecd527a8bc01770129da68ee2fb5, 1123x1401, generated 2026-11-11 by a prior batch whose original prompt is not recorded on disk). Scaled to 1344px wide (~1677px tall) then cropped 1344x756 with y-offset 380 to keep Frank in sunglasses at the studio desk, the white, blue, and orange robot teammates, floating AI model chips, and the Agent Orchestration screen inside the 16:9 HeroImage frame. Exported via ffmpeg libwebp -quality 86 -compression_level 6, yuv420p.",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "source_file": "C:\\Users\\frank\\Downloads\\Starlight Intelligence Team Studio-4.png",
+      "source_sha256": "f8db2b5a05c5283bcf6fd8321d6b82a3fff1ecd527a8bc01770129da68ee2fb5",
+      "source_dimensions": "1123x1401",
+      "aspect_ratio": "16:9",
+      "native_dimensions": "1344x756",
+      "export_format": "webp",
+      "export_encoder": "ffmpeg -vf scale=1344:-2,crop=1344:756:0:380,format=yuv420p -c:v libwebp -quality 86 -compression_level 6",
+      "crop_offset_y": 380
+    },
+    "output_paths": [
+      "public/images/blog/early-is-a-head-start-hero.webp"
+    ],
+    "created_at": "2026-12-26T21:52:00Z"
+  },
+  "agent": {
+    "coding_agent": "OpenCode (T3 Code) – vercel/deepseek/deepseek-v4.1-flash",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "summary": "Replaced rejected solitary-builder hero with Frank's requested 'ai crew' still cropped to the 16:9 editorial hero frame for content/blog/_drafts/early-is-a-head-start-what-i-see-for-2027.mdx."
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Visually inspected the crop and 600px thumbnail at full resolution. Frank, all three robots, and the orchestration screen read clearly; the crop is deliberately tighter on the crew than the portrait source and is not a horizontal mirror or upscale."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}

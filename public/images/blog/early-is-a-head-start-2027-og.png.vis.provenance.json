@@ -1,0 +1,52 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:cbb7342f6a7b648a",
+    "version_id": "v1-final",
+    "media_type": "image",
+    "sha256": "cbb7342f6a7b648a9ae1b0d53a02d15a8b498f41454e3e1e444db9638444c80f",
+    "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\early-is-a-head-start-2027-og.png",
+    "relative_path": "public/images/blog/early-is-a-head-start-2027-og.png"
+  },
+  "generation": {
+    "provider": "frank-supplied-still + local-ffmpeg-typesetting",
+    "model": "AI-crew hero v1 composited with ffmpeg drawtext/drawbox/typesetting (Poppins 600, Inter, JetBrains Mono)",
+    "prompt": "Derived 1200x630 Open Graph share card from public/images/blog/early-is-a-head-start-hero.webp (sha256:ebd82c137b791e26). Scaled to 1200x675 and cropped top 630px, slight -0.03 brightness and 1.05 saturation. Two obsidian (#0A0A0B) gradients overlaid: top scrim a=255*clip((Y-90)/430,0,1) and left scrim a=210*clip((580-X)/520,0,1) so Frank, the three robots, and the orchestration screen stay visible while text holds contrast. Typeset inside 80px safe margins using local FrankX OFL webfonts converted from woff2 to ttf for ffmpeg: eyebrow 'FrankX  /  Founder field notes' (JetBrains Mono, 20px, #B4B8C2) at 80,318; headline 'Early is a head start' (Poppins 600, 64px, #FFFFFF) at 80,356; 64x4px emerald (#10B981) rule at 80,448; subtitle 'What I see for 2027' (Inter, 32px, #E4E4E7) at 80,474. Encoded as 256-color non-dithered PNG via ffmpeg palettegen(max_colors=256,stats_mode=full)/paletteuse(dither=none) to stay under 500 KB.",
+    "negative_prompt": "invented logos, cropped subject, low-contrast text, dither speckle, clutter",
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "dimensions": "1200x630",
+      "aspect_ratio": "1.91:1",
+      "safe_margin_px": 80,
+      "source_hero_sha256": "ebd82c137b791e2655bffce987103dd46c8a3ddda282ac837f4146bc33becb78",
+      "fonts": ["public/education/fonts/poppins-600.woff2", "public/education/fonts/inter.woff2", "public/education/fonts/jetbrains-mono.woff2"],
+      "baked_text": {
+        "eyebrow": "FrankX / Founder field notes",
+        "title": "Early is a head start",
+        "subtitle": "What I see for 2027"
+      },
+      "compression": "ffmpeg palettegen=max_colors=256:stats_mode=full + paletteuse=dither=none"
+    },
+    "output_paths": [
+      "public/images/blog/early-is-a-head-start-2027-og.png"
+    ],
+    "created_at": "2026-12-26T21:56:00Z"
+  },
+  "agent": {
+    "coding_agent": "OpenCode (T3 Code) – vercel/deepseek/deepseek-v4.1-flash",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "summary": "Composited 1200x630 OG card for content/blog/_drafts/early-is-a-head-start-what-i-see-for-2027.mdx; inspected at full size for legibility."
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Inspected at 1200x630. Headline and subtitle read clearly over the obsidian gradient; robots and Agent Orchestration screen remain visible; 214 KB palette PNG with no dither speckle."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}
