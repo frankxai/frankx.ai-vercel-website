@@ -20,6 +20,13 @@ export interface OutboundLink {
 
 export const outboundLinks: OutboundLink[] = [
   {
+    slug: 'circle',
+    destination: 'https://circle.so/pricing',
+    label: 'Circle',
+    category: 'tool',
+    description: 'Public plan comparison when the referral is inactive or its verification expires.',
+  },
+  {
     slug: 'apify',
     destination: 'https://apify.com',
     label: 'Apify',

@@ -2,7 +2,7 @@
 title: "Circle vs Custom Community App: The 2026 Creator Guide"
 description: "Compare 71 community platforms for creators: Circle, branded apps, official MCP, AI integrations, custom builds, ownership, pricing, and exit risk."
 date: "2026-07-27"
-updated: "2026-07-28"
+updated: "2026-12-25"
 author: "Frank"
 category: "Creator Systems"
 tags:
@@ -24,7 +24,7 @@ faqs:
   - question: "Is Circle the best community platform for creators?"
     answer: "Circle is the strongest general-purpose starting point for a premium creator community that combines discussion, courses, events, paid access, workflows, APIs, and official MCP access. Mighty Networks is stronger for member discovery, Whop for custom embedded apps and commerce, Disco for a structured academy, and Disciple when a dedicated branded app is mandatory at launch."
   - question: "Can Circle connect to ChatGPT or another AI agent through MCP?"
-    answer: "Yes. Circle's official MCP is available on Business plans and above and supports AI clients including ChatGPT, Claude, and Gemini. It is an administrator-level connection, so write and delete operations should remain approval-gated."
+    answer: "Yes. An admin can connect Circle MCP on any plan. Choose Read only to hide write tools. A member-facing coach uses a different feature, Avatars, available on Scale and Circle Plus."
   - question: "Does a Circle community have an iPhone and Android app?"
     answer: "Members can use Circle's shared iOS and Android apps on standard plans. A dedicated app under the creator's brand is a separate Circle Plus offering. Shared mobile access and an own-name App Store listing are not the same product."
   - question: "What is the difference between white-label and headless?"
@@ -39,15 +39,13 @@ faqs:
     answer: "Migrate when the member loop already works, a repeated platform limitation materially harms member value or business performance, and the organization can own the replacement. Cosmetic preferences and hypothetical feature requests are not sufficient evidence."
 ---
 
-**The platform is not the product. The product is the transformation, relationship, or repeated behavior that members cannot get anywhere else.**
+**What would a member come back to do next Tuesday?** For a course community, my answer is to show a second draft to the person who read the first. I can test that with one lesson, one thread and a named reviewer.
 
-An influencer with almost 100,000 followers is considering a serious community business. She wants high quality, room to customize, perhaps a course or school, and eventually her own apps in the Apple App Store and Google Play. Should she launch on Circle, choose another community platform, or build the whole thing with AI and a developer?
+Consider the brief behind this comparison. A creator with close to 100,000 followers wants a community, a school and eventually her own iPhone and Android apps. I would spend the first 90 days finding out which parts of that experience her members actually use.
 
-Here is the short answer:
+For that pilot, start with Professional when a host can handle introductions and reviews. Choose Business when a workflow or a headless prototype is part of the test. Compare Mighty for member discovery and Whop for embedded commerce. A custom build earns its place when a repeated interaction is impossible on the hosted product.
 
-> **Start on Circle Business for 90 days. Treat it as a research instrument, not a permanent identity. Connect Circle’s official MCP to an AI assistant with write actions set to require approval. Prove the member loop with 100–300 founding members. Move to a branded app, headless front end, or custom product only after real usage shows exactly which experience Circle cannot provide.**
-
-That recommendation is not a vote against ambition. It is how ambition avoids becoming an expensive collection of assumptions.
+See [how we route coaches from a welcome post to one piece of work at Starlight](/guides/circle-community-onboarding).
 
 This guide is built from a dated registry of **71 products** across hosted communities, creator commerce, learning suites, branded-app specialists, enterprise networks, open-source systems and custom infrastructure. The complete CSV is available on this page. Capability labels are deliberately conservative: “official MCP” means the vendor documents a first-party MCP surface; “agent-buildable” means an API or webhook path exists; neither is inferred from a generic Zapier logo.
 
@@ -79,21 +77,15 @@ Ask instead:
 
 If the answer is still vague, do not build the platform yet.
 
-## Was the original Circle + MCP advice correct?
+## Circle MCP access and the plan you actually need
 
-Yes—with one important update in wording.
+An administrator can connect [Circle MCP](https://api.circle.so/mcp) on **every plan**. Choose **Read only** when connecting ChatGPT, Claude or another supported client. Circle hides the write tools in that mode. The agent can still read sensitive data. Limit the task to approved material and use a separate test community for member data experiments.
 
-As of [Circle’s April 2026 release](https://community.circle.so/c/product-updates/april-2026-release), Circle has an **official Circle MCP**. On the current [Circle Business plan](https://circle.so/pricing), it sits alongside workflows, custom profile fields, the Admin API and Headless Member API. Circle says its MCP connects the community to AI clients including ChatGPT, Claude and Gemini, allowing an administrator to query activity, manage members, create or update content and perform other admin work without writing a bespoke integration. It is available on Business and above. Only administrators can connect it, so it carries admin-level access. [Circle’s own implementation guide](https://circle.so/blog/circle-mcp-use-cases) recommends allowing read tools and requiring approval for write or delete actions.
+A first job worth delegating is to trace the links from a welcome post to a published lesson. Check the same route as an ordinary member. Admin access can hide a broken enrolment path.
 
-So the accurate version of the advice is:
+Each MCP action counts against the Admin API allowance. [Circle lists](https://circle.so/pricing) 1,000 requests per month on Professional, 5,000 on Business and 30,000 on Scale, shared across those two uses. A custom interface uses a separate product, the Headless API.
 
-> “Circle is a strong place to validate this. Its official MCP can connect the community to your AI assistant on the Business plan. Start with read access and human approval for every write.”
-
-That is meaningfully different from saying she needs to build “her own MCP server.” For this use case, she does not. More importantly, MCP does not make the Circle interface custom. It makes Circle’s data and administrative actions available to an AI agent. MCP is an operations layer, not a new user experience.
-
-Circle’s [MCP documentation](https://api.circle.so/mcp) says the service runs on Admin API v2 and each action counts as an API request. At scale, agent workflows therefore need the same quota and retry discipline as any other integration.
-
-This is the clean mental model:
+Choose the layer that solves the current problem.
 
 | Capability | What it changes | What it does not change |
 |---|---|---|
@@ -122,7 +114,7 @@ This is the part most comparison articles miss: “has MCP” is not a useful bu
 
 | Platform | Current MCP posture | Production boundary |
 |---|---|---|
-| [Circle](https://api.circle.so/mcp) | Hosted official MCP on Business+ | Admin-level reads and community administration; require approval for every write or delete |
+| [Circle](https://api.circle.so/mcp) | Official MCP on every plan | Admin-level reads and community administration; require approval for every write or delete |
 | [Mighty Networks](https://docs.mightynetworks.com/for-hosts/analytics-and-integrations/does-mighty-networks-have-an-mcp-server) | Official Network MCP on Scale | Useful operating surface; confirm the current tool list, quotas and role boundary before automating |
 | [Whop](https://docs.whop.com/developer/guides/ai_and_mcp) | Official docs MCP and API MCP | Strong developer path inside Whop; it still does not create a creator-owned standalone mobile app |
 | [Fourthwall](https://docs.fourthwall.com/ai/mcp) | Hosted OAuth MCP with broad reads and live shop-management writes | Product, promotion, refund and gift-card actions can change live data; least privilege and approval gates are mandatory |
@@ -307,7 +299,7 @@ The important strategic consequence is that a creator can **start hosted without
 
 ## The 2026 platform landscape: 71 products, seven different jobs
 
-Prices and plan contents below were verified on **27–28 July 2026**. Public prices are usually monthly equivalents under annual billing, exclude taxes, and can change. “Native app” distinguishes access through a vendor’s shared app from a dedicated app listed under the creator’s brand.
+The comparison dates to **27–28 July 2026**. Circle pricing and features were checked again on **25 December 2026**. Public prices are usually monthly equivalents under annual billing, exclude taxes, and can change. “Native app” distinguishes access through a vendor’s shared app from a dedicated app listed under the creator’s brand.
 
 The decision room on this page contains the full 71-product registry. The table below is the executive shortlist, not a claim that the other products do not exist. The larger landscape includes:
 
@@ -321,7 +313,7 @@ The decision room on this page contains the full 71-product registry. The table 
 
 | Platform | Best fit | Public starting point | Customization ceiling | App and developer surface | FrankX verdict |
 |---|---|---:|---|---|---|
-| [Circle](https://circle.so/pricing) | Premium memberships, expert communities, courses and events | $89/mo; **Business $199/mo** adds MCP, workflows and APIs | Strong configuration; Headless API raises the ceiling | Shared iOS/Android app; optional branded apps on Circle Plus | **Best validation default** for this case |
+| [Circle](https://circle.so/pricing) | Premium memberships, expert communities, courses and events | Professional $89/mo includes MCP. Business $199/mo adds Bots and workflows. Scale $419/mo adds Avatars. | Headless API from Business | Shared mobile apps, branded app option on Plus | Strong fit for a first teaching cohort |
 | [Mighty Networks](https://www.mightynetworks.com/pricing) | Social learning, member discovery, courses and network effects | $79/mo; **Scale $179/mo** adds API and MCP | Strong network configuration; branded app via Mighty Pro | Shared native apps on standard plans; managed branded apps on Pro | Best challenger when member-to-member discovery is central |
 | [Skool](https://www.skool.com/pricing) | Simple paid group + classroom + gamification | $9/mo Hobby or $99/mo Pro; 10% vs 2.9% transaction fee | Intentionally low | Official Zapier on Pro; no public API, headless product, MCP, or dedicated-app offer surfaced | Excellent for simplicity, wrong for a bespoke vision |
 | [Whop](https://whop.com/network/pricing/) | Paid community, commerce and custom embedded experiences | No monthly fee; transaction economics apply | High inside the Whop shell through custom web and React Native app views | Rich APIs, SDKs, webhooks and official MCP documentation; no creator-owned standalone app listing | **Best overlooked technical dark horse** |
@@ -342,7 +334,7 @@ The correct winner changes by job:
 
 | If the core promise is… | First platform to test | Why |
 |---|---|---|
-| “Learn from me and each other in a premium membership” | **Circle Business** | Balanced community, courses, events, workflows, API and official MCP |
+| “Learn from me and each other in a premium membership” | **Circle Professional** | Courses, events and MCP. Add Business for automated workflows. |
 | “Find relevant peers and build a real network” | **Mighty Scale** | Member discovery and social-network design are closer to the core |
 | “Sell access and ship custom mini-apps inside an existing marketplace shell” | **Whop** | Strong commerce, SDK, API, webhook and MCP surface without pretending the creator owns a standalone app |
 | “Turn an owned newsletter audience into paid channels and discussion” | **beehiiv Community beta** | Subscriber ownership, publication sync, PWA and official MCP are unusually coherent; beta and export limits require a staged pilot |
@@ -352,19 +344,17 @@ The correct winner changes by job:
 | “Create a searchable body of expert knowledge” | **Discourse** | Conversation becomes durable, indexed knowledge |
 | “Experience a social mechanic nobody else offers” | **Headless prototype**, then custom | The mechanic—not the feed—is the product |
 
-For the influencer described at the start, **Circle Business is the current winner for the first 90 days**, not necessarily forever.
+<span id="circle-plan-cost" className="block scroll-mt-24" />
 
-## Why Circle Business wins the first phase
+## When Circle Business earns the upgrade
 
-Circle’s Professional plan is enough for a conventional membership, but the Business plan is the strategically important tier here. At the time of verification, [$199 per month](https://circle.so/pricing) includes workflows, custom profile fields, removal of Circle branding, branded email notifications, the official Circle MCP, the Admin API and the Headless Member API. Circle lists 5,000 included Admin API requests per month and 100 monthly active users for the Headless Member API before overage charges.
+[Circle lists](https://circle.so/pricing) Professional at $89 and Business at $199 per month in USD, billed annually before tax. Both include courses, events and MCP. Choose Business to automate onboarding or test a custom front end.
 
-That combination creates three options without an early migration:
+**Affiliate disclosure.** Circle pays me a commission when you buy a plan through this link. <a href="/go/circle" rel="sponsored nofollow noopener" className="text-emerald-400 underline underline-offset-4 font-semibold">Try Circle (affiliate link)</a>. You can also [check prices directly](https://circle.so/pricing).
 
-1. **Operate natively** while the community model is still forming.
-2. **Automate and research through MCP/API** once the work becomes repetitive.
-3. **Prototype a custom surface with the Headless Member API** if evidence reveals a high-value interface gap.
+The extra $110 a month buys a lower transaction fee, 1% instead of 2%. At $11,000 in eligible monthly sales, the one percentage point saving covers the upgrade. Below that, name the manual task that pays for it. This assumes the same processing costs and ignores taxes and add-ons. Use the [Agentic Income calculator](https://www.agenticincome.ai/workbench/paid-community) to include the time you spend teaching.
 
-It is an unusually useful set of escape hatches for a creator who has a large ambition but does not yet have product evidence.
+The [Circle MCP and AI coach guide](/guides/circle-mcp-ai-coach) shows which work fits a read-only assistant, an admin Bot or a member-facing Avatar.
 
 Circle is not the winner if the brief already contains one of these non-negotiables:
 
@@ -378,7 +368,7 @@ In those cases, shortlist the relevant lane rather than attempting to bend Circl
 
 ## How to use Circle MCP without making the community feel robotic
 
-The best Circle MCP workflows are not “let AI talk to everybody.” They are research and operational workflows that help the humans notice more.
+I would start with one question. Which lesson links work for me as an admin but leave a new member at a locked door? An assistant can map the links. A member account has to test them.
 
 ### High-value read workflows
 
@@ -733,7 +723,7 @@ Here is the sequence I would put in front of her:
 
 1. Define the outcome and recurring member loop.
 2. Interview 12–20 high-fit followers.
-3. Run a focused 30-day bake-off: Circle Business as the production baseline, Mighty Scale for member discovery, and Whop for the custom-app/commerce thesis. Substitute or add beehiiv Community when the newsletter is the central owned-audience asset.
+3. Run a focused 30-day comparison with Circle Business for the workflow test, Mighty Scale for member discovery, and Whop for the custom-app/commerce thesis. Substitute or add beehiiv Community when the newsletter is the central owned-audience asset.
 4. Use the same onboarding script, sample content, five operator tasks and export checklist in all three.
 5. Choose one platform for the 90-day production pilot; do not divide the founding community across products.
 6. Prototype the chosen architecture with no more than four or five member-facing spaces.
@@ -756,6 +746,6 @@ A high-quality brand does not require custom code on day one. It requires a prec
 
 ## Research method and disclosure
 
-This guide is based on primary product, pricing, API and policy documentation reviewed on 27–28 July 2026, supplemented by current reporting for new entrants. Vendor claims are treated as claims, not independent proof. The 28 July release added ten registry rows, corrected the missing Podia row, and added the vendor-neutral ownership blueprint and diligence checklist. It does **not** claim firsthand product trials, private customer interviews, load tests, security audits or completed export drills; those remain buyer diligence. Public pricing can change, so request written quotes and contract terms before purchase. Cost ranges in this guide are FrankX planning estimates, not quotations.
+The original comparison drew on public documentation and reporting on 27–28 July 2026. On 25 December I rechecked Circle’s pricing, MCP and AI features and updated its row in the download. The other vendors retain their individual research dates. Starlight uses Circle for onboarding and lessons. The comparison does not imply that we tested every vendor, interviewed its customers or ran an export drill.
 
-FrankX has no disclosed commercial relationship with the platforms in this comparison. If affiliate links are added later, they should be labeled without changing the recommendation methodology.
+**Commercial relationship.** I joined Circle’s affiliate program after the original comparison. Circle pays me a commission on qualifying plans bought through the marked link. The comparison table, API references and documentation links go directly to their sources. I judge each option on what members can do, the work it leaves the host and what can be taken elsewhere.
