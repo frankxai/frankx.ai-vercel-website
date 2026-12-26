@@ -101,7 +101,7 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        Which job would you hand over first?
+        Which process do you want to build for?
         <textarea ref={job} name="job" required rows={4} maxLength={3000} placeholder="For example: we send about 40 quotes a month and I check every one myself." className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
@@ -120,7 +120,7 @@ export function CallForm(): ReactElement {
         disabled={status === 'sending'}
         className="inline-flex min-h-[52px] items-center rounded-full bg-white px-8 text-base font-medium text-[#0a0a0b] outline-none transition-[background-color,transform] duration-150 hover:bg-white/85 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
       >
-        {status === 'sending' ? 'Sending…' : 'Ask for a 20-minute call'}
+        {status === 'sending' ? 'Sending…' : 'Request a 20-minute call'}
       </button>
     </form>
   )
