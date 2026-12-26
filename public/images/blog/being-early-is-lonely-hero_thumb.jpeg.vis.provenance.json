@@ -1,0 +1,47 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:748b68819915d0a0",
+    "version_id": "v5-thumb",
+    "media_type": "image",
+    "sha256": "748b68819915d0a07e65ac1022a4e87d1f7a27b3418e4f542e3aa848e5f12514",
+    "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\being-early-is-lonely-hero_thumb.jpeg",
+    "relative_path": "public/images/blog/being-early-is-lonely-hero_thumb.jpeg"
+  },
+  "generation": {
+    "provider": "google-antigravity-nano-banana + ffmpeg",
+    "model": "Lanczos downscale from Nano Banana hero v5 (being-early-is-lonely-hero.webp)",
+    "prompt": "Compact 600x338 JPEG list thumbnail downscaled via ffmpeg lanczos (-q:v 4) from approved hero still public/images/blog/being-early-is-lonely-hero.webp (sha256:88240fc06c3fed3b).",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "dimensions": "600x338",
+      "aspect_ratio": "16:9",
+      "source_hero_sha256": "88240fc06c3fed3b2b754f7062a64a8c5ce78ae2780184771cd7cf939000a280",
+      "encoder": "ffmpeg -vf scale=600:-2:flags=lanczos -q:v 4"
+    },
+    "output_paths": [
+      "public/images/blog/being-early-is-lonely-hero_thumb.jpeg"
+    ],
+    "created_at": "2026-12-26T21:25:35Z"
+  },
+  "agent": {
+    "coding_agent": "Antigravity (Gemini 4 Neon XHigh)",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "thread_ref": "fbabaa95-91c1-4ec5-8113-6b355cb84a98",
+    "session_ref": "b696094b-ac26-4f6d-aab9-51dfd39f7655",
+    "summary": "Derived 600px JPEG thumbnail matching repo _thumb.jpeg convention from approved hero still."
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Visually inspected at 600x338 (19.5 KB); clean downscale with no JPEG blocking."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}

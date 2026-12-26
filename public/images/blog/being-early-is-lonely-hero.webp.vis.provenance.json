@@ -1,0 +1,56 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:88240fc06c3fed3b",
+    "version_id": "v5-final",
+    "media_type": "image",
+    "sha256": "88240fc06c3fed3b2b754f7062a64a8c5ce78ae2780184771cd7cf939000a280",
+    "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\being-early-is-lonely-hero.webp",
+    "relative_path": "public/images/blog/being-early-is-lonely-hero.webp"
+  },
+  "generation": {
+    "provider": "google-antigravity-nano-banana",
+    "model": "Nano Banana (Antigravity built-in generate_image)",
+    "prompt": "An editorial cinematic film still photographed on a 35mm cinema prime lens in a quiet European house before dawn in late December. Seen from three-quarter behind so his face is never visible, a solitary builder in his late thirties wearing a dark charcoal heavy wool knit sweater sits slightly right of center at a solid dark oak desk, working quietly while the rest of the house is dark and asleep. On the center-right of the desk sits an understated matte-obsidian laptop angled naturally toward the builder, its display showing a realistic deep obsidian-black (#0A0A0B) dark-mode workspace with delicate, softly out-of-focus luminous emerald (#10B981) and cool cyan (#06B6D4) connected architectural node lines and thin minimalist abstract strokes (zero legible words, zero logos, zero solid green fill) casting a subtle emerald-cyan reflection on the wood grain and hands. A low-wattage brushed-brass architectural desk lamp sits at the back-left corner of the oak desk, giving his hands full clearance while casting a warm amber pool across the desk onto an open cream-paper linen notebook with a crisp hand-drawn black-ink system architecture diagram and a matte steel pen, beside a dark ceramic coffee mug with a faint curl of morning steam. Behind the desk on the right stands a tall dark-mullioned winter window looking out onto cold pre-dawn blue-hour mist, bare frosted tree branches, and a single winter pine sprig in a dark matte stoneware vessel on the windowsill. The upper quarter and left third fall into deep, calm obsidian shadow (#0A0A0B) across dark plaster wall and dark bookshelves in shade, leaving generous uncluttered negative space on the left and across the top strip. Natural 35mm film lighting and fine grain, quiet solitude and focus. [Iterated from v1 through v5 via ImagePaths edits to pull framing wider for top-20% safe space, replace flat green laptop screen with obsidian dark-mode emerald/cyan traces, and reposition the brass lamp to back-left for clean hand clearance.]",
+    "negative_prompt": "text, letters, logos, watermarks, stock-photo smiling people, AI-perfect faces, neon haze, cyberpunk clichés, glowing holograms, fake readable UI screenshots, religious or Arcanea symbols",
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "aspect_ratio": "16:9",
+      "native_dimensions": "1344x756",
+      "export_format": "webp",
+      "export_encoder": "ffmpeg libwebp -quality 88 -compression_level 6",
+      "iterations": 5,
+      "resolution_note": "Antigravity generate_image schema exposes only Prompt, ImageName, AspectRatio, ImagePaths; 1344x756 is native 16:9 output (exported without artificial upsampling)."
+    },
+    "output_paths": [
+      "public/images/blog/being-early-is-lonely-hero.webp"
+    ],
+    "created_at": "2026-12-26T21:25:30Z"
+  },
+  "agent": {
+    "coding_agent": "Antigravity (Gemini 4 Neon XHigh) + image-generator subagent",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "thread_ref": "fbabaa95-91c1-4ec5-8113-6b355cb84a98",
+    "session_ref": "b696094b-ac26-4f6d-aab9-51dfd39f7655",
+    "summary": "Generated and visually inspected 5 iterations of the editorial 16:9 hero for content/blog/_drafts/being-early-is-lonely-what-i-see-for-2027.mdx; exported v5 to WebP."
+  },
+  "skill": {
+    "name": "visual-creation",
+    "metadata": {
+      "organic_anchors": ["solitary builder back-three-quarter posture", "steaming ceramic mug", "winter evergreen pine sprig", "pre-dawn frosted trees"],
+      "rejected_iterations": ["v1: framing too tight at top", "v2: slight top framing tightness", "v3: flat solid green laptop screen + lamp crowding left hand", "v4: lamp still beside keyboard"]
+    }
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Visually inspected at full resolution. Top 20% and left third hold calm obsidian shadow for HeroImage badge and OG scrim; hands, notebook diagram, dark-mode laptop traces, and lighting verified."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}
