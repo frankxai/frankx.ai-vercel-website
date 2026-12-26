@@ -17,7 +17,7 @@
       "officialUrl": "https://higgsfield.ai",
       "officialDocsUrl": "https://higgsfield.ai/pricing",
       "officialMediaNote": "Use official product UI captures or FrankX studio renders with attribution; never republish uncredited third-party clips.",
-      "disclosure": "Editorial link until re-verified: canonical FirstPromoter verification date (2026-10-10) in data/affiliate/programs.json exceeds the 45-day window, so /go/higgsfield currently routes as a plain outbound link.",
+      "affiliateDisclosure": "Affiliate link (/go/higgsfield): FirstPromoter referral relationship. FrankX may earn a commission at no extra cost to you. Check current rates and renewal terms at checkout.",
       "relatedArticles": [
         "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
         "/blog/ai-video-generation-2026-sora-runway-kling-veo",
@@ -37,7 +37,7 @@
       "officialUrl": "https://elevenlabs.io",
       "officialDocsUrl": "https://elevenlabs.io/docs",
       "officialMediaNote": "Approved partner kit assets available inside PartnerStack dashboard.",
-      "disclosure": "Editorial link until re-verified: canonical PartnerStack verification date (2026-11-05) in data/affiliate/programs.json exceeds the 45-day window, so /go/elevenlabs currently routes as a plain outbound link.",
+      "affiliateDisclosure": "Affiliate link (/go/elevenlabs): PartnerStack referral (22% on Starter/Creator/Pro/Scale for 12 months; 11% Business; Enterprise excluded) at no extra cost to you.",
       "relatedArticles": [
         "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
         "/blog/grok-voice-vs-openai-realtime-vs-elevenlabs",
@@ -57,7 +57,7 @@
       "officialUrl": "https://apify.com",
       "officialDocsUrl": "https://docs.apify.com",
       "officialMediaNote": "Official Apify logos and Actor docs snapshots permitted with attribution.",
-      "disclosure": "Affiliate link (/go/apify): FrankX may earn a commission when you purchase through this link.",
+      "affiliateDisclosure": "Affiliate link (/go/apify): FrankX may earn a commission when you purchase through this link at no extra cost to you.",
       "relatedArticles": [
         "/blog/apify-mcp-vs-actor-api",
         "/blog/apify-actor-api-first-run",
@@ -77,7 +77,7 @@
       "officialUrl": "https://wisprflow.ai",
       "officialDocsUrl": "https://wisprflow.ai/pricing",
       "officialMediaNote": "Link to official demo clips directly rather than mirroring copyrighted videos.",
-      "disclosure": "Editorial link until re-verified: canonical referral verification date (2026-10-20) in data/affiliate/programs.json exceeds the 45-day window, so /go/wispr currently routes as a plain outbound link.",
+      "affiliateDisclosure": "Affiliate link (/go/wispr): Owner-issued referral URL. FrankX may earn a commission when you subscribe through this link.",
       "relatedArticles": [
         "/blog/voice-prompting-for-ai-architects",
         "/blog/best-ai-tools-for-creators-2026"
@@ -96,7 +96,7 @@
       "officialUrl": "https://circle.so",
       "officialDocsUrl": "https://api.circle.so/mcp",
       "officialMediaNote": "Use official Circle brand assets under PartnerStack guidelines.",
-      "disclosure": "Affiliate link: Circle pays me a commission when you buy a plan through my affiliate link (up to 30% standard, up to 10% Plus under rolling 12-month terms).",
+      "affiliateDisclosure": "Affiliate link (/go/circle): Circle pays me a commission when you buy a plan through my affiliate link (up to 30% standard, up to 10% Plus under rolling 12-month terms).",
       "relatedArticles": [
         "/guides/community-platform-for-creators"
       ]
@@ -114,7 +114,7 @@
       "officialUrl": "https://riverside.com",
       "officialDocsUrl": "https://riverside.com/pricing",
       "officialMediaNote": "Use official partner media kit inside affiliate portal.",
-      "disclosure": "Affiliate link (/go/riverside): FrankX may earn a commission when you purchase through this link.",
+      "affiliateDisclosure": "Affiliate link (/go/riverside): FrankX may earn a commission when you purchase through this link at no extra cost to you.",
       "relatedArticles": [
         "/blog/best-ai-video-editor-2026",
         "/blog/ultimate-descript-workflow-2026"

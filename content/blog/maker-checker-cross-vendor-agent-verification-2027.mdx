@@ -142,12 +142,13 @@ import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 
 const REQUIRED_GATES = ['type_check', 'lint', 'tests', 'build']
+const VALID_SEVERITIES = new Set(['P0', 'P1', 'P2'])
 
 const PROTECTED_PATTERNS = [
   /^\.github\/workflows\//,
-  /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?)$/,
-  /(^|\/)(next\.config\.(js|mjs|ts|cjs)|vercel\.json|middleware\.(js|ts))$/,
-  /(^|\/|[-_])(auth|session|billing|checkout|pricing|affiliate|disclosure|dns|secret|credential)/i,
+  /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|bun\.lockb?|poetry\.lock|Cargo\.lock)$/,
+  /(^|\/)(next\.config\.(js|mjs|ts|cjs)|vercel\.json|middleware\.(js|ts)|proxy\.(js|ts))$/,
+  /(^|\/|[-_])(auth|session|billing|checkout|pricing|affiliate|referral|disclosure|dns|secret|credential|publish|send|email|deploy)/i,
   /(^|\/)\.env(\.|$)/,
 ]
 
@@ -161,6 +162,10 @@ const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
 const currentSha = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
 const baseRef = process.env.BASE_REF || 'origin/main'
 const changedFiles = execSync(`git diff --name-only ${baseRef}...HEAD`, { encoding: 'utf8' })
+  .split('\n')
+  .map((s) => s.trim())
+  .filter(Boolean)
+const deletedFiles = execSync(`git diff --name-only --diff-filter=D ${baseRef}...HEAD`, { encoding: 'utf8' })
   .split('\n')
   .map((s) => s.trim())
   .filter(Boolean)
@@ -184,14 +189,14 @@ if (receipt.verdict !== 'pass') {
 if (!Array.isArray(receipt.findings)) {
   failures.push('Receipt must include an explicit findings array')
 } else {
-  const invalidFinding = receipt.findings.find(
-    (f) => !f || typeof f !== 'object' || typeof f.severity !== 'string'
+  const hasInvalidFinding = receipt.findings.some(
+    (f) => !f || typeof f !== 'object' || Array.isArray(f) || !VALID_SEVERITIES.has(f.severity)
   )
-  if (invalidFinding) {
-    failures.push('Every entry in findings must be an object with a severity string')
+  if (hasInvalidFinding) {
+    failures.push('Every entry in findings must be an object with severity "P0", "P1", or "P2"')
   }
   const blocking = receipt.findings.filter(
-    (f) => f && (f.severity === 'P0' || f.severity === 'P1')
+    (f) => f && typeof f === 'object' && (f.severity === 'P0' || f.severity === 'P1')
   )
   if (blocking.length > 0) {
     failures.push(`${blocking.length} open P0/P1 finding(s) remain unresolved`)
@@ -212,9 +217,12 @@ if (!gates || typeof gates !== 'object' || Array.isArray(gates)) {
   }
 }
 
-const protectedHits = changedFiles.filter((file) =>
-  PROTECTED_PATTERNS.some((re) => re.test(file))
-)
+const protectedHits = [
+  ...new Set([
+    ...changedFiles.filter((file) => PROTECTED_PATTERNS.some((re) => re.test(file))),
+    ...deletedFiles,
+  ]),
+]
 const approvedSha = (process.env.HUMAN_APPROVAL_SHA || '').trim()
 
 if (protectedHits.length > 0 && approvedSha !== currentSha) {

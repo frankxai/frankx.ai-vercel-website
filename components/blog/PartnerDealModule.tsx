@@ -75,7 +75,7 @@ export function PartnerDealModule({ partnerId, note }: PartnerDealModuleProps) {
       </p>
       <p className="mt-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[11px] leading-relaxed text-white/55">
         {isSponsored
-          ? partner.disclosure
+          ? partner.affiliateDisclosure
           : 'Editorial link: referral verification exceeded the 45-day check window, so this link currently goes directly to the vendor site without affiliate attribution.'}
       </p>
 
@@ -89,7 +89,7 @@ export function PartnerDealModule({ partnerId, note }: PartnerDealModuleProps) {
           >
             {isSponsored
               ? `Check current ${partner.partner} offer`
-              : `Visit ${partner.partner} pricing`}
+              : `Visit ${partner.partner}`}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         ) : (

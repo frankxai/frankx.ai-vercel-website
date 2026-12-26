@@ -11,6 +11,7 @@ import matter from 'gray-matter'
 
 const ROOT = process.cwd()
 const BLOG_DIR = path.join(ROOT, 'content', 'blog')
+const VALID_LANES = new Set(['editorial', 'buyer-guide', 'deals', 'archive'])
 const HERO_MANIFEST = new Set(
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'blog-hero-manifest.json'), 'utf8'))
 )
@@ -39,12 +40,22 @@ for (const file of files) {
   const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8')
   const { data, content } = matter(raw)
 
+  if (data.lane !== undefined && !VALID_LANES.has(data.lane)) {
+    errors.push(`[invalid-lane] ${slug}: unexpected lane "${data.lane}"`)
+  }
   const lane = data.lane || 'editorial'
   const isNoindex = data.noindex === true
   const isUnlisted = data.unlisted === true
   const isDraft = data.draft === true
 
   if (isDraft) continue
+
+  if (lane === 'archive' && !isNoindex) {
+    errors.push(`[archive-missing-noindex] ${slug}: lane "archive" requires noindex: true`)
+  }
+  if ((lane === 'buyer-guide' || lane === 'deals') && !isNoindex && !isUnlisted) {
+    errors.push(`[commercial-not-unlisted] ${slug}: lane "${lane}" requires unlisted: true`)
+  }
 
   if (isNoindex) stats.archiveNoindex++
   else if (lane === 'deals') stats.deals++
@@ -83,6 +94,10 @@ for (const file of files) {
       errors.push(`[missing-image] ${slug}: indexed post lacks frontmatter image`)
     } else if (data.image.startsWith('/images/blog/') && !HERO_MANIFEST.has(data.image)) {
       errors.push(`[unlisted-manifest-hero] ${slug}: ${data.image} missing from blog-hero-manifest.json`)
+    }
+
+    if (data.thumbnailHook && /,\s*(?:not|never)\b/i.test(String(data.thumbnailHook))) {
+      errors.push(`[hook-contrast-formula] ${slug}: thumbnailHook uses prohibited contrast formula "${data.thumbnailHook}"`)
     }
 
     if (data.title && data.title.length > 75) {

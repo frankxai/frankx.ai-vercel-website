@@ -140,7 +140,7 @@ export default function DealsPage() {
                 </p>
                 <p className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-white/45">
                   {isSponsored
-                    ? partner.disclosure
+                    ? partner.affiliateDisclosure
                     : 'Editorial link: referral verification exceeded the 45-day check window, so this link currently goes directly to the vendor site without affiliate attribution.'}
                 </p>
               </div>

@@ -15,7 +15,7 @@ tldr: "Pick the right open model for your RAM. Verified params, quant levels, an
 keywords: ["best local llm for 16gb ram", "local llm by ram", "qwen3 14b local", "ollama vs lm studio", "run llm offline 2026"]
 lane: "editorial"
 ---
-**The short answer:** match the model to your RAM at Q4_K_M quantization. On **8GB**, run **Qwen3 8B** or **Gemma 3 4B** — fast, capable, leaves headroom for your OS. On **16GB**, run **Qwen3 14B** or **Gemma 3 12B** — the sweet spot for daily work. On **32GB**, run **Qwen3 32B**, **Gemma 3 27B**, or a **DeepSeek-R1 distill 32B** for reasoning. Load any of them with **Ollama** (developers), **LM Studio** (tinkerers), or **Jan** (newcomers). All three wrap the same llama.cpp engine, so speed is near-identical — pick on workflow, not benchmarks.
+**The short answer:** match the model to your RAM at Q4_K_M quantization. On **8GB**, run **Qwen3 8B** or **Gemma 3 4B** — fast, capable, leaves headroom for your OS. On **16GB**, run **Qwen3 14B** or **Gemma 3 12B** — the sweet spot for daily work. On **32GB**, run **Qwen3 32B**, **Gemma 3 27B**, or a **DeepSeek-R1 distill 32B** for reasoning. Load any of them with **Ollama** (developers), **LM Studio** (tinkerers), or **Jan** (newcomers). All three wrap the same llama.cpp engine, so raw speed is near-identical across all three; pick the runner that matches your workflow.
 
 I run local models daily on a 32GB Intel rig — no cloud, no API bill, no data leaving the box. Local inference crossed the line from "fun demo" to "actually useful" sometime in 2025, and in 2026 a $0 open model running on a laptop you already own handles most of what people still pay per-token for. The catch is matching the model to your memory. Pick too big and it swaps to disk and crawls. Pick too small and you leave quality on the table. This is the lookup table for getting it right.
 
@@ -45,8 +45,8 @@ Notes that matter:
 
 - **Qwen3** (released April 2025, Apache 2.0) is the strongest all-rounder across every tier. The dense lineup runs 0.6B / 1.7B / 4B / 8B / 14B / 32B, and Qwen3's own benchmarks put each size roughly on par with the *next size up* from the previous generation.
 - **Gemma 3** (Google) comes in 1B / 4B / 12B / 27B. The 4B, 12B, and 27B are multimodal with a 128K context window. Google's Quantization-Aware Training (QAT) builds preserve near-BF16 quality at ~3x lower memory — worth grabbing the QAT GGUF when offered.
-- **DeepSeek-R1 distills** are reasoning-tuned models built on Qwen backbones. Reach for these when you want chain-of-thought on math, logic, or code — not for fast casual chat, where they over-think.
-- **Llama 4 Scout** (109B MoE, 17B active) gets cited as a "fits in 10GB VRAM" headline, but in practice its INT4 weights are ~55 GB — that's a workstation-GPU model, not a 16GB-laptop model. Don't let the active-parameter number fool you; you still load the full weights.
+- **DeepSeek-R1 distills** are reasoning-tuned models built on Qwen backbones. Reach for these when you want chain-of-thought on math, logic, or code; skip them for casual chat where reasoning traces add latency.
+- **Llama 4 Scout** (109B MoE, 17B active) gets cited as a "fits in 10GB VRAM" headline, but in practice its INT4 weights are ~55 GB — that requires workstation-class memory well beyond a 16GB laptop. Don't let the active-parameter number fool you; you still load the full weights.
 
 ## What's the best local LLM for 16GB RAM specifically?
 
@@ -68,7 +68,7 @@ The move on 32GB is to keep two models pulled: a fast small one (Qwen3 8B) for q
 
 ## Ollama, LM Studio, or Jan — which runner?
 
-All three use llama.cpp under the hood, so raw tokens-per-second is within a few percent on identical hardware. You choose on workflow, not speed.
+All three use llama.cpp under the hood, so raw tokens-per-second is within a few percent on identical hardware. Choose based on your workflow.
 
 - **Ollama** — CLI-first, leanest memory footprint (small background service, no Chromium window), OpenAI-compatible API. Every AI framework and IDE integrates with it. **Pick this if you're a developer** who wants the model to behave like any other service you script against.
 - **LM Studio** — polished GUI with the best model-discovery experience. Adds ~300–500 MB for the Electron shell. **Pick this if you're a tinkerer** comparing quantizations before committing, and you don't mind a closed-source app.
@@ -88,9 +88,9 @@ Two reasons it's worth it, and one honest caveat.
 
 ## Do I need a fancy GPU, or will my CPU do?
 
-You don't strictly need a GPU. llama.cpp runs on CPU, and on Apple Silicon the unified memory architecture makes it genuinely fast. On a typical Intel or AMD laptop, CPU-only inference of an 8B model is usable — think reading-speed, not instant.
+You don't strictly need a GPU. llama.cpp runs on CPU, and on Apple Silicon the unified memory architecture makes it genuinely fast. On a typical Intel or AMD laptop, CPU-only inference of an 8B model is usable — expect roughly reading-speed output.
 
-A GPU changes the experience, not the possibility. VRAM is the constraint that matters: a discrete card with 8–16 GB of VRAM lets the model live entirely on the GPU and run several times faster than CPU. If you're buying for local AI, **more VRAM beats a faster core** — a card with 16 GB of VRAM running a model fully in-GPU will outrun a faster card with 8 GB that has to spill to system RAM. And on the system side, 32 GB of RAM is the upgrade that unlocks the 32B tier. I name specific hardware honestly below.
+A discrete GPU multiplies throughput. VRAM is the constraint that matters: a discrete card with 8–16 GB of VRAM lets the model live entirely on the GPU and run several times faster than CPU. If you're buying for local AI, **more VRAM beats a faster core** — a card with 16 GB of VRAM running a model fully in-GPU will outrun a faster card with 8 GB that has to spill to system RAM. And on the system side, 32 GB of RAM is the upgrade that unlocks the 32B tier. I name specific hardware honestly below.
 
 
 ---
