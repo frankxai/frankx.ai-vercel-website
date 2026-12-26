@@ -60,8 +60,9 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Digital Products</h2>
             <p className="text-white/70 leading-relaxed">
-              Purchases of digital products (courses, templates, guides) are non-refundable unless
-              otherwise specified. You receive a license to use purchased content for personal or
+              Digital kits, templates and live cohorts can be refunded within 30 days of delivery or
+              kickoff. The <a href="/legal/refund" className="underline underline-offset-4">refund policy</a> sets
+              out these terms and the rules for self-paced courses and subscriptions. You receive a license to use purchased content for personal or
               business purposes as outlined in the specific product terms.
             </p>
           </section>

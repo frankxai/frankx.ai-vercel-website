@@ -315,7 +315,7 @@ export function EmailSignup({
                 : buttonText}
           </button>
         </div>
-        <p className="mt-2 text-xs leading-5 text-slate-400">
+        <p className="mt-2 text-base leading-6 text-slate-400">
           Occasional FrankX field notes. Unsubscribe anytime.{' '}
           <Link
             href="/privacy"
@@ -331,7 +331,7 @@ export function EmailSignup({
             id={statusId}
             role="alert"
             aria-live="assertive"
-            className="mt-2 text-sm text-red-400"
+            className="mt-2 text-base text-red-400"
           >
             {errorMessage}
           </div>
@@ -341,7 +341,7 @@ export function EmailSignup({
             id={statusId}
             role="status"
             aria-live="polite"
-            className="mt-2 text-sm text-emerald-400"
+            className="mt-2 text-base text-emerald-400"
           >
             You are subscribed.
           </div>

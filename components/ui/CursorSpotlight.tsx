@@ -35,6 +35,7 @@ export function CursorSpotlight() {
   return (
     <div
       ref={spotRef}
+      data-cursor-spotlight
       className="pointer-events-none fixed inset-0 z-30 hidden lg:block"
       aria-hidden="true"
     />

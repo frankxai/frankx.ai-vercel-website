@@ -14,8 +14,11 @@ test('the public homepage leads with ICP outcomes while retaining music as livin
   assert.match(emailSignup, /className="w-full min-w-0 flex-1 rounded-full/)
   assert.match(emailSignup, /className="min-h-11 w-full rounded-full[^\n]+sm:w-auto"/)
 
-  assert.match(page, /import HomePageElite from '@\/components\/home\/HomePageElite'/)
-  assert.match(page, /<HomePageElite\b/)
+  // [contract-change] One homepage, either of these two. The studio page has its own rules in
+  // homepage-studio-contract.test.mjs and docs/strategy/HOMEPAGE-STUDIO-CONTRACT.md.
+  const rendered = ['HomePageElite', 'HomeStudio'].filter((name) => new RegExp(`<${name}\\b`).test(page))
+  assert.equal(rendered.length, 1, `app/page.tsx must render exactly one homepage, found ${rendered.length}`)
+  assert.ok(page.includes(`import ${rendered[0]} from '@/components/home/${rendered[0]}'`))
   assert.doesNotMatch(page, /import FounderHome from '@\/components\/home\/FounderHome'/)
   assert.doesNotMatch(page, /<FounderHome\b/)
   assert.match(page, /import \{ getPublishedBooks \} from '@\/app\/books\/lib\/books-registry'/)
