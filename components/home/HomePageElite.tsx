@@ -165,18 +165,23 @@ function FeaturedTrack({ track }: { track: FeaturedTrackData }) {
 // HERO
 // ============================================================================
 
-// The first verb and tail form the server-rendered, accessible headline.
-// Both lists rotate on one timer. Keep their lengths coprime and read every
-// pairing aloud before changing them.
-const heroVerbs = ['Build', 'Design', 'Architect']
-const heroTails = [
-  'a world you can hear.',
-  'a studio for late nights.',
-  'a home for your stories.',
-  'a room for a loud idea.',
-]
+// The H1 never moves. Under it, one line rotates through the ambitions people
+// arrive with, as explicit verb + phrase pairs so every line reads as written.
+// Pair 0 is the server-rendered anchor. The first four come from the site's own
+// earlier rotating heroes. No full stops: Frank wants display text without them.
+const heroHeadline = 'Get extraordinary with AI'
+const heroAmbitions = [
+  ['Build', 'your AI OS'],
+  ['Design', 'your AI Center of Excellence'],
+  ['Architect', 'intelligence that compounds'],
+  ['Build', 'your Agentic Creator OS'],
+  ['Build', 'your AI workforce'],
+  ['Become', 'an AI Architect'],
+  ['Become', 'an exceptional FDE'],
+  ['Get', 'your business agent ready'],
+] as const
 
-const heroOutcome = 'Songs, stories and experiments from Amsterdam.'
+const heroOutcome = 'Master the technology, architect intelligent systems, build extraordinary things'
 
 // Serif italic on a two-stop emerald→cyan wash is the premium tell.
 const heroVerbClassName =
@@ -217,7 +222,7 @@ function useReservedLineHeight(
 
     // The heading is the wrapping context: the mask span is inline-block, so it
     // shrinks to fit but still breaks at the heading's width.
-    const heading = el.closest('h1')
+    const heading = el.closest('h1, [data-rotating-line]')
     if (!heading) return
 
     const probe = document.createElement('span')
@@ -271,6 +276,66 @@ function useReservedLineHeight(
       probe.remove()
     }
   }, [ref, candidates])
+
+  return reservedHeight
+}
+
+// The rotating line is two inline-block masks (verb, then tail) side by side.
+// At narrow widths a long tail wraps inside its own mask and drops below the
+// verb, so one pair can take three lines while another takes one. Measuring
+// each half alone misses that, so measure every full pair in a clone of the
+// paragraph at its real width and reserve the tallest.
+function useReservedPairHeight(
+  ref: React.RefObject<HTMLParagraphElement | null>,
+  pairs: readonly (readonly [string, string])[],
+) {
+  const [reservedHeight, setReservedHeight] = useState<number>()
+
+  useEffect(() => {
+    const line = ref.current
+    if (!line?.parentElement) return
+    const host = line.parentElement
+
+    const measure = () => {
+      const probe = line.cloneNode(true) as HTMLParagraphElement
+      probe.setAttribute('aria-hidden', 'true')
+      probe.removeAttribute('data-rotating-line')
+      probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:${line.clientWidth}px`
+      const halves = probe.querySelectorAll<HTMLElement>('[data-flip-text]')
+      probe.querySelectorAll<HTMLElement>('[data-flip-mask]').forEach((mask) => {
+        mask.style.minHeight = '0'
+      })
+      host.appendChild(probe)
+      let tallest = 0
+      if (halves.length === 2) {
+        for (const [verb, tail] of pairs) {
+          halves[0].textContent = verb
+          halves[1].textContent = tail
+          tallest = Math.max(tallest, probe.getBoundingClientRect().height)
+        }
+      }
+      probe.remove()
+      setReservedHeight(tallest || undefined)
+    }
+
+    measure()
+    void document.fonts?.ready.then(measure)
+
+    let lastWidth = line.clientWidth
+    const remeasureIfResized = () => {
+      if (line.clientWidth === lastWidth) return
+      lastWidth = line.clientWidth
+      measure()
+    }
+    const observer = new ResizeObserver(remeasureIfResized)
+    observer.observe(line)
+    window.addEventListener('resize', remeasureIfResized)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', remeasureIfResized)
+    }
+  }, [ref, pairs])
 
   return reservedHeight
 }
@@ -359,8 +424,9 @@ function SplitFlipLine({
       className={heroLineMaskClassName}
       style={reservedHeight ? { minHeight: reservedHeight } : undefined}
       aria-hidden="true"
+      data-flip-mask
     >
-      <span ref={ref} className={`inline-block ${className}`}>
+      <span ref={ref} className={`inline-block ${className}`} data-flip-text>
         {initialText}
       </span>
     </span>
@@ -369,6 +435,8 @@ function SplitFlipLine({
 
 function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
   const heroRef = useRef<HTMLElement>(null)
+  const rotatingLineRef = useRef<HTMLParagraphElement>(null)
+  const rotatingLineHeight = useReservedPairHeight(rotatingLineRef, heroAmbitions)
   const [isHeadlinePaused, setIsHeadlinePaused] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
@@ -423,13 +491,13 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
 
   // 4.4s, not the old 3.2s: the per-character wipe plus the tail's 0.12s offset
   // runs ~1.3s, and a phrase needs to sit still long enough to actually be read.
-  // The index wraps at the product of the two lengths so it stays a small int
-  // and returns to the anchor headline after a full pass through every pairing.
+  // The index wraps at the list length, so it returns to the anchor ambition
+  // after one pass.
   useEffect(() => {
     if (!isRotating || isHeadlinePaused) return
 
     const interval = window.setInterval(() => {
-      setPhraseIndex((index) => (index + 1) % (heroVerbs.length * heroTails.length))
+      setPhraseIndex((index) => (index + 1) % heroAmbitions.length)
     }, 4400)
 
     return () => window.clearInterval(interval)
@@ -452,35 +520,39 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 <span className="font-mono text-[10px] tracking-[0.08em] text-emerald-300/80">[01]</span>
                 <span className="h-3 w-px bg-white/15" aria-hidden="true" />
                 <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="min-w-0 text-sm text-white/70">Frank Riemer · Amsterdam</span>
+                <span className="min-w-0 text-sm text-white/70">Frank Riemer · AI Architect and founder</span>
               </div>
 
               <h1
-                className="max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-6xl"
-                aria-label="Build a world you can hear."
+                className="max-w-4xl font-display text-[2.35rem] font-bold leading-[0.98] tracking-[-0.05em] text-white min-[400px]:text-5xl sm:text-6xl lg:text-[4rem] xl:text-[4.5rem]"
+                aria-label="Get extraordinary with AI"
               >
-                <SplitFlipLine
-                  text={heroVerbs[phraseIndex % heroVerbs.length]}
-                  className={heroVerbClassName}
-                  animate={isRotating}
-                />
-                <span className="sr-only"> </span>
-                <br />
-                <SplitFlipLine
-                  text={heroTails[phraseIndex % heroTails.length]}
-                  className="text-white"
-                  animate={isRotating}
-                  delay={0.12}
-                  reserveFor={heroTails}
-                />
+                {heroHeadline}
               </h1>
 
-              <div className="mt-5 flex max-w-2xl items-center gap-3">
-                <p className="text-xl font-medium leading-[1.25] tracking-[-0.02em] text-white/80 sm:text-2xl">
-                  {heroOutcome}
+              <div className="flex max-w-2xl items-start gap-3">
+                <p
+                  ref={rotatingLineRef}
+                  style={rotatingLineHeight ? { minHeight: rotatingLineHeight } : undefined}
+                  data-rotating-line
+                  className="min-h-[2.3em] min-w-0 flex-1 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-white/90 sm:text-3xl"
+                  aria-label={`${heroAmbitions[0][0]} ${heroAmbitions[0][1]}`}
+                >
+                  <span className="sr-only">{`${heroAmbitions[0][0]} ${heroAmbitions[0][1]}`}</span>
+                  <SplitFlipLine
+                    text={heroAmbitions[phraseIndex % heroAmbitions.length][0]}
+                    className={heroVerbClassName}
+                    animate={isRotating}
+                  />{' '}
+                  <SplitFlipLine
+                    text={heroAmbitions[phraseIndex % heroAmbitions.length][1]}
+                    className="text-white"
+                    animate={isRotating}
+                    delay={0.12}
+                  />
                 </p>
-                {/* Always rendered so hydration never shifts the headline; only
-                    interactive while the verb is actually rotating (WCAG 2.2.2). */}
+                {/* Always rendered so hydration never shifts the line; only
+                    interactive while it is actually rotating (WCAG 2.2.2). */}
                 <button
                   type="button"
                   onClick={() => setIsHeadlinePaused((paused) => !paused)}
@@ -500,9 +572,12 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 </button>
               </div>
 
+              <p className="max-w-2xl text-xl font-medium leading-[1.3] tracking-[-0.02em] text-white/80 sm:text-2xl">
+                {heroOutcome}
+              </p>
+
               <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
-                I write music with friends, publish books, and architect production AI systems.
-                Start with Star Show Us for the studio sound, or step straight into the blueprints and field guides.
+                I&apos;m an AI Architect who also makes music. I build in public from Amsterdam and teach what works.
               </p>
 
               <div className="flex items-center gap-3">
@@ -516,20 +591,20 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
             {/* CTAs — full-width on 320px; labels wrap instead of overflowing the viewport */}
             <div data-hero-arrive className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
-                href="#featured-track"
-                onClick={() => trackEvent('hero_cta_click', { type: 'featured_track' })}
+                href="/architect"
+                onClick={() => trackEvent('hero_cta_click', { type: 'architect' })}
                 className="group flex h-auto min-h-14 w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black px-5 py-3 text-center text-base font-medium leading-snug shadow-lg shadow-emerald-500/20 transition-[background-color,box-shadow,transform] hover:shadow-xl hover:shadow-emerald-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] active:scale-[0.98] sm:w-auto sm:px-8 sm:py-0"
               >
-                <span className="text-balance">Open the record player</span>
+                <span className="text-balance">Meet your AI Architect</span>
                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <Link
-                href="/ecosystem"
-                onClick={() => trackEvent('hero_cta_click', { type: 'ecosystem' })}
+                href="/work-with-me"
+                onClick={() => trackEvent('hero_cta_click', { type: 'work_with_frank' })}
                 className="flex h-auto min-h-14 w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-center text-base font-medium leading-snug text-white backdrop-blur-xl transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] sm:w-auto sm:px-8 sm:py-0"
               >
-                <span className="text-balance">Meet the projects</span>
+                <span className="text-balance">Work with Frank</span>
               </Link>
             </div>
 
