@@ -96,6 +96,7 @@ test('the page rules accept a correct page and reject each broken one', () => {
   const body = {
     opening: `<img src="/_next/image?url=%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp"/><h1 id="t">${HEADLINE}</h1><p><span>Build</span> <span>your AI OS</span></p><button type="button" aria-label="Pause changing headline"></button><a href="/architect">Meet your AI Architect</a><a href="/work-with-me">Work with Frank</a><p>Star Show Us</p><button type="button"><svg></svg>Play Star Show Us</button>`,
     systems: '<h2 class="text-4xl">The same patience goes into the systems</h2><p class="text-[17px]">Built with care.</p>' + links('systems'),
+    atlas: '<h2>Connected ecosystem</h2>' + links('atlas'),
     release: '<h2>Star Show Us</h2>' + links('release'),
     cast: '<h2>Meet Mini Frank</h2><p>FRANK-Ω keeps him company.</p>' + links('cast'),
     books: '<h2>Some of it ends up as books</h2><h3>The Wordless Laws: In Practice</h3><a href="/books/a">A</a><a href="/books/b">B</a><a href="/books/c">C</a>' + links('books'),
@@ -171,6 +172,7 @@ test('the page rules accept a correct page and reject each broken one', () => {
 
   const stillCorrect = {
     'photo from a static import': ['%2Fimages%2Fhome%2Fmusic-lab-studio-v2.webp', '%2F_next%2Fstatic%2Fmedia%2Fmusic-lab-studio-v2.1234abcd.webp'],
+    'obsidian prism opening photo': ['music-lab-studio-v2.webp', 'obsidian-prism-hero.webp'],
     'closed answer': ['<p>Answer 2.</p>', '<div hidden=""><p>Answer 2.</p></div>'],
     'part shown on wide screens only': ['<p class="text-[17px]">', '<div class="hidden md:block"><p>More</p></div><p class="text-[17px]">'],
     'separate versions for phones and desktops': [body.cast, `<div class="md:hidden">${body.cast}</div><div class="hidden md:grid">${body.cast}</div>`],

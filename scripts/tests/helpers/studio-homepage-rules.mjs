@@ -10,6 +10,7 @@ export const HEADLINE = 'Get extraordinary with AI'
 export const SECTIONS = [
   ['StudioOpening', 'opening'],
   ['SystemsRoom', 'systems'],
+  ['EcosystemAtlas', 'atlas'],
   ['ReleaseRoom', 'release'],
   ['CharacterRoom', 'cast'],
   ['BookShelf', 'books'],
@@ -23,6 +24,7 @@ export const SECTIONS = [
 /** What each section has to link to. The opening's two buttons are checked by their words. */
 export const ROUTES = {
   systems: ['/acos', '/ai-architecture', '/products'],
+  atlas: ['/ai-architecture', '/acos', '/library', '/music', '/ecosystem'],
   release: ['/music', '/music-lab'],
   cast: ['/frankx', '/frank-riemer', '/guides/mini-me-storyboard'],
   books: ['/books'],
@@ -267,8 +269,11 @@ function problemsAt(width, html, release) {
 
   need(says('opening', 'Build your AI OS'), 'the first rotating line is not in the opening')
   need(inside('opening', /<button\b[^>]*aria-label="(?:Pause|Play) changing headline"/), 'the pause button is not in the opening')
-  // A static import adds a hash: music-lab-studio-v2.1234abcd.webp.
-  need(inside('opening', /music-lab-studio-v2(?:\.[\w-]+)?\.webp/), 'the studio photo is not in the opening')
+  // A static import adds a hash: music-lab-studio-v2.1234abcd.webp or obsidian-prism-hero.1234abcd.webp.
+  need(
+    inside('opening', /(?:music-lab-studio-v2|obsidian-prism-hero)(?:\.[\w-]+)?\.webp/),
+    'the opening hero image is missing',
+  )
   need(button('/architect', 'Meet your AI Architect'), 'first button missing')
   need(button('/work-with-me', 'Work with Frank'), 'second button missing')
   const buttons = (section.opening ?? '').match(/<button\b[\s\S]*?<\/button>/g) ?? []

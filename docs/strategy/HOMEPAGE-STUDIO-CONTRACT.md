@@ -15,27 +15,28 @@ Asked which opening FrankX should get, he answered: "Combine both."
 
 | # | Section | What a visitor finds |
 |---|---|---|
-| 1 | Opening | The studio photo across the whole screen. "Get extraordinary with AI", the rotating line, the two buttons, and a small card that plays the latest release |
+| 1 | Opening | Obsidian prism backdrop (or studio photo). "Get extraordinary with AI", the rotating line, the two buttons, and a small card that plays the latest release |
 | 2 | Systems | What Frank builds with AI, with links to Agentic Creator OS, the architecture hub and the products |
-| 3 | Release | The current release, the music catalogue and the Music Lab |
-| 4 | Cast | Mini Frank and FRANK-Ω, with links to Frank's own page and the Mini Me storyboard |
-| 5 | Books | Three books and the way to the shelf |
-| 6 | Writing | The latest articles from the blog, and the library |
-| 7 | More rooms | Plain links: the ecosystem, the map, Design Lab, the lab, guides, students, watch, mental models and tools |
-| 8 | Founders | An invitation, with Start here, the Founder Stack Map and the Founder's Circle |
-| 9 | Letters | The newsletter sign-up |
-| 10 | Questions | The current questions and answers, at least six |
+| 3 | Ecosystem atlas | All nine connected sites and systems across Practice, Worlds, and Ventures, with direct links out and to `/ecosystem` |
+| 4 | Release | The current release, the music catalogue and the Music Lab |
+| 5 | Cast | Real solo founder portrait alongside the framed 16:9 Amsterdam Crew plate (Mini Frank and FRANK-Ω), with links to Frank's own page and the Mini Me storyboard |
+| 6 | Books | At least three curated cloth-jacket books (`BookJacket`) and the way to the shelf |
+| 7 | Writing | The latest articles from the blog, and the library |
+| 8 | More rooms | Plain links: the ecosystem, the map, Design Lab, the lab, guides, students, watch, mental models and tools |
+| 9 | Founders | An invitation, with Start here, the Founder Stack Map and the Founder's Circle |
+| 10 | Letters | The newsletter sign-up |
+| 11 | Questions | The current questions and answers, at least six |
 
-**One change from design A.** Systems moves from fifth place to second. The headline now promises something about AI, and in design A a visitor passed music, characters and books before seeing any. To keep the original order, change `SECTIONS` in `scripts/tests/helpers/studio-homepage-rules.mjs` and this table before merging.
+**Two changes from design A (updated 26 December 2026).** Systems moves from fifth place to second, because the headline promises something about AI. Ecosystem atlas sits directly behind Systems as a static Server Component (zero GSAP/Framer JS) so visitors see all nine connected sites across Practice, Worlds, and Ventures. The opening allows `obsidian-prism-hero.webp` alongside `music-lab-studio-v2.webp` (with provenance sidecar). Cast pairs a solo founder portrait with the twilight Amsterdam Crew plate, replacing the `"A feeling. Then a song."` card and Oracle slide photo. Books uses the existing code-rendered `BookJacket` cloth covers. To change section order, update `SECTIONS` in `scripts/tests/helpers/studio-homepage-rules.mjs` and this table before merging.
 
-Sections 6, 7, 9 and 10 were not in design A. They carry jobs that the preservation contract protects.
+Sections 3, 7, 8, 10 and 11 were not in design A. They carry jobs that the preservation contract protects.
 
 ## What happens to today's page
 
 | Value | Today | On the studio page | Result |
 |---|---|---|---|
 | Identity and voice | Portrait, rotating headline | Studio photo, Frank's name and his first-person text | Better |
-| AI architecture authority | Logo bar, animated atlas, architecture section | The Systems section, second on the page | Preserved, shorter |
+| AI architecture authority | Logo bar, animated atlas, architecture section | The Systems section and static 9-site Ecosystem atlas | Preserved, faster |
 | Music and creative proof | Player in the hero, Music Lab section | Player in the opening, Release section | Preserved |
 | Products and tools | Six cards | Links in Systems | **Reduced** |
 | Books, library and articles | Three sections | Books and Writing | Preserved, shorter |
@@ -48,7 +49,6 @@ Sections 6, 7, 9 and 10 were not in design A. They carry jobs that the preservat
 **These leave the homepage. Merging approves their removal:**
 
 - the row of technology logos
-- the animated Mind Palace atlas
 - the interactive route selector
 - the Arcanea banner
 - the Design Lab picture grid
@@ -56,7 +56,7 @@ Sections 6, 7, 9 and 10 were not in design A. They carry jobs that the preservat
 - the FRANK-Ω digital twin section
 - Frank's story, with the miniature studio. The Cast section takes its place
 
-Their own pages stay. The test requires a link to each page on this site that the cards led to: `/students`, `/watch`, `/guides`, `/tools`, `/lab`, `/map`, `/design-lab`, `/frankx`, `/frank-riemer` and the storyboard. The atlas also linked to Vibe OS and four sister sites, and Frank's story to coaching and research. Those lose their direct link from the homepage.
+Their own pages stay. The test requires a link to each page on this site that the cards led to: `/students`, `/watch`, `/guides`, `/tools`, `/lab`, `/map`, `/design-lab`, `/frankx`, `/frank-riemer` and the storyboard. The static Ecosystem atlas keeps direct links to Vibe OS, Arcanea, Starlight Intelligence, GenCreator, and Agentic Income. Frank's story links to coaching and research live on their own pages.
 
 ## Rules for the words
 
