@@ -14,7 +14,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-grand-piano.png',
     edition: '1 of 10',
     price: 47,
-    originalPrice: 97,
     details: 'Photorealistic cutaway of a concert grand piano reimagined with biotechnology. Transparent glass body reveals titanium skeletal frame with bioluminescent neural network strings that glow cyan when struck.',
   },
   {
@@ -24,7 +23,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-violin-blueprint.png',
     edition: '1 of 10',
     price: 47,
-    originalPrice: 97,
     details: 'Technical exploded-view blueprint of a bio-tech violin. Carbon-fiber body with transparent amber resin panels and mycelium-grown acoustic chambers. Fiber-optic strings transmit light as sound.',
   },
   {
@@ -34,7 +32,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-synthesis-controller.png',
     edition: '1 of 10',
     price: 37,
-    originalPrice: 67,
     details: 'A future music production desk merging organic and technological. Obsidian glass panels with living coral-like controller knobs that pulse with audio signal. Bio-luminescent fader strips respond to touch.',
   },
   {
@@ -44,7 +41,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-soundboard-mycelium.png',
     edition: '1 of 10',
     price: 37,
-    originalPrice: 67,
     details: 'Extreme close-up cross-section of an engineered mycelium soundboard. Acoustic channels branch like river deltas with embedded gold nano-wire pickups at each node.',
   },
   {
@@ -54,7 +50,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-hex-drum-pads.png',
     edition: '1 of 10',
     price: 37,
-    originalPrice: 67,
     details: 'Hexagonal drum pads built from bio-tech materials. Translucent silicone surfaces over bioluminescent cells that shift color with strike intensity. Titanium honeycomb housing.',
   },
   {
@@ -64,7 +59,6 @@ const prints = [
     image: '/images/gallery/instruments/biotech-future-lab.png',
     edition: '1 of 10',
     price: 97,
-    originalPrice: 197,
     details: 'Wide establishing shot of a future music laboratory. Bio-tech grand piano as centerpiece, walls of living acoustic panels, holographic sheet music, crystal stalactite ceiling for natural reverb.',
   },
 ]
@@ -195,9 +189,6 @@ export default function InstrumentPrintsPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-bold text-white">${print.price}</span>
-                    {print.originalPrice && (
-                      <span className="text-sm text-white/30 line-through">${print.originalPrice}</span>
-                    )}
                   </div>
                   <CheckoutButton price={print.price} label="Get Print" size="sm" />
                 </div>

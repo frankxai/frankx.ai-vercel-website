@@ -231,6 +231,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/newsletter',
     '/newsletter/archive',
     '/workshops',
+    '/orchestrator-lab',
+    '/orchestrator-lab/talks',
     '/team',
   ]
 
@@ -364,6 +366,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/downloads', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/changelog', priority: 0.5, changeFrequency: 'weekly' as const },
     { url: '/design-system', priority: 0.5, changeFrequency: 'monthly' as const },
+    { url: '/architect', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/ai-architect', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/ai-architecture', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/ai-architectures', priority: 0.7, changeFrequency: 'monthly' as const },

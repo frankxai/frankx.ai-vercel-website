@@ -77,7 +77,7 @@ export async function GET(req: Request) {
             }}
           >
             <div style={{ display: 'flex' }}>FRANKX / DECISION SYSTEM</div>
-            <div style={{ display: 'flex' }}>60 PLATFORMS · JULY 2026</div>
+            <div style={{ display: 'flex' }}>71 PLATFORMS · 2026</div>
           </div>
 
           <div
@@ -162,11 +162,10 @@ export async function GET(req: Request) {
                   }}
                 >
                   <div style={{ display: 'flex', fontWeight: 700 }}>
-                    Circle Business for the 90-day pilot.
+                    Circle Business for the 90-day pilot with workflows.
                   </div>
                   <div style={{ display: 'flex', color: '#aab6b4', marginTop: 2 }}>
-                    Build custom only when behavior—not visual ambition—proves
-                    the moat.
+                    Professional includes MCP. Build custom for a proven need.
                   </div>
                 </div>
               </div>

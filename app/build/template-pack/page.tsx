@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: 'Refund policy?',
-    a: '14-day no-questions refund. Email frank@frankx.ai.',
+    a: '30 days from delivery. Reply “refund” to your receipt or email frank@frankx.ai. No reason needed, and you keep the files.',
   },
 ]
 
@@ -247,7 +247,7 @@ export default function TemplatePackPage() {
               <div className="mt-6 flex items-center gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-300" />
                 <p className="text-sm text-slate-300">
-                  Commercial license · One year of updates · 14-day refund
+                  Commercial license · One year of updates · 30-day refund
                 </p>
               </div>
             </div>
