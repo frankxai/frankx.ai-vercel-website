@@ -17,6 +17,14 @@ import { socialLinks } from "@/lib/social-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/blog/soul-frequency-framework` },
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
   title: "Soul Frequency Framework",
   description:
     "Map the creative signature AI should amplify across your brand, family, and leadership. A conscious approach to AI that honors human values and creativity.",

@@ -17,12 +17,6 @@ _And what I learned about the gap between recording patterns and actually improv
 
 ---
 
-## TL;DR
-
-The Starlight Intelligence System (SIS) is a standalone behavioral intelligence engine that reads raw AI agent session data, classifies it into five memory categories, computes an intelligence score, and generates concrete instructions that get injected into future sessions. It federates across multiple projects so patterns from one codebase inform work in another. Built in TypeScript with zero runtime dependencies at 6,000 lines. This is what it does, how it works under the hood, and where the honest limits are.
-
----
-
 ## The Problem: AI Agents Forget Everything
 
 Every time you start a new Claude Code session, your agent starts from zero. It doesn't remember that the last three times it tried to edit a file without reading it first, it broke things. It doesn't know that your deployment workflow requires running the build before committing. It doesn't recall that `Read > Edit > Bash` works 89% of the time for your codebase while `Bash > Edit > Bash` fails half the time.

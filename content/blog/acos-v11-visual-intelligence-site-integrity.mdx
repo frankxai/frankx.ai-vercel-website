@@ -17,12 +17,6 @@ _What changed, what broke first, and the systems that make sure it stays fixed._
 
 ---
 
-## TL;DR
-
-ACOS v11 ships two major systems born from real failures: a **5-layer Visual Quality System** (after 8 out of 21 batch-generated hero images shipped with critical defects) and a **Site Integrity Audit** that checked 302 pages, 816 links, 16 products, and 118 blog articles — finding 13 broken links, 97 orphan pages, and 17 articles with missing frontmatter. Also new: a two-model **Prompt Optimizer** that raises image prompt scores from ~49 to 95/100, and a **VIS Registry Dedup Check** across 408 indexed images. Everything runs automatically through hooks in Claude Code. [Free on GitHub](https://github.com/frankxai/agentic-creator-os).
-
----
-
 ## What Went Wrong With 21 Blog Hero Images?
 
 In late March 2026, I batch-generated 21 hero images for blog articles. The generation itself was fast — roughly 20 minutes for all 21. The review happened after.

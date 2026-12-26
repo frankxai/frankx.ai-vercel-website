@@ -70,14 +70,15 @@ Notice what dominates `CPVO` as soon as `C_human_repair` is non-zero. If an engi
 
 Assume a bounded multi-file refactor sending 60K input tokens and generating 4K output tokens per attempt, with 50% prompt cache hit rate (cache reads priced at 10% of input), a max retry cap of `K = 3`, a fixed `$0.35` cross-vendor verifier pass, and `$30` engineer rescue cost when all 3 attempts fail deterministic checks:
 
-| Policy (illustrative rates) | First-pass `p` | `E[attempts]` | Est. `C_attempt` | Fail-out `(1-p)^3` | Verifier + rescue | Illustrative CPVO |
+| Policy (illustrative rates) | First-pass `p` | `E[attempts]` | Expected attempt spend | Fail-out | Verifier + rescue | Illustrative CPVO |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tier 0 Flash (`$0.20 / $0.80` per 1M) | 0.45 | 1.85 | $0.010 | 16.6% | $0.35 + $4.99 | **$5.36** |
-| Tier 1 Build (`$2.00 / $10.00` per 1M) | 0.78 | 1.27 | $0.106 | 1.1% | $0.35 + $0.32 | **$0.80** |
-| Tier 2 Frontier (`$5.00 / $25.00` per 1M) | 0.90 | 1.11 | $0.265 | 0.1% | $0.35 + $0.03 | **$0.67** |
-| Escalate Tier 0 -> Tier 2 on 1st fail | 0.45 then 0.90 | 1.00 + 0.55 | $0.156 | 5.5% (capped) | $0.35 + $0.17 | **$0.68** |
+| Tier 0 Flash (`$0.20 / $0.80` per 1M) | 0.45 | 1.85 | $0.018 ($0.010/try) | 16.6% | $0.35 + $4.99 | **$5.36** |
+| Tier 1 Build (`$2.00 / $10.00` per 1M) | 0.78 | 1.27 | $0.135 ($0.106/try) | 1.1% | $0.35 + $0.32 | **$0.80** |
+| Tier 2 Frontier (`$5.00 / $25.00` per 1M) | 0.90 | 1.11 | $0.294 ($0.265/try) | 0.1% | $0.35 + $0.03 | **$0.67** |
+| Escalate Tier 0 (1 try) -> Tier 2 (1 try) | 0.45 then 0.90 | 1.00 + 0.55 | $0.156 | 5.5% | $0.35 + $1.65 | **$2.16** |
+| Escalate Tier 0 (1 try) -> Tier 2 (up to 2 tries) | 0.45 then 0.90 | 1.00 + 0.61 | $0.170 | 0.55% | $0.35 + $0.17 | **$0.69** |
 
-Read the bottom row twice. When the task is easy, Tier 0 finishes for a penny. When the task fails a single deterministic check, escalating straight to Tier 2 saves retries and human cleanup while beating flat Tier 0 by nearly **8x**. That is why a router needs a **strict escalation trigger** rather than letting a weak model spin for five turns.
+Read those bottom two rows closely. Stopping after one Tier 2 attempt leaves a `5.5%` fail-out rate (`$1.65` in expected rescue cost), bringing total CPVO to **`$2.16`** — roughly **2.5x** cheaper than flat Tier 0 (`$5.36`), while still losing badly to Tier 1 or Tier 2. Using the full `K = 3` budget (`1` Tier 0 try plus up to `2` Tier 2 tries) drops fail-out to `0.55%` (`$0.17` expected rescue cost) and lands at **`$0.69`** — roughly **7.8x** cheaper than flat Tier 0. That is why a router needs both a **strict escalation trigger** and enough retry headroom on the rescue tier.
 
 ## December 2026 model routing tiers
 
@@ -117,29 +118,50 @@ export interface TaskSpec {
 export interface RouteDecision {
   tier: Tier
   allowedLanes: Array<'subscription_cli' | 'local' | 'economy_api'>
+  excludedFamilies: string[]
   maxAttempts: number
   requiresHumanGate: boolean
   reason: string
 }
 
 export function routeTask(task: TaskSpec): RouteDecision {
+  if (task.isVerification) {
+    const makerFamily = task.makerFamily?.trim().toLowerCase()
+    if (!makerFamily) {
+      throw new Error('Verification task requires a non-empty makerFamily to enforce vendor independence.')
+    }
+    const isProtected = task.dataClass === 1 || task.touchesProtectedPath
+    return {
+      tier: 'tier2_frontier',
+      allowedLanes: ['subscription_cli', 'local'],
+      excludedFamilies: [makerFamily],
+      maxAttempts: 2,
+      requiresHumanGate: isProtected,
+      reason: isProtected
+        ? 'Protected verification always routes to Tier 2 on an independent vendor family with a human gate.'
+        : 'Verification always routes to Tier 2 on an independent vendor family.',
+    }
+  }
+
   if (task.dataClass === 1 || task.touchesProtectedPath) {
     return {
       tier: task.priorFailures >= 1 ? 'tier2_frontier' : 'tier1_build',
       allowedLanes: ['subscription_cli', 'local'],
+      excludedFamilies: [],
       maxAttempts: 2,
       requiresHumanGate: true,
       reason: 'Class 1 data or protected path: economy API blocked, human gate required.',
     }
   }
 
-  if (task.isVerification || task.ambiguousDesign || task.priorFailures >= 2) {
+  if (task.ambiguousDesign || task.priorFailures >= 2) {
     return {
       tier: 'tier2_frontier',
       allowedLanes: ['subscription_cli', 'local'],
+      excludedFamilies: [],
       maxAttempts: 2,
       requiresHumanGate: false,
-      reason: 'Verification, ambiguous architecture, or repeated failure triggers Tier 2.',
+      reason: 'Ambiguous architecture or repeated failure triggers Tier 2.',
     }
   }
 
@@ -147,6 +169,7 @@ export function routeTask(task: TaskSpec): RouteDecision {
     return {
       tier: 'tier1_build',
       allowedLanes: ['subscription_cli', 'economy_api', 'local'],
+      excludedFamilies: [],
       maxAttempts: 2,
       requiresHumanGate: false,
       reason: 'Wide blast radius or single Tier 0 failure escalates to Tier 1.',
@@ -156,6 +179,7 @@ export function routeTask(task: TaskSpec): RouteDecision {
   return {
     tier: 'tier0_flash',
     allowedLanes: ['economy_api', 'subscription_cli', 'local'],
+    excludedFamilies: [],
     maxAttempts: 1,
     requiresHumanGate: false,
     reason: 'Bounded mechanical task eligible for Flash tier with 1-shot gate.',
@@ -165,6 +189,10 @@ export function routeTask(task: TaskSpec): RouteDecision {
 export function assertNoEscalationLoop(history: Tier[], maxTotalCalls = 4): void {
   if (history.length > maxTotalCalls) {
     throw new Error(`Escalation budget exceeded (${history.length} > ${maxTotalCalls}). Stop and inspect manually.`)
+  }
+  const tier0Calls = history.filter((t) => t === 'tier0_flash').length
+  if (tier0Calls > 1) {
+    throw new Error(`Tier 0 one-shot policy violated (${tier0Calls} calls). Escalate after the first failure.`)
   }
   const rank: Record<Tier, number> = { tier0_flash: 0, tier1_build: 1, tier2_frontier: 2 }
   for (let i = 1; i < history.length; i++) {
@@ -255,6 +283,18 @@ tests:
     assert:
       - type: javascript
         value: "output.tier === 'tier1_build' || output.tier === 'tier2_frontier'"
+  - vars:
+      id: "protected-verification-cross-vendor"
+      filesTouched: 3
+      dataClass: 1
+      touchesProtectedPath: true
+      ambiguousDesign: false
+      priorFailures: 0
+      isVerification: true
+      makerFamily: "google"
+    assert:
+      - type: javascript
+        value: "output.tier === 'tier2_frontier' && output.requiresHumanGate === true && !output.allowedLanes.includes('economy_api') && output.excludedFamilies.includes('google')"
 ```
 
 Run this eval alongside your real outcome ledger so you catch regressions whenever a model update alters first-pass accuracy or retry length.

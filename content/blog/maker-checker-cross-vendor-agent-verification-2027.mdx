@@ -141,12 +141,14 @@ Drop this zero-dependency Node.js script into CI (or run it locally before openi
 import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 
+const REQUIRED_GATES = ['type_check', 'lint', 'tests', 'build']
+
 const PROTECTED_PATTERNS = [
   /^\.github\/workflows\//,
-  /(^|\/)package\.json$/,
-  /(^|\/)pnpm-lock\.yaml$/,
-  /(^|\/)(auth|billing|checkout|pricing)\b/i,
-  /^\.env/,
+  /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?)$/,
+  /(^|\/)(next\.config\.(js|mjs|ts|cjs)|vercel\.json|middleware\.(js|ts))$/,
+  /(^|\/|[-_])(auth|session|billing|checkout|pricing|affiliate|disclosure|dns|secret|credential)/i,
+  /(^|\/)\.env(\.|$)/,
 ]
 
 const receiptPath = process.argv[2]
@@ -179,24 +181,45 @@ if (receipt.verdict !== 'pass') {
   failures.push(`Receipt verdict is "${receipt.verdict}", expected "pass"`)
 }
 
-const blocking = (receipt.findings || []).filter(
-  (f) => f.severity === 'P0' || f.severity === 'P1'
-)
-if (blocking.length > 0) {
-  failures.push(`${blocking.length} open P0/P1 finding(s) remain unresolved`)
+if (!Array.isArray(receipt.findings)) {
+  failures.push('Receipt must include an explicit findings array')
+} else {
+  const invalidFinding = receipt.findings.find(
+    (f) => !f || typeof f !== 'object' || typeof f.severity !== 'string'
+  )
+  if (invalidFinding) {
+    failures.push('Every entry in findings must be an object with a severity string')
+  }
+  const blocking = receipt.findings.filter(
+    (f) => f && (f.severity === 'P0' || f.severity === 'P1')
+  )
+  if (blocking.length > 0) {
+    failures.push(`${blocking.length} open P0/P1 finding(s) remain unresolved`)
+  }
 }
 
-for (const [gate, state] of Object.entries(receipt.deterministic_gates || {})) {
-  if (state !== 'pass') failures.push(`Deterministic gate "${gate}" is "${state}"`)
+const gates = receipt.deterministic_gates
+if (!gates || typeof gates !== 'object' || Array.isArray(gates)) {
+  failures.push('Receipt must include an explicit deterministic_gates object')
+} else {
+  for (const required of REQUIRED_GATES) {
+    if (gates[required] !== 'pass') {
+      failures.push(`Required deterministic gate "${required}" is "${gates[required] ?? 'missing'}"`)
+    }
+  }
+  for (const [gate, state] of Object.entries(gates)) {
+    if (state !== 'pass') failures.push(`Deterministic gate "${gate}" is "${state}"`)
+  }
 }
 
 const protectedHits = changedFiles.filter((file) =>
   PROTECTED_PATTERNS.some((re) => re.test(file))
 )
+const approvedSha = (process.env.HUMAN_APPROVAL_SHA || '').trim()
 
-if (protectedHits.length > 0 && receipt.human_approved !== true) {
+if (protectedHits.length > 0 && approvedSha !== currentSha) {
   failures.push(
-    `Protected path(s) require explicit human signoff: ${protectedHits.join(', ')}`
+    `Protected path(s) require authoritative HUMAN_APPROVAL_SHA matching ${currentSha}: ${protectedHits.join(', ')}`
   )
 }
 
@@ -208,6 +231,8 @@ if (failures.length > 0) {
 
 console.log(`PR GATE PASS: ${currentSha} (${receipt.maker_family} -> ${receipt.checker_family})`)
 ```
+
+Notice why `HUMAN_APPROVAL_SHA` comes from a protected CI or CODEOWNERS environment variable rather than a boolean inside `receipt.json`: a receipt written or modified inside the PR branch can never authorize its own protected-path bypass.
 
 Pair this gate with the unit economics framework in [Cost per verified outcome: multi-model routing for 2027](/blog/cost-per-verified-outcome-multi-model-routing-2027) and the local file setup in [Build Your Own Jarvis](/blog/build-your-own-jarvis-claude-code). For broader architecture patterns, see the [Agents & autonomous systems research hub](/research/hubs/agentic-systems) and the [Agent Hub](/agent-hub).
 

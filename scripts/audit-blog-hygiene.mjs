@@ -62,8 +62,13 @@ for (const file of files) {
       errors.push(`[dup-h1] ${slug}: body contains H1 "${bodyH1[0].slice(0, 60)}"`)
     }
 
-    if (data.tldr && /^\*\*TL;DR/m.test(cleanBody.trimStart().slice(0, 450))) {
-      errors.push(`[dup-tldr] ${slug}: leading **TL;DR duplicates frontmatter tldr`)
+    if (
+      data.tldr &&
+      (/^#{1,4}\s+TL;DR\b/im.test(cleanBody) ||
+        /^\*\*TL;DR\b/im.test(cleanBody) ||
+        /^>\s*\*\*TL;DR\b/im.test(cleanBody))
+    ) {
+      errors.push(`[dup-tldr] ${slug}: body TL;DR duplicates frontmatter tldr`)
     }
 
     if (
@@ -90,6 +95,36 @@ for (const file of files) {
     // Every noindex archive post must also stay unlisted from /blog showcase
     if (!isUnlisted) {
       errors.push(`[noindex-not-unlisted] ${slug}: noindex post should also set unlisted: true`)
+    }
+
+    // Dedicated App Router pages override [slug]/page.tsx metadata, so they must also set index: false
+    const dedicatedPagePath = path.join(ROOT, 'app', 'blog', slug, 'page.tsx')
+    if (fs.existsSync(dedicatedPagePath)) {
+      const dedicatedSrc = fs.readFileSync(dedicatedPagePath, 'utf8')
+      if (!/\bindex\s*:\s*false\b/.test(dedicatedSrc)) {
+        errors.push(`[dedicated-route-noindex] ${slug}: app/blog/${slug}/page.tsx lacks robots index: false`)
+      }
+    }
+  }
+}
+
+// Validate blogDomainMap slugs resolve against lib/research/domains.ts (both double- and single-quoted slugs)
+const domainsSrc = fs.readFileSync(path.join(ROOT, 'lib', 'research', 'domains.ts'), 'utf8')
+const validDomainSlugs = new Set(
+  [...domainsSrc.matchAll(/(?:"slug"|\bslug)\s*:\s*["']([^"']+)["']/g)].map((m) => m[1])
+)
+const domainMapSrc = fs.readFileSync(path.join(ROOT, 'lib', 'research', 'blog-domain-map.ts'), 'utf8')
+const domainMapBlock = domainMapSrc.match(/export const blogDomainMap[\s\S]*?=\s*\{([\s\S]*?)\n\}/)
+if (!domainMapBlock) {
+  errors.push('[domain-map-parse] Could not parse blogDomainMap in lib/research/blog-domain-map.ts')
+} else {
+  for (const entry of domainMapBlock[1].matchAll(/'([^']+)'\s*:\s*\[([^\]]*)\]/g)) {
+    const blogSlug = entry[1]
+    for (const ref of entry[2].matchAll(/'([^']+)'/g)) {
+      const domainSlug = ref[1]
+      if (!validDomainSlugs.has(domainSlug)) {
+        errors.push(`[invalid-research-domain] ${blogSlug}: "${domainSlug}" missing from lib/research/domains.ts`)
+      }
     }
   }
 }
