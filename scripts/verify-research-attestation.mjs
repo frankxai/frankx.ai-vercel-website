@@ -27,12 +27,12 @@ export function verifyGitHubReviewPayload(receipt, claim, reviewPayload, options
   if (!Number.isSafeInteger(receipt.prNumber) || receipt.prNumber < 1) reasons.push('invalid prNumber')
   if (!Number.isSafeInteger(receipt.reviewId) || receipt.reviewId < 1) reasons.push('invalid reviewId')
 
-  if (options.expectedHeadSha !== undefined) {
-    if (!/^[0-9a-f]{40}$/.test(options.expectedHeadSha ?? '')) {
-      reasons.push('invalid expectedHeadSha format')
-    } else if (receipt.headSha !== options.expectedHeadSha) {
-      reasons.push('receipt.headSha does not match independently supplied expectedHeadSha')
-    }
+  if (options.expectedHeadSha === undefined || options.expectedHeadSha === null || options.expectedHeadSha === '') {
+    reasons.push('missing independently supplied expectedHeadSha')
+  } else if (!/^[0-9a-f]{40}$/.test(options.expectedHeadSha)) {
+    reasons.push('invalid expectedHeadSha format')
+  } else if (receipt.headSha !== options.expectedHeadSha) {
+    reasons.push('receipt.headSha does not match independently supplied expectedHeadSha')
   }
 
   if (!reviewPayload || typeof reviewPayload !== 'object') {
@@ -55,7 +55,9 @@ export function verifyGitHubReviewPayload(receipt, claim, reviewPayload, options
   if (claim?.draftedBy && norm(claim.draftedBy) === norm(reviewerLogin)) {
     reasons.push('self-review forbidden: draftedBy matches reviewerLogin')
   }
-  if (claim?.reviewedBy) {
+  if (!claim?.reviewedBy || !String(claim.reviewedBy).trim()) {
+    reasons.push('missing claim.reviewedBy for reviewer identity verification')
+  } else {
     const claimedReviewer = norm(claim.reviewedBy)
     const mappedName = options.reviewerMap?.[norm(reviewerLogin)]
     const payloadName = reviewPayload.user?.name
@@ -133,12 +135,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const opts = parseAttestationArgs(process.argv.slice(2))
     if (opts.help) {
       console.log(
-        'Usage: node scripts/verify-research-attestation.mjs --pr <number> --review <id> --head <40-hex-sha> --reviewer <login> --date <YYYY-MM-DD> [--expected-head <40-hex-sha>] [--drafted-by <login>] [--reviewed-by <name-or-login>]',
+        'Usage: node scripts/verify-research-attestation.mjs --pr <number> --review <id> --head <40-hex-sha> --expected-head <40-hex-sha> --reviewer <login> --reviewed-by <name-or-login> --date <YYYY-MM-DD> [--drafted-by <login>]',
       )
       process.exit(0)
     }
-    if (!opts.prNumber || !opts.reviewId || !opts.headSha || !opts.reviewerLogin || !opts.reviewedAt) {
-      throw new Error('missing required flags (--pr, --review, --head, --reviewer, --date). Pass --help for usage.')
+    if (
+      !opts.prNumber ||
+      !opts.reviewId ||
+      !opts.headSha ||
+      !opts.expectedHeadSha ||
+      !opts.reviewerLogin ||
+      !opts.reviewedBy ||
+      !opts.reviewedAt
+    ) {
+      throw new Error(
+        'missing required flags (--pr, --review, --head, --expected-head, --reviewer, --reviewed-by, --date). Pass --help for usage.',
+      )
     }
     const receipt = {
       repository: REPOSITORY,

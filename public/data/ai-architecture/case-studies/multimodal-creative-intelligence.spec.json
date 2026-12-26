@@ -32,7 +32,7 @@
   "spec": {
     "id": "arch-05-multimodal-creative",
     "version": "1.0.0",
-    "title": "Separately verified shot recovery, rights gate, and deterministic render layers",
+    "title": "Separately verified shot recovery and rights gate, plus unrendered Remotion composition",
     "maturity": "prototype",
     "viewBox": {
       "width": 1120,

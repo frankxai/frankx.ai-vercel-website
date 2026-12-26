@@ -49,9 +49,9 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
     },
     {
       decision: 'Anchor employee enablement on one repeatable operational job with a pass/fail rubric.',
-      constraint: 'Broad prompting workshops without a target workflow and pass/fail rubric rarely carry over once staff return to legacy ERP tasks.',
-      rejectedAlternative: 'One-off inspirational slide decks covering dozens of hypothetical AI use cases.',
-      tradeoff: 'Slower initial breadth, far higher odds that one validated workflow survives handoff.',
+      constraint: 'General prompting sessions do not define acceptance checks, rollback rules, or handoff criteria for an ERP workflow.',
+      rejectedAlternative: 'Broad slide decks covering dozens of hypothetical AI use cases without an evaluated handoff target.',
+      tradeoff: 'Narrower initial workshop scope in exchange for one concrete workflow that can be audited after handoff.',
     },
   ],
   sections: {

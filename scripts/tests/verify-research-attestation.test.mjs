@@ -35,27 +35,30 @@ test('passes when GitHub review matches exact SHA, expectedHeadSha, APPROVED sta
   assert.deepEqual(result.reasons, [])
 })
 
-test('fails closed on mismatched SHA, expectedHeadSha drift, unmapped reviewedBy, non-APPROVED state, self-review, bot login, or date drift', () => {
-  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, commit_id: 'b'.repeat(40) }).ok, false)
+test('fails closed on missing expectedHeadSha, missing reviewedBy, mismatched SHA, expectedHeadSha drift, unmapped reviewedBy, non-APPROVED state, self-review, bot login, or date drift', () => {
+  const opts = { expectedHeadSha: 'a'.repeat(40), reviewerMap: { frankriemer: 'Frank Riemer' } }
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, validPayload).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, { draftedBy: 'other-author' }, validPayload, opts).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, commit_id: 'b'.repeat(40) }, opts).ok, false)
   assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, validPayload, { expectedHeadSha: 'c'.repeat(40) }).ok, false)
   assert.equal(
-    verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, reviewedBy: 'Unmapped Person' }, { ...validPayload, user: { login: 'frankriemer' } }).ok,
+    verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, reviewedBy: 'Unmapped Person' }, { ...validPayload, user: { login: 'frankriemer' } }, opts).ok,
     false,
   )
-  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, state: 'COMMENTED' }).ok, false)
-  assert.equal(verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, draftedBy: 'frankriemer' }, validPayload).ok, false)
-  assert.equal(verifyGitHubReviewPayload({ ...baseReceipt, reviewerLogin: 'claude-bot' }, baseClaim, { ...validPayload, user: { login: 'claude-bot', name: 'claude-bot' } }).ok, false)
-  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, submitted_at: '2026-12-25T10:15:00Z' }).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, state: 'COMMENTED' }, opts).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, draftedBy: 'frankriemer' }, validPayload, opts).ok, false)
+  assert.equal(verifyGitHubReviewPayload({ ...baseReceipt, reviewerLogin: 'claude-bot' }, baseClaim, { ...validPayload, user: { login: 'claude-bot', name: 'claude-bot' } }, opts).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, submitted_at: '2026-12-25T10:15:00Z' }, opts).ok, false)
 })
 
 test('createGhReviewVerifier fails closed when fetcher throws or rejects', () => {
-  const failing = createGhReviewVerifier(() => { throw new Error('network down') })
+  const failing = createGhReviewVerifier(() => { throw new Error('network down') }, { expectedHeadSha: 'a'.repeat(40) })
   assert.equal(failing(baseReceipt, baseClaim), false)
   const passing = createGhReviewVerifier(() => validPayload, { expectedHeadSha: 'a'.repeat(40) })
   assert.equal(passing(baseReceipt, baseClaim), true)
 })
 
-test('parseAttestationArgs parses all CLI flags and --help exits 0 while unknown flags exit 2', () => {
+test('parseAttestationArgs parses all CLI flags and --help exits 0 while unknown or incomplete flags exit 2', () => {
   const parsed = parseAttestationArgs([
     '--pr', '901',
     '--review', '445566',
@@ -73,5 +76,10 @@ test('parseAttestationArgs parses all CLI flags and --help exits 0 while unknown
 
   const helpOut = execFileSync(process.execPath, [SCRIPT_PATH, '--help'], { encoding: 'utf8' })
   assert.match(helpOut, /--expected-head/)
+  assert.match(helpOut, /--reviewed-by/)
   assert.throws(() => execFileSync(process.execPath, [SCRIPT_PATH, '--bogus'], { stdio: 'pipe' }), (err) => err.status === 2)
+  assert.throws(
+    () => execFileSync(process.execPath, [SCRIPT_PATH, '--pr', '901', '--review', '445566', '--head', 'a'.repeat(40), '--reviewer', 'frankriemer', '--date', '2026-12-26'], { stdio: 'pipe' }),
+    (err) => err.status === 2,
+  )
 })

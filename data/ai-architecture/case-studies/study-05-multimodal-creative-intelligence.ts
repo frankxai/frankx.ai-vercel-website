@@ -76,9 +76,9 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
     },
     architectureDecisions: {
       heading: 'Architecture decisions',
-      summary: 'Recoverable shot state (GenCreator) + live rights re-check (VIS) + deterministic frame rendering (Remotion).',
+      summary: 'Recoverable shot state (GenCreator) + live rights re-check (VIS) + unrendered frame-based composition (Remotion).',
       paragraphs: [
-        'We separated creative authoring state from publication gating. GenCreator normalizes and compiles multi-shot sequences into deterministic HTML/HyperFrames timelines and shot-sheet Markdown. VIS manages the SQLite asset catalog (`rights_status`, `approval_status`) and blocks publish execution unless `VIS_ENABLE_PUBLISH=1` and live records remain `owned` + `approved`. `remotion-video` renders Study 01’s architecture walkthrough deterministically from the exact same `ArchitectureSpec` JSON consumed by the web page.',
+        'We separated creative authoring state from publication gating. GenCreator normalizes and compiles multi-shot sequences into deterministic HTML/HyperFrames timelines and shot-sheet Markdown. VIS manages the SQLite asset catalog (`rights_status`, `approval_status`) and blocks publish execution unless `VIS_ENABLE_PUBLISH=1` and live records remain `owned` + `approved`. `remotion-video` defines a frame-based composition consuming Study 01’s exact `ArchitectureSpec` JSON; dependency-backed typechecking and MP4 rendering remain unverified pending repository setup.',
       ],
     },
     workingImplementation: {
@@ -149,7 +149,7 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
   spec: {
     id: 'arch-05-multimodal-creative',
     version: '1.0.0',
-    title: 'Separately verified shot recovery, rights gate, and deterministic render layers',
+    title: 'Separately verified shot recovery and rights gate, plus unrendered Remotion composition',
     maturity: 'prototype',
     viewBox: { width: 1120, height: 390 },
     boundaries: [
@@ -219,7 +219,7 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
   colophon: {
     editorialIdentity: 'FrankX × Starlight Intelligence',
     architect: 'Frank Riemer',
-    authoringContext: 'Built from separately tested gencreator.ai, visual-intelligence, starlight-dam, and Remotion suites.',
+    authoringContext: 'Built from separately tested gencreator.ai and visual-intelligence suites, the starlight-dam provenance schema, and an unrendered remotion-video composition.',
     sourceCommit: '076fc3fc971b07d24047f77d07b098bf892c88a9 (FrankX base)',
     independentChecker: 'Cross-vendor Codex gpt-6.3-astra audit required before ready-for-review.',
     verifiedDate: '2026-12-26',

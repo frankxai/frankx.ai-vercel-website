@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 518" width="2240" height="1036" role="img" aria-labelledby="title desc">
-  <title id="title">05 — Multimodal creative intelligence: Separately verified shot recovery, rights gate, and deterministic render layers</title>
+  <title id="title">05 — Multimodal creative intelligence: Separately verified shot recovery and rights gate, plus unrendered Remotion composition</title>
   <desc id="desc">Generative creative pipelines break in two predictable ways: one malformed edit wipes out an entire multi-shot sequence, or an unreviewed image slips into public distribution after a rights change. Two separate prototypes in this estate test those invariants directly. In `gencreator.ai`, `cinema-engine.test.ts` recovers per shot when edits are empty or overlong, preserving unaffected shots and escaping unsafe HTML/URLs before HyperFrames compilation. In `visual-intelligence`, `upload-gates.test.mjs` requires a human gate env flag, refuses direct irreversible uploads, and re-checks live rights before transferring anything — blocking stale `unknown` and `candidate` records.</desc>
   <defs>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
