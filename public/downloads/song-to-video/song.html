@@ -224,16 +224,21 @@
     const vol = audio.createGain(), t0 = audio.currentTime + 0.08; now = audio.createBufferSource(); now.buffer = song;
     vol.gain.setValueAtTime(0, t0); vol.gain.linearRampToValueAtTime(1, t0 + 0.3); vol.gain.setValueAtTime(1, t0 + DUR - 0.7); vol.gain.linearRampToValueAtTime(0, t0 + DUR);
     now.connect(vol); vol.connect(audio.destination); if (to) vol.connect(to); now.start(t0, from, DUR);
-    return new Promise((done) => (function frame() { const t = audio.currentTime - t0; if (t >= DUR) { stop(); shot(0); return done(); } shot(Math.max(0, t)); timer = requestAnimationFrame(frame); })());
+    // the sound decides when it is over, because a browser stops drawing in a tab nobody can see
+    const mine = now;
+    return new Promise((done) => {
+      mine.onended = () => { if (now == mine) { stop(); shot(0); } done(); };
+      (function frame() { if (now != mine) return; shot(clamp(audio.currentTime - t0, 0, DUR)); timer = requestAnimationFrame(frame); })();
+    });
   }
   async function load(bytes, name) {
     audio ||= new AudioContext(); say("Listening to the song.");
-    song = await audio.decodeAudioData(bytes); if (song.duration < DUR) throw Error("short");
-    begin(); $("play").disabled = $("save").disabled = false; say(`${name} is ready.`);
+    const next = await audio.decodeAudioData(bytes); if (next.duration < DUR) throw Error("short");
+    song = next; begin(); $("play").disabled = $("save").disabled = false; say(`${name} is ready.`);
   }
   function begin() { from = clamp(+$("from").value || 0, 0, song.duration - DUR); $("from").value = +from.toFixed(1); listen(); shot(3); }
   const pick = (l) => { look = l; document.querySelectorAll("[data-look]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.look == l)); if (!now) shot(3); };
-  $("file").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; stop(); try { await load(await f.arrayBuffer(), f.name); } catch (err) { say(err.message == "short" ? "That song is shorter than ten seconds. Choose a longer one." : "This browser can't read that file. Try an MP3 or WAV."); } };
+  $("file").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; stop(); try { await load(await f.arrayBuffer(), f.name); } catch (err) { say(err.message == "short" ? "That song is shorter than ten seconds. Choose a longer one." : "This browser can't read that file. Try an MP3 or WAV."); if (song) $("say").textContent += " Your last song is still here."; } };
   $("from").onchange = () => { if (song) { stop(); begin(); } };
   document.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => pick(b.dataset.look)));
   $("play").onclick = () => { if (now) { stop(); shot(3); } else { start(); $("play").textContent = "Stop"; } };
@@ -242,7 +247,10 @@
     const line = audio.createMediaStreamDestination(), film = c.captureStream(FPS); film.addTrack(line.stream.getAudioTracks()[0]);
     const rec = new MediaRecorder(film, { mimeType: type, videoBitsPerSecond: 12e6 }), parts = [], all = document.querySelectorAll("button, input");
     rec.ondataavailable = (e) => parts.push(e.data); const ended = new Promise((r) => (rec.onstop = r));
-    all.forEach((b) => (b.disabled = true)); say("Recording ten seconds. Keep this tab open."); shot(0); rec.start(); await start(line); rec.stop(); await ended;
+    all.forEach((b) => (b.disabled = true)); say("Recording ten seconds. Keep this tab open."); shot(0);
+    let left = document.hidden; const leave = () => { if (document.hidden) { left = true; stop(); } };
+    document.addEventListener("visibilitychange", leave); rec.start(); if (!left) await start(line); document.removeEventListener("visibilitychange", leave); rec.stop(); await ended;
+    if (left) { all.forEach((b) => (b.disabled = false)); return say("Nothing was saved, because this tab was hidden while it recorded. Press save again and keep it open."); }
     const end = type.startsWith("video/mp4") ? "mp4" : "webm", easy = type.includes("mp4a") || (type == "video/mp4" && rec.mimeType.includes("mp4a")), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(parts, { type })); a.download = `song-${look}.${end}`; a.click();
     all.forEach((b) => (b.disabled = false)); say(`Saved song-${look}.${end}.` + (easy ? "" : " Some apps can't read this kind of file. If yours refuses it, try another browser."));
   };
