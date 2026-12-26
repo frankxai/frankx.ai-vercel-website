@@ -9,7 +9,7 @@
   "evidenceRefs": [
     {
       "id": "EV-0301",
-      "claim": "780 legacy R2 objects across 4 buckets and 4 incompatible key conventions adopted without mutation.",
+      "claim": "780 legacy R2 objects inventoried across 4 buckets (3 buckets / 673 objects bound in v1; creator-command-media / 107 objects unbound).",
       "sourceRef": "starlight-dam/ARCHITECTURE.md (verified live 2026-11-28)",
       "verifiedDate": "2026-11-28",
       "status": "verified"
@@ -35,8 +35,8 @@
     "title": "starlight-dam edge gateway, visibility guard, and fallback path",
     "maturity": "prototype",
     "viewBox": {
-      "width": 960,
-      "height": 370
+      "width": 1120,
+      "height": 390
     },
     "boundaries": [
       {
@@ -45,17 +45,17 @@
         "kind": "provider",
         "x": 24,
         "y": 26,
-        "width": 616,
-        "height": 316
+        "width": 816,
+        "height": 336
       },
       {
         "id": "b-store",
-        "label": "Existing R2 buckets (780 objects intact)",
+        "label": "Bound v1 R2 buckets (673 of 780)",
         "kind": "tenant",
-        "x": 668,
+        "x": 866,
         "y": 26,
-        "width": 268,
-        "height": 316
+        "width": 230,
+        "height": 336
       }
     ],
     "nodes": [
@@ -66,7 +66,7 @@
         "runtime": "GET /t/* · POST /mcp",
         "kind": "actor",
         "x": 120,
-        "y": 112
+        "y": 118
       },
       {
         "id": "auth",
@@ -75,8 +75,8 @@
         "runtime": "403 on private/unlisted",
         "kind": "gate",
         "brandMarkId": "cloudflare",
-        "x": 326,
-        "y": 112
+        "x": 412,
+        "y": 118
       },
       {
         "id": "d1",
@@ -86,8 +86,8 @@
         "kind": "storage",
         "stateOwner": "Metadata SSOT",
         "brandMarkId": "cloudflare",
-        "x": 326,
-        "y": 266
+        "x": 412,
+        "y": 288
       },
       {
         "id": "transform",
@@ -96,8 +96,8 @@
         "runtime": "degraded: true flag",
         "kind": "edge",
         "brandMarkId": "cloudflare",
-        "x": 534,
-        "y": 112
+        "x": 704,
+        "y": 118
       },
       {
         "id": "vec",
@@ -106,8 +106,8 @@
         "runtime": "dam-events",
         "kind": "edge",
         "brandMarkId": "cloudflare",
-        "x": 534,
-        "y": 266
+        "x": 704,
+        "y": 288
       },
       {
         "id": "r2pub",
@@ -116,8 +116,8 @@
         "runtime": "R2 public",
         "kind": "storage",
         "stateOwner": "media.starlight...",
-        "x": 802,
-        "y": 112
+        "x": 981,
+        "y": 118
       },
       {
         "id": "r2priv",
@@ -126,8 +126,8 @@
         "runtime": "R2 private",
         "kind": "storage",
         "stateOwner": "Signed origin",
-        "x": 802,
-        "y": 266
+        "x": 981,
+        "y": 288
       }
     ],
     "edges": [
@@ -135,7 +135,7 @@
         "id": "e-c1",
         "from": "client",
         "to": "auth",
-        "op": "GET /t/thumb/:id",
+        "op": "GET /t/:id",
         "payloadClass": "request",
         "authority": "untrusted",
         "semantics": "observed"
@@ -144,7 +144,7 @@
         "id": "e-c2",
         "from": "auth",
         "to": "d1",
-        "op": "check visibility",
+        "op": "check vis",
         "payloadClass": "sql",
         "authority": "read",
         "semantics": "observed"
@@ -162,7 +162,7 @@
         "id": "e-c4",
         "from": "transform",
         "to": "r2pub",
-        "op": "immutable cache",
+        "op": "immutable",
         "payloadClass": "bytes",
         "authority": "public",
         "semantics": "observed"
@@ -180,11 +180,11 @@
         "id": "e-c6",
         "from": "auth",
         "to": "r2priv",
-        "op": "signed /o/:id only",
+        "op": "signed /o/:id",
         "payloadClass": "hmac",
         "authority": "no-store",
         "semantics": "blocked",
-        "curveOffset": -18
+        "curveOffset": -10
       }
     ],
     "scenarios": [
@@ -271,12 +271,12 @@
     "measurements": [
       {
         "id": "m-buckets",
-        "label": "Legacy R2 objects adopted",
+        "label": "Legacy R2 objects inventoried",
         "value": "780 objects",
         "unit": "objects",
         "sourceRef": "starlight-dam/ARCHITECTURE.md",
         "checkerRevision": "2026-11-28",
-        "limits": "4 buckets observed; creator-command-media unbound in v1."
+        "limits": "3 buckets (673 objects) bound in v1; creator-command-media (107) unbound. Adoption requires an execution receipt."
       },
       {
         "id": "m-priv",

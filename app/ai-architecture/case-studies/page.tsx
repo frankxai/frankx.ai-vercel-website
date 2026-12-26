@@ -8,7 +8,7 @@ import type { ArchitectureMaturity } from '@/types/architecture-spec'
 const CANONICAL = `${siteConfig.url}/ai-architecture/case-studies`
 
 export const metadata = createMetadata({
-  title: 'Flagship AI architecture case studies',
+  title: 'AI architecture case studies',
   description:
     'Five evidence-backed architecture case studies across agentic operating systems, context routing, Cloudflare-native storage, synthetic ERP adoption, and multimodal rights gates.',
   path: '/ai-architecture/case-studies',
@@ -40,7 +40,7 @@ export default function CaseStudiesIndexPage() {
         '@type': 'CollectionPage',
         '@id': `${CANONICAL}#page`,
         url: CANONICAL,
-        name: 'Flagship AI architecture case studies',
+        name: 'AI architecture case studies',
         description:
           'Five evidence-backed reference architectures separating research, prototype, and synthetic evidence.',
         author: { '@id': author['@id'] },
@@ -70,7 +70,7 @@ export default function CaseStudiesIndexPage() {
         <div className="mx-auto max-w-6xl">
           <p className="font-mono text-xs text-emerald-300">FrankX × Starlight Intelligence · 2026–2027 edition</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Five flagship AI architecture case studies
+            Five AI architecture case studies
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
             Every study follows one evidence contract: business problem, design constraints, architecture decisions,
@@ -177,7 +177,7 @@ export default function CaseStudiesIndexPage() {
             >
               <p className="font-mono text-xs text-cyan-300">starlightintelligence.ai</p>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                Institutional benchmark specifications, pre-registrations, versioned receipts, and counterexamples.
+                Institutional benchmark specifications, draft pre-registrations, versioned receipts, and counterexamples.
               </p>
             </a>
             <a
@@ -199,7 +199,7 @@ export default function CaseStudiesIndexPage() {
             >
               <p className="font-mono text-xs text-slate-200">starlightintelligence.org</p>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                Public ArchitectureSpec schemas, reproducibility specs, and licensed downloads.
+                Public ArchitectureSpec schemas, reproducibility specs, and public downloads (per-repo license).
               </p>
             </a>
           </div>

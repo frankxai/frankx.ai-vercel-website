@@ -138,7 +138,7 @@ export default function AIArchitecturePage() {
 
       <section
         id="case-studies"
-        aria-label="Flagship architecture case studies"
+        aria-label="AI architecture case studies"
         className="border-t border-white/5 px-6 py-14"
       >
         <div className="mx-auto max-w-5xl">
@@ -146,7 +146,7 @@ export default function AIArchitecturePage() {
             <div>
               <p className="font-mono text-xs text-emerald-300">FrankX × Starlight Intelligence</p>
               <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                Five flagship architecture case studies
+                Five AI architecture case studies
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
                 Interactive blueprints with recorded failure traces, explicit maturity labels, and zero-JavaScript

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="1920" height="1016" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 518" width="1920" height="1036" role="img" aria-labelledby="title desc">
   <title id="title">01 — The enterprise agentic operating system: Kernel + Queen authority, review, and hidden-check boundary</title>
   <desc id="desc">A valid cryptographic receipt proves that a reviewer approved a recorded revision. It cannot prove that the approved code was mathematically right. On the 2026-12-26 Starlight Kernel reference-team run, a Codex maker and a Claude reviewer produced 8 accepted changes with 8 valid receipts, yet only 7 passed the hidden test suite. This study walks through both sides of that boundary: the accepted invoice calculation that failed its hidden check (01-invoice-total) and the concurrent event handler that a reviewer caught and repaired before acceptance (06-event-once). All measurements come from local prototype runs and historical eval receipts.</desc>
   <defs>
@@ -13,8 +13,8 @@
     <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
     <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
   </defs>
-  <rect width="960" height="508" fill="#0a0a0b"/>
-  <rect width="960" height="508" fill="url(#grid)"/>
+  <rect width="960" height="518" fill="#0a0a0b"/>
+  <rect width="960" height="518" fill="url(#grid)"/>
   <line x1="0" y1="74" x2="960" y2="74" stroke="rgba(255,255,255,0.1)"/>
   <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 01 · Research / prototype</text>
   <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">The enterprise agentic operating system</text>
@@ -85,6 +85,6 @@
   <rect x="599.3" y="352.5" width="86.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
       <text x="642.5" y="365.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">blind audit</text>
   <line x1="0" y1="464" x2="960" y2="464" stroke="rgba(255,255,255,0.1)"/>
-  <text x="24" y="490" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
-  <text x="936" y="490" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: cd6fb83 (2026-12-26)</text>
+  <text x="24" y="486" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="506" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: cd6fb83 (2026-12-26)</text>
 </svg>

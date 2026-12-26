@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createGhReviewVerifier, verifyGitHubReviewPayload } from '../verify-research-attestation.mjs'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createGhReviewVerifier, parseAttestationArgs, verifyGitHubReviewPayload } from '../verify-research-attestation.mjs'
+
+const SCRIPT_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'verify-research-attestation.mjs')
 
 const baseReceipt = {
   repository: 'frankxai/frankx.ai-vercel-website',
@@ -17,27 +22,56 @@ const validPayload = {
   id: 445566,
   state: 'APPROVED',
   commit_id: 'a'.repeat(40),
-  user: { login: 'frankriemer' },
+  user: { login: 'frankriemer', name: 'Frank Riemer' },
   submitted_at: '2026-12-26T10:15:00Z',
 }
 
-test('passes when GitHub review matches exact SHA, APPROVED state, distinct human reviewer, and date', () => {
-  const result = verifyGitHubReviewPayload(baseReceipt, baseClaim, validPayload)
+test('passes when GitHub review matches exact SHA, expectedHeadSha, APPROVED state, mapped human reviewer, and date', () => {
+  const result = verifyGitHubReviewPayload(baseReceipt, baseClaim, validPayload, {
+    expectedHeadSha: 'a'.repeat(40),
+    reviewerMap: { frankriemer: 'Frank Riemer' },
+  })
   assert.equal(result.ok, true)
   assert.deepEqual(result.reasons, [])
 })
 
-test('fails closed on mismatched SHA, non-APPROVED state, self-review, bot login, or date drift', () => {
+test('fails closed on mismatched SHA, expectedHeadSha drift, unmapped reviewedBy, non-APPROVED state, self-review, bot login, or date drift', () => {
   assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, commit_id: 'b'.repeat(40) }).ok, false)
+  assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, validPayload, { expectedHeadSha: 'c'.repeat(40) }).ok, false)
+  assert.equal(
+    verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, reviewedBy: 'Unmapped Person' }, { ...validPayload, user: { login: 'frankriemer' } }).ok,
+    false,
+  )
   assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, state: 'COMMENTED' }).ok, false)
   assert.equal(verifyGitHubReviewPayload(baseReceipt, { ...baseClaim, draftedBy: 'frankriemer' }, validPayload).ok, false)
-  assert.equal(verifyGitHubReviewPayload({ ...baseReceipt, reviewerLogin: 'claude-bot' }, baseClaim, { ...validPayload, user: { login: 'claude-bot' } }).ok, false)
+  assert.equal(verifyGitHubReviewPayload({ ...baseReceipt, reviewerLogin: 'claude-bot' }, baseClaim, { ...validPayload, user: { login: 'claude-bot', name: 'claude-bot' } }).ok, false)
   assert.equal(verifyGitHubReviewPayload(baseReceipt, baseClaim, { ...validPayload, submitted_at: '2026-12-25T10:15:00Z' }).ok, false)
 })
 
 test('createGhReviewVerifier fails closed when fetcher throws or rejects', () => {
   const failing = createGhReviewVerifier(() => { throw new Error('network down') })
   assert.equal(failing(baseReceipt, baseClaim), false)
-  const passing = createGhReviewVerifier(() => validPayload)
+  const passing = createGhReviewVerifier(() => validPayload, { expectedHeadSha: 'a'.repeat(40) })
   assert.equal(passing(baseReceipt, baseClaim), true)
+})
+
+test('parseAttestationArgs parses all CLI flags and --help exits 0 while unknown flags exit 2', () => {
+  const parsed = parseAttestationArgs([
+    '--pr', '901',
+    '--review', '445566',
+    '--head', 'a'.repeat(40),
+    '--expected-head', 'a'.repeat(40),
+    '--reviewer', 'frankriemer',
+    '--date', '2026-12-26',
+    '--drafted-by', 'other-author',
+    '--reviewed-by', 'Frank Riemer',
+  ])
+  assert.equal(parsed.prNumber, 901)
+  assert.equal(parsed.reviewId, 445566)
+  assert.equal(parsed.expectedHeadSha, 'a'.repeat(40))
+  assert.throws(() => parseAttestationArgs(['--bogus']), /unknown flag/)
+
+  const helpOut = execFileSync(process.execPath, [SCRIPT_PATH, '--help'], { encoding: 'utf8' })
+  assert.match(helpOut, /--expected-head/)
+  assert.throws(() => execFileSync(process.execPath, [SCRIPT_PATH, '--bogus'], { stdio: 'pipe' }), (err) => err.status === 2)
 })

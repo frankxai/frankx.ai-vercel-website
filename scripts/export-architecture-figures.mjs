@@ -87,14 +87,14 @@ function edgePath(edge, nodeMap) {
   if (offset !== 0) {
     return {
       d: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`,
-      mx: 0.25 * x1 + 0.5 * cx + 0.25 * x2,
-      my: 0.25 * y1 + 0.5 * cy + 0.25 * y2,
+      mx: 0.25 * x1 + 0.5 * cx + 0.25 * x2 + (edge.labelOffset?.dx ?? 0),
+      my: 0.25 * y1 + 0.5 * cy + 0.25 * y2 + (edge.labelOffset?.dy ?? 0),
     }
   }
   return {
     d: `M ${x1} ${y1} L ${x2} ${y2}`,
-    mx: (x1 + x2) / 2,
-    my: (y1 + y2) / 2,
+    mx: (x1 + x2) / 2 + (edge.labelOffset?.dx ?? 0),
+    my: (y1 + y2) / 2 + (edge.labelOffset?.dy ?? 0),
   }
 }
 
@@ -122,7 +122,7 @@ function buildSvg(study) {
   const { spec } = study
   const W = spec.viewBox.width
   const headerH = 74
-  const footerH = 44
+  const footerH = 54
   const H = spec.viewBox.height + headerH + footerH
   const nodeMap = new Map(spec.nodes.map((n) => [n.id, n]))
 
@@ -195,8 +195,8 @@ function buildSvg(study) {
   ${nodesSvg}
   ${edgeLabelsSvg}
   <line x1="0" y1="${H - footerH}" x2="${W}" y2="${H - footerH}" stroke="rgba(255,255,255,0.1)"/>
-  <text x="24" y="${H - 18}" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
-  <text x="${W - 24}" y="${H - 18}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: ${esc(spec.provenance.sourceSha)} (${esc(spec.provenance.verifiedDate)})</text>
+  <text x="24" y="${H - 32}" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="${H - 12}" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: ${esc(spec.provenance.sourceSha)} (${esc(spec.provenance.verifiedDate)})</text>
 </svg>
 `
 }

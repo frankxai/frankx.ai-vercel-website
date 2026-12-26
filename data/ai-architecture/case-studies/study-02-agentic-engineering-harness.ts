@@ -26,7 +26,7 @@ export const study02AgenticEngineeringHarness: FlagshipCaseStudy = {
     { label: 'Mandatory guard recall', value: '0 → 1.0' },
   ],
   leadSummary:
-    'Most multi-agent coding failures happen in the harness before a model writes its first token. When agents load an unrouted 244,000-byte reading list spanning 27 markdown files, they hit dead paths, mix up brand rules, and drop mandatory guardrails. On 2026-12-26, a deterministic `task-context-resolver.mjs` evaluation across six cross-repo tasks reduced average Turn-0 payload to 2,247.83 bytes, cleared all 4 dead references per task, eliminated all 5 brand/client boundary violations, and raised structural checks from 0/6 to 6/6. Smaller context alone does not prove better generated code; downstream model quality is held for our controlled benchmark.',
+    'In our multi-repo agent estate, recurring coding failures started in the harness before a model wrote its first token. When agents load an unrouted 244,000-byte reading list spanning 27 markdown files, they hit dead paths, mix up brand rules, and drop mandatory guardrails. On 2026-12-26, a deterministic `task-context-resolver.mjs` evaluation across six cross-repo tasks reduced average Turn-0 payload to 2,247.83 bytes, cleared all 4 dead references per task, eliminated all 5 brand/client boundary violations, and raised structural checks from 0/6 to 6/6. Smaller context alone does not prove better generated code; downstream model quality is held for our controlled benchmark.',
   failureTraceHighlight: {
     title: 'Unrouted 27-file reading list injected 5 brand/client boundary violations into 6 tasks',
     summary:
@@ -164,25 +164,25 @@ export const study02AgenticEngineeringHarness: FlagshipCaseStudy = {
     version: '1.0.0',
     title: 'Progressive context routing and isolated harness execution',
     maturity: 'research',
-    viewBox: { width: 960, height: 370 },
+    viewBox: { width: 1120, height: 390 },
     boundaries: [
-      { id: 'b-unrouted', label: 'Legacy unrouted path (baseline)', kind: 'trust', x: 24, y: 26, width: 268, height: 140 },
-      { id: 'b-resolver', label: 'Deterministic resolver (treatment)', kind: 'tenant', x: 24, y: 192, width: 620, height: 152 },
-      { id: 'b-sandbox', label: 'Isolated worktree & skill runtime', kind: 'provider', x: 676, y: 26, width: 260, height: 318 },
+      { id: 'b-unrouted', label: 'Legacy unrouted path (baseline)', kind: 'trust', x: 24, y: 26, width: 250, height: 144 },
+      { id: 'b-resolver', label: 'Deterministic resolver (treatment)', kind: 'tenant', x: 24, y: 208, width: 790, height: 156 },
+      { id: 'b-sandbox', label: 'Isolated worktree & skill runtime', kind: 'provider', x: 840, y: 26, width: 256, height: 338 },
     ],
     nodes: [
-      { id: 'legacy', label: '27-file reading set', role: 'Unrouted global rules (4 dead paths)', runtime: '244,000 B avg', kind: 'storage', stateOwner: 'Legacy prose', x: 158, y: 102 },
-      { id: 'task', label: 'Task descriptor', role: 'Repo, brand, and target paths', runtime: 'JSON input', kind: 'actor', x: 142, y: 274 },
-      { id: 'resolver', label: 'Context resolver', role: 'Selects minimal authoritative rules', runtime: 'task-context-resolver.mjs', kind: 'verifier', brandMarkId: 'starlight', x: 356, y: 274 },
-      { id: 'guards', label: 'Brand & safety guards', role: 'Enforces ownership & zero leaks', runtime: '1.00 recall', kind: 'gate', stateOwner: 'Policy registry', x: 552, y: 274 },
-      { id: 'skills', label: 'Modular skills', role: 'On-demand SKILL.md + tool schemas', runtime: 'MCP / CLI', kind: 'storage', brandMarkId: 'anthropic', x: 806, y: 112 },
-      { id: 'worktree', label: 'Agent worktree', role: 'Scoped branch & tool execution', runtime: 'Claude / Codex / Vercel', kind: 'model', brandMarkId: 'vercel', x: 806, y: 264 },
+      { id: 'legacy', label: '27-file reading set', role: 'Unrouted global rules (4 dead paths)', runtime: '244,000 B avg', kind: 'storage', stateOwner: 'Legacy prose', x: 149, y: 102 },
+      { id: 'task', label: 'Task descriptor', role: 'Repo, brand, and target paths', runtime: 'JSON input', kind: 'actor', x: 124, y: 286 },
+      { id: 'resolver', label: 'Context resolver', role: 'Selects minimal authoritative rules', runtime: 'task-context-resolver.mjs', kind: 'verifier', brandMarkId: 'starlight', x: 416, y: 286 },
+      { id: 'guards', label: 'Brand & safety guards', role: 'Enforces ownership & zero leaks', runtime: '1.00 recall', kind: 'gate', stateOwner: 'Policy registry', x: 706, y: 286 },
+      { id: 'skills', label: 'Modular skills', role: 'On-demand SKILL.md + tool schemas', runtime: 'MCP / CLI', kind: 'storage', brandMarkId: 'anthropic', x: 968, y: 112 },
+      { id: 'worktree', label: 'Agent worktree', role: 'Scoped branch & tool execution', runtime: 'Claude / Codex / Vercel', kind: 'model', brandMarkId: 'vercel', x: 968, y: 286 },
     ],
     edges: [
-      { id: 'e-bad', from: 'legacy', to: 'worktree', op: '5 boundary leaks', payloadClass: 'unrouted', authority: 'broad', semantics: 'failed', curveOffset: -20 },
+      { id: 'e-bad', from: 'legacy', to: 'worktree', op: '5 boundary leaks', payloadClass: 'unrouted', authority: 'broad', semantics: 'failed', curveOffset: -60 },
       { id: 'e-t1', from: 'task', to: 'resolver', op: 'resolve scope', payloadClass: 'task', authority: 'read-only', semantics: 'observed' },
       { id: 'e-t2', from: 'resolver', to: 'guards', op: '2,248 B avg', payloadClass: 'bundle', authority: 'verified', semantics: 'observed' },
-      { id: 'e-t3', from: 'guards', to: 'worktree', op: '6/6 struct pass', payloadClass: 'context', authority: 'least-priv', semantics: 'observed' },
+      { id: 'e-t3', from: 'guards', to: 'worktree', op: '6/6 pass', payloadClass: 'context', authority: 'least-priv', semantics: 'observed' },
       { id: 'e-t4', from: 'skills', to: 'worktree', op: 'load on demand', payloadClass: 'skill', authority: 'scoped', semantics: 'async' },
     ],
     scenarios: [

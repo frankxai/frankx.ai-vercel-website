@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="1920" height="976" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 518" width="2240" height="1036" role="img" aria-labelledby="title desc">
   <title id="title">02 — The agentic engineering harness: Progressive context routing and isolated harness execution</title>
-  <desc id="desc">Most multi-agent coding failures happen in the harness before a model writes its first token. When agents load an unrouted 244,000-byte reading list spanning 27 markdown files, they hit dead paths, mix up brand rules, and drop mandatory guardrails. On 2026-12-26, a deterministic `task-context-resolver.mjs` evaluation across six cross-repo tasks reduced average Turn-0 payload to 2,247.83 bytes, cleared all 4 dead references per task, eliminated all 5 brand/client boundary violations, and raised structural checks from 0/6 to 6/6. Smaller context alone does not prove better generated code; downstream model quality is held for our controlled benchmark.</desc>
+  <desc id="desc">In our multi-repo agent estate, recurring coding failures started in the harness before a model wrote its first token. When agents load an unrouted 244,000-byte reading list spanning 27 markdown files, they hit dead paths, mix up brand rules, and drop mandatory guardrails. On 2026-12-26, a deterministic `task-context-resolver.mjs` evaluation across six cross-repo tasks reduced average Turn-0 payload to 2,247.83 bytes, cleared all 4 dead references per task, eliminated all 5 brand/client boundary violations, and raised structural checks from 0/6 to 6/6. Smaller context alone does not prove better generated code; downstream model quality is held for our controlled benchmark.</desc>
   <defs>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
       <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
@@ -13,69 +13,69 @@
     <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
     <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
   </defs>
-  <rect width="960" height="488" fill="#0a0a0b"/>
-  <rect width="960" height="488" fill="url(#grid)"/>
-  <line x1="0" y1="74" x2="960" y2="74" stroke="rgba(255,255,255,0.1)"/>
+  <rect width="1120" height="518" fill="#0a0a0b"/>
+  <rect width="1120" height="518" fill="url(#grid)"/>
+  <line x1="0" y1="74" x2="1120" y2="74" stroke="rgba(255,255,255,0.1)"/>
   <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 02 · Research</text>
   <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">The agentic engineering harness</text>
-  <text x="936" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-02-engineering-harness v1.0.0</text>
-  <text x="936" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">244 KB → 2.2 KB</text>
-  <rect x="24" y="100" width="268" height="140" rx="14" fill="rgba(245,158,11,0.03)" stroke="rgba(245,158,11,0.36)" stroke-width="1.15" stroke-dasharray="5 4"/>
+  <text x="1096" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-02-engineering-harness v1.0.0</text>
+  <text x="1096" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">244 KB → 2.2 KB</text>
+  <rect x="24" y="100" width="250" height="144" rx="14" fill="rgba(245,158,11,0.03)" stroke="rgba(245,158,11,0.36)" stroke-width="1.15" stroke-dasharray="5 4"/>
       <text x="36" y="118" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legacy unrouted path (baseline)</text>
-  <rect x="24" y="266" width="620" height="152" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="36" y="284" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Deterministic resolver (treatment)</text>
-  <rect x="676" y="100" width="260" height="318" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="688" y="118" fill="#67e8f9" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Isolated worktree &amp; skill runtime</text>
-  <path d="M 241 102 Q 482 163 723 264" transform="translate(0 74)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-failed)"/>
-  <path d="M 225 274 L 273 274" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
-  <path d="M 439 274 L 469 274" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
-  <path d="M 635 274 L 723 264" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
-  <path d="M 806 145 L 806 231" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-async)"/>
-  <rect x="75" y="149" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <ellipse cx="158" cy="149" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
-      <path d="M 75 203 A 83 8 0 0 0 241 203" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <circle cx="89" cy="163" r="3.2" fill="#10b981"/>
-      <text x="97" y="166" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
-      <text x="158" y="183" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">27-file reading set</text>
-      <text x="158" y="197" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">244,000 B avg</text>
-  <rect x="59" y="315" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
-      <circle cx="73" cy="327" r="3.2" fill="#94a3b8"/>
-      <text x="81" y="330" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
-      <text x="142" y="352" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Task descriptor</text>
-      <text x="142" y="368" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSON input</text>
-  <rect x="273" y="315" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
-      <circle cx="287" cy="327" r="3.2" fill="#34d399"/>
-      <text x="295" y="330" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
-      <text x="356" y="352" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Context resolver</text>
-      <text x="356" y="368" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">task-context-resolver.mjs</text>
-  <polygon points="481,315 623,315 635,327 635,369 623,381 481,381 469,369 469,327" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
-      <circle cx="483" cy="327" r="3.2" fill="#f59e0b"/>
-      <text x="491" y="330" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
-      <text x="552" y="352" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Brand &amp; safety guards</text>
-      <text x="552" y="368" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1.00 recall</text>
-  <rect x="723" y="159" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <ellipse cx="806" cy="159" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
-      <path d="M 723 213 A 83 8 0 0 0 889 213" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <circle cx="737" cy="173" r="3.2" fill="#10b981"/>
-      <text x="745" y="176" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
-      <text x="806" y="193" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Modular skills</text>
-      <text x="806" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MCP / CLI</text>
-  <rect x="723" y="305" width="166" height="66" rx="16" fill="#101216" stroke="#67e8f9" stroke-width="1.35"/>
-      <circle cx="737" cy="317" r="3.2" fill="#67e8f9"/>
-      <text x="745" y="320" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
-      <text x="806" y="342" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Agent worktree</text>
-      <text x="806" y="358" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Claude / Codex / Vercel</text>
-  <rect x="422.8" y="237.5" width="118.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="482" y="250.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5 boundary leaks</text>
-  <rect x="199.4" y="338.5" width="99.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="249" y="351.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">resolve scope</text>
-  <rect x="410.8" y="338.5" width="86.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="454" y="351.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2,248 B avg</text>
-  <rect x="623" y="333.5" width="112" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="679" y="346.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">6/6 struct pass</text>
-  <rect x="753.2" y="252.5" width="105.60000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="806" y="265.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">load on demand</text>
-  <line x1="0" y1="444" x2="960" y2="444" stroke="rgba(255,255,255,0.1)"/>
-  <text x="24" y="470" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
-  <text x="936" y="470" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: convergence-20261226 (2026-12-26)</text>
+  <rect x="24" y="282" width="790" height="156" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="36" y="300" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Deterministic resolver (treatment)</text>
+  <rect x="840" y="100" width="256" height="338" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="852" y="118" fill="#67e8f9" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Isolated worktree &amp; skill runtime</text>
+  <path d="M 232 102 Q 558.5 134 885 286" transform="translate(0 74)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-failed)"/>
+  <path d="M 207 286 L 333 286" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 499 286 L 623 286" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 789 286 L 885 286" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 968 145 L 968 253" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-async)"/>
+  <rect x="66" y="149" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="149" cy="149" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 66 203 A 83 8 0 0 0 232 203" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="80" cy="163" r="3.2" fill="#10b981"/>
+      <text x="88" y="166" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="149" y="183" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">27-file reading set</text>
+      <text x="149" y="197" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">244,000 B avg</text>
+  <rect x="41" y="327" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
+      <circle cx="55" cy="339" r="3.2" fill="#94a3b8"/>
+      <text x="63" y="342" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
+      <text x="124" y="364" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Task descriptor</text>
+      <text x="124" y="380" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSON input</text>
+  <rect x="333" y="327" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
+      <circle cx="347" cy="339" r="3.2" fill="#34d399"/>
+      <text x="355" y="342" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
+      <text x="416" y="364" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Context resolver</text>
+      <text x="416" y="380" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">task-context-resolver.mjs</text>
+  <polygon points="635,327 777,327 789,339 789,381 777,393 635,393 623,381 623,339" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="637" cy="339" r="3.2" fill="#f59e0b"/>
+      <text x="645" y="342" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
+      <text x="706" y="364" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Brand &amp; safety guards</text>
+      <text x="706" y="380" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1.00 recall</text>
+  <rect x="885" y="159" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="968" cy="159" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 885 213 A 83 8 0 0 0 1051 213" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="899" cy="173" r="3.2" fill="#10b981"/>
+      <text x="907" y="176" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="968" y="193" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Modular skills</text>
+      <text x="968" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MCP / CLI</text>
+  <rect x="885" y="327" width="166" height="66" rx="16" fill="#101216" stroke="#67e8f9" stroke-width="1.35"/>
+      <circle cx="899" cy="339" r="3.2" fill="#67e8f9"/>
+      <text x="907" y="342" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
+      <text x="968" y="364" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Agent worktree</text>
+      <text x="968" y="380" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Claude / Codex / Vercel</text>
+  <rect x="499.3" y="228.5" width="118.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="558.5" y="241.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5 boundary leaks</text>
+  <rect x="220.4" y="350.5" width="99.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="270" y="363.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">resolve scope</text>
+  <rect x="517.8" y="350.5" width="86.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="561" y="363.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2,248 B avg</text>
+  <rect x="803.4" y="350.5" width="67.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="837" y="363.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">6/6 pass</text>
+  <rect x="915.2" y="263.5" width="105.60000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="968" y="276.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">load on demand</text>
+  <line x1="0" y1="464" x2="1120" y2="464" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="486" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="506" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: convergence-20261226 (2026-12-26)</text>
 </svg>

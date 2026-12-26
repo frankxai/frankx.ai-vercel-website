@@ -48,6 +48,7 @@ export interface ArchitectureEdge {
   authority: string
   semantics: ArchitectureEdgeSemantics
   curveOffset?: number
+  labelOffset?: { dx?: number; dy?: number }
 }
 
 export interface ArchitectureBoundary {

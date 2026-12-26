@@ -3,7 +3,7 @@
   "generator": "scripts/export-architecture-figures.mjs",
   "generation_mode": "deterministic-vector-code",
   "ai_image_model_used": null,
-  "sha256": "ba7229516b003b835abc24c28055a99d9c6630c1f51f8f488f13a3112e99705b",
+  "sha256": "69720c8d7604806877916b96dcafea551c38e4449381bdf94aab2edd81723bae",
   "spec_sha256": "df6d79272303ca74211a0cfd1f8314a52e5a82b4feecdbbb1bc57eda879d6ac7",
   "source_sha": "cd6fb83",
   "verified_date": "2026-12-26",

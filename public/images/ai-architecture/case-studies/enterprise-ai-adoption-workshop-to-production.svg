@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="1920" height="956" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="1920" height="976" role="img" aria-labelledby="title desc">
   <title id="title">04 — Enterprise AI adoption: from workshop to deterministic cutover: Synthetic Example Solar GmbH workshop-to-cutover validation pattern</title>
   <desc id="desc">Enterprise AI workshops fail when teams wire a language model straight to an ERP, quote engine, or accounting ledger without deterministic validation in between. Because real client and partner deployments remain confidential without written naming clearance, this study presents a 100% synthetic European renewables EPC and solar configurator pattern (`Example Solar GmbH`). It combines the rollout cadence drawn from my past enterprise AI Center of Excellence work in EMEA (2024–June 2026) with a runnable reconciliation gate pattern that blocks missing opening balances, currency mismatches, duplicate records, reopened closed invoices, and replayed storefront events before any human approves cutover.</desc>
   <defs>
@@ -13,8 +13,8 @@
     <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
     <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
   </defs>
-  <rect width="960" height="478" fill="#0a0a0b"/>
-  <rect width="960" height="478" fill="url(#grid)"/>
+  <rect width="960" height="488" fill="#0a0a0b"/>
+  <rect width="960" height="488" fill="url(#grid)"/>
   <line x1="0" y1="74" x2="960" y2="74" stroke="rgba(255,255,255,0.1)"/>
   <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 04 · Synthetic reference pattern</text>
   <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Enterprise AI adoption: from workshop to deterministic cutover</text>
@@ -74,6 +74,6 @@
   <rect x="587.6" y="316.5" width="124.80000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
       <text x="650" y="329.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">escalate findings</text>
   <line x1="0" y1="434" x2="960" y2="434" stroke="rgba(255,255,255,0.1)"/>
-  <text x="24" y="460" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
-  <text x="936" y="460" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: synthetic-v1 (2026-12-26)</text>
+  <text x="24" y="456" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="476" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: synthetic-v1 (2026-12-26)</text>
 </svg>

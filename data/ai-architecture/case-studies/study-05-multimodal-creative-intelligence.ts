@@ -10,7 +10,7 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
   maturity: 'prototype',
   maturityLabel: 'Prototype',
   maturityNote:
-    'Built from two separately verified prototype test suites (gencreator.ai cinema-engine.test.ts and visual-intelligence upload-gates.test.mjs) plus starlight-dam provenance schema and remotion-video walkthrough compositions. They are not yet presented as one unified end-to-end studio.',
+    'Built from two separately verified prototype test suites (gencreator.ai cinema-engine.test.ts and visual-intelligence upload-gates.test.mjs) plus the starlight-dam provenance schema and an unrendered remotion-video walkthrough composition. They are not yet presented as one unified end-to-end studio.',
   primaryAlignment: ['Google Gemini', 'OpenAI', 'ElevenLabs'],
   publishedDate: '2026-12-26',
   updatedDate: '2026-12-26',
@@ -140,10 +140,10 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
     },
     {
       id: 'EV-0503',
-      claim: 'Remotion renders Study 01 ArchitectureSpec deterministically via useCurrentFrame() at 30 fps.',
+      claim: 'Remotion composition source targets deterministic 30 fps rendering from Study 01 ArchitectureSpec via useCurrentFrame(); dependency-backed typecheck and MP4 rendering remain unverified pending repo setup.',
       sourceRef: 'remotion-video/src/ArchitectureWalkthrough.tsx',
       verifiedDate: '2026-12-26',
-      status: 'verified',
+      status: 'unmeasured',
     },
   ],
   spec: {
@@ -151,26 +151,26 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
     version: '1.0.0',
     title: 'Separately verified shot recovery, rights gate, and deterministic render layers',
     maturity: 'prototype',
-    viewBox: { width: 960, height: 370 },
+    viewBox: { width: 1120, height: 390 },
     boundaries: [
-      { id: 'b-author', label: 'GenCreator authoring prototype (separate suite)', kind: 'provider', x: 24, y: 26, width: 420, height: 162 },
-      { id: 'b-vis', label: 'VIS rights & upload gate (separate suite)', kind: 'human-gate', x: 24, y: 210, width: 420, height: 136 },
-      { id: 'b-render', label: 'Deterministic composition & DAM provenance', kind: 'tenant', x: 486, y: 26, width: 450, height: 320 },
+      { id: 'b-author', label: 'GenCreator authoring prototype (separate suite)', kind: 'provider', x: 24, y: 26, width: 516, height: 162 },
+      { id: 'b-vis', label: 'VIS rights & upload gate (separate suite)', kind: 'human-gate', x: 24, y: 212, width: 516, height: 150 },
+      { id: 'b-render', label: 'Deterministic composition & DAM provenance', kind: 'tenant', x: 568, y: 26, width: 528, height: 336 },
     ],
     nodes: [
-      { id: 'director', label: 'Shot storyboard', role: 'Human creative direction + 4-tag cap', runtime: 'cinema-engine.ts', kind: 'actor', brandMarkId: 'google', x: 130, y: 112 },
-      { id: 'norm', label: 'Per-shot normalizer', role: 'Isolates malformed edits & XSS URLs', runtime: 'HyperFrames HTML', kind: 'verifier', x: 332, y: 112 },
-      { id: 'visdb', label: 'VIS SQLite catalog', role: 'Live rights_status & approval_status', runtime: 'vis.sqlite', kind: 'storage', stateOwner: 'VIS core', x: 130, y: 282 },
-      { id: 'gate', label: 'Upload rights gate', role: 'Blocks stale unknown/candidate assets', runtime: 'VIS_ENABLE_PUBLISH', kind: 'gate', stateOwner: 'Human gate', x: 332, y: 282 },
-      { id: 'dam', label: 'DAM provenance store', role: 'SHA-256 + prompt/model/rights sidecar', runtime: 'starlight-dam', kind: 'storage', stateOwner: 'Asset metadata', brandMarkId: 'starlight', x: 616, y: 112 },
-      { id: 'remotion', label: 'Remotion renderer', role: '30 fps deterministic walkthroughs', runtime: 'useCurrentFrame()', kind: 'edge', brandMarkId: 'elevenlabs', x: 822, y: 200 },
+      { id: 'director', label: 'Shot storyboard', role: 'Human creative direction + 4-tag cap', runtime: 'cinema-engine.ts', kind: 'actor', brandMarkId: 'google', x: 130, y: 114 },
+      { id: 'norm', label: 'Per-shot normalizer', role: 'Isolates malformed edits & XSS URLs', runtime: 'HyperFrames HTML', kind: 'verifier', x: 428, y: 114 },
+      { id: 'visdb', label: 'VIS SQLite catalog', role: 'Live rights_status & approval_status', runtime: 'vis.sqlite', kind: 'storage', stateOwner: 'VIS core', x: 130, y: 294 },
+      { id: 'gate', label: 'Upload rights gate', role: 'Blocks stale unknown/candidate assets', runtime: 'VIS_ENABLE_PUBLISH', kind: 'gate', stateOwner: 'Human gate', x: 428, y: 294 },
+      { id: 'dam', label: 'DAM provenance store', role: 'SHA-256 + prompt/model/rights sidecar', runtime: 'starlight-dam', kind: 'storage', stateOwner: 'Asset metadata', brandMarkId: 'starlight', x: 714, y: 114 },
+      { id: 'remotion', label: 'Remotion renderer', role: '30 fps deterministic walkthroughs (unrendered)', runtime: 'useCurrentFrame()', kind: 'edge', brandMarkId: 'elevenlabs', x: 988, y: 266 },
     ],
     edges: [
       { id: 'e-m1', from: 'director', to: 'norm', op: 'normalize shot', payloadClass: 'project', authority: 'local', semantics: 'observed' },
       { id: 'e-m2', from: 'norm', to: 'dam', op: 'planned link', payloadClass: 'reel-draft', authority: 'unapproved', semantics: 'proposed' },
       { id: 'e-m3', from: 'visdb', to: 'gate', op: 're-check live', payloadClass: 'rights', authority: 'read', semantics: 'observed' },
-      { id: 'e-m4', from: 'gate', to: 'dam', op: 'refuse stale 0/2', payloadClass: 'plan', authority: 'human-gated', semantics: 'blocked', curveOffset: 24 },
-      { id: 'e-m5', from: 'dam', to: 'remotion', op: 'approved JSON spec', payloadClass: 'spec', authority: 'read-only', semantics: 'proposed' },
+      { id: 'e-m4', from: 'gate', to: 'dam', op: 'refuse stale 0/2', payloadClass: 'plan', authority: 'human-gated', semantics: 'blocked', curveOffset: 52 },
+      { id: 'e-m5', from: 'dam', to: 'remotion', op: 'JSON spec', payloadClass: 'spec', authority: 'read-only', semantics: 'proposed' },
     ],
     scenarios: [
       {
@@ -213,7 +213,7 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
   },
   relatedLinks: [
     { href: '/ai-architecture/case-studies/enterprise-ai-adoption-workshop-to-production', label: 'Previous: 04 — Enterprise AI adoption (synthetic)', description: 'Deterministic reconciliation gates between AI drafts and ERP commits.' },
-    { href: '/ai-architecture/case-studies', label: 'All five case studies', description: 'Return to the Flagship Architecture index and benchmark links.' },
+    { href: '/ai-architecture/case-studies', label: 'All five case studies', description: 'Return to the architecture case studies index and benchmark links.' },
     { href: 'https://starlightintelligence.org', label: 'Starlight Intelligence .org', description: 'Planned open schemas and ArchitectureSpec downloads.', external: true },
   ],
   colophon: {

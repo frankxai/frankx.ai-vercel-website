@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="1920" height="976" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 518" width="2240" height="1036" role="img" aria-labelledby="title desc">
   <title id="title">05 — Multimodal creative intelligence: Separately verified shot recovery, rights gate, and deterministic render layers</title>
   <desc id="desc">Generative creative pipelines break in two predictable ways: one malformed edit wipes out an entire multi-shot sequence, or an unreviewed image slips into public distribution after a rights change. Two separate prototypes in this estate test those invariants directly. In `gencreator.ai`, `cinema-engine.test.ts` recovers per shot when edits are empty or overlong, preserving unaffected shots and escaping unsafe HTML/URLs before HyperFrames compilation. In `visual-intelligence`, `upload-gates.test.mjs` requires a human gate env flag, refuses direct irreversible uploads, and re-checks live rights before transferring anything — blocking stale `unknown` and `candidate` records.</desc>
   <defs>
@@ -13,69 +13,69 @@
     <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
     <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
   </defs>
-  <rect width="960" height="488" fill="#0a0a0b"/>
-  <rect width="960" height="488" fill="url(#grid)"/>
-  <line x1="0" y1="74" x2="960" y2="74" stroke="rgba(255,255,255,0.1)"/>
+  <rect width="1120" height="518" fill="#0a0a0b"/>
+  <rect width="1120" height="518" fill="url(#grid)"/>
+  <line x1="0" y1="74" x2="1120" y2="74" stroke="rgba(255,255,255,0.1)"/>
   <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 05 · Prototype</text>
   <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Multimodal creative intelligence</text>
-  <text x="936" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-05-multimodal-creative v1.0.0</text>
-  <text x="936" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0 / 2 stale uploaded</text>
-  <rect x="24" y="100" width="420" height="162" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+  <text x="1096" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-05-multimodal-creative v1.0.0</text>
+  <text x="1096" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0 / 2 stale uploaded</text>
+  <rect x="24" y="100" width="516" height="162" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
       <text x="36" y="118" fill="#67e8f9" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">GenCreator authoring prototype (separate suite)</text>
-  <rect x="24" y="284" width="420" height="136" rx="14" fill="rgba(245,158,11,0.045)" stroke="rgba(245,158,11,0.5)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="36" y="302" fill="#fde68a" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VIS rights &amp; upload gate (separate suite)</text>
-  <rect x="486" y="100" width="450" height="320" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="498" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Deterministic composition &amp; DAM provenance</text>
-  <path d="M 213 112 L 249 112" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
-  <path d="M 415 112 L 533 112" transform="translate(0 74)" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow-proposed)"/>
-  <path d="M 213 282 L 249 282" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
-  <path d="M 415 282 Q 474 221 533 112" transform="translate(0 74)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blocked)"/>
-  <path d="M 699 112 L 739 200" transform="translate(0 74)" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow-proposed)"/>
-  <rect x="47" y="153" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
-      <circle cx="61" cy="165" r="3.2" fill="#94a3b8"/>
-      <text x="69" y="168" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
-      <text x="130" y="190" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Shot storyboard</text>
-      <text x="130" y="206" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cinema-engine.ts</text>
-  <rect x="249" y="153" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
-      <circle cx="263" cy="165" r="3.2" fill="#34d399"/>
-      <text x="271" y="168" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
-      <text x="332" y="190" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Per-shot normalizer</text>
-      <text x="332" y="206" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HyperFrames HTML</text>
-  <rect x="47" y="329" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <ellipse cx="130" cy="329" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
-      <path d="M 47 383 A 83 8 0 0 0 213 383" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <circle cx="61" cy="343" r="3.2" fill="#10b981"/>
-      <text x="69" y="346" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
-      <text x="130" y="363" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">VIS SQLite catalog</text>
-      <text x="130" y="377" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">vis.sqlite</text>
-  <polygon points="261,323 403,323 415,335 415,377 403,389 261,389 249,377 249,335" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
-      <circle cx="263" cy="335" r="3.2" fill="#f59e0b"/>
-      <text x="271" y="338" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
-      <text x="332" y="360" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Upload rights gate</text>
-      <text x="332" y="376" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VIS_ENABLE_PUBLISH</text>
-  <rect x="533" y="159" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <ellipse cx="616" cy="159" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
-      <path d="M 533 213 A 83 8 0 0 0 699 213" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
-      <circle cx="547" cy="173" r="3.2" fill="#10b981"/>
-      <text x="555" y="176" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
-      <text x="616" y="193" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">DAM provenance store</text>
-      <text x="616" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">starlight-dam</text>
-  <rect x="739" y="241" width="166" height="66" rx="10" fill="#101216" stroke="#06b6d4" stroke-width="1.35"/>
-      <circle cx="753" cy="253" r="3.2" fill="#06b6d4"/>
-      <text x="761" y="256" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">edge</text>
-      <text x="822" y="278" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Remotion renderer</text>
-      <text x="822" y="294" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">useCurrentFrame()</text>
-  <rect x="178.2" y="176.5" width="105.60000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="231" y="189.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">normalize shot</text>
-  <rect x="427.6" y="176.5" width="92.80000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="474" y="189.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">planned link</text>
-  <rect x="181.4" y="346.5" width="99.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="231" y="359.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">re-check live</text>
-  <rect x="414.8" y="273.5" width="118.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="474" y="286.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">refuse stale 0/2</text>
-  <rect x="653.4" y="220.5" width="131.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <text x="719" y="233.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">approved JSON spec</text>
-  <line x1="0" y1="444" x2="960" y2="444" stroke="rgba(255,255,255,0.1)"/>
-  <text x="24" y="470" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
-  <text x="936" y="470" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: 2026-12-26 (2026-12-26)</text>
+  <rect x="24" y="286" width="516" height="150" rx="14" fill="rgba(245,158,11,0.045)" stroke="rgba(245,158,11,0.5)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="36" y="304" fill="#fde68a" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VIS rights &amp; upload gate (separate suite)</text>
+  <rect x="568" y="100" width="528" height="336" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="580" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Deterministic composition &amp; DAM provenance</text>
+  <path d="M 213 114 L 345 114" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 511 114 L 631 114" transform="translate(0 74)" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow-proposed)"/>
+  <path d="M 213 294 L 345 294" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 511 294 Q 571 256 631 114" transform="translate(0 74)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blocked)"/>
+  <path d="M 797 114 L 905 266" transform="translate(0 74)" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow-proposed)"/>
+  <rect x="47" y="155" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
+      <circle cx="61" cy="167" r="3.2" fill="#94a3b8"/>
+      <text x="69" y="170" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
+      <text x="130" y="192" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Shot storyboard</text>
+      <text x="130" y="208" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cinema-engine.ts</text>
+  <rect x="345" y="155" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
+      <circle cx="359" cy="167" r="3.2" fill="#34d399"/>
+      <text x="367" y="170" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
+      <text x="428" y="192" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Per-shot normalizer</text>
+      <text x="428" y="208" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HyperFrames HTML</text>
+  <rect x="47" y="341" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="130" cy="341" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 47 395 A 83 8 0 0 0 213 395" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="61" cy="355" r="3.2" fill="#10b981"/>
+      <text x="69" y="358" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="130" y="375" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">VIS SQLite catalog</text>
+      <text x="130" y="389" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">vis.sqlite</text>
+  <polygon points="357,335 499,335 511,347 511,389 499,401 357,401 345,389 345,347" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="359" cy="347" r="3.2" fill="#f59e0b"/>
+      <text x="367" y="350" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
+      <text x="428" y="372" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Upload rights gate</text>
+      <text x="428" y="388" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VIS_ENABLE_PUBLISH</text>
+  <rect x="631" y="161" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="714" cy="161" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 631 215 A 83 8 0 0 0 797 215" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="645" cy="175" r="3.2" fill="#10b981"/>
+      <text x="653" y="178" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="714" y="195" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">DAM provenance store</text>
+      <text x="714" y="209" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">starlight-dam</text>
+  <rect x="905" y="307" width="166" height="66" rx="10" fill="#101216" stroke="#06b6d4" stroke-width="1.35"/>
+      <circle cx="919" cy="319" r="3.2" fill="#06b6d4"/>
+      <text x="927" y="322" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">edge</text>
+      <text x="988" y="344" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Remotion renderer</text>
+      <text x="988" y="360" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">useCurrentFrame()</text>
+  <rect x="226.2" y="178.5" width="105.60000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="279" y="191.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">normalize shot</text>
+  <rect x="524.6" y="178.5" width="92.80000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="571" y="191.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">planned link</text>
+  <rect x="229.4" y="358.5" width="99.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="279" y="371.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">re-check live</text>
+  <rect x="511.8" y="294.5" width="118.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="571" y="307.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">refuse stale 0/2</text>
+  <rect x="814.2" y="254.5" width="73.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="851" y="267.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSON spec</text>
+  <line x1="0" y1="464" x2="1120" y2="464" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="486" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="506" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: 2026-12-26 (2026-12-26)</text>
 </svg>

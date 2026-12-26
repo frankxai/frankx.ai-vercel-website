@@ -5,7 +5,7 @@
   "title": "Multimodal creative intelligence",
   "maturity": "prototype",
   "maturityLabel": "Prototype",
-  "maturityNote": "Built from two separately verified prototype test suites (gencreator.ai cinema-engine.test.ts and visual-intelligence upload-gates.test.mjs) plus starlight-dam provenance schema and remotion-video walkthrough compositions. They are not yet presented as one unified end-to-end studio.",
+  "maturityNote": "Built from two separately verified prototype test suites (gencreator.ai cinema-engine.test.ts and visual-intelligence upload-gates.test.mjs) plus the starlight-dam provenance schema and an unrendered remotion-video walkthrough composition. They are not yet presented as one unified end-to-end studio.",
   "evidenceRefs": [
     {
       "id": "EV-0501",
@@ -23,10 +23,10 @@
     },
     {
       "id": "EV-0503",
-      "claim": "Remotion renders Study 01 ArchitectureSpec deterministically via useCurrentFrame() at 30 fps.",
+      "claim": "Remotion composition source targets deterministic 30 fps rendering from Study 01 ArchitectureSpec via useCurrentFrame(); dependency-backed typecheck and MP4 rendering remain unverified pending repo setup.",
       "sourceRef": "remotion-video/src/ArchitectureWalkthrough.tsx",
       "verifiedDate": "2026-12-26",
-      "status": "verified"
+      "status": "unmeasured"
     }
   ],
   "spec": {
@@ -35,8 +35,8 @@
     "title": "Separately verified shot recovery, rights gate, and deterministic render layers",
     "maturity": "prototype",
     "viewBox": {
-      "width": 960,
-      "height": 370
+      "width": 1120,
+      "height": 390
     },
     "boundaries": [
       {
@@ -45,7 +45,7 @@
         "kind": "provider",
         "x": 24,
         "y": 26,
-        "width": 420,
+        "width": 516,
         "height": 162
       },
       {
@@ -53,18 +53,18 @@
         "label": "VIS rights & upload gate (separate suite)",
         "kind": "human-gate",
         "x": 24,
-        "y": 210,
-        "width": 420,
-        "height": 136
+        "y": 212,
+        "width": 516,
+        "height": 150
       },
       {
         "id": "b-render",
         "label": "Deterministic composition & DAM provenance",
         "kind": "tenant",
-        "x": 486,
+        "x": 568,
         "y": 26,
-        "width": 450,
-        "height": 320
+        "width": 528,
+        "height": 336
       }
     ],
     "nodes": [
@@ -76,7 +76,7 @@
         "kind": "actor",
         "brandMarkId": "google",
         "x": 130,
-        "y": 112
+        "y": 114
       },
       {
         "id": "norm",
@@ -84,8 +84,8 @@
         "role": "Isolates malformed edits & XSS URLs",
         "runtime": "HyperFrames HTML",
         "kind": "verifier",
-        "x": 332,
-        "y": 112
+        "x": 428,
+        "y": 114
       },
       {
         "id": "visdb",
@@ -95,7 +95,7 @@
         "kind": "storage",
         "stateOwner": "VIS core",
         "x": 130,
-        "y": 282
+        "y": 294
       },
       {
         "id": "gate",
@@ -104,8 +104,8 @@
         "runtime": "VIS_ENABLE_PUBLISH",
         "kind": "gate",
         "stateOwner": "Human gate",
-        "x": 332,
-        "y": 282
+        "x": 428,
+        "y": 294
       },
       {
         "id": "dam",
@@ -115,18 +115,18 @@
         "kind": "storage",
         "stateOwner": "Asset metadata",
         "brandMarkId": "starlight",
-        "x": 616,
-        "y": 112
+        "x": 714,
+        "y": 114
       },
       {
         "id": "remotion",
         "label": "Remotion renderer",
-        "role": "30 fps deterministic walkthroughs",
+        "role": "30 fps deterministic walkthroughs (unrendered)",
         "runtime": "useCurrentFrame()",
         "kind": "edge",
         "brandMarkId": "elevenlabs",
-        "x": 822,
-        "y": 200
+        "x": 988,
+        "y": 266
       }
     ],
     "edges": [
@@ -165,13 +165,13 @@
         "payloadClass": "plan",
         "authority": "human-gated",
         "semantics": "blocked",
-        "curveOffset": 24
+        "curveOffset": 52
       },
       {
         "id": "e-m5",
         "from": "dam",
         "to": "remotion",
-        "op": "approved JSON spec",
+        "op": "JSON spec",
         "payloadClass": "spec",
         "authority": "read-only",
         "semantics": "proposed"

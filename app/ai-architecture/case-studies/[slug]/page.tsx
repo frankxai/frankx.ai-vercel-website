@@ -170,7 +170,6 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               name: `${study.title} — ArchitectureSpec JSON`,
               description: study.maturityNote,
               url: canonicalUrl,
-              license: 'https://creativecommons.org/licenses/by/4.0/',
               distribution: {
                 '@type': 'DataDownload',
                 encodingFormat: 'application/json',

@@ -49,7 +49,7 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
     },
     {
       decision: 'Anchor employee enablement on one repeatable operational job with a pass/fail rubric.',
-      constraint: 'Broad "prompting workshops" fade within two weeks when employees return to messy legacy ERP workflows.',
+      constraint: 'Broad prompting workshops without a target workflow and pass/fail rubric rarely carry over once staff return to legacy ERP tasks.',
       rejectedAlternative: 'One-off inspirational slide decks covering dozens of hypothetical AI use cases.',
       tradeoff: 'Slower initial breadth, far higher odds that one validated workflow survives handoff.',
     },
@@ -112,14 +112,14 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
       heading: 'Measured outcomes',
       summary: 'Verified deterministic test behavior; zero unverified commercial savings claimed.',
       paragraphs: [
-        'For this public edition, the verified outcome is strictly architectural and test-level: all six synthetic cutover fault classes fail closed deterministically while legitimate lifecycle events pass through with stable idempotency keys (`demo-site:demo-order`). No customer revenue lift, hours-saved multiplier, or commercial adoption claim is published without signed client measurement.',
+        'For this public edition, the verified outcome is strictly architectural and test-level: all six synthetic cutover fault classes fail closed deterministically while legitimate lifecycle events pass through with stable provider-prefixed idempotency keys (`<provider>:demo-site:demo-order`, e.g. `shopify:demo-site:demo-order`). No customer revenue lift, hours-saved multiplier, or commercial adoption claim is published without signed client measurement.',
       ],
     },
     limitations: {
       heading: 'Limitations',
       summary: 'Explicit confidentiality hold and scope boundaries.',
       paragraphs: [
-        'This case study does not report live production telemetry, tax-advisor sign-off, or statutory e-invoicing certification. Real-world adoption metrics from private implementations remain unpublished until written naming clearance and independently audited post-cutover baselines exist.',
+        'This case study does not report live production telemetry, tax-advisor sign-off, or statutory e-invoicing certification. Real-world adoption metrics from private implementations remain unpublished until written naming clearance and independently audited post-cutover baselines exist. A sanitized standalone public fixture repository for reproducing the six checks externally has not yet been published.',
         'Process redesign, employee trust, and change-management friction typically outweigh technical integration time in mid-market rollouts — none of which are captured by a synthetic fixture suite.',
       ],
     },

@@ -6,7 +6,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
   title: 'Cloudflare-native distributed AI',
   shortTitle: 'Cloudflare-native distributed AI',
   subtitle:
-    'Edge storage adoption across 780 legacy R2 objects, fail-closed transform privacy guards, graceful degradation without 500s, and hard spend governance.',
+    'Edge storage inventory across 780 legacy R2 objects (three buckets bound in v1, one unbound), fail-closed transform privacy guards, graceful degradation without 500s, and spend governance.',
   maturity: 'prototype',
   maturityLabel: 'Prototype',
   maturityNote:
@@ -16,9 +16,9 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
   updatedDate: '2026-12-26',
   readingMinutes: 10,
   heroMetric: {
-    label: 'Legacy R2 objects adopted intact',
+    label: 'Legacy R2 objects inventoried',
     value: '780 objects',
-    context: '4 existing buckets, 4 incompatible key conventions, zero renames or moves required.',
+    context: '4 buckets inventoried (3 bound / 673 objects in v1; creator-command-media / 107 objects unbound). Actual adoption requires an execution receipt.',
   },
   secondaryMetrics: [
     { label: 'Free-tier probe cost', value: '$0.00' },
@@ -26,7 +26,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
     { label: 'Missing binding errors', value: '0 HTTP 500s' },
   ],
   leadSummary:
-    'An edge AI diagram containing Workers, Durable Objects, R2, D1, Queues, and Vectorize says nothing about availability or security until you inspect what happens when a binding disappears or an asset is private. In `starlight-dam`, the first transform implementation lacked a visibility check and streamed immutable cache headers directly — risking exposure of private bytes. Regression tests in `privacy.test.mjs` now lock transforms to public assets only, returning 403 even to bearer-authenticated callers and keeping signed private responses `private, no-store`. Alongside that, a candid $0.00 model probe and the December 2026 Workers AI credit-cutoff lesson shaped strict spend governance.',
+    'An edge AI diagram containing Workers, Durable Objects, R2, D1, Queues, and Vectorize says nothing about availability or security until you inspect what happens when a binding disappears or an asset is private. In `starlight-dam`, the first transform implementation lacked a visibility check and streamed immutable cache headers directly — risking exposure of private bytes. Regression tests in `privacy.test.mjs` now lock transforms to public assets only, returning 403 even to bearer-authenticated callers and keeping signed private responses `private, no-store`. Alongside that, a candid $0.00 model probe and directive `D-20261223-c23c49` (stopping Workers AI model usage while moving public sites except `frankx.ai` on Vercel to Cloudflare Workers) shaped strict spend governance.',
   failureTraceHighlight: {
     title: 'First transform path lacked visibility checks on immutable-cached image responses',
     summary:
@@ -36,8 +36,8 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
   },
   decisions: [
     {
-      decision: 'Adopt existing R2 objects in place without moving or renaming keys.',
-      constraint: '780 live objects already spanned 4 incompatible conventions across 4 buckets (public 48, private 600, archive 25, creator-command-media 107).',
+      decision: 'Inventory existing R2 objects in place and bind only the three v1 buckets without moving or renaming keys.',
+      constraint: '780 live objects spanned 4 incompatible conventions across 4 buckets (public 48, private 600, archive 25, creator-command-media 107 excluded from v1).',
       rejectedAlternative: 'Running a bulk bucket migration before launching metadata indexing.',
       tradeoff: 'Catalogue schema must carry explicit origin_bucket + origin_key mappings and skip non-media prefixes like git-bundles.',
     },
@@ -60,7 +60,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
       summary: 'Multi-brand creative and agent assets scattered across R2 buckets with inconsistent keys and unguarded transforms.',
       paragraphs: [
         'As sites and agent pipelines accumulated images, audio, manifests, and video, four incompatible R2 naming schemes emerged across four buckets: brand-first SHA-256 paths, type-first folders, app-first dumps, and dated backups. Agents needed semantic search, transforms, and MCP tool access (`dam_url`) without breaking existing Vercel uploads or exposing private assets.',
-        'At the same time, running inference across edge platforms demands explicit cost boundaries. After encountering a Workers AI credit-cutoff event (`D-20261223-c23c49`), edge model routing could no longer assume unlimited ambient inference.',
+        'At the same time, running inference across edge platforms demands explicit cost boundaries. Per directive `D-20261223-c23c49` (2026-12-23), we moved public sites except `frankx.ai` (on Vercel) toward Cloudflare Workers and stopped using Cloudflare Workers AI models.',
       ],
     },
     designConstraints: {
@@ -91,7 +91,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
         'All privacy guards in `starlight-dam/tests/privacy.test.mjs` run with zero network dependencies against D1/R2/fetch shims. Note the explicit scope boundary: `starlightintelligence.ai/workers/agents/README.md` documents an undeployed agent Worker implementation, and `starlight-worker-foundry`’s inspected 2026-12-09 receipt covers Apify scraping rather than general edge agent SLAs.',
       ],
       table: {
-        caption: 'Existing R2 bucket inventory adopted by starlight-dam (verified 2026-11-28)',
+        caption: 'Existing R2 bucket inventory documented by starlight-dam (verified 2026-11-28; adoption requires an execution receipt)',
         headers: ['R2 bucket', 'Objects', 'Bound in v1', 'Observed prefix conventions'],
         rows: [
           ['starlight-media-public', '48', 'Yes (BUCKET_PUBLIC)', 'images/'],
@@ -128,9 +128,9 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
     },
     limitations: {
       heading: 'Limitations',
-      summary: 'Honest post-mortem on cost cutoffs, undeployed workers, and unmeasured production SLAs.',
+      summary: 'Honest boundaries on the Workers AI directive, unbound bucket, undeployed workers, and unmeasured production SLAs.',
       paragraphs: [
-        'The 2026-12-23 Workers AI credit-cutoff decision (`D-20261223-c23c49`) paused reliance on Cloudflare Workers AI models for live ambient routing while keeping Cloudflare Workers, R2, D1, and Queues for storage and edge coordination. The `creator-command-media` bucket (107 objects) remains unbound in v1.',
+        'Directive `D-20261223-c23c49` (2026-12-23) records moving public sites (except `frankx.ai` on Vercel) to Cloudflare Workers and stopping use of Cloudflare Workers AI models. It does not record a narrower credit-cutoff cause. The `creator-command-media` bucket (107 objects) remains unbound in v1, so only 673 of 780 inventoried objects sit inside bound v1 buckets; actual adoption counts require an execution receipt.',
         'All `starlight-dam` privacy and transform receipts come from deterministic shim-based unit tests, not multi-region production load testing. The separate agent Worker README explicitly describes an undeployed implementation, so no production SLA or throughput claim is made here.',
       ],
     },
@@ -138,7 +138,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
   evidenceRefs: [
     {
       id: 'EV-0301',
-      claim: '780 legacy R2 objects across 4 buckets and 4 incompatible key conventions adopted without mutation.',
+      claim: '780 legacy R2 objects inventoried across 4 buckets (3 buckets / 673 objects bound in v1; creator-command-media / 107 objects unbound).',
       sourceRef: 'starlight-dam/ARCHITECTURE.md (verified live 2026-11-28)',
       verifiedDate: '2026-11-28',
       status: 'verified',
@@ -163,27 +163,27 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
     version: '1.0.0',
     title: 'starlight-dam edge gateway, visibility guard, and fallback path',
     maturity: 'prototype',
-    viewBox: { width: 960, height: 370 },
+    viewBox: { width: 1120, height: 390 },
     boundaries: [
-      { id: 'b-edge', label: 'Cloudflare Worker boundary (no 500s on optional bindings)', kind: 'provider', x: 24, y: 26, width: 616, height: 316 },
-      { id: 'b-store', label: 'Existing R2 buckets (780 objects intact)', kind: 'tenant', x: 668, y: 26, width: 268, height: 316 },
+      { id: 'b-edge', label: 'Cloudflare Worker boundary (no 500s on optional bindings)', kind: 'provider', x: 24, y: 26, width: 816, height: 336 },
+      { id: 'b-store', label: 'Bound v1 R2 buckets (673 of 780)', kind: 'tenant', x: 866, y: 26, width: 230, height: 336 },
     ],
     nodes: [
-      { id: 'client', label: 'Caller / MCP client', role: 'Anonymous or bearer request', runtime: 'GET /t/* · POST /mcp', kind: 'actor', x: 120, y: 112 },
-      { id: 'auth', label: 'Visibility guard', role: 'Checks public status before cache', runtime: '403 on private/unlisted', kind: 'gate', brandMarkId: 'cloudflare', x: 326, y: 112 },
-      { id: 'd1', label: 'D1 + FTS5 index', role: 'SHA-256 metadata & search fallback', runtime: 'DB binding', kind: 'storage', stateOwner: 'Metadata SSOT', brandMarkId: 'cloudflare', x: 326, y: 266 },
-      { id: 'transform', label: 'Transform engine', role: 'cdn-cgi / images / stored fallback', runtime: 'degraded: true flag', kind: 'edge', brandMarkId: 'cloudflare', x: 534, y: 112 },
-      { id: 'vec', label: 'Vectorize + Queue', role: 'Optional enrichment & semantic search', runtime: 'dam-events', kind: 'edge', brandMarkId: 'cloudflare', x: 534, y: 266 },
-      { id: 'r2pub', label: 'starlight-media-public', role: 'Public immutable bytes (48 objects)', runtime: 'R2 public', kind: 'storage', stateOwner: 'media.starlight...', x: 802, y: 112 },
-      { id: 'r2priv', label: 'starlight-media-private', role: 'HMAC signed, no-store (600 objects)', runtime: 'R2 private', kind: 'storage', stateOwner: 'Signed origin', x: 802, y: 266 },
+      { id: 'client', label: 'Caller / MCP client', role: 'Anonymous or bearer request', runtime: 'GET /t/* · POST /mcp', kind: 'actor', x: 120, y: 118 },
+      { id: 'auth', label: 'Visibility guard', role: 'Checks public status before cache', runtime: '403 on private/unlisted', kind: 'gate', brandMarkId: 'cloudflare', x: 412, y: 118 },
+      { id: 'd1', label: 'D1 + FTS5 index', role: 'SHA-256 metadata & search fallback', runtime: 'DB binding', kind: 'storage', stateOwner: 'Metadata SSOT', brandMarkId: 'cloudflare', x: 412, y: 288 },
+      { id: 'transform', label: 'Transform engine', role: 'cdn-cgi / images / stored fallback', runtime: 'degraded: true flag', kind: 'edge', brandMarkId: 'cloudflare', x: 704, y: 118 },
+      { id: 'vec', label: 'Vectorize + Queue', role: 'Optional enrichment & semantic search', runtime: 'dam-events', kind: 'edge', brandMarkId: 'cloudflare', x: 704, y: 288 },
+      { id: 'r2pub', label: 'starlight-media-public', role: 'Public immutable bytes (48 objects)', runtime: 'R2 public', kind: 'storage', stateOwner: 'media.starlight...', x: 981, y: 118 },
+      { id: 'r2priv', label: 'starlight-media-private', role: 'HMAC signed, no-store (600 objects)', runtime: 'R2 private', kind: 'storage', stateOwner: 'Signed origin', x: 981, y: 288 },
     ],
     edges: [
-      { id: 'e-c1', from: 'client', to: 'auth', op: 'GET /t/thumb/:id', payloadClass: 'request', authority: 'untrusted', semantics: 'observed' },
-      { id: 'e-c2', from: 'auth', to: 'd1', op: 'check visibility', payloadClass: 'sql', authority: 'read', semantics: 'observed' },
+      { id: 'e-c1', from: 'client', to: 'auth', op: 'GET /t/:id', payloadClass: 'request', authority: 'untrusted', semantics: 'observed' },
+      { id: 'e-c2', from: 'auth', to: 'd1', op: 'check vis', payloadClass: 'sql', authority: 'read', semantics: 'observed' },
       { id: 'e-c3', from: 'auth', to: 'transform', op: 'public only', payloadClass: 'image', authority: 'allowed', semantics: 'observed' },
-      { id: 'e-c4', from: 'transform', to: 'r2pub', op: 'immutable cache', payloadClass: 'bytes', authority: 'public', semantics: 'observed' },
+      { id: 'e-c4', from: 'transform', to: 'r2pub', op: 'immutable', payloadClass: 'bytes', authority: 'public', semantics: 'observed' },
       { id: 'e-c5', from: 'd1', to: 'vec', op: 'async enrich', payloadClass: 'event', authority: 'optional', semantics: 'async' },
-      { id: 'e-c6', from: 'auth', to: 'r2priv', op: 'signed /o/:id only', payloadClass: 'hmac', authority: 'no-store', semantics: 'blocked', curveOffset: -18 },
+      { id: 'e-c6', from: 'auth', to: 'r2priv', op: 'signed /o/:id', payloadClass: 'hmac', authority: 'no-store', semantics: 'blocked', curveOffset: -10 },
     ],
     scenarios: [
       {
@@ -213,7 +213,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
       },
     ],
     measurements: [
-      { id: 'm-buckets', label: 'Legacy R2 objects adopted', value: '780 objects', unit: 'objects', sourceRef: 'starlight-dam/ARCHITECTURE.md', checkerRevision: '2026-11-28', limits: '4 buckets observed; creator-command-media unbound in v1.' },
+      { id: 'm-buckets', label: 'Legacy R2 objects inventoried', value: '780 objects', unit: 'objects', sourceRef: 'starlight-dam/ARCHITECTURE.md', checkerRevision: '2026-11-28', limits: '3 buckets (673 objects) bound in v1; creator-command-media (107) unbound. Adoption requires an execution receipt.' },
       { id: 'm-priv', label: 'Private transform leak test', value: '403 blocked', unit: 'HTTP status', sourceRef: 'starlight-dam/tests/privacy.test.mjs', checkerRevision: '2026-12-26', limits: 'Shim-based unit test; not live pen-test.' },
       { id: 'm-degrade', label: 'Optional binding absence', value: 'degraded: true', unit: 'fallback', sourceRef: 'starlight-dam/ARCHITECTURE.md', checkerRevision: '2026-12-26', limits: 'Zero 500s contract verified via unit tests.' },
       { id: 'm-vega', label: 'Vega free-tier probe', value: '$0.00 / 1 of 4 pass', numerator: 1, denominator: 4, unit: 'models', sourceRef: 'docs/vega/ROUTING-COMPARISON-RECEIPT.md', checkerRevision: '2026-12-05', limits: 'Single JSON bugfix probe on free neurons.' },
@@ -238,7 +238,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
     sourceCommit: '076fc3fc971b07d24047f77d07b098bf892c88a9 (FrankX base)',
     independentChecker: 'Cross-vendor Codex gpt-6.3-astra audit required before ready-for-review.',
     verifiedDate: '2026-12-26',
-    evidenceNote: 'Prototype unit-test and free-tier probe evidence. Workers AI ambient routing paused after 2026-12-23 credit cutoff.',
+    evidenceNote: 'Prototype unit-test and free-tier probe evidence. Workers AI model usage stopped per directive D-20261223-c23c49.',
   },
   hasDownloadableSpec: true,
   keywords: ['Cloudflare Workers', 'R2', 'D1', 'FTS5', 'Vectorize', 'Durable Objects', 'edge AI privacy', 'cost governance'],

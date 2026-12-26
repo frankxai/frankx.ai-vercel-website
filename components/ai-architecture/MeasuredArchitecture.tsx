@@ -5,7 +5,7 @@ import type { ReactElement } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ChevronLeft, ChevronRight, Download, Pause, Play, RotateCcw } from 'lucide-react'
-import { BrandMarkIcon } from './BrandMarks'
+import { BrandMarkIcon, getBrandMonogram } from './BrandMarks'
 import type {
   ArchitectureEdge,
   ArchitectureEdgeSemantics,
@@ -120,15 +120,15 @@ function getEdgePath(edge: ArchitectureEdge, nodeMap: Map<string, ArchitectureNo
   if (offset !== 0) {
     return {
       d: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`,
-      mx: 0.25 * x1 + 0.5 * cx + 0.25 * x2,
-      my: 0.25 * y1 + 0.5 * cy + 0.25 * y2,
+      mx: 0.25 * x1 + 0.5 * cx + 0.25 * x2 + (edge.labelOffset?.dx ?? 0),
+      my: 0.25 * y1 + 0.5 * cy + 0.25 * y2 + (edge.labelOffset?.dy ?? 0),
     }
   }
 
   return {
     d: `M ${x1} ${y1} L ${x2} ${y2}`,
-    mx: (x1 + x2) / 2,
-    my: (y1 + y2) / 2,
+    mx: (x1 + x2) / 2 + (edge.labelOffset?.dx ?? 0),
+    my: (y1 + y2) / 2 + (edge.labelOffset?.dy ?? 0),
   }
 }
 
@@ -524,12 +524,23 @@ export function MeasuredArchitecture({
                 >
                   {node.kind}
                 </text>
-                {node.brandMarkId ? (
+                {node.brandMarkId === 'starlight' ? (
                   <foreignObject x={x + NODE_W - 24} y={y + (node.kind === 'storage' ? 12 : 6)} width="16" height="16">
                     <div className="flex h-4 w-4 items-center justify-center text-slate-300">
-                      <BrandMarkIcon id={node.brandMarkId} size={13} />
+                      <BrandMarkIcon id="starlight" size={13} />
                     </div>
                   </foreignObject>
+                ) : node.brandMarkId ? (
+                  <text
+                    x={x + NODE_W - 10}
+                    y={y + (node.kind === 'storage' ? 23 : 15)}
+                    textAnchor="end"
+                    fill="#94a3b8"
+                    fontSize="8.5"
+                    fontFamily="var(--font-mono), ui-monospace, monospace"
+                  >
+                    {getBrandMonogram(node.brandMarkId)}
+                  </text>
                 ) : null}
                 {/* Node title */}
                 <text
@@ -724,14 +735,33 @@ export function MeasuredArchitecture({
         ) : null}
       </div>
 
-      {/* Zero-JS semantic HTML fallback & GEO extraction table */}
+      {/* Zero-JS semantic HTML fallback & GEO extraction tables (all scenarios, boundaries, and measurements) */}
       <details className="border-t border-white/10 bg-white/[0.015] px-5 py-4 sm:px-6" open>
         <summary className="cursor-pointer list-none font-mono text-xs text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 [&::-webkit-details-marker]:hidden">
-          Structured architecture table (zero-JS reference)
+          Structured architecture reference (all boundaries, scenarios, and measurements — zero-JS fallback)
         </summary>
         <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+            <caption className="mb-1 text-left font-mono text-[11px] text-slate-400">Trust and authority boundaries</caption>
+            <thead>
+              <tr className="border-b border-white/10 font-mono text-[11px] text-slate-400">
+                <th scope="col" className="py-2 pr-4 font-medium">Boundary</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Kind</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5 text-slate-200">
+              {spec.boundaries.map((b) => (
+                <tr key={b.id}>
+                  <th scope="row" className="py-2 pr-4 font-medium text-white">{b.label}</th>
+                  <td className="py-2 pr-4 font-mono text-slate-300">{b.kind}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-xs">
-            <caption className="sr-only">{spec.title} nodes, state ownership, and trace measurements</caption>
+            <caption className="mb-1 text-left font-mono text-[11px] text-slate-400">{spec.title} — components and state ownership</caption>
             <thead>
               <tr className="border-b border-white/10 font-mono text-[11px] text-slate-400">
                 <th scope="col" className="py-2 pr-4 font-medium">Component</th>
@@ -754,23 +784,51 @@ export function MeasuredArchitecture({
             </tbody>
           </table>
         </div>
-        <div className="mt-4 overflow-x-auto">
+        {spec.scenarios.map((sc) => (
+          <div key={sc.id} className="mt-5 overflow-x-auto">
+            <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+              <caption className="mb-1 text-left font-mono text-[11px] text-slate-300">
+                Scenario: {sc.label} ({sc.kind}) — {sc.summary}
+              </caption>
+              <thead>
+                <tr className="border-b border-white/10 font-mono text-[11px] text-slate-400">
+                  <th scope="col" className="py-2 pr-4 font-medium">Step</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Outcome</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Event detail</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Receipt / ref</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5 text-slate-200">
+                {sc.events.map((ev) => (
+                  <tr key={`${sc.id}-${ev.seq}`}>
+                    <td className="py-2 pr-4 font-mono tabular-nums text-slate-300">{ev.seq}</td>
+                    <td className="py-2 pr-4 font-mono text-slate-300">{ev.outcome}</td>
+                    <td className="py-2 pr-4 text-slate-300">{ev.label}: {ev.detail}</td>
+                    <td className="py-2 pr-4 font-mono text-cyan-300">{ev.receiptRef ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+            <caption className="mb-1 text-left font-mono text-[11px] text-slate-400">Recorded measurements and scope limits</caption>
             <thead>
               <tr className="border-b border-white/10 font-mono text-[11px] text-slate-400">
-                <th scope="col" className="py-2 pr-4 font-medium">Step</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Outcome</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Event detail ({scenario?.label})</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Receipt / ref</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Measurement</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Value</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Source</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Limits</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5 text-slate-200">
-              {events.map((ev) => (
-                <tr key={`${scenario?.id}-${ev.seq}`}>
-                  <td className="py-2 pr-4 font-mono tabular-nums text-slate-300">{ev.seq}</td>
-                  <td className="py-2 pr-4 font-mono text-slate-300">{ev.outcome}</td>
-                  <td className="py-2 pr-4 text-slate-300">{ev.label}: {ev.detail}</td>
-                  <td className="py-2 pr-4 font-mono text-cyan-300">{ev.receiptRef ?? '—'}</td>
+              {spec.measurements.map((m) => (
+                <tr key={m.id}>
+                  <th scope="row" className="py-2 pr-4 font-medium text-white">{m.label}</th>
+                  <td className="py-2 pr-4 font-mono tabular-nums text-slate-200">{m.value}</td>
+                  <td className="py-2 pr-4 font-mono text-slate-400">{m.sourceRef}</td>
+                  <td className="py-2 pr-4 text-slate-300">{m.limits}</td>
                 </tr>
               ))}
             </tbody>

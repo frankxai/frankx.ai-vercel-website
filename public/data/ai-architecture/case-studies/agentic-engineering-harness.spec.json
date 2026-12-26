@@ -35,8 +35,8 @@
     "title": "Progressive context routing and isolated harness execution",
     "maturity": "research",
     "viewBox": {
-      "width": 960,
-      "height": 370
+      "width": 1120,
+      "height": 390
     },
     "boundaries": [
       {
@@ -45,26 +45,26 @@
         "kind": "trust",
         "x": 24,
         "y": 26,
-        "width": 268,
-        "height": 140
+        "width": 250,
+        "height": 144
       },
       {
         "id": "b-resolver",
         "label": "Deterministic resolver (treatment)",
         "kind": "tenant",
         "x": 24,
-        "y": 192,
-        "width": 620,
-        "height": 152
+        "y": 208,
+        "width": 790,
+        "height": 156
       },
       {
         "id": "b-sandbox",
         "label": "Isolated worktree & skill runtime",
         "kind": "provider",
-        "x": 676,
+        "x": 840,
         "y": 26,
-        "width": 260,
-        "height": 318
+        "width": 256,
+        "height": 338
       }
     ],
     "nodes": [
@@ -75,7 +75,7 @@
         "runtime": "244,000 B avg",
         "kind": "storage",
         "stateOwner": "Legacy prose",
-        "x": 158,
+        "x": 149,
         "y": 102
       },
       {
@@ -84,8 +84,8 @@
         "role": "Repo, brand, and target paths",
         "runtime": "JSON input",
         "kind": "actor",
-        "x": 142,
-        "y": 274
+        "x": 124,
+        "y": 286
       },
       {
         "id": "resolver",
@@ -94,8 +94,8 @@
         "runtime": "task-context-resolver.mjs",
         "kind": "verifier",
         "brandMarkId": "starlight",
-        "x": 356,
-        "y": 274
+        "x": 416,
+        "y": 286
       },
       {
         "id": "guards",
@@ -104,8 +104,8 @@
         "runtime": "1.00 recall",
         "kind": "gate",
         "stateOwner": "Policy registry",
-        "x": 552,
-        "y": 274
+        "x": 706,
+        "y": 286
       },
       {
         "id": "skills",
@@ -114,7 +114,7 @@
         "runtime": "MCP / CLI",
         "kind": "storage",
         "brandMarkId": "anthropic",
-        "x": 806,
+        "x": 968,
         "y": 112
       },
       {
@@ -124,8 +124,8 @@
         "runtime": "Claude / Codex / Vercel",
         "kind": "model",
         "brandMarkId": "vercel",
-        "x": 806,
-        "y": 264
+        "x": 968,
+        "y": 286
       }
     ],
     "edges": [
@@ -137,7 +137,7 @@
         "payloadClass": "unrouted",
         "authority": "broad",
         "semantics": "failed",
-        "curveOffset": -20
+        "curveOffset": -60
       },
       {
         "id": "e-t1",
@@ -161,7 +161,7 @@
         "id": "e-t3",
         "from": "guards",
         "to": "worktree",
-        "op": "6/6 struct pass",
+        "op": "6/6 pass",
         "payloadClass": "context",
         "authority": "least-priv",
         "semantics": "observed"
