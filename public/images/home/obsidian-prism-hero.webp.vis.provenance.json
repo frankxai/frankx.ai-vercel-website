@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "obsidian-prism-hero",
+  "generator": "chatgpt-image-gen",
+  "role": "homepage-hero-artwork",
+  "source": {
+    "tool": "chatgpt-image-gen",
+    "archive_file": "0103_2074f265.png",
+    "prompt_sha256": "founder-curated-archive-2026-12-22"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Conceptual obsidian glass prism artwork for homepage opening. Not live product telemetry.",
+  "generated_on": "2026-12-22",
+  "exports": {
+    "webp": {
+      "path": "/images/home/obsidian-prism-hero.webp",
+      "mime_type": "image/webp",
+      "bytes": 141390,
+      "sha256": "8ec169dc25b0a28dc6b10d83cc96ccf922eb9167ad8a5ea6dc2ffd428cbe3593"
+    }
+  }
+}

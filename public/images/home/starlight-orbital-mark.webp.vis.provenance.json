@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "starlight-orbital-mark",
+  "generator": "chatgpt-image-gen",
+  "role": "ecosystem-venture-mark",
+  "source": {
+    "tool": "chatgpt-image-gen",
+    "archive_file": "1173_98541324.png",
+    "prompt_sha256": "founder-curated-archive-2026-12-22"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Conceptual Starlight Intelligence orbital star emblem on obsidian background.",
+  "generated_on": "2026-12-22",
+  "exports": {
+    "webp": {
+      "path": "/images/home/starlight-orbital-mark.webp",
+      "mime_type": "image/webp",
+      "bytes": 7924,
+      "sha256": "6eccd5c0bed1b327032fe104626a97e9f6d0aea899f94c4f06e28d9b9ffbded4"
+    }
+  }
+}
