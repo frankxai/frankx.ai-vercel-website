@@ -113,6 +113,21 @@ const blueprintRoutes = blueprints
   .filter((blueprint) => blueprint?.slug)
   .map((blueprint) => `${AI_ARCHITECTURE_HREF}/${blueprint.slug}`)
 
+const CASE_STUDY_SPECS_DIR = path.join(ROOT, 'public', 'data', 'ai-architecture', 'case-studies')
+let caseStudies = []
+try {
+  caseStudies = fs
+    .readdirSync(CASE_STUDY_SPECS_DIR)
+    .filter((file) => file.endsWith('.spec.json'))
+    .sort()
+    .map((file) => JSON.parse(fs.readFileSync(path.join(CASE_STUDY_SPECS_DIR, file), 'utf8')))
+} catch (error) {
+  failures.push(`cannot read case study specs from ${path.relative(ROOT, CASE_STUDY_SPECS_DIR)}: ${error.message}`)
+}
+const caseStudyRoutes = caseStudies
+  .filter((study) => study?.slug)
+  .map((study) => `${AI_ARCHITECTURE_HREF}/case-studies/${study.slug}`)
+
 if (new Set(fixedRoutes).size !== fixedRoutes.length) {
   failures.push('the filesystem produced duplicate fixed routes — check for route groups that shadow')
 }
@@ -120,8 +135,8 @@ if (new Set(fixedRoutes).size !== fixedRoutes.length) {
 // Routes on disk are the authority; the rendered block is compared against it.
 // Both directions are checked inside the assertion, so a route that exists but
 // is unlisted, a link to a route that is gone, and a repeated route all fail.
-const diskRoutes = [...new Set([...fixedRoutes, ...blueprintRoutes])].sort()
-const section = buildAiArchitectureLlmsSection({ siteUrl: PROBE_ORIGIN, blueprints })
+const diskRoutes = [...new Set([...fixedRoutes, ...blueprintRoutes, ...caseStudyRoutes])].sort()
+const section = buildAiArchitectureLlmsSection({ siteUrl: PROBE_ORIGIN, blueprints, caseStudies })
 try {
   assertAiArchitectureLlmsCoverage({ content: section, siteUrl: PROBE_ORIGIN, routes: diskRoutes })
 } catch (error) {

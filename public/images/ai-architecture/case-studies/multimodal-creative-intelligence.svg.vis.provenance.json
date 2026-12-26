@@ -1,0 +1,13 @@
+{
+  "asset_id": "frankx-arch-case-study-05-multimodal-creative-intelligence",
+  "generator": "scripts/export-architecture-figures.mjs",
+  "generation_mode": "deterministic-vector-code",
+  "ai_image_model_used": null,
+  "sha256": "2d2fa712110f70e7ca79634102623eeeb950c0d54af62aee1cc71a0a3658104b",
+  "spec_sha256": "4b4565347b5bff3e7eb30e1ff00f5eb6098dff9d7fb5a8258e0af1c5ae8b74b0",
+  "source_sha": "2026-12-26",
+  "verified_date": "2026-12-26",
+  "rights_status": "owned",
+  "publication_state": "draft-pr-pending-cross-vendor-review",
+  "maturity": "prototype"
+}

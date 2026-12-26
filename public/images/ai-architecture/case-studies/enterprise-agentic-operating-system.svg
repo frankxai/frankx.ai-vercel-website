@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="1920" height="1016" role="img" aria-labelledby="title desc">
+  <title id="title">01 — The enterprise agentic operating system: Kernel + Queen authority, review, and hidden-check boundary</title>
+  <desc id="desc">A valid cryptographic receipt proves that a reviewer approved a recorded revision. It cannot prove that the approved code was mathematically right. On the 2026-12-26 Starlight Kernel reference-team run, a Codex maker and a Claude reviewer produced 8 accepted changes with 8 valid receipts, yet only 7 passed the hidden test suite. This study walks through both sides of that boundary: the accepted invoice calculation that failed its hidden check (01-invoice-total) and the concurrent event handler that a reviewer caught and repaired before acceptance (06-event-once). All measurements come from local prototype runs and historical eval receipts.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-observed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
+    <marker id="arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/></marker>
+    <marker id="arrow-retry" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/></marker>
+    <marker id="arrow-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
+    <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
+    <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="960" height="508" fill="#0a0a0b"/>
+  <rect width="960" height="508" fill="url(#grid)"/>
+  <line x1="0" y1="74" x2="960" y2="74" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 01 · Research / prototype</text>
+  <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">The enterprise agentic operating system</text>
+  <text x="936" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-01-enterprise-os v1.0.0</text>
+  <text x="936" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">8/8 vs 7/8</text>
+  <rect x="24" y="100" width="205" height="336" rx="14" fill="rgba(245,158,11,0.045)" stroke="rgba(245,158,11,0.5)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="36" y="118" fill="#fde68a" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Human &amp; policy authority</text>
+  <rect x="256" y="100" width="416" height="222" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="268" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Isolated maker workspace (no hidden tests)</text>
+  <rect x="698" y="100" width="238" height="336" rx="14" fill="rgba(245,158,11,0.03)" stroke="rgba(245,158,11,0.36)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="710" y="118" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Cross-vendor verifier &amp; hidden suite</text>
+  <path d="M 209 128 L 273 128" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 209 256 L 273 128" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-async)"/>
+  <path d="M 439 128 L 489 128" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 655 128 L 734 128" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 734 128 Q 586.5 12 439 128" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arrow-retry)"/>
+  <path d="M 734 128 Q 642.5 252 551 300" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 551 300 L 734 276" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <polygon points="55,169 197,169 209,181 209,223 197,235 55,235 43,223 43,181" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="57" cy="181" r="3.2" fill="#f59e0b"/>
+      <text x="65" y="184" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
+      <text x="126" y="206" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Mission contract</text>
+      <text x="126" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SPEC / AGENTS.md</text>
+  <rect x="43" y="297" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
+      <circle cx="57" cy="309" r="3.2" fill="#94a3b8"/>
+      <text x="65" y="312" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
+      <text x="126" y="334" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Queen coordinator</text>
+      <text x="126" y="350" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">node:sqlite + lane.mjs</text>
+  <rect x="273" y="169" width="166" height="66" rx="16" fill="#101216" stroke="#67e8f9" stroke-width="1.35"/>
+      <circle cx="287" cy="181" r="3.2" fill="#67e8f9"/>
+      <text x="295" y="184" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
+      <text x="356" y="206" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Maker harness</text>
+      <text x="356" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">codex-cli 0.174.0</text>
+  <rect x="489" y="169" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
+      <circle cx="503" cy="181" r="3.2" fill="#34d399"/>
+      <text x="511" y="184" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
+      <text x="572" y="206" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Visible check</text>
+      <text x="572" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">node:test</text>
+  <rect x="385" y="347" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="468" cy="347" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 385 401 A 83 8 0 0 0 551 401" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="399" cy="361" r="3.2" fill="#10b981"/>
+      <text x="407" y="364" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="468" y="381" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Receipt ledger</text>
+      <text x="468" y="395" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Ed25519 JSON</text>
+  <rect x="734" y="169" width="166" height="66" rx="16" fill="#101216" stroke="#67e8f9" stroke-width="1.35"/>
+      <circle cx="748" cy="181" r="3.2" fill="#67e8f9"/>
+      <text x="756" y="184" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
+      <text x="817" y="206" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">External reviewer</text>
+      <text x="817" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">claude 2.1.354</text>
+  <rect x="734" y="317" width="166" height="66" rx="10" fill="#101216" stroke="#34d399" stroke-width="1.35"/>
+      <circle cx="748" cy="329" r="3.2" fill="#34d399"/>
+      <text x="756" y="332" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">verifier</text>
+      <text x="817" y="354" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Hidden check suite</text>
+      <text x="817" y="370" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">heldout.mjs</text>
+  <rect x="220.2" y="192.5" width="41.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="241" y="205.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">spec</text>
+  <rect x="188.2" y="256.5" width="105.60000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="241" y="269.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">dispatch lease</text>
+  <rect x="443.2" y="192.5" width="41.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="464" y="205.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">test</text>
+  <rect x="673.7" y="192.5" width="41.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="694.5" y="205.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">diff</text>
+  <rect x="524.1" y="134.5" width="124.80000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="586.5" y="147.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">reject + findings</text>
+  <rect x="586.5" y="297.5" width="112" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="642.5" y="310.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">sign acceptance</text>
+  <rect x="599.3" y="352.5" width="86.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="642.5" y="365.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">blind audit</text>
+  <line x1="0" y1="464" x2="960" y2="464" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="490" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="936" y="490" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: cd6fb83 (2026-12-26)</text>
+</svg>

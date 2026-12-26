@@ -5,6 +5,7 @@ import { PillarGuide, pillarFaqs } from '@/components/ai-architecture/pillar/Pil
 import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { buildFrankPerson } from '@/lib/frank-person'
+import { FLAGSHIP_CASE_STUDIES } from '@/data/ai-architecture/case-studies'
 import Link from 'next/link'
 
 const CANONICAL = 'https://www.frankx.ai/ai-architecture'
@@ -134,6 +135,49 @@ export default function AIArchitecturePage() {
           </p>
         </div>
       </nav>
+
+      <section
+        id="case-studies"
+        aria-label="Flagship architecture case studies"
+        className="border-t border-white/5 px-6 py-14"
+      >
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-xs text-emerald-300">FrankX × Starlight Intelligence</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Five flagship architecture case studies
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+                Interactive blueprints with recorded failure traces, explicit maturity labels, and zero-JavaScript
+                evidence tables.
+              </p>
+            </div>
+            <Link
+              href="/ai-architecture/case-studies"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-white/20 px-5 text-sm font-medium text-white transition hover:border-emerald-400/50 hover:bg-emerald-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            >
+              View all five studies
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {FLAGSHIP_CASE_STUDIES.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/ai-architecture/case-studies/${study.slug}`}
+                className="rounded-xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-emerald-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <span className="text-emerald-300">{study.number}</span>
+                  <span className="text-slate-400">{study.maturityLabel}</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-white">{study.shortTitle}</p>
+                <p className="mt-1 font-mono text-xs text-slate-300">{study.heroMetric.value}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <PillarGuide />
 

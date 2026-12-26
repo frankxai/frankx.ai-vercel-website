@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "agentic-engineering-harness",
+  "number": "02",
+  "title": "The agentic engineering harness",
+  "maturity": "research",
+  "maturityLabel": "Research",
+  "maturityNote": "Structural routing metrics measured on 2026-12-26 with disclosed worktree overrides; historical context ablation from 2026-12-22 synthetic AR cases. Downstream LLM output quality remains to be measured in Benchmark Arm C.",
+  "evidenceRefs": [
+    {
+      "id": "EV-0201",
+      "claim": "task-context-resolver.mjs: avg 244,000 B -> 2,247.83 B, dead refs 4 -> 0, violations 5 -> 0, structural pass 0/6 -> 6/6.",
+      "sourceRef": "starlight-agent-config/evals/convergence-context-baseline/receipt-2026-12-26.md",
+      "verifiedDate": "2026-12-26",
+      "status": "verified"
+    },
+    {
+      "id": "EV-0202",
+      "claim": "Historical AR ablation: 0/18 raw prompt, 9/18 spec only, 18/18 spec + memory (synthetic, checker changed later).",
+      "sourceRef": "public/data/orchestrator-lab/benchmark-2026-12-22.json",
+      "verifiedDate": "2026-12-22",
+      "status": "historical-synthetic"
+    },
+    {
+      "id": "EV-0203",
+      "claim": "Five-layer methodology reconciliation avoiding duplicate frameworks.",
+      "sourceRef": "agentic-ops/docs/convergence/METHODOLOGY-ARCHITECTURE.md",
+      "verifiedDate": "2026-12-26",
+      "status": "verified"
+    }
+  ],
+  "spec": {
+    "id": "arch-02-engineering-harness",
+    "version": "1.0.0",
+    "title": "Progressive context routing and isolated harness execution",
+    "maturity": "research",
+    "viewBox": {
+      "width": 960,
+      "height": 370
+    },
+    "boundaries": [
+      {
+        "id": "b-unrouted",
+        "label": "Legacy unrouted path (baseline)",
+        "kind": "trust",
+        "x": 24,
+        "y": 26,
+        "width": 268,
+        "height": 140
+      },
+      {
+        "id": "b-resolver",
+        "label": "Deterministic resolver (treatment)",
+        "kind": "tenant",
+        "x": 24,
+        "y": 192,
+        "width": 620,
+        "height": 152
+      },
+      {
+        "id": "b-sandbox",
+        "label": "Isolated worktree & skill runtime",
+        "kind": "provider",
+        "x": 676,
+        "y": 26,
+        "width": 260,
+        "height": 318
+      }
+    ],
+    "nodes": [
+      {
+        "id": "legacy",
+        "label": "27-file reading set",
+        "role": "Unrouted global rules (4 dead paths)",
+        "runtime": "244,000 B avg",
+        "kind": "storage",
+        "stateOwner": "Legacy prose",
+        "x": 158,
+        "y": 102
+      },
+      {
+        "id": "task",
+        "label": "Task descriptor",
+        "role": "Repo, brand, and target paths",
+        "runtime": "JSON input",
+        "kind": "actor",
+        "x": 142,
+        "y": 274
+      },
+      {
+        "id": "resolver",
+        "label": "Context resolver",
+        "role": "Selects minimal authoritative rules",
+        "runtime": "task-context-resolver.mjs",
+        "kind": "verifier",
+        "brandMarkId": "starlight",
+        "x": 356,
+        "y": 274
+      },
+      {
+        "id": "guards",
+        "label": "Brand & safety guards",
+        "role": "Enforces ownership & zero leaks",
+        "runtime": "1.00 recall",
+        "kind": "gate",
+        "stateOwner": "Policy registry",
+        "x": 552,
+        "y": 274
+      },
+      {
+        "id": "skills",
+        "label": "Modular skills",
+        "role": "On-demand SKILL.md + tool schemas",
+        "runtime": "MCP / CLI",
+        "kind": "storage",
+        "brandMarkId": "anthropic",
+        "x": 806,
+        "y": 112
+      },
+      {
+        "id": "worktree",
+        "label": "Agent worktree",
+        "role": "Scoped branch & tool execution",
+        "runtime": "Claude / Codex / Vercel",
+        "kind": "model",
+        "brandMarkId": "vercel",
+        "x": 806,
+        "y": 264
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-bad",
+        "from": "legacy",
+        "to": "worktree",
+        "op": "5 boundary leaks",
+        "payloadClass": "unrouted",
+        "authority": "broad",
+        "semantics": "failed",
+        "curveOffset": -20
+      },
+      {
+        "id": "e-t1",
+        "from": "task",
+        "to": "resolver",
+        "op": "resolve scope",
+        "payloadClass": "task",
+        "authority": "read-only",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-t2",
+        "from": "resolver",
+        "to": "guards",
+        "op": "2,248 B avg",
+        "payloadClass": "bundle",
+        "authority": "verified",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-t3",
+        "from": "guards",
+        "to": "worktree",
+        "op": "6/6 struct pass",
+        "payloadClass": "context",
+        "authority": "least-priv",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-t4",
+        "from": "skills",
+        "to": "worktree",
+        "op": "load on demand",
+        "payloadClass": "skill",
+        "authority": "scoped",
+        "semantics": "async"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "routed-treatment",
+        "label": "Treatment (task-context-resolver)",
+        "kind": "recovery",
+        "summary": "Deterministic resolver cuts Turn-0 payload from 244 KB to 2,248 B average, removes all 4 dead references per task, and passes 6/6 structural checks.",
+        "measurementIds": [
+          "m-bytes",
+          "m-violations",
+          "m-pass"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Task enters resolver",
+            "nodeId": "task",
+            "edgeId": "e-t1",
+            "outcome": "info",
+            "detail": "Scoped task descriptor identifies owning repo, brand, and required policy guards."
+          },
+          {
+            "seq": 2,
+            "label": "Minimal files resolved",
+            "nodeId": "resolver",
+            "edgeId": "e-t2",
+            "outcome": "pass",
+            "detail": "Average payload dropped from 244,000 B to 2,247.83 B with 0 dead file references."
+          },
+          {
+            "seq": 3,
+            "label": "Guard & boundary check",
+            "nodeId": "guards",
+            "edgeId": "e-t3",
+            "outcome": "pass",
+            "detail": "Mandatory guard recall reached 1.00 and canonical ownership precision reached 1.00 (0 boundary violations)."
+          },
+          {
+            "seq": 4,
+            "label": "Scoped worktree loads skills on demand",
+            "nodeId": "worktree",
+            "edgeId": "e-t4",
+            "outcome": "accepted",
+            "detail": "Agent executes in an isolated git worktree loading SKILL.md bundles only when needed."
+          }
+        ]
+      },
+      {
+        "id": "legacy-baseline",
+        "label": "Baseline (unrouted 27 files)",
+        "kind": "fault",
+        "summary": "Legacy global onboarding loads 244,000 B for every task regardless of brand or repository, failing 6 of 6 structural checks.",
+        "measurementIds": [
+          "m-dead",
+          "m-violations"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Unrouted bundle loaded",
+            "nodeId": "legacy",
+            "outcome": "fail",
+            "detail": "27 markdown files (~244,000 B) loaded verbatim with 4 dead references per task."
+          },
+          {
+            "seq": 2,
+            "label": "Cross-brand policy leak",
+            "nodeId": "worktree",
+            "edgeId": "e-bad",
+            "outcome": "blocked",
+            "detail": "5 total brand/client boundary violations recorded across T1 (1), T2 (2), and T6 (2). Structural pass: 0/6."
+          }
+        ]
+      },
+      {
+        "id": "dec22-ablation",
+        "label": "Historical Dec 22 AR ablation",
+        "kind": "ablation",
+        "summary": "Separate synthetic accounts-receivable ablation (6 cases × 3 runs) measuring specification and memory impact before the checker update.",
+        "measurementIds": [
+          "m-ar-ablation"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Raw prompt alone",
+            "nodeId": "task",
+            "outcome": "fail",
+            "detail": "0 of 18 runs accepted without explicit specification or memory."
+          },
+          {
+            "seq": 2,
+            "label": "Add specification only",
+            "nodeId": "guards",
+            "outcome": "rejected",
+            "detail": "9 of 18 runs accepted; historical exceptions still failed without memory."
+          },
+          {
+            "seq": 3,
+            "label": "Add specification + memory",
+            "nodeId": "worktree",
+            "outcome": "pass",
+            "detail": "18 of 18 runs accepted across all 6 synthetic Mondays (historical set; not pooled with Phase 0)."
+          }
+        ]
+      }
+    ],
+    "measurements": [
+      {
+        "id": "m-bytes",
+        "label": "Avg Turn-0 payload",
+        "value": "2,247.8 B",
+        "unit": "bytes",
+        "sourceRef": "receipt-2026-12-26.md",
+        "checkerRevision": "convergence-20261226",
+        "limits": "Baseline 244 KB from agentic-ops#863; treatment uses worktree overrides."
+      },
+      {
+        "id": "m-dead",
+        "label": "Dead file refs / task",
+        "value": "4 → 0",
+        "numerator": 0,
+        "denominator": 6,
+        "unit": "refs",
+        "sourceRef": "receipt-2026-12-26.md",
+        "checkerRevision": "convergence-20261226",
+        "limits": "Structural check only; no LLM judging."
+      },
+      {
+        "id": "m-violations",
+        "label": "Boundary violations",
+        "value": "5 → 0",
+        "numerator": 0,
+        "denominator": 6,
+        "unit": "violations",
+        "sourceRef": "receipt-2026-12-26.md",
+        "checkerRevision": "convergence-20261226",
+        "limits": "Checks brand/client separation across 6 fixtures."
+      },
+      {
+        "id": "m-pass",
+        "label": "Structural pass rate",
+        "value": "6 / 6",
+        "numerator": 6,
+        "denominator": 6,
+        "unit": "tasks",
+        "sourceRef": "receipt-2026-12-26.md",
+        "checkerRevision": "convergence-20261226",
+        "limits": "Downstream LLM patch quality remains unmeasured."
+      },
+      {
+        "id": "m-ar-ablation",
+        "label": "Dec 22 AR spec + memory",
+        "value": "18 / 18",
+        "numerator": 18,
+        "denominator": 18,
+        "unit": "runs",
+        "sourceRef": "public/data/orchestrator-lab/benchmark-2026-12-22.json",
+        "checkerRevision": "historical-2026-12-22",
+        "limits": "Synthetic cases; checker updated after orchestration runs."
+      }
+    ],
+    "provenance": {
+      "sourceSha": "convergence-20261226",
+      "verifiedDate": "2026-12-26",
+      "approvedMarks": [
+        "starlight",
+        "anthropic",
+        "vercel",
+        "openai"
+      ],
+      "reviewStatus": "pending-cross-vendor-pr-gate",
+      "exportVersion": "1.0.0"
+    }
+  }
+}

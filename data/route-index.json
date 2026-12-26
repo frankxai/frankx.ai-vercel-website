@@ -1,11 +1,11 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1149,
+    "total": 1151,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 465,
+      "section": 467,
       "community": 17,
       "tool": 89,
       "static": 15,
@@ -378,6 +378,17 @@
     {
       "href": "/ai-architecture/blueprints",
       "title": "AI Architecture Blueprints",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies",
+      "title": "Case Studies",
+      "tags": [
+        "ai",
+        "architecture",
+        "case",
+        "studies"
+      ],
       "type": "section"
     },
     {
@@ -11660,6 +11671,12 @@
       "tags": [
         "workspace"
       ],
+      "type": "section"
+    },
+    {
+      "href": "/x",
+      "title": "X",
+      "tags": [],
       "type": "section"
     },
     {
