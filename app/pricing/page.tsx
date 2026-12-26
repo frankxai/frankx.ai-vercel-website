@@ -74,7 +74,14 @@ const FOUNDING_KITS = [
 
 const COHORTS = [
   {
-    name: 'AI Architect Academy — Q1 2027 Founding Cohort',
+    name: 'The Orchestrator Lab',
+    price: '€1,490 plus VAT',
+    note: 'Ten people · 1 February to 12 March 2027',
+    detail: 'Six live weeks with Frank. You design, direct, evaluate and run an intelligence system of your own, and keep the repository.',
+    href: '/orchestrator-lab',
+  },
+  {
+    name: 'AI Architect Academy — 2027 Founding Cohort',
     price: '€1,450',
     note: 'Founding pre-sell (25 seats max; €2,250 standard) · Includes lifetime cohort re-join rights',
     detail: 'Six-week live systems curriculum covering trust boundaries, eval admission gates, and production agent governance.',
@@ -348,7 +355,7 @@ export default function PricingPage() {
                     <Link href="/legal/refund" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
                       Refund Policy
                     </Link>{' '}
-                    for details. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
+                    for details. One line by email is enough, and you keep the files. Cohort members who joined every weekly session and submitted the work, but whose agreed build is not passing its checks by the last session, can ask within 14 days for another month at no extra cost, once per seat. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
@@ -381,7 +388,7 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Receive direct notice when Polar.sh self-serve checkout opens for the founding kits and the Q1 2027 cohort. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Receive direct notice when Polar.sh self-serve checkout opens for the founding kits and the AI Architect Academy cohort. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup

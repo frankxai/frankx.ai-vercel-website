@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "brass-wireframe-studio",
+  "generator": "openai-image",
+  "role": "Mini Frank, a white robot and a red lobster at a workbench, for the founders section",
+  "source": {
+    "tool": "OpenAI",
+    "model": "ChatGPT, gpt-image",
+    "prompt": null,
+    "note": "Tool, model and date come from the Content Credentials (C2PA) inside the PNG. The record was read, its signature was not checked. The prompt was not kept when the picture was added in pull request 1382 on 7 December 2026.",
+    "original_filename": "FrankX-Meaningful-Creation-Studio-Concept.png"
+  },
+  "rights_status": "first-party-generated-unverified-lineage",
+  "approval": "Shown in homepage study A, which Frank chose on 22 December 2026.",
+  "claim_boundary": "Illustration. It does not show a real event or a working product.",
+  "exports": {
+    "png": {
+      "path": "/images/flagship-preview/brass-wireframe-studio.png",
+      "mime_type": "image/png",
+      "bytes": 2266545,
+      "sha256": "c875c0874062d13f913af7e3354cdf9ef7736407cff476fda0811410b5025e89"
+    }
+  },
+  "generated_on": "2026-10-09"
+}
