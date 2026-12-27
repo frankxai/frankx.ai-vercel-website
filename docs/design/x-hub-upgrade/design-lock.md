@@ -2,9 +2,8 @@
 
 Scope: `app/x/page.tsx`, `app/x/[slug]/page.tsx`, `app/x/opengraph-image.tsx`,
 `app/x/[slug]/opengraph-image.tsx`, `components/x/x-hero.tsx`,
-`components/x/x-hub-client.tsx`, `components/x/x-hub-skeleton.tsx`,
-`components/x/circle-cta.tsx`, `lib/x-og.tsx`. Branch
-`agent/opencode/x-hub-upgrade`.
+`components/x/x-hub-client.tsx`, `components/x/circle-cta.tsx`, `lib/x-og.tsx`.
+Branch `agent/opencode/x-hub-upgrade`.
 
 ## Design lock
 
@@ -18,18 +17,24 @@ Scope: `app/x/page.tsx`, `app/x/[slug]/page.tsx`, `app/x/opengraph-image.tsx`,
   cards, follow button); emerald-to-cyan gradient pill = Inner Circle only (closing
   CTA). No gradient on browse or find buttons.
 - **Open-first gate (inverted):** every drop is readable without following or posting.
-  The library is the first block of `XHubClient` (`id="x-library"`, `scroll-mt-24`) and
-  is always rendered. A deep link (`?drop=` or `?post=`) opens the matching drop
-  immediately at the top in a "From your link" card. The paste-a-post-link lookup sits
-  inside a `<details>` disclosure in the "On X" follow strip. Following is optional
-  amplification, stored client-side under `frankx:x-hub:followed`.
+  The library (`id="x-library"`, `scroll-mt-24`) is always rendered. A deep link
+  (`?drop=` or `?post=`) is resolved server-side in `app/x/page.tsx` from
+  `searchParams` and passed to `XHubClient` as `deepLink`. When a deep link is present
+  the hero is omitted and the deep-link block is the first section of the page: the
+  "From your link" card with the page `<h1>` for a matched drop, or a "Deep link"
+  notice for an unmatched slug, an unlinked post, or an invalid link. The matched drop
+  and the library are both in the initial server-rendered HTML, so the card sits
+  within the first viewport at 375 and 1440 px with no layout jump. The
+  paste-a-post-link lookup sits inside a `<details>` disclosure in the "On X" follow
+  strip. Following is optional amplification, stored client-side under
+  `frankx:x-hub:followed`.
 - **Touch and focus:** interactive controls are `min-h-11` or taller and carry
   `focus-visible` emerald rings with `#0a0a0b` offset.
-- **Loading state:** `XHubSkeleton` mirrors the library section and respects
-  `prefers-reduced-motion`.
+- **Rendering:** no client-only Suspense fallback and no skeleton; the hub page is
+  rendered on the server with the library included in the first HTML response.
 - **Social cards:** `1200x630` PNG from `lib/x-og.tsx` (`next/og`), one for the hub and
   one per drop slug; unknown slugs return 404. Cards are code, not committed assets.
-- **Locked:** the 9 drop records in `data/x-drops.ts`, their GitHub URLs, install
+- **Locked:** the 12 drop records in `data/x-drops.ts`, their GitHub URLs, install
   commands, prompts and guide steps. No new claims, stats, or bot counts.
 - **Revision of the design constitution this change follows:**
   `e25fab4c5a0dac2ea8c7b91e9397972f5af4b454`.

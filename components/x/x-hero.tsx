@@ -80,8 +80,9 @@ export default function XHero({ drops }: { drops: XDrop[] }) {
         <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-7">
             <p className="max-w-xl text-lg leading-relaxed text-white/70">
-              Every drop is open right now. Each one is a public GitHub repo,
-              with the install command and the prompt to copy inside.
+              Every drop is open right now. Each one links to a public GitHub
+              repo and comes with the prompt to copy; most include an install
+              command.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

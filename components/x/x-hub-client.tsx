@@ -2,17 +2,17 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, ExternalLink, Github, Search } from "lucide-react";
 import {
   X_DROP_TYPE_LABELS,
   extractTweetId,
   findXDropByTweetId,
-  getXDrop,
   type XDrop,
   type XDropType,
 } from "@/lib/x-drops";
 import CopyButton from "@/components/x/copy-button";
+
+export type XDeepLink = { drop?: XDrop; message?: string } | null;
 
 const FOLLOW_URL = "https://x.com/intent/follow?screen_name=frankx_ai";
 const STORAGE_KEY = "frankx:x-hub:followed";
@@ -134,8 +134,13 @@ function DropNotice({ message }: { message: string }) {
   );
 }
 
-export default function XHubClient({ drops }: { drops: XDrop[] }) {
-  const searchParams = useSearchParams();
+export default function XHubClient({
+  drops,
+  deepLink = null,
+}: {
+  drops: XDrop[];
+  deepLink?: XDeepLink;
+}) {
   const [followed, setFollowed] = useState(false);
   const [input, setInput] = useState("");
   const [result, setResult] = useState<{
@@ -152,28 +157,6 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
       // Storage can be unavailable (private mode); the page works without it.
     }
   }, []);
-
-  // Deep links open a drop immediately: /x?drop=<slug> or /x?post=<tweetId | post URL>.
-  const deepLink = useMemo(() => {
-    const dropSlug = searchParams.get("drop");
-    if (dropSlug) {
-      const drop = getXDrop(dropSlug.trim());
-      return drop
-        ? { drop }
-        : {
-            message:
-              "That drop link does not match anything yet. Browse the full library below.",
-          };
-    }
-    const post = searchParams.get("post");
-    if (post) {
-      const id = extractTweetId(post);
-      const drop = findXDropByTweetId(id);
-      if (drop) return { drop };
-      return { message: id ? UNLINKED_POST_MESSAGE : INVALID_LINK_MESSAGE };
-    }
-    return null;
-  }, [searchParams]);
 
   function markFollowed() {
     setFollowed(true);
@@ -224,15 +207,25 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
                 <p className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
                   From your link
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-semibold">
+                <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
                   Here is your drop.
-                </h2>
-                <div className="mt-5">
+                </h1>
+                <div className="mt-6">
                   <DropCard drop={deepLink.drop} compact />
                 </div>
               </div>
             ) : deepLink.message ? (
-              <DropNotice message={deepLink.message} />
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+                  Deep link
+                </p>
+                <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+                  From your link
+                </h1>
+                <div className="mt-5">
+                  <DropNotice message={deepLink.message} />
+                </div>
+              </div>
             ) : null}
           </div>
         </section>
