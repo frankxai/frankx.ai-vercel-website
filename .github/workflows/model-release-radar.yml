@@ -1,0 +1,72 @@
+name: Model Release Radar
+
+# Daily zero-cost scan of public model catalogs against data/tracked-models.json.
+# Opens deduplicated GitHub Issues labeled `model-playbook-needed` when a new
+# flagship model appears. Never calls paid APIs, never commits, never merges,
+# and never posts publicly.
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # Daily 07:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run only (log detected releases without opening issues)'
+        required: false
+        type: boolean
+        default: true
+      max_issues:
+        description: 'Maximum issues to open in this run (0-20)'
+        required: false
+        type: string
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-release-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    name: Model Release Radar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Verify radar logic and arena contract offline
+        run: node --experimental-strip-types --test scripts/tests/model-release-radar.test.mjs
+
+      - name: Scan public model catalogs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_ISSUES: ${{ inputs.max_issues }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          MAX_VAL="${MAX_ISSUES:-3}"
+          case "$MAX_VAL" in
+            ''|*[!0-9]*)
+              echo "Invalid max_issues value: $MAX_VAL" >&2
+              exit 1
+              ;;
+          esac
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            node --experimental-strip-types scripts/model-release-radar.ts --max-issues "$MAX_VAL"
+          elif [ "$DRY_RUN" = "false" ]; then
+            node --experimental-strip-types scripts/model-release-radar.ts --max-issues "$MAX_VAL"
+          else
+            node --experimental-strip-types scripts/model-release-radar.ts --dry-run --max-issues "$MAX_VAL"
+          fi
