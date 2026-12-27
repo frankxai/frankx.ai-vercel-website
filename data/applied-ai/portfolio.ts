@@ -7,13 +7,13 @@ export const PORTFOLIO_META = {
   verifiedDate: '2026-12-27',
   kernelBranch: 'agent/antigravity/openai-applied-workflow-clean',
   kernelPrNumber: 74,
-  kernelRevision: 'cca4219',
-  kernelFullSha: 'cca4219a1612213025cf2bae465a314fc1e1528a',
+  kernelRevision: '39ae1ee',
+  kernelFullSha: '39ae1ee27317a26ea7f280c59b34afa04a1d9d43',
   kernelBenchmarkSha: 'd272714',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: '13bcaec',
+  taosRevision: 'cdfe2d4',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/13bcaec8f410cc522715d6d63b11ef4d0fd92be7',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/cdfe2d4ed6c94a6de39f12093d3295d88fffe16b',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
@@ -197,7 +197,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: 'https://developers.openai.com/api/docs/pricing',
     detail:
-      'Executed live on 2026-12-27 with store: false (client-managed input history; no previous_response_id) using gpt-6.2-sol inside Starlight-Intelligence/starlight-kernel Draft PR #74 (head cca4219; live benchmark captured at d272714, private pending IP triage; 30/30 unit tests, 175 linted modules). Exposes 4 strict read/compute/compliance tools with maxTurns <= 4 strictly enforced; stage_quote_draft stays strictly code-only. Recorded 33 fully retained dev resp_* IDs + 398 counted held-out turns (6 sample IDs retained in d272714 JSON; eval-heldout.mjs now retains allResponseIds on future runs) and 45 dev tool-call attempts (42 ok / 3 maxSteps=6 bounded) + 457 held-out attempts ($0.151 dev + $1.573 held-out).',
+      'Executed live on 2026-12-27 with store: false (client-managed input history; no previous_response_id) using gpt-6.2-sol inside Starlight-Intelligence/starlight-kernel Draft PR #74 (head 39ae1ee; live benchmark captured at d272714, private pending IP triage; 33/33 unit tests, 175 linted modules). Exposes 4 strict read/compute/compliance tools with positive-integer maxTurns <= 4 and maxToolCalls validation; stage_quote_draft stays strictly code-only. Recorded 33 fully retained dev resp_* IDs + 398 counted held-out turns (6 sample IDs retained in d272714 JSON; eval-heldout.mjs now retains allResponseIds on future runs) and 45 dev tool-call attempts (42 ok / 3 maxSteps=6 bounded) + 457 held-out attempts ($0.151 dev + $1.573 held-out).',
   },
   {
     item: '50-case x 3 blind held-out evaluation (3-way comparison)',
@@ -216,7 +216,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Fifteen files (12 core TAOS + 3 Amsterdam enterprise industry playbooks) proposed in AI-Architect-Studio/ai-coe open Draft PR #6, synced to Kernel Draft PR #74 @ cca4219 (benchmark captured at d272714). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Fifteen files (12 core TAOS + 3 Amsterdam enterprise industry playbooks) proposed in AI-Architect-Studio/ai-coe open Draft PR #6, synced to Kernel Draft PR #74 @ 39ae1ee (benchmark captured at d272714). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
     item: 'Private commercial engagement dossier (Data Class 1)',
