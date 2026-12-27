@@ -44,6 +44,24 @@ The hub uses these unmodified official wordmarks to identify the disclosed affil
 
 Higgsfield currently has no standalone wordmark SVG exposed on its homepage; it is identified in text until an official press-kit wordmark is added.
 
+### Imported from Starlight Affiliate Media Atlas & Wispr Flow Logo Kit (27 December 2026)
+
+Compact unmodified marks extracted locally from `Starlight-Affiliate-Media-Kit-Pack.zip` and `6a5530e6c33709fced273820_Wispr Flow Logo Kit.zip` (private local archives; review each provider's brand guidelines before external campaign use):
+
+| File | Partner / Network | Source archive entry | Relationship state |
+|---|---|---|---|
+| `circle-white.png` | Circle | `assets/circle/A03-White-logo-9156813.png` | Approved affiliate (dark surfaces) |
+| `circle-color.png` | Circle | `assets/circle/A02-Color-logo-a34bab7.png` | Approved affiliate (light surfaces) |
+| `apify-symbol.svg` | Apify | `assets/apify/A03-Three-color-symbol-5cdaf64.svg` | Accepted affiliate |
+| `openart-icon.png` | OpenArt | `assets/openart/A02-App-icon-655807c.png` | Approved affiliate |
+| `beehiiv-wordmark.svg` | beehiiv | `assets/beehiiv/A01-wordmark-inline-original.svg` | Accepted program (DPI account; recheck dashboard) |
+| `dub-wordmark-dark.svg` | Dub | `assets/dub/A02-Wordmark-on-dark-8e62f44.svg` | Accepted marketplace network |
+| `partnerstack-mono.svg` | PartnerStack | `assets/partnerstack/A02-Mono-lockup-8d1b4c8.svg` | Accepted publisher network |
+| `whop-lockup-white.svg` | Whop | `assets/whop/A02-Duotone-lockup-white-5fe85db.svg` | Joined partner team (terms unverified) |
+| `wispr-flow-official.svg` | Wispr Flow | `Wispr Flow Logo Kit/wispr-flow-svg.svg` | Active referral program |
+| `wispr-flow-full-light.png` | Wispr Flow | `Wispr Flow Logo Kit/logo-full-light.png` | Active referral program (dark surfaces) |
+| `wispr-flow-symbol-light.png` | Wispr Flow | `Wispr Flow Logo Kit/logo-symbol-light.png` | Active referral program (dark surfaces) |
+
 Cloudflare is identified in text. No new Cloudflare logo is used; its trademark guidance requires written logo permission. The programme member is Starlight Intelligence.
 
 Crew illustrations reuse the existing `uva-rec-impact/original-crew.jpg` source sheet as CSS sprites without redrawing, AI enhancement or identity changes. The original 640 × 427 source limits individual poses to 160 × 106.75 pixels; rendered sizes stay within that resolution.
