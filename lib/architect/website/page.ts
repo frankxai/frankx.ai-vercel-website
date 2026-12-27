@@ -3,7 +3,7 @@ import { Parser } from 'htmlparser2'
 import { publicUrl } from './address.ts'
 import { shownPath } from './report-text.ts'
 
-export type Field = { kind: string; label: string; name: string; hidden: boolean }
+export type Field = { kind: string; label: string; name: string; hidden: boolean; ariaHidden: boolean }
 export type Page = {
   url: string
   title: string
@@ -29,8 +29,8 @@ const LABEL_CHARS = 300
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 type Attributes = Record<string, string>
-type Open = { silent: boolean; hidden: boolean; control: boolean; id?: string; text?: string; labelFor?: string; label?: boolean; link?: string }
-type RawField = { kind: string; name: string; named: string; labelledBy: string[]; id: string; wrap: Open | null; hidden: boolean }
+type Open = { silent: boolean; hidden: boolean; ariaHidden: boolean; control: boolean; id?: string; text?: string; labelFor?: string; label?: boolean; link?: string }
+type RawField = { kind: string; name: string; named: string; labelledBy: string[]; id: string; wrap: Open | null; hidden: boolean; ariaHidden: boolean }
 
 const HIDING = new Set(['hidden', 'invisible', 'sr-only', 'visually-hidden', 'screen-reader-text', 'opacity-0'])
 
@@ -39,7 +39,6 @@ function looksHidden(a: Attributes) {
   // "hidden md:block" is only hidden on small screens.
   const shownSomewhere = classes.some(name => /:(?:block|flex|grid|inline|visible|contents|not-sr-only|opacity-\d)/.test(name))
   return 'hidden' in a
-    || a['aria-hidden'] === 'true'
     || /display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])|(?:left|top)\s*:\s*-\d{3,}/i.test(a.style ?? '')
     || classes.some(name => /honey-?pot|^hp-field$/.test(name) || (HIDING.has(name) && !shownSomewhere))
 }
@@ -57,8 +56,9 @@ function staysOut(rules: string) {
   })
 }
 
-export function readPage(html: string, url: URL, robotsTag = '', cut = false): Page {
-  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex: staysOut(robotsTag), cut, text: '', links: [], forms: [] }
+export function readPage(html: string, url: URL, robotsTag: string | string[] = '', cut = false): Page {
+  const noindex = Array.isArray(robotsTag) ? robotsTag.some(staysOut) : staysOut(robotsTag)
+  const page: Page = { url: url.href, title: '', description: '', canonical: null, noindex, cut, text: '', links: [], forms: [] }
   const open: Open[] = []
   const labels = new Map<string, string>()
   const ids = new Map<string, string>()
@@ -70,12 +70,25 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
   let inTitle = false
   let base: URL | null = null
 
-  const parser = new Parser({
+  // htmlparser2 ignores a nested <form> but lets its closing tag pop the
+  // surrounding form. Ignore that token before it can also close the template.
+  class PageParser extends Parser {
+    override onclosetag(start: number, endIndex: number) {
+      if (form && open.at(-1)?.silent && html.slice(start, endIndex).toLowerCase() === 'form') {
+        this.startIndex = endIndex + 1
+        return
+      }
+      super.onclosetag(start, endIndex)
+    }
+  }
+
+  const parser = new PageParser({
     onopentag(tag, a) {
       const above = open.at(-1)
       const here: Open = {
         silent: Boolean(above?.silent) || SILENT.has(tag),
         hidden: Boolean(above?.hidden) || looksHidden(a),
+        ariaHidden: Boolean(above?.ariaHidden) || a['aria-hidden']?.toLowerCase() === 'true',
         control: Boolean(above?.control) || tag === 'select' || tag === 'textarea',
       }
       if (a.id) Object.assign(here, { id: a.id, text: '' })
@@ -113,6 +126,7 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
           id: a.id ?? '',
           wrap: open.findLast(item => item.label) ?? null,
           hidden: here.hidden,
+          ariaHidden: here.ariaHidden,
         }
         if (a.form) joined.push({ to: a.form, field })
         else form?.push(field)
@@ -161,6 +175,7 @@ export function readPage(html: string, url: URL, robotsTag = '', cut = false): P
     kind: field.kind,
     name: field.name,
     hidden: field.hidden,
+    ariaHidden: field.ariaHidden,
     label: field.named
       || tidy(field.labelledBy.map(id => ids.get(id) ?? '').join(' '))
       || labels.get(field.id)

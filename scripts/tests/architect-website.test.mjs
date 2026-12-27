@@ -148,6 +148,55 @@ const htmlPage = (path, body, head = '') => readPage(
   `<head><title>${path}</title><link rel=canonical href="${path}">${head}</head><body>${body}${'<p>Plain words about repairs. </p>'.repeat(20)}</body>`, url(path))
 const state = (pages, files, id) => runChecks(pages, files).find(check => check.id === id)
 
+test('a form in a template does not end the surrounding form', () => {
+  const page = htmlPage('/contact', `<form>
+    <label>Name<input name=name></label>
+    <template><form><input name=example></form></template>
+    <input name=email>
+  </form>`)
+  const check = state([page], { robots: null, sitemap: null }, 'forms')
+  assert.equal(check.state, 'fix')
+  assert.match(check.detail, /without a label \(email\)/)
+  assert.deepEqual(page.forms.map(fields => fields.map(field => field.name)), [['name', 'email']])
+})
+
+test('only the real closing tag ends a form around a nested template', () => {
+  const page = readPage(`<form><template><div><form><input name=example></form></div></template>
+    <input name=first></form><input name=outside><form><input name=second></form>`, url('/'))
+  assert.deepEqual(page.forms.map(fields => fields.map(field => field.name)), [['first'], ['second']])
+})
+
+test('fields after a nested form stay inside the template', () => {
+  const page = readPage(`<form><template><FORM></FORM><input name=ghost>Example only</template>
+    <input name=real></form>`, url('/'))
+  assert.doesNotMatch(page.text, /Example only/)
+  assert.deepEqual(page.forms.map(fields => fields.map(field => field.name)), [['real']])
+})
+
+test('aria-hidden fields still belong to a visible form', () => {
+  for (const body of [
+    '<form><input name=email aria-hidden=true aria-label=Email></form>',
+    '<form aria-hidden=true><input name=email aria-hidden=false aria-label=Email></form>',
+  ]) {
+    const page = htmlPage('/contact', body)
+    const check = state([page], { robots: null, sitemap: null }, 'forms')
+    assert.equal(check.state, 'fix')
+    assert.match(check.detail, /screen readers/)
+    assert.doesNotMatch(check.detail, /spam trap/)
+    assert.equal(page.forms[0][0].hidden, false)
+  }
+})
+
+test('an accessible copy of a form does not mask an aria-hidden copy', () => {
+  const signup = htmlPage('/', '<form><input aria-label=Email name=e></form>')
+  const contact = htmlPage('/contact', '<form><input aria-label=Email name=e aria-hidden=true></form>')
+  const closed = htmlPage('/dialog', '<form hidden aria-hidden=true><input aria-label=Email name=e></form>')
+  const forms = pages => state(pages, { robots: null, sitemap: null }, 'forms')
+  assert.equal(forms([signup, closed]).state, 'fine')
+  assert.equal(forms([closed]).state, 'unknown')
+  assert.match(forms([signup, contact]).detail, /contact.*screen readers/)
+})
+
 test('the checks say what is wrong, and say so when they cannot tell', () => {
   const pages = [htmlPage('/', ''), htmlPage('/prices', '')]
   const open = { robots: parseRobots(''), sitemap: { listed: ['https://www.shop.example/', 'https://shop.example/prices/'], complete: true } }
@@ -364,6 +413,24 @@ test('a page read only in part is never blamed for what it lacks', () => {
 test('a page kept out of search by its header alone is reported', async () => {
   const events = await run(modelWriting(raw), async where => ({ ...await serving(site)(where), robotsTag: 'noindex' }))
   assert.match(events.find(event => event.type === 'checked').checks.find(check => check.id === 'addresses').detail, /not to list/)
+})
+
+test('a crawler name applies only to its own X-Robots-Tag header', async t => {
+  const server = http.createServer((req, res) => {
+    res.setHeader('X-Robots-Tag', req.url === '/two'
+      ? ['otherbot: nofollow', 'noindex']
+      : 'otherbot: nofollow, noindex')
+    res.end('<p>Shop</p>')
+  })
+  await new Promise(done => server.listen(0, '127.0.0.1', done))
+  t.after(() => server.close())
+  const request = (where, options) => get(new URL(`http://127.0.0.1:${server.address().port}${where.pathname}`), options)
+  const excluded = async path => {
+    const page = await fetchPublic(url(path), { request })
+    return readPage(page.body, page.url, page.robotsTag).noindex
+  }
+  assert.equal(await excluded('/one'), false)
+  assert.equal(await excluded('/two'), true)
 })
 
 test('the fetcher passes on the X-Robots-Tag header', async () => {
