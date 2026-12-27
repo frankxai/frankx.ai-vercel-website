@@ -52,7 +52,7 @@ Grab the copyable prompt sheet and harness JSON from the free drop at [frankx.ai
 | Pricing (input / output) | `$4` / `$20` per MTok (Batch 50% off) | Letting long builds exceed the 5m cache TTL (`$5` write) | Use `ttl: "1h"` (`$8` write, `$0.20` read) on long-command runs | [Overview](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
 | Prefix integrity | Strict thinking-block prefix check | Editing system prompts, dropping empty thinking blocks, or changing MCP tool lists mid-thread returns HTTP 400 | Change system prompts only in new conversations; append mid-run instructions as new messages | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
 | Data retention | 30-day retention required unless ZDR-eligible | HTTP 400 on Claude API (HTTP 403 on Google-managed Vertex until data sharing is enabled) | Verify eligibility before production rollout | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
-| Structured outputs | Strict JSON Schema; `schema_enforcement_failed` stop reason | Using `nullable` or other nonstandard keywords returns 400; blind JSON parsing fails on rare mismatches | Strip nonstandard schema keywords and branch on `stop_reason` | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
+| Structured outputs | Strict JSON Schema; `schema_enforcement_failed` stop reason | Using `nullable` or other nonstandard keywords returns 400; blind JSON parsing fails on rare mismatches | Replace `nullable` with standard JSON Schema (`type: ["string", "null"]` or `anyOf`) to preserve nullability, and branch on `stop_reason` | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
 
 ## Prompting mechanics from the official Opus 5.6 guide
 
@@ -157,7 +157,7 @@ EXECUTION CONTRACT — CLAUDE OPUS 5.6
 
 In production engineering stacks, Opus 5.6 belongs in the high-judgment seat rather than the bulk-token seat:
 
-1. **Architecture and spec gate:** draft invariants, JSON Schemas, and acceptance tests with Opus 5.6 at `medium` or `high` effort. Strip nonstandard keywords (`nullable`) upfront.
+1. **Architecture and spec gate:** draft invariants, JSON Schemas, and acceptance tests with Opus 5.6 at `medium` or `high` effort. Convert `nullable` to standard JSON Schema (`type: [..., "null"]` or `anyOf`) upfront.
 2. **Parallel execution split:** route repetitive repository search, extraction, test scaffolding, and narrow single-file edits to [Kimi K3.2 Flash](/guides/kimi-k3-2-flash-prompting-guide) (`$0.30 / $1.20`, `$0.006` cached read). Route interactive visual, shader, 3D, or CAD codegen to [GLM-5.4](/guides/glm-5-4-prompting-guide).
 3. **Cross-harness check:** run a separate reviewer harness on the exact commit SHA before merging, and inspect live receipts on the [Starlight Model Arena](/research/model-arena).
 

@@ -23,7 +23,7 @@ decisions:
     source: "https://www.kimi.com/en/blog/kimi-k3-2-flash"
 faqs:
   - question: "What is the verified pricing for Kimi K3.2 Flash including prompt caching?"
-    answer: "Per Moonshot AI's tech blog and OpenRouter catalog verified December 27, 2026: $0.30 per MTok uncached input, $1.20 per MTok output (reasoning tokens included), and $0.006 per MTok cached input read (98% lower than uncached input). Cache writes are $0.30 per MTok for 5-minute TTL and $0.60 per MTok for 1-hour TTL."
+    answer: "On OpenRouter (live as of December 27, 2026), moonshotai/kimi-k3.2-flash is priced at $0.30 per MTok uncached input, $1.20 per MTok output (reasoning tokens included), and $0.006 per MTok cached input read (98% lower than uncached input), with no separate 1-hour cache-write tier listed. Separately, Moonshot AI's tech blog lists 5-minute ($0.30/MTok) and 1-hour ($0.60/MTok) cache-write tiers for the upcoming direct Kimi API rollout."
   - question: "What are the three official failure modes Moonshot AI lists for Kimi K3.2 Flash?"
     answer: "First, overthinking at Max reasoning effort (burning excessive output tokens and latency). Second, over-explaining and verbosity even when asked for a single sentence. Third, scope overreach, where the model reads or explores files outside the assigned directory unless bounded by AGENTS.md and sandboxing."
   - question: "Does changing reasoning_effort mid-session hurt Kimi K3.2 Flash caching?"
@@ -46,7 +46,7 @@ Grab the copyable prompt sheet, `AGENTS.md` lock template, and API config at [fr
 | --- | --- | --- | --- | --- |
 | Model ID | `moonshotai/kimi-k3.2-flash` (OpenRouter live; direct Kimi API rolling out) | Pairing OpenRouter's slug with Moonshot's direct endpoint, or omitting `base_url` on OpenAI SDK calls | Use `base_url="https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash`; wait for Moonshot's published direct API ID on `platform.kimi.com` | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
 | Context / modalities | `1,048,576` tokens · text, image, video | Stuffing unstructured noise across 1M tokens causes attention drift | Keep frozen specs at the head, active diff at the tail | [OpenRouter catalog](https://openrouter.ai/api/v1/models) |
-| Pricing / cache | `$0.30` in · `$1.20` out · `$0.006` cache read (`$0.30` 5m / `$0.60` 1h write) | Dynamic timestamps or tool reordering in system prompt wipe out the 98% cache discount | Freeze static prefixes strictly; never mutate turn zero | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Pricing / cache | `$0.30` in · `$1.20` out · `$0.006` cache read (OpenRouter live; no 1h write tier). Upcoming Kimi API blog lists `$0.30` 5m / `$0.60` 1h writes | Dynamic timestamps or tool reordering in system prompt wipe out the 98% cache discount | Freeze static prefixes strictly; never mutate turn zero | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
 | Reasoning effort | `low` / `medium` / `high` / `xhigh` / `max` (defaults to `max`) | Leaving default `max` burns billed reasoning tokens (`$1.20/MTok`) and slows routine jobs; toggling mid-session busts cache | Pin `low` or `high` before turn one and keep it constant | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
 | Output length | Verbose by default (reasoning counts as output) | Asking for one sentence returns an essay, multiplying output cost and review friction | Supply strict JSON schemas, bullet caps, or diff-only templates with `max_tokens` | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
 | Filesystem scope | Scope overreach documented by Moonshot | Subagents wander into unrelated modules, `.env`, or home directories | Lock allowed/restricted paths in `AGENTS.md` plus OS sandboxing and approvals | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
@@ -92,7 +92,7 @@ Moonshot specifically highlights over-explaining: ask for a sentence, receive an
 
 ### 3. Freeze static prefixes for 98% cache savings
 
-At `$0.006` per MTok for cache hits versus `$0.30` uncached input, a stable 200,000-token repository prefix costs `$0.06` to write once (5-minute TTL, refreshed on hit; `$0.12` for 1-hour TTL) and `$0.0012` per cached read turn. Put everything invariant at the front:
+At `$0.006` per MTok for cache hits versus `$0.30` uncached input, a stable 200,000-token repository prefix costs `$0.0012` per cached read turn. (Write costs differ by route: OpenRouter bills standard uncached input with no separate 1-hour write tier listed; Moonshot's tech blog lists `$0.30/MTok` for 5-minute writes and `$0.60/MTok` for 1-hour writes on the upcoming direct Kimi API.) Put everything invariant at the front:
 
 1. System prompt and Starlight Kernel rules.
 2. Static `AGENTS.md` and tool definitions sorted deterministically.
