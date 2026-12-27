@@ -225,7 +225,7 @@ export default async function LlmHubPage() {
               </p>
             </div>
             <section aria-labelledby="wave-1-playbooks" className="mt-8 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.05] p-6">
-              <p className="mb-2 font-mono text-xs uppercase tracking-wider text-emerald-300">December 2026 · Wave 1 prompting playbooks</p>
+              <p className="mb-2 font-mono text-xs tracking-wide text-emerald-300">December 2026 · Wave 1 prompting playbooks</p>
               <h2 id="wave-1-playbooks" className="text-xl font-semibold text-white">Model playbooks, prompt sheets, and planned arena slots</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/75">
                 Verified official specifications paired with copyable configuration templates and cheat cards. Each model currently lists planned Model Arena receipt slots; no first-party measured run exists yet.
@@ -273,7 +273,7 @@ export default async function LlmHubPage() {
               </div>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
-                  href="/research/model-arena#wave-1-model-playbooks"
+                  href="/research/model-arena#wave-1-authority-heading"
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/20 px-4 text-sm text-white/85 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   Planned receipt slots <ArrowRight className="h-4 w-4" aria-hidden="true" />

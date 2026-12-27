@@ -132,4 +132,18 @@ test('LLM Hub model page, llms.txt, and Kimi guide stay aligned', () => {
   const kimi = readFileSync(join(ROOT, 'content/guides/kimi-k3-2-flash-prompting-guide.mdx'), 'utf8')
   assert.match(kimi, /`kimi-k3\.2-flash`/)
   assert.match(kimi, /moonshotai\/kimi-k3\.2-flash/)
+
+  assert.match(MODEL_EDITORIAL['claude-opus-5-6']?.watchOut ?? '', /Default output_config\.effort is medium/)
+  assert.doesNotMatch(MODEL_EDITORIAL['claude-opus-5-6']?.watchOut ?? '', /Default effort is high/)
+
+  const arenaData = readFileSync(join(ROOT, 'data/model-arena.ts'), 'utf8')
+  assert.match(arenaData, /usage\.prompt_tokens_details\.cached_tokens/)
+  assert.doesNotMatch(arenaData, /usage\.cached_tokens/)
+
+  const hubPage = readFileSync(join(ROOT, 'app/llm-hub/page.tsx'), 'utf8')
+  assert.match(hubPage, /href="\/research\/model-arena#wave-1-authority-heading"/)
+  assert.doesNotMatch(hubPage, /#wave-1-model-playbooks/)
+  const wave1Start = hubPage.indexOf('aria-labelledby="wave-1-playbooks"')
+  const wave1Head = hubPage.slice(wave1Start, hubPage.indexOf('<h2', wave1Start))
+  assert.doesNotMatch(wave1Head, /\buppercase\b/)
 })

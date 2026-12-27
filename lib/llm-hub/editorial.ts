@@ -31,7 +31,7 @@ export const MODEL_EDITORIAL: Record<string, ModelEditorial> = {
       'Long-output structured generation with max_tokens: 128000 and streaming enabled',
       'Long-horizon tool loops using 1-hour prompt caching ($8/MTok write, $0.20/MTok read)',
     ],
-    watchOut: 'No first-party Starlight Arena receipt exists yet. Default effort is high on the Claude API, so routine steps benefit from lowering output_config.effort to medium. Adaptive thinking uses type: "adaptive"; standard JSON Schema nullability uses type unions rather than nullable: true.',
+    watchOut: 'No first-party Starlight Arena receipt exists yet. Default output_config.effort is medium on the Claude API; test low, medium, high, xhigh, and max on your own tasks rather than reusing Opus 5.5 labels. Adaptive thinking uses type: "adaptive"; standard JSON Schema nullability uses type unions rather than nullable: true.',
     creatorUse: 'Pair with Claude Code for architecture, code review, and visual front-end polish; keep a frozen static prefix to protect cache reads.',
     openrouterId: 'anthropic/claude-opus-5.6',
   },
