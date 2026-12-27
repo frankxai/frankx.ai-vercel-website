@@ -29,6 +29,13 @@ export function BlueprintSheet() {
   return (
     <figure className="flex flex-col gap-4">
       <div className="rounded-[4px] border border-white/15 bg-[#f4f1ea] p-6 text-[#141716] shadow-[0_50px_120px_-45px_rgba(110,231,183,0.28)] sm:p-10 lg:rotate-[0.4deg]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#141716]/15 pb-3 text-base text-[#37403d]">
+          <span className="inline-flex items-center gap-2 font-mono">
+            <span className="h-2 w-2 rounded-full bg-[#065f46]" aria-hidden="true" />
+            Live /architect blueprint
+          </span>
+          <span className="font-mono text-[#065f46]">6 steps</span>
+        </div>
         <h3 className="text-balance font-serif text-3xl leading-tight sm:text-4xl">
           Weekly check for outdated prices and AI claims
         </h3>

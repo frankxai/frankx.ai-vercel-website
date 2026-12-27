@@ -26,6 +26,14 @@ const systems = [
   },
 ]
 
+const releaseMeta = ['Latin progressive house', 'Violin and jazz', '4:26']
+
+const studioProfile = [
+  { label: 'Base', value: 'Amsterdam' },
+  { label: 'Background', value: 'Former Oracle AI Architect' },
+  { label: 'Focus', value: 'AI systems, books and music' },
+]
+
 export function SystemsRoom() {
   return (
     <section
@@ -105,9 +113,19 @@ export function ReleaseRoom({ featuredTrack }: { featuredTrack: StudioTrack }) {
           <h2 id="studio-release" className={`font-serif text-6xl leading-none sm:text-7xl ${ink}`}>
             {featuredTrack.title}
           </h2>
+          <ul className="flex flex-wrap gap-2" aria-label="Track details">
+            {releaseMeta.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-[#e9b06a]/30 bg-[#e9b06a]/[0.06] px-3.5 py-1 text-base text-[#f0d3ae]"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
           <p className={`max-w-xl text-pretty text-lg leading-relaxed ${soft}`}>
-            Latin progressive house with violin and jazz, 4 minutes 26 seconds. Listen in your browser or explore the
-            playable Music Lab instruments.
+            Original studio production blending acoustic violin, jazz harmony and driving club percussion. Listen in
+            your browser or explore the playable Music Lab instruments.
           </p>
           <ListenButton
             track={featuredTrack}
@@ -134,21 +152,31 @@ export function CharacterRoom() {
       aria-labelledby="studio-cast"
       className="border-t border-white/10 bg-[#0a0a0b] py-20 sm:py-28"
     >
-      <div className={`${shell} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
-        <figure className="flex flex-col gap-3 lg:col-span-5 lg:row-span-2">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111315]">
-            <Image
-              src="/images/home/frank-founder-studio.webp"
-              alt="Frank Riemer wearing a dark blazer in warm evening light"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-          <figcaption className={`text-base ${soft}`}>
-            Frank Riemer, AI Architect, musician and founder in Amsterdam.
-          </figcaption>
-        </figure>
+      <div className={`${shell} grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12`}>
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:row-span-2">
+          <figure className="flex flex-col gap-3">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#111315]">
+              <Image
+                src="/images/home/frank-founder-studio.webp"
+                alt="Frank Riemer wearing a dark blazer in warm evening light"
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <figcaption className={`text-base ${soft}`}>
+              Frank Riemer, AI Architect, musician and founder in Amsterdam.
+            </figcaption>
+          </figure>
+          <dl className="divide-y divide-white/10 border-y border-white/10">
+            {studioProfile.map((row) => (
+              <div key={row.label} className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4">
+                <dt className={`text-base ${soft}`}>{row.label}</dt>
+                <dd className={`text-base font-medium ${ink}`}>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div className="flex flex-col justify-end gap-6 lg:col-span-6 lg:col-start-7">
           <h2 id="studio-cast" className={heading}>
             Frank, Mini Frank and FRANK-Ω
@@ -190,8 +218,8 @@ export function CharacterRoom() {
   )
 }
 
-// Prioritized shelf order. golden-age-of-intelligence moves into slot 1 automatically once published.
-const SHELF = ['golden-age-of-intelligence', 'the-wordless-laws-book-two', 'fable', 'love-and-poetry']
+// Three distinct visual treatments: obsidian-teal cloth, illustrated lamp art, and oxblood cloth.
+const SHELF = ['golden-age-of-intelligence', 'the-wordless-laws-book-two', 'love-and-poetry', 'fable']
 
 export function BookShelf({ books }: { books: StudioBook[] }) {
   const chosen = SHELF.flatMap((slug) => books.filter((book) => book.slug === slug))
@@ -222,7 +250,7 @@ export function BookShelf({ books }: { books: StudioBook[] }) {
           {shelf.map((book) => (
             <li key={book.slug}>
               <Link href={`/books/${book.slug}`} className={`group flex flex-col gap-5 ${focusRing}`}>
-                <div className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
+                <div className="pb-2 pr-2 transition-transform duration-300 motion-safe:group-hover:-translate-y-1.5">
                   <BookJacket book={book} />
                 </div>
                 <span className="flex flex-col gap-1">
