@@ -50,7 +50,7 @@ export function DropCard({
   compact?: boolean;
 }) {
   return (
-    <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-all hover:border-emerald-400/25 hover:bg-white/[0.055]">
+    <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-emerald-400/25 hover:bg-white/[0.055]">
       <div className="flex flex-wrap items-center gap-2.5 text-xs uppercase tracking-[0.2em]">
         <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-semibold text-emerald-200">
           {X_DROP_TYPE_LABELS[drop.type]}

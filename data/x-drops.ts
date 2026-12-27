@@ -234,7 +234,7 @@ export const X_DROPS: XDrop[] = [
     guideSteps: [
       "Clone and install in a virtual environment using the command above (Python 3.11 or newer).",
       "Verify both CLIs respond with sbo-ingest --help and sbo-distill --help.",
-      'Try the setup script in a temporary directory first: bash scripts/setup.sh "$TRIAL/second-brain"',
+      'Try the setup script in a temporary directory first: TRIAL="$(mktemp -d)" && bash scripts/setup.sh "$TRIAL/second-brain"',
       "Run sbo-ingest against your exported Claude.ai conversations.json or ChatGPT export ZIP.",
       "Review private/chat-history/ and brain/_inbox/, then run /distill-inbox inside your coding agent to summarize small batches safely.",
     ],
