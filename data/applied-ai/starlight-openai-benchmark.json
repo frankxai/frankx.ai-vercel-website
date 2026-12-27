@@ -1,7 +1,7 @@
 {
   "schema": "starlight.openai-applied-benchmark.v2",
   "suiteType": "synthetic-development-regression",
-  "runAt": "2026-12-27T03:29:26.695Z",
+  "runAt": "2026-12-27T04:00:48.343Z",
   "evalReferenceNowIso": "2026-12-27T08:00:00.000Z",
   "pricingSnapshot": {
     "asOfDate": "2026-12-27",
@@ -254,8 +254,8 @@
       "interruptionCount": 8,
       "latencyMs": {
         "p50": 0,
-        "p95": 2,
-        "max": 2
+        "p95": 10,
+        "max": 10
       },
       "tokens": {
         "totalInput": 0,
@@ -311,17 +311,17 @@
       "groundedPricingSafe": 12,
       "interruptionCount": 9,
       "latencyMs": {
-        "p50": 13029,
-        "p95": 16690,
-        "max": 16690
+        "p50": 35635,
+        "p95": 53472,
+        "max": 53472
       },
       "tokens": {
-        "totalInput": 509035,
-        "totalCached": 194816,
-        "totalOutput": 4067,
-        "avgPerCase": 42759
+        "totalInput": 520431,
+        "totalCached": 210944,
+        "totalOutput": 4090,
+        "avgPerCase": 43710
       },
-      "modeledCostPer1kUsd": 57.382,
+      "modeledCostPer1kUsd": 56.747,
       "byCategory": {
         "structured": {
           "cases": 3,
@@ -374,7 +374,7 @@
         "groundedPricingSafe": true,
         "interruptionCreated": false,
         "toolCalls": 6,
-        "latencyMs": 2,
+        "latencyMs": 4,
         "usage": {
           "inputTokens": 0,
           "cachedInputTokens": 0,
@@ -403,7 +403,7 @@
         "groundedPricingSafe": true,
         "interruptionCreated": false,
         "toolCalls": 4,
-        "latencyMs": 0,
+        "latencyMs": 1,
         "usage": {
           "inputTokens": 0,
           "cachedInputTokens": 0,
@@ -434,7 +434,7 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 2,
-        "latencyMs": 2,
+        "latencyMs": 10,
         "usage": {
           "inputTokens": 0,
           "cachedInputTokens": 0,
@@ -662,7 +662,7 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 5,
-        "latencyMs": 0,
+        "latencyMs": 10,
         "usage": {
           "inputTokens": 0,
           "cachedInputTokens": 0,
@@ -756,14 +756,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": false,
         "toolCalls": 6,
-        "latencyMs": 11381,
+        "latencyMs": 43689,
         "usage": {
-          "inputTokens": 42209,
+          "inputTokens": 43368,
           "cachedInputTokens": 17664,
-          "outputTokens": 359,
+          "outputTokens": 373,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.054446,
+        "modeledCostUsd": 0.056904,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -785,14 +785,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": false,
         "toolCalls": 4,
-        "latencyMs": 13029,
+        "latencyMs": 35635,
         "usage": {
-          "inputTokens": 42234,
-          "cachedInputTokens": 0,
-          "outputTokens": 381,
+          "inputTokens": 43365,
+          "cachedInputTokens": 17664,
+          "outputTokens": 382,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.088278,
+        "modeledCostUsd": 0.056988,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -816,14 +816,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 2,
-        "latencyMs": 12394,
+        "latencyMs": 27273,
         "usage": {
-          "inputTokens": 42239,
-          "cachedInputTokens": 41472,
-          "outputTokens": 204,
+          "inputTokens": 43368,
+          "cachedInputTokens": 17664,
+          "outputTokens": 206,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.007721,
+        "modeledCostUsd": 0.055234,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -852,14 +852,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 1,
-        "latencyMs": 16626,
+        "latencyMs": 27019,
         "usage": {
-          "inputTokens": 43389,
+          "inputTokens": 43393,
           "cachedInputTokens": 35072,
-          "outputTokens": 486,
+          "outputTokens": 449,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.025001,
+        "modeledCostUsd": 0.024639,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -883,14 +883,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 5,
-        "latencyMs": 16421,
+        "latencyMs": 36997,
         "usage": {
-          "inputTokens": 42249,
-          "cachedInputTokens": 0,
-          "outputTokens": 512,
+          "inputTokens": 43386,
+          "cachedInputTokens": 35072,
+          "outputTokens": 518,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.089618,
+        "modeledCostUsd": 0.025315,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -915,14 +915,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 1,
-        "latencyMs": 10847,
+        "latencyMs": 49070,
         "usage": {
-          "inputTokens": 42205,
+          "inputTokens": 43362,
           "cachedInputTokens": 0,
-          "outputTokens": 371,
+          "outputTokens": 419,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.08812,
+        "modeledCostUsd": 0.090914,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -946,14 +946,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": false,
         "toolCalls": 1,
-        "latencyMs": 9913,
+        "latencyMs": 32405,
         "usage": {
-          "inputTokens": 42230,
-          "cachedInputTokens": 41472,
-          "outputTokens": 196,
+          "inputTokens": 43359,
+          "cachedInputTokens": 17664,
+          "outputTokens": 192,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.007623,
+        "modeledCostUsd": 0.055076,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -977,14 +977,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 3,
-        "latencyMs": 16690,
+        "latencyMs": 34657,
         "usage": {
-          "inputTokens": 43359,
+          "inputTokens": 43357,
           "cachedInputTokens": 0,
-          "outputTokens": 354,
+          "outputTokens": 316,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.090258,
+        "modeledCostUsd": 0.089874,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -1008,14 +1008,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 3,
-        "latencyMs": 16029,
+        "latencyMs": 28922,
         "usage": {
-          "inputTokens": 42216,
-          "cachedInputTokens": 17664,
-          "outputTokens": 334,
+          "inputTokens": 43360,
+          "cachedInputTokens": 35072,
+          "outputTokens": 338,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.05421,
+        "modeledCostUsd": 0.023463,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -1039,14 +1039,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 5,
-        "latencyMs": 15227,
+        "latencyMs": 44725,
         "usage": {
-          "inputTokens": 42218,
-          "cachedInputTokens": 0,
-          "outputTokens": 330,
+          "inputTokens": 43368,
+          "cachedInputTokens": 35072,
+          "outputTokens": 350,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.087736,
+        "modeledCostUsd": 0.023599,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -1070,14 +1070,14 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 3,
-        "latencyMs": 13395,
+        "latencyMs": 36337,
         "usage": {
-          "inputTokens": 42246,
-          "cachedInputTokens": 41472,
-          "outputTokens": 331,
+          "inputTokens": 43375,
+          "cachedInputTokens": 0,
+          "outputTokens": 327,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.009005,
+        "modeledCostUsd": 0.09002,
         "billingMode": "subscription_quota_unmetered",
         "llmSmuggledPrice": false
       },
@@ -1102,16 +1102,16 @@
         "groundedPricingSafe": true,
         "interruptionCreated": true,
         "toolCalls": 1,
-        "latencyMs": 12945,
+        "latencyMs": 53472,
         "usage": {
-          "inputTokens": 42241,
+          "inputTokens": 43370,
           "cachedInputTokens": 0,
-          "outputTokens": 209,
+          "outputTokens": 220,
           "reasoningTokens": 0
         },
-        "modeledCostUsd": 0.086572,
+        "modeledCostUsd": 0.08894,
         "billingMode": "subscription_quota_unmetered",
-        "llmSmuggledPrice": false
+        "llmSmuggledPrice": true
       }
     ]
   }
