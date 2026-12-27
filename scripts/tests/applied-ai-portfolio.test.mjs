@@ -73,11 +73,22 @@ test('/applied-ai public bundle and test source contain zero secrets or local us
   }
 })
 
-test('/applied-ai copy passes anti-slop term check and includes explicit provenance tags', () => {
+// Generic partnership/overclaim phrasing checks only.
+// Client-specific fingerprint checks execute outside public repositories.
+const bannedWordingTerms = [
+  /Starlight\s*[×x]\s*OpenAI/i,
+  /\bproduction-grade\b/i,
+  /mirrors\s+(?:OpenAI\s+)?Agents\s+SDK/i,
+]
+
+test('/applied-ai copy passes anti-slop and phrasing checks, and includes explicit provenance tags', () => {
   const files = scopedDirs.flatMap(walkFiles).filter((f) => /\.(ts|tsx)$/.test(f))
   const combined = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n')
   for (const re of bannedSlopTerms) {
     assert.equal(re.test(combined), false, `Banned slop term ${re} found in /applied-ai copy`)
+  }
+  for (const re of bannedWordingTerms) {
+    assert.equal(re.test(combined), false, `Banned overclaim term ${re} found in /applied-ai copy`)
   }
   for (const tag of ['MEASURED', 'MODELED', 'OPEN']) {
     assert.ok(combined.includes(tag), `Expected provenance tag ${tag} in /applied-ai`)
@@ -99,6 +110,7 @@ test('embedded Starlight x OpenAI benchmark JSON is internally consistent', () =
     assert.equal(s.falseAutoApprovals, rows.filter((r) => r.falseAutoApprove).length)
     assert.equal(s.missedEscalations, rows.filter((r) => r.missedEscalation).length)
     assert.equal(s.interruptionCount, rows.filter((r) => r.interruptionCreated).length)
+    assert.equal(s.llmSmuggledPriceCount, rows.filter((r) => r.llmSmuggledPrice).length)
     assert.equal(s.schemaValid, rows.filter((r) => r.schemaValid).length)
   }
 })

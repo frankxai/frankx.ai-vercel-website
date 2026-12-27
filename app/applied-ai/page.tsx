@@ -43,8 +43,8 @@ export default function AppliedAIPortfolioPage() {
       <div className="mx-auto max-w-6xl px-6 pt-28 pb-24 lg:px-8 lg:pt-36">
         <header className="border-b border-[#2a2a3a] pb-12">
           <div className="flex flex-wrap items-center gap-3 text-sm text-white/70">
-            <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-              MEASURED · {PORTFOLIO_META.verifiedDate}
+            <span className="inline-flex items-center rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-200">
+              EVIDENCE-TAGGED · {PORTFOLIO_META.verifiedDate}
             </span>
             <span>Integrated inside FrankX architecture</span>
           </div>
@@ -53,11 +53,10 @@ export default function AppliedAIPortfolioPage() {
             Stop building agents over missing SKUs.
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
-            A Dec 8 staged catalog snapshot recorded 21 products with zero exposed SKU codes, a
-            Dec 27 live HTTP probe confirmed Odoo 19 SaaS with zero SKU fields on the sampled
-            product page, and the subscription API plan tier remains open. This portfolio
-            documents the architecture built around those constraints: deterministic commercial
-            engines, an OpenAI development regression workflow benchmarked against a local regex
+            Enterprise AI engagements fail when teams wrap LLMs around unkeyed ERP catalogs or
+            unverified API tiers. This portfolio documents an applied architecture method built
+            around discovery-first constraints: deterministic commercial and engineering engines,
+            an OpenAI-powered development regression workflow benchmarked against a local regex
             baseline, and a reusable Technical Account Operating System with fail-closed gates.
           </p>
 

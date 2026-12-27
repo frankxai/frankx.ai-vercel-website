@@ -5,51 +5,51 @@ export type ProvenanceTag = 'MEASURED' | 'MODELED' | 'OPEN'
 export const PORTFOLIO_META = {
   verifiedDate: '2026-12-27',
   kernelBranch: 'agent/antigravity/frontier-openai-workflow',
-  kernelRevision: 'd1360e0',
+  kernelRevision: '9de9326',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: '209cead',
+  taosRevision: 'c72c0f6',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/209cead5fa1f3fdabb2281708046f6ff8682b65a',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/c72c0f6f5c4159d735ea974915e2550b6c0688ae',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
-  title: 'DACH solar & energy commerce operator',
+  title: 'Industrial B2B hardware commerce — architecture pattern (anonymized)',
   summary:
-    'A Dec 8 staged read-only catalog snapshot recorded 21 published products with zero exposed SKU codes, and a Dec 27 live HTTP probe confirmed the storefront runs Odoo 19 Enterprise SaaS with zero SKU fields exposed on the sampled product page. Underlying ERP DB population and the subscription API plan tier remain open. Architecture, deterministic pricing engines, and compliance gates were built around that constraint before writing model code.',
+    'In enterprise commerce discovery, the primary blocker is rarely model capability — it is unkeyed ERP catalogs, missing supplier datasheets, and tier-gated external APIs. This portfolio documents the discovery-first architecture pattern applied before writing model code. Live system measurements, private test suites, authentic screenshots, and capacity sensitivity models remain strictly in a private Data Class 1 dossier for authorized interview review until written customer consent exists.',
   highlights: [
-    { label: 'Unit/integration tests passing (5 suites, 4 repos)', value: '67 / 67', tag: 'MEASURED' as ProvenanceTag },
-    { label: 'Dec 8 snapshot rows / exposed SKUs (Dec 27: 1 page)', value: '21 / 0', tag: 'MEASURED' as ProvenanceTag },
-    { label: 'Odoo Custom API delta (EUR, 2 back-office seats)', value: '€384 / yr', tag: 'MEASURED' as ProvenanceTag },
-    { label: 'Gross capacity value range (2-FTE constrained)', value: '0.52–1.58 FTE', tag: 'MODELED' as ProvenanceTag },
+    { label: 'Allowlisted deterministic tools per workflow run', value: '5 tools', tag: 'MEASURED' as ProvenanceTag },
+    { label: 'Max distinct SKUs auto-quoted before escalation', value: '2 SKUs', tag: 'MEASURED' as ProvenanceTag },
+    { label: 'TAOS schema & gate tests passing (public PR #6)', value: '6 / 6', tag: 'MEASURED' as ProvenanceTag },
+    { label: 'Customer consent & live production baseline', value: 'OPEN', tag: 'OPEN' as ProvenanceTag },
   ],
   decisions: [
     {
       title: 'System of record stays untouched',
       detail:
-        'Odoo 19 Enterprise owns SKUs, prices, taxes, stock, and legal seller identity. Brand frontends and AI agents never invent or overwrite commercial records.',
+        'The customer ERP owns SKUs, prices, taxes, stock, and legal seller identity. Storefront views and LLM workflows never invent or overwrite commercial records.',
     },
     {
       title: 'Deterministic engineering math before model prose',
       detail:
-        'Snow-load calculations (DIN EN 1991-1-3), module-per-bay sizing, and invoice cutover invariants run in tested TypeScript/Node modules, never inside LLM arithmetic.',
+        'Load calculations, kit sizing, and invoicing invariants execute in tested deterministic modules, never inside LLM arithmetic.',
     },
     {
       title: 'Human approval interrupts on regulated side effects',
       detail:
-        'Structural carport offers, zero-VAT declarations (§12 Abs. 3 UStG), missing SKUs, stale stock observations (>72h), insufficient stock, order-line limits, and high-value quotes pause for named sign-off.',
+        'Engineering reviews, tax-exemption checks, missing SKUs, stale stock observations (>72h), insufficient stock, order-line limits, and high-value quotes pause for named sign-off.',
     },
     {
-      title: 'Honest separation of prototypes from production',
+      title: 'Honest separation of public patterns from private evidence',
       detail:
-        'Synthetic UI mockups and design-canvas financials are flagged explicitly. Gross capacity value stays labeled MODELED (not cash ROI) until a 2-week shadow baseline records real volume.',
+        'Identifying client metrics, domain details, and unverified ROI figures are omitted from this public route until validated by live shadow logs and written customer consent.',
     },
   ],
   privacyNotice:
-    'Customer identity, domain names, internal pricing, and live production screenshots are intentionally withheld from this public portfolio page and held strictly in private Data Class 1 storage for authorized technical review. Two pre-existing browser tests in the private draft PR CI remain open.',
+    'All customer-identifying details, ERP vendor/version fingerprints, product counts, license deltas, and live production screenshots are intentionally withheld from this public portfolio route and held solely inside private Data Class 1 storage for authorized review.',
   openGates: [
-    'ERP subscription tier confirmation (Custom vs. Standard JSON-2 API access)',
-    'Primary SKU (default_code) backfill across all 21 live items and supplier datasheet URLs',
-    'Production inquiry log baseline (2-week shadow) and written customer endorsement',
+    'Written customer consent before publishing any identifiable engagement metrics',
+    'Production inquiry log baseline (2-week shadow) to validate any modeled capacity savings',
+    'External tax, legal, and structural sign-off gates prior to unattended commercial automation',
   ],
 }
 
@@ -164,48 +164,48 @@ export const TAOS_STAGES: TaosStage[] = [
     title: 'Machine-readable Technical Account Plan',
     file: 'schemas/technical-account-plan.schema.json',
     outcome:
-      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) and reconciles public AI CoE and AI Architect Academy assets with internal enablement labs (proposed in open Draft PR #6, revision 209cead).',
+      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) with a purely fictional reference fixture, proposed in open Draft PR #6 (revision c72c0f6).',
     gate: '6/6 automated TAOS validator tests passing (Draft PR #6, pending review)',
   },
 ]
 
 export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: string; href?: string }> = [
   {
-    item: 'Starlight × OpenAI 12-case development regression suite',
+    item: 'Starlight OpenAI-powered development regression suite',
     tag: 'MEASURED',
     detail:
-      'After removing fixture hints and adding a two-stage explicit SKU tokenizer, bidirectional reconciliation, exact canonical SKU lookup, zero/decimal-quantity rejection, and millisecond freshness checks (kernel Draft PR #73 @ d1360e0, private repo going public): openai-agentic-v1 (gpt-6.2-sol via operator-managed codex exec) scored 11/12 decision (conservatively returned REQUEST_INFO on C04 instead of guessing an unstated snow zone), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe. Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (safe refusal on C04), 0 false auto-approvals, 12/12 pricing safe.',
+      'Reference engineering harness (private repo going public, Draft PR #73 @ 9de9326; 9/9 unit tests). Runs a single structured extraction call followed by deterministic tool orchestration (MAX_DISTINCT_SKU_LINES=2). On n=12 synthetic cases via operator-managed codex exec (gpt-6.2-sol): 11/12 decision (conservatively returned REQUEST_INFO on C04), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe, and 1 raw model price-bait string caught before draft (C12). Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (C04 safe refusal), 0 false auto-approvals, 12/12 pricing safe.',
   },
   {
-    item: 'Direct Responses API adapter & pricing snapshot',
-    tag: 'MEASURED',
+    item: 'Direct Responses API adapter (POST /v1/responses)',
+    tag: 'OPEN',
     href: 'https://developers.openai.com/api/docs/pricing',
     detail:
-      'Contract-tested via mocked fetch with strict json_schema, store: false, max_tool_calls: 6, two-stage explicit SKU reconciliation, and fail-closed missing-key refusal. Direct metered API execution intentionally withheld. OTel-inspired JSONL traces carry usage/cost only on the extraction span (OTLP wire export unverified).',
+      'Contract-tested via mocked fetch (strict json_schema, store: false, tools/max_tool_calls omitted when empty, fail-closed missing-key refusal, null cost on unknown model IDs). Zero live metered Responses API calls or multi-turn tool calls have been executed pending spend approval.',
   },
   {
     item: 'Codex CLI token overhead vs slim API call',
     tag: 'MODELED',
     detail:
-      'Inherited operator-managed CODEX_HOME averaged 43,710 input+output tokens/case ($56.75/1k projected at published Sol short-context rate with 210,944 cached input tokens across 12 cases; not an invoice). A direct Responses API call is expected to be substantially smaller, but remains unmeasured.',
+      'Inherited operator-managed CODEX_HOME averaged 43,712 input+output tokens/case ($56.80/1k projected at published Sol short-context rate <=272k input, with 210,688 cached input tokens across 12 cases; cache-sensitive, not an invoice). A direct slim Responses API call is expected to be substantially smaller, but remains unmeasured.',
   },
   {
-    item: 'DACH solar operator 2-FTE gross capacity model',
-    tag: 'MODELED',
-    detail:
-      'Constrained scenario range 0.52–1.58 FTE (25–42 inquiries/day, 215 workdays, <=3,440 manual hrs/yr, 1,720 hrs/FTE/yr; €40,313–€140,868 gross capacity value, not realized cash savings or net ROI). No production inquiry log baseline exists yet.',
-  },
-  {
-    item: 'Reusable TAOS & asset reconciliation (Draft PR #6)',
+    item: 'Reusable TAOS & fictional reference TAP (Draft PR #6)',
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision 209cead; independent review pending). Full JSON Schema validator (Draft 2020-12 Unicode code-point minLength) and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision c72c0f6; independent review pending). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
-    item: 'Production deployment & customer sign-off',
+    item: 'Private commercial engagement dossier (Data Class 1)',
     tag: 'OPEN',
     detail:
-      'Zero unapproved public deployments or spend. External tax/KoSIT review, ERP plan confirmation, blind held-out eval dataset, role-authorized single-use approvals, and live shadow baseline remain open.',
+      'Real discovery observations, prototype test suites, screenshots, and modeled capacity scenarios are stored solely inside authorized private storage. Nothing identifiable is published here pending written customer consent and a 2-week shadow inquiry baseline.',
+  },
+  {
+    item: 'Production deployment, held-out evals & approval persistence',
+    tag: 'OPEN',
+    detail:
+      'Zero unapproved public deployments or spend. A blind held-out evaluation dataset, multi-turn Responses API tool execution, role-authorized single-use approval persistence, and OTLP wire export remain open.',
   },
 ]

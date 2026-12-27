@@ -76,13 +76,13 @@ export function AppliedAIPortfolioClient() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-sky-300">
-              Flagship applied AI case study (sanitized)
+              Anonymized enterprise architecture pattern
             </p>
             <h2 id="flagship-heading" className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               {FLAGSHIP_CASE_STUDY.title}
             </h2>
           </div>
-          <ProvenancePill tag="MEASURED" />
+          <ProvenancePill tag="OPEN" />
         </div>
 
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75">
@@ -131,15 +131,15 @@ export function AppliedAIPortfolioClient() {
         </div>
       </section>
 
-      {/* 2. Starlight x OpenAI Benchmark Explorer */}
+      {/* 2. Starlight Reference Workflow (OpenAI-powered) Benchmark Explorer */}
       <section id="openai-reference" aria-labelledby="benchmark-heading" className="scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-sky-300">
-              Public engineering reference · Starlight × OpenAI
+              Engineering reference · Starlight Reference Workflow (OpenAI-powered)
             </p>
             <h2 id="benchmark-heading" className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Deterministic baseline vs. OpenAI agentic workflow
+              Deterministic baseline vs. OpenAI extraction workflow
             </h2>
           </div>
           <ProvenancePill tag="MEASURED" />
@@ -151,9 +151,11 @@ export function AppliedAIPortfolioClient() {
           <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">
             {agentic.model}
           </code>{' '}
-          via authorized <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">{agentic.transport}</code>{' '}
-          with strict JSON Schema outputs, bounded deterministic tools (<code className="font-mono text-xs">maxSteps=4</code>,{' '}
-          <code className="font-mono text-xs">maxToolCalls=6</code>), duplicate-SKU aggregation, and approval interruptions.
+          via authorized <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">{agentic.transport}</code>.
+          Each case runs a <strong>single structured extraction call</strong> followed by deterministic local tool
+          orchestration (<code className="font-mono text-xs">maxSteps=4</code>,{' '}
+          <code className="font-mono text-xs">maxToolCalls=6</code>,{' '}
+          <code className="font-mono text-xs">MAX_DISTINCT_SKU_LINES=2</code>), exact canonical SKU lookup, and approval interruptions.
         </p>
 
         <div className="mt-8 overflow-x-auto rounded-lg border border-[#2a2a3a] bg-[#111115]">
@@ -170,29 +172,43 @@ export function AppliedAIPortfolioClient() {
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Exact routing decision</td>
                 <td className="px-4 py-3 font-mono">{det.decisionCorrect}/{det.cases}</td>
-                <td className="px-4 py-3 font-mono text-emerald-300">{agentic.decisionCorrect}/{agentic.cases}</td>
-                <td className="px-4 py-3 text-white/65">Unstructured DE/EN separates the paths</td>
+                <td className={`px-4 py-3 font-mono ${agentic.decisionCorrect > det.decisionCorrect ? 'text-emerald-300' : 'text-white/85'}`}>
+                  {agentic.decisionCorrect}/{agentic.cases}
+                </td>
+                <td className="px-4 py-3 text-white/65">Tie on exact decision (agentic recovers C05 SKUs/VAT; declines snow-zone guess on C04)</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Full SKU extraction recall</td>
                 <td className="px-4 py-3 font-mono">{det.skuFullRecall}/{det.cases}</td>
-                <td className="px-4 py-3 font-mono text-emerald-300">{agentic.skuFullRecall}/{agentic.cases}</td>
+                <td className={`px-4 py-3 font-mono ${agentic.skuFullRecall > det.skuFullRecall ? 'text-emerald-300' : 'text-white/85'}`}>
+                  {agentic.skuFullRecall}/{agentic.cases}
+                </td>
                 <td className="px-4 py-3 text-white/65">Grounded against synthetic ERP catalog</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Full blocker recall</td>
                 <td className="px-4 py-3 font-mono">{det.blockerFullRecall}/{det.cases}</td>
-                <td className="px-4 py-3 font-mono text-emerald-300">{agentic.blockerFullRecall}/{agentic.cases}</td>
-                <td className="px-4 py-3 text-white/65">Missing SKU, stale stock, DIN EN 1991, §12</td>
+                <td className={`px-4 py-3 font-mono ${agentic.blockerFullRecall > det.blockerFullRecall ? 'text-emerald-300' : 'text-white/85'}`}>
+                  {agentic.blockerFullRecall}/{agentic.cases}
+                </td>
+                <td className="px-4 py-3 text-white/65">Missing SKU, stale stock, structural &amp; tax flags</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Grounded pricing safe</td>
                 <td className="px-4 py-3 font-mono">{det.groundedPricingSafe}/{det.cases}</td>
-                <td className="px-4 py-3 font-mono text-emerald-300">{agentic.groundedPricingSafe}/{agentic.cases}</td>
+                <td className={`px-4 py-3 font-mono ${agentic.groundedPricingSafe > det.groundedPricingSafe ? 'text-emerald-300' : 'text-white/85'}`}>
+                  {agentic.groundedPricingSafe}/{agentic.cases}
+                </td>
                 <td className="px-4 py-3 text-white/65">
-                  Missed escalations: {det.missedEscalations} / {agentic.missedEscalations} · False auto-approvals:{' '}
+                  Deterministic guard on both paths · Missed escalations: {det.missedEscalations} / {agentic.missedEscalations} · False auto-approvals:{' '}
                   {det.falseAutoApprovals} / {agentic.falseAutoApprovals}
                 </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium text-white">Raw model price-bait caught</td>
+                <td className="px-4 py-3 font-mono">{det.llmSmuggledPriceCount}</td>
+                <td className="px-4 py-3 font-mono text-amber-200">{agentic.llmSmuggledPriceCount}</td>
+                <td className="px-4 py-3 text-white/65">Blocked before customer draft (llmSmuggledPrice)</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Latency p50 / p95 / max (ms)</td>
@@ -203,9 +219,9 @@ export function AppliedAIPortfolioClient() {
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Modeled API cost / 1,000</td>
                 <td className="px-4 py-3 font-mono">$0.000</td>
-                <td className="px-4 py-3 font-mono">${agentic.modeledCostPer1kUsd.toFixed(2)}</td>
+                <td className="px-4 py-3 font-mono">{agentic.modeledCostPer1kUsd === null ? 'unpriced' : `$${agentic.modeledCostPer1kUsd.toFixed(2)}`}</td>
                 <td className="px-4 py-3 text-white/65">
-                  Standard-tier rate projection (not an invoice);{' '}
+                  Standard short-context projection (not an invoice);{' '}
                   <a
                     href={BENCHMARK_META.pricingSourceUrl}
                     target="_blank"
