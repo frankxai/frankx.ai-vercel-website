@@ -11,12 +11,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run only (log detected releases without opening issues)'
+        description: 'Dry run only (log detected releases without filing tracking tickets)'
         required: false
         type: boolean
         default: true
       max_issues:
-        description: 'Maximum issues to open in this run (0-20)'
+        description: 'Maximum tracking tickets to open in this run (0-20)'
         required: false
         type: string
         default: '3'

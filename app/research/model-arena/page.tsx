@@ -379,19 +379,19 @@ export default function ModelArenaPage() {
           </div>
         </section>
 
-        {/* Wave 1 prompting authority — verified specs + pending benchmark receipts */}
+        {/* Wave 1 prompting authority — verified specs and pending benchmark receipts */}
         <section className="mb-14 border-t border-white/5 pt-14" aria-labelledby="wave-1-authority-heading">
           <div className="mb-6">
             <h2
               id="wave-1-authority-heading"
-              className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2"
+              className="text-sm font-semibold tracking-wide text-emerald-400 mb-2"
             >
-              Wave 1 prompting authority — verified specs and pending benchmark receipts
+              Wave 1 prompting authority — verified specs and planned receipt slots
             </h2>
             <p className="text-sm text-zinc-400 max-w-3xl">
-              Official specifications checked on 27 December 2026 alongside three reproducible
-              benchmark receipt slots per model. Every slot stays labeled pending until a real
-              harness run commits a JSON receipt under{' '}
+              Official specifications checked on 27 December 2026 alongside three planned
+              evaluation receipt slots per model. The Wave 1 harness runner has not shipped yet,
+              so every slot stays marked planned until a real run commits a JSON receipt under{' '}
               <span className="font-mono text-zinc-300">public/research/arena-receipts/</span>.
               No external vendor score is copied into first-party receipt fields.
             </p>
@@ -454,8 +454,8 @@ export default function ModelArenaPage() {
                   </dl>
 
                   <div className="mb-4">
-                    <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                      Reproducible receipt slots ({card.receiptSlots.length})
+                    <h4 className="mb-2 text-xs font-semibold text-zinc-300">
+                      Planned receipt slots ({card.receiptSlots.length})
                     </h4>
                     <ul className="space-y-2">
                       {card.receiptSlots.map((slot) => (
@@ -466,7 +466,7 @@ export default function ModelArenaPage() {
                           <div className="mb-1 flex items-start justify-between gap-2">
                             <span className="text-xs font-medium text-white">{slot.taskName}</span>
                             <span className="shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-200">
-                              Pending receipt
+                              Planned slot
                             </span>
                           </div>
                           <p className="text-[11px] leading-relaxed text-zinc-300">
@@ -482,13 +482,13 @@ export default function ModelArenaPage() {
                   <div className="flex flex-wrap gap-2 text-xs">
                     <Link
                       href={card.playbookHref}
-                      className="inline-flex min-h-9 items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-medium text-emerald-200 transition-colors hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      className="inline-flex min-h-11 items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2 font-medium text-emerald-200 transition-colors hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
                       Prompting playbook
                     </Link>
                     <Link
                       href={card.dropHref}
-                      className="inline-flex min-h-9 items-center rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
                       Prompt sheet
                     </Link>

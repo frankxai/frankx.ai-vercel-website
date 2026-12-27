@@ -13,6 +13,7 @@ import {
   hasExistingIssue,
   renderIssueTitle,
   renderIssueBody,
+  listExistingRadarIssues,
   runRadar,
 } from '../model-release-radar.ts'
 import { WAVE_1_ARENA_SCORECARDS } from '../../data/model-arena.ts'
@@ -25,6 +26,10 @@ const registry = JSON.parse(
 )
 const workflowYaml = readFileSync(
   new URL('../../.github/workflows/model-release-radar.yml', import.meta.url),
+  'utf8',
+)
+const arenaPageSource = readFileSync(
+  new URL('../../app/research/model-arena/page.tsx', import.meta.url),
   'utf8',
 )
 
@@ -108,8 +113,60 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.deepEqual(hf.map((c) => c.key).sort(), ['glm-5-4', 'glm-5-5'])
 
   assert.equal(shouldIgnoreModel('zai-org/GLM-5.4-GGUF', trackedConfig), true)
+  assert.equal(shouldIgnoreModel('deepseek-v4-flash-vision-exp', trackedConfig), true)
+  assert.equal(shouldIgnoreModel('gpt-6-preview', trackedConfig), true)
   assert.equal(isFlagshipCandidate('deepseek-v4.1-flash', trackedConfig), true)
   assert.equal(normalizeModelKey('zai-glm-5-4'), 'glm-5-4')
+})
+
+test('listExistingRadarIssues paginates past 100 items and ignores pull requests', async () => {
+  const calls = []
+  const page1 = Array.from({ length: 100 }, (_, i) => ({
+    number: i + 1,
+    title: `Tracked ${i + 1}`,
+    body: `<!-- radar-model-key: model-${i + 1} -->`,
+    state: 'closed',
+  }))
+  const page2 = [
+    { number: 101, title: 'PR item', body: '<!-- radar-model-key: ignored-pr -->', state: 'open', pull_request: {} },
+    { number: 102, title: 'Older release', body: '<!-- radar-model-key: older-model -->', state: 'closed' },
+  ]
+  const issues = await listExistingRadarIssues('frankxai/frankx.ai-vercel-website', 'tok', async (_m, path) => {
+    calls.push(path)
+    return path.endsWith('&page=1') ? page1 : page2
+  })
+  assert.equal(calls.length, 2)
+  assert.match(calls[0], /page=1/)
+  assert.match(calls[1], /page=2/)
+  assert.equal(issues.length, 101)
+  assert.equal(issues.some((i) => i.body.includes('older-model')), true)
+  assert.equal(issues.some((i) => i.body.includes('ignored-pr')), false)
+})
+
+test('issue title and body sanitize untrusted feed strings and reject non-HTTPS URLs', () => {
+  const hostile = {
+    key: 'glm-5-5',
+    canonicalId: 'glm-5-5',
+    displayName: 'GLM-5.5 | evil\n<!-- injected --> [click](https://evil.example)',
+    provider: 'zai|<script>',
+    modelIds: ['z-ai/glm-5.5|bad`id'],
+    sources: ['models.dev\nfake'],
+    sourceUrls: ['javascript:alert(1)', 'http://insecure.example/x', 'https://models.dev/api.json'],
+    releasedAt: '2026-12-26',
+    contextWindow: 1_048_576,
+    maxOutputTokens: 131_072,
+    inputPricePer1m: 1.5,
+    outputPricePer1m: 4.5,
+    cachedInputPricePer1m: 0.2,
+    modalities: ['text|bad'],
+    openWeights: true,
+  }
+  const title = renderIssueTitle(hostile)
+  assert.doesNotMatch(title, /[\r\n]|<!--|-->/)
+  const body = renderIssueBody(hostile, '2026-12-27T07:00:00Z')
+  assert.equal((body.match(/<!--/g) ?? []).length, 1, 'only the canonical dedupe marker comment may appear')
+  assert.doesNotMatch(body, /javascript:alert|http:\/\/insecure\.example|<script>/)
+  assert.match(body, /<https:\/\/models\.dev\/api\.json>/)
 })
 
 test('Wave 1 models produce zero false alerts and duplicate issue markers + max-issues cap work', async () => {
@@ -204,15 +261,24 @@ test('data/model-arena.ts stays aligned 1:1 with data/model-registry.json and co
     assert.deepEqual(entry.benchmarks ?? {}, {}, `no unverified benchmarks allowed for ${card.registryId}`)
     assert.equal(card.receiptSlots.length, 3, `${card.registryId} must define exactly 3 reproducible receipt slots`)
     for (const slot of card.receiptSlots) {
+      assert.equal(slot.runnerStatus, 'planned')
       assert.equal(slot.status, 'pending_receipt')
       assert.equal(slot.receiptPath, null)
       assert.equal(slot.measuredAt, null)
       assert.equal(slot.scoreSummary, null)
     }
     const serialized = JSON.stringify(card)
+    assert.doesNotMatch(serialized, /run-wave1-eval\.ts/)
     assert.doesNotMatch(serialized, /\/newsletter|\/work-with-me/i)
     assert.doesNotMatch(serialized, /65K\+|tens of thousands/i)
   }
+
+  const wave1Section = arenaPageSource.slice(arenaPageSource.indexOf('id="wave-1-authority-heading"'))
+  const h2Block = wave1Section.slice(0, wave1Section.indexOf('</h2>'))
+  assert.doesNotMatch(h2Block, /\buppercase\b/, 'Wave 1 heading must stay sentence case')
+  const h4Start = wave1Section.indexOf('<h4')
+  const h4Block = wave1Section.slice(h4Start, wave1Section.indexOf('</h4>', h4Start))
+  assert.doesNotMatch(h4Block, /\buppercase\b/, 'Planned receipt slots heading must stay sentence case')
 
   assert.equal(registry.models['kimi-k3-2-flash'].max_output_tokens, undefined)
   assert.equal(WAVE_1_ARENA_SCORECARDS.find((c) => c.registryId === 'kimi-k3-2-flash').maxOutputTokens, null)

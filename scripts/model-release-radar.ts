@@ -22,6 +22,16 @@ const ROOT = resolve(__dirname, '..')
 const DEFAULT_TRACKED_PATH = join(ROOT, 'data', 'tracked-models.json')
 const RADAR_LABEL = 'model-playbook-needed'
 const FETCH_TIMEOUT_MS = 15_000
+export const MAX_ISSUE_PAGES = 50
+const CANONICAL_ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/
+
+export interface ExistingIssueRef {
+  number: number
+  title: string
+  body: string
+  state: string
+  pull_request?: unknown
+}
 
 export interface TrackedModel {
   canonicalId: string
@@ -60,13 +70,6 @@ export interface RadarCandidate {
   cachedInputPricePer1m: number | null
   modalities: string[]
   openWeights: boolean | null
-}
-
-export interface ExistingIssueRef {
-  number: number
-  title: string
-  body: string
-  state: string
 }
 
 export interface RadarFixtures {
@@ -413,6 +416,39 @@ export function hasExistingIssue(candidate: RadarCandidate, issues: ExistingIssu
   })
 }
 
+export function isValidCanonicalId(id: string): boolean {
+  return CANONICAL_ID_RE.test(id)
+}
+
+export function isValidHttpsUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl)
+    return parsed.protocol === 'https:' && !/\s/.test(rawUrl)
+  } catch {
+    return false
+  }
+}
+
+export function sanitizeInlineText(value: string, maxLen = 120): string {
+  return value
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/<!--|-->/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen)
+}
+
+export function escapeMarkdownCell(value: string): string {
+  return sanitizeInlineText(value, 200)
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/`/g, '\\`')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]')
+}
+
 function formatPrice(value: number | null): string {
   return value === null ? 'Not listed' : `$${value}`
 }
@@ -422,33 +458,43 @@ function formatTokens(value: number | null): string {
 }
 
 export function renderIssueTitle(candidate: RadarCandidate): string {
-  return `[Model Radar] New flagship playbook needed: ${candidate.displayName} (${candidate.canonicalId})`
+  const safeName = sanitizeInlineText(candidate.displayName, 80)
+  const safeId = isValidCanonicalId(candidate.canonicalId) ? candidate.canonicalId : normalizeModelKey(candidate.canonicalId)
+  return `[Model Radar] New flagship playbook needed: ${safeName} (${safeId})`
 }
 
 export function renderIssueBody(candidate: RadarCandidate, checkedAt: string): string {
-  const sourceList = candidate.sourceUrls.map((url) => `- ${url}`).join('\n')
-  const modelIds = candidate.modelIds.map((id) => `\`${id}\``).join(', ')
-  const modalities = candidate.modalities.length > 0 ? candidate.modalities.join(', ') : 'Not listed'
+  const safeKey = isValidCanonicalId(candidate.key) ? candidate.key : normalizeModelKey(candidate.key)
+  const safeId = isValidCanonicalId(candidate.canonicalId) ? candidate.canonicalId : safeKey
+  const sourceUrls = candidate.sourceUrls.filter(isValidHttpsUrl)
+  const sourceList = sourceUrls.length > 0
+    ? sourceUrls.map((url) => `- <${url}>`).join('\n')
+    : '- None verified (inspect upstream feed manually)'
+  const modelIds = candidate.modelIds.map((id) => `\`${escapeMarkdownCell(id)}\``).join(', ')
+  const modalities = candidate.modalities.length > 0
+    ? candidate.modalities.map((m) => escapeMarkdownCell(m)).join(', ')
+    : 'Not listed'
   const weights = candidate.openWeights === null ? 'Not listed' : candidate.openWeights ? 'Open weights' : 'Hosted API'
+  const feeds = candidate.sources.map((s) => escapeMarkdownCell(s)).join(', ')
 
-  return `<!-- radar-model-key: ${candidate.key} -->
-Automated detection by \`scripts/model-release-radar.ts\` on ${checkedAt.slice(0, 10)}. No PR was merged, no paid API was called, and nothing was posted publicly.
+  return `<!-- radar-model-key: ${safeKey} -->
+Automated detection by \`scripts/model-release-radar.ts\` on ${sanitizeInlineText(checkedAt.slice(0, 10), 10)}. No PR was merged, no paid API was called, and nothing was posted publicly.
 
 ## Detected model specs
 
 | Field | Value |
 | --- | --- |
-| Canonical key | \`${candidate.canonicalId}\` |
-| Display name | ${candidate.displayName} |
-| Provider | \`${candidate.provider}\` |
+| Canonical key | \`${safeId}\` |
+| Display name | ${escapeMarkdownCell(candidate.displayName)} |
+| Provider | \`${escapeMarkdownCell(candidate.provider)}\` |
 | Model IDs seen | ${modelIds} |
-| Release / feed date | ${candidate.releasedAt ?? 'Not specified'} |
+| Release / feed date | ${escapeMarkdownCell(candidate.releasedAt ?? 'Not specified')} |
 | Context window | ${formatTokens(candidate.contextWindow)} |
 | Max output tokens | ${formatTokens(candidate.maxOutputTokens)} |
 | Input / output / cached (per MTok) | ${formatPrice(candidate.inputPricePer1m)} / ${formatPrice(candidate.outputPricePer1m)} / ${formatPrice(candidate.cachedInputPricePer1m)} |
 | Modalities | ${modalities} |
 | Weights | ${weights} |
-| Feeds | ${candidate.sources.join(', ')} |
+| Feeds | ${feeds} |
 
 ## Sources to verify before authoring
 
@@ -457,10 +503,10 @@ ${sourceList}
 ## 4-pack playbook checklist
 
 - [ ] Verify every spec, parameter, rate limit, and failure mode against official primary vendor docs (zero invented benchmarks or unverified token figures).
-- [ ] Add canonical MDX guide under \`content/guides/${candidate.canonicalId}-prompting-guide.mdx\` with Article + FAQPage + GuideDecision JSON-LD, TL;DR Config & Traps Table, Harness Matrix (Direct API, Claude Code, OpenCode/OmO/Ruflo, Antigravity, Codex), copyable Starlight Kernel overlay, Founder/AI Architect workflow + GenCreator note, and Circle (\`/inner-circle\`) CTA.
+- [ ] Add canonical MDX guide under \`content/guides/${safeId}-prompting-guide.mdx\` with Article + FAQPage + GuideDecision JSON-LD, TL;DR Config & Traps Table, Harness Matrix (Direct API, Claude Code, OpenCode/OmO/Ruflo, Antigravity, Codex), copyable Starlight Kernel overlay, Founder/AI Architect workflow + GenCreator note, and Circle (\`/inner-circle\`) CTA.
 - [ ] Add matching free prompt-sheet drop in \`data/x-drops.ts\` with \`guideUrl\` and \`cheatCardImage\`.
-- [ ] Render 1-page dark editorial Cheat Card PNG under \`public/images/guides/model-playbooks/${candidate.canonicalId}-cheat-card.png\` (< 1 MiB, visually inspected).
-- [ ] Update \`data/model-registry.json\`, \`data/model-arena.ts\` (3 pending reproducible benchmark receipt slots), and \`data/tracked-models.json\` (\`status: "published"\`).
+- [ ] Render 1-page dark editorial Cheat Card PNG under \`public/images/guides/model-playbooks/${safeId}-cheat-card.png\` (< 1 MiB, visually inspected).
+- [ ] Update \`data/model-registry.json\`, \`data/model-arena.ts\` (3 planned receipt slots), and \`data/tracked-models.json\` (\`status: "published"\`).
 - [ ] Draft 3 X posts locally (never auto-post).
 - [ ] Run local gates (\`type-check\`, \`lint\`, \`ai-slop:audit:strict\`, \`claims:audit:strict\`, \`intelligence:check\`, \`build\`), obtain cross-harness review via \`pr-gate.mjs\`, and verify live production URLs after merge.
 `
@@ -530,6 +576,26 @@ async function ensureLabel(repo: string, token: string): Promise<void> {
     const errText = (await res.text()).slice(0, 200)
     throw new Error(`Failed ensuring label ${RADAR_LABEL} (${res.status}): ${errText}`)
   }
+}
+
+export async function listExistingRadarIssues(
+  repo: string,
+  token: string,
+  request: typeof githubRequest = githubRequest,
+): Promise<ExistingIssueRef[]> {
+  const all: ExistingIssueRef[] = []
+  for (let page = 1; page <= MAX_ISSUE_PAGES; page++) {
+    const items = await request<ExistingIssueRef[]>(
+      'GET',
+      `/repos/${repo}/issues?state=all&labels=${encodeURIComponent(RADAR_LABEL)}&per_page=100&page=${page}`,
+      token,
+    )
+    for (const item of items) {
+      if (!item.pull_request) all.push(item)
+    }
+    if (items.length < 100) break
+  }
+  return all
 }
 
 export async function runRadar(opts: {
@@ -638,11 +704,7 @@ export async function runRadar(opts: {
     let existingIssues: ExistingIssueRef[] = opts.fixtures?.existingIssues ?? []
     if (!opts.offline) {
       await ensureLabel(repo, token)
-      existingIssues = await githubRequest<ExistingIssueRef[]>(
-        'GET',
-        `/repos/${repo}/issues?state=all&labels=${encodeURIComponent(RADAR_LABEL)}&per_page=100`,
-        token,
-      )
+      existingIssues = await listExistingRadarIssues(repo, token)
     }
 
     for (const candidate of newReleases) {

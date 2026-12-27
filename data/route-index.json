@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1155,
+    "total": 1156,
     "aliases": 61,
     "byType": {
       "core": 24,
@@ -9,7 +9,7 @@
       "community": 17,
       "tool": 91,
       "static": 15,
-      "blog": 308,
+      "blog": 309,
       "research": 23,
       "guide": 57,
       "library": 89,
@@ -2380,6 +2380,19 @@
         "rtx-5090",
         "creator-systems",
         "ai-hardware"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/early-is-a-head-start-what-i-see-for-2027",
+      "title": "Early is a head start: what I see for 2027",
+      "description": "Why family doubt is normal when you build with AI, why enterprise adoption lags the feed, five paid AI jobs for 2027, and a five-step Monday plan.",
+      "tags": [
+        "founder-journey",
+        "ai-agents",
+        "2027",
+        "building-in-public",
+        "ai-architecture"
       ],
       "type": "blog"
     },
