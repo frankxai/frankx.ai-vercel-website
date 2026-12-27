@@ -180,6 +180,15 @@ const productivityTools: Affiliate[] = [
 
 const creativeTools: Affiliate[] = [
   {
+    id: 'openart',
+    name: 'OpenArt',
+    url: 'https://openart.ai',
+    category: 'creative-tool',
+    commission: 'See Tolt partner dashboard',
+    cookieDuration: 'See Tolt partner dashboard',
+    oracleCompatible: true,
+  },
+  {
     id: 'higgsfield',
     name: 'Higgsfield',
     url: 'https://higgsfield.ai',

@@ -37,6 +37,12 @@ The hub uses these unmodified official wordmarks to identify the disclosed affil
 | `elevenlabs-official.svg` | https://elevenlabs.io/brand (asset: https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/0b9cd3e1-9fad-4a5b-b3a0-c96b0a1f1d2b/elevenlabs-logo-white.svg) | White wordmark on dark surface, clear space surrounding mark. |
 | `apify-wordmark.svg` | https://apify.com/img/apify-logo/wordmark-white.svg | Official white wordmark; linked from Apify brand assets. |
 | `riverside.svg` | https://cdn.prod.website-files.com/685be7dcd32275d3830651d3/685be7dcd32275d3830660f6_navbar-logo-updated-white.svg | Official white wordmark served on Riverside's website. |
+| `circle-wordmark.svg` | https://circle.so/images/circle-logo.svg | Retrieved 2026-12-27. Official Circle wordmark (`#191B1F` dark fill); use light inversion or light container on dark surfaces with clear space. |
+| `wispr-flow-wordmark.svg` | https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a96f4af2ce74d2fb02175cf_flow-wordmark.svg | Retrieved 2026-12-27. Official Wispr Flow wordmark served on wisprflow.ai. |
+| `wispr-navbar-logo.svg` | https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/683215c6f233131a07d8bafc_navbar_logo.svg | Retrieved 2026-12-27. Official Wispr Flow navbar lockup served on wisprflow.ai. |
+| `openart-logo.webp` | https://openart.ai/pageforge-assets/shared/images/logo_2x.webp | Retrieved 2026-12-27. Official OpenArt 2x logo served on openart.ai. |
+
+Higgsfield currently has no standalone wordmark SVG exposed on its homepage; it is identified in text until an official press-kit wordmark is added.
 
 Cloudflare is identified in text. No new Cloudflare logo is used; its trademark guidance requires written logo permission. The programme member is Starlight Intelligence.
 
