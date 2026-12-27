@@ -79,13 +79,19 @@ test('findXDropByTweetId returns undefined until a post ID is attached', () => {
 })
 
 test('catalog integrity: unique slugs, valid GitHub source URLs, no duplicate tweet IDs', () => {
-  assert.ok(X_DROPS.length >= 9)
+  assert.ok(X_DROPS.length >= 12)
+  const REPO_URL = /^https:\/\/github\.com\/frankxai\/[a-z0-9-]+$/
+  const GUIDE_FILE_URL =
+    /^https:\/\/github\.com\/frankxai\/frankx\.ai-vercel-website\/blob\/main\/content\/guides\/[a-z0-9-]+\.mdx$/
   const slugs = new Set()
   const tweetIds = new Set()
   for (const drop of X_DROPS) {
     assert.ok(drop.slug && !slugs.has(drop.slug), `duplicate slug ${drop.slug}`)
     slugs.add(drop.slug)
-    assert.match(drop.githubUrl, /^https:\/\/github\.com\/frankxai\/[a-z0-9-]+$/)
+    assert.ok(
+      REPO_URL.test(drop.githubUrl) || GUIDE_FILE_URL.test(drop.githubUrl),
+      `${drop.slug}: invalid GitHub source URL ${drop.githubUrl}`,
+    )
     assert.ok(drop.copyablePrompt.trim().length > 20, `${drop.slug}: prompt missing`)
     assert.ok(drop.guideSteps.length >= 2, `${drop.slug}: guide steps missing`)
     assert.ok(drop.tags.length >= 1, `${drop.slug}: tags missing`)
