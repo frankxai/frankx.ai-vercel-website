@@ -1,6 +1,7 @@
 name: Model Release Radar
 
 # Daily zero-cost scan of public model catalogs against data/tracked-models.json.
+# Public repo: standard ubuntu-latest runner minutes are $0.00/mo (unlimited, ~15s/day, zero paid APIs).
 # Opens deduplicated GitHub issues in this repository labeled `model-playbook-needed`
 # when a new flagship model appears. Never calls paid APIs, never commits, never merges,
 # and never posts to external social channels (X, LinkedIn, or email).

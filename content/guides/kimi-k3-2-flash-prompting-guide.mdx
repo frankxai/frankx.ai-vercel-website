@@ -44,7 +44,7 @@ Grab the copyable prompt sheet, `AGENTS.md` lock template, and API config at [fr
 
 | Spec or parameter | Verified value (Dec 2026) | Production trap | Exact fix | Official source |
 | --- | --- | --- | --- | --- |
-| Model ID | `moonshotai/kimi-k3.2-flash` (OpenRouter live; direct Kimi API rolling out) | Pairing OpenRouter's slug with Moonshot's direct endpoint, or omitting `base_url` on OpenAI SDK calls | Use `base_url="https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash`; wait for Moonshot's published direct API ID on `platform.kimi.com` | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Model ID | `moonshotai/kimi-k3.2-flash` (OpenRouter live); `kimi-k3.2-flash` (documented for pending direct Kimi API) | Pairing OpenRouter's slug with Moonshot's direct endpoint, or omitting `base_url` on OpenAI SDK calls | Use `base_url="https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash` today; use `kimi-k3.2-flash` on `platform.kimi.com` once direct API access opens | [Kimi quickstart](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart) |
 | Context / modalities | `1,048,576` tokens · text, image, video | Stuffing unstructured noise across 1M tokens causes attention drift | Keep frozen specs at the head, active diff at the tail | [OpenRouter catalog](https://openrouter.ai/api/v1/models) |
 | Pricing / cache | `$0.30` in · `$1.20` out · `$0.006` cache read (OpenRouter live; no 1h write tier). Upcoming Kimi API blog lists `$0.30` 5m / `$0.60` 1h writes | Dynamic timestamps or tool reordering in system prompt wipe out the 98% cache discount | Freeze static prefixes strictly; never mutate turn zero | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
 | Reasoning effort | `low` / `medium` / `high` / `xhigh` / `max` (defaults to `max`) | Leaving default `max` burns billed reasoning tokens (`$1.20/MTok`) and slows routine jobs; toggling mid-session busts cache | Pin `low` or `high` before turn one and keep it constant | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
@@ -80,7 +80,7 @@ Pin `reasoning_effort: "low"` for classification, extraction, summarization, and
 }
 ```
 
-Use `base_url: "https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash`. Direct Kimi API access is still rolling out on [platform.kimi.com](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart), so do not assume the OpenRouter slug matches Moonshot's future direct ID.
+Use `base_url: "https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash` for live requests. Moonshot's quickstart at [platform.kimi.com](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart) documents `kimi-k3.2-flash` for direct Kimi API access, which is still pending rollout.
 
 ### 2. Curb verbosity with strict caps and schemas
 

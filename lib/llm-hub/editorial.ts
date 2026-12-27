@@ -24,6 +24,39 @@ export interface ModelEditorial {
 }
 
 export const MODEL_EDITORIAL: Record<string, ModelEditorial> = {
+  'claude-opus-5-6': {
+    tagline: 'Anthropic’s December 2026 Opus update — 1M context, 128K output, and effort calibration at $4/$20 per million tokens.',
+    bestFor: [
+      'Multi-file engineering and repository refactors via Claude Code (CLAUDE.md and skills)',
+      'Long-output structured generation with max_tokens: 128000 and streaming enabled',
+      'Long-horizon tool loops using 1-hour prompt caching ($8/MTok write, $0.20/MTok read)',
+    ],
+    watchOut: 'No first-party Starlight Arena receipt exists yet. Default output_config.effort is medium on the Claude API; test low, medium, high, xhigh, and max on your own tasks rather than reusing Opus 5.5 labels. Adaptive thinking uses type: "adaptive"; standard JSON Schema nullability uses type unions rather than nullable: true.',
+    creatorUse: 'Pair with Claude Code for architecture, code review, and visual front-end polish; keep a frozen static prefix to protect cache reads.',
+    openrouterId: 'anthropic/claude-opus-5.6',
+  },
+  'kimi-k3-2-flash': {
+    tagline: 'Moonshot AI’s fast 1M-context multimodal reasoner — $0.30/$1.20 per million tokens and $0.006 cached input read on OpenRouter.',
+    bestFor: [
+      'High-volume extraction, summarization, and parallel subagent execution under a frontier orchestrator',
+      'Repeated-prefix workflows over long repositories or transcripts (98% cached input read discount)',
+      'Native text, image, and video ingestion inside a 1,048,576-token window',
+    ],
+    watchOut: 'No first-party Starlight Arena receipt exists yet. Moonshot documents three failure modes: default max reasoning effort overthinking, verbose output, and filesystem scope overreach. Pin reasoning_effort before turn one, enforce schemas or length caps, and bound directories in AGENTS.md plus OS sandboxing. Direct Kimi API access (model ID kimi-k3.2-flash) is rolling out; route live API traffic via OpenRouter.',
+    creatorUse: 'Parallel executor for asset audits, transcript extraction, and batch drafting while keeping judgment and final review on a stronger frontier model.',
+    openrouterId: 'moonshotai/kimi-k3.2-flash',
+  },
+  'glm-5-4': {
+    tagline: 'Z.ai’s 754B Loop Transformer with 1M context, 128K output, native vision/video, and Generalized Coding workflows.',
+    bestFor: [
+      'Interactive HTML, SVG, canvas, and visual artifact synthesis via Generalized Coding',
+      'Multi-turn tool loops with thinking.type: "enabled", clear_thinking: false, and stream + tool_stream',
+      'Long-context multimodal coding and review across a 1,048,576-token window',
+    ],
+    watchOut: 'No first-party Starlight Arena receipt exists yet. Z.ai documents prolonged thinking on open-ended prompts when effort is left uncapped; pin reasoning effort explicitly and scope deliverables. Standard sampling uses temperature: 1 and top_p: 0.95.',
+    creatorUse: 'Candidate for interactive prototypes, motion or visual HTML scaffolds, and multimodal UI review inside agent workflows.',
+    openrouterId: 'z-ai/glm-5.4',
+  },
   'gpt-image-2-5-flare': {
     tagline: 'Evaluate reference-based image generation and focused edits for everyday creative production.',
     bestFor: ['Campaign concept exploration', 'Reference-based product scenes', 'Social asset variations'],
