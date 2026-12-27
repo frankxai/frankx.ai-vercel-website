@@ -294,9 +294,26 @@ function parseHeadingDate(heading: string): string | null {
   return mm ? `${named[3]}-${mm}-${dd}` : null
 }
 
-const LAUNCH_LINE_RE =
-  /(?:\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*[*_`[\s]*claude[\s-]+(?:opus|sonnet|fable|haiku)[\s-]+\d|\bclaude[\s-]+(?:opus|sonnet|fable|haiku)[\s-]+\d[^\r\n]{0,40}\bis now (?:generally )?available)/i
-const PRIOR_MODEL_CLAUSE_RE = /\b(?:replacing|replaces|migrating from|migrate from|upgrade from|superseding|supersedes|instead of|compared (?:to|with))\b/i
+const ANTHROPIC_LAUNCH_PATTERNS: RegExp[] = [
+  /\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?/gi,
+  /^\s*(?:[-*]\s+)?(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?\s*\)?\s+is\s+now\s+(?:generally\s+)?available\b/i,
+]
+
+function extractAnthropicLaunchedModelIds(line: string): string[] {
+  const ids: string[] = []
+  for (const pattern of ANTHROPIC_LAUNCH_PATTERNS) {
+    if (pattern.global) {
+      pattern.lastIndex = 0
+      for (const match of line.matchAll(pattern)) {
+        if (match[1]) ids.push(match[1])
+      }
+    } else {
+      const match = line.match(pattern)
+      if (match?.[1]) ids.push(match[1])
+    }
+  }
+  return ids
+}
 
 export function parseAnthropicReleaseNotes(
   markdown: string,
@@ -324,10 +341,8 @@ export function parseAnthropicReleaseNotes(
       continue
     }
     if (!currentDate || !isWithinSinceDays(currentDate, nowMs, sinceDays)) continue
-    if (!LAUNCH_LINE_RE.test(line)) continue
 
-    const launchClause = line.split(PRIOR_MODEL_CLAUSE_RE)[0] ?? line
-    const matches = launchClause.match(/\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b/gi) ?? []
+    const matches = extractAnthropicLaunchedModelIds(line)
     for (const modelId of matches) {
       if (shouldIgnoreModel(modelId, config)) continue
       if (!isFlagshipCandidate(modelId, config)) continue
