@@ -50,7 +50,7 @@ Grab the copyable prompt sheet, Z.ai API payload, and Generalized Coding brief t
 | Sampling | `temperature: 1`, `top_p: 0.95` | Over-clamping temperature to `0.0` fighting recommended Loop sampling | Keep Z.ai defaults (`1` / `0.95`) unless an eval proves otherwise | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
 | Thinking mode | `thinking: { type: "enabled", clear_thinking: false }` | Sending `thinking.type: "disabled"` errors; stripping `reasoning_content` breaks cache | Always keep `enabled` and return unmodified `reasoning_content` verbatim | [Thinking Mode docs](https://docs.z.ai/guides/capabilities/thinking-mode) |
 | Streaming | `stream: true` and `tool_stream: true` | Enabling only `stream: true` stalls real-time tool argument accumulation | Enable both flags on every agentic streaming request | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
-| Reasoning effort | `low` / `high` / `max` (unpinned defaults to `max`) | Open-ended prompts enter marathon thinking loops (65K+ tokens before emitting code) | Pin `reasoning_effort`, bound `max_tokens`, and define a concrete finish artifact | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
+| Reasoning effort | `low` / `high` / `max` (unpinned defaults to `max`) | Open-ended prompts enter overly long "marathon thinking" loops that consume a large share of the `128K` output budget before emitting code | Pin `reasoning_effort`, bound `max_tokens`, and define a concrete finish artifact | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
 | Pricing / speed | `$1.40` in · `$4.40` out · `$0.26` cached · 200 tok/s off-peak (70–80 peak) | Leaving long-chain loops unbounded on peak queues | Split large builds into artifact-per-turn checkpoints | [models.dev catalog](https://models.dev/api.json) |
 
 ## How the Loop Transformer changes prompting
@@ -77,7 +77,13 @@ In Z.ai's controlled 30B iso-parameter ablation, looping shifted reasoning inwar
   "thinking": {
     "type": "enabled",
     "clear_thinking": false
-  }
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "<artifact spec + stop check>"
+    }
+  ]
 }
 ```
 
@@ -89,9 +95,9 @@ GLM-5.4 turns on **Preserved Thinking** by default across all endpoints (`clear_
 2. Never trim, summarize, reorder, or rewrite prior `reasoning_content` blocks—doing so degrades both reasoning continuity and KV cache hit rates.
 3. For OpenAI-compatible streaming parsers, accumulate `tool_call` argument fragments by tool-call index while `tool_stream: true` is active.
 
-### Stop marathon thinking before it burns 65K tokens
+### Stop marathon thinking before it burns your output budget
 
-Open-ended requests ("design an awesome 3D experience and make it better") invite GLM-5.4's loop to self-critique for tens of thousands of tokens—easily burning 65K+ reasoning tokens before shipping a single line of runnable code. Constrain every turn with three anchors:
+Open-ended requests ("design an awesome 3D experience and make it better") invite GLM-5.4's loop into what Z.ai describes as overly long "marathon thinking" loops—spending a large share of the `128K` output budget on reflection before shipping runnable code. Constrain every turn with three anchors:
 
 - **Explicit effort + cap:** set `reasoning_effort: "high"` (or `"low"` for routine edits) and cap `max_tokens` (for example `16384` or `32768` per milestone; reserve `131072` only for monolithic final builds).
 - **Single runnable artifact:** name the exact output file, library, and runtime (`"One self-contained HTML file using Three.js WebGL2 with orbit controls and FPS overlay"`).

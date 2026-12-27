@@ -124,30 +124,24 @@ export default async function XDropPage({
 
           {drop.cheatCardImage ? (
             <figure className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0f13]">
-              <a
-                href={drop.cheatCardImage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-              >
-                <Image
-                  src={drop.cheatCardImage}
-                  alt={`${drop.title} one-page dark editorial cheat card`}
-                  width={1200}
-                  height={1500}
-                  className="h-auto w-full"
-                  priority
-                />
-              </a>
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-xs text-white/55">
-                <span>One-page cheat card (1200×1500 PNG). Click to open full size.</span>
+              <Image
+                src={drop.cheatCardImage}
+                alt={`${drop.title} one-page dark editorial cheat card`}
+                width={1200}
+                height={1500}
+                className="h-auto w-full"
+                priority
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-2 text-xs text-white/55">
+                <span>One-page cheat card (1200×1500 PNG).</span>
                 <a
                   href={drop.cheatCardImage}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-emerald-200 hover:text-emerald-100"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:bg-white/5 hover:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300"
                 >
-                  Open PNG
+                  Open full-size PNG
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>
               </figcaption>
             </figure>

@@ -96,7 +96,7 @@ Free prompt sheet: https://www.frankx.ai/x/glm-5-4-prompt-sheet
 
 ### Draft 8 — Failure-mode / marathon thinking post
 
-Open-ended prompts on GLM-5.4 burn tens of thousands of tokens before emitting a single line of code.
+Open-ended prompts on GLM-5.4 can enter overly long "marathon thinking" loops before emitting runnable code.
 
 Three fixes from Z.ai's docs:
 1. Never send `thinking.type: "disabled"` (it errors; thinking is forced on).

@@ -375,7 +375,7 @@ export const X_DROPS: XDrop[] = [
       "Strict output-cap and JSON schema discipline to eliminate essay-length replies",
     ],
     copyablePrompt: [
-      "MODEL: moonshotai/kimi-k3.2-flash (direct base_url: https://api.moonshot.ai/v1 when rolling out)",
+      "MODEL: moonshotai/kimi-k3.2-flash via OpenRouter (base_url: https://openrouter.ai/api/v1; direct Moonshot API rollout pending per platform.kimi.com)",
       "PARAMS: reasoning_effort=\"low\" (or \"high\" for multi-file debugging; lock before turn 1), max_tokens=4096, response_format={\"type\":\"json_object\"}",
       "",
       "EXECUTION CONTRACT — KIMI K3.2 FLASH",
@@ -414,7 +414,7 @@ export const X_DROPS: XDrop[] = [
     highlights: [
       "Verified specs: 754B Loop Transformer (28 shared layers x 2), 1M context, 128K output, $1.40/$4.40 MTok ($0.26 cached)",
       "Exact Z.ai flags: temperature 1, top_p 0.95, thinking.type enabled, clear_thinking false, stream + tool_stream",
-      "Prevents marathon thinking loops (65K+ tokens) with explicit effort pinning and artifact stop conditions",
+      "Prevents overly long marathon thinking loops with explicit effort pinning and artifact stop conditions",
       "Built for Generalized Coding: interactive HTML/WebGL/GLSL, CAD scripts, and programmatic video",
     ],
     copyablePrompt: [
@@ -437,7 +437,7 @@ export const X_DROPS: XDrop[] = [
       "Open the canonical guide for Loop Transformer internals, Preserved Thinking rules, and the harness matrix.",
       "Always set thinking.type to enabled (disabled errors on GLM-5.4) and keep clear_thinking set to false.",
       "Enable both stream: true and tool_stream: true on agentic streaming calls.",
-      "Pin reasoning_effort and max_tokens per milestone so open-ended prompts do not stall in 65K+ token reflection loops.",
+      "Pin reasoning_effort and max_tokens per milestone so open-ended prompts do not stall in overly long marathon thinking loops.",
       "Inspect rendered frames or build outputs and feed one screenshot back via image_url for bounded visual refinement.",
     ],
     tags: ["prompt", "glm-5-4", "zai", "loop-transformer", "generalized-coding"],
