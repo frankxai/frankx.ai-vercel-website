@@ -95,7 +95,7 @@ test('/applied-ai copy passes anti-slop and phrasing checks, and includes explic
   }
 })
 
-test('embedded Starlight x OpenAI benchmark JSON is internally consistent', () => {
+test('embedded Starlight OpenAI-powered benchmark JSON is internally consistent', () => {
   const benchPath = path.join(root, 'data/applied-ai/starlight-openai-benchmark.json')
   const bench = JSON.parse(fs.readFileSync(benchPath, 'utf8'))
   assert.equal(bench.schema, 'starlight.openai-applied-benchmark.v2')

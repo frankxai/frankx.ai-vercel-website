@@ -5,11 +5,12 @@ export type ProvenanceTag = 'MEASURED' | 'MODELED' | 'OPEN'
 export const PORTFOLIO_META = {
   verifiedDate: '2026-12-27',
   kernelBranch: 'agent/antigravity/frontier-openai-workflow',
-  kernelRevision: '9de9326',
+  kernelRevision: '5f3635e',
+  kernelBenchmarkRevision: '9de9326',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: 'c72c0f6',
+  taosRevision: '7d56a2c',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/c72c0f6f5c4159d735ea974915e2550b6c0688ae',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/7d56a2cf068f828469e165998ff505c6842188c5',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
@@ -164,7 +165,7 @@ export const TAOS_STAGES: TaosStage[] = [
     title: 'Machine-readable Technical Account Plan',
     file: 'schemas/technical-account-plan.schema.json',
     outcome:
-      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) with a purely fictional reference fixture, proposed in open Draft PR #6 (revision c72c0f6).',
+      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) with a purely fictional reference fixture, proposed in open Draft PR #6 (revision 7d56a2c).',
     gate: '6/6 automated TAOS validator tests passing (Draft PR #6, pending review)',
   },
 ]
@@ -174,7 +175,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     item: 'Starlight OpenAI-powered development regression suite',
     tag: 'MEASURED',
     detail:
-      'Reference engineering harness (private repo going public, Draft PR #73 @ 9de9326; 9/9 unit tests). Runs a single structured extraction call followed by deterministic tool orchestration (MAX_DISTINCT_SKU_LINES=2). On n=12 synthetic cases via operator-managed codex exec (gpt-6.2-sol): 11/12 decision (conservatively returned REQUEST_INFO on C04), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe, and 1 raw model price-bait string caught before draft (C12). Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (C04 safe refusal), 0 false auto-approvals, 12/12 pricing safe.',
+      'Reference engineering harness (private repo going public, Draft PR #73 @ 5f3635e; 10/10 unit tests; live benchmark measured at 9de9326 and preserved unchanged). Runs a single structured extraction call followed by deterministic tool orchestration (MAX_DISTINCT_SKU_LINES=2). On n=12 synthetic cases via operator-managed codex exec (gpt-6.2-sol): 11/12 decision (conservatively returned REQUEST_INFO on C04), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe, and 1 raw model price-bait string caught before draft (C12). Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (C04 safe refusal), 0 false auto-approvals, 12/12 pricing safe.',
   },
   {
     item: 'Direct Responses API adapter (POST /v1/responses)',
@@ -194,7 +195,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision c72c0f6; independent review pending). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision 7d56a2c; independent review pending). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
     item: 'Private commercial engagement dossier (Data Class 1)',
