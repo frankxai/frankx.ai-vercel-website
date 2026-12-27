@@ -5,7 +5,8 @@
  * Checks public model catalogs (models.dev, OpenRouter public models API,
  * Anthropic release notes markdown, and Hugging Face public org feeds) against
  * data/tracked-models.json. Never uses paid APIs, never auto-merges, never
- * commits code, and never posts to social channels.
+ * commits code, and never posts to external social channels (X, LinkedIn, or
+ * email); opens deduplicated GitHub issues in this repository only.
  *
  * Usage:
  *   node --experimental-strip-types scripts/model-release-radar.ts --dry-run --json
@@ -115,15 +116,18 @@ export function normalizeModelKey(rawId: string): string {
     .replace(/[^a-z0-9-]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/, '')
   return bare
 }
 
 export function shouldIgnoreModel(rawId: string, config: TrackedModelsConfig): boolean {
   const lower = rawId.trim().toLowerCase()
   const bare = stripProviderPrefix(rawId).toLowerCase()
+  const bareWithoutDate = bare.replace(/-20\d{6}$/i, '')
   return config.ignorePatterns.some((pattern) => {
     const re = new RegExp(pattern, 'i')
-    return re.test(lower) || re.test(bare)
+    return re.test(lower) || re.test(bare) || re.test(bareWithoutDate)
   })
 }
 
@@ -189,7 +193,7 @@ export function parseModelsDev(
         : []
 
       const key = normalizeModelKey(modelId)
-      if (!key) continue
+      if (!key || !isValidCanonicalId(key)) continue
       results.push({
         key,
         canonicalId: key,
@@ -265,42 +269,80 @@ export function parseOpenRouter(
   return results
 }
 
+const MONTHS: Record<string, string> = {
+  january: '01',
+  february: '02',
+  march: '03',
+  april: '04',
+  may: '05',
+  june: '06',
+  july: '07',
+  august: '08',
+  september: '09',
+  october: '10',
+  november: '11',
+  december: '12',
+}
+
+function parseHeadingDate(heading: string): string | null {
+  const iso = heading.match(/\b(20\d{2}-\d{2}-\d{2})\b/)
+  if (iso) return iso[1]
+  const named = heading.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d{2})\b/i)
+  if (!named) return null
+  const mm = MONTHS[named[1].toLowerCase()]
+  const dd = named[2].padStart(2, '0')
+  return mm ? `${named[3]}-${mm}-${dd}` : null
+}
+
 export function parseAnthropicReleaseNotes(
   markdown: string,
   config: TrackedModelsConfig,
+  nowMs: number = Date.now(),
+  sinceDays: number = 30,
 ): RadarCandidate[] {
-  const matches = markdown.match(/\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b/gi) ?? []
   const seen = new Set<string>()
   const results: RadarCandidate[] = []
-  for (const modelId of matches) {
-    if (shouldIgnoreModel(modelId, config)) continue
-    if (!isFlagshipCandidate(modelId, config)) continue
-    const key = normalizeModelKey(modelId)
-    if (!key || seen.has(key)) continue
-    seen.add(key)
-    const display = modelId
-      .replace(/-20\d{6}$/, '')
-      .split('-')
-      .map((part) => (part === 'claude' || /^[a-z]+$/.test(part) ? part[0].toUpperCase() + part.slice(1) : part))
-      .join(' ')
-      .replace(/(\d) (\d)/g, '$1.$2')
-    results.push({
-      key,
-      canonicalId: key,
-      displayName: display,
-      provider: 'anthropic',
-      modelIds: [modelId],
-      sources: ['anthropic-release-notes'],
-      sourceUrls: ['https://platform.claude.com/docs/en/release-notes/overview.md'],
-      releasedAt: null,
-      contextWindow: null,
-      maxOutputTokens: null,
-      inputPricePer1m: null,
-      outputPricePer1m: null,
-      cachedInputPricePer1m: null,
-      modalities: [],
-      openWeights: false,
-    })
+  let currentDate: string | null = null
+
+  for (const line of markdown.split(/\r?\n/)) {
+    const headingMatch = line.match(/^#{1,6}\s+(.*)$/)
+    if (headingMatch) {
+      currentDate = parseHeadingDate(headingMatch[1])
+      continue
+    }
+    if (!currentDate || !isWithinSinceDays(currentDate, nowMs, sinceDays)) continue
+
+    const matches = line.match(/\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b/gi) ?? []
+    for (const modelId of matches) {
+      if (shouldIgnoreModel(modelId, config)) continue
+      if (!isFlagshipCandidate(modelId, config)) continue
+      const key = normalizeModelKey(modelId)
+      if (!key || !isValidCanonicalId(key) || seen.has(key)) continue
+      seen.add(key)
+      const display = modelId
+        .replace(/-20\d{6}$/, '')
+        .split('-')
+        .map((part) => (part === 'claude' || /^[a-z]+$/.test(part) ? part[0].toUpperCase() + part.slice(1) : part))
+        .join(' ')
+        .replace(/(\d) (\d)/g, '$1.$2')
+      results.push({
+        key,
+        canonicalId: key,
+        displayName: display,
+        provider: 'anthropic',
+        modelIds: [modelId],
+        sources: ['anthropic-release-notes'],
+        sourceUrls: ['https://platform.claude.com/docs/en/release-notes/overview.md'],
+        releasedAt: currentDate,
+        contextWindow: null,
+        maxOutputTokens: null,
+        inputPricePer1m: null,
+        outputPricePer1m: null,
+        cachedInputPricePer1m: null,
+        modalities: [],
+        openWeights: false,
+      })
+    }
   }
   return results
 }
@@ -421,9 +463,10 @@ export function isValidCanonicalId(id: string): boolean {
 }
 
 export function isValidHttpsUrl(rawUrl: string): boolean {
+  if (/[\s\u0000-\u001f\u007f<>[\]()\\`"']/.test(rawUrl)) return false
   try {
     const parsed = new URL(rawUrl)
-    return parsed.protocol === 'https:' && !/\s/.test(rawUrl)
+    return parsed.protocol === 'https:'
   } catch {
     return false
   }
@@ -459,14 +502,18 @@ function formatTokens(value: number | null): string {
 
 export function renderIssueTitle(candidate: RadarCandidate): string {
   const safeName = sanitizeInlineText(candidate.displayName, 80)
-  const safeId = isValidCanonicalId(candidate.canonicalId) ? candidate.canonicalId : normalizeModelKey(candidate.canonicalId)
-  return `[Model Radar] New flagship playbook needed: ${safeName} (${safeId})`
+  const rawId = isValidCanonicalId(candidate.canonicalId) ? candidate.canonicalId : normalizeModelKey(candidate.canonicalId)
+  const safeId = rawId.slice(0, 80).replace(/-+$/, '')
+  return `[Model Radar] New flagship playbook needed: ${safeName} (${safeId})`.slice(0, 160)
 }
 
 export function renderIssueBody(candidate: RadarCandidate, checkedAt: string): string {
   const safeKey = isValidCanonicalId(candidate.key) ? candidate.key : normalizeModelKey(candidate.key)
   const safeId = isValidCanonicalId(candidate.canonicalId) ? candidate.canonicalId : safeKey
-  const sourceUrls = candidate.sourceUrls.filter(isValidHttpsUrl)
+  const sourceUrls = candidate.sourceUrls
+    .filter(isValidHttpsUrl)
+    .map((url) => new URL(url).toString())
+    .filter(isValidHttpsUrl)
   const sourceList = sourceUrls.length > 0
     ? sourceUrls.map((url) => `- <${url}>`).join('\n')
     : '- None verified (inspect upstream feed manually)'
@@ -478,7 +525,7 @@ export function renderIssueBody(candidate: RadarCandidate, checkedAt: string): s
   const feeds = candidate.sources.map((s) => escapeMarkdownCell(s)).join(', ')
 
   return `<!-- radar-model-key: ${safeKey} -->
-Automated detection by \`scripts/model-release-radar.ts\` on ${sanitizeInlineText(checkedAt.slice(0, 10), 10)}. No PR was merged, no paid API was called, and nothing was posted publicly.
+Automated detection by \`scripts/model-release-radar.ts\` on ${sanitizeInlineText(checkedAt.slice(0, 10), 10)}. No PR was merged, no paid API was called, and nothing was posted to external social channels (X, LinkedIn, or email).
 
 ## Detected model specs
 
@@ -630,7 +677,7 @@ export async function runRadar(opts: {
       candidates.push(...items)
     }
     if (typeof fx.anthropicReleaseNotes === 'string') {
-      const items = parseAnthropicReleaseNotes(fx.anthropicReleaseNotes, opts.config)
+      const items = parseAnthropicReleaseNotes(fx.anthropicReleaseNotes, opts.config, nowMs, sinceDays)
       feeds.push({ feed: 'anthropic-release-notes', ok: true, count: items.length })
       candidates.push(...items)
     }
@@ -653,7 +700,13 @@ export async function runRadar(opts: {
       },
       {
         feed: 'anthropic-release-notes',
-        run: async () => parseAnthropicReleaseNotes(await fetchText('https://platform.claude.com/docs/en/release-notes/overview.md'), opts.config),
+        run: async () =>
+          parseAnthropicReleaseNotes(
+            await fetchText('https://platform.claude.com/docs/en/release-notes/overview.md'),
+            opts.config,
+            nowMs,
+            sinceDays,
+          ),
       },
       ...opts.config.huggingfaceOrgs.map((org) => ({
         feed: `huggingface:${org}`,

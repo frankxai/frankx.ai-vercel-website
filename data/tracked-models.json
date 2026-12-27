@@ -62,9 +62,7 @@
     "-lite$",
     "-nano$",
     "-oss$",
-    "-exp$",
-    "-experimental$",
-    "-preview$",
+    "-(?:exp|experimental|preview)(?:-|$)",
     ":(free|beta|extended|thinking|nitro|floor|online|tee|batch|exacto)$",
     "(?:embed|embedding|rerank|tts|whisper|transcribe|moderation|audio-preview|realtime|image-gen|image|flux|veo|sora|imagine|voxtral|macaron|ocr|vl-guard|safety|guard)"
   ],

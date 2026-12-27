@@ -1,9 +1,9 @@
 name: Model Release Radar
 
 # Daily zero-cost scan of public model catalogs against data/tracked-models.json.
-# Opens deduplicated GitHub Issues labeled `model-playbook-needed` when a new
-# flagship model appears. Never calls paid APIs, never commits, never merges,
-# and never posts publicly.
+# Opens deduplicated GitHub issues in this repository labeled `model-playbook-needed`
+# when a new flagship model appears. Never calls paid APIs, never commits, never merges,
+# and never posts to external social channels (X, LinkedIn, or email).
 
 on:
   schedule:

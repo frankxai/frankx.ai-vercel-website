@@ -5,6 +5,7 @@ import {
   normalizeModelKey,
   shouldIgnoreModel,
   isFlagshipCandidate,
+  isValidHttpsUrl,
   parseModelsDev,
   parseOpenRouter,
   parseAnthropicReleaseNotes,
@@ -90,13 +91,13 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.equal(glm55.cachedInputPricePer1m, 0.2)
 
   const ant = parseAnthropicReleaseNotes(
-    'Released claude-opus-5-6, claude-opus-6-0, and legacy claude-opus-4-5-20251101.',
+    '### December 27, 2026\nReleased claude-opus-6-0.\n\n### December 25, 2026\nReleased claude-sonnet-6-0.\n\n### November 1, 2025\nReleased historical claude-opus-4-5-20251101.',
     trackedConfig,
+    NOW_MS,
+    1,
   )
-  assert.deepEqual(
-    ant.map((c) => c.key).sort(),
-    ['claude-opus-4-5', 'claude-opus-5-6', 'claude-opus-6-0'],
-  )
+  assert.deepEqual(ant.map((c) => c.key), ['claude-opus-6-0'])
+  assert.equal(ant[0].releasedAt, '2026-12-27')
 
   const hf = parseHuggingFaceOrg(
     'zai-org',
@@ -115,8 +116,11 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.equal(shouldIgnoreModel('zai-org/GLM-5.4-GGUF', trackedConfig), true)
   assert.equal(shouldIgnoreModel('deepseek-v4-flash-vision-exp', trackedConfig), true)
   assert.equal(shouldIgnoreModel('gpt-6-preview', trackedConfig), true)
+  assert.equal(shouldIgnoreModel('gemini-4-preview-20261226', trackedConfig), true)
+  assert.equal(shouldIgnoreModel('claude-opus-6-preview-20261225', trackedConfig), true)
   assert.equal(isFlagshipCandidate('deepseek-v4.1-flash', trackedConfig), true)
   assert.equal(normalizeModelKey('zai-glm-5-4'), 'glm-5-4')
+  assert.ok(normalizeModelKey('a'.repeat(300)).length <= 80)
 })
 
 test('listExistingRadarIssues paginates past 100 items and ignores pull requests', async () => {
@@ -145,13 +149,18 @@ test('listExistingRadarIssues paginates past 100 items and ignores pull requests
 
 test('issue title and body sanitize untrusted feed strings and reject non-HTTPS URLs', () => {
   const hostile = {
-    key: 'glm-5-5',
-    canonicalId: 'glm-5-5',
-    displayName: 'GLM-5.5 | evil\n<!-- injected --> [click](https://evil.example)',
+    key: normalizeModelKey('glm-' + 'x'.repeat(300)),
+    canonicalId: 'glm-' + 'x'.repeat(300),
+    displayName: 'GLM-5.5 | evil\n<!-- injected --> [click](https://evil.example) ' + 'y'.repeat(120),
     provider: 'zai|<script>',
     modelIds: ['z-ai/glm-5.5|bad`id'],
     sources: ['models.dev\nfake'],
-    sourceUrls: ['javascript:alert(1)', 'http://insecure.example/x', 'https://models.dev/api.json'],
+    sourceUrls: [
+      'javascript:alert(1)',
+      'http://insecure.example/x',
+      'https://models.dev/api.json>[evil](https://evil.example)',
+      'https://models.dev/api.json',
+    ],
     releasedAt: '2026-12-26',
     contextWindow: 1_048_576,
     maxOutputTokens: 131_072,
@@ -163,10 +172,16 @@ test('issue title and body sanitize untrusted feed strings and reject non-HTTPS 
   }
   const title = renderIssueTitle(hostile)
   assert.doesNotMatch(title, /[\r\n]|<!--|-->/)
+  assert.ok(title.length <= 160, `title too long: ${title.length}`)
+  assert.equal(isValidHttpsUrl('https://models.dev/api.json>[evil](https://evil.example)'), false)
   const body = renderIssueBody(hostile, '2026-12-27T07:00:00Z')
   assert.equal((body.match(/<!--/g) ?? []).length, 1, 'only the canonical dedupe marker comment may appear')
-  assert.doesNotMatch(body, /javascript:alert|http:\/\/insecure\.example|<script>/)
-  assert.match(body, /<https:\/\/models\.dev\/api\.json>/)
+  const sourcesSection = body.slice(body.indexOf('## Sources to verify before authoring'), body.indexOf('## 4-pack playbook checklist'))
+  assert.doesNotMatch(sourcesSection, /javascript:alert|http:\/\/insecure\.example|evil\.example/)
+  assert.doesNotMatch(body, /javascript:alert|http:\/\/insecure\.example|<script>|\[click\]\(https:\/\/evil\.example\)/)
+  assert.match(body, /\\\[click\\\]\(https:\/\/evil\.example\)/)
+  assert.doesNotMatch(body, /nothing was posted publicly/i)
+  assert.match(sourcesSection, /<https:\/\/models\.dev\/api\.json>/)
 })
 
 test('Wave 1 models produce zero false alerts and duplicate issue markers + max-issues cap work', async () => {
@@ -295,4 +310,5 @@ test('model-release-radar workflow satisfies schedule, SHA pinning, and expressi
   const runBlock = workflowYaml.slice(workflowYaml.indexOf('run: |'))
   assert.doesNotMatch(runBlock, /\$\{\{\s*inputs\./, 'inputs must only enter run scripts via env:')
   assert.doesNotMatch(workflowYaml, /OPENAI_API_KEY|ANTHROPIC_API_KEY|OPENROUTER_API_KEY/)
+  assert.doesNotMatch(workflowYaml, /never posts publicly/i)
 })
