@@ -124,10 +124,10 @@ export function normalizeModelKey(rawId: string): string {
 export function shouldIgnoreModel(rawId: string, config: TrackedModelsConfig): boolean {
   const lower = rawId.trim().toLowerCase()
   const bare = stripProviderPrefix(rawId).toLowerCase()
-  const bareWithoutDate = bare.replace(/-20\d{6}$/i, '')
+  const bareClean = bare.replace(/@[^/\s]+$/i, '').replace(/-20\d{6}$/i, '')
   return config.ignorePatterns.some((pattern) => {
     const re = new RegExp(pattern, 'i')
-    return re.test(lower) || re.test(bare) || re.test(bareWithoutDate)
+    return re.test(lower) || re.test(bare) || re.test(bareClean)
   })
 }
 
@@ -244,7 +244,7 @@ export function parseOpenRouter(
     const prefix = modelId.split('/')[0] || 'openrouter'
     const provider = prefix === 'x-ai' ? 'xai' : prefix === 'z-ai' ? 'zai' : prefix === 'qwen' ? 'alibaba' : prefix === 'mistralai' ? 'mistral' : prefix
     const key = normalizeModelKey(modelId)
-    if (!key) continue
+    if (!key || !isValidCanonicalId(key)) continue
 
     results.push({
       key,
@@ -294,6 +294,10 @@ function parseHeadingDate(heading: string): string | null {
   return mm ? `${named[3]}-${mm}-${dd}` : null
 }
 
+const LAUNCH_LINE_RE =
+  /(?:\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*[*_`[\s]*claude[\s-]+(?:opus|sonnet|fable|haiku)[\s-]+\d|\bclaude[\s-]+(?:opus|sonnet|fable|haiku)[\s-]+\d[^\r\n]{0,40}\bis now (?:generally )?available)/i
+const PRIOR_MODEL_CLAUSE_RE = /\b(?:replacing|replaces|migrating from|migrate from|upgrade from|superseding|supersedes|instead of|compared (?:to|with))\b/i
+
 export function parseAnthropicReleaseNotes(
   markdown: string,
   config: TrackedModelsConfig,
@@ -303,16 +307,27 @@ export function parseAnthropicReleaseNotes(
   const seen = new Set<string>()
   const results: RadarCandidate[] = []
   let currentDate: string | null = null
+  let currentDateLevel = 0
 
   for (const line of markdown.split(/\r?\n/)) {
-    const headingMatch = line.match(/^#{1,6}\s+(.*)$/)
+    const headingMatch = line.match(/^(#{1,6})\s+(.*)$/)
     if (headingMatch) {
-      currentDate = parseHeadingDate(headingMatch[1])
+      const level = headingMatch[1].length
+      const parsedDate = parseHeadingDate(headingMatch[2])
+      if (parsedDate) {
+        currentDate = parsedDate
+        currentDateLevel = level
+      } else if (level <= currentDateLevel) {
+        currentDate = null
+        currentDateLevel = 0
+      }
       continue
     }
     if (!currentDate || !isWithinSinceDays(currentDate, nowMs, sinceDays)) continue
+    if (!LAUNCH_LINE_RE.test(line)) continue
 
-    const matches = line.match(/\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b/gi) ?? []
+    const launchClause = line.split(PRIOR_MODEL_CLAUSE_RE)[0] ?? line
+    const matches = launchClause.match(/\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b/gi) ?? []
     for (const modelId of matches) {
       if (shouldIgnoreModel(modelId, config)) continue
       if (!isFlagshipCandidate(modelId, config)) continue
@@ -365,7 +380,7 @@ export function parseHuggingFaceOrg(
     if (!isWithinSinceDays(createdAt, nowMs, sinceDays)) continue
 
     const key = normalizeModelKey(modelId)
-    if (!key) continue
+    if (!key || !isValidCanonicalId(key)) continue
     const provider = org === 'zai-org' ? 'zai' : org === 'Qwen' ? 'alibaba' : org === 'deepseek-ai' ? 'deepseek' : org
     const bare = stripProviderPrefix(modelId)
     const pipeline = typeof raw.pipeline_tag === 'string' ? raw.pipeline_tag : ''

@@ -91,7 +91,20 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.equal(glm55.cachedInputPricePer1m, 0.2)
 
   const ant = parseAnthropicReleaseNotes(
-    '### December 27, 2026\nReleased claude-opus-6-0.\n\n### December 25, 2026\nReleased claude-sonnet-6-0.\n\n### November 1, 2025\nReleased historical claude-opus-4-5-20251101.',
+    [
+      '### December 27, 2026',
+      '#### New models',
+      '* We’ve launched **[Claude Opus 6.0](https://platform.claude.com/docs/en/models/opus-6-0/overview)** (`claude-opus-6-0`), replacing `claude-opus-4-2`.',
+      '#### Platform updates',
+      '* We’ve launched async tools for `claude-opus-4-2`.',
+      '* Updated billing for `claude-sonnet-4-2`.',
+      '',
+      '### December 25, 2026',
+      '* Released `claude-sonnet-6-0`.',
+      '',
+      '### November 1, 2025',
+      '* Released historical `claude-opus-4-5-20251101`.',
+    ].join('\n'),
     trackedConfig,
     NOW_MS,
     1,
@@ -118,6 +131,25 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.equal(shouldIgnoreModel('gpt-6-preview', trackedConfig), true)
   assert.equal(shouldIgnoreModel('gemini-4-preview-20261226', trackedConfig), true)
   assert.equal(shouldIgnoreModel('claude-opus-6-preview-20261225', trackedConfig), true)
+  assert.equal(shouldIgnoreModel('gpt-6-preview@default', trackedConfig), true)
+  assert.deepEqual(
+    parseModelsDev(
+      { openai: { models: { 'gpt-6-preview@default': { name: 'GPT-6 Preview', release_date: '2026-12-26' } } } },
+      trackedConfig,
+      NOW_MS,
+      30,
+    ),
+    [],
+  )
+  assert.deepEqual(
+    parseOpenRouter(
+      { data: [{ id: 'openai/gpt-6-preview@default', name: 'GPT-6 Preview', created: Math.floor(Date.parse('2026-12-26T00:00:00Z') / 1000) }] },
+      trackedConfig,
+      NOW_MS,
+      30,
+    ),
+    [],
+  )
   assert.equal(isFlagshipCandidate('deepseek-v4.1-flash', trackedConfig), true)
   assert.equal(normalizeModelKey('zai-glm-5-4'), 'glm-5-4')
   assert.ok(normalizeModelKey('a'.repeat(300)).length <= 80)
