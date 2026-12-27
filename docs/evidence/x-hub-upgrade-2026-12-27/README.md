@@ -5,8 +5,7 @@ Authoring agent: OpenCode harness, model `vercel/deepseek-v4.1-flash`, host
 Date: 2026-12-27.
 Scope: `frankx.ai/x` open-first library, hero, Inner Circle bookend, server-rendered
 deep links, and per-drop Open Graph images.
-Branch: `agent/opencode/x-hub-upgrade` on top of `origin/main` at `419f9c3fd`, head
-`5704276dd`.
+Branch: `agent/opencode/x-hub-upgrade` on top of `origin/main` at `419f9c3fd`, code head `5704276dd`.
 
 ## Method
 
@@ -32,18 +31,20 @@ Branch: `agent/opencode/x-hub-upgrade` on top of `origin/main` at `419f9c3fd`, h
 
 10 of 10 route and viewport combinations passed with 0 failures.
 
+Captures are stored as JPEG (quality 82) so each file stays under the Media Guard 1.00 MiB Git limit and the 10 files stay under the 5.00 MiB pull-request budget.
+
 | Route | Viewport | Status | h1 | Scroll width | Overflowing elements | Library cards | Deep link card | Console errors | Capture |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hub | 1440 | 200 | 1 | 1440 | 0 | 12 | n/a | 0 | `x-hub-1440.png` |
-| drop | 1440 | 200 | 1 | 1440 | 0 | 0 | n/a | 0 | `x-drop-1440.png` |
-| deeplink | 1440 | 200 | 1 | 1440 | 0 | 12 | present | 0 | `x-deeplink-1440.png` |
-| hub | 768 | 200 | 1 | 768 | 0 | 12 | n/a | 0 | `x-hub-768.png` |
-| drop | 768 | 200 | 1 | 768 | 0 | 0 | n/a | 0 | `x-drop-768.png` |
-| hub | 390 | 200 | 1 | 390 | 0 | 12 | n/a | 0 | `x-hub-390.png` |
-| drop | 390 | 200 | 1 | 390 | 0 | 0 | n/a | 0 | `x-drop-390.png` |
-| hub | 375 | 200 | 1 | 375 | 0 | 12 | n/a | 0 | `x-hub-375.png` |
-| drop | 375 | 200 | 1 | 375 | 0 | 0 | n/a | 0 | `x-drop-375.png` |
-| deeplink | 375 | 200 | 1 | 375 | 0 | 12 | present | 0 | `x-deeplink-375.png` |
+| hub | 1440 | 200 | 1 | 1440 | 0 | 12 | n/a | 0 | `x-hub-1440.jpg` |
+| drop | 1440 | 200 | 1 | 1440 | 0 | 0 | n/a | 0 | `x-drop-1440.jpg` |
+| deeplink | 1440 | 200 | 1 | 1440 | 0 | 12 | present | 0 | `x-deeplink-1440.jpg` |
+| hub | 768 | 200 | 1 | 768 | 0 | 12 | n/a | 0 | `x-hub-768.jpg` |
+| drop | 768 | 200 | 1 | 768 | 0 | 0 | n/a | 0 | `x-drop-768.jpg` |
+| hub | 390 | 200 | 1 | 390 | 0 | 12 | n/a | 0 | `x-hub-390.jpg` |
+| drop | 390 | 200 | 1 | 390 | 0 | 0 | n/a | 0 | `x-drop-390.jpg` |
+| hub | 375 | 200 | 1 | 375 | 0 | 12 | n/a | 0 | `x-hub-375.jpg` |
+| drop | 375 | 200 | 1 | 375 | 0 | 0 | n/a | 0 | `x-drop-375.jpg` |
+| deeplink | 375 | 200 | 1 | 375 | 0 | 12 | present | 0 | `x-deeplink-375.jpg` |
 
 The hub and deep link routes also carry the follow link and the Inner Circle CTA
 on every viewport. Drop detail pages carry the Inner Circle CTA and no hub

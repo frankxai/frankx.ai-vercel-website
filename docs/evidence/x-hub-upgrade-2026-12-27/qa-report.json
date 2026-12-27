@@ -7,7 +7,7 @@
       "path": "/x",
       "viewport": "1440",
       "status": 200,
-      "file": "x-hub-1440.png",
+      "file": "x-hub-1440.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -48,7 +48,7 @@
       "path": "/x/motion-design-agent-skills",
       "viewport": "1440",
       "status": 200,
-      "file": "x-drop-1440.png",
+      "file": "x-drop-1440.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -89,7 +89,7 @@
       "path": "/x?drop=motion-design-agent-skills",
       "viewport": "1440",
       "status": 200,
-      "file": "x-deeplink-1440.png",
+      "file": "x-deeplink-1440.jpg",
       "early": {
         "h1Top": 205,
         "h1Bottom": 245,
@@ -139,7 +139,7 @@
       "path": "/x",
       "viewport": "768",
       "status": 200,
-      "file": "x-hub-768.png",
+      "file": "x-hub-768.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -180,7 +180,7 @@
       "path": "/x/motion-design-agent-skills",
       "viewport": "768",
       "status": 200,
-      "file": "x-drop-768.png",
+      "file": "x-drop-768.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -221,7 +221,7 @@
       "path": "/x",
       "viewport": "390",
       "status": 200,
-      "file": "x-hub-390.png",
+      "file": "x-hub-390.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -262,7 +262,7 @@
       "path": "/x/motion-design-agent-skills",
       "viewport": "390",
       "status": 200,
-      "file": "x-drop-390.png",
+      "file": "x-drop-390.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -303,7 +303,7 @@
       "path": "/x",
       "viewport": "375",
       "status": 200,
-      "file": "x-hub-375.png",
+      "file": "x-hub-375.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -344,7 +344,7 @@
       "path": "/x/motion-design-agent-skills",
       "viewport": "375",
       "status": 200,
-      "file": "x-drop-375.png",
+      "file": "x-drop-375.jpg",
       "early": {
         "h1Top": null,
         "h1Bottom": null,
@@ -385,7 +385,7 @@
       "path": "/x?drop=motion-design-agent-skills",
       "viewport": "375",
       "status": 200,
-      "file": "x-deeplink-375.png",
+      "file": "x-deeplink-375.jpg",
       "early": {
         "h1Top": 165,
         "h1Bottom": 201,
