@@ -1,11 +1,11 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1149,
+    "total": 1156,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 465,
+      "section": 472,
       "community": 17,
       "tool": 89,
       "static": 15,
@@ -378,6 +378,36 @@
     {
       "href": "/ai-architecture/blueprints",
       "title": "AI Architecture Blueprints",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies",
+      "title": "AI Architecture Case Studies",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies/agentic-engineering-harness",
+      "title": "The Agentic Engineering Harness",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies/cloudflare-native-distributed-ai",
+      "title": "Cloudflare-Native Distributed AI",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies/enterprise-agentic-operating-system",
+      "title": "The Enterprise Agentic Operating System",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies/enterprise-ai-adoption-workshop-to-production",
+      "title": "Enterprise AI Adoption: From Workshop to Deterministic Cutover",
+      "type": "section"
+    },
+    {
+      "href": "/ai-architecture/case-studies/multimodal-creative-intelligence",
+      "title": "Multimodal Creative Intelligence",
       "type": "section"
     },
     {
@@ -11660,6 +11690,12 @@
       "tags": [
         "workspace"
       ],
+      "type": "section"
+    },
+    {
+      "href": "/x",
+      "title": "X",
+      "tags": [],
       "type": "section"
     },
     {

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "cloudflare-native-distributed-ai",
+  "number": "03",
+  "title": "Cloudflare-native distributed AI",
+  "maturity": "prototype",
+  "maturityLabel": "Prototype",
+  "maturityNote": "Verified against starlight-dam ARCHITECTURE.md, unit tests (privacy.test.mjs, transforms.test.mjs), and the 2026-12-05 Operation Vega free-tier probe. The separate agents Worker README documents an undeployed implementation.",
+  "evidenceRefs": [
+    {
+      "id": "EV-0301",
+      "claim": "780 legacy R2 objects inventoried across 4 buckets (3 buckets / 673 objects bound in v1; creator-command-media / 107 objects unbound).",
+      "sourceRef": "starlight-dam/ARCHITECTURE.md (verified live 2026-11-28)",
+      "verifiedDate": "2026-11-28",
+      "status": "verified"
+    },
+    {
+      "id": "EV-0302",
+      "claim": "Transform route visibility check regression locked: private/unlisted return 403; signed origin returns private, no-store.",
+      "sourceRef": "starlight-dam/tests/privacy.test.mjs",
+      "verifiedDate": "2026-12-26",
+      "status": "verified"
+    },
+    {
+      "id": "EV-0303",
+      "claim": "Operation Vega $0.00 probe: gpt-oss-120b accepted (2025ms), 3 peer free models returned HTTP 200 but failed JSON checks.",
+      "sourceRef": "starlight-kernel/docs/vega/ROUTING-COMPARISON-RECEIPT.md (2026-12-05)",
+      "verifiedDate": "2026-12-05",
+      "status": "verified"
+    }
+  ],
+  "spec": {
+    "id": "arch-03-cloudflare-dam",
+    "version": "1.0.0",
+    "title": "starlight-dam edge gateway, visibility guard, and fallback path",
+    "maturity": "prototype",
+    "viewBox": {
+      "width": 1120,
+      "height": 390
+    },
+    "boundaries": [
+      {
+        "id": "b-edge",
+        "label": "Cloudflare Worker boundary (no 500s on optional bindings)",
+        "kind": "provider",
+        "x": 24,
+        "y": 26,
+        "width": 816,
+        "height": 336
+      },
+      {
+        "id": "b-store",
+        "label": "Bound v1 R2 (673 of 780)",
+        "kind": "tenant",
+        "x": 866,
+        "y": 26,
+        "width": 230,
+        "height": 336
+      }
+    ],
+    "nodes": [
+      {
+        "id": "client",
+        "label": "Caller / MCP client",
+        "role": "Anonymous or bearer request",
+        "runtime": "GET /t/* · POST /mcp",
+        "kind": "actor",
+        "x": 120,
+        "y": 118
+      },
+      {
+        "id": "auth",
+        "label": "Visibility guard",
+        "role": "Checks public status before cache",
+        "runtime": "403 on private/unlisted",
+        "kind": "gate",
+        "brandMarkId": "cloudflare",
+        "x": 412,
+        "y": 118
+      },
+      {
+        "id": "d1",
+        "label": "D1 + FTS5 index",
+        "role": "SHA-256 metadata & search fallback",
+        "runtime": "DB binding",
+        "kind": "storage",
+        "stateOwner": "Metadata SSOT",
+        "brandMarkId": "cloudflare",
+        "x": 412,
+        "y": 288
+      },
+      {
+        "id": "transform",
+        "label": "Transform engine",
+        "role": "cdn-cgi / images / stored fallback",
+        "runtime": "degraded: true flag",
+        "kind": "edge",
+        "brandMarkId": "cloudflare",
+        "x": 704,
+        "y": 118
+      },
+      {
+        "id": "vec",
+        "label": "Vectorize + Queue",
+        "role": "Optional enrichment & semantic search",
+        "runtime": "dam-events",
+        "kind": "edge",
+        "brandMarkId": "cloudflare",
+        "x": 704,
+        "y": 288
+      },
+      {
+        "id": "r2pub",
+        "label": "starlight-media-public",
+        "role": "Public immutable bytes (48 objects)",
+        "runtime": "R2 public",
+        "kind": "storage",
+        "stateOwner": "media.starlight...",
+        "x": 981,
+        "y": 118
+      },
+      {
+        "id": "r2priv",
+        "label": "starlight-media-private",
+        "role": "HMAC signed, no-store (600 objects)",
+        "runtime": "R2 private",
+        "kind": "storage",
+        "stateOwner": "Signed origin",
+        "x": 981,
+        "y": 288
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-c1",
+        "from": "client",
+        "to": "auth",
+        "op": "GET /t/:id",
+        "payloadClass": "request",
+        "authority": "untrusted",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-c2",
+        "from": "auth",
+        "to": "d1",
+        "op": "check vis",
+        "payloadClass": "sql",
+        "authority": "read",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-c3",
+        "from": "auth",
+        "to": "transform",
+        "op": "public only",
+        "payloadClass": "image",
+        "authority": "allowed",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-c4",
+        "from": "transform",
+        "to": "r2pub",
+        "op": "immutable",
+        "payloadClass": "bytes",
+        "authority": "public",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-c5",
+        "from": "d1",
+        "to": "vec",
+        "op": "async enrich",
+        "payloadClass": "event",
+        "authority": "optional",
+        "semantics": "async"
+      },
+      {
+        "id": "e-c6",
+        "from": "auth",
+        "to": "r2priv",
+        "op": "signed /o/:id",
+        "payloadClass": "hmac",
+        "authority": "no-store",
+        "semantics": "blocked",
+        "curveOffset": -10
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "private-blocked",
+        "label": "Private asset transform refused (403)",
+        "kind": "fault",
+        "summary": "Regression locked by privacy.test.mjs: even a bearer-authenticated caller cannot transform a private or unlisted asset onto a public-cached route.",
+        "measurementIds": [
+          "m-priv",
+          "m-buckets"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Authenticated GET /t/w_400/:id",
+            "nodeId": "client",
+            "edgeId": "e-c1",
+            "outcome": "info",
+            "detail": "Bearer token holder requests thumbnail transform on a private asset."
+          },
+          {
+            "seq": 2,
+            "label": "D1 reports visibility: private",
+            "nodeId": "d1",
+            "edgeId": "e-c2",
+            "outcome": "info",
+            "detail": "Authoritative metadata confirms the asset is not marked public."
+          },
+          {
+            "seq": 3,
+            "label": "Visibility guard refuses (403)",
+            "nodeId": "auth",
+            "edgeId": "e-c6",
+            "outcome": "blocked",
+            "detail": "HTTP 403 FORBIDDEN returned. Transform path never touches immutable public cache headers."
+          },
+          {
+            "seq": 4,
+            "label": "Signed origin delivery enforces no-store",
+            "nodeId": "r2priv",
+            "outcome": "pass",
+            "detail": "Authorized /o/:id access requires HMAC signature and responds with cache-control: private, no-store."
+          }
+        ]
+      },
+      {
+        "id": "public-fallback",
+        "label": "Public asset + graceful binding fallback",
+        "kind": "recovery",
+        "summary": "When optional IMAGES, ASSETS_VEC, or ASSET_QUEUE bindings are absent, public requests still succeed with explicit degradation flags instead of HTTP 500s.",
+        "measurementIds": [
+          "m-degrade",
+          "m-vega"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Public request validated",
+            "nodeId": "auth",
+            "edgeId": "e-c3",
+            "outcome": "pass",
+            "detail": "D1 confirms visibility: public and status != quarantined."
+          },
+          {
+            "seq": 2,
+            "label": "Transform degrades cleanly to stored",
+            "nodeId": "transform",
+            "edgeId": "e-c4",
+            "outcome": "retry",
+            "detail": "IMAGES binding absent -> resolves origin URL with degraded: true instead of crashing with 500."
+          },
+          {
+            "seq": 3,
+            "label": "Optional Queue/Vectorize falls back to FTS5",
+            "nodeId": "vec",
+            "edgeId": "e-c5",
+            "outcome": "info",
+            "detail": "Search serves FTS5 results; ingest marks enrichment: \"pending\" synchronously."
+          }
+        ]
+      }
+    ],
+    "measurements": [
+      {
+        "id": "m-buckets",
+        "label": "Legacy R2 objects inventoried",
+        "value": "780 objects",
+        "unit": "objects",
+        "sourceRef": "starlight-dam/ARCHITECTURE.md",
+        "checkerRevision": "2026-11-28",
+        "limits": "3 buckets (673 objects) bound in v1; creator-command-media (107) unbound. Adoption requires an execution receipt."
+      },
+      {
+        "id": "m-priv",
+        "label": "Private transform leak test",
+        "value": "403 blocked",
+        "unit": "HTTP status",
+        "sourceRef": "starlight-dam/tests/privacy.test.mjs",
+        "checkerRevision": "2026-12-26",
+        "limits": "Shim-based unit test; not live pen-test."
+      },
+      {
+        "id": "m-degrade",
+        "label": "Optional binding absence",
+        "value": "degraded: true",
+        "unit": "fallback",
+        "sourceRef": "starlight-dam/ARCHITECTURE.md",
+        "checkerRevision": "2026-12-26",
+        "limits": "Zero 500s contract verified via unit tests."
+      },
+      {
+        "id": "m-vega",
+        "label": "Vega free-tier probe",
+        "value": "$0.00 / 1 of 4 pass",
+        "numerator": 1,
+        "denominator": 4,
+        "unit": "models",
+        "sourceRef": "docs/vega/ROUTING-COMPARISON-RECEIPT.md",
+        "checkerRevision": "2026-12-05",
+        "limits": "Single JSON bugfix probe on free neurons."
+      }
+    ],
+    "provenance": {
+      "sourceSha": "2026-12-26",
+      "verifiedDate": "2026-12-26",
+      "approvedMarks": [
+        "cloudflare",
+        "starlight"
+      ],
+      "reviewStatus": "pending-cross-vendor-pr-gate",
+      "exportVersion": "1.0.0"
+    }
+  }
+}

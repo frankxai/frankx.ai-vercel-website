@@ -11,6 +11,7 @@ import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
 import prototypesData from '@/data/ai-architecture/prototypes.json'
+import { FLAGSHIP_CASE_STUDIES } from '@/data/ai-architecture/case-studies'
 import { buildAiArchitectureLlmsSection } from '../../lib/ai-architecture-llms.mjs'
 import type { ArchitecturePrototype } from '@/types/ai-architecture'
 
@@ -88,6 +89,7 @@ export async function GET() {
   const aiArchitectureLinks = buildAiArchitectureLlmsSection({
     siteUrl: SITE_URL,
     blueprints: prototypesData as ArchitecturePrototype[],
+    caseStudies: FLAGSHIP_CASE_STUDIES,
   })
 
   const content = `# FrankX

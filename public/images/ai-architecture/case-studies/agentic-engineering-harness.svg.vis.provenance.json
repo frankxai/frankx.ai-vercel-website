@@ -1,0 +1,13 @@
+{
+  "asset_id": "frankx-arch-case-study-02-agentic-engineering-harness",
+  "generator": "scripts/export-architecture-figures.mjs",
+  "generation_mode": "deterministic-vector-code",
+  "ai_image_model_used": null,
+  "sha256": "226652b0a904c5fedbf2dd7738c152ebaecaab9111b4cea35d7e98f13b8f557f",
+  "spec_sha256": "c425c97eb496cd1cc3ad6a279b00386ed135a631b157889d425e9880721ac141",
+  "source_sha": "convergence-20261226",
+  "verified_date": "2026-12-26",
+  "rights_status": "owned",
+  "publication_state": "draft-pr-pending-cross-vendor-review",
+  "maturity": "research"
+}

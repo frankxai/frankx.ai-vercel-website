@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 518" width="2240" height="1036" role="img" aria-labelledby="title desc">
+  <title id="title">03 — Cloudflare-native distributed AI: starlight-dam edge gateway, visibility guard, and fallback path</title>
+  <desc id="desc">An edge AI diagram containing Workers, Durable Objects, R2, D1, Queues, and Vectorize says nothing about availability or security until you inspect what happens when a binding disappears or an asset is private. In `starlight-dam`, the first transform implementation lacked a visibility check and streamed immutable cache headers directly — risking exposure of private bytes. Regression tests in `privacy.test.mjs` now lock transforms to public assets only, returning 403 even to bearer-authenticated callers and keeping signed private responses `private, no-store`. Alongside that, a candid $0.00 model probe and directive `D-20261223-c23c49` (stopping Workers AI model usage while moving public sites except `frankx.ai` on Vercel to Cloudflare Workers) shaped strict spend governance.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-observed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
+    <marker id="arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/></marker>
+    <marker id="arrow-retry" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/></marker>
+    <marker id="arrow-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
+    <marker id="arrow-failed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/></marker>
+    <marker id="arrow-proposed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1120" height="518" fill="#0a0a0b"/>
+  <rect width="1120" height="518" fill="url(#grid)"/>
+  <line x1="0" y1="74" x2="1120" y2="74" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="28" fill="#10b981" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FrankX × Starlight Intelligence · Case study 03 · Prototype</text>
+  <text x="24" y="53" fill="#f8fafc" font-size="20" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Cloudflare-native distributed AI</text>
+  <text x="1096" y="28" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">arch-03-cloudflare-dam v1.0.0</text>
+  <text x="1096" y="53" text-anchor="end" fill="#cbd5e1" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">780 objects</text>
+  <rect x="24" y="100" width="816" height="336" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="36" y="118" fill="#67e8f9" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Cloudflare Worker boundary (no 500s on optional bindings)</text>
+  <rect x="866" y="100" width="230" height="336" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
+      <text x="878" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Bound v1 R2 (673 of 780)</text>
+  <path d="M 203 118 L 329 118" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 412 151 L 412 255" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 495 118 L 621 118" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 787 118 L 898 118" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
+  <path d="M 495 288 L 621 288" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-async)"/>
+  <path d="M 495 118 Q 696.5 193 898 288" transform="translate(0 74)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blocked)"/>
+  <rect x="37" y="159" width="166" height="66" rx="10" fill="#101216" stroke="#94a3b8" stroke-width="1.35"/>
+      <circle cx="51" cy="171" r="3.2" fill="#94a3b8"/>
+      <text x="59" y="174" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">actor</text>
+      <text x="120" y="196" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Caller / MCP client</text>
+      <text x="120" y="212" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">GET /t/* · POST /mcp</text>
+  <polygon points="341,159 483,159 495,171 495,213 483,225 341,225 329,213 329,171" fill="#12141a" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="343" cy="171" r="3.2" fill="#f59e0b"/>
+      <text x="351" y="174" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">gate</text>
+      <text x="412" y="196" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Visibility guard</text>
+      <text x="412" y="212" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">403 on private/unlisted</text>
+  <rect x="329" y="335" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="412" cy="335" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 329 389 A 83 8 0 0 0 495 389" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="343" cy="349" r="3.2" fill="#10b981"/>
+      <text x="351" y="352" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="412" y="369" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">D1 + FTS5 index</text>
+      <text x="412" y="383" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">DB binding</text>
+  <rect x="621" y="159" width="166" height="66" rx="10" fill="#101216" stroke="#06b6d4" stroke-width="1.35"/>
+      <circle cx="635" cy="171" r="3.2" fill="#06b6d4"/>
+      <text x="643" y="174" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">edge</text>
+      <text x="704" y="196" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Transform engine</text>
+      <text x="704" y="212" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">degraded: true flag</text>
+  <rect x="621" y="329" width="166" height="66" rx="10" fill="#101216" stroke="#06b6d4" stroke-width="1.35"/>
+      <circle cx="635" cy="341" r="3.2" fill="#06b6d4"/>
+      <text x="643" y="344" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">edge</text>
+      <text x="704" y="366" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">Vectorize + Queue</text>
+      <text x="704" y="382" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">dam-events</text>
+  <rect x="898" y="165" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="981" cy="165" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 898 219 A 83 8 0 0 0 1064 219" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="912" cy="179" r="3.2" fill="#10b981"/>
+      <text x="920" y="182" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="981" y="199" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">starlight-media-public</text>
+      <text x="981" y="213" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R2 public</text>
+  <rect x="898" y="335" width="166" height="54" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <ellipse cx="981" cy="335" rx="83" ry="8" fill="#14171d" stroke="#10b981" stroke-width="1.35"/>
+      <path d="M 898 389 A 83 8 0 0 0 1064 389" fill="#101216" stroke="#10b981" stroke-width="1.35"/>
+      <circle cx="912" cy="349" r="3.2" fill="#10b981"/>
+      <text x="920" y="352" fill="#94a3b8" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">storage</text>
+      <text x="981" y="369" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, system-ui, -apple-system, sans-serif">starlight-media-private</text>
+      <text x="981" y="383" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R2 private</text>
+  <rect x="226" y="182.5" width="80" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="266" y="195.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">GET /t/:id</text>
+  <rect x="375.2" y="267.5" width="73.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="412" y="280.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">check vis</text>
+  <rect x="514.8" y="182.5" width="86.4" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="558" y="195.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">public only</text>
+  <rect x="805.7" y="182.5" width="73.6" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="842.5" y="195.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">immutable</text>
+  <rect x="511.6" y="352.5" width="92.80000000000001" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="558" y="365.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">async enrich</text>
+  <rect x="646.9" y="262.5" width="99.2" height="19" rx="5" fill="#0a0a0b" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+      <text x="696.5" y="275.2" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">signed /o/:id</text>
+  <line x1="0" y1="464" x2="1120" y2="464" stroke="rgba(255,255,255,0.1)"/>
+  <text x="24" y="486" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Legend: solid = observed · dotted = async · dashed cyan = retry · dashed rose = blocked/failed · dashed muted = proposed</text>
+  <text x="24" y="506" fill="#94a3b8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Source: 2026-12-26 (2026-12-26)</text>
+</svg>

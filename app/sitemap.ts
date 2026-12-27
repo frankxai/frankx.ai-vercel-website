@@ -23,6 +23,7 @@ import { agenticRoles } from '@/lib/agentic-roles'
 import { booksRegistry } from '@/app/books/lib/books-registry'
 import { featuredPrompts } from '@/lib/prompt-hub/featured'
 import { getSnapshotPatternIds } from '@/lib/prompt-hub/fetch-library'
+import { FLAGSHIP_CASE_STUDIES } from '@/data/ai-architecture/case-studies'
 
 const BASE_URL = siteConfig.url
 
@@ -403,6 +404,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/architect', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/ai-architect', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/ai-architecture', priority: 0.7, changeFrequency: 'monthly' as const },
+    { url: '/ai-architecture/case-studies', priority: 0.85, changeFrequency: 'monthly' as const, lastModified: '2026-12-26' },
+    ...FLAGSHIP_CASE_STUDIES.map((study) => ({
+      url: `/ai-architecture/case-studies/${study.slug}`,
+      priority: 0.8,
+      changeFrequency: 'monthly' as const,
+      lastModified: study.updatedDate,
+    })),
     { url: '/ai-architectures', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/music', priority: 0.6, changeFrequency: 'monthly' as const },
     { url: '/prototypes', priority: 0.5, changeFrequency: 'monthly' as const },

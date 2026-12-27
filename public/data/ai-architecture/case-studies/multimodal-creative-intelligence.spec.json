@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "multimodal-creative-intelligence",
+  "number": "05",
+  "title": "Multimodal creative intelligence",
+  "maturity": "prototype",
+  "maturityLabel": "Prototype",
+  "maturityNote": "Built from two separately verified prototype test suites (gencreator.ai cinema-engine.test.ts and visual-intelligence upload-gates.test.mjs) plus the starlight-dam provenance schema and an unrendered remotion-video walkthrough composition. They are not yet presented as one unified end-to-end studio.",
+  "evidenceRefs": [
+    {
+      "id": "EV-0501",
+      "claim": "GenCreator cinema-engine preserves sibling shots under malformed edits, strips unsafe URLs, and creates unapproved drafts.",
+      "sourceRef": "gencreator.ai/tests/unit/cinema-engine.test.ts",
+      "verifiedDate": "2026-12-26",
+      "status": "verified"
+    },
+    {
+      "id": "EV-0502",
+      "claim": "VIS upload-gates refuse execution without human gate, block R2/IPFS direct targets, and refuse stale unknown/candidate assets (0/2 uploaded).",
+      "sourceRef": "visual-intelligence/tests/upload-gates.test.mjs",
+      "verifiedDate": "2026-12-26",
+      "status": "verified"
+    },
+    {
+      "id": "EV-0503",
+      "claim": "Remotion composition source targets deterministic 30 fps rendering from Study 01 ArchitectureSpec via useCurrentFrame(); dependency-backed typecheck and MP4 rendering remain unverified pending repo setup.",
+      "sourceRef": "remotion-video/src/ArchitectureWalkthrough.tsx",
+      "verifiedDate": "2026-12-26",
+      "status": "unmeasured"
+    }
+  ],
+  "spec": {
+    "id": "arch-05-multimodal-creative",
+    "version": "1.0.0",
+    "title": "Separately verified shot recovery and rights gate, plus unrendered Remotion composition",
+    "maturity": "prototype",
+    "viewBox": {
+      "width": 1120,
+      "height": 390
+    },
+    "boundaries": [
+      {
+        "id": "b-author",
+        "label": "GenCreator authoring prototype (separate suite)",
+        "kind": "provider",
+        "x": 24,
+        "y": 26,
+        "width": 516,
+        "height": 162
+      },
+      {
+        "id": "b-vis",
+        "label": "VIS rights & upload gate (separate suite)",
+        "kind": "human-gate",
+        "x": 24,
+        "y": 212,
+        "width": 516,
+        "height": 150
+      },
+      {
+        "id": "b-render",
+        "label": "Deterministic composition & DAM provenance",
+        "kind": "tenant",
+        "x": 568,
+        "y": 26,
+        "width": 528,
+        "height": 336
+      }
+    ],
+    "nodes": [
+      {
+        "id": "director",
+        "label": "Shot storyboard",
+        "role": "Human creative direction + 4-tag cap",
+        "runtime": "cinema-engine.ts",
+        "kind": "actor",
+        "brandMarkId": "google",
+        "x": 130,
+        "y": 114
+      },
+      {
+        "id": "norm",
+        "label": "Per-shot normalizer",
+        "role": "Isolates malformed edits & XSS URLs",
+        "runtime": "HyperFrames HTML",
+        "kind": "verifier",
+        "x": 428,
+        "y": 114
+      },
+      {
+        "id": "visdb",
+        "label": "VIS SQLite catalog",
+        "role": "Live rights_status & approval_status",
+        "runtime": "vis.sqlite",
+        "kind": "storage",
+        "stateOwner": "VIS core",
+        "x": 130,
+        "y": 294
+      },
+      {
+        "id": "gate",
+        "label": "Upload rights gate",
+        "role": "Blocks stale unknown/candidate assets",
+        "runtime": "VIS_ENABLE_PUBLISH",
+        "kind": "gate",
+        "stateOwner": "Human gate",
+        "x": 428,
+        "y": 294
+      },
+      {
+        "id": "dam",
+        "label": "DAM provenance store",
+        "role": "SHA-256 + prompt/model/rights sidecar",
+        "runtime": "starlight-dam",
+        "kind": "storage",
+        "stateOwner": "Asset metadata",
+        "brandMarkId": "starlight",
+        "x": 714,
+        "y": 114
+      },
+      {
+        "id": "remotion",
+        "label": "Remotion renderer",
+        "role": "30 fps deterministic walkthroughs (unrendered)",
+        "runtime": "useCurrentFrame()",
+        "kind": "edge",
+        "brandMarkId": "elevenlabs",
+        "x": 988,
+        "y": 266
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-m1",
+        "from": "director",
+        "to": "norm",
+        "op": "normalize shot",
+        "payloadClass": "project",
+        "authority": "local",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-m2",
+        "from": "norm",
+        "to": "dam",
+        "op": "planned link",
+        "payloadClass": "reel-draft",
+        "authority": "unapproved",
+        "semantics": "proposed"
+      },
+      {
+        "id": "e-m3",
+        "from": "visdb",
+        "to": "gate",
+        "op": "re-check live",
+        "payloadClass": "rights",
+        "authority": "read",
+        "semantics": "observed"
+      },
+      {
+        "id": "e-m4",
+        "from": "gate",
+        "to": "dam",
+        "op": "refuse stale 0/2",
+        "payloadClass": "plan",
+        "authority": "human-gated",
+        "semantics": "blocked",
+        "curveOffset": 52
+      },
+      {
+        "id": "e-m5",
+        "from": "dam",
+        "to": "remotion",
+        "op": "JSON spec",
+        "payloadClass": "spec",
+        "authority": "read-only",
+        "semantics": "proposed"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "rights-refusal",
+        "label": "Stale upload plan refused (0/2)",
+        "kind": "fault",
+        "summary": "VIS upload-gates.test.mjs verifies that even with the human gate flag enabled, a stale plan carrying unknown-rights and candidate records uploads zero items.",
+        "measurementIds": [
+          "m-vis-refuse",
+          "m-shot"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Stale plan submitted",
+            "nodeId": "gate",
+            "outcome": "info",
+            "detail": "Plan lists two asset IDs: \"unknown\" (rights=unknown) and \"candidate\" (approval=candidate)."
+          },
+          {
+            "seq": 2,
+            "label": "Live SQLite rights re-check",
+            "nodeId": "visdb",
+            "edgeId": "e-m3",
+            "outcome": "info",
+            "detail": "Gate ignores the stale plan cache and queries current rights_status and approval_status."
+          },
+          {
+            "seq": 3,
+            "label": "Both assets refused before upload",
+            "nodeId": "gate",
+            "edgeId": "e-m4",
+            "outcome": "blocked",
+            "detail": "uploaded_count: 0. Refused IDs: [candidate, unknown]. Direct R2/IPFS targets also rejected."
+          }
+        ]
+      },
+      {
+        "id": "shot-recovery",
+        "label": "Per-shot edit recovery (GenCreator)",
+        "kind": "recovery",
+        "summary": "cinema-engine.test.ts verifies that empty titles and 1,000-character edits on shot 0 recover cleanly without discarding valid sibling shots.",
+        "measurementIds": [
+          "m-shot",
+          "m-xss"
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "label": "Malformed shot 0 edited",
+            "nodeId": "director",
+            "edgeId": "e-m1",
+            "outcome": "info",
+            "detail": "Shot 0 carries empty title and 1,000-char subjectAction; shot 1 remains valid."
+          },
+          {
+            "seq": 2,
+            "label": "Normalizer clamps shot 0 safely",
+            "nodeId": "norm",
+            "outcome": "pass",
+            "detail": "Shot 0 becomes \"Untitled shot\" (800-char cap). Shot 1 retains its original title intact."
+          },
+          {
+            "seq": 3,
+            "label": "Draft exported unapproved",
+            "nodeId": "norm",
+            "edgeId": "e-m2",
+            "outcome": "accepted",
+            "detail": "Converted agency reel stays status: \"draft\" with sourcePermissionConfirmed: false."
+          }
+        ]
+      }
+    ],
+    "measurements": [
+      {
+        "id": "m-vis-refuse",
+        "label": "Stale unreviewed assets uploaded",
+        "value": "0 / 2",
+        "numerator": 0,
+        "denominator": 2,
+        "unit": "assets",
+        "sourceRef": "visual-intelligence/tests/upload-gates.test.mjs",
+        "checkerRevision": "2026-12-26",
+        "limits": "Unit test against local SQLite fixture."
+      },
+      {
+        "id": "m-shot",
+        "label": "Sibling shot survival on bad edit",
+        "value": "100% kept",
+        "unit": "invariant",
+        "sourceRef": "gencreator.ai/tests/unit/cinema-engine.test.ts",
+        "checkerRevision": "2026-12-26",
+        "limits": "Tests GenCreator normalizer separately from VIS."
+      },
+      {
+        "id": "m-xss",
+        "label": "Unsafe HTML/URL sanitization",
+        "value": "Stripped",
+        "unit": "invariant",
+        "sourceRef": "gencreator.ai/tests/unit/cinema-engine.test.ts",
+        "checkerRevision": "2026-12-26",
+        "limits": "Blocks script tags, javascript:, and backslash URLs."
+      }
+    ],
+    "provenance": {
+      "sourceSha": "2026-12-26",
+      "verifiedDate": "2026-12-26",
+      "approvedMarks": [
+        "google",
+        "elevenlabs",
+        "starlight"
+      ],
+      "reviewStatus": "pending-cross-vendor-pr-gate",
+      "exportVersion": "1.0.0"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "frankx-arch-case-study-01-enterprise-agentic-operating-system",
+  "generator": "scripts/export-architecture-figures.mjs",
+  "generation_mode": "deterministic-vector-code",
+  "ai_image_model_used": null,
+  "sha256": "2189fa39bddf21201bd8ff1533ade9c8862df657b382286671aa98e398fdec92",
+  "spec_sha256": "daace4dc3988a9217703e9aa4c7a74d7d5d1b11b81c582407433494a9cb18204",
+  "source_sha": "cd6fb83",
+  "verified_date": "2026-12-26",
+  "rights_status": "owned",
+  "publication_state": "draft-pr-pending-cross-vendor-review",
+  "maturity": "research"
+}

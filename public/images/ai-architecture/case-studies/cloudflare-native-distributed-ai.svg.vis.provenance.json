@@ -1,0 +1,13 @@
+{
+  "asset_id": "frankx-arch-case-study-03-cloudflare-native-distributed-ai",
+  "generator": "scripts/export-architecture-figures.mjs",
+  "generation_mode": "deterministic-vector-code",
+  "ai_image_model_used": null,
+  "sha256": "0cfe28003a39a0a5d6b65067a600be65e66666ee08fa706519ba840b3b56b86f",
+  "spec_sha256": "18bd2a0de2a5995913935fa50dcf7f969d7e5ddd273c032687f952441da7a877",
+  "source_sha": "2026-12-26",
+  "verified_date": "2026-12-26",
+  "rights_status": "owned",
+  "publication_state": "draft-pr-pending-cross-vendor-review",
+  "maturity": "prototype"
+}
