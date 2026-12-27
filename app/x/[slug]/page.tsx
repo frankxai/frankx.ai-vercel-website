@@ -32,6 +32,7 @@ export async function generateMetadata({
     title: `${drop.title} | Free Drop from X`,
     description: drop.summary,
     path: `/x/${drop.slug}`,
+    image: `/x/${drop.slug}/opengraph-image`,
     keywords: drop.tags,
     type: "article",
     publishedTime: drop.publishedDate,

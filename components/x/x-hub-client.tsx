@@ -2,24 +2,17 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import {
-  ArrowRight,
-  Check,
-  ExternalLink,
-  Github,
-  Lock,
-  Unlock,
-} from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Github, Search } from "lucide-react";
 import {
   X_DROP_TYPE_LABELS,
   extractTweetId,
   findXDropByTweetId,
-  getXDrop,
   type XDrop,
   type XDropType,
 } from "@/lib/x-drops";
 import CopyButton from "@/components/x/copy-button";
+
+export type XDeepLink = { drop?: XDrop; message?: string } | null;
 
 const FOLLOW_URL = "https://x.com/intent/follow?screen_name=frankx_ai";
 const STORAGE_KEY = "frankx:x-hub:followed";
@@ -31,6 +24,11 @@ const FILTERS: { id: "all" | XDropType; label: string }[] = [
   { id: "prompt", label: "Prompts" },
   { id: "asset", label: "Assets" },
 ];
+
+const INVALID_LINK_MESSAGE =
+  "That does not look like an X post link. Paste a link like https://x.com/frankx_ai/status/…";
+const UNLINKED_POST_MESSAGE =
+  "No drop is linked to that post yet. Every drop is open in the library.";
 
 function formatDate(iso: string) {
   const date = new Date(`${iso}T00:00:00Z`);
@@ -122,8 +120,27 @@ export function DropCard({
   );
 }
 
-export default function XHubClient({ drops }: { drops: XDrop[] }) {
-  const searchParams = useSearchParams();
+function DropNotice({ message }: { message: string }) {
+  return (
+    <p className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-100">
+      {message}{" "}
+      <a
+        href="#x-library"
+        className="font-semibold underline underline-offset-4"
+      >
+        Browse all drops
+      </a>
+    </p>
+  );
+}
+
+export default function XHubClient({
+  drops,
+  deepLink = null,
+}: {
+  drops: XDrop[];
+  deepLink?: XDeepLink;
+}) {
   const [followed, setFollowed] = useState(false);
   const [input, setInput] = useState("");
   const [result, setResult] = useState<{
@@ -132,52 +149,21 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
   } | null>(null);
   const [filter, setFilter] = useState<"all" | XDropType>("all");
 
-  // Returning visitors stay unlocked.
+  // Returning visitors keep their follow confirmation.
   useEffect(() => {
     try {
       if (window.localStorage.getItem(STORAGE_KEY) === "1") setFollowed(true);
     } catch {
-      // Storage can be unavailable (private mode); the gate still works for this visit.
+      // Storage can be unavailable (private mode); the page works without it.
     }
   }, []);
 
-  // Deep links: /x?drop=<slug> or /x?post=<tweetId or post URL>
-  const deepLink = useMemo(() => {
-    const dropSlug = searchParams.get("drop");
-    if (dropSlug) {
-      const drop = getXDrop(dropSlug.trim());
-      return drop
-        ? { drop }
-        : {
-            message:
-              "That drop link does not match anything yet. Browse the full library below.",
-          };
-    }
-    const post = searchParams.get("post");
-    if (post) {
-      const id = extractTweetId(post);
-      const drop = findXDropByTweetId(id);
-      if (drop) return { drop };
-      return {
-        message: id
-          ? "No drop is linked to that post yet. Every drop is open in the library below."
-          : "That does not look like an X post link. Paste a link like https://x.com/frankx_ai/status/…",
-      };
-    }
-    return null;
-  }, [searchParams]);
-
-  function markFollowed(focusInput = false) {
+  function markFollowed() {
     setFollowed(true);
     try {
       window.localStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // Ignore storage failures.
-    }
-    if (focusInput) {
-      window.requestAnimationFrame(() => {
-        document.getElementById("x-post-url")?.focus();
-      });
     }
   }
 
@@ -185,24 +171,13 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
     event.preventDefault();
     const id = extractTweetId(input);
     if (!id) {
-      setResult({
-        message:
-          "That does not look like an X post link. Paste a link like https://x.com/frankx_ai/status/…",
-      });
+      setResult({ message: INVALID_LINK_MESSAGE });
       return;
     }
     const drop = findXDropByTweetId(id);
-    setResult(
-      drop
-        ? { drop }
-        : {
-            message:
-              "No drop is linked to that post yet. Every drop is open in the library below.",
-          },
-    );
+    setResult(drop ? { drop } : { message: UNLINKED_POST_MESSAGE });
   }
 
-  const shown = result ?? deepLink;
   const counts = useMemo(() => {
     const map: Record<"all" | XDropType, number> = {
       all: drops.length,
@@ -221,133 +196,40 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
 
   return (
     <>
-      <section
-        aria-labelledby="x-unlock-heading"
-        className="mx-auto max-w-6xl px-6 pb-16"
-      >
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-10">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-emerald-200/70">
-            {followed ? (
-              <Unlock className="h-4 w-4" aria-hidden />
-            ) : (
-              <Lock className="h-4 w-4" aria-hidden />
-            )}
-            Unlock a drop
-          </div>
-          <h2
-            id="x-unlock-heading"
-            className="mt-3 font-display text-2xl font-semibold md:text-3xl"
-          >
-            Two steps. No email, no DM.
-          </h2>
-
-          <ol className="mt-8 grid gap-6 md:grid-cols-2">
-            <li className="rounded-2xl border border-white/10 bg-[#050a12] p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-                Step 1
-              </p>
-              <p className="mt-2 text-base font-semibold text-white">
-                Follow @frankx_ai on X
-              </p>
-              <p className="mt-1 text-sm text-white/60">
-                New drops land there first.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href={FOLLOW_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => markFollowed(false)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0a0a0b] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12]"
-                >
-                  {followed ? (
-                    <Check className="h-4 w-4 text-emerald-600" aria-hidden />
-                  ) : null}
-                  {followed ? "Following on X" : "Follow @frankx_ai on X"}
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                </a>
-                {!followed ? (
-                  <button
-                    type="button"
-                    onClick={() => markFollowed(true)}
-                    className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/75 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12]"
-                  >
-                    Already following
-                  </button>
-                ) : null}
-              </div>
-            </li>
-
-            <li
-              className={`rounded-2xl border border-white/10 bg-[#050a12] p-5 transition-opacity ${followed ? "" : "opacity-65"}`}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-                Step 2
-              </p>
-              <p className="mt-2 text-base font-semibold text-white">
-                Paste the X post link
-              </p>
-              <p id="x-step2-hint" className="mt-1 text-sm text-white/60">
-                {followed
-                  ? "Unlocked. Copy the link of the post that shared the drop."
-                  : "Unlocks after Step 1. Complete Step 1 or select Already following."}
-              </p>
-              <form
-                onSubmit={onSubmit}
-                className="mt-5 flex flex-col gap-3 sm:flex-row"
-              >
-                <label htmlFor="x-post-url" className="sr-only">
-                  X post link
-                </label>
-                <input
-                  id="x-post-url"
-                  type="text"
-                  inputMode="url"
-                  autoComplete="off"
-                  spellCheck={false}
-                  disabled={!followed}
-                  aria-describedby="x-step2-hint"
-                  value={input}
-                  onChange={(event) => {
-                    setInput(event.target.value);
-                    if (result) setResult(null);
-                  }}
-                  placeholder="https://x.com/frankx_ai/status/…"
-                  className="min-h-11 w-full flex-1 rounded-full border border-white/15 bg-black/40 px-4 py-2 text-sm text-white placeholder:text-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12] disabled:cursor-not-allowed"
-                />
-                <button
-                  type="submit"
-                  disabled={!followed}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-[#04120c] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Get resource
-                </button>
-              </form>
-            </li>
-          </ol>
-
-          <div aria-live="polite" className="mt-6">
-            {shown?.drop ? (
-              <div>
-                <p className="mb-3 text-sm font-semibold text-emerald-200">
-                  Here is your drop.
+      {deepLink ? (
+        <section
+          aria-label="Drop from your link"
+          className="mx-auto max-w-6xl px-6 pb-12"
+        >
+          <div aria-live="polite">
+            {deepLink.drop ? (
+              <div className="rounded-3xl border border-emerald-400/20 bg-emerald-400/[0.04] p-6 md:p-8">
+                <p className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+                  From your link
                 </p>
-                <DropCard drop={shown.drop} compact />
+                <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+                  Here is your drop.
+                </h1>
+                <div className="mt-6">
+                  <DropCard drop={deepLink.drop} compact />
+                </div>
               </div>
-            ) : shown?.message ? (
-              <p className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-100">
-                {shown.message}{" "}
-                <a
-                  href="#x-library"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Browse all drops
-                </a>
-              </p>
+            ) : deepLink.message ? (
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+                  Deep link
+                </p>
+                <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+                  From your link
+                </h1>
+                <div className="mt-5">
+                  <DropNotice message={deepLink.message} />
+                </div>
+              </div>
             ) : null}
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section
         id="x-library"
@@ -366,7 +248,8 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
               Browse all drops
             </h2>
             <p className="mt-2 text-white/60">
-              Every drop is free and open here, with or without a post link.
+              Every drop is free and open here. No follow, no email, no post
+              link needed.
             </p>
           </div>
           <div
@@ -410,6 +293,107 @@ export default function XHubClient({ drops }: { drops: XDrop[] }) {
             No drops of this type yet. Check back soon, or pick another filter.
           </p>
         )}
+      </section>
+
+      <section
+        aria-labelledby="x-follow-heading"
+        className="mx-auto max-w-6xl px-6 pb-16"
+      >
+        <div className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:grid-cols-2 md:p-10">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-emerald-200/70">
+              On X
+            </p>
+            <h2
+              id="x-follow-heading"
+              className="mt-3 font-display text-2xl font-semibold md:text-3xl"
+            >
+              New drops land on X first.
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/60">
+              Follow @frankx_ai for the next drop. Nothing on this page is
+              behind a follow.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={FOLLOW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={markFollowed}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0a0a0b] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+              >
+                {followed ? (
+                  <Check className="h-4 w-4 text-emerald-600" aria-hidden />
+                ) : null}
+                {followed ? "Following on X" : "Follow @frankx_ai on X"}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </a>
+              {!followed ? (
+                <button
+                  type="button"
+                  onClick={markFollowed}
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/75 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+                >
+                  Already following
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-[#050a12] p-5">
+            <details className="group">
+              <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12]">
+                <Search className="h-4 w-4 text-emerald-300" aria-hidden />
+                Have an X post link? Find its drop
+              </summary>
+              <p id="x-post-hint" className="mt-3 text-sm text-white/60">
+                Paste the link to the post that shared a drop. It opens right
+                here, and every drop stays open in the library above.
+              </p>
+              <form
+                onSubmit={onSubmit}
+                className="mt-4 flex flex-col gap-3 sm:flex-row"
+              >
+                <label htmlFor="x-post-url" className="sr-only">
+                  X post link
+                </label>
+                <input
+                  id="x-post-url"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="off"
+                  spellCheck={false}
+                  aria-describedby="x-post-hint"
+                  value={input}
+                  onChange={(event) => {
+                    setInput(event.target.value);
+                    if (result) setResult(null);
+                  }}
+                  placeholder="https://x.com/frankx_ai/status/…"
+                  className="min-h-11 w-full flex-1 rounded-full border border-white/15 bg-black/40 px-4 py-2 text-sm text-white placeholder:text-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-400/15 px-5 py-2 text-sm font-semibold text-emerald-100 transition-colors hover:bg-emerald-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12]"
+                >
+                  Find drop
+                </button>
+              </form>
+            </details>
+            <div aria-live="polite" className="mt-4 empty:hidden">
+              {result?.drop ? (
+                <div>
+                  <p className="mb-3 text-sm font-semibold text-emerald-200">
+                    Here is your drop.
+                  </p>
+                  <DropCard drop={result.drop} compact />
+                </div>
+              ) : result?.message ? (
+                <DropNotice message={result.message} />
+              ) : null}
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );
