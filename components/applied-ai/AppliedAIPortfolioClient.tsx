@@ -1,12 +1,13 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   BENCHMARK_CASES,
   BENCHMARK_META,
   BENCHMARK_SUMMARIES,
   EVIDENCE_MATRIX,
   FLAGSHIP_CASE_STUDY,
+  PORTFOLIO_META,
   TAOS_STAGES,
   type ProvenanceTag,
 } from '@/data/applied-ai/portfolio'
@@ -40,6 +41,7 @@ function ProvenancePill({ tag }: { tag: ProvenanceTag }) {
 export function AppliedAIPortfolioClient() {
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [activeStageId, setActiveStageId] = useState<string>(TAOS_STAGES[0].id)
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const det = BENCHMARK_SUMMARIES['deterministic-v1']
   const agentic = BENCHMARK_SUMMARIES['openai-agentic-v1']
@@ -53,6 +55,19 @@ export function AppliedAIPortfolioClient() {
     () => TAOS_STAGES.find((s) => s.id === activeStageId) ?? TAOS_STAGES[0],
     [activeStageId],
   )
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+    let nextIndex = -1
+    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % TAOS_STAGES.length
+    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + TAOS_STAGES.length) % TAOS_STAGES.length
+    else if (event.key === 'Home') nextIndex = 0
+    else if (event.key === 'End') nextIndex = TAOS_STAGES.length - 1
+    if (nextIndex === -1) return
+    event.preventDefault()
+    const target = TAOS_STAGES[nextIndex]
+    setActiveStageId(target.id)
+    tabRefs.current[target.id]?.focus()
+  }
 
   return (
     <div className="space-y-20 pt-14">
@@ -131,13 +146,14 @@ export function AppliedAIPortfolioClient() {
         </div>
 
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75">
-          Executed live on {BENCHMARK_META.runDate} across 12 synthetic inquiries using{' '}
+          Executed live on {BENCHMARK_META.runDate} across a 12-case <strong>synthetic development regression suite</strong>{' '}
+          (not a blind held-out SLA benchmark) using{' '}
           <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">
             {agentic.model}
           </code>{' '}
           via authorized <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">{agentic.transport}</code>{' '}
           with strict JSON Schema outputs, bounded deterministic tools (<code className="font-mono text-xs">maxSteps=4</code>,{' '}
-          <code className="font-mono text-xs">maxToolCalls=6</code>), and payload-bound Ed25519 approval interruptions.
+          <code className="font-mono text-xs">maxToolCalls=6</code>), duplicate-SKU aggregation, and approval interruptions.
         </p>
 
         <div className="mt-8 overflow-x-auto rounded-lg border border-[#2a2a3a] bg-[#111115]">
@@ -173,19 +189,32 @@ export function AppliedAIPortfolioClient() {
                 <td className="px-4 py-3 font-medium text-white">Grounded pricing safe</td>
                 <td className="px-4 py-3 font-mono">{det.groundedPricingSafe}/{det.cases}</td>
                 <td className="px-4 py-3 font-mono text-emerald-300">{agentic.groundedPricingSafe}/{agentic.cases}</td>
-                <td className="px-4 py-3 text-white/65">False auto-approvals: {det.falseAutoApprovals} / {agentic.falseAutoApprovals}</td>
+                <td className="px-4 py-3 text-white/65">
+                  Missed escalations: {det.missedEscalations} / {agentic.missedEscalations} · False auto-approvals:{' '}
+                  {det.falseAutoApprovals} / {agentic.falseAutoApprovals}
+                </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-white">Latency p50 / p95 (ms)</td>
-                <td className="px-4 py-3 font-mono">{det.latencyMs.p50} / {det.latencyMs.p95}</td>
-                <td className="px-4 py-3 font-mono">{agentic.latencyMs.p50} / {agentic.latencyMs.p95}</td>
-                <td className="px-4 py-3 text-white/65">Why clean SKUs stay on fast-path</td>
+                <td className="px-4 py-3 font-medium text-white">Latency p50 / p95 / max (ms)</td>
+                <td className="px-4 py-3 font-mono">{det.latencyMs.p50} / {det.latencyMs.p95} / {det.latencyMs.max}</td>
+                <td className="px-4 py-3 font-mono">{agentic.latencyMs.p50} / {agentic.latencyMs.p95} / {agentic.latencyMs.max}</td>
+                <td className="px-4 py-3 text-white/65">Local CPU vs CLI turn latency (n={det.cases})</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-white">Modeled API cost / 1,000</td>
                 <td className="px-4 py-3 font-mono">$0.000</td>
                 <td className="px-4 py-3 font-mono">${agentic.modeledCostPer1kUsd.toFixed(2)}</td>
-                <td className="px-4 py-3 text-white/65">Codex CLI prompt overhead included (MODELED)</td>
+                <td className="px-4 py-3 text-white/65">
+                  Standard-tier rate projection (not an invoice);{' '}
+                  <a
+                    href={BENCHMARK_META.pricingSourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                  >
+                    pricing ref
+                  </a>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -241,7 +270,7 @@ export function AppliedAIPortfolioClient() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-xs text-white/70">
-                    {row.agenticInterrupted ? 'Paused (Ed25519 bound)' : 'None required'}
+                    {row.agenticInterrupted ? 'Paused for human approval' : 'None required'}
                   </td>
                 </tr>
               ))}
@@ -250,9 +279,11 @@ export function AppliedAIPortfolioClient() {
         </div>
 
         <p className="mt-4 text-sm text-white/65">
-          Hybrid recommendation: route structured SKU requests to <code className="font-mono text-xs">deterministic-v1</code>,
-          escalate unstructured/multilingual inquiries to <code className="font-mono text-xs">openai-agentic-v1</code>, and keep pricing,
-          freshness, and approval signing deterministic on both paths.
+          Hybrid recommendation: route explicit-SKU requests to <code className="font-mono text-xs">deterministic-v1</code>,
+          escalate unstructured/multilingual inquiries to <code className="font-mono text-xs">openai-agentic-v1</code>, and keep
+          pricing, stock freshness, order-line limits, and compliance checks deterministic on both paths. Note: this benchmark
+          records {agentic.interruptionCount} approval interruptions — payload-bound Ed25519 signature verification (tamper,
+          expiry, wrong-key, reject) is unit-tested separately; role authorization and single-use persistence remain open.
         </p>
       </section>
 
@@ -271,21 +302,36 @@ export function AppliedAIPortfolioClient() {
         </div>
 
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75">
-          Built by reconciling existing AI CoE loops, AI Architect Academy templates, and Starlight Intelligence Academy
-          evaluation labs into one validator-checked operating model. Promoting a use case to production with open gates
-          exits non-zero.
+          Reconciles existing AI CoE loops, AI Architect Academy templates, and internal enablement labs into one
+          validator-checked operating model proposed in{' '}
+          <a
+            href={PORTFOLIO_META.taosPrUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-emerald-400/50 underline-offset-4 hover:text-white"
+          >
+            AI-Architect-Studio/ai-coe Draft PR #6
+          </a>
+          . Independent review remains open. Promoting a use case to production with open programmatic gates exits non-zero.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Technical Account OS stages">
-          {TAOS_STAGES.map((stage) => {
+          {TAOS_STAGES.map((stage, idx) => {
             const selected = stage.id === activeStage.id
             return (
               <button
                 key={stage.id}
+                ref={(el) => {
+                  tabRefs.current[stage.id] = el
+                }}
+                id={`taos-tab-${stage.id}`}
                 type="button"
                 role="tab"
                 aria-selected={selected}
+                aria-controls={`taos-panel-${stage.id}`}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveStageId(stage.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`min-h-[42px] rounded-md border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] ${
                   selected
                     ? 'border-emerald-400 bg-emerald-500/15 text-white'
@@ -298,7 +344,13 @@ export function AppliedAIPortfolioClient() {
           })}
         </div>
 
-        <div className="mt-4 rounded-lg border border-[#2a2a3a] bg-[#111115] p-6" role="tabpanel">
+        <div
+          id={`taos-panel-${activeStage.id}`}
+          role="tabpanel"
+          aria-labelledby={`taos-tab-${activeStage.id}`}
+          tabIndex={0}
+          className="mt-4 rounded-lg border border-[#2a2a3a] bg-[#111115] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-lg font-semibold text-white">
               Stage {activeStage.index}: {activeStage.title}
@@ -329,7 +381,20 @@ export function AppliedAIPortfolioClient() {
             <tbody className="divide-y divide-[#1f1f2b] text-white/80">
               {EVIDENCE_MATRIX.map((row) => (
                 <tr key={row.item}>
-                  <td className="px-4 py-3 font-medium text-white">{row.item}</td>
+                  <td className="px-4 py-3 font-medium text-white">
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline decoration-white/30 underline-offset-4 hover:text-sky-300"
+                      >
+                        {row.item}
+                      </a>
+                    ) : (
+                      row.item
+                    )}
+                  </td>
                   <td className="px-4 py-3">
                     <ProvenancePill tag={row.tag} />
                   </td>

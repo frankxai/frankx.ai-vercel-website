@@ -50,12 +50,13 @@ export default function AppliedAIPortfolioPage() {
           </div>
 
           <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            Production AI architecture, measured before it ships.
+            Stop building agents over missing SKUs.
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
-            Senior enterprise AI ownership comes down to three habits: expose real data and API
-            blockers before choosing a model, compare every agentic workflow against a deterministic
-            baseline, and bind consequential actions to explicit human approval.
+            Live discovery on an active Odoo 19 storefront found 21 catalog rows, zero exposed SKU codes,
+            and a tier-gated API before a single model prompt was deployed. This portfolio documents what
+            followed: deterministic commercial engines, an OpenAI workflow benchmarked against a local
+            regex baseline, and a reusable Technical Account Operating System with fail-closed gates.
           </p>
 
           <nav aria-label="Portfolio sections" className="mt-8 flex flex-wrap gap-3">

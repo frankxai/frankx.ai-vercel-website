@@ -10,6 +10,7 @@ const scopedDirs = [
   path.join(root, 'components/applied-ai'),
   path.join(root, 'data/applied-ai'),
 ]
+const selfTestFile = fileURLToPath(import.meta.url)
 
 function walkFiles(dir) {
   if (!fs.existsSync(dir)) return []
@@ -22,17 +23,14 @@ function walkFiles(dir) {
   return out
 }
 
-const forbiddenPrivatePatterns = [
-  /\bAER\s+GmbH\b/i,
-  /pvlager\.com/i,
-  /\bpv-lager\b/i,
-  /\bSeesen\b/i,
-  /\bRiemer\s+Holding\b/i,
-  /\bRovanjska\b/i,
-  /\bRIAL\s+Energy\b/i,
-  /C:\\Users\\frank/i,
-  /\/Users\/frank/i,
-  /sk-[A-Za-z0-9]{16,}/,
+// Generic structural secret and workstation-path hygiene only.
+// Customer-specific denylist scanning executes outside public repositories.
+const forbiddenGenericPatterns = [
+  { name: 'local-windows-user-path', re: /[A-Za-z]:\\+Users\\+[A-Za-z0-9._-]+/i },
+  { name: 'local-macos-user-path', re: /\/Users\/[A-Za-z0-9._-]+/ },
+  { name: 'api-token-like', re: /\bsk-[A-Za-z0-9_-]{20,}\b/ },
+  { name: 'github-pat-like', re: /\bghp_[A-Za-z0-9]{20,}\b/ },
+  { name: 'private-key-header', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
 ]
 
 const bannedSlopTerms = [
@@ -44,13 +42,13 @@ const bannedSlopTerms = [
   /\bhelper\b/i,
 ]
 
-test('/applied-ai public bundle contains zero private customer identifiers or local paths', () => {
-  const files = scopedDirs.flatMap(walkFiles)
-  assert.ok(files.length >= 4, 'expected app, component, data, and benchmark files under /applied-ai')
+test('/applied-ai public bundle and test source contain zero secrets or local user paths', () => {
+  const files = [...scopedDirs.flatMap(walkFiles), selfTestFile]
+  assert.ok(files.length >= 5, 'expected app, component, data, benchmark, and test files under /applied-ai')
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8')
-    for (const re of forbiddenPrivatePatterns) {
-      assert.equal(re.test(text), false, `Forbidden private pattern ${re} matched in ${path.relative(root, file)}`)
+    for (const { name, re } of forbiddenGenericPatterns) {
+      assert.equal(re.test(text), false, `Forbidden pattern ${name} matched in ${path.relative(root, file)}`)
     }
   }
 })
@@ -69,7 +67,8 @@ test('/applied-ai copy passes anti-slop term check and includes explicit provena
 test('embedded Starlight x OpenAI benchmark JSON is internally consistent', () => {
   const benchPath = path.join(root, 'data/applied-ai/starlight-openai-benchmark.json')
   const bench = JSON.parse(fs.readFileSync(benchPath, 'utf8'))
-  assert.equal(bench.schema, 'starlight.openai-applied-benchmark.v1')
+  assert.equal(bench.schema, 'starlight.openai-applied-benchmark.v2')
+  assert.equal(bench.suiteType, 'synthetic-development-regression')
   assert.equal(bench.cases.length, 12)
   for (const key of ['deterministic-v1', 'openai-agentic-v1']) {
     const s = bench.summaries[key]
@@ -78,6 +77,8 @@ test('embedded Starlight x OpenAI benchmark JSON is internally consistent', () =
     assert.equal(s.decisionCorrect, rows.filter((r) => r.decisionCorrect).length)
     assert.equal(s.groundedPricingSafe, rows.filter((r) => r.groundedPricingSafe).length)
     assert.equal(s.falseAutoApprovals, rows.filter((r) => r.falseAutoApprove).length)
+    assert.equal(s.missedEscalations, rows.filter((r) => r.missedEscalation).length)
+    assert.equal(s.interruptionCount, rows.filter((r) => r.interruptionCreated).length)
     assert.equal(s.schemaValid, rows.filter((r) => r.schemaValid).length)
   }
 })
