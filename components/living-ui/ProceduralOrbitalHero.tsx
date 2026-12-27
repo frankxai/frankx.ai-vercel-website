@@ -51,6 +51,7 @@ export function ProceduralOrbitalHero({
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointerRef = useRef({ x: 0, y: 0 })
+  const phaseRef = useRef(0.6)
   const [presetIdx, setPresetIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const [tier, setTier] = useState<OrbitalTier>('static')
@@ -76,7 +77,6 @@ export function ProceduralOrbitalHero({
     let tabActive = !document.hidden
     let overruns = 0
     let samples = 0
-    let phase = 0
     let lastTs = performance.now()
 
     const renderFrame = (t: number) => {
@@ -143,9 +143,27 @@ export function ProceduralOrbitalHero({
     }
 
     // Always paint one complete resting frame immediately (supports static/reduced-motion)
-    renderFrame(0.6)
+    renderFrame(phaseRef.current)
 
-    if (tier === 'static' || paused) return
+    const handleResize = () => {
+      if (tier === 'static' || paused || !rafId) {
+        renderFrame(phaseRef.current)
+      }
+    }
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null
+    if (ro) {
+      ro.observe(canvas)
+    } else {
+      window.addEventListener('resize', handleResize)
+    }
+    const disconnectResize = () => {
+      if (ro) ro.disconnect()
+      else window.removeEventListener('resize', handleResize)
+    }
+
+    if (tier === 'static' || paused) {
+      return disconnectResize
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -173,7 +191,7 @@ export function ProceduralOrbitalHero({
       if (!visible || !tabActive) return
       const dt = now - lastTs
       lastTs = now
-      phase += Math.min(dt, 48) * 0.001
+      phaseRef.current += Math.min(dt, 48) * 0.001
 
       if (tier === 'full') {
         samples += 1
@@ -188,13 +206,14 @@ export function ProceduralOrbitalHero({
         }
       }
 
-      renderFrame(phase)
+      renderFrame(phaseRef.current)
       rafId = requestAnimationFrame(loop)
     }
 
     rafId = requestAnimationFrame(loop)
     return () => {
       if (rafId) cancelAnimationFrame(rafId)
+      disconnectResize()
       io.disconnect()
       document.removeEventListener('visibilitychange', onVis)
     }

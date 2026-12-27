@@ -83,13 +83,17 @@ export function GsapChoreographyCard({
 
   const reduced = forceReducedMotion || prefersReduced
 
-  useGSAP(
+  const { contextSafe } = useGSAP(
     () => {
       if (reduced && cardRef.current) {
+        gsap.killTweensOf(cardRef.current)
         gsap.set(cardRef.current, { rotateX: 0, rotateY: 0 })
+        if (sheenRef.current) {
+          sheenRef.current.style.opacity = '0'
+        }
       }
     },
-    { scope: cardRef, dependencies: [reduced] },
+    { scope: cardRef, dependencies: [reduced], revertOnUpdate: true },
   )
 
   const handlePointerMove = useCallback(
@@ -100,35 +104,44 @@ export function GsapChoreographyCard({
       const y = e.clientY - rect.top
       const rx = ((y / rect.height) - 0.5) * -4
       const ry = ((x / rect.width) - 0.5) * 4
-      gsap.to(cardRef.current, {
-        rotateX: rx,
-        rotateY: ry,
-        transformPerspective: 900,
-        duration: 0.22,
-        ease: 'power2.out',
-        overwrite: 'auto',
+      const runTilt = contextSafe(() => {
+        if (!cardRef.current) return
+        gsap.to(cardRef.current, {
+          rotateX: rx,
+          rotateY: ry,
+          transformPerspective: 900,
+          duration: 0.22,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        })
       })
+      runTilt()
       sheenRef.current.style.opacity = '1'
       sheenRef.current.style.transform = `translate3d(${x - 160}px, ${y - 160}px, 0)`
     },
-    [reduced, finePointer],
+    [reduced, finePointer, contextSafe],
   )
 
   const handlePointerLeave = useCallback(() => {
     if (!cardRef.current || !sheenRef.current) return
     sheenRef.current.style.opacity = '0'
-    if (reduced) {
-      gsap.set(cardRef.current, { rotateX: 0, rotateY: 0 })
-      return
-    }
-    gsap.to(cardRef.current, {
-      rotateX: 0,
-      rotateY: 0,
-      duration: 0.35,
-      ease: 'power3.out',
-      overwrite: 'auto',
+    const runReset = contextSafe(() => {
+      if (!cardRef.current) return
+      gsap.killTweensOf(cardRef.current)
+      if (reduced) {
+        gsap.set(cardRef.current, { rotateX: 0, rotateY: 0 })
+        return
+      }
+      gsap.to(cardRef.current, {
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.35,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
     })
-  }, [reduced])
+    runReset()
+  }, [reduced, contextSafe])
 
   const toggleExpanded = useCallback(() => setExpanded((prev) => !prev), [])
 

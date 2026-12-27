@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Monitor, Smartphone, Eye } from 'lucide-react'
 
 export interface ComparatorSlot {
@@ -27,6 +28,62 @@ export interface ArenaSplitComparatorProps {
 }
 
 type ViewportMode = 'desktop' | 'mobile' | 'reduced'
+
+const DESKTOP_LOGICAL_WIDTH = 1440
+const MOBILE_LOGICAL_WIDTH = 375
+const FRAME_DISPLAY_HEIGHT = 420
+
+function ScaledViewportStage({
+  logicalWidth,
+  children,
+}: {
+  logicalWidth: number
+  children: (iframeStyle: CSSProperties) => ReactNode
+}) {
+  const measureRef = useRef<HTMLDivElement>(null)
+  const [availableWidth, setAvailableWidth] = useState<number | null>(null)
+
+  useEffect(() => {
+    const node = measureRef.current
+    if (!node) return
+    const update = () => {
+      const next = node.clientWidth
+      if (next > 0) setAvailableWidth(next)
+    }
+    update()
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(update)
+      ro.observe(node)
+      return () => ro.disconnect()
+    }
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const fallbackWidth = logicalWidth === MOBILE_LOGICAL_WIDTH ? MOBILE_LOGICAL_WIDTH : 480
+  const effectiveAvailable = availableWidth ?? fallbackWidth
+  const scale = Math.min(1, Math.max(0.2, effectiveAvailable/logicalWidth))
+  const scaledWidth = Math.round(logicalWidth * scale)
+  const logicalHeight = Math.round(FRAME_DISPLAY_HEIGHT/scale)
+
+  return (
+    <div className="bg-[#09090b] p-3">
+      <div ref={measureRef} className="flex w-full justify-center">
+        <div
+          className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0b]"
+          style={{ width: `${scaledWidth}px`, height: `${FRAME_DISPLAY_HEIGHT}px` }}
+        >
+          {children({
+            width: `${logicalWidth}px`,
+            height: `${logicalHeight}px`,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /**
  * Sandboxed side-by-side blind comparator with 1440px desktop, 375px mobile,
@@ -143,6 +200,7 @@ export function ArenaSplitComparator({
         {slots.map(({ key, data }) => {
           const isWinner = picked === key
           const frameSrcDoc = prepareSrcDoc(data.htmlDoc)
+          const logicalWidth = viewport === 'mobile' ? MOBILE_LOGICAL_WIDTH : DESKTOP_LOGICAL_WIDTH
           return (
             <div
               key={data.id}
@@ -159,13 +217,9 @@ export function ArenaSplitComparator({
                 </span>
               </div>
 
-              <div className="flex justify-center bg-[#09090b] p-3">
-                <div
-                  className={`overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0b] transition-[width] duration-200 ${
-                    viewport === 'mobile' ? 'w-[375px] max-w-full' : 'w-full'
-                  }`}
-                >
-                  {frameSrcDoc ? (
+              {frameSrcDoc ? (
+                <ScaledViewportStage logicalWidth={logicalWidth}>
+                  {(iframeStyle) => (
                     <iframe
                       key={`${data.id}-${viewport}`}
                       title={revealed ? `${data.modelLabel} ${data.modeLabel}` : `Candidate ${key} sandbox`}
@@ -173,9 +227,14 @@ export function ArenaSplitComparator({
                       sandbox="allow-scripts"
                       referrerPolicy="no-referrer"
                       loading="lazy"
-                      className="block h-[420px] w-full bg-[#0a0a0b]"
+                      style={iframeStyle}
+                      className="block border-0 bg-[#0a0a0b]"
                     />
-                  ) : data.sandboxUrl && viewport === 'reduced' ? (
+                  )}
+                </ScaledViewportStage>
+              ) : data.sandboxUrl && viewport === 'reduced' ? (
+                <div className="bg-[#09090b] p-3">
+                  <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0b]">
                     <div className="flex h-[420px] flex-col items-center justify-center gap-3 px-6 text-center text-sm text-zinc-300">
                       <p>Remote iframe paused while reduced-motion preview is active.</p>
                       <a
@@ -187,22 +246,31 @@ export function ArenaSplitComparator({
                         Open live sandbox
                       </a>
                     </div>
-                  ) : data.sandboxUrl ? (
+                  </div>
+                </div>
+              ) : data.sandboxUrl ? (
+                <ScaledViewportStage logicalWidth={logicalWidth}>
+                  {(iframeStyle) => (
                     <iframe
                       title={revealed ? `${data.modelLabel} ${data.modeLabel}` : `Candidate ${key} sandbox`}
                       src={data.sandboxUrl}
                       sandbox="allow-scripts"
                       referrerPolicy="no-referrer"
                       loading="lazy"
-                      className="block h-[420px] w-full bg-[#0a0a0b]"
+                      style={iframeStyle}
+                      className="block border-0 bg-[#0a0a0b]"
                     />
-                  ) : (
+                  )}
+                </ScaledViewportStage>
+              ) : (
+                <div className="bg-[#09090b] p-3">
+                  <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0b]">
                     <div className="flex h-[420px] items-center justify-center px-6 text-center text-sm text-zinc-400">
                       Preview artifact unavailable.
                     </div>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {revealed ? (
                 <div className="grid grid-cols-3 gap-2 border-t border-white/10 px-4 py-3 text-xs">
