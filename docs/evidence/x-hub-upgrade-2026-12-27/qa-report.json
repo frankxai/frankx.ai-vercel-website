@@ -1,0 +1,494 @@
+{
+  "base": "http://127.0.0.1:3117",
+  "generatedAt": "2026-12-27T05:33:49.936Z",
+  "results": [
+    {
+      "route": "hub",
+      "path": "/x",
+      "viewport": "1440",
+      "status": 200,
+      "file": "x-hub-1440.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440,
+        "h1Count": 1,
+        "h1": "The good stuff from X, free in one place.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nFounder\nBuild\nLearn\nCreate\nMusic\nSearch\nExplore AI Architecture\n\nFRANKX.AI/X · FREE DROPS\n\nThe good stuff from X, free in one place.\n\nEvery drop is open right now. Each one links to a public GitHub repo and comes with the prompt to copy; most include an install command.\n\nBrowse all 12 drops\nFollow @frankx_ai on X\nON THE SHELF\n12 drops\nSkill packs\n4\nGuides\n3\nPrompt packs\n4\nAsset pack\n1\n\nThe filters in the library below match these types.\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nStarlight Ski"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "drop",
+      "path": "/x/motion-design-agent-skills",
+      "viewport": "1440",
+      "status": 200,
+      "file": "x-drop-1440.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Motion Design Agent Skills | Free Drop from X | FrankX",
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440,
+        "h1Count": 1,
+        "h1": "Motion Design Agent Skills",
+        "offenders": [],
+        "hasLibrary": false,
+        "libraryCardCount": 0,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": false,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nFounder\nBuild\nLearn\nCreate\nMusic\nSearch\nExplore AI Architecture\nAll drops on frankx.ai/x\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\nView the source on GitHub\nCopy drop link\nWHAT IS INSIDE\nFive focused SKILL.md packs: motion-director, site-motion-excellence-director, remotion-video-agent, generative-media-director, and web-motion-auditor\nWorks with Claude Code, Codex, and Copilot via the skills CLI\nCovers GSAP, Motion, Remotion, Lottie, Rive, and reduced-motion audits\nInstall\nCopy command\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nInspect or verify\nCopy check\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills --list\nCopy the prompt\nCopy prompt\nUse the web-motion-auditor skill to review the animations on this page. Inspect load, hover, focus, click, route transition, scroll, and loading states. Check prefers-reduced-motion, focus visibility, and any motion that blocks reading or interaction. Check performance at desktop and mobil"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "deeplink",
+      "path": "/x?drop=motion-design-agent-skills",
+      "viewport": "1440",
+      "status": 200,
+      "file": "x-deeplink-1440.jpg",
+      "early": {
+        "h1Top": 205,
+        "h1Bottom": 245,
+        "cardTop": 269,
+        "titleTop": 336
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440,
+        "h1Count": 1,
+        "h1": "Here is your drop.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": true,
+        "deepLinkH1": "Here is your drop.",
+        "deepLinkH1Rect": {
+          "top": 205,
+          "bottom": 245
+        },
+        "deepLinkCardRect": {
+          "top": 269,
+          "bottom": 603
+        },
+        "deepLinkTitleRect": {
+          "top": 336,
+          "bottom": 364
+        },
+        "deepLinkInViewport": true,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nFounder\nBuild\nLearn\nCreate\nMusic\nSearch\nExplore AI Architecture\n\nFROM YOUR LINK\n\nHere is your drop.\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nOpen drop\nCopy prompt\nGitHub\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 202"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "hub",
+      "path": "/x",
+      "viewport": "768",
+      "status": 200,
+      "file": "x-hub-768.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "scrollWidth": 768,
+        "h1Count": 1,
+        "h1": "The good stuff from X, free in one place.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\n\nFRANKX.AI/X · FREE DROPS\n\nThe good stuff from X, free in one place.\n\nEvery drop is open right now. Each one links to a public GitHub repo and comes with the prompt to copy; most include an install command.\n\nBrowse all 12 drops\nFollow @frankx_ai on X\nON THE SHELF\n12 drops\nSkill packs\n4\nGuides\n3\nPrompt packs\n4\nAsset pack\n1\n\nThe filters in the library below match these types.\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nStarlight Skills for AI Architects\n\nComposable production-engineering skills "
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "drop",
+      "path": "/x/motion-design-agent-skills",
+      "viewport": "768",
+      "status": 200,
+      "file": "x-drop-768.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Motion Design Agent Skills | Free Drop from X | FrankX",
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "scrollWidth": 768,
+        "h1Count": 1,
+        "h1": "Motion Design Agent Skills",
+        "offenders": [],
+        "hasLibrary": false,
+        "libraryCardCount": 0,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": false,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nAll drops on frankx.ai/x\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\nView the source on GitHub\nCopy drop link\nWHAT IS INSIDE\nFive focused SKILL.md packs: motion-director, site-motion-excellence-director, remotion-video-agent, generative-media-director, and web-motion-auditor\nWorks with Claude Code, Codex, and Copilot via the skills CLI\nCovers GSAP, Motion, Remotion, Lottie, Rive, and reduced-motion audits\nInstall\nCopy command\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nInspect or verify\nCopy check\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills --list\nCopy the prompt\nCopy prompt\nUse the web-motion-auditor skill to review the animations on this page. Inspect load, hover, focus, click, route transition, scroll, and loading states. Check prefers-reduced-motion, focus visibility, and any motion that blocks reading or interaction. Check performance at desktop and mobile widths, then return concrete fixes with file references.\nHow t"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "hub",
+      "path": "/x",
+      "viewport": "390",
+      "status": 200,
+      "file": "x-hub-390.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390,
+        "h1Count": 1,
+        "h1": "The good stuff from X, free in one place.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\n\nFRANKX.AI/X · FREE DROPS\n\nThe good stuff from X, free in one place.\n\nEvery drop is open right now. Each one links to a public GitHub repo and comes with the prompt to copy; most include an install command.\n\nBrowse all 12 drops\nFollow @frankx_ai on X\nON THE SHELF\n12 drops\nSkill packs\n4\nGuides\n3\nPrompt packs\n4\nAsset pack\n1\n\nThe filters in the library below match these types.\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nStarlight Skills for AI Architects\n\nComposable production-engineering skills "
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "drop",
+      "path": "/x/motion-design-agent-skills",
+      "viewport": "390",
+      "status": 200,
+      "file": "x-drop-390.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Motion Design Agent Skills | Free Drop from X | FrankX",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390,
+        "h1Count": 1,
+        "h1": "Motion Design Agent Skills",
+        "offenders": [],
+        "hasLibrary": false,
+        "libraryCardCount": 0,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": false,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nAll drops on frankx.ai/x\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\nView the source on GitHub\nCopy drop link\nWHAT IS INSIDE\nFive focused SKILL.md packs: motion-director, site-motion-excellence-director, remotion-video-agent, generative-media-director, and web-motion-auditor\nWorks with Claude Code, Codex, and Copilot via the skills CLI\nCovers GSAP, Motion, Remotion, Lottie, Rive, and reduced-motion audits\nInstall\nCopy command\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nInspect or verify\nCopy check\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills --list\nCopy the prompt\nCopy prompt\nUse the web-motion-auditor skill to review the animations on this page. Inspect load, hover, focus, click, route transition, scroll, and loading states. Check prefers-reduced-motion, focus visibility, and any motion that blocks reading or interaction. Check performance at desktop and mobile widths, then return concrete fixes with file references.\nHow t"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "hub",
+      "path": "/x",
+      "viewport": "375",
+      "status": 200,
+      "file": "x-hub-375.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 375,
+        "viewportHeight": 812,
+        "scrollWidth": 375,
+        "h1Count": 1,
+        "h1": "The good stuff from X, free in one place.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\n\nFRANKX.AI/X · FREE DROPS\n\nThe good stuff from X, free in one place.\n\nEvery drop is open right now. Each one links to a public GitHub repo and comes with the prompt to copy; most include an install command.\n\nBrowse all 12 drops\nFollow @frankx_ai on X\nON THE SHELF\n12 drops\nSkill packs\n4\nGuides\n3\nPrompt packs\n4\nAsset pack\n1\n\nThe filters in the library below match these types.\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nStarlight Skills for AI Architects\n\nComposable production-engineering skills "
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "drop",
+      "path": "/x/motion-design-agent-skills",
+      "viewport": "375",
+      "status": 200,
+      "file": "x-drop-375.jpg",
+      "early": {
+        "h1Top": null,
+        "h1Bottom": null,
+        "cardTop": null,
+        "titleTop": null
+      },
+      "probe": {
+        "title": "Motion Design Agent Skills | Free Drop from X | FrankX",
+        "viewportWidth": 375,
+        "viewportHeight": 812,
+        "scrollWidth": 375,
+        "h1Count": 1,
+        "h1": "Motion Design Agent Skills",
+        "offenders": [],
+        "hasLibrary": false,
+        "libraryCardCount": 0,
+        "hasDeepLinkCard": false,
+        "deepLinkH1": "",
+        "deepLinkH1Rect": null,
+        "deepLinkCardRect": null,
+        "deepLinkTitleRect": null,
+        "deepLinkInViewport": false,
+        "hasCircleCta": true,
+        "hasFollow": false,
+        "bodyTextStart": "Skip to content\nFrankX.AI\nAll drops on frankx.ai/x\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\nView the source on GitHub\nCopy drop link\nWHAT IS INSIDE\nFive focused SKILL.md packs: motion-director, site-motion-excellence-director, remotion-video-agent, generative-media-director, and web-motion-auditor\nWorks with Claude Code, Codex, and Copilot via the skills CLI\nCovers GSAP, Motion, Remotion, Lottie, Rive, and reduced-motion audits\nInstall\nCopy command\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nInspect or verify\nCopy check\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills --list\nCopy the prompt\nCopy prompt\nUse the web-motion-auditor skill to review the animations on this page. Inspect load, hover, focus, click, route transition, scroll, and loading states. Check prefers-reduced-motion, focus visibility, and any motion that blocks reading or interaction. Check performance at desktop and mobile widths, then return concrete fixes with file references.\nHow t"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    },
+    {
+      "route": "deeplink",
+      "path": "/x?drop=motion-design-agent-skills",
+      "viewport": "375",
+      "status": 200,
+      "file": "x-deeplink-375.jpg",
+      "early": {
+        "h1Top": 165,
+        "h1Bottom": 201,
+        "cardTop": 225,
+        "titleTop": 318
+      },
+      "probe": {
+        "title": "Free Drops from X | Skills, Guides & Prompts | FrankX",
+        "viewportWidth": 375,
+        "viewportHeight": 812,
+        "scrollWidth": 375,
+        "h1Count": 1,
+        "h1": "Here is your drop.",
+        "offenders": [],
+        "hasLibrary": true,
+        "libraryCardCount": 12,
+        "hasDeepLinkCard": true,
+        "deepLinkH1": "Here is your drop.",
+        "deepLinkH1Rect": {
+          "top": 165,
+          "bottom": 201
+        },
+        "deepLinkCardRect": {
+          "top": 225,
+          "bottom": 864
+        },
+        "deepLinkTitleRect": {
+          "top": 318,
+          "bottom": 374
+        },
+        "deepLinkInViewport": true,
+        "hasCircleCta": true,
+        "hasFollow": true,
+        "bodyTextStart": "Skip to content\nFrankX.AI\n\nFROM YOUR LINK\n\nHere is your drop.\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nnpx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y\nOpen drop\nCopy prompt\nGitHub\n\nLIBRARY\n\nBrowse all drops\n\nEvery drop is free and open here. No follow, no email, no post link needed.\n\nAll 12\nSkills 4\nGuides 3\nPrompts 4\nAssets 1\nSKILL PACK\nCC0-1.0\n27 DEC 2026\nMotion Design Agent Skills\n\nFive installable SKILL.md workflows for AI coding agents: motion direction, cinematic site choreography, Remotion video, generative media, and web motion audits.\n\n#skills\n#motion\n#gsap\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nClaude Skills Library & Eval Kit\n\n148 open Agent Skills for Claude Code and skills-aware runtimes, plus the offline Skills Eval Kit to lint frontmatter, trigger overlap, secret patterns, and broken references.\n\n#skills\n#claude-code\n#evals\nOpen drop\nGitHub\nSKILL PACK\nMIT\n27 DEC 2026\nStarlight Skills for AI Architects\n\nComposable production-engi"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "500 http://127.0.0.1:3117/api/auth/session",
+        "404 http://127.0.0.1:3117/_vercel/insights/script.js",
+        "404 http://127.0.0.1:3117/_vercel/speed-insights/script.js"
+      ],
+      "failures": []
+    }
+  ],
+  "ssrResults": [
+    {
+      "name": "deeplink-match-ssr",
+      "path": "/x?drop=motion-design-agent-skills",
+      "status": 200,
+      "htmlBytes": 154798,
+      "missing": [],
+      "foundExcluded": [],
+      "failures": []
+    },
+    {
+      "name": "deeplink-miss-ssr",
+      "path": "/x?drop=not-a-real-drop",
+      "status": 200,
+      "htmlBytes": 150700,
+      "missing": [],
+      "foundExcluded": [],
+      "failures": []
+    },
+    {
+      "name": "hub-ssr",
+      "path": "/x",
+      "status": 200,
+      "htmlBytes": 161219,
+      "missing": [],
+      "foundExcluded": [],
+      "failures": []
+    }
+  ],
+  "ogChecks": [
+    {
+      "path": "/x/opengraph-image",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 80507,
+      "isPng": true
+    },
+    {
+      "path": "/x/motion-design-agent-skills/opengraph-image",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 82932,
+      "isPng": true
+    },
+    {
+      "path": "/x/not-a-real-drop",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 42125,
+      "isPng": false
+    },
+    {
+      "path": "/x/not-a-real-drop/opengraph-image",
+      "status": 404,
+      "contentType": "text/plain;charset=UTF-8",
+      "bytes": 9,
+      "isPng": false
+    }
+  ],
+  "failures": []
+}

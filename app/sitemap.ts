@@ -32,6 +32,38 @@ function getSlugFromFilename(filename: string): string {
   return filename.replace(/\.mdx$/, '')
 }
 
+// Track excluded blog paths (draft, noindex, or unlisted archive) so the
+// route-index auto-discovery safety net below never re-adds them to sitemap.xml.
+function getExcludedBlogPaths(): string[] {
+  const blogDir = path.join(process.cwd(), 'content/blog')
+  try {
+    const files = fs.readdirSync(blogDir)
+    const excluded: string[] = []
+    for (const file of files) {
+      if (!file.endsWith('.mdx')) continue
+      const slug = getSlugFromFilename(file)
+      if (!isCanonicalBlogSlug(slug)) {
+        excluded.push(`/blog/${slug}`)
+        continue
+      }
+      try {
+        const content = fs.readFileSync(path.join(blogDir, file), 'utf8')
+        const { data } = matter(content)
+        if (data.draft === true || data.noindex === true) {
+          excluded.push(`/blog/${slug}`)
+        } else if (data.unlisted === true && data.lane !== 'buyer-guide' && data.lane !== 'deals') {
+          excluded.push(`/blog/${slug}`)
+        }
+      } catch {
+        /* ignore unreadable file */
+      }
+    }
+    return excluded
+  } catch {
+    return []
+  }
+}
+
 // Get all blog slugs with dates from content/blog directory
 function getBlogEntries(): { slug: string; date: string }[] {
   const blogDir = path.join(process.cwd(), 'content/blog')
@@ -49,6 +81,7 @@ function getBlogEntries(): { slug: string; date: string }[] {
           const content = fs.readFileSync(path.join(blogDir, file), 'utf8')
           const { data } = matter(content)
           if (data.draft === true || data.noindex === true) return null
+          if (data.unlisted === true && data.lane !== 'buyer-guide' && data.lane !== 'deals') return null
           return { slug, date: data.lastUpdated || data.date || '' }
         } catch {
           return { slug, date: '' }
@@ -173,6 +206,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // investor excluded: legal read of investor copy pending
     ...agenticRoles.filter((role) => role.slug !== 'investor').map((role) => ({ url: `/agentic-creator/${role.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
     { url: '/blog', priority: 0.9, changeFrequency: 'daily' as const },
+    { url: '/deals', priority: 0.85, changeFrequency: 'weekly' as const },
     { url: '/magazine', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/playbooks', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/journal', priority: 0.8, changeFrequency: 'daily' as const },
@@ -232,6 +266,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/newsletter/archive',
     '/workshops',
     '/orchestrator-lab',
+    '/orchestrator-lab/talks',
     '/team',
   ]
 
@@ -897,6 +932,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/founders-circle/apply',
     '/inner-circle/vault-preview',
     '/research/sources',
+    ...getExcludedBlogPaths(),
     ...researchDomains
       .filter((domain) => domain.slug !== 'agentic-life-observatory')
       .map((domain) => `/research/${domain.slug}`),

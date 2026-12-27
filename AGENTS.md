@@ -186,6 +186,21 @@ Multiple harnesses (Claude, Codex, Gemini, Grok, Cursor, Cline) may work this re
 
 Before work on interfaces, editorial experiences, or brand and media assets, read the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) and record the revision in the handoff. Resolve the owning product, Figma, brand pack, and VIS authorities for the change. Hold generation and release of owned identity when its source or approval is unresolved. Apply the repository's existing checks and attach the workflow, responsive, provenance, and independent review evidence the constitution requires.
 
+## Marketing brief: read before public copy or page work
+
+Current brief: https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/main/brand-packs/frankx/PRODUCT-MARKETING.md
+
+It names the buyer, the one action per page, three leading sites to compare with, and wording Frank has rejected.
+
+- Open https://frankx.ai first. The live site and this repo's release records decide what exists, what is open and what it costs. The brief can lag behind them.
+- For the buyer, the positioning and rejected wording, the brief leads over older notes in this repo. For tone, keep the FrankX voice sources listed below.
+- The protected homepage contract, the claims rules and the release gates in this file still apply.
+- Sample headlines, in the brief or anywhere else in the brand pack, are candidates. Never publish one as approved copy.
+- A new headline says what the reader gets. Proof sits beside it and is never the headline. No question headlines, riddles or invented scenarios.
+- This section covers new and requested work. It is not a reason to rewrite a page Frank has approved. If a live page breaks the brief, report it.
+- If the brief cannot be opened, say so and stop the copy work. Do not write it from memory.
+- Name the brief's commit in the handoff and in any delegated task.
+
 ## 4. Brand + content discipline
 
 - **Voice:** "Founder. AI Architect. Humble Excellence." — direct, technical, results-first. Speak to one avatar: the founder; entrepreneur, solopreneur, coach, and creator-led operator are founder contexts.

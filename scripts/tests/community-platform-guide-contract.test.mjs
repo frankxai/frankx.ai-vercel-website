@@ -97,7 +97,7 @@ test('platform registry is one valid, dated, source-backed 71-row dataset', () =
     assert.equal(row.length, 20, `row ${index + 2} must have 20 columns`)
     assert.match(row[18], /^https:\/\//, `${row[0]} must have at least one HTTPS source`)
     assert.ok(
-      ['2026-07-27', '2026-07-28'].includes(row[19]),
+      row[0] === 'Circle' ? row[19] === '2026-12-25' : ['2026-07-27', '2026-07-28'].includes(row[19]),
       `${row[0]} must carry an approved verification date`
     )
   }
@@ -220,7 +220,46 @@ test('bespoke Open Graph route produces a 1200 by 630 social card', () => {
   const route = fs.readFileSync(ogRoutePath, 'utf8')
   assert.match(route, /variant === 'community-platforms'/)
   assert.match(route, /Circle vs Custom/)
+  assert.match(route, /71 PLATFORMS/)
   assert.match(route, /Circle Business for the 90-day pilot/)
   assert.match(route, /width: 1200/)
   assert.match(route, /height: 630/)
+})
+
+test('Circle disclosure precedes a single sponsored action and keeps evidence links clean', () => {
+  const guide = fs.readFileSync(contentPath, 'utf8')
+  const shell = fs.readFileSync(componentPath, 'utf8')
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/affiliate/programs.json'), 'utf8'))
+  const matches = registry.programs.filter(program => program.tool === 'Circle')
+  assert.equal(matches.length, 1)
+  const [partner] = matches
+  assert.equal(new URL(partner.ourLink).origin, 'https://try.circle.so')
+  assert.equal(new URL(partner.ourLink).search, '')
+  assert.ok(partner.useHop && partner.hasProgram)
+  assert.equal(partner.cookieDays, 90)
+  assert.ok(shell.includes('Circle pays me') && shell.indexOf('Circle pays me') < shell.indexOf('<h1'))
+  assert.match(guide, /Circle pays me a commission[^\n]*href="\/go\/circle" rel="sponsored nofollow noopener"/)
+  assert.equal(guide.split('/go/circle').length - 1, 1)
+  assert.doesNotMatch(guide, /no disclosed commercial|MCP on Business\+|adds MCP|try\.circle\.so/)
+  assert.ok(guide.includes('https://circle.so/pricing') && guide.includes('https://api.circle.so/mcp'))
+  assert.doesNotMatch(fs.readFileSync(matrixPath, 'utf8'), /try\.circle\.so|\/go\/circle/)
+})
+
+test('the first week and technical guide are discoverable and contain no referral hops', () => {
+  const index = fs.readFileSync(path.join(root, 'app/guides/GuidesPageClient.tsx'), 'utf8')
+  for (const slug of ['circle-community-onboarding', 'circle-mcp-ai-coach']) {
+    assert.ok(index.includes(slug))
+    const page = fs.readFileSync(path.join(root, 'content/guides', slug + '.mdx'), 'utf8')
+    assert.doesNotMatch(page, /try\.circle\.so|\/go\/circle|mail\.google\.com|partnerstack\.com/)
+    assert.ok(page.includes('faqs:') && page.includes('/guides/community-platform-for-creators'))
+  }
+  const coach = path.join(root, 'public/downloads/community-coach')
+  const skill = fs.readFileSync(path.join(coach, 'SKILL.md'), 'utf8')
+  const cases = parseCsv(fs.readFileSync(path.join(coach, 'review.csv'), 'utf8'))
+  assert.equal(cases.length, 7)
+  for (const row of cases.slice(1)) {
+    assert.equal(row.length, 9)
+    assert.ok(skill.includes(row[2]))
+    assert.ok(!skill.includes(row[1]), 'keep the test prompt out of the skill')
+  }
 })

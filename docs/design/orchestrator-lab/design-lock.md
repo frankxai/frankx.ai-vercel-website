@@ -1,45 +1,43 @@
-# The Orchestrator Lab, /orchestrator-lab
+# /orchestrator-lab: design lock
 
-Design kernel e25fab4c5a0dac2ea8c7b91e9397972f5af4b454 (Frontier Experience Constitution). Brand pack: FrankX. Base revision 0fa1f77.
+24 December 2026. Replaces the page that opened with "Your agents are waiting on you."
 
-**Reader and job.** A founder, architect or senior professional who uses AI most days and answers for what it does. The page should make them ask for a 20-minute call.
+## Why it changed
 
-**Capture.** The route is new, so there is no earlier version to capture. `/lab`, `/labs` and `/cohorts` are unchanged.
+Frank asked to study the AI labs and frontier companies first: their language, their look, and how they explain a product. We read 43 of their pages on 24 December 2026 and looked at every first screen.
 
-## Three directions
-
-| | Opens with | Verdict |
+| What they do | What we had | What we do now |
 |---|---|---|
-| 1. The forks | Six steel tuning forks and one gold one | **Chosen.** One object explains the offer: agents do the playing, a person gives the note. It also belongs to Frank, who composes. |
-| 2. The score | The timeline of a real run | Kept as the lower half of the scene. Alone it reads as a project plan. |
-| 3. The letter | A client letter with a guess in it | Kept as the second section. Alone it hides what is for sale. |
+| Name a capability or a category in the headline, about six words | Opened with the visitor's problem | "Build the intelligence your company runs on." |
+| Show one precise object that is the product | An invented inbox with five rows | A drawing of the system a member builds |
+| Publish their own measurements | A test under small print | Take a part out of the drawing and see the measured result |
+| Regular weight, wide space, one accent with a meaning | Heavy type and orange fields | Medium Geist, black and paper, gold only for the human |
+| A claim, then its meaning in a lighter tone | Headline plus paragraph | The same two tones in every section |
 
 ## Decisions
 
-- **Soul spectrum only.** Two golds (`#e9b65a`, `#f0c274`) are sampled from the lit fork, so the button and the metal match. No emerald or cyan in the page body.
-- **One serif word**, "note", in the headline. Poppins and Inter do everything else.
-- **One set piece.** The scene is rendered eight times for each screen shape: once dim, then once for each fork's own light. The page stacks the renders with `screen` and changes opacity, so the light follows the pointer and the recorded run. There is no WebGL and no canvas. All sixteen images together stay under 200 KB.
-- **Sound is asked for.** Forks ring when clicked, or when the reader starts the run. Nothing plays by itself. Pitches are A major; the reader's fork is A.
-- **Reduced motion.** No arrival sweep and no easing between light levels. The run still plays because the reader starts it. Everything readable without it.
-- **No text animation**, no scroll pinning, no countdown, no crossed-out price.
-- **The music dock** uses the existing corner chip on this route, as on `/blueprints`. The wide bar covered the timeline.
+- **Drawing.** Six plates, one for each week. Every number beside them belongs to the reference system: nine decisions and one stop in `mission.json`, five entries in `memory.jsonl`, three context files, five allowed actions and one that needs approval, six cases with three runs.
+- **Switches.** Three setups: everything in place, without memory, only the request. Taking a part out always makes the result worse, and a test checks that. The result is said in words first, with the count beside each setup. All were measured on 22 December 2026. The run without the three files and the runs with a second agent stay in the download, and the four-agent run is quoted in week four.
+- **Music button.** On phones it is hidden on this page until a track is loaded, because it covered the labels of the drawing.
+- **Gold.** Only for you, the founder: the top plate, the one action that needs approval, and the gold fork.
+- **Sound.** The forks stay, silent until touched.
+- **Motion.** The plates settle once, a signal runs down the stack, a removed plate slides out. With reduced motion everything stands still.
+- **Unchanged.** Price, dates, refund terms, what is included, the form.
 
-- **Phones get a call bar** between the first screen and the form, because the form sits far down the page.
+## References
 
-## Independent review, 22 December
+Primary: Linear and Vercel, both already named in `taste.md`, for type, tone and space. Borrowed as principles: the diagram as the product (Inferact, Prime Intellect), the own benchmark on the front page (Cognition), the program described by what it makes of people (Y Combinator, Palantir AIP Bootcamp). No palette, typeface or graphic was copied.
 
-A separate reviewer on another model read and used the production build and asked for changes. Fixed: the page did not say it replays the one six-agent run in five that failed; the heading above the measurements claimed too much; the answer appeared off screen; payment terms and entry requirements were missing; phones had a long way to the form; the replay speed was not stated. Not changed: keyboard users pass the seven forks before the play button. The first frame on slow 4G arrives at 3.1 s, held by the site-wide stylesheet, as on `/cohorts`.
+## Assets
 
-## Evidence behind the copy
+The photograph of Frank is real and unchanged, cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`. The forks are renders made with `scripts/design/orchestrator-lab-forks.py`. The drawing is SVG in `components/orchestrator-lab/Blueprint.tsx`.
 
-`public/data/orchestrator-lab/test-2026-12-22.json` holds every prompt, output, time, cost and grade. `scripts/tests/orchestrator-lab.test.mjs` fails if a number, quote or timing on the page stops matching it.
+## Blind comparison, 24 December 2026
 
-The first grading rule for the bakers was wrong and was corrected before publication. The page says so.
+Two fresh reviewers played founders with 18 and 25 people. They compared this page with the closest competing founder course, on phone and desktop, in opposite order and with brand headers hidden. Both chose this page: 72 and 65 out of 100 sure on the phone, 66 and 70 on the desktop. Reasons: price, dates and refund are visible before the call. The competitor won on named customers and visible instructors. Both hesitated here at "no reviews to show you yet" and at a benchmark we wrote ourselves.
 
-Not claimed: that the finding holds beyond these two jobs, any income, any outcome for a past member (there are none yet).
+Limits: both reviewers are models from the provider that built the page. One said it could guess the owner, because project instructions name Frank. This does not replace a reviewer from another provider or a founder.
 
-## Sources
+## Still missing
 
-- Renders: `scripts/design/orchestrator-lab-forks.py`, made for this page. No stock, no generated imagery.
-- Photo: cropped from `public/images/portraits/frank-presenting-oracle-2025.jpg`, already published on `/about`. The slide is outside the crop.
-- Talks: public YouTube videos, linked and not embedded. The list is free and asks for nothing.
+Quotes from real people, with their names. A second provider's visual review. Safari, Firefox and real phones.

@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
 
 const FIELD =
-  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-[#f0c274] focus-visible:ring-1 focus-visible:ring-[#f0c274]'
+  'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-white focus-visible:ring-1 focus-visible:ring-white'
 
 /** Hidden from people and meant for bots. Not called "website", because browsers fill that in for real visitors. */
 const TRAP = 'leave_blank'
@@ -16,6 +16,23 @@ export function CallForm(): ReactElement {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [ackSent, setAckSent] = useState(false)
   const [error, setError] = useState('')
+  const job = useRef<HTMLTextAreaElement>(null)
+  const started = useRef('')
+
+  // The job list further up starts the text for the reader.
+  useEffect(() => {
+    const pick = (e: MouseEvent) => {
+      const name = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-job]')?.dataset.job : undefined
+      const field = job.current
+      if (!name || !field) return
+      // Only an empty field or our own untouched text is replaced, never what the reader wrote.
+      if (field.value.trim() && field.value !== started.current) return
+      started.current = `I’d hand over: ${name.toLowerCase()}. `
+      field.value = started.current
+    }
+    document.addEventListener('click', pick)
+    return () => document.removeEventListener('click', pick)
+  }, [])
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -34,7 +51,7 @@ export function CallForm(): ReactElement {
           name: text('name'),
           email: text('email'),
           company: text('company'),
-          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe mission: ${text('job')}`,
+          message: `Orchestrator Lab, request for a 20-minute call.\n\nThe job: ${text('job')}`,
           website: text(TRAP),
           source: '/orchestrator-lab',
           consent: data.get('consent') === 'on',
@@ -59,9 +76,9 @@ export function CallForm(): ReactElement {
   if (status === 'done') {
     return (
       <div role="status">
-        <h3 className="font-display text-3xl font-semibold tracking-tight text-white">Your request is in.</h3>
+        <h3 className="text-3xl font-medium tracking-tight text-white">Your request is in.</h3>
         <p className="mt-4 text-[17px] leading-relaxed text-white/75">
-          {ackSent ? 'A confirmation is on its way to your inbox. ' : ''}Frank replies with a few times for the call, usually within two working days.
+          {ackSent ? 'A confirmation is on its way to your inbox. ' : ''}Frank writes back with a few times for the call, usually within two working days.
         </p>
       </div>
     )
@@ -84,8 +101,8 @@ export function CallForm(): ReactElement {
         <input name="company" required maxLength={200} autoComplete="organization" className={FIELD} />
       </label>
       <label className="block text-[15px] font-medium text-white">
-        What should your system take on?
-        <textarea name="job" required rows={3} maxLength={3000} placeholder="Proposals. It drafts them, and knows what we promised last time…" className={FIELD} />
+        Which job would you hand over first?
+        <textarea ref={job} name="job" required rows={4} maxLength={3000} placeholder="For example: we send about 40 quotes a month and I check every one myself." className={FIELD} />
       </label>
       <div className="hidden" aria-hidden>
         <label>
@@ -94,14 +111,14 @@ export function CallForm(): ReactElement {
         </label>
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] text-white/75">
-        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-[#e9b65a]" />
+        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-white" />
         Frank may write to me about this request.
       </label>
       {error && <p role="alert" className="text-[15px] text-[#ffb4a2]">{error}</p>}
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex min-h-[52px] items-center rounded-full bg-[#e9b65a] px-8 text-base font-semibold text-[#171107] outline-none transition-[background-color,transform] duration-150 hover:bg-[#f4c87a] focus-visible:ring-2 focus-visible:ring-[#f0c274] focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
+        className="inline-flex min-h-[52px] items-center rounded-full bg-white px-8 text-base font-medium text-[#0a0a0b] outline-none transition-[background-color,transform] duration-150 hover:bg-white/85 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-void active:scale-[0.98] disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Ask for a 20-minute call'}
       </button>
