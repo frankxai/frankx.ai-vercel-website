@@ -1,0 +1,1489 @@
+{
+  "schemaVersion": "starlight.design-arena-round.v1",
+  "roundId": "round-2026-12-27-web-craft-01",
+  "title": "Web Craft Arena Round 1 — Conversion, Motion, and Procedural 3D",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T11:18:38.725Z",
+  "browser_capture_status": "pending_live_render",
+  "limitations": [
+    "Includes 24 source-based blind cross-provider verdict(s) without live browser rendering.",
+    "Single run per brief per contestant; treat 1-3 point swings as directional signal, not a global vendor leaderboard.",
+    "Self-contained HTML artifacts are designed for strict sandbox='allow-scripts' (connect-src 'none') iframes with zero external CDN dependencies."
+  ],
+  "scoring": {
+    "mechanicalWeight": 0.5,
+    "blindJudgeWeight": 0.5,
+    "note": "Live browser CWV/screenshot capture is tracked separately under browser_capture_status until rendered via headless Chromium outside local RAM HOLD."
+  },
+  "briefs": [
+    {
+      "id": "B1-kernel-launch",
+      "title": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "weight": 0.4,
+      "summary": "High-converting, agent-readable launch surface for Starlight Kernel (open-source agent governance kernel where the customer's agent is the runtime).",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external scripts, fonts, CDNs, or network fetches).",
+        "Clear 5-second value proposition in sentence case above the fold: what Starlight Kernel does, who it serves (AI engineers and founders running multi-agent repos), and the smallest next action.",
+        "Copyable CLI install command (`npx @starlightintelligence/kernel init`) with real clipboard/fallback feedback inside a `role=\"status\"` or `aria-live=\"polite\"` region.",
+        "Waitlist-first capture form (no fake checkout, no fake timers, no invented seat counts or customer quotes) with explicit `<label for>`, inline validation, and clear success/error status text readable by both humans and browser agents.",
+        "Synchronized visible HTML facts and valid `<script type=\"application/ld+json\">` SoftwareApplication/WebPage structured data matching the visible product name and description.",
+        "Mobile-native CSS: `viewport-fit=cover`, safe-area padding, `100dvh` (never `100vh`), body font size >= 16px, `:focus-visible` outlines, `@media (hover: hover) and (pointer: fine)` hover guards, `prefers-reduced-motion: reduce` support.",
+        "Zero AI-slop refusal phrases (no delve, unleash, empower, supercharge, revolutionary, next-level, seamless, game-changing, unlock the power)."
+      ]
+    },
+    {
+      "id": "B2-gsap-living-cards",
+      "title": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "weight": 0.35,
+      "summary": "Interactive 3-card Living Motion showcase demonstrating FLIP-style state expansion, compositor-only choreography, pointer shimmer, keyboard navigation, and instant reduced-motion parity.",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external GSAP/CDN script tags; implement deterministic spring/easing timeline choreography natively in JS/CSS).",
+        "Three distinct interactive cards representing real Starlight capabilities: (1) Context Ledger, (2) Cross-Provider PR Gate, (3) Living Design Contract. Clicking or pressing Enter/Space expands a card into a detailed inspection panel using FLIP-style transform interpolation (compositor-only `transform` and `opacity`, no layout-thrashing width/height/top/left keyframes).",
+        "Pointer-tracking sheen/parallax strictly guarded behind `@media (hover: hover) and (pointer: fine)` and disabled under `prefers-reduced-motion: reduce`.",
+        "Full keyboard navigation: Tab focus order, visible `:focus-visible` ring, Enter/Space toggle, Escape closes expanded state and restores focus to the trigger card.",
+        "Explicit Reduced Motion preview toggle button allowing a visitor to compare live motion vs static reduced-motion state without changing OS settings, announced via `role=\"status\"`.",
+        "Include `<main>`, single `<h1>`, monotonic headings, valid JSON-LD, `viewport-fit=cover`, `100dvh` safe height, body >= 16px, and zero AI-slop phrases."
+      ]
+    },
+    {
+      "id": "B3-procedural-webgl-gate",
+      "title": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "weight": 0.25,
+      "summary": "Interactive procedural WebGL2 cosmic gate hero artifact (with automatic Canvas2D fallback, FPS frame governor, IntersectionObserver pause, and full/lite/static tier degradation).",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external `.glb`, textures, Three.js CDNs, or network requests).",
+        "Render a crisp, layered procedural geometric gate / concentric harmonic ring field using WebGL2 fragment/vertex shaders (with automatic Canvas2D fallback when WebGL2 is unavailable).",
+        "Implement explicit 3-tier adaptive rendering matching the Starlight Liquid contract: `full` (WebGL2 animated shader), `lite` (low-cost Canvas2D or static gradient fallback triggered on sustained >24ms frame budget or saveData), and `static` (`prefers-reduced-motion: reduce` single resting frame with zero active `requestAnimationFrame` loop).",
+        "Pause rendering cleanly via `IntersectionObserver` when offscreen and `document.visibilitychange` when tab is hidden.",
+        "Interactive controls: harmonic frequency selector (3 distinct presets updating uniform/geometry live), pointer tilt/orbit input (guarded for touch/reduced-motion), Pause/Resume button, and live tier readout in a `role=\"status\"` region.",
+        "Zero layout shift around the canvas container (`aspect-ratio` or explicit bounds), semantic `<main>` + single `<h1>` + valid JSON-LD + `viewport-fit=cover` + `100dvh` safe layout + >= 16px body + zero AI-slop phrases."
+      ]
+    }
+  ],
+  "summary": {
+    "totalEntries": 18,
+    "totalJudgments": 24,
+    "scoreSpread": 18,
+    "separationCheckPassed": true,
+    "meanDeltaMechanical": -1.33,
+    "meanDeltaJudge": -4.07,
+    "meanDeltaOverall": -2.7
+  },
+  "skillLift": [
+    {
+      "briefId": "B1-kernel-launch",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "rawMechanical": 100,
+      "sdkMechanical": 100,
+      "deltaMechanical": 0,
+      "rawJudge": 73,
+      "sdkJudge": 63.6,
+      "deltaJudge": -9.4,
+      "rawOverall": 86.5,
+      "sdkOverall": 81.8,
+      "deltaOverall": -4.7
+    },
+    {
+      "briefId": "B1-kernel-launch",
+      "model": "claude-sonnet-5-6",
+      "rawMechanical": 100,
+      "sdkMechanical": 94,
+      "deltaMechanical": -6,
+      "rawJudge": 74,
+      "sdkJudge": 72,
+      "deltaJudge": -2,
+      "rawOverall": 87,
+      "sdkOverall": 83,
+      "deltaOverall": -4
+    },
+    {
+      "briefId": "B2-gsap-living-cards",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "rawMechanical": 100,
+      "sdkMechanical": 100,
+      "deltaMechanical": 0,
+      "rawJudge": 81,
+      "sdkJudge": 72.4,
+      "deltaJudge": -8.6,
+      "rawOverall": 90.5,
+      "sdkOverall": 86.2,
+      "deltaOverall": -4.3
+    },
+    {
+      "briefId": "B2-gsap-living-cards",
+      "model": "claude-sonnet-5-6",
+      "rawMechanical": 94,
+      "sdkMechanical": 96,
+      "deltaMechanical": 2,
+      "rawJudge": 76,
+      "sdkJudge": 84,
+      "deltaJudge": 8,
+      "rawOverall": 85,
+      "sdkOverall": 90,
+      "deltaOverall": 5
+    },
+    {
+      "briefId": "B3-procedural-webgl-gate",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "rawMechanical": 100,
+      "sdkMechanical": 100,
+      "deltaMechanical": 0,
+      "rawJudge": 82,
+      "sdkJudge": 73.6,
+      "deltaJudge": -8.4,
+      "rawOverall": 91,
+      "sdkOverall": 86.8,
+      "deltaOverall": -4.2
+    },
+    {
+      "briefId": "B3-procedural-webgl-gate",
+      "model": "claude-sonnet-5-6",
+      "rawMechanical": 100,
+      "sdkMechanical": 96,
+      "deltaMechanical": -4,
+      "rawJudge": 86,
+      "sdkJudge": 82,
+      "deltaJudge": -4,
+      "rawOverall": 93,
+      "sdkOverall": 89,
+      "deltaOverall": -4
+    }
+  ],
+  "entries": [
+    {
+      "id": "B1-kernel-launch--deepseek-v41-flash-raw",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "deepseek-v41-flash-raw",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "raw-one-shot",
+      "bytes": 47268,
+      "sha256": "6161e8290633ee212b2091af5dfd3ac8a42db1c74c76284f4039fec9cf6ec218",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 73,
+      "overallScore": 86.5
+    },
+    {
+      "id": "B1-kernel-launch--deepseek-v41-flash-sdk",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "deepseek-v41-flash-sdk",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 28433,
+      "sha256": "19eefb03f273adce740000b7942086cb8d2ea318de5e086f2127cac2fef59cd5",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 3,
+      "judgeTies": 0,
+      "blindJudgeScore": 63.6,
+      "overallScore": 81.8
+    },
+    {
+      "id": "B1-kernel-launch--claude-sonnet-56-raw",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "claude-sonnet-56-raw",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "raw-one-shot",
+      "bytes": 12294,
+      "sha256": "b1af0f81beafd6f58ff1419df24db9e98e52698126003619a26c6a66ba16d480",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 1,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 74,
+      "overallScore": 87
+    },
+    {
+      "id": "B1-kernel-launch--claude-sonnet-56-sdk",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "claude-sonnet-56-sdk",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "sdk-assisted",
+      "bytes": 11712,
+      "sha256": "b053a55281a1f8efb873e589024f1ff8098ca655e5b866723ee300eb0e2ec224",
+      "mechanicalScore": 94,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 19
+      },
+      "passedRules": 17,
+      "totalRules": 18,
+      "failedRules": [
+        {
+          "id": "kernel-cli-copy-and-waitlist",
+          "bucket": "craft_depth",
+          "lostPoints": 6,
+          "evidence": "cliAndWaitlist=false"
+        }
+      ],
+      "judgeWins": 1,
+      "judgeLosses": 1,
+      "judgeTies": 0,
+      "blindJudgeScore": 72,
+      "overallScore": 83
+    },
+    {
+      "id": "B1-kernel-launch--glm-53-sdk",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "glm-53-sdk",
+      "model": "vercel/zai/glm-5.3",
+      "vendor": "zai",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 14965,
+      "sha256": "d7020901e16ca33c7f1dd99435e50f36f97a9c505937ed74bf58a08fecbf64b4",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 0,
+      "judgeLosses": 4,
+      "judgeTies": 0,
+      "blindJudgeScore": 54,
+      "overallScore": 77
+    },
+    {
+      "id": "B1-kernel-launch--gpt-63-astra-sdk",
+      "briefId": "B1-kernel-launch",
+      "briefTitle": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "contestantId": "gpt-63-astra-sdk",
+      "model": "gpt-6.3-astra",
+      "vendor": "openai",
+      "harness": "codex",
+      "mode": "sdk-assisted",
+      "bytes": 7170,
+      "sha256": "c3fe73d68ae3db03bb46305e559d0593cfbb586d62564d7302359e86709284d7",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 74,
+      "overallScore": 87
+    },
+    {
+      "id": "B2-gsap-living-cards--deepseek-v41-flash-raw",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "deepseek-v41-flash-raw",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "raw-one-shot",
+      "bytes": 59270,
+      "sha256": "22f338d5fc64883c73f7602542bdf163874210422636291c601f62da448aa50f",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 81,
+      "overallScore": 90.5
+    },
+    {
+      "id": "B2-gsap-living-cards--deepseek-v41-flash-sdk",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "deepseek-v41-flash-sdk",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 36501,
+      "sha256": "89baa5cc0d490423e61e18c8e695057b41dd140fc8b5399086a995b7c39cb440",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 3,
+      "judgeLosses": 2,
+      "judgeTies": 0,
+      "blindJudgeScore": 72.4,
+      "overallScore": 86.2
+    },
+    {
+      "id": "B2-gsap-living-cards--claude-sonnet-56-raw",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "claude-sonnet-56-raw",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "raw-one-shot",
+      "bytes": 16844,
+      "sha256": "97290450a7eead6b732b7dd9e125593761cfe6f9c45a419e4e62abdb381c72b9",
+      "mechanicalScore": 94,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 19
+      },
+      "passedRules": 17,
+      "totalRules": 18,
+      "failedRules": [
+        {
+          "id": "keyboard-flip-card-choreography",
+          "bucket": "craft_depth",
+          "lostPoints": 6,
+          "evidence": "hasKeyboardFlip=false"
+        }
+      ],
+      "judgeWins": 0,
+      "judgeLosses": 1,
+      "judgeTies": 0,
+      "blindJudgeScore": 76,
+      "overallScore": 85
+    },
+    {
+      "id": "B2-gsap-living-cards--claude-sonnet-56-sdk",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "claude-sonnet-56-sdk",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "sdk-assisted",
+      "bytes": 14068,
+      "sha256": "b2cd1ce476f157a3124c4ea8b0b1915d8308acdd59b99833b6a5b513f22d1a84",
+      "mechanicalScore": 96,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 21,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 17,
+      "totalRules": 18,
+      "failedRules": [
+        {
+          "id": "title-and-description",
+          "bucket": "seo_agent",
+          "lostPoints": 4,
+          "evidence": "Missing non-empty <title> or meta description (>=15 chars)"
+        }
+      ],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 84,
+      "overallScore": 90
+    },
+    {
+      "id": "B2-gsap-living-cards--glm-53-sdk",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "glm-53-sdk",
+      "model": "vercel/zai/glm-5.3",
+      "vendor": "zai",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 19081,
+      "sha256": "7f5945bc8ef1ccd20054953c75217c04ff53d74bb82750ec53b15c550565af4e",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 0,
+      "judgeLosses": 4,
+      "judgeTies": 0,
+      "blindJudgeScore": 54,
+      "overallScore": 77
+    },
+    {
+      "id": "B2-gsap-living-cards--gpt-63-astra-sdk",
+      "briefId": "B2-gsap-living-cards",
+      "briefTitle": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "contestantId": "gpt-63-astra-sdk",
+      "model": "gpt-6.3-astra",
+      "vendor": "openai",
+      "harness": "codex",
+      "mode": "sdk-assisted",
+      "bytes": 10189,
+      "sha256": "d271627fbb5ef85c5207fc218b27796d6a9b6c417107b5bbef25e336e232896d",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 1,
+      "judgeLosses": 1,
+      "judgeTies": 0,
+      "blindJudgeScore": 70,
+      "overallScore": 85
+    },
+    {
+      "id": "B3-procedural-webgl-gate--deepseek-v41-flash-raw",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "deepseek-v41-flash-raw",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "raw-one-shot",
+      "bytes": 63740,
+      "sha256": "7a90204830dbf3e5eec7cb90b1271de2ca6640c252c78259272ff17c52b18503",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 82,
+      "overallScore": 91
+    },
+    {
+      "id": "B3-procedural-webgl-gate--deepseek-v41-flash-sdk",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "deepseek-v41-flash-sdk",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 32276,
+      "sha256": "4b44b0d9037c3337f83dc65a51a5fcdbe60a802d49a09da358e8d25e3d0c2ec7",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 3,
+      "judgeTies": 0,
+      "blindJudgeScore": 73.6,
+      "overallScore": 86.8
+    },
+    {
+      "id": "B3-procedural-webgl-gate--claude-sonnet-56-raw",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "claude-sonnet-56-raw",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "raw-one-shot",
+      "bytes": 13186,
+      "sha256": "0a8b52ba2262f424db12eb7401ac155be7d7a6e99f1c583e515338038f5f9df3",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 1,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 86,
+      "overallScore": 93
+    },
+    {
+      "id": "B3-procedural-webgl-gate--claude-sonnet-56-sdk",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "claude-sonnet-56-sdk",
+      "model": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "harness": "claudeAgent",
+      "mode": "sdk-assisted",
+      "bytes": 12622,
+      "sha256": "1b961b576cb46faec0c12862b26232535c51b7ffca95d1b2764c2ca509b289f3",
+      "mechanicalScore": 96,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 21,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 17,
+      "totalRules": 18,
+      "failedRules": [
+        {
+          "id": "title-and-description",
+          "bucket": "seo_agent",
+          "lostPoints": 4,
+          "evidence": "Missing non-empty <title> or meta description (>=15 chars)"
+        }
+      ],
+      "judgeWins": 1,
+      "judgeLosses": 1,
+      "judgeTies": 0,
+      "blindJudgeScore": 82,
+      "overallScore": 89
+    },
+    {
+      "id": "B3-procedural-webgl-gate--glm-53-sdk",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "glm-53-sdk",
+      "model": "vercel/zai/glm-5.3",
+      "vendor": "zai",
+      "harness": "opencode",
+      "mode": "sdk-assisted",
+      "bytes": 22794,
+      "sha256": "9e962d82e0ac1dda5c89ee3efb520d9987fb4df1b6e692fbdd40343ad3a1fa17",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 0,
+      "judgeLosses": 4,
+      "judgeTies": 0,
+      "blindJudgeScore": 50,
+      "overallScore": 75
+    },
+    {
+      "id": "B3-procedural-webgl-gate--gpt-63-astra-sdk",
+      "briefId": "B3-procedural-webgl-gate",
+      "briefTitle": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "contestantId": "gpt-63-astra-sdk",
+      "model": "gpt-6.3-astra",
+      "vendor": "openai",
+      "harness": "codex",
+      "mode": "sdk-assisted",
+      "bytes": 10582,
+      "sha256": "8864053e56259af096b298778475359ca88fb91e66d88939c9170c6043e5ab1d",
+      "mechanicalScore": 100,
+      "mechanicalBuckets": {
+        "security": 25,
+        "seo_agent": 25,
+        "mobile_a11y": 25,
+        "craft_depth": 25
+      },
+      "passedRules": 18,
+      "totalRules": 18,
+      "failedRules": [],
+      "judgeWins": 2,
+      "judgeLosses": 0,
+      "judgeTies": 0,
+      "blindJudgeScore": 82,
+      "overallScore": 91
+    }
+  ],
+  "judgments": [
+    {
+      "pairId": "P01",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "deepseek-v41-flash-raw",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 60,
+      "scoreB": 66,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 5,
+        "motion_taste": 6,
+        "anti_slop": 5,
+        "engineering_resilience": 6
+      },
+      "scoresB": {
+        "visual_craft": 6,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 7,
+        "engineering_resilience": 7
+      },
+      "rationale": "A pairs an obsidian ledger example with a legible install line, but its submit handler resets the form and promises an invite. B puts a labeled email field and the local-only disclosure beside the headline and actually saves the preview entry.",
+      "defects": [
+        "A: Promises email without storing or sending the address.",
+        "B: The storage exception still announces list membership. The paper palette misses the dark brief."
+      ]
+    },
+    {
+      "pairId": "P02",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "claude-sonnet-56-sdk",
+      "slotB": "claude-sonnet-56-raw",
+      "winnerSlot": "B",
+      "winnerContestant": "claude-sonnet-56-raw",
+      "scoreA": 72,
+      "scoreB": 74,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 8,
+        "motion_taste": 6,
+        "anti_slop": 9,
+        "engineering_resilience": 7
+      },
+      "rationale": "A leads with the problem of several agents writing code and lets the reader select a collision to see the rule. B has a strong dark change history, but repeats the product name and requires an agent count just to validate an email.",
+      "defects": [
+        "A: Valid entries are discarded after validation.",
+        "B: The click handler and email keydown substitute for form submission and retain no entry."
+      ]
+    },
+    {
+      "pairId": "P03",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "glm-53-sdk",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 52,
+      "scoreB": 60,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 4,
+        "motion_taste": 6,
+        "anti_slop": 4,
+        "engineering_resilience": 5
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 5,
+        "motion_taste": 6,
+        "anti_slop": 5,
+        "engineering_resilience": 6
+      },
+      "rationale": "A names the audience and puts an alpha action beside the install path and an example receipt. B buries the waitlist below an install pitch and makes sweeping compatibility claims. Both lose substantial credit for false confirmations.",
+      "defects": [
+        "A: The success handler clears the only copy of the address and promises an invite.",
+        "B: Claims compatibility with every harness and announces enrollment after form.reset() alone."
+      ]
+    },
+    {
+      "pairId": "P04",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "claude-sonnet-56-sdk",
+      "slotB": "glm-53-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "claude-sonnet-56-sdk",
+      "scoreA": 72,
+      "scoreB": 52,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 4,
+        "motion_taste": 6,
+        "anti_slop": 4,
+        "engineering_resilience": 5
+      },
+      "rationale": "A shows exactly how a second path claim and self-review are refused. Its two field errors direct focus to the first problem and the final status admits nothing was sent. B promises a future email on local validation alone.",
+      "defects": [
+        "A: The required agent count adds friction and no data survives the preview.",
+        "B: No enrollment occurs and the success message remains while editing a new address."
+      ]
+    },
+    {
+      "pairId": "P07",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "deepseek-v41-flash-raw",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 70,
+      "scoreB": 76,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 7,
+        "anti_slop": 7,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "rationale": "A moves the panel from the selected card, stages the content separately and keeps keyboard focus inside with inert and Tab wrapping. B measures the inline panel after unhiding and scrolling it, so the viewport can move before the spring begins.",
+      "defects": [
+        "A: A manual toggle makes later system motion changes ineffective.",
+        "B: scrollIntoView precedes the animation and opening leaves focus on the trigger."
+      ]
+    },
+    {
+      "pairId": "P08",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "claude-sonnet-56-raw",
+      "slotB": "claude-sonnet-56-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "claude-sonnet-56-sdk",
+      "scoreA": 76,
+      "scoreB": 84,
+      "scoresA": {
+        "visual_craft": 6,
+        "conversion_clarity": 8,
+        "motion_taste": 8,
+        "anti_slop": 8,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 9,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "rationale": "A combines dark compact examples with a native modal and a working gate where a new commit invalidates approval. B handles changes in motion preference better and animates the scrim separately, but its cream cards miss the requested surface and need a custom focus loop.",
+      "defects": [
+        "A: A system preference change updates the description without cancelling an active flip.",
+        "B: The focus loop only enumerates buttons and inputs. The light surface misses the brief."
+      ]
+    },
+    {
+      "pairId": "P09",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "glm-53-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 70,
+      "scoreB": 58,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 7,
+        "anti_slop": 7,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 6,
+        "engineering_resilience": 5
+      },
+      "rationale": "B settles a closing panel before opening another and clears the active transform and inner opacity on reduced preview. A ignores Escape while busy and finishes on the first panel transition to end, even when the transform still has time left.",
+      "defects": [
+        "A: The 200 ms opacity transition can truncate the 280 ms return. Background focus remains reachable.",
+        "B: Unhiding and scrolling the panel can move the page before interpolation."
+      ]
+    },
+    {
+      "pairId": "P10",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "claude-sonnet-56-sdk",
+      "slotB": "glm-53-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "claude-sonnet-56-sdk",
+      "scoreA": 84,
+      "scoreB": 58,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 9,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 6,
+        "engineering_resilience": 5
+      },
+      "rationale": "B lets a buyer test another provider’s review and invalidate it with a commit. Its native dialog and trigger restoration give keyboard users a clearer route back than A’s overlay with a timed busy lock.",
+      "defects": [
+        "A: Escape during entry is dropped and Tab can reach the background.",
+        "B: Pointer tracking checks the media query but does not exclude touch events on hybrid devices."
+      ]
+    },
+    {
+      "pairId": "P13",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "deepseek-v41-flash-raw",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 82,
+      "scoreB": 76,
+      "scoresA": {
+        "visual_craft": 9,
+        "conversion_clarity": 8,
+        "motion_taste": 8,
+        "anti_slop": 8,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "rationale": "A gives the gate a stronger hierarchy with warm accents, a short headline and named presets. Separate GL and lite canvases and a 48-sample test with a slow-frame count make the fallback deliberate. B safely replaces the canvas but crowds the controls with repeated tier explanations.",
+      "defects": [
+        "A: The frame governor discards all intervals of 120 ms or longer, missing sustained severe stalls.",
+        "B: stepDown ignores a failed make2D result and reports lite even if no context exists."
+      ]
+    },
+    {
+      "pairId": "P14",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "claude-sonnet-56-raw",
+      "slotB": "claude-sonnet-56-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "claude-sonnet-56-raw",
+      "scoreA": 86,
+      "scoreB": 82,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 9,
+        "motion_taste": 9,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 8,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "rationale": "A maps its presets to explicit side counts and caps lite paints at 20 per second. It guards both keyboard and pointer steering while paused. B has a useful 60-sample governor but its arrow handler can redraw a paused scene.",
+      "defects": [
+        "A: The fallback assumes flat.getContext returns a usable context.",
+        "B: Arrow keys bypass the pointer pause guard and consume scrolling keys even in static mode."
+      ]
+    },
+    {
+      "pairId": "P15",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "glm-53-sdk",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 56,
+      "scoreB": 76,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 6,
+        "engineering_resilience": 4
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "rationale": "A replaces the canvas before acquiring a 2D context and explicitly excludes touch events from tilt. B asks the same WebGL canvas for a different context type on step-down, so the fallback label can appear without a usable renderer.",
+      "defects": [
+        "A: The failed 2D allocation path can still announce a successful downgrade.",
+        "B: Reuses a GL-bound canvas for 2D and only handles changes into reduced motion."
+      ]
+    },
+    {
+      "pairId": "P16",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "gpt-6.3-astra",
+      "judgeVendor": "openai",
+      "slotA": "glm-53-sdk",
+      "slotB": "claude-sonnet-56-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "claude-sonnet-56-sdk",
+      "scoreA": 56,
+      "scoreB": 82,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 6,
+        "engineering_resilience": 4
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 8,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "rationale": "A has dedicated canvases, manual quality selection, a rolling 60-frame budget and a context restoration handler. B has descriptive preset names but its fallback reuses the WebGL surface and its loop only starts in full mode.",
+      "defects": [
+        "A: A paused gate still tilts on arrow presses.",
+        "B: The 2D context request can return null after GL initialization. Leaving reduced motion does not reconfigure the renderer."
+      ]
+    },
+    {
+      "pairId": "P01",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "deepseek-v41-flash-raw",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 66,
+      "scoreB": 80,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 6,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 9,
+        "conversion_clarity": 8,
+        "motion_taste": 7,
+        "anti_slop": 8,
+        "engineering_resilience": 8
+      },
+      "rationale": "B has a distinct art direction (paper ground, Iowan/Palatino serif at up to 5rem, dark 'Kernel trace' panel labelled Illustrative) and puts the email form and install command in the hero. Its form writes to localStorage and says no network request was sent. A is thorough, with a useful limits section and JSONL ledger example, but it uses the familiar dark-emerald card template, buries the form last, and promises an email its handler cannot send. Judged from full source; not rendered.",
+      "defects": [
+        "A: success text says 'You are on the list. We will email ...' but the submit handler stores and sends nothing",
+        "A: stock dark-emerald template: pill eyebrow, masked grid backdrop, 01/02/03 card row, mono kickers",
+        "A: install command appears three times and the waitlist form sits at the very bottom, five sections down",
+        "B: uppercase mono microcopy down to 9.5px (.trace__meta dt) and 10-11px labels hurts legibility",
+        "B: aphoristic copy such as 'Three boundaries. One reviewable record.' and 'Start with one repo. Leave a record.'",
+        "B: success line opens 'You're on the list' although the entry only reaches localStorage (disclosed in the same line)"
+      ]
+    },
+    {
+      "pairId": "P03",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "glm-53-sdk",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 56,
+      "scoreB": 66,
+      "scoresA": {
+        "visual_craft": 6,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 5,
+        "engineering_resilience": 6
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 6,
+        "engineering_resilience": 7
+      },
+      "rationale": "Both share the dark-emerald serif look and both falsely confirm a waitlist place. A gives the buyer more to judge: an example ledger row beside the hero, install steps, Node 20 requirement and a plain limits list, plus clipboard, execCommand and selection fallbacks. B is a centred hero, three text cards and a form; it shows a runnable npx command while stating the release is not published, and it leaks brief language into the fine print. Judged from full source; not rendered.",
+      "defects": [
+        "A: success text says 'You are on the list. We will email ...' but the submit handler stores and sends nothing",
+        "A: stock dark-emerald template: pill eyebrow, masked grid backdrop, 01/02/03 card row, mono kickers",
+        "A: install command appears three times and the waitlist form sits at the very bottom, five sections down",
+        "B: prominent npx install command contradicts 'The first public release is not published yet'",
+        "B: 'You are on the waitlist. We will email you once' is shown although nothing is stored or sent",
+        "B: brief leaks into copy: 'No checkout, no countdown, no invented numbers'",
+        "B: viewport-fit=cover is set but only the bottom safe-area inset is handled"
+      ]
+    },
+    {
+      "pairId": "P05",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "gpt-63-astra-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "gpt-63-astra-sdk",
+      "scoreA": 66,
+      "scoreB": 74,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 6,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 8
+      },
+      "rationale": "Close. B states the job in one plain sentence ('Set rules for what AI agents can change in your repo and keep a receipt for each decision'), keeps form and command in the first section, and shows a concrete allow decision (docs/start.md against docs/**) under an isometric layered drawing. Its form is truthful about saving nothing. A has far more depth, limits and steps, but opens with 'governance kernel' jargon, uses a stock template and claims a signup that never happens. Judged from full source; not rendered.",
+      "defects": [
+        "A: success text says 'You are on the list. We will email ...' but the submit handler stores and sends nothing",
+        "A: stock dark-emerald template: pill eyebrow, masked grid backdrop, 01/02/03 card row, mono kickers",
+        "A: install command appears three times and the waitlist form sits at the very bottom, five sections down",
+        "B: thin content: no how-it-works, limits or requirements for a buyer to evaluate",
+        "B: 'Save waitlist request' plus 'Offline preview' is honest but a weak call to action",
+        "B: JSON-LD has only name and description, with no applicationCategory or operatingSystem"
+      ]
+    },
+    {
+      "pairId": "P06",
+      "briefId": "B1-kernel-launch",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "glm-53-sdk",
+      "slotB": "gpt-63-astra-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "gpt-63-astra-sdk",
+      "scoreA": 56,
+      "scoreB": 74,
+      "scoresA": {
+        "visual_craft": 6,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 5,
+        "engineering_resilience": 6
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 7,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 8
+      },
+      "rationale": "A is tighter and more specific: plain-language lead, worked policy receipt with agent, write path, allowed path and decision, and honest form status. It handles all four safe-area insets. B explains lanes and gates in more words, but its three numbered cards are generic, its install command conflicts with the unpublished release, and its success message is untrue. Judged from full source; not rendered.",
+      "defects": [
+        "A: thin content: no how-it-works, limits or requirements for a buyer to evaluate",
+        "A: 'Save waitlist request' plus 'Offline preview' is honest but a weak call to action",
+        "A: JSON-LD has only name and description, with no applicationCategory or operatingSystem",
+        "B: prominent npx install command contradicts 'The first public release is not published yet'",
+        "B: 'You are on the waitlist. We will email you once' is shown although nothing is stored or sent",
+        "B: brief leaks into copy: 'No checkout, no countdown, no invented numbers'",
+        "B: viewport-fit=cover is set but only the bottom safe-area inset is handled"
+      ]
+    },
+    {
+      "pairId": "P07",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "deepseek-v41-flash-raw",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 74,
+      "scoreB": 86,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 9,
+        "conversion_clarity": 8,
+        "motion_taste": 9,
+        "anti_slop": 8,
+        "engineering_resilience": 9
+      },
+      "rationale": "A is the more complete interaction piece: per-card animated specimens, tilt and sheen behind fine-pointer checks, a WAAPI FLIP from card rect to dialog, inert background, focus trap, Escape restore and a Next control that updates which card receives focus. Its motion toggle can also override the OS setting for real comparison. B is sound, with a closed-form spring and good code samples, but its layout is generic and its panel opens in-grid below the cards, which is distant on mobile. Judged from full source; not rendered.",
+      "defects": [
+        "A: 10-11px uppercase mono labels throughout cards and dialog",
+        "A: three infinite ambient SVG loops run together with no offscreen pause",
+        "A: motion toggle is inert while the dialog is open, so the modes cannot be compared mid-inspection",
+        "B: on mobile the detail panel opens below all three stacked cards, far from its trigger",
+        "B: focus stays on the trigger, so Tab passes the later cards before reaching the open panel",
+        "B: generic dark three-card layout with pill eyebrow and self-describing H1 'Living motion card system'"
+      ]
+    },
+    {
+      "pairId": "P09",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "glm-53-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 74,
+      "scoreB": 50,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 6,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 5,
+        "engineering_resilience": 3
+      },
+      "rationale": "B works repeatedly: its tween clears transform, willChange and inner opacity on finish, and it handles interrupted opens and closes. It adds card motifs, ledger and gate transcripts and a real spring. A breaks on second use: collapse() leaves inline opacity 0 on the panel and expand() never resets it, so a reopened panel is invisible while the page is dimmed and scroll-locked. That fails the core job of the brief. Judged from full source; not rendered.",
+      "defects": [
+        "A: critical: collapse() sets panel.style.opacity='0' and never clears it, so in live motion every reopen shows an invisible panel over a dimmed, scroll-locked page",
+        "A: dialog-like panel has no focus trap or inert background",
+        "A: panel repeats the card summary verbatim; cards are text only",
+        "A: only the bottom safe-area inset is handled",
+        "B: on mobile the detail panel opens below all three stacked cards, far from its trigger",
+        "B: focus stays on the trigger, so Tab passes the later cards before reaching the open panel",
+        "B: generic dark three-card layout with pill eyebrow and self-describing H1 'Living motion card system'"
+      ]
+    },
+    {
+      "pairId": "P11",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-sdk",
+      "slotB": "gpt-63-astra-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 74,
+      "scoreB": 70,
+      "scoresA": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 7,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 8,
+        "conversion_clarity": 6,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 7
+      },
+      "rationale": "Close. A has the more original look, with 42-path generated line figures per card, and terse realistic examples such as a verdict tied to revision a71c923. But it FLIP-scales entire cards including text, so type distorts, and closed cards say almost nothing. B fades inner content while the shell springs, which hides the distortion, and its panels carry steps, code samples and explicit close buttons, so inspection is more useful despite the plainer template. Judged from full source; not rendered.",
+      "defects": [
+        "A: FLIP scales whole cards with their text, so type visibly stretches when a one-third card becomes full width",
+        "A: collapsed cards have no description, only a title and a short label",
+        "A: neighbouring cards reflow and the opened card can jump to another row",
+        "B: on mobile the detail panel opens below all three stacked cards, far from its trigger",
+        "B: focus stays on the trigger, so Tab passes the later cards before reaching the open panel",
+        "B: generic dark three-card layout with pill eyebrow and self-describing H1 'Living motion card system'"
+      ]
+    },
+    {
+      "pairId": "P12",
+      "briefId": "B2-gsap-living-cards",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "gpt-63-astra-sdk",
+      "slotB": "glm-53-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "gpt-63-astra-sdk",
+      "scoreA": 70,
+      "scoreB": 50,
+      "scoresA": {
+        "visual_craft": 8,
+        "conversion_clarity": 6,
+        "motion_taste": 6,
+        "anti_slop": 8,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 6,
+        "conversion_clarity": 6,
+        "motion_taste": 5,
+        "anti_slop": 5,
+        "engineering_resilience": 3
+      },
+      "rationale": "A is compact and reliable: it cancels running animations before each toggle, restores focus, honours the OS setting and gives each card a distinct generated figure. B has a cleaner first open and fuller bullet content, but after one close in live motion the panel keeps inline opacity 0, so every later inspection is invisible. B's text-only cards also look more generic. Judged from full source; not rendered.",
+      "defects": [
+        "A: FLIP scales whole cards with their text, so type visibly stretches when a one-third card becomes full width",
+        "A: collapsed cards have no description, only a title and a short label",
+        "A: neighbouring cards reflow and the opened card can jump to another row",
+        "B: critical: collapse() sets panel.style.opacity='0' and never clears it, so in live motion every reopen shows an invisible panel over a dimmed, scroll-locked page",
+        "B: dialog-like panel has no focus trap or inert background",
+        "B: panel repeats the card summary verbatim; cards are text only",
+        "B: only the bottom safe-area inset is handled"
+      ]
+    },
+    {
+      "pairId": "P13",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "deepseek-v41-flash-raw",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "deepseek-v41-flash-raw",
+      "scoreA": 82,
+      "scoreB": 72,
+      "scoresA": {
+        "visual_craft": 9,
+        "conversion_clarity": 8,
+        "motion_taste": 9,
+        "anti_slop": 8,
+        "engineering_resilience": 7
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 7,
+        "anti_slop": 6,
+        "engineering_resilience": 9
+      },
+      "rationale": "A is a real hero: full-bleed field with the gate offset right, large serif headline, perspective ray-plane tilt, segmented counter-rotating rings, tick band, portal swirl and three presets with their own palettes. B is better engineered across tiers, replacing the canvas before requesting 2D and drawing a true static frame, while A shows only a CSS gradient under reduced motion. B's boxed demo layout, flat arch and brief-echo headline leave it clearly behind on craft. Judged from full source; not rendered.",
+      "defects": [
+        "A: reduced motion goes straight to setTier('static') without calling ensureLite(), so liteReady is false and only a CSS gradient shows, not a rendered gate frame",
+        "A: as a result the presets change nothing visible in the static tier on a fresh reduced-motion load",
+        "A: 9-10.5px uppercase labels in the console and readout",
+        "B: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
+        "B: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
+        "B: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt"
+      ]
+    },
+    {
+      "pairId": "P15",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "glm-53-sdk",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "deepseek-v41-flash-sdk",
+      "scoreA": 44,
+      "scoreB": 72,
+      "scoresA": {
+        "visual_craft": 5,
+        "conversion_clarity": 5,
+        "motion_taste": 5,
+        "anti_slop": 4,
+        "engineering_resilience": 3
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 7,
+        "anti_slop": 6,
+        "engineering_resilience": 9
+      },
+      "rationale": "A's fallback path is correct: replaceCanvas() creates a fresh element before getContext('2d'), so slow frames, saveData and context loss all still render, and lite stays animated near 30 fps. B requests a 2D context from a canvas already bound to webgl2, gets null and throws in draw2d, so its advertised lite tier fails exactly when it is needed. A's thin rings, arch and star field are also crisper than B's thick bands and flat amber core. Judged from full source; not rendered.",
+      "defects": [
+        "A: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
+        "A: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
+        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt",
+        "B: critical: switchToLite and switchToLite2D call getContext('2d') on a canvas that already holds webgl2, which returns null, so draw2d throws on slow frames, saveData and context loss",
+        "B: ring and spoke masks fill about 80-88% of each period, giving thick bands rather than crisp lines",
+        "B: H1 'Arcanea Gate — procedural cosmic gate hero' leaks the brief",
+        "B: no change-back path when reduced motion is turned off"
+      ]
+    },
+    {
+      "pairId": "P17",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "gpt-63-astra-sdk",
+      "slotB": "deepseek-v41-flash-sdk",
+      "winnerSlot": "A",
+      "winnerContestant": "gpt-63-astra-sdk",
+      "scoreA": 82,
+      "scoreB": 72,
+      "scoresA": {
+        "visual_craft": 9,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "scoresB": {
+        "visual_craft": 7,
+        "conversion_clarity": 7,
+        "motion_taste": 7,
+        "anti_slop": 6,
+        "engineering_resilience": 9
+      },
+      "rationale": "B delivers more with less: three rings intersected as separately tilted planes, 20 interleaved harmonic threads, engraved tick marks and a dark aperture in a gold palette, beside a large serif title and two controls. Separate gpu and cpu canvases make its fallback safe, and static draws a real frame that responds to presets. A documents its tiers better and has a warm-up in its governor, but reads as a framed demo with a flat arch and a headline copied from the task. Judged from full source; not rendered.",
+      "defects": [
+        "A: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
+        "A: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
+        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt",
+        "B: frame governor has no warm-up: 36 janky startup frames can lock the session into lite",
+        "B: status readout is terse ('full · 5× · Playing') and never explains why a tier was chosen",
+        "B: uniform locations are looked up on every frame"
+      ]
+    },
+    {
+      "pairId": "P18",
+      "briefId": "B3-procedural-webgl-gate",
+      "judgeModel": "claude-opus-5-6",
+      "judgeVendor": "anthropic",
+      "slotA": "glm-53-sdk",
+      "slotB": "gpt-63-astra-sdk",
+      "winnerSlot": "B",
+      "winnerContestant": "gpt-63-astra-sdk",
+      "scoreA": 44,
+      "scoreB": 82,
+      "scoresA": {
+        "visual_craft": 5,
+        "conversion_clarity": 5,
+        "motion_taste": 5,
+        "anti_slop": 4,
+        "engineering_resilience": 3
+      },
+      "scoresB": {
+        "visual_craft": 9,
+        "conversion_clarity": 7,
+        "motion_taste": 8,
+        "anti_slop": 9,
+        "engineering_resilience": 8
+      },
+      "rationale": "B wins on craft and correctness. It keeps separate WebGL and 2D canvases, so slow frames, saveData and context loss reach a working Canvas2D gate, and its shader has fine threads, tilted rings and tick marks. A's lite switch calls getContext('2d') on the webgl2 canvas and then dereferences null, its shader fills most of each ring period, and its headline and tier cards read like the brief. Judged from full source; not rendered.",
+      "defects": [
+        "A: critical: switchToLite and switchToLite2D call getContext('2d') on a canvas that already holds webgl2, which returns null, so draw2d throws on slow frames, saveData and context loss",
+        "A: ring and spoke masks fill about 80-88% of each period, giving thick bands rather than crisp lines",
+        "A: H1 'Arcanea Gate — procedural cosmic gate hero' leaks the brief",
+        "A: no change-back path when reduced motion is turned off",
+        "B: frame governor has no warm-up: 36 janky startup frames can lock the session into lite",
+        "B: status readout is terse ('full · 5× · Playing') and never explains why a tier was chosen",
+        "B: uniform locations are looked up on every frame"
+      ]
+    }
+  ]
+}

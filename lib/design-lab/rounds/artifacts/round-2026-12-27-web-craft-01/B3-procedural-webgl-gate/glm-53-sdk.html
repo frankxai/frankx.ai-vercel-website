@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Arcanea Gate — procedural cosmic gate hero</title>
+<meta name="description" content="A procedural WebGL2 fragment shader draws concentric harmonic rings around a bright aperture. Three rendering tiers, a frame-time governor, and a pause control.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Arcanea Gate — procedural cosmic gate hero",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "A procedural WebGL2 fragment shader draws concentric harmonic rings around a bright aperture. No models, no textures, no network requests — the gate is math."
+}
+</script>
+<style>
+:root{
+  --canvas:#09090b;
+  --surface:#111114;
+  --surface-2:#17171b;
+  --hairline:rgba(255,255,255,.08);
+  --ink:#f4f4f5;
+  --ink-2:#a1a1aa;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font:400 17px/1.62 var(--sans);
+  min-height:100dvh;
+}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.page-head{padding:64px 24px 36px;position:relative}
+.eyebrow{margin:0 0 14px;font-family:var(--mono);font-size:16px;color:var(--amber)}
+.page-head h1{font-family:var(--serif);font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.015em}
+.lead{max-width:660px;margin:0;font-size:clamp(17px,2vw,19px);color:var(--ink-2)}
+
+/* Stage — geometry reserved before JS runs, so CLS stays zero */
+.stage-wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border:1px solid var(--hairline);
+  border-radius:18px;
+  overflow:hidden;
+  background:#0c0c11;
+}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-fallback-note{
+  position:absolute;left:14px;bottom:12px;margin:0;
+  font-family:var(--mono);font-size:16px;color:var(--ink-2);
+  pointer-events:none;
+}
+
+/* Controls */
+.controls{
+  max-width:1060px;margin:22px auto 0;padding:0 24px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;
+}
+.fieldset{
+  border:1px solid var(--hairline);border-radius:12px;
+  padding:12px 16px;margin:0;display:flex;flex-direction:column;gap:10px;
+}
+.fieldset legend{font-size:16px;color:var(--ink-2);padding:0 6px}
+.preset-row{display:flex;flex-wrap:wrap;gap:10px}
+.preset{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 18px;
+  border:1px solid var(--hairline);border-radius:9px;
+  background:var(--surface);color:var(--ink);
+  font:600 16px var(--sans);cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
+}
+.preset input{position:absolute;opacity:0;pointer-events:none}
+.preset span{display:inline-flex;align-items:center;gap:8px}
+.preset input:focus-visible + span{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.preset:has(input:checked){border-color:rgba(245,158,11,.55);background:#191510;color:var(--amber)}
+.pause-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:48px;padding:0 22px;
+  border:1px solid var(--hairline);border-radius:12px;
+  background:var(--surface);color:var(--ink);
+  font:600 16px var(--sans);cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.pause-btn .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);flex:none;transition:background-color 140ms ease,border-radius 140ms ease}
+.pause-btn[aria-pressed="true"] .dot{background:var(--amber);border-radius:2px}
+.tier-readout{
+  margin:0;font-family:var(--mono);font-size:16px;color:var(--ink-2);
+  border:1px solid var(--hairline);border-radius:12px;
+  padding:12px 18px;min-height:48px;display:inline-flex;align-items:center;
+}
+.tier-readout strong{color:var(--emerald);font-weight:600}
+
+/* Sections */
+.sections{padding:84px 24px 24px}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
+.section-head h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,36px);margin:0;line-height:1.15}
+.tier-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tier-card{border:1px solid var(--hairline);border-radius:14px;background:var(--surface);padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.tier-tag{font-family:var(--mono);font-size:16px;margin:0}
+.tier-card.full .tier-tag{color:var(--emerald)}
+.tier-card.lite .tier-tag{color:var(--amber)}
+.tier-card.static .tier-tag{color:var(--ink-2)}
+.tier-card h3{font-size:19px;margin:0;line-height:1.3}
+.tier-card p{margin:0;font-size:16px;color:var(--ink-2);line-height:1.6}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--hairline);margin-top:72px}
+.foot-row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding:26px 24px calc(26px + env(safe-area-inset-bottom));font-size:16px;color:var(--ink-2)}
+.live-status{position:absolute;left:-9999px}
+
+@media (hover:hover) and (pointer:fine){
+  .preset:hover{background:var(--surface-2)}
+  .pause-btn:hover{background:var(--surface-2)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important}
+}
+@media (max-width:560px){
+  .stage{aspect-ratio:4/3}
+  .controls{gap:12px}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <header class="page-head wrap">
+    <p class="eyebrow">Arcanea Gate</p>
+    <h1>Arcanea Gate — procedural cosmic gate hero</h1>
+    <p class="lead">A procedural WebGL2 fragment shader draws concentric harmonic rings around a bright aperture. No models, no textures, no network requests — the gate is math.</p>
+  </header>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="gate-canvas" role="img" aria-label="Concentric amber and emerald harmonic rings drawn as a procedural cosmic gate around a bright central aperture"></canvas>
+      <p class="stage-fallback-note" id="stage-note" hidden></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <fieldset class="fieldset">
+      <legend>Harmonic field</legend>
+      <div class="preset-row" role="radiogroup" aria-label="Harmonic field preset">
+        <label class="preset">
+          <input type="radio" name="preset" value="still" checked>
+          <span>Still water</span>
+        </label>
+        <label class="preset">
+          <input type="radio" name="preset" value="chorus">
+          <span>Chorus</span>
+        </label>
+        <label class="preset">
+          <input type="radio" name="preset" value="storm">
+          <span>Storm</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button class="pause-btn" id="pause-btn" type="button" aria-pressed="false">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="pause-label">Pause rendering</span>
+    </button>
+
+    <p class="tier-readout" id="tier-readout">Rendering tier: <strong id="tier-value">resolving…</strong></p>
+  </div>
+
+  <section class="sections wrap" aria-labelledby="tiers-title">
+    <div class="section-head">
+      <h2 id="tiers-title">How the tiers work</h2>
+    </div>
+    <ul class="tier-grid">
+      <li>
+        <article class="tier-card full">
+          <p class="tier-tag">tier: full</p>
+          <h3>WebGL2 animated shader</h3>
+          <p>The default tier on capable hardware. A rolling frame-time governor measures each frame; if the average stays above 24 milliseconds, the gate steps down to lite on its own.</p>
+        </article>
+      </li>
+      <li>
+        <article class="tier-card lite">
+          <p class="tier-tag">tier: lite</p>
+          <h3>Canvas2D fallback</h3>
+          <p>Used when WebGL2 is missing, the visitor has data saver enabled, or the frame budget is exceeded. A low-cost Canvas2D render keeps the gate visible without a per-frame loop.</p>
+        </article>
+      </li>
+      <li>
+        <article class="tier-card static">
+          <p class="tier-tag">tier: static</p>
+          <h3>Single resting frame</h3>
+          <p>Used under reduced motion. The gate renders one frame and every animation loop stops, so nothing moves until the visitor asks for it.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p style="margin:0">Arcanea Gate — a procedural hero artifact.</p>
+    <p style="margin:0">Rendering pauses offscreen and in hidden tabs.</p>
+  </div>
+</footer>
+
+<p class="live-status" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById("gate-canvas");
+  var stage = document.getElementById("stage");
+  var stageNote = document.getElementById("stage-note");
+  var tierValue = document.getElementById("tier-value");
+  var pauseBtn = document.getElementById("pause-btn");
+  var pauseLabel = document.getElementById("pause-label");
+  var live = document.getElementById("live");
+
+  function say(msg){ live.textContent = msg; }
+
+  var PRESETS = {
+    still:   { label: "Still water", freq: 15,  spokes: 8,  speed: 0.35 },
+    chorus:  { label: "Chorus",     freq: 27,  spokes: 16, speed: 0.7  },
+    storm:   { label: "Storm",      freq: 43,  spokes: 28, speed: 1.35 }
+  };
+  var preset = "still";
+
+  var reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hoverFineMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  /* Rendering state */
+  var tier = "resolving";       /* full | lite | static */
+  var userPaused = false;
+  var inView = true;
+  var running = false;
+  var rafId = 0;
+  var gl = null;
+  var ctx2d = null;
+  var frameTimes = [];
+  var lastFrame = 0;
+  var phase = 0;
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  function setTier(next, reason){
+    if (tier === next) return;
+    var wasAnimated = (tier === "full");
+    tier = next;
+    var names = {
+      full: "full — WebGL2 animated shader",
+      lite: "lite — Canvas2D fallback",
+      static: "static — single resting frame"
+    };
+    tierValue.textContent = names[next];
+    if (reason) say(names[next] + ". " + reason);
+    if (next === "full" && !wasAnimated && !userPaused && inView) startLoop();
+    if (next !== "full") stopLoop();
+    pauseBtn.disabled = (next === "static");
+    if (next === "static") {
+      pauseBtn.setAttribute("aria-pressed", "false");
+      pauseLabel.textContent = "Pause rendering";
+      say("Rendering tier: static — a single resting frame. Pause and resume do not apply while reduced motion is active.");
+    }
+  }
+
+  /* ---------- WebGL2 path (tier: full) ---------- */
+  var VERT = "#version 300 es\nin vec2 a_pos; void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }";
+  var FRAG = [
+    "#version 300 es",
+    "precision highp float;",
+    "uniform vec2 u_res;",
+    "uniform float u_phase;",
+    "uniform float u_freq;",
+    "uniform float u_spokes;",
+    "uniform vec2 u_pointer;",
+    "out vec4 outColor;",
+    "void main(){",
+    "  vec2 uv = (gl_FragCoord.xy * 2.0 - u_res) / min(u_res.x, u_res.y);",
+    "  uv += u_pointer * 0.07;",
+    "  float r = length(uv);",
+    "  float a = atan(uv.y, uv.x);",
+    "  float aa = fwidth(r * u_freq) * 1.6 + 0.002;",
+    "  float f = fract(r * u_freq * 0.5 - u_phase);",
+    "  float ring = 1.0 - smoothstep(0.40 - aa, 0.40 + aa, abs(f - 0.5));",
+    "  ring *= 0.55 + 0.45 * sin(a * 3.0 + u_phase * 2.0);",
+    "  float sw = fwidth(a * u_spokes) * 1.4 + 0.01;",
+    "  float sf = fract(a * u_spokes / 6.28318 + u_phase * 0.05);",
+    "  float spoke = 1.0 - smoothstep(0.44 - sw, 0.44 + sw, abs(sf - 0.5));",
+    "  spoke *= smoothstep(0.16, 0.34, r);",
+    "  float aperture = 1.0 - smoothstep(0.185, 0.205, r);",
+    "  float rim = 1.0 - smoothstep(0.0, 0.014, abs(r - 0.86));",
+    "  vec3 base = vec3(0.033, 0.033, 0.042);",
+    "  vec3 amber = vec3(0.961, 0.620, 0.043);",
+    "  vec3 emerald = vec3(0.055, 0.725, 0.506);",
+    "  vec3 col = base;",
+    "  col += amber * ring * 0.42 * exp(-r * 0.72);",
+    "  col += emerald * spoke * 0.26 * exp(-r * 0.85);",
+    "  col += amber * aperture * 0.9;",
+    "  col += mix(emerald, amber, 0.4) * exp(-r * r * 5.0) * 0.5;",
+    "  col += amber * rim * 0.55;",
+    "  col *= 1.0 - 0.38 * smoothstep(0.65, 1.35, r);",
+    "  outColor = vec4(col, 1.0);",
+    "}"
+  ].join("\n");
+
+  var uni = {};
+  function initGL(){
+    var opts = { antialias: true, alpha: false, powerPreference: "low-power" };
+    gl = canvas.getContext("webgl2", opts);
+    if (!gl) return false;
+    function compile(type, src){
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+      return sh;
+    }
+    var vs = compile(gl.VERTEX_SHADER, VERT);
+    var fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uni.res = gl.getUniformLocation(prog, "u_res");
+    uni.phase = gl.getUniformLocation(prog, "u_phase");
+    uni.freq = gl.getUniformLocation(prog, "u_freq");
+    uni.spokes = gl.getUniformLocation(prog, "u_spokes");
+    uni.pointer = gl.getUniformLocation(prog, "u_pointer");
+    return true;
+  }
+
+  function drawGL(time){
+    var p = PRESETS[preset];
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.uniform2f(uni.res, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.uniform1f(uni.phase, time);
+    gl.uniform1f(uni.freq, p.freq);
+    gl.uniform1f(uni.spokes, p.spokes);
+    gl.uniform2f(uni.pointer, pointer.x, pointer.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- Canvas2D path (tier: lite) ---------- */
+  function draw2d(){
+    var w = canvas.width, h = canvas.height;
+    var cx = w / 2, cy = h / 2;
+    var R = Math.min(w, h) * 0.62;
+    ctx2d.clearRect(0, 0, w, h);
+    ctx2d.fillStyle = "#0c0c11";
+    ctx2d.fillRect(0, 0, w, h);
+    var p = PRESETS[preset];
+    var n = 26;
+    for (var i = 1; i <= n; i++) {
+      var t = i / n;
+      var rr = R * Math.pow(t, 0.82);
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, rr, 0, Math.PI * 2);
+      ctx2d.strokeStyle = (i % 2 === 0)
+        ? "rgba(245,158,11," + (0.34 * (1 - t * 0.75)).toFixed(3) + ")"
+        : "rgba(16,185,129," + (0.22 * (1 - t * 0.75)).toFixed(3) + ")";
+      ctx2d.lineWidth = Math.max(1, R * 0.012);
+      ctx2d.stroke();
+    }
+    var spokes = p.spokes;
+    for (var s = 0; s < spokes; s++) {
+      var ang = (s / spokes) * Math.PI * 2 + 0.2;
+      ctx2d.beginPath();
+      ctx2d.moveTo(cx + Math.cos(ang) * R * 0.2, cy + Math.sin(ang) * R * 0.2);
+      ctx2d.lineTo(cx + Math.cos(ang) * R * 0.84, cy + Math.sin(ang) * R * 0.84);
+      ctx2d.strokeStyle = "rgba(16,185,129,0.16)";
+      ctx2d.lineWidth = Math.max(1, R * 0.008);
+      ctx2d.stroke();
+    }
+    var grad = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, R * 0.4);
+    grad.addColorStop(0, "rgba(245,158,11,0.85)");
+    grad.addColorStop(0.22, "rgba(245,158,11,0.28)");
+    grad.addColorStop(1, "rgba(245,158,11,0)");
+    ctx2d.fillStyle = grad;
+    ctx2d.beginPath();
+    ctx2d.arc(cx, cy, R * 0.4, 0, Math.PI * 2);
+    ctx2d.fill();
+    ctx2d.beginPath();
+    ctx2d.arc(cx, cy, R * 0.86, 0, Math.PI * 2);
+    ctx2d.strokeStyle = "rgba(245,158,11,0.5)";
+    ctx2d.lineWidth = Math.max(1.2, R * 0.014);
+    ctx2d.stroke();
+  }
+
+  /* ---------- Sizing (CLS-safe: canvas fills a reserved box) ---------- */
+  function sizeCanvas(){
+    var rect = stage.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    var w = Math.max(2, Math.round(rect.width * dpr));
+    var h = Math.max(2, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    if (tier === "lite") draw2d();
+    else if (tier === "static") renderStatic();
+  }
+
+  /* ---------- Loop with frame governor ---------- */
+  function startLoop(){
+    if (running || tier !== "full" || userPaused || !inView || document.hidden) return;
+    running = true;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+  function stopLoop(){
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  function tick(now){
+    if (!running) return;
+    var dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    if (dt > 0 && dt < 1) phase += dt * PRESETS[preset].speed;
+    pointer.x += (pointer.tx - pointer.x) * 0.08;
+    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    drawGL(phase);
+
+    frameTimes.push(dt * 1000);
+    if (frameTimes.length > 40) frameTimes.shift();
+    if (frameTimes.length === 40) {
+      var sum = 0;
+      for (var i = 0; i < 40; i++) sum += frameTimes[i];
+      if (sum / 40 > 24) {
+        frameTimes = [];
+        switchToLite("Average frame time stayed above 24 ms, so the gate stepped down automatically.");
+        return;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function switchToLite(reason){
+    var first = (tier === "full");
+    setTier("lite", reason);
+    if (first) {
+      ctx2d = canvas.getContext("2d");
+      stageNote.hidden = false;
+      stageNote.textContent = "Canvas2D fallback";
+      sizeCanvas();
+    }
+  }
+
+  function renderStatic(){
+    if (gl && tier === "static") {
+      drawGL(0.6);
+    } else if (ctx2d) {
+      draw2d();
+    }
+  }
+
+  /* ---------- Init: resolve the tier once ---------- */
+  function init(){
+    var saveData = false;
+    try { saveData = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+
+    sizeCanvas();
+
+    if (reducedMedia.matches) {
+      setTier("static");
+      if (initGL()) { renderStatic(); }
+      else { ctx2d = canvas.getContext("2d"); setTier("static"); draw2d(); stageNote.hidden = false; stageNote.textContent = "Canvas2D fallback"; }
+      return;
+    }
+
+    if (!initGL()) {
+      ctx2d = canvas.getContext("2d");
+      if (ctx2d) {
+        setTier("lite");
+        stageNote.hidden = false;
+        stageNote.textContent = "Canvas2D fallback";
+        draw2d();
+      }
+      return;
+    }
+
+    if (saveData) {
+      switchToLite2D("Data saver is on, so the gate renders the low-cost fallback.");
+      return;
+    }
+
+    setTier("full");
+    say("Rendering tier: full — WebGL2 animated shader. Harmonic field: " + PRESETS[preset].label + ".");
+    startLoop();
+  }
+
+  function switchToLite2D(reason){
+    ctx2d = canvas.getContext("2d");
+    setTier("lite", reason);
+    stageNote.hidden = false;
+    stageNote.textContent = "Canvas2D fallback";
+    draw2d();
+  }
+
+  /* ---------- Controls ---------- */
+  document.querySelectorAll('input[name="preset"]').forEach(function(input){
+    input.addEventListener("change", function(){
+      if (!input.checked) return;
+      preset = input.value;
+      var p = PRESETS[preset];
+      if (tier === "full") {
+        say("Harmonic field: " + p.label + " — frequency " + p.freq + ", " + p.spokes + " spokes, live on the shader.");
+      } else if (tier === "lite") {
+        draw2d();
+        say("Harmonic field: " + p.label + " — the fallback redrew at frequency " + p.freq + ".");
+      } else {
+        renderStatic();
+        say("Harmonic field: " + p.label + " — the resting frame redrew at frequency " + p.freq + ".");
+      }
+    });
+  });
+
+  pauseBtn.addEventListener("click", function(){
+    if (tier === "static") return;
+    userPaused = !userPaused;
+    pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+    if (userPaused) {
+      stopLoop();
+      pauseLabel.textContent = "Resume rendering";
+      say("Rendering paused by user. The frame stays on screen; press Resume to continue.");
+    } else {
+      pauseLabel.textContent = "Pause rendering";
+      say("Rendering resumed.");
+      startLoop();
+    }
+  });
+
+  /* Pointer tilt — fine pointers only, never under reduced motion */
+  stage.addEventListener("pointermove", function(e){
+    if (!hoverFineMedia.matches || reducedMedia.matches || tier !== "full") return;
+    var rect = stage.getBoundingClientRect();
+    pointer.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    pointer.ty = -(((e.clientY - rect.top) / rect.height - 0.5) * 2);
+  });
+
+  /* Pause offscreen and in hidden tabs */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      var visible = entries[entries.length - 1].isIntersecting;
+      inView = visible;
+      if (!visible && running) {
+        stopLoop();
+        say("Rendering paused: the gate scrolled out of view.");
+      } else if (visible && !running && !userPaused && tier === "full") {
+        startLoop();
+        say("Rendering resumed: the gate is back in view.");
+      }
+    }, { threshold: 0.05 }).observe(stage);
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && running) {
+      stopLoop();
+      say("Rendering paused: the tab is hidden.");
+    } else if (!document.hidden && !running && !userPaused && tier === "full" && inView) {
+      startLoop();
+      say("Rendering resumed: the tab is visible again.");
+    }
+  });
+
+  canvas.addEventListener("webglcontextlost", function(e){
+    e.preventDefault();
+    stopLoop();
+    switchToLite2D("The WebGL context was lost, so the gate switched to the fallback.");
+  });
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function(){ sizeCanvas(); }).observe(stage);
+  } else {
+    window.addEventListener("resize", sizeCanvas);
+  }
+
+  reducedMedia.addEventListener && reducedMedia.addEventListener("change", function(e){
+    if (e.matches) {
+      stopLoop();
+      setTier("static");
+      renderStatic();
+    }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

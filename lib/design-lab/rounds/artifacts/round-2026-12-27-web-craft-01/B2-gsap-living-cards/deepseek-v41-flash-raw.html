@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c10">
+  <title>Living Motion Card System — Starlight</title>
+  <meta name="description" content="A three-card Starlight motion study of Context Ledger, Cross-Provider PR Gate, and Living Design Contract, with native FLIP expansion and a reduced-motion preview.">
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.dataset.motion = reduce ? "reduced" : "live";
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Living Motion Card System — Starlight",
+        "description": "A three-card Starlight motion study of Context Ledger, Cross-Provider PR Gate, and Living Design Contract, with native FLIP expansion and a reduced-motion preview.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ItemList",
+        "name": "Starlight contracts",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Context Ledger",
+              "description": "A signed record of sources, decisions, and prior receipts behind each agent run."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Cross-Provider PR Gate",
+              "description": "A different provider checks the current head before a change can merge."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Living Design Contract",
+              "description": "Protected jobs travel with the surface, so a redesign cannot quietly drop them."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090c10;
+      --surface: #11161d;
+      --surface-raised: #151b23;
+      --paper: #f4f0e8;
+      --muted: #9ba3ad;
+      --soft: #c3c8cf;
+      --line: rgba(244, 240, 232, 0.12);
+      --line-strong: rgba(244, 240, 232, 0.22);
+      --gold: #e9c98b;
+      --focus: #f4d8a0;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Code", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+      --gutter: clamp(18px, 4vw, 44px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100dvh;
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+    }
+
+    html.modal-open {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 560px at 82% -10%, rgba(143, 183, 255, 0.10), transparent 68%),
+        radial-gradient(760px 480px at 4% 2%, rgba(255, 150, 120, 0.06), transparent 62%),
+        linear-gradient(to right, rgba(244, 240, 232, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 240, 232, 0.028) 1px, transparent 1px);
+      background-size: auto, auto, 96px 96px, 96px 96px;
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #13171d;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      z-index: 200;
+      transform: translateY(-180%);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease;
+    }
+
+    .skip:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1400px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding-top: max(0px, env(safe-area-inset-top));
+      padding-right: max(var(--gutter), env(safe-area-inset-right));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+      padding-left: max(var(--gutter), env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+    }
+
+    #main {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: rgba(244, 240, 232, 0.05);
+    }
+
+    .brand__name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .brand__slash {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    .topbar__controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(244, 240, 232, 0.045);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.005em;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .motion-toggle__track {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      flex: none;
+      border-radius: 999px;
+      background: rgba(244, 240, 232, 0.16);
+      transition: background-color 260ms ease;
+    }
+
+    .motion-toggle__thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease;
+    }
+
+    .motion-toggle[aria-pressed="true"] .motion-toggle__track {
+      background: var(--gold);
+    }
+
+    .motion-toggle[aria-pressed="true"] .motion-toggle__thumb {
+      transform: translateX(14px);
+      background: #12161c;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: clamp(34px, 5vw, 64px) 0 clamp(30px, 4vw, 46px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+      flex: none;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 6.6vw, 6rem);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.047em;
+      text-wrap: balance;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .intro__lede {
+      max-width: 390px;
+      margin: 0;
+      padding-left: 18px;
+      border-left: 1px solid var(--line-strong);
+      color: var(--soft);
+      font-size: clamp(15.5px, 1.2vw, 17px);
+      line-height: 1.62;
+      text-wrap: pretty;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      perspective: 1100px;
+    }
+
+    .card__inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 404px;
+      padding: 18px 18px 20px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 38%),
+        var(--surface);
+      overflow: hidden;
+      isolation: isolate;
+      transition: border-color 260ms ease, box-shadow 320ms ease;
+      transform-origin: 50% 50%;
+    }
+
+    .card__specimen {
+      position: relative;
+      height: clamp(158px, 16vw, 184px);
+      flex: none;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(244, 240, 232, 0.085);
+      background:
+        linear-gradient(to right, rgba(244, 240, 232, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 240, 232, 0.045) 1px, transparent 1px),
+        #0b0f14;
+      background-size: 32px 32px, 32px 32px, auto;
+      overflow: hidden;
+    }
+
+    .card__index {
+      position: absolute;
+      top: 4px;
+      left: 12px;
+      z-index: 0;
+      font-family: var(--serif);
+      font-size: clamp(4rem, 5.6vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      color: rgba(244, 240, 232, 0.07);
+      -webkit-text-stroke: 1px rgba(244, 240, 232, 0.16);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card__art {
+      position: absolute;
+      inset: 8px 6px 4px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      color: var(--accent, #8fb7ff);
+      overflow: visible;
+    }
+
+    .card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 0 6px;
+    }
+
+    .card__kicker {
+      margin: 0 0 11px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent, #8fb7ff);
+    }
+
+    .card__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 2.15vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+
+    .card__desc {
+      margin: 11px 0 0;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 22px;
+    }
+
+    .card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .card__arrow {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 240, 232, 0.24);
+      color: var(--accent, #8fb7ff);
+      transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1), background-color 260ms ease, border-color 260ms ease;
+    }
+
+    .card__sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--accent-rgb, 143, 183, 255), 0.24), transparent 64%);
+      mix-blend-mode: screen;
+      transition: opacity 340ms ease;
+    }
+
+    .card__trigger {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 26px;
+      background: transparent;
+      color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .card__trigger:focus-visible {
+      outline: 3px solid var(--accent, #8fb7ff);
+      outline-offset: -4px;
+    }
+
+    /* SVG ambient choreography: transform and opacity only */
+    .art-scan {
+      animation: ledger-scan 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    .art-node {
+      animation: ledger-node 5.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .art-node--b {
+      animation-delay: 0.35s;
+    }
+
+    .art-node--c {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes ledger-scan {
+      0%, 100% { transform: translateX(18px); opacity: 0.22; }
+      12% { opacity: 0.95; }
+      50% { transform: translateX(204px); opacity: 0.95; }
+      88% { opacity: 0.35; }
+    }
+
+    @keyframes ledger-node {
+      0%, 22%, 100% { opacity: 0.32; transform: scale(0.8); }
+      40%, 62% { opacity: 1; transform: scale(1); }
+    }
+
+    .art-gate-line {
+      animation: gate-pulse 4.4s ease-in-out infinite;
+    }
+
+    .art-gate-diamond {
+      animation: gate-diamond 4.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .art-token {
+      animation: gate-token 4.4s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes gate-pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes gate-diamond {
+      0%, 100% { opacity: 0.55; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.08) rotate(45deg); }
+    }
+
+    @keyframes gate-token {
+      0%, 12% { transform: translateX(0); opacity: 0; }
+      22% { opacity: 1; }
+      48% { transform: translateX(49px); opacity: 1; }
+      62%, 100% { transform: translateX(49px); opacity: 0; }
+    }
+
+    .art-frame {
+      animation: contract-frame 6.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    .art-crop {
+      animation: contract-crop 6.4s ease-in-out infinite;
+    }
+
+    .art-check {
+      animation: contract-check 6.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes contract-frame {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes contract-crop {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.55; }
+      50% { transform: translate3d(6px, 4px, 0); opacity: 1; }
+    }
+
+    @keyframes contract-check {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .page-footer p {
+      margin: 0;
+    }
+
+    /* Dialog layer and inspection panel */
+    .dialog-layer[hidden] {
+      display: none;
+    }
+
+    .dialog-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 9, 0.84);
+    }
+
+    .inspection {
+      --accent: #8fb7ff;
+      --accent-rgb: 143, 183, 255;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(960px, 100%);
+      max-height: 100%;
+      min-height: 0;
+      border-radius: 28px;
+      border: 1px solid rgba(244, 240, 232, 0.16);
+      background:
+        radial-gradient(600px 300px at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 66%),
+        var(--surface);
+      color: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 60px 140px -40px rgba(0, 0, 0, 0.95);
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .inspection__watermark {
+      position: absolute;
+      top: 6px;
+      right: 22px;
+      z-index: 0;
+      font-family: var(--serif);
+      font-size: clamp(7rem, 13vw, 11rem);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      color: rgba(244, 240, 232, 0.04);
+      -webkit-text-stroke: 1px rgba(var(--accent-rgb), 0.16);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .inspection__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 240, 232, 0.2);
+      background: rgba(13, 17, 23, 0.86);
+      color: var(--paper);
+      transition: background-color 220ms ease, border-color 220ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .inspection__scroll {
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(24px, 4.2vw, 46px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.6) transparent;
+    }
+
+    .inspection__head {
+      padding-right: 56px;
+    }
+
+    .inspection__kicker {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .inspection__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .inspection__summary {
+      max-width: 640px;
+      margin: 14px 0 0;
+      color: var(--soft);
+      font-size: clamp(16px, 1.5vw, 18px);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .inspection__content {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .inspection__content[hidden] {
+      display: none;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .detail-main {
+      display: grid;
+      gap: 22px;
+    }
+
+    .detail-label {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .detail-rule {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+      text-wrap: pretty;
+    }
+
+    .detail-copy {
+      margin: 0;
+      color: var(--soft);
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .mechanism {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      counter-reset: step;
+    }
+
+    .mechanism li {
+      position: relative;
+      padding-left: 30px;
+      color: var(--soft);
+      font-size: 15px;
+      line-height: 1.55;
+      counter-increment: step;
+    }
+
+    .mechanism li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .mechanism strong {
+      color: var(--paper);
+      font-weight: 650;
+    }
+
+    .sample {
+      align-self: start;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(244, 240, 232, 0.12);
+      background: rgba(6, 9, 13, 0.58);
+    }
+
+    .sample__label {
+      margin: 0 0 13px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sample__rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sample__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(244, 240, 232, 0.09);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--soft);
+    }
+
+    .sample__row:first-child {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .sample__state {
+      flex: none;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .sample__foot {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(244, 240, 232, 0.12);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .guarantee {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 12px 18px;
+      align-items: baseline;
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(var(--accent-rgb), 0.26);
+      background: rgba(var(--accent-rgb), 0.065);
+    }
+
+    .guarantee .detail-label {
+      margin: 0;
+    }
+
+    .guarantee p:last-child {
+      margin: 0;
+      color: var(--paper);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .inspection__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .inspection__progress {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .next-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--accent-rgb), 0.5);
+      background: rgba(var(--accent-rgb), 0.12);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 650;
+      transition: background-color 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .next-button svg {
+      color: var(--accent);
+    }
+
+    @media (min-width: 620px) {
+      .brand__slash {
+        display: inline;
+      }
+
+      .detail-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 30px;
+      }
+    }
+
+    @media (min-width: 840px) {
+      .intro {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+        gap: 44px;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(14px, 1.7vw, 22px);
+      }
+
+      .card__inner {
+        min-height: 430px;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .card__inner {
+        padding: 20px 20px 22px;
+      }
+
+      .card__specimen {
+        height: 190px;
+      }
+    }
+
+    /* Pointer sheen, tilt, and hover states: fine pointers only */
+    @media (hover: hover) and (pointer: fine) {
+      .card__inner {
+        transform: perspective(1100px) rotateX(var(--rx, 0.01deg)) rotateY(var(--ry, 0.01deg)) translate3d(0, var(--lift, 0px), 0);
+        transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease, box-shadow 320ms ease;
+        will-change: transform;
+      }
+
+      .card:hover {
+        --lift: -5px;
+      }
+
+      .card:hover .card__inner,
+      .card.is-hovering .card__inner {
+        border-color: rgba(var(--accent-rgb), 0.52);
+        box-shadow: 0 28px 58px -36px rgba(var(--accent-rgb), 0.55);
+      }
+
+      .card:hover .card__sheen,
+      .card.is-hovering .card__sheen {
+        opacity: 1;
+      }
+
+      .card:hover .card__arrow {
+        transform: translate3d(3px, -3px, 0);
+        background: rgba(var(--accent-rgb), 0.16);
+        border-color: rgba(var(--accent-rgb), 0.6);
+      }
+
+      .motion-toggle:hover {
+        background: rgba(244, 240, 232, 0.09);
+        border-color: rgba(244, 240, 232, 0.36);
+      }
+
+      .inspection__close:hover {
+        background: rgba(244, 240, 232, 0.14);
+        border-color: rgba(244, 240, 232, 0.42);
+        transform: rotate(4deg);
+      }
+
+      .next-button:hover {
+        background: rgba(var(--accent-rgb), 0.2);
+        transform: translateX(2px);
+      }
+
+      html[data-motion="reduced"] .card:hover .card__arrow,
+      html[data-motion="reduced"] .inspection__close:hover,
+      html[data-motion="reduced"] .next-button:hover {
+        transform: none !important;
+      }
+    }
+
+    /* Reduced motion: explicit toggle state */
+    html[data-motion="reduced"] *,
+    html[data-motion="reduced"] *::before,
+    html[data-motion="reduced"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html[data-motion="reduced"] .card__inner {
+      transform: none !important;
+    }
+
+    html[data-motion="reduced"] .card__sheen {
+      display: none !important;
+    }
+
+    /* OS reduction respected when the visitor has not opted into a live preview */
+    @media (prefers-reduced-motion: reduce) {
+      html:not([data-motion="live"]) *,
+      html:not([data-motion="live"]) *::before,
+      html:not([data-motion="live"]) *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      html:not([data-motion="live"]) .card__inner {
+        transform: none !important;
+      }
+
+      html:not([data-motion="live"]) .card__sheen {
+        display: none !important;
+      }
+
+      html:not([data-motion="live"]) .skip {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page" id="page">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Starlight — Living Motion Card System">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="2.1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__name">Starlight</span>
+        <span class="brand__slash">/ Motion study</span>
+      </a>
+      <div class="topbar__controls">
+        <span class="motion-status sr-only" id="motion-status" role="status" aria-live="polite" aria-atomic="true">Live motion preview</span>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
+          <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__thumb"></span></span>
+          <span>Reduced motion</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Starlight · Interaction study 01</p>
+          <h1 id="page-title">Three contracts for <em>agent work.</em></h1>
+        </div>
+        <p class="intro__lede">Open a card to inspect the rule, the mechanism, and the guarantee behind it. Transform and opacity do the moving; keyboard control and reduced motion are first-class states.</p>
+      </section>
+
+      <section class="cards" aria-label="Three Starlight contracts">
+        <article class="card" data-card="ledger" style="--accent: #8fb7ff; --accent-rgb: 143, 183, 255;">
+          <div class="card__inner">
+            <div class="card__specimen" aria-hidden="true">
+              <span class="card__index">01</span>
+              <svg class="card__art" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <g transform="translate(92 34)" fill="none" stroke-linecap="round">
+                  <rect x="26" y="16" width="230" height="108" rx="12" stroke="rgba(244,240,232,0.14)"/>
+                  <rect x="13" y="8" width="230" height="108" rx="12" stroke="rgba(244,240,232,0.24)"/>
+                  <rect x="0" y="0" width="230" height="108" rx="12" fill="rgba(7,10,14,0.72)" stroke="rgba(244,240,232,0.3)"/>
+                  <path d="M22 30h118M22 48h156M22 66h92M22 84h136" stroke="rgba(244,240,232,0.2)" stroke-width="1.4"/>
+                  <circle class="art-node" cx="194" cy="30" r="4.2" fill="currentColor"/>
+                  <circle class="art-node art-node--b" cx="194" cy="48" r="4.2" fill="currentColor"/>
+                  <circle class="art-node art-node--c" cx="194" cy="66" r="4.2" fill="currentColor"/>
+                  <rect class="art-scan" x="0" y="0" width="3" height="108" rx="1.5" fill="currentColor"/>
+                  <path d="M22 96h58" stroke="currentColor" stroke-width="2" opacity="0.85"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">01 / Memory · Evidence</p>
+              <h2 class="card__title" id="card-title-ledger">Context Ledger</h2>
+              <p class="card__desc">A signed record of sources, decisions, and prior receipts behind each agent run.</p>
+              <div class="card__foot">
+                <span class="card__cta">Inspect contract</span>
+                <span class="card__arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <span class="card__sheen" aria-hidden="true"></span>
+            <button class="card__trigger" type="button" data-capability="ledger" aria-expanded="false" aria-controls="inspection" aria-label="Inspect Context Ledger"></button>
+          </div>
+        </article>
+
+        <article class="card" data-card="gate" style="--accent: #d6f36b; --accent-rgb: 214, 243, 107;">
+          <div class="card__inner">
+            <div class="card__specimen" aria-hidden="true">
+              <span class="card__index">02</span>
+              <svg class="card__art" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <g transform="translate(54 32)" fill="none" stroke-linecap="round">
+                  <rect x="0" y="16" width="108" height="96" rx="13" stroke="rgba(244,240,232,0.26)" fill="rgba(7,10,14,0.6)"/>
+                  <path d="M18 42h52M18 58h38M18 74h58" stroke="rgba(244,240,232,0.2)" stroke-width="1.4"/>
+                  <rect x="204" y="16" width="108" height="96" rx="13" stroke="rgba(244,240,232,0.26)" fill="rgba(7,10,14,0.6)"/>
+                  <path d="M222 42h44M222 58h28" stroke="rgba(244,240,232,0.2)" stroke-width="1.4"/>
+                  <path d="M264 70l8 8 16-18" stroke="currentColor" stroke-width="2.4"/>
+                  <line class="art-gate-line" x1="156" y1="6" x2="156" y2="122" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 6"/>
+                  <g transform="translate(156 61) rotate(45)">
+                    <rect class="art-gate-diamond" x="-9" y="-9" width="18" height="18" stroke="currentColor" stroke-width="1.8"/>
+                  </g>
+                  <circle class="art-token" cx="112" cy="66" r="4.5" fill="currentColor"/>
+                  <path d="M124 105h64" stroke="rgba(244,240,232,0.18)" stroke-width="1.4" stroke-dasharray="2 6"/>
+                  <circle cx="156" cy="16" r="3" fill="currentColor" opacity="0.8"/>
+                  <circle cx="156" cy="112" r="3" fill="currentColor" opacity="0.8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">02 / Review · Separation</p>
+              <h2 class="card__title" id="card-title-gate">Cross-Provider PR Gate</h2>
+              <p class="card__desc">A different provider checks the current head before a change can merge.</p>
+              <div class="card__foot">
+                <span class="card__cta">Inspect contract</span>
+                <span class="card__arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <span class="card__sheen" aria-hidden="true"></span>
+            <button class="card__trigger" type="button" data-capability="gate" aria-expanded="false" aria-controls="inspection" aria-label="Inspect Cross-Provider PR Gate"></button>
+          </div>
+        </article>
+
+        <article class="card" data-card="contract" style="--accent: #ff9678; --accent-rgb: 255, 150, 120;">
+          <div class="card__inner">
+            <div class="card__specimen" aria-hidden="true">
+              <span class="card__index">03</span>
+              <svg class="card__art" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <g transform="translate(90 26)" fill="none" stroke-linecap="round">
+                  <rect x="0" y="0" width="240" height="128" rx="15" fill="rgba(7,10,14,0.6)" stroke="rgba(244,240,232,0.26)"/>
+                  <rect class="art-frame" x="24" y="22" width="192" height="84" rx="9" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 7"/>
+                  <path d="M24 64h192" stroke="rgba(244,240,232,0.14)" stroke-width="1.4"/>
+                  <circle cx="62" cy="44" r="11" stroke="currentColor" stroke-width="1.6"/>
+                  <path class="art-check" d="M56 44l4 4 8-9" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M88 40h66M88 51h44M88 78h96M88 90h64" stroke="rgba(244,240,232,0.2)" stroke-width="1.4"/>
+                  <g class="art-crop" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 20V8h12M220 8h12v12M8 108v12h12M220 120h12v-12"/>
+                  </g>
+                  <circle cx="192" cy="100" r="3" fill="currentColor"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">03 / Design · Continuity</p>
+              <h2 class="card__title" id="card-title-contract">Living Design Contract</h2>
+              <p class="card__desc">Protected jobs travel with the surface, so a redesign cannot quietly drop them.</p>
+              <div class="card__foot">
+                <span class="card__cta">Inspect contract</span>
+                <span class="card__arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <span class="card__sheen" aria-hidden="true"></span>
+            <button class="card__trigger" type="button" data-capability="contract" aria-expanded="false" aria-controls="inspection" aria-label="Inspect Living Design Contract"></button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="page-footer">
+        <p>Starlight Intelligence · Living Motion Card System</p>
+        <p>Enter or Space opens · Esc closes and returns focus</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="dialog-layer" id="dialog-layer" hidden>
+    <div class="scrim" id="scrim"></div>
+    <section class="inspection" id="inspection" role="dialog" aria-modal="true" aria-labelledby="inspection-title" aria-describedby="inspection-summary">
+      <span class="inspection__watermark" id="inspection-watermark" aria-hidden="true">01</span>
+      <button class="inspection__close" id="inspection-close" type="button" aria-label="Close inspection">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="inspection__scroll" id="inspection-scroll">
+        <div class="inspection__head">
+          <p class="inspection__kicker" id="inspection-kicker">01 / Memory · Evidence</p>
+          <h2 class="inspection__title" id="inspection-title">Context Ledger</h2>
+          <p class="inspection__summary" id="inspection-summary">A signed record of sources, decisions, and prior receipts behind each agent run.</p>
+        </div>
+
+        <div class="inspection__content" data-content="ledger">
+          <div class="detail-grid">
+            <div class="detail-main">
+              <div>
+                <p class="detail-label">The rule</p>
+                <p class="detail-rule">A run should be reviewable without asking the agent what it remembers.</p>
+              </div>
+              <div>
+                <p class="detail-label">How it holds</p>
+                <ol class="mechanism">
+                  <li><strong>Capture.</strong> Record the files, policies, messages, and prior receipts a run actually touched.</li>
+                  <li><strong>Scope.</strong> Bind each source to its path, commit, and time so the context has an address.</li>
+                  <li><strong>Replay.</strong> Reopen the run from evidence instead of asking a model to summarise itself.</li>
+                </ol>
+              </div>
+            </div>
+            <aside class="sample" aria-label="Illustrative context ledger sample">
+              <p class="sample__label">Sample ledger · illustrative</p>
+              <ul class="sample__rows">
+                <li class="sample__row"><span>AGENTS.md</span><span class="sample__state">bound</span></li>
+                <li class="sample__row"><span>policy/merge.json</span><span class="sample__state">bound</span></li>
+                <li class="sample__row"><span>gate/receipt-0184</span><span class="sample__state">linked</span></li>
+                <li class="sample__row"><span>src/router.ts</span><span class="sample__state">read · 14:08</span></li>
+              </ul>
+              <p class="sample__foot">Rows show the shape of a ledger entry, not live repository data.</p>
+            </aside>
+          </div>
+          <div class="guarantee">
+            <p class="detail-label">Guarantee</p>
+            <p>A reviewer can see what informed the change before reading the diff — and can tell when a source is missing.</p>
+          </div>
+        </div>
+
+        <div class="inspection__content" data-content="gate" hidden>
+          <div class="detail-grid">
+            <div class="detail-main">
+              <div>
+                <p class="detail-label">The rule</p>
+                <p class="detail-rule">The model that wrote the patch does not get the final word on it.</p>
+              </div>
+              <div>
+                <p class="detail-label">How it holds</p>
+                <ol class="mechanism">
+                  <li><strong>Identify.</strong> The gate reads the maker harness from the branch, not from a self-reported label.</li>
+                  <li><strong>Separate.</strong> A different provider reviews the current head and returns a verdict.</li>
+                  <li><strong>Bind.</strong> The sign-off records the commit it read. Push another commit and it stops counting.</li>
+                </ol>
+              </div>
+            </div>
+            <aside class="sample" aria-label="Illustrative review gate sample">
+              <p class="sample__label">Sample gate record · illustrative</p>
+              <ul class="sample__rows">
+                <li class="sample__row"><span>maker / harness a</span><span class="sample__state">wrote patch</span></li>
+                <li class="sample__row"><span>checker / harness b</span><span class="sample__state">reviewed</span></li>
+                <li class="sample__row"><span>verdict</span><span class="sample__state">pass · 1 finding closed</span></li>
+                <li class="sample__row"><span>bound head</span><span class="sample__state">4f2a9c1</span></li>
+              </ul>
+              <p class="sample__foot">A changed head clears the sign-off. The next commit needs a fresh verdict.</p>
+            </aside>
+          </div>
+          <div class="guarantee">
+            <p class="detail-label">Guarantee</p>
+            <p>A self-issued or stale sign-off cannot merge the change, however green the rest of the checks look.</p>
+          </div>
+        </div>
+
+        <div class="inspection__content" data-content="contract" hidden>
+          <div class="detail-grid">
+            <div class="detail-main">
+              <div>
+                <p class="detail-label">The rule</p>
+                <p class="detail-rule">An interface declares the jobs it must keep doing, and a redesign inherits them.</p>
+              </div>
+              <div>
+                <p class="detail-label">How it holds</p>
+                <ol class="mechanism">
+                  <li><strong>Declare.</strong> Name the promises a surface makes: what it must show, allow, and survive.</li>
+                  <li><strong>Diff.</strong> Every change is read against those promises, not only against visual taste.</li>
+                  <li><strong>Inherit.</strong> The contract travels with the surface, so the next edit starts from the same bar.</li>
+                </ol>
+              </div>
+            </div>
+            <aside class="sample" aria-label="Illustrative design contract sample">
+              <p class="sample__label">Sample clauses · illustrative</p>
+              <ul class="sample__rows">
+                <li class="sample__row"><span>Keyboard reaches every action</span><span class="sample__state">protected</span></li>
+                <li class="sample__row"><span>Reduced motion keeps parity</span><span class="sample__state">protected</span></li>
+                <li class="sample__row"><span>First view names the job</span><span class="sample__state">protected</span></li>
+                <li class="sample__row"><span>No checkout before a gate pass</span><span class="sample__state">protected</span></li>
+              </ul>
+              <p class="sample__foot">Clauses describe what the surface owes its visitor; they are not visual preferences.</p>
+            </aside>
+          </div>
+          <div class="guarantee">
+            <p class="detail-label">Guarantee</p>
+            <p>A redesign can change the look without silently deleting what the surface promised to the people using it.</p>
+          </div>
+        </div>
+
+        <div class="inspection__foot">
+          <span class="inspection__progress" id="inspection-progress">01 / 03</span>
+          <button class="next-button" id="next-capability" type="button">
+            <span id="next-label">Next: Cross-Provider PR Gate</span>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M2 7.5h10M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.documentElement;
+      var page = document.getElementById("page");
+      var layer = document.getElementById("dialog-layer");
+      var scrim = document.getElementById("scrim");
+      var panel = document.getElementById("inspection");
+      var scrollArea = document.getElementById("inspection-scroll");
+      var closeButton = document.getElementById("inspection-close");
+      var nextButton = document.getElementById("next-capability");
+      var nextLabel = document.getElementById("next-label");
+      var kickerEl = document.getElementById("inspection-kicker");
+      var titleEl = document.getElementById("inspection-title");
+      var summaryEl = document.getElementById("inspection-summary");
+      var watermarkEl = document.getElementById("inspection-watermark");
+      var progressEl = document.getElementById("inspection-progress");
+      var contentBlocks = Array.prototype.slice.call(panel.querySelectorAll(".inspection__content"));
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".card__trigger"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+      var motionToggle = document.getElementById("motion-toggle");
+      var motionStatus = document.getElementById("motion-status");
+
+      var CAPABILITIES = {
+        ledger: {
+          index: "01",
+          kicker: "01 / Memory · Evidence",
+          title: "Context Ledger",
+          summary: "A signed record of sources, decisions, and prior receipts behind each agent run.",
+          accent: "#8fb7ff",
+          rgb: "143, 183, 255",
+          next: "gate",
+          nextTitle: "Cross-Provider PR Gate"
+        },
+        gate: {
+          index: "02",
+          kicker: "02 / Review · Separation",
+          title: "Cross-Provider PR Gate",
+          summary: "A different provider checks the current head before a change can merge.",
+          accent: "#d6f36b",
+          rgb: "214, 243, 107",
+          next: "contract",
+          nextTitle: "Living Design Contract"
+        },
+        contract: {
+          index: "03",
+          kicker: "03 / Design · Continuity",
+          title: "Living Design Contract",
+          summary: "Protected jobs travel with the surface, so a redesign cannot quietly drop them.",
+          accent: "#ff9678",
+          rgb: "255, 150, 120",
+          next: "ledger",
+          nextTitle: "Context Ledger"
+        }
+      };
+
+      var activeKey = null;
+      var activeTrigger = null;
+      var isOpen = false;
+      var isClosing = false;
+      var activeAnimations = [];
+
+      var finePointer = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : { matches: false };
+      var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+      var manualMotionChoice = false;
+      var reducedMotion = root.dataset.motion === "reduced";
+
+      function isReduced() {
+        return reducedMotion;
+      }
+
+      function cancelActiveAnimations() {
+        activeAnimations.forEach(function (animation) {
+          try { animation.cancel(); } catch (error) {}
+        });
+        activeAnimations = [];
+      }
+
+      function supportsAnimate(element) {
+        return element && typeof element.animate === "function";
+      }
+
+      function setMotionState(nextReduced, announce) {
+        reducedMotion = !!nextReduced;
+        root.dataset.motion = reducedMotion ? "reduced" : "live";
+        motionToggle.setAttribute("aria-pressed", String(reducedMotion));
+        motionStatus.textContent = reducedMotion
+          ? "Reduced motion preview on. Sheen, tilt, and animation are paused."
+          : "Live motion preview on. Hover sheen and transition choreography are active.";
+        if (reducedMotion) {
+          resetAllTilt();
+          cancelActiveAnimations();
+          panel.getAnimations && panel.getAnimations().forEach(function (animation) {
+            try { animation.finish(); } catch (error) {}
+          });
+        }
+      }
+
+      motionToggle.addEventListener("click", function () {
+        manualMotionChoice = true;
+        setMotionState(!reducedMotion, true);
+      });
+
+      if (reduceQuery.addEventListener) {
+        reduceQuery.addEventListener("change", function (event) {
+          if (manualMotionChoice) return;
+          setMotionState(event.matches, true);
+        });
+      }
+
+      function resetTilt(card) {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "30%");
+        card.classList.remove("is-hovering");
+      }
+
+      function resetAllTilt() {
+        cards.forEach(resetTilt);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("pointermove", function (event) {
+          if (isReduced() || !finePointer.matches || event.pointerType === "touch") return;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          var py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          card.style.setProperty("--rx", ((0.5 - py) * 4.6).toFixed(2) + "deg");
+          card.style.setProperty("--ry", ((px - 0.5) * 5.4).toFixed(2) + "deg");
+          card.classList.add("is-hovering");
+        });
+        card.addEventListener("pointerleave", function () { resetTilt(card); });
+        card.addEventListener("pointercancel", function () { resetTilt(card); });
+        card.addEventListener("blur", function () { resetTilt(card); }, true);
+      });
+
+      if (finePointer.addEventListener) {
+        finePointer.addEventListener("change", function () { resetAllTilt(); });
+      }
+
+      function renderCapability(key) {
+        var meta = CAPABILITIES[key];
+        if (!meta) return;
+        activeKey = key;
+        panel.style.setProperty("--accent", meta.accent);
+        panel.style.setProperty("--accent-rgb", meta.rgb);
+        kickerEl.textContent = meta.kicker;
+        titleEl.textContent = meta.title;
+        summaryEl.textContent = meta.summary;
+        watermarkEl.textContent = meta.index;
+        progressEl.textContent = meta.index + " / 03";
+        nextLabel.textContent = "Next: " + meta.nextTitle;
+        contentBlocks.forEach(function (block) {
+          block.hidden = block.dataset.content !== key;
+        });
+        triggers.forEach(function (trigger) {
+          var selected = trigger.dataset.capability === key;
+          trigger.setAttribute("aria-expanded", String(selected));
+          if (selected) activeTrigger = trigger;
+        });
+      }
+
+      function revealContent(delay) {
+        if (isReduced() || !supportsAnimate(panel)) return;
+        var activeContent = panel.querySelector('.inspection__content:not([hidden])');
+        var pieces = [panel.querySelector(".inspection__head"), activeContent];
+        pieces.forEach(function (piece, index) {
+          if (!piece) return;
+          var animation = piece.animate([
+            { opacity: 0, transform: "translate3d(0, 14px, 0)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" }
+          ], {
+            duration: 460,
+            delay: delay + index * 65,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "backwards"
+          });
+          activeAnimations.push(animation);
+          animation.addEventListener("finish", function () {
+            activeAnimations = activeAnimations.filter(function (item) { return item !== animation; });
+          });
+        });
+      }
+
+      function openInspection(trigger) {
+        if (isClosing) return;
+        var key = trigger.dataset.capability;
+        if (!CAPABILITIES[key]) return;
+        if (isOpen && activeKey === key) return;
+
+        var first = trigger.getBoundingClientRect();
+        activeTrigger = trigger;
+        renderCapability(key);
+        isOpen = true;
+        isClosing = false;
+        layer.hidden = false;
+        root.classList.add("modal-open");
+        page.inert = true;
+        page.setAttribute("aria-hidden", "true");
+        scrollArea.scrollTop = 0;
+
+        var last = panel.getBoundingClientRect();
+        var animate = !isReduced() && supportsAnimate(panel) && last.width > 0 && last.height > 0;
+
+        if (animate) {
+          var dx = first.left - last.left;
+          var dy = first.top - last.top;
+          var sx = Math.max(0.08, first.width / last.width);
+          var sy = Math.max(0.08, first.height / last.height);
+
+          var flip = panel.animate([
+            {
+              transform: "translate3d(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px, 0) scale(" + sx.toFixed(4) + ", " + sy.toFixed(4) + ")",
+              opacity: 0.42
+            },
+            {
+              transform: "translate3d(0, 0, 0) scale(1, 1)",
+              opacity: 1
+            }
+          ], {
+            duration: 620,
+            easing: "cubic-bezier(0.16, 0.86, 0.24, 1)"
+          });
+          activeAnimations.push(flip);
+          flip.addEventListener("finish", function () {
+            activeAnimations = activeAnimations.filter(function (item) { return item !== flip; });
+          });
+
+          if (supportsAnimate(scrim)) {
+            var scrimAnim = scrim.animate([
+              { opacity: 0 },
+              { opacity: 1 }
+            ], { duration: 320, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+            activeAnimations.push(scrimAnim);
+            scrimAnim.addEventListener("finish", function () {
+              activeAnimations = activeAnimations.filter(function (item) { return item !== scrimAnim; });
+            });
+          }
+
+          revealContent(170);
+        }
+
+        closeButton.focus({ preventScroll: true });
+      }
+
+      function showNextCapability() {
+        if (!isOpen || isClosing || !activeKey) return;
+        var nextKey = CAPABILITIES[activeKey].next;
+        renderCapability(nextKey);
+        scrollArea.scrollTop = 0;
+        revealContent(0);
+      }
+
+      function finishClose(trigger) {
+        layer.hidden = true;
+        page.inert = false;
+        page.removeAttribute("aria-hidden");
+        root.classList.remove("modal-open");
+        triggers.forEach(function (item) { item.setAttribute("aria-expanded", "false"); });
+        isOpen = false;
+        isClosing = false;
+        activeKey = null;
+        activeTrigger = null;
+        if (trigger && document.contains(trigger)) {
+          trigger.focus({ preventScroll: true });
+        }
+      }
+
+      function closeInspection() {
+        if (!isOpen || isClosing) return;
+        isClosing = true;
+        var trigger = activeTrigger;
+        cancelActiveAnimations();
+
+        var panelRect = panel.getBoundingClientRect();
+        var triggerRect = trigger ? trigger.getBoundingClientRect() : null;
+        var canAnimate = !isReduced() && supportsAnimate(panel) && triggerRect && panelRect.width > 0;
+
+        if (!canAnimate) {
+          finishClose(trigger);
+          return;
+        }
+
+        var dx = triggerRect.left - panelRect.left;
+        var dy = triggerRect.top - panelRect.top;
+        var sx = Math.max(0.08, triggerRect.width / panelRect.width);
+        var sy = Math.max(0.08, triggerRect.height / panelRect.height);
+        var closing = panel.animate([
+          {
+            transform: "translate3d(0, 0, 0) scale(1, 1)",
+            opacity: 1
+          },
+          {
+            transform: "translate3d(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px, 0) scale(" + sx.toFixed(4) + ", " + sy.toFixed(4) + ")",
+            opacity: 0.22
+          }
+        ], {
+          duration: 360,
+          easing: "cubic-bezier(0.5, 0, 0.75, 0.2)"
+        });
+
+        if (supportsAnimate(scrim)) {
+          scrim.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 300,
+            easing: "ease-in"
+          });
+        }
+
+        var settled = false;
+        function settle() {
+          if (settled) return;
+          settled = true;
+          finishClose(trigger);
+        }
+        closing.addEventListener("finish", settle);
+        closing.addEventListener("cancel", settle);
+        window.setTimeout(settle, 520);
+      }
+
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener("click", function () { openInspection(trigger); });
+      });
+
+      closeButton.addEventListener("click", closeInspection);
+      scrim.addEventListener("click", closeInspection);
+      nextButton.addEventListener("click", showNextCapability);
+
+      document.addEventListener("keydown", function (event) {
+        if (!isOpen) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeInspection();
+          return;
+        }
+        if (event.key !== "Tab" || isClosing) return;
+        var focusable = Array.prototype.slice.call(
+          panel.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return el.offsetParent !== null; });
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        var current = document.activeElement;
+        if (event.shiftKey) {
+          if (current === first || !panel.contains(current)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (current === last || !panel.contains(current)) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      setMotionState(reducedMotion, false);
+    })();
+  </script>
+</body>
+</html>

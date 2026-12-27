@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Starlight Kernel — governance for multi-agent repositories</title>
+<meta name="description" content="Starlight Kernel is an open-source governance kernel for AI engineers and founders who run many AI agents on one repository.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Starlight Kernel",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "isAccessibleForFree": true,
+  "description": "Starlight Kernel is an open-source governance kernel for AI engineers and founders who run many AI agents on one repository. It claims lanes, signs merge gates, and keeps a shared context ledger, so no agent merges its own work unsupervised.",
+  "featureList": ["Lane claiming", "Merge gates", "Context ledger"]
+}
+</script>
+<style>
+:root{
+  --canvas:#09090b;
+  --surface:#111114;
+  --surface-2:#17171b;
+  --hairline:rgba(255,255,255,.08);
+  --ink:#f4f4f5;
+  --ink-2:#a1a1aa;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font:400 17px/1.62 var(--sans);
+}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--emerald);color:#04150e;font-weight:600;padding:10px 16px;border-radius:6px;z-index:50;text-decoration:none}
+.skip:focus{left:16px;top:16px}
+
+/* Header */
+.site-head{border-bottom:1px solid var(--hairline);background:rgba(9,9,11,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand-mark{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px rgba(16,185,129,.8);flex:none}
+.badge{margin:0;font-family:var(--mono);font-size:16px;color:var(--ink-2);border:1px solid var(--hairline);border-radius:999px;padding:4px 12px;white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;justify-content:center;padding-top:48px;padding-bottom:56px}
+.hero::before{content:"";position:absolute;inset:-40px 0 auto;height:70%;background:radial-gradient(52% 46% at 26% 22%,rgba(16,185,129,.09),transparent 70%),radial-gradient(38% 34% at 82% 12%,rgba(245,158,11,.05),transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,7vw,76px);line-height:1.04;margin:0 0 20px;letter-spacing:-.015em}
+.lead{max-width:640px;font-size:clamp(18px,2.2vw,21px);line-height:1.6;color:var(--ink);margin:0 0 32px}
+.lead strong{color:var(--emerald);font-weight:600}
+
+/* Install command */
+.cmd-block{max-width:640px}
+.cmd-label{margin:0 0 8px;font-size:16px;color:var(--ink-2)}
+.cmd-row{display:flex;align-items:stretch;gap:0;border:1px solid var(--hairline);border-radius:12px;background:var(--surface);overflow:hidden}
+.cmd-row code{flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:16px 18px;font-family:var(--mono);font-size:16px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+.prompt{color:var(--emerald);flex:none}
+.copy-btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:none;border-left:1px solid var(--hairline);background:var(--surface-2);color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.copy-btn svg{flex:none}
+.status{min-height:24px;margin:10px 0 0;font-size:16px;color:var(--ink-2)}
+.status.ok{color:var(--emerald)}
+.status.err{color:var(--amber)}
+
+/* Facts */
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:36px 0 0;padding:0}
+.facts li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink-2)}
+.facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--emerald);opacity:.7}
+
+/* Features */
+.features{padding:88px 24px 24px}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px}
+.section-head h2{font-family:var(--serif);font-size:clamp(28px,4vw,38px);margin:0;line-height:1.15}
+.section-index{font-family:var(--mono);font-size:16px;color:var(--ink-2)}
+.feature-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.feature{border:1px solid var(--hairline);border-radius:14px;background:var(--surface);padding:26px 24px;display:flex;flex-direction:column;gap:12px;transition:transform 160ms ease,border-color 160ms ease}
+.feature-num{font-family:var(--mono);font-size:16px;color:var(--emerald);margin:0}
+.feature h3{font-size:19px;margin:0;line-height:1.3}
+.feature p{margin:0;font-size:16px;color:var(--ink-2);line-height:1.6}
+
+/* Waitlist */
+.waitlist{padding:96px 24px}
+.waitlist-box{border:1px solid var(--hairline);border-radius:18px;background:linear-gradient(180deg,var(--surface) 0%,#0d0d10 100%);padding:clamp(28px,5vw,52px);max-width:760px;margin:0 auto}
+.waitlist h2{font-family:var(--serif);font-size:clamp(28px,4vw,38px);margin:0 0 14px;line-height:1.15}
+.waitlist .blurb{margin:0 0 28px;color:var(--ink-2);font-size:17px;max-width:560px}
+.wl-form{display:flex;flex-direction:column;gap:10px;max-width:520px}
+.wl-form label{font-size:16px;font-weight:600}
+.wl-form input{
+  font:400 16px var(--sans);
+  min-height:52px;
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid var(--hairline);
+  background:#0c0c0f;
+  color:var(--ink);
+  width:100%;
+}
+.wl-form input:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+.wl-form input[aria-invalid="true"]{border-color:var(--amber)}
+.field-error{margin:0;min-height:0;font-size:16px;color:var(--amber)}
+.field-error:empty{display:none}
+.submit-btn{
+  min-height:52px;
+  margin-top:6px;
+  border:none;
+  border-radius:10px;
+  background:var(--emerald);
+  color:#04150e;
+  font:600 17px var(--sans);
+  cursor:pointer;
+  transition:transform 120ms ease,background-color 120ms ease;
+}
+.fineprint{margin:26px 0 0;font-size:16px;color:var(--ink-2);line-height:1.6}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--hairline);margin-top:64px}
+.foot-row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding:28px 24px calc(28px + env(safe-area-inset-bottom));font-size:16px;color:var(--ink-2)}
+
+/* Motion + hover guards */
+@media (hover:hover) and (pointer:fine){
+  .copy-btn:hover{background:#1e1e24}
+  .feature:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.35)}
+  .submit-btn:hover{background:#34d399}
+  .submit-btn:active{transform:scale(.985)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important;animation-iteration-count:1 !important}
+}
+@media (max-width:560px){
+  .cmd-row{flex-direction:column}
+  .copy-btn{border-left:none;border-top:1px solid var(--hairline);justify-content:center;width:100%}
+  .head-row{min-height:56px}
+  .hero{min-height:auto;padding-top:40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Starlight Kernel</p>
+    <p class="badge">v0.1 · pre-release</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title">Starlight Kernel</h1>
+    <p class="lead">Starlight Kernel is an open-source governance kernel for AI engineers and founders who run many AI agents on one repository. It claims lanes, signs merge gates, and keeps a shared context ledger, so <strong>no agent merges its own work unsupervised</strong>.</p>
+
+    <div class="cmd-block">
+      <p class="cmd-label" id="cmd-label">Install in your repository:</p>
+      <div class="cmd-row" role="group" aria-labelledby="cmd-label">
+        <code id="install-cmd"><span class="prompt" aria-hidden="true">$</span>npx @starlightintelligence/kernel init</code>
+        <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy the install command to your clipboard">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.8A1.8 1.8 0 0 0 9.2 2H3.8A1.8 1.8 0 0 0 2 3.8v5.4A1.8 1.8 0 0 0 3.8 11H5" stroke="currentColor" stroke-width="1.5"/></svg>
+          Copy
+        </button>
+      </div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <ul class="facts">
+      <li>MIT licensed</li>
+      <li>Runs inside your repository, not ours</li>
+      <li>Works with any agent harness</li>
+    </ul>
+  </section>
+
+  <section class="features wrap" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">What the kernel does</h2>
+      <p class="section-index">01–03</p>
+    </div>
+    <ul class="feature-grid">
+      <li>
+        <article class="feature">
+          <p class="feature-num">01</p>
+          <h3>Lane claiming</h3>
+          <p>Every agent claims a lane with a path glob and a time-to-live before it writes a line. Two agents never own the same files, so silent last-write-wins clobbers stop at the claim, not in review.</p>
+        </article>
+      </li>
+      <li>
+        <article class="feature">
+          <p class="feature-num">02</p>
+          <h3>Merge gates</h3>
+          <p>A pull request merges only after a reviewer from a different provider than the author signs the gate. Each sign-off is bound to the exact commit it read, so a pushed change voids it.</p>
+        </article>
+      </li>
+      <li>
+        <article class="feature">
+          <p class="feature-num">03</p>
+          <h3>Context ledger</h3>
+          <p>Each lane appends its decisions and evidence to a ledger any harness can read. A new session starts from the previous trail instead of a blank slate.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section class="waitlist wrap" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="waitlist-box">
+      <h2 id="waitlist-title">Join the waitlist</h2>
+      <p class="blurb">The first public release is not published yet. Leave your work email and we will write to you once, when the install command opens to everyone.</p>
+      <form class="wl-form" id="waitlist-form" novalidate>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.dev" aria-describedby="email-error">
+        <p class="field-error" id="email-error"></p>
+        <button class="submit-btn" type="submit">Join the waitlist</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="fineprint">No checkout, no countdown, no invented numbers. This page runs without a network: the form checks your address locally and confirms in the page.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p style="margin:0">Starlight Kernel — an open-source governance kernel for multi-agent repositories.</p>
+    <p style="margin:0">Source and docs ship with the first public release.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Copy the install command with clipboard + fallback */
+  var CMD = "npx @starlightintelligence/kernel init";
+  var copyBtn = document.getElementById("copy-btn");
+  var copyStatus = document.getElementById("copy-status");
+  var copyTimer = null;
+
+  function announceCopy(msg, kind){
+    copyStatus.textContent = msg;
+    copyStatus.className = "status " + (kind || "");
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyStatus.textContent = "";
+      copyStatus.className = "status";
+    }, 4000);
+  }
+
+  function legacyCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = CMD;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CMD).then(function(){
+        announceCopy("Copied. Paste it into your terminal and press Enter.", "ok");
+      }, function(){
+        if (legacyCopy()) {
+          announceCopy("Copied. Paste it into your terminal and press Enter.", "ok");
+        } else {
+          announceCopy("Copy failed. Select the command text and press Ctrl+C.", "err");
+        }
+      });
+    } else if (legacyCopy()) {
+      announceCopy("Copied. Paste it into your terminal and press Enter.", "ok");
+    } else {
+      announceCopy("Copy failed. Select the command text and press Ctrl+C.", "err");
+    }
+  });
+
+  /* Waitlist form: local validation, inline status */
+  var form = document.getElementById("waitlist-form");
+  var email = document.getElementById("email");
+  var emailError = document.getElementById("email-error");
+  var formStatus = document.getElementById("form-status");
+  var formTimer = null;
+
+  function setError(msg){
+    emailError.textContent = msg;
+    email.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function validEmail(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+
+  email.addEventListener("input", function(){
+    if (emailError.textContent) setError("");
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var value = email.value.trim();
+    if (!value) {
+      setError("Enter your email to join the list.");
+      email.focus();
+      return;
+    }
+    if (!validEmail(value)) {
+      setError("That address is missing an @ or a domain. Check it and try again.");
+      email.focus();
+      return;
+    }
+    setError("");
+    form.reset();
+    formStatus.textContent = "You are on the waitlist. We will email you once, before the first public release.";
+    if (formTimer) clearTimeout(formTimer);
+    formTimer = setTimeout(function(){ formStatus.textContent = ""; }, 8000);
+  });
+})();
+</script>
+</body>
+</html>
