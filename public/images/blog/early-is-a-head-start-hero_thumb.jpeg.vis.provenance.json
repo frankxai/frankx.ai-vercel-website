@@ -2,41 +2,41 @@
   "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
   "schema_version": "1.0.0",
   "asset": {
-    "asset_id": "sha256:180112f73802af85",
-    "version_id": "v1-thumb",
+    "asset_id": "sha256:bb86d70a892090ab",
+    "version_id": "v2-thumb",
     "media_type": "image",
-    "sha256": "180112f73802af8568cb905b09d32e4a431b5ae69c8c787443d7f5df24638abb",
+    "sha256": "bb86d70a892090ab4da686139c49646bef6a2c7394a6cd4e3c1524e1b5a454fd",
     "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\early-is-a-head-start-hero_thumb.jpeg",
     "relative_path": "public/images/blog/early-is-a-head-start-hero_thumb.jpeg"
   },
   "generation": {
-    "provider": "frank-supplied-still + ffmpeg",
-    "model": "Lanczos downscale from early-is-a-head-start-hero.webp",
-    "prompt": "Compact 600x338 JPEG list thumbnail downscaled via ffmpeg lanczos (-q:v 4) from public/images/blog/early-is-a-head-start-hero.webp (sha256:ebd82c137b791e26).",
+    "provider": "gemini-image-generator + ffmpeg",
+    "model": "Lanczos downscale from early_is_a_head_start_hero_v2_1798342070789.jpg",
+    "prompt": "Compact 600x338 JPEG list thumbnail downscaled via ffmpeg lanczos (-q:v 3) from the native 1344x756 v2 coastal innovation promenade hero.",
     "negative_prompt": null,
     "seed": null,
     "settings": {
       "brand": "frankx",
       "dimensions": "600x338",
       "aspect_ratio": "16:9",
-      "source_hero_sha256": "ebd82c137b791e2655bffce987103dd46c8a3ddda282ac837f4146bc33becb78",
-      "encoder": "ffmpeg -vf scale=600:-2:flags=lanczos -q:v 4"
+      "source_hero_sha256": "b43d7e18084c70529ac959b14a18909dac9bffa1f37f889ef2a2ae7868bddc02",
+      "encoder": "ffmpeg -vf scale=600:338:flags=lanczos -q:v 3"
     },
     "output_paths": [
       "public/images/blog/early-is-a-head-start-hero_thumb.jpeg"
     ],
-    "created_at": "2026-12-26T21:52:00Z"
+    "created_at": "2026-12-27T03:29:13Z"
   },
   "agent": {
-    "coding_agent": "OpenCode (T3 Code) – vercel/deepseek/deepseek-v4.1-flash",
+    "coding_agent": "Antigravity (T3 Code) – Gemini Helium",
     "repo": "frankxai/frankx.ai-vercel-website",
-    "summary": "Derived 600px JPEG thumbnail matching repo _thumb.jpeg convention from the new ai-crew hero."
+    "summary": "Derived 600x338 JPEG thumbnail matching repo _thumb.jpeg convention from the v2 coastal innovation promenade hero."
   },
   "evaluation": {
     "brand": "frankx",
     "status": "inspected-by-maker",
     "review_state": "awaiting-independent-review",
-    "notes": "Visually inspected at 600x338 (68 KB); clean downscale, no JPEG blocking."
+    "notes": "Visually inspected at 600x338 (101 KB); crisp downscale, all human and robot characters clearly legible."
   },
   "rights": {
     "rights_status": "generated-owned",
