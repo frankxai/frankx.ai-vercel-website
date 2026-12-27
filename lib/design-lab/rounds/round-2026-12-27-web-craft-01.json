@@ -7,7 +7,7 @@
   "browser_capture_status": "pending_live_render",
   "limitations": [
     "Includes 24 source-based blind cross-provider verdict(s) without live browser rendering.",
-    "Single run per brief per contestant; treat 1-3 point swings as directional signal, not a global vendor leaderboard.",
+    "Single run per brief per contestant; treat 1-3 point swings as directional signal rather than a global vendor leaderboard.",
     "Self-contained HTML artifacts are designed for strict sandbox='allow-scripts' (connect-src 'none') iframes with zero external CDN dependencies."
   ],
   "scoring": {
@@ -1370,12 +1370,12 @@
       },
       "rationale": "A is a real hero: full-bleed field with the gate offset right, large serif headline, perspective ray-plane tilt, segmented counter-rotating rings, tick band, portal swirl and three presets with their own palettes. B is better engineered across tiers, replacing the canvas before requesting 2D and drawing a true static frame, while A shows only a CSS gradient under reduced motion. B's boxed demo layout, flat arch and brief-echo headline leave it clearly behind on craft. Judged from full source; not rendered.",
       "defects": [
-        "A: reduced motion goes straight to setTier('static') without calling ensureLite(), so liteReady is false and only a CSS gradient shows, not a rendered gate frame",
+        "A: reduced motion goes straight to setTier('static') without calling ensureLite(), so liteReady is false and only a CSS gradient shows instead of a rendered gate frame",
         "A: as a result the presets change nothing visible in the static tier on a fresh reduced-motion load",
         "A: 9-10.5px uppercase labels in the console and readout",
         "B: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
         "B: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
-        "B: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt"
+        "B: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset instead of a true tilt"
       ]
     },
     {
@@ -1407,7 +1407,7 @@
       "defects": [
         "A: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
         "A: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
-        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt",
+        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset instead of a true tilt",
         "B: critical: switchToLite and switchToLite2D call getContext('2d') on a canvas that already holds webgl2, which returns null, so draw2d throws on slow frames, saveData and context loss",
         "B: ring and spoke masks fill about 80-88% of each period, giving thick bands rather than crisp lines",
         "B: H1 'Arcanea Gate — procedural cosmic gate hero' leaks the brief",
@@ -1443,7 +1443,7 @@
       "defects": [
         "A: H1 'Procedural Arcanea gate hero' restates the brief instead of naming the piece",
         "A: framed canvas, control panel and three-card tier explainer read as a tech demo rather than a hero",
-        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset, not a true tilt",
+        "A: arch and pillars are thin flat lines with little depth; the field is 2D with a pointer offset instead of a true tilt",
         "B: frame governor has no warm-up: 36 janky startup frames can lock the session into lite",
         "B: status readout is terse ('full · 5× · Playing') and never explains why a tier was chosen",
         "B: uniform locations are looked up on every frame"
