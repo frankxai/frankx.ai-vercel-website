@@ -26,7 +26,7 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
     { label: 'Approval gate', value: 'Mandatory' },
   ],
   leadSummary:
-    'Enterprise AI workshops fail when teams wire a language model straight to an ERP, quote engine, or accounting ledger without deterministic validation in between. Because real client and partner deployments remain confidential without written naming clearance, this study presents a 100% synthetic European renewables EPC and solar configurator pattern (`Example Solar GmbH`). It combines the rollout cadence drawn from my past enterprise AI Center of Excellence work in EMEA (2024–June 2026) with a runnable reconciliation gate pattern that blocks missing opening balances, currency mismatches, duplicate records, reopened closed invoices, and replayed storefront events before any human approves cutover.',
+    'Enterprise AI workshops fail when teams wire a language model straight to an ERP, quote engine, or accounting ledger without deterministic validation in between. Because real client and partner deployments remain confidential without written naming clearance, this study presents a 100% synthetic European renewables EPC and solar configurator pattern (Example Solar GmbH). It combines the rollout cadence drawn from my past enterprise AI Center of Excellence work in EMEA (2024–June 2026) with a runnable reconciliation gate pattern that blocks missing opening balances, currency mismatches, duplicate records, reopened closed invoices, and replayed storefront events before any human approves cutover.',
   failureTraceHighlight: {
     title: 'Synthetic reconciliation blocks duplicate approvals and currency mismatches before ERP commit',
     summary:
@@ -67,7 +67,7 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
       heading: 'Design constraints',
       summary: 'Confidentiality hygiene, exact integer minor-unit arithmetic, and strict human sign-off.',
       paragraphs: [
-        'Every public example in this study uses synthetic `Example Solar GmbH` records with `.invalid` contact addresses and integer minor units (cents) instead of floating-point currency math. No unvalidated tax or statutory e-invoicing compliance claim is asserted.',
+        'Every public example in this study uses synthetic Example Solar GmbH records with `.invalid` contact addresses and integer minor units (cents) instead of floating-point currency math. No unvalidated tax or statutory e-invoicing compliance claim is asserted.',
       ],
       bullets: [
         'Historical enterprise background accurately stated in past tense (former EMEA AI Center of Excellence role, 2024–June 2026; independent today).',

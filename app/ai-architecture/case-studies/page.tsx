@@ -31,6 +31,26 @@ const CREDENTIAL_TRACK = [
   { name: 'Microsoft Applied Skills (Foundry & MCP/A2A labs)', org: 'Microsoft Learn', status: 'Selective (planned)' },
 ]
 
+function InlineCodeText({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g)
+  return (
+    <>
+      {parts.map((part, index) =>
+        part.startsWith('`') && part.endsWith('`') && part.length >= 2 ? (
+          <code
+            key={index}
+            className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-emerald-200/95"
+          >
+            {part.slice(1, -1)}
+          </code>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
 export default function CaseStudiesIndexPage() {
   const author = buildFrankPerson(siteConfig.url)
   const jsonLd = {
@@ -125,10 +145,12 @@ export default function CaseStudiesIndexPage() {
                       {study.title}
                     </Link>
                   </h2>
-                  <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{study.subtitle}</p>
+                  <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
+                    <InlineCodeText text={study.subtitle} />
+                  </p>
                   <p className="mt-4 max-w-3xl rounded-xl border border-white/10 bg-[#0d0f13] px-4 py-3 text-sm leading-6 text-slate-300">
                     <span className="font-mono text-[11px] text-amber-300">Failure trace: </span>
-                    {study.failureTraceHighlight.title}
+                    <InlineCodeText text={study.failureTraceHighlight.title} />
                   </p>
                 </div>
 

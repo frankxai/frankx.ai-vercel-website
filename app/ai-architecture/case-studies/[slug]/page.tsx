@@ -46,22 +46,48 @@ export async function generateMetadata({ params }: Props) {
   })
 }
 
+function InlineCodeText({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g)
+  return (
+    <>
+      {parts.map((part, index) =>
+        part.startsWith('`') && part.endsWith('`') && part.length >= 2 ? (
+          <code
+            key={index}
+            className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-emerald-200/95"
+          >
+            {part.slice(1, -1)}
+          </code>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
 function SectionRenderer({ id, block }: { id: string; block: CaseStudySectionBlock }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-white/10 py-10">
       <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
         {block.heading}
       </h2>
-      <p className="mt-2 text-base font-medium text-slate-200">{block.summary}</p>
+      <p className="mt-2 text-base font-medium text-slate-200">
+        <InlineCodeText text={block.summary} />
+      </p>
       <div className="mt-4 space-y-4 text-base leading-7 text-slate-300">
         {block.paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
+          <p key={index}>
+            <InlineCodeText text={paragraph} />
+          </p>
         ))}
       </div>
       {block.bullets && block.bullets.length > 0 ? (
         <ul className="mt-5 space-y-2.5 border-l-2 border-emerald-400/35 pl-5 text-sm leading-6 text-slate-200">
           {block.bullets.map((bullet, index) => (
-            <li key={index}>{bullet}</li>
+            <li key={index}>
+              <InlineCodeText text={bullet} />
+            </li>
           ))}
         </ul>
       ) : null}
@@ -217,10 +243,12 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           {/* Answer-first GEO block */}
           <div className="mt-7 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.03] p-5 sm:p-6">
             <p className="font-mono text-[11px] text-emerald-300">Summary and evidence boundary</p>
-            <p className="mt-2 text-base leading-7 text-slate-100">{study.leadSummary}</p>
+            <p className="mt-2 text-base leading-7 text-slate-100">
+              <InlineCodeText text={study.leadSummary} />
+            </p>
             <p className="mt-3 text-xs leading-5 text-slate-300">
               <span className="font-mono text-amber-300">Maturity disclosure: </span>
-              {study.maturityNote}
+              <InlineCodeText text={study.maturityNote} />
             </p>
           </div>
 
@@ -261,10 +289,18 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 <tbody className="divide-y divide-white/5 text-slate-200">
                   {study.decisions.map((d, i) => (
                     <tr key={i}>
-                      <th scope="row" className="px-4 py-3 font-medium text-white">{d.decision}</th>
-                      <td className="px-4 py-3 text-slate-300">{d.constraint}</td>
-                      <td className="px-4 py-3 text-slate-300">{d.rejectedAlternative}</td>
-                      <td className="px-4 py-3 text-slate-300">{d.tradeoff}</td>
+                      <th scope="row" className="px-4 py-3 font-medium text-white">
+                        <InlineCodeText text={d.decision} />
+                      </th>
+                      <td className="px-4 py-3 text-slate-300">
+                        <InlineCodeText text={d.constraint} />
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">
+                        <InlineCodeText text={d.rejectedAlternative} />
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">
+                        <InlineCodeText text={d.tradeoff} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -298,7 +334,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                   {study.evidenceRefs.map((ref) => (
                     <tr key={ref.id}>
                       <th scope="row" className="px-4 py-2.5 font-mono text-emerald-300">{ref.id}</th>
-                      <td className="px-4 py-2.5 text-slate-200">{ref.claim}</td>
+                      <td className="px-4 py-2.5 text-slate-200">
+                        <InlineCodeText text={ref.claim} />
+                      </td>
                       <td className="px-4 py-2.5 font-mono text-slate-400">{ref.sourceRef}</td>
                       <td className="px-4 py-2.5 font-mono text-slate-300">{ref.status}</td>
                     </tr>
