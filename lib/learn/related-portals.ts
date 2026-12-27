@@ -42,6 +42,9 @@ const GUIDE_PORTALS: Record<string, string[]> = {
   'skills-library-playbook': ['claude-mastery'],
   'frankx-skill-creation-methodology': ['claude-mastery'],
   'founder-ai-stack-2026': ['claude-mastery', 'chatgpt-mastery', 'gemini-mastery'],
+  'claude-opus-5-6-prompting-guide': ['claude-mastery', 'codex-mastery', 'antigravity-mastery'],
+  'kimi-k3-2-flash-prompting-guide': ['codex-mastery', 'antigravity-mastery', 'claude-mastery'],
+  'glm-5-4-prompting-guide': ['antigravity-mastery', 'codex-mastery', 'claude-mastery'],
   alchemy: [],
 }
 

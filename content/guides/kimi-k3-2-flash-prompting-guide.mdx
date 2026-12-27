@@ -1,0 +1,165 @@
+---
+title: "Kimi K3.2 Flash prompting guide for 98% cache savings and safe agent loops"
+description: "Configure Kimi K3.2 Flash (1M context, text/image/video, $0.30/$1.20 MTok, $0.006 cached) by fixing default max effort, verbosity, and AGENTS.md scope overreach."
+date: "2026-12-27"
+updated: "2026-12-27"
+author: "Frank Riemer"
+category: "AI Architecture"
+tags: ["Kimi K3.2 Flash", "Moonshot AI", "Context Caching", "AGENTS.md", "OpenCode"]
+keywords: ["kimi k3.2 flash prompting guide", "kimi-k3.2-flash reasoning_effort", "kimi k3.2 flash 0.006 cache", "moonshot agents.md scope", "opencode subagent model"]
+image: "/images/guides/model-playbooks/kimi-k3-2-flash-cheat-card.png"
+decisions:
+  - audience: "High-volume extraction and parallel subagent teams"
+    call: "adopt"
+    because: "At $0.30 input, $1.20 output, and $0.006 cached input read per MTok across a 1M window with native image and video support, K3.2 Flash excels as a fast parallel executor under a frontier orchestrator."
+    source: "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+  - audience: "Teams wanting zero-guardrail autonomous repo edits"
+    call: "skip"
+    because: "Moonshot documents scope overreach as a known limitation; without AGENTS.md boundaries, OS sandboxing, directory permissions, and approval controls, Flash may inspect files outside the task slice."
+    source: "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+  - audience: "Deep architectural reviews and high-stakes factual sign-off"
+    call: "wait"
+    because: "Moonshot notes explicitly that K3.1 Pro remains stronger on demanding tasks and a gap remains against other frontier models. Route judgment and review seats to Opus 5.6 or K3.1 Pro."
+    source: "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+faqs:
+  - question: "What is the verified pricing for Kimi K3.2 Flash including prompt caching?"
+    answer: "On OpenRouter (live as of December 27, 2026), moonshotai/kimi-k3.2-flash is priced at $0.30 per MTok uncached input, $1.20 per MTok output (reasoning tokens included), and $0.006 per MTok cached input read (98% lower than uncached input), with no separate 1-hour cache-write tier listed. Separately, Moonshot AI's tech blog lists 5-minute ($0.30/MTok) and 1-hour ($0.60/MTok) cache-write tiers for the upcoming direct Kimi API rollout."
+  - question: "What are the three official failure modes Moonshot AI lists for Kimi K3.2 Flash?"
+    answer: "First, overthinking at Max reasoning effort (burning excessive output tokens and latency). Second, over-explaining and verbosity even when asked for a single sentence. Third, scope overreach, where the model reads or explores files outside the assigned directory unless bounded by AGENTS.md and sandboxing."
+  - question: "Does changing reasoning_effort mid-session hurt Kimi K3.2 Flash caching?"
+    answer: "Yes. Moonshot warns that switching reasoning_effort or models mid-session invalidates prefix-cache hits and triggers a fresh prefill. Choose low or high before turn one and keep it fixed for the entire session."
+  - question: "Is Kimi K3.2 Flash available on OpenRouter and the direct Kimi API?"
+    answer: "As of December 27, 2026, OpenRouter lists moonshotai/kimi-k3.2-flash with 1,048,576 context tokens and native text, image, and video input. Moonshot's tech blog confirms immediate rollout across Kimi.com, Kimi Work, and Kimi Code, with direct Kimi API access and open weights rolling out in waves."
+  - question: "Should I use Kimi K3.2 Flash for exact arithmetic?"
+    answer: "No. Moonshot documentation recommends offloading deterministic math and precision calculations to tool calls rather than trusting raw text generation."
+---
+
+Kimi K3.2 Flash (`moonshotai/kimi-k3.2-flash`, released December 22, 2026) combines a 1M-token context window (`1,048,576` tokens on OpenRouter), native text/image/video input, `$0.30 / $1.20` per MTok pricing, and a `$0.006` per MTok cached input read rate (98% off uncached input). Moonshot AI also warns plainly about three failure modes—default `max` overthinking, essay-length verbosity, and scope overreach—so tuning the harness matters more than clever wording.
+
+Grab the copyable prompt sheet, `AGENTS.md` lock template, and API config at [frankx.ai/x/kimi-k3-2-flash-prompt-sheet](/x/kimi-k3-2-flash-prompt-sheet).
+
+![Kimi K3.2 Flash one-page dark editorial cheat card showing specs, prefix layout, 3 official failure modes, and harness matrix](/images/guides/model-playbooks/kimi-k3-2-flash-cheat-card.png)
+
+## TL;DR config and traps table
+
+| Spec or parameter | Verified value (Dec 2026) | Production trap | Exact fix | Official source |
+| --- | --- | --- | --- | --- |
+| Model ID | `moonshotai/kimi-k3.2-flash` (OpenRouter live; direct Kimi API rolling out) | Pairing OpenRouter's slug with Moonshot's direct endpoint, or omitting `base_url` on OpenAI SDK calls | Use `base_url="https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash`; wait for Moonshot's published direct API ID on `platform.kimi.com` | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Context / modalities | `1,048,576` tokens · text, image, video | Stuffing unstructured noise across 1M tokens causes attention drift | Keep frozen specs at the head, active diff at the tail | [OpenRouter catalog](https://openrouter.ai/api/v1/models) |
+| Pricing / cache | `$0.30` in · `$1.20` out · `$0.006` cache read (OpenRouter live; no 1h write tier). Upcoming Kimi API blog lists `$0.30` 5m / `$0.60` 1h writes | Dynamic timestamps or tool reordering in system prompt wipe out the 98% cache discount | Freeze static prefixes strictly; never mutate turn zero | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Reasoning effort | `low` / `medium` / `high` / `xhigh` / `max` (defaults to `max`) | Leaving default `max` burns billed reasoning tokens (`$1.20/MTok`) and slows routine jobs; toggling mid-session busts cache | Pin `low` or `high` before turn one and keep it constant | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Output length | Verbose by default (reasoning counts as output) | Asking for one sentence returns an essay, multiplying output cost and review friction | Supply strict JSON schemas, bullet caps, or diff-only templates with `max_tokens` | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+| Filesystem scope | Scope overreach documented by Moonshot | Subagents wander into unrelated modules, `.env`, or home directories | Lock allowed/restricted paths in `AGENTS.md` plus OS sandboxing and approvals | [Kimi tech blog](https://www.kimi.com/en/blog/kimi-k3-2-flash) |
+
+## Solving the three official failure modes
+
+Moonshot's release post is unusually direct: K3.2 Flash is a fast, low-cost everyday workhorse, not a replacement for frontier judgment models. Fixing its three documented weaknesses turns it into one of the highest-leverage parallel executors available.
+
+### 1. Override default `max` reasoning effort (and lock it per session)
+
+K3.2 Flash is always a reasoning model, and internal thinking tokens are billed at the output rate (`$1.20 / MTok`). Out of the box, leaving `reasoning_effort` unset can route routine extraction or formatting through `max` effort—Moonshot notes this was an early inference-time scaling push that still overthinks everyday tasks.
+
+Pin `reasoning_effort: "low"` for classification, extraction, summarization, and narrow file lookups. Use `"high"` for multi-file test generation or bug triage. Reserve `"max"` only for isolated, hard debugging sessions. Pick the tier **before turn one**: changing `reasoning_effort` mid-conversation invalidates prefix cache hits and forces a full re-prefill.
+
+```json
+{
+  "model": "moonshotai/kimi-k3.2-flash",
+  "reasoning_effort": "low",
+  "max_tokens": 4096,
+  "response_format": { "type": "json_object" },
+  "messages": [
+    {
+      "role": "system",
+      "content": "<frozen static prefix: repo rules, AGENTS.md, JSON schema>"
+    },
+    {
+      "role": "user",
+      "content": "<dynamic task, file paths, target output cap>"
+    }
+  ]
+}
+```
+
+Use `base_url: "https://openrouter.ai/api/v1"` with `moonshotai/kimi-k3.2-flash`. Direct Kimi API access is still rolling out on [platform.kimi.com](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart), so do not assume the OpenRouter slug matches Moonshot's future direct ID.
+
+### 2. Curb verbosity with strict caps and schemas
+
+Moonshot specifically highlights over-explaining: ask for a sentence, receive an essay. Stop relying on polite phrasing ("keep it concise") and enforce structural bounds instead:
+
+- **API extraction:** pass `response_format: { "type": "json_object" }` or strict schema keys, plus `max_tokens` sized to the real payload.
+- **Code edits:** instruct `"Return only the unified diff and one line listing the check command run. Zero preamble, zero recap."`
+- **Summaries:** specify exact cardinality (`"Max 5 bullets, max 18 words each. Omit background context."`).
+
+### 3. Freeze static prefixes for 98% cache savings
+
+At `$0.006` per MTok for cache hits versus `$0.30` uncached input, a stable 200,000-token repository prefix costs `$0.0012` per cached read turn. (Write costs differ by route: OpenRouter bills standard uncached input with no separate 1-hour write tier listed; Moonshot's tech blog lists `$0.30/MTok` for 5-minute writes and `$0.60/MTok` for 1-hour writes on the upcoming direct Kimi API.) Put everything invariant at the front:
+
+1. System prompt and Starlight Kernel rules.
+2. Static `AGENTS.md` and tool definitions sorted deterministically.
+3. Frozen reference files or transcript corpus.
+4. Put dynamic dates, commit SHAs, user questions, and current diffs **only at the end**.
+
+### 4. Lock file boundaries in `AGENTS.md` (and enforce outside the prompt)
+
+Because K3.2 Flash can wander outside the task directory, pair explicit `AGENTS.md` rules with real filesystem permissions or sandboxing:
+
+```markdown
+# AGENTS.md — K3.2 Flash Worker Boundaries
+
+## Allowed read/write paths
+- Read: `./src/**`, `./tests/**`
+- Write: only the exact files named in the task card
+
+## Forbidden paths (never read, scan, or modify)
+- `.env*`, `~/.ssh`, `~/.aws`, browser profiles, sibling repos
+- Lockfiles, `.github/workflows/**`, billing, auth, and migration files
+
+## Command policy
+- Allowed: `pnpm test`, `pnpm run type-check`, `pnpm run lint`
+- Requires approval: network writes, package installs, deletes, git push
+
+## Output contract
+- Zero preamble or essay. Return schema/diff plus exact command exit code.
+```
+
+## Harness matrix
+
+| Harness | Primary job for K3.2 Flash | Config surface (`AGENTS.md` / `SKILL.md` / API) | Exact configuration rule |
+| --- | --- | --- | --- |
+| Direct API | High-volume document extraction, classification, video frame indexing | Frozen `system` prefix + `response_format` JSON | Set `reasoning_effort: "low"`, cap `max_tokens`, verify math/dates via tool calls |
+| OpenCode / OmO / Ruflo | Parallel executor pool under a frontier planner | Project `AGENTS.md` + OS/sandbox permissions | Lock read/write path allowlist; pin static effort per worker session; never grant unrestricted shell |
+| Claude Code (subagent/bridge) | Sidecar search, fixture generation, bulk mechanical refactors | Delegated task card + `SKILL.md` schema contract | Keep orchestrator on [Claude Opus 5.6](/guides/claude-opus-5-6-prompting-guide) or Kimi K3.1 Pro; return diffs only |
+| Antigravity | Low-cost triage, draft sweeps, multimodal footage skimming | Scoped worker brief + output cap | Pair with independent cross-model checker before merging any consequential change |
+| Codex | Companion bulk test drafting or mechanical checks | Narrow `AGENTS.md` + exact test command | Require `pass/fail` receipt output; escalate spec ambiguity immediately |
+
+## Starlight Kernel overlay
+
+Use this compact static overlay at the top of your frozen prefix (keep it byte-identical across turns to preserve `$0.006` cache reads):
+
+```text
+EXECUTION CONTRACT — KIMI K3.2 FLASH
+1. Boundary lock: touch only the files listed in the task card and allowed in AGENTS.md. Never read credentials, .env files, or unrelated directories.
+2. Output cap: zero preamble, zero essay, zero trailing recap. Return only the requested JSON schema, exact diff, or bounded bullet list.
+3. Deterministic offloading: call a tool for arithmetic, date math, counts, or file verification instead of guessing from text.
+4. Escalation over guessing: if a spec contradicts disk state or requires an architectural judgment outside your scope, stop and return one exact blocker line for the orchestrator.
+```
+
+## Founder and AI Architect workflow
+
+Run K3.2 Flash in the **Pro-Flash executor pattern** Moonshot recommends:
+
+1. **Plan with judgment:** let [Claude Opus 5.6](/guides/claude-opus-5-6-prompting-guide) (or Kimi K3.1 Pro) decompose the feature into independent file-scoped worker briefs with exact verification commands.
+2. **Fan out with Flash:** run parallel K3.2 Flash workers in OpenCode/OmO/Ruflo with `reasoning_effort: "low"` (or `"high"` for multi-file debugging), a frozen prefix for `$0.006` cache reads, and strict `AGENTS.md` path locks.
+3. **Review independently:** collect minimal diffs plus exact command results and hand review back to a stronger model family. Track pending benchmark receipt slots in the [Starlight Model Arena](/research/model-arena).
+
+**GenCreator note for multimodal creative workflows:** because K3.2 Flash accepts native image and video inputs at `$0.30 / MTok` (`$0.006` cached), it fits footage logging, storyboard shot extraction, thumbnail QA triage, and caption drafts across long creator libraries. Pair it with [GLM-5.4](/guides/glm-5-4-prompting-guide) when you need code-generated visual/3D/shader artifacts, and keep final creative taste review human-led.
+
+## Build the full workflow in the Inner Circle
+
+Want reproducible multi-agent routing templates, `AGENTS.md` starter kits, and weekly teardowns with other founders and AI Architects? Join the [FrankX Inner Circle](/inner-circle).
+
+## Verified sources (checked 2026-12-27)
+
+- [Kimi K3.2 Flash Tech Blog — Moonshot AI](https://www.kimi.com/en/blog/kimi-k3-2-flash)
+- [OpenRouter public models API (`moonshotai/kimi-k3.2-flash`)](https://openrouter.ai/api/v1/models)
+- [models.dev public catalog](https://models.dev/api.json)
