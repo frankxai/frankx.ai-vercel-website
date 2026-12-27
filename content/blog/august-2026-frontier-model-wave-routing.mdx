@@ -24,6 +24,10 @@ faq:
     answer: "Claude 3.7 excels at tool use, long-horizon file editing, and instruction following. OpenAI o3 dominates formal mathematics, algorithmic puzzles, and rigorous step verification. DeepSeek R1 offers near-frontier reasoning at a fraction of open-weights self-hosting cost."
   - question: "What is the fallback protocol when a primary model API fails?"
     answer: "The routing engine catches timeout or rate-limit exceptions and downgrades through a predefined capability cascade (e.g. Claude 3.7 -> OpenAI o3-mini -> DeepSeek-R1-Distill-32B) without halting the agent execution loop."
+lane: "archive"
+noindex: true
+unlisted: true
+featured: false
 ---
 
 The era of the monolithic single-model AI stack is officially over.

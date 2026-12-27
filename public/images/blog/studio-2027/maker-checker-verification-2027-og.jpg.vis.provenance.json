@@ -1,0 +1,13 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/maker-checker-verification-2027-og.jpg",
+  "source_file": "FrankX-Meaningful-Creation-Studio-Concept.png",
+  "source_sha256": "c875c0874062d13f913af7e3354cdf9ef7736407cff476fda0811410b5025e89",
+  "rendition_sha256": "40d3ffc06db367eaaa45164103eb96e46053be2aaee3494679b34e828a087e94",
+  "format": "jpeg",
+  "dimensions": "1200x630",
+  "size_kb": 233.5,
+  "license": "frankx-owned",
+  "created_at": "2026-12-26"
+}

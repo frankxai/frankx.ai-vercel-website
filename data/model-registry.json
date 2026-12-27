@@ -1,7 +1,7 @@
 {
   "_description": "FrankX Frontier Model Registry - Single source of truth for all AI model data",
   "_version": "1.0.0",
-  "_updated": "2026-10-09",
+  "_updated": "2026-12-26",
   "_maintainer": "FrankX Intelligence Pipeline (/new-model command)",
   "models": {
     "claude-opus-5-5": {
@@ -694,7 +694,7 @@
         "Default model on claude.ai free and Pro tiers"
       ],
       "acos_tier": "sonnet",
-      "frankx_notes": "The mid-tier that started eating the flagship's lunch — matches much of Opus 4.6 at $3/$15. The right default for production coding and content; route to Opus 4.8 only when the task genuinely needs it.",
+      "frankx_notes": "The mid-tier that started eating the flagship's lunch \u2014 matches much of Opus 4.6 at $3/$15. The right default for production coding and content; route to Opus 4.8 only when the task genuinely needs it.",
       "sources": [
         "https://www.anthropic.com/news/claude-sonnet-4-6",
         "https://techcrunch.com/2026/02/17/anthropic-releases-sonnet-4-6/",
@@ -775,7 +775,7 @@
         "Custom Voices voice-cloning suite",
         "Agentic tool use (web search, Python sandbox, PDF/Excel/PPTX generation)"
       ],
-      "frankx_notes": "Not a benchmark leader — sits ~8 points below Claude Opus 4.8 on the AA Intelligence Index. The play is intelligence-per-dollar: ~10x cheaper output than Opus-tier. Context window shrank from 2M to 1M, and reasoning can no longer be turned off. SWE-bench Verified / ARC-AGI-2 scores specific to 4.3 were not independently published, so they are omitted rather than recycled from older Grok versions.",
+      "frankx_notes": "Not a benchmark leader \u2014 sits ~8 points below Claude Opus 4.8 on the AA Intelligence Index. The play is intelligence-per-dollar: ~10x cheaper output than Opus-tier. Context window shrank from 2M to 1M, and reasoning can no longer be turned off. SWE-bench Verified / ARC-AGI-2 scores specific to 4.3 were not independently published, so they are omitted rather than recycled from older Grok versions.",
       "sources": [
         "https://artificialanalysis.ai/articles/xai-launches-grok-4-3-with-improved-agentic-performance-and-lower-pricing",
         "https://docs.x.ai/developers/models/grok-4.3",
@@ -841,7 +841,7 @@
         "~40% better output-token efficiency vs GPT-5.4 (Artificial Analysis)",
         "Drop-in API replacement for GPT-5.4 (same caching, tools, compaction)"
       ],
-      "frankx_notes": "Codename 'Spud'. A real step forward on agentic and long-context metrics, and it holds a narrow terminal-agent edge, but not a clean frontier sweep — Claude Opus 4.8 leads GDPval-AA (1890 vs 1769) and SWE-Bench Pro (69.2 vs 58.6). Price doubled to $5/$30; the token-efficiency offset only pays off on output-heavy workloads. SWE-Bench Verified and ARC-AGI-2 headline figures vary by source and are omitted pending corroboration.",
+      "frankx_notes": "Codename 'Spud'. A real step forward on agentic and long-context metrics, and it holds a narrow terminal-agent edge, but not a clean frontier sweep \u2014 Claude Opus 4.8 leads GDPval-AA (1890 vs 1769) and SWE-Bench Pro (69.2 vs 58.6). Price doubled to $5/$30; the token-efficiency offset only pays off on output-heavy workloads. SWE-Bench Verified and ARC-AGI-2 headline figures vary by source and are omitted pending corroboration.",
       "sources": [
         "https://openai.com/index/introducing-gpt-5-5/",
         "https://developers.openai.com/api/docs/models/gpt-5.5",
@@ -1035,7 +1035,7 @@
         "Frontier multimodal: text/image/audio/video/PDF",
         "Positioned as Google's strongest agentic + coding model (vendor-stated)"
       ],
-      "frankx_notes": "Not GA as of June 5, 2026 — limited Vertex preview only, no model card, no benchmarks, no pricing. Announced at I/O May 19, 2026; GA targeted for June. Model id gemini-3.5-pro. Its real differentiation will need to show on hard reasoning (ARC-AGI-2, SWE-bench Pro) and 2M context. Do not architect on it until GA.",
+      "frankx_notes": "Not GA as of June 5, 2026 \u2014 limited Vertex preview only, no model card, no benchmarks, no pricing. Announced at I/O May 19, 2026; GA targeted for June. Model id gemini-3.5-pro. Its real differentiation will need to show on hard reasoning (ARC-AGI-2, SWE-bench Pro) and 2M context. Do not architect on it until GA.",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
         "https://deepmind.google/models/gemini/"
@@ -1101,7 +1101,7 @@
         "Coding-driven UI/UX generation",
         "Intelligence-per-dollar leader among open weights"
       ],
-      "frankx_notes": "Best open-weights model on the neutral Artificial Analysis index (54), ahead of DeepSeek V4. NOT the absolute frontier — Opus 4.8 (61) and GPT-5.5 (59-60) clear it, and Opus leads SWE-Bench Verified by ~8 pts. The real story is value + openness: ~1/8 the price of Opus, permissive license, self-hostable. Coding/reasoning rows beyond the AA index are Moonshot's own evals — treat as vendor-claimed. Architecture unchanged from K2.5; gains are post-training (swarm scaling).",
+      "frankx_notes": "Best open-weights model on the neutral Artificial Analysis index (54), ahead of DeepSeek V4. NOT the absolute frontier \u2014 Opus 4.8 (61) and GPT-5.5 (59-60) clear it, and Opus leads SWE-Bench Verified by ~8 pts. The real story is value + openness: ~1/8 the price of Opus, permissive license, self-hostable. Coding/reasoning rows beyond the AA index are Moonshot's own evals \u2014 treat as vendor-claimed. Architecture unchanged from K2.5; gains are post-training (swarm scaling).",
       "sources": [
         "https://artificialanalysis.ai/models/kimi-k2-6",
         "https://huggingface.co/moonshotai/Kimi-K2.6",
@@ -1193,7 +1193,7 @@
         "Dual variants: Pro for reasoning, Flash for high-throughput",
         "Self-hostable; NVFP4 quantization available"
       ],
-      "frankx_notes": "The open-weight price floor for frontier-adjacent intelligence, not the frontier itself. SWE-bench Verified (80.6%) and AA Index (52, #2 open-weights) are independently corroborated; NIST/CAISI puts it ~8 months behind GPT-5.5 with clear gaps on agentic SWE, security, and HLE (37.7%). MIT license + open weights is the structural advantage no closed model can match — cheap V4-Pro API or self-host Flash on your own GPUs. Most spec-sheet rows beyond SWE-bench and AA Index are vendor-claimed.",
+      "frankx_notes": "The open-weight price floor for frontier-adjacent intelligence, trailing top closed models on harder agentic benchmarks. SWE-bench Verified (80.6%) and AA Index (52, #2 open-weights) are independently corroborated; NIST/CAISI puts it ~8 months behind GPT-5.5 with clear gaps on agentic SWE, security, and HLE (37.7%). MIT license + open weights is the structural advantage no closed model can match \u2014 cheap V4-Pro API or self-host Flash on your own GPUs. Most spec-sheet rows beyond SWE-bench and AA Index are vendor-claimed.",
       "sources": [
         "https://artificialanalysis.ai/models/deepseek-v4-pro",
         "https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro",
@@ -1277,7 +1277,7 @@
         "90% cached-input discount, suited to context-heavy agents",
         "Top-5 Artificial Analysis Intelligence Index at roughly half Western-frontier price"
       ],
-      "frankx_notes": "Closed-weight, API-only — breaks the open-weight Qwen association. Leads its peer group (Kimi, DeepSeek V4) on hard agentic-coding benchmarks but trails Opus 4.8 on aggregate. Strong value for high-volume verifiable agentic work; not the pick when silent errors are expensive. Verbose reasoner, so effective cost-per-task runs above the rate card. Architecture undisclosed; the 35-hour run and several rows (HMMT, MCP-Atlas, Apex) are vendor-claimed.",
+      "frankx_notes": "Closed-weight, API-only \u2014 breaks the open-weight Qwen association. Leads its peer group (Kimi, DeepSeek V4) on hard agentic-coding benchmarks but trails Opus 4.8 on aggregate. Strong value for high-volume verifiable agentic work; not the pick when silent errors are expensive. Verbose reasoner, so effective cost-per-task runs above the rate card. Architecture undisclosed; the 35-hour run and several rows (HMMT, MCP-Atlas, Apex) are vendor-claimed.",
       "sources": [
         "https://qwen.ai/blog?id=qwen3.7",
         "https://artificialanalysis.ai/models/qwen3-7-max",
@@ -1352,12 +1352,12 @@
       "key_capabilities": [
         "Apache 2.0 license (replaces the custom Gemma Terms used through Gemma 3)",
         "31B dense flagship runs in ~18GB VRAM at Q4 on a single 24GB consumer GPU",
-        "26B A4B — Gemma's first MoE (~3.8B active, ~15.6GB int4) for agentic throughput",
+        "26B A4B \u2014 Gemma's first MoE (~3.8B active, ~15.6GB int4) for agentic throughput",
         "Encoder-free 12B multimodal (native audio) runs on a 16GB laptop",
         "E2B (~2GB) to E4B (~8GB) tiers for edge / on-device",
         "Up to 256K context; runs via Ollama / llama.cpp / LM Studio / vLLM / HF"
       ],
-      "frankx_notes": "Gemma 4 doesn't win on raw score — Qwen3.7-Max narrowly out-reasons it and DeepSeek V4 dominates the open frontier. Its edge is the whole package: top-tier quality that fits one consumer GPU, native multimodal, a clean Apache 2.0 license, and broad day-zero tooling. The 1452 LMArena Elo (human preference) is the trustworthy number; the academic jumps (AIME 89.2%, GPQA 84.3%) are largely Google's own evals — vendor-claimed until reproduced. Best for local-first / privacy-sensitive and cost-conscious agentic builds.",
+      "frankx_notes": "Gemma 4 doesn't win on raw score \u2014 Qwen3.7-Max narrowly out-reasons it and DeepSeek V4 dominates the open frontier. Its edge is the whole package: top-tier quality that fits one consumer GPU, native multimodal, a clean Apache 2.0 license, and broad day-zero tooling. The 1452 LMArena Elo (human preference) is the trustworthy number; the academic jumps (AIME 89.2%, GPQA 84.3%) are largely Google's own evals \u2014 vendor-claimed until reproduced. Best for local-first / privacy-sensitive and cost-conscious agentic builds.",
       "sources": [
         "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
         "https://ai.google.dev/gemma/docs/core/model_card_4",
@@ -1391,11 +1391,11 @@
       "key_capabilities": [
         "Native text+image multimodal input via early fusion",
         "1M-token context (Maverick); Scout sibling offers 10M",
-        "Llama 4 Community License — free commercial use under 700M MAU",
+        "Llama 4 Community License \u2014 free commercial use under 700M MAU",
         "Self-host: FP8 weights need an 8x H100 80GB node (~600GB); Scout (109B/17B) self-hosts on one H100 at ~55GB Q4",
         "Run via vLLM / Ollama (Scout) / HF, or hosted APIs (~$0.15/$0.60 per 1M)"
       ],
-      "frankx_notes": "Still Meta's open flagship in June 2026 only because nothing newer shipped — Behemoth (~2T) was paused May 2026 with no public weights, and there's no Llama 4.5 or Llama 5. Weights are free and the license is permissive, but verified benchmarks now trail DeepSeek V4, Qwen3.7-Max, Kimi K2.6 and even the much smaller Gemma 4. Maverick is a data-center model, not a laptop one — Scout is the realistically self-hostable sibling. The widely-cited 1417 LMArena Elo was an experimental chat-tuned variant, not the public weights (which ranked ~32nd).",
+      "frankx_notes": "Still Meta's open flagship in June 2026 only because nothing newer shipped \u2014 Behemoth (~2T) was paused May 2026 with no public weights, and there's no Llama 4.5 or Llama 5. Weights are free and the license is permissive, but verified benchmarks now trail DeepSeek V4, Qwen3.7-Max, Kimi K2.6 and even the much smaller Gemma 4. Maverick requires data-center GPU clusters, while Scout is the realistically self-hostable sibling. The widely-cited 1417 LMArena Elo came from an experimental chat-tuned variant rather than the public weights (which ranked ~32nd).",
       "sources": [
         "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
         "https://www.llama.com/models/llama-4/",
@@ -1429,7 +1429,7 @@
         "aime_2025_reasoning_plus": 81.3
       },
       "key_capabilities": [
-        "MIT license — fully open weights, commercial use, fine-tune and redistribute",
+        "MIT license \u2014 fully open weights, commercial use, fine-tune and redistribute",
         "Runs on consumer hardware: 14B at Q4 needs ~8-10GB VRAM; 3.8B mini ~3-4GB",
         "STEM-dense: base 14B beats teacher GPT-4o on GPQA and MATH",
         "Phi-4-mini: 128K context, built-in function calling",
@@ -1437,7 +1437,7 @@
         "Phi-4-reasoning-vision-15B (Mar 2026): adaptive think/no-think",
         "Runs on Ollama / LM Studio / llama.cpp / ONNX / Foundry Local / HF"
       ],
-      "frankx_notes": "The honest small-model pick. $0 per token, MIT license, runs on a gaming laptop — ideal for high-volume, privacy-sensitive, or offline work. STEM-dense specialist, not a generalist: short 16K base context and weaker general multimodal breadth than Gemma 4. Route hard, broad tasks to a frontier API; run well-scoped local work on Phi. No GA Phi-5 exists as of June 2026; reasoning/vision numbers are largely vendor-claimed.",
+      "frankx_notes": "The honest small-model pick. $0 per token, MIT license, runs on a gaming laptop \u2014 ideal for high-volume, privacy-sensitive, or offline work. STEM-dense specialist: short 16K base context and weaker general multimodal breadth than Gemma 4. Route hard, broad tasks to a frontier API; run well-scoped local work on Phi. No GA Phi-5 exists as of June 2026; reasoning/vision numbers are largely vendor-claimed.",
       "sources": [
         "https://arxiv.org/pdf/2412.08905",
         "https://huggingface.co/microsoft/phi-4",
@@ -1603,7 +1603,7 @@
         "Text + image input, text output",
         "Unchanged $2/$6 list price under 200k prompt tokens"
       ],
-      "frankx_notes": "Same-scale post-training refresh of Grok 4.5. Official High AA Index 61 ties GPT-5.6 Sol. Largest published gains are agent/knowledge-work evals. Starlight Model Arena has no Grok 4.6 receipt as of 2026-08-14 — do not treat vendor or AA tables as SIS winners. Cached input rose to $0.50. Confirm the 200k price cliff.",
+      "frankx_notes": "Same-scale post-training refresh of Grok 4.5. Official High AA Index 61 ties GPT-5.6 Sol. Largest published gains are agent/knowledge-work evals. Starlight Model Arena has no Grok 4.6 receipt as of 2026-08-14 \u2014 do not treat vendor or AA tables as SIS winners. Cached input rose to $0.50. Confirm the 200k price cliff.",
       "sources": [
         "https://x.ai/news/grok-4-6",
         "https://docs.x.ai/developers/grok-4-6",
@@ -1794,6 +1794,221 @@
       },
       "last_verified": "2026-10-14",
       "verification_scope": "Model ID, release window, 1M input / 65K default (1M continuation) output limits, modalities, introductory API pricing ($2/$10, $0.10 cached through 2026-11-30), and first-party Round 6 Proving Ground receipt (5 tasks, mechanically verified 2026-10-14)."
+    },
+    "claude-fable-5-2": {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "organization": "anthropic",
+      "family": "claude-fable",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "long-context"
+      ],
+      "acos_tier": "tier-2-frontier",
+      "frankx_notes": "Late-2026 Anthropic frontier reasoning and architecture flagship. Used for ambiguous synthesis, long-horizon agent design, and cross-vendor adversarial checks. Check official Anthropic pricing page for live rates.",
+      "sources": [
+        "https://docs.anthropic.com"
+      ]
+    },
+    "claude-opus-5-6": {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "organization": "anthropic",
+      "family": "claude-opus",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "long-context"
+      ],
+      "acos_tier": "tier-2-frontier",
+      "frankx_notes": "High-effort coding and complex multi-file refactoring flagship. Verify live API token rates directly with Anthropic.",
+      "sources": [
+        "https://docs.anthropic.com"
+      ]
+    },
+    "claude-sonnet-5-6": {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "organization": "anthropic",
+      "family": "claude-sonnet",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "coding",
+        "agentic",
+        "reasoning"
+      ],
+      "acos_tier": "tier-1-build",
+      "frankx_notes": "Primary balanced build and implementation tier in late 2026. Check Anthropic docs for current pricing.",
+      "sources": [
+        "https://docs.anthropic.com"
+      ]
+    },
+    "gpt-6-2-astra": {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "organization": "openai",
+      "family": "gpt-6",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "multimodal"
+      ],
+      "acos_tier": "tier-2-frontier",
+      "frankx_notes": "OpenAI late-2026 flagship for autonomous coding, tool orchestration, and complex synthesis. Verify live pricing on openai.com/api/pricing.",
+      "sources": [
+        "https://platform.openai.com/docs/models"
+      ]
+    },
+    "gpt-6-2-sol": {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "organization": "openai",
+      "family": "gpt-6",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "coding",
+        "agentic",
+        "reasoning"
+      ],
+      "acos_tier": "tier-1-build",
+      "frankx_notes": "Balanced execution and verification model in the GPT-6.2 family. Check OpenAI docs for current API pricing.",
+      "sources": [
+        "https://platform.openai.com/docs/models"
+      ]
+    },
+    "gemini-4-carbon": {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "organization": "google",
+      "family": "gemini-4",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "reasoning",
+        "multimodal",
+        "long-context",
+        "agentic"
+      ],
+      "acos_tier": "tier-2-frontier",
+      "frankx_notes": "Google DeepMind Gemini 4 flagship line for multimodal reasoning and long-context synthesis. Verify live rates on ai.google.dev.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models"
+      ]
+    },
+    "gemini-4-neon": {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "organization": "google",
+      "family": "gemini-4",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "multimodal",
+        "agentic"
+      ],
+      "acos_tier": "tier-1-build",
+      "frankx_notes": "Balanced Gemini 4 orchestrator and execution model across code and multimodal tasks.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models"
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "organization": "google",
+      "family": "gemini-4",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": false,
+      "context_window": 1000000,
+      "capabilities": [
+        "fast",
+        "multimodal",
+        "coding"
+      ],
+      "acos_tier": "tier-0-flash",
+      "frankx_notes": "High-throughput Gemini 4 tier suited to classification, extraction, and parallel worker tasks.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models"
+      ]
+    },
+    "deepseek-v4-1-flash": {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "organization": "deepseek",
+      "family": "deepseek-v4",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": true,
+      "context_window": 1000000,
+      "capabilities": [
+        "fast",
+        "coding",
+        "reasoning"
+      ],
+      "acos_tier": "tier-0-flash",
+      "frankx_notes": "Default high-volume mechanical/build router tier for non-sensitive Data Class 2/3 tasks. Never send Data Class 1 secrets/credentials to economy external endpoints.",
+      "sources": [
+        "https://api-docs.deepseek.com"
+      ]
+    },
+    "qwen3-8-max": {
+      "id": "qwen3-8-max",
+      "name": "Qwen 3.8 Max",
+      "organization": "alibaba",
+      "family": "qwen3",
+      "released": "2026-12",
+      "last_verified": "2026-12-26",
+      "status": "ga",
+      "open_weights": true,
+      "context_window": 1000000,
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "agentic"
+      ],
+      "acos_tier": "tier-1-build",
+      "frankx_notes": "Late-2026 Qwen family flagship alongside local 8B/14B/27B weight variants for sovereign self-hosting.",
+      "sources": [
+        "https://huggingface.co/Qwen"
+      ]
     }
   },
   "organizations": {
@@ -1801,6 +2016,9 @@
       "name": "Anthropic",
       "url": "https://anthropic.com",
       "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6",
+        "claude-fable-5-2",
         "claude-opus-5-5",
         "claude-sonnet-5-5",
         "claude-haiku-5-5",
@@ -1815,12 +2033,14 @@
         "claude-sonnet-4-5",
         "claude-haiku-4-5"
       ],
-      "flagship_model_id": "claude-fable-5-1"
+      "flagship_model_id": "claude-fable-5-2"
     },
     "openai": {
       "name": "OpenAI",
       "url": "https://openai.com",
       "models": [
+        "gpt-6-2-sol",
+        "gpt-6-2-astra",
         "gpt-6-1-sol",
         "gpt-6-sol",
         "gpt-6-astra",
@@ -1830,12 +2050,15 @@
         "gpt-image-2-5-flare",
         "gpt-image-2-5-sunburst"
       ],
-      "flagship_model_id": "gpt-6-astra"
+      "flagship_model_id": "gpt-6-2-astra"
     },
     "google": {
       "name": "Google DeepMind",
       "url": "https://deepmind.google",
       "models": [
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-4-carbon",
         "gemini-4-argon",
         "gemini-3-8-flash",
         "gemini-omni-flash",
@@ -1845,7 +2068,7 @@
         "gemini-3-pro",
         "gemma-4"
       ],
-      "flagship_model_id": "gemini-3-8-flash"
+      "flagship_model_id": "gemini-4-carbon"
     },
     "xai": {
       "name": "xAI",
@@ -1879,17 +2102,21 @@
       "name": "DeepSeek",
       "url": "https://deepseek.com",
       "models": [
+        "deepseek-v4-1-flash",
         "deepseek-v4-pro-0813",
         "deepseek-v4"
-      ]
+      ],
+      "flagship_model_id": "deepseek-v4-1-flash"
     },
     "alibaba": {
       "name": "Alibaba (Qwen)",
       "url": "https://qwen.ai",
       "models": [
+        "qwen3-8-max",
         "qwen3-8-27b",
         "qwen3-7-max"
-      ]
+      ],
+      "flagship_model_id": "qwen3-8-max"
     },
     "moonshot": {
       "name": "Moonshot AI",
@@ -1913,6 +2140,6 @@
     "haiku": "claude-haiku-4-5",
     "fable": "claude-fable-5-1"
   },
-  "last_updated": "2026-10-09",
+  "last_updated": "2026-12-26",
   "_update_scope": "Added Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5, GPT-6 Sol, GPT-6.1 Sol and Grok 4.7 from official sources, checked 9 October 2026, and made Grok 4.7 the xAI flagship. Anthropic and OpenAI flagship IDs were re-checked against vendor pages on 9 October 2026 and kept: Anthropic does not call Opus 5.5 its flagship or most capable model, and OpenAI names GPT-6 Astra its flagship. Per-entry verification_scope defines what was checked; other historical entries and receipts retain their existing evidence."
 }

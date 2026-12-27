@@ -7,7 +7,7 @@ author: "FrankX"
 category: "AI Architecture"
 tags: ["llm-gateway", "ai-architecture", "observability", "cost-control", "multi-model"]
 image: "/images/blog/llm-gateway-architecture-guide-hero.svg"
-featured: true
+featured: false
 readingGoal: "You will know when to introduce an LLM gateway, how LiteLLM, Cloudflare, Kong, Portkey, and Helicone compare on latency and governance, and how to wire fallback + budget rules."
 tldr: "An LLM gateway sits between your applications or coding harnesses and upstream model providers (Claude, Gemini, OpenAI, local vLLM) to centralize virtual API keys, automatic 429/529 failover, per-tenant USD spend limits, caching, and OpenTelemetry GenAI traces. Use LiteLLM or Kong for self-hosted control, Cloudflare AI Gateway for zero-hop edge caching, or Portkey for managed enterprise routing."
 keywords:
@@ -30,12 +30,8 @@ faq:
     answer: "Introduce an LLM gateway as soon as you run two or more model providers, issue credentials to multiple developers or background agents, or require hard daily USD caps and provider failover SLAs."
   - question: "Does Vercel AI SDK replace an LLM gateway?"
     answer: "Vercel AI SDK provides an ergonomic in-process TypeScript abstraction across model providers. Pair it with an external LLM gateway when multiple services (Python workers, CLI coding agents, and Next.js routes) need shared virtual keys, centralized spend enforcement, and cross-service rate-limit failover."
+lane: "editorial"
 ---
-
-**TL;DR:** For AI architects and platform engineers scaling beyond a single API key: an **LLM gateway** centralizes credential isolation, automatic `429`/`529` provider failover, hard USD spend caps, prompt caching, and OpenTelemetry `gen_ai.*` traces in one control plane. Evaluated as of November 2026 across **LiteLLM**, **Cloudflare AI Gateway**, **Kong AI Gateway**, **Portkey**, and **Helicone**, this guide maps the architectural tradeoffs and gives you a production routing configuration you can deploy today.
-
----
-
 ## What problem does an LLM gateway solve in production?
 
 Calling `api.anthropic.com` or `generativelanguage.googleapis.com` directly from application code works cleanly for a single-service prototype. As soon as three engineers, two background workers, and a fleet of coding agents share upstream accounts, four operational failures surface:

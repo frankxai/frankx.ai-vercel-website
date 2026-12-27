@@ -15,8 +15,8 @@ canonical: "https://www.frankx.ai/blog/apify-mcp-vs-actor-api"
 readingGoal: "Choose an interface and design a research job whose sources, failures and costs another person can inspect."
 tldr: "Use MCP for interactive Actor discovery. Use the Actor API for recurring research with explicit run recovery. Compare requests, export an evidence receipt and model event costs below. This source-checked Starlight blueprint includes an offline starter; its live Apify integration remains untested."
 schema: ["Article"]
+lane: "editorial"
 ---
-
 A research agent hands you a price of €24. Yesterday it was €29. Before you alert anyone, open the two source rows. Did the price drop, or did the site switch from monthly billing to an annual commitment expressed per month?
 
 I’d use **Apify MCP** to explore that question with an agent. Once the source and comparison rules are stable, I’d put a recurring job behind the **Actor API** and keep the run ID. The real design choice is who handles an incomplete result when nobody is watching.
