@@ -97,3 +97,47 @@ test('rejects impossible calendar dates, fractional minor units, and non-.invali
   realEmail.legacyInvoices[0].contactEmail = 'ops@example.com'
   assert.throws(() => reconcileSolarCutover(realEmail), /non-\.invalid/)
 })
+
+test('rejects top-level non-.invalid contactEmail in full payload privacy check (P2.11)', () => {
+  const data = cloneFixture()
+  data.contactEmail = 'ops@example.com'
+  assert.throws(() => reconcileSolarCutover(data), /non-\.invalid/)
+})
+
+test('rejects top-level prohibited tenant token in full payload privacy check (P2.11)', () => {
+  const data = cloneFixture()
+  data.tenant = 'AER GmbH'
+  assert.throws(() => reconcileSolarCutover(data), /forbidden token/)
+})
+
+test('blocks duplicate legacy invoice ID without overwriting (P2.12)', () => {
+  const data = cloneFixture()
+  data.legacyInvoices.push({ ...data.legacyInvoices[0], openMinor: 999999 })
+  const result = reconcileSolarCutover(data)
+  assert.equal(result.ok, false)
+  assert.equal(result.findings.some((f) => f.code === 'duplicate_legacy_invoice' && f.action === 'block_cutover'), true)
+})
+
+test('blocks duplicate ERP opening and preserves earlier balance mismatch (P2.12)', () => {
+  const data = cloneFixture()
+  data.erpOpenings.unshift({
+    invoiceId: 'INV-DEMO-1001',
+    openingDate: '2026-12-27',
+    currency: 'EUR',
+    openMinor: 999999,
+  })
+  const result = reconcileSolarCutover(data)
+  assert.equal(result.ok, false)
+  assert.equal(result.findings.some((f) => f.code === 'duplicate_erp_opening' && f.action === 'block_cutover'), true)
+  assert.equal(result.findings.some((f) => f.code === 'open_balance_mismatch' && f.action === 'block_cutover'), true)
+})
+
+test('rejects missing or unverified cutover source (P2.13)', () => {
+  const missingSource = cloneFixture()
+  delete missingSource.source
+  assert.throws(() => reconcileSolarCutover(missingSource), /Unverified cutover source/)
+
+  const unverifiedSource = cloneFixture()
+  unverifiedSource.source = 'unverified-feed'
+  assert.throws(() => reconcileSolarCutover(unverifiedSource), /Unverified cutover source/)
+})
