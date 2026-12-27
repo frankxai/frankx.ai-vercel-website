@@ -166,7 +166,7 @@ export const study03CloudflareNativeDistributedAi: FlagshipCaseStudy = {
     viewBox: { width: 1120, height: 390 },
     boundaries: [
       { id: 'b-edge', label: 'Cloudflare Worker boundary (no 500s on optional bindings)', kind: 'provider', x: 24, y: 26, width: 816, height: 336 },
-      { id: 'b-store', label: 'Bound v1 R2 buckets (673 of 780)', kind: 'tenant', x: 866, y: 26, width: 230, height: 336 },
+      { id: 'b-store', label: 'Bound v1 R2 (673 of 780)', kind: 'tenant', x: 866, y: 26, width: 230, height: 336 },
     ],
     nodes: [
       { id: 'client', label: 'Caller / MCP client', role: 'Anonymous or bearer request', runtime: 'GET /t/* · POST /mcp', kind: 'actor', x: 120, y: 118 },

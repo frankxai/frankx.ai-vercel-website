@@ -25,7 +25,7 @@
   <rect x="256" y="100" width="416" height="222" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
       <text x="268" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Isolated maker workspace (no hidden tests)</text>
   <rect x="698" y="100" width="238" height="336" rx="14" fill="rgba(245,158,11,0.03)" stroke="rgba(245,158,11,0.36)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="710" y="118" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Cross-vendor verifier &amp; hidden suite</text>
+      <text x="710" y="118" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Cross-vendor verifier &amp; checks</text>
   <path d="M 209 128 L 273 128" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
   <path d="M 209 256 L 273 128" transform="translate(0 74)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-async)"/>
   <path d="M 439 128 L 489 128" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>

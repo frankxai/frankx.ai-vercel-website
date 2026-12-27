@@ -23,7 +23,7 @@
   <rect x="24" y="100" width="816" height="336" rx="14" fill="rgba(6,182,212,0.03)" stroke="rgba(6,182,212,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
       <text x="36" y="118" fill="#67e8f9" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Cloudflare Worker boundary (no 500s on optional bindings)</text>
   <rect x="866" y="100" width="230" height="336" rx="14" fill="rgba(16,185,129,0.03)" stroke="rgba(16,185,129,0.34)" stroke-width="1.15" stroke-dasharray="5 4"/>
-      <text x="878" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Bound v1 R2 buckets (673 of 780)</text>
+      <text x="878" y="118" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Bound v1 R2 (673 of 780)</text>
   <path d="M 203 118 L 329 118" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
   <path d="M 412 151 L 412 255" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>
   <path d="M 495 118 L 621 118" transform="translate(0 74)" fill="none" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arrow-observed)"/>

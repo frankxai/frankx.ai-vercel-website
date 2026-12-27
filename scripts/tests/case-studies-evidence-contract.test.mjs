@@ -100,6 +100,12 @@ test('all five diagrams have zero node overlap, zero pill-node collision, and st
         assert.equal(rectsOverlap(nodeRects[i], nodeRects[j]), false, `${study.slug} nodes ${nodeRects[i].id} and ${nodeRects[j].id} overlap`)
       }
     }
+    for (const b of spec.boundaries) {
+      assert.ok(
+        b.label.length * 6.5 + 24 <= b.width,
+        `${study.slug} boundary ${b.id} label "${b.label}" crowds width ${b.width}`,
+      )
+    }
     const pillRects = spec.edges.map((e) => ({ id: e.id, ...computeEdgePillRect(e, nodeMap) }))
     for (const pr of pillRects) {
       assert.ok(

@@ -10,8 +10,8 @@
     {
       "id": "EV-0401",
       "claim": "Synthetic reconciliation fixture verifies blocking of missing openings, mismatches, duplicates, reopened closed invoices, and replayed events.",
-      "sourceRef": "Synthetic Example Solar GmbH pattern (internal prototype test invariants)",
-      "verifiedDate": "2026-12-26",
+      "sourceRef": "lib/ai-architecture/example-solar-cutover.mjs + scripts/tests/example-solar-cutover.test.mjs",
+      "verifiedDate": "2026-12-27",
       "status": "synthetic-fixture"
     },
     {

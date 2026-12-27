@@ -119,7 +119,7 @@ export const study05MultimodalCreativeIntelligence: FlagshipCaseStudy = {
       heading: 'Limitations',
       summary: 'No unified end-to-end replay between Arcanea, GenCreator, VIS, and Remotion yet.',
       paragraphs: [
-        'Today each repository runs its own test suite independently. While `starlight-dam` defines the shared provenance schema and `remotion-video` defines Study 01’s deterministic `ArchitectureSpec` composition, there is not yet one automated cross-repo replay binding creative generation, voice synthesis, VIS rights check, and final video export in a single receipt.',
+        'Today gencreator.ai and visual-intelligence run their own unit test suites independently, while remotion-video ships a composition package without a dedicated unit-test runner. While `starlight-dam` defines the shared provenance schema and `remotion-video` defines Study 01’s deterministic `ArchitectureSpec` composition, there is not yet one automated cross-repo replay binding creative generation, voice synthesis, VIS rights check, and final video export in a single receipt.',
       ],
     },
   },

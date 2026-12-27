@@ -60,7 +60,7 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
       summary: 'Bridging the gap between an impressive AI workshop demo and an auditable day-to-day operational handoff.',
       paragraphs: [
         'Small and mid-market European industrial teams — such as regional renewables EPCs and solar hardware distributors — run on tight margins across fragmented tooling: a web configurator or intake quiz, an older invoicing tool, a newer ERP, spreadsheets, and email follow-ups. Manual re-entry between those systems drives quote delays and billing errors.',
-        'When teams attempt to automate that chain with AI alone, two failures dominate: silent numeric or currency drift during ERP migration, and duplicate order execution when webhook events replay.',
+        'When automating that chain with AI alone, this architecture guards specifically against two recurring operational failure modes: silent numeric or currency drift during ERP migration, and duplicate order execution when webhook events replay.',
       ],
     },
     designConstraints: {
@@ -119,8 +119,8 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
       heading: 'Limitations',
       summary: 'Explicit confidentiality hold and scope boundaries.',
       paragraphs: [
-        'This case study does not report live production telemetry, tax-advisor sign-off, or statutory e-invoicing certification. Real-world adoption metrics from private implementations remain unpublished until written naming clearance and independently audited post-cutover baselines exist. A sanitized standalone public fixture repository for reproducing the six checks externally has not yet been published.',
-        'Process redesign, employee trust, and change-management friction typically outweigh technical integration time in mid-market rollouts — none of which are captured by a synthetic fixture suite.',
+        'This case study does not report live production telemetry, tax-advisor sign-off, or statutory e-invoicing certification. Real-world adoption metrics from private implementations remain unpublished until written naming clearance and independently audited post-cutover baselines exist. Readers can reproduce all six synthetic cutover checks directly in this repository via lib/ai-architecture/example-solar-cutover.mjs and scripts/tests/example-solar-cutover.test.mjs; private production telemetry remains unpublished.',
+        'Process redesign, employee trust, and change-management friction are critical rollout risks in mid-market deployments that cannot be measured by a synthetic fixture suite.',
       ],
     },
   },
@@ -128,8 +128,8 @@ export const study04EnterpriseAiAdoption: FlagshipCaseStudy = {
     {
       id: 'EV-0401',
       claim: 'Synthetic reconciliation fixture verifies blocking of missing openings, mismatches, duplicates, reopened closed invoices, and replayed events.',
-      sourceRef: 'Synthetic Example Solar GmbH pattern (internal prototype test invariants)',
-      verifiedDate: '2026-12-26',
+      sourceRef: 'lib/ai-architecture/example-solar-cutover.mjs + scripts/tests/example-solar-cutover.test.mjs',
+      verifiedDate: '2026-12-27',
       status: 'synthetic-fixture',
     },
     {

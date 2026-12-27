@@ -73,7 +73,7 @@
       },
       {
         "id": "b-check",
-        "label": "Cross-vendor verifier & hidden suite",
+        "label": "Cross-vendor verifier & checks",
         "kind": "trust",
         "x": 698,
         "y": 26,

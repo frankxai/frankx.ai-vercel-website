@@ -214,7 +214,7 @@ export const study01EnterpriseAgenticOs: FlagshipCaseStudy = {
     boundaries: [
       { id: 'b-human', label: 'Human & policy authority', kind: 'human-gate', x: 24, y: 26, width: 205, height: 336 },
       { id: 'b-exec', label: 'Isolated maker workspace (no hidden tests)', kind: 'tenant', x: 256, y: 26, width: 416, height: 222 },
-      { id: 'b-check', label: 'Cross-vendor verifier & hidden suite', kind: 'trust', x: 698, y: 26, width: 238, height: 336 },
+      { id: 'b-check', label: 'Cross-vendor verifier & checks', kind: 'trust', x: 698, y: 26, width: 238, height: 336 },
     ],
     nodes: [
       { id: 'mission', label: 'Mission contract', role: 'Scope, stop-loss, acceptance rules', runtime: 'SPEC / AGENTS.md', kind: 'gate', stateOwner: 'Human owner', brandMarkId: 'starlight', x: 126, y: 128 },
