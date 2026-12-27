@@ -1,16 +1,20 @@
 #!/usr/bin/env node
-// Daily waitlist scoreboard, read straight from KV with the read-only token.
+// Daily waitlist scoreboard, read straight from KV with a read-only token.
 //   KV_REST_API_URL=... KV_REST_API_READ_ONLY_TOKEN=... node scripts/waitlist/scoreboard.mjs [productId] [--json]
+// The daily workflow no longer runs this script: it calls /api/waitlist/scoreboard,
+// so the database token stays in the app environment and never becomes a repo secret.
 import { appendFileSync } from 'node:fs'
 import { parseSignals, tally, toMarkdown } from './scoreboard-core.mjs'
 
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 // Read-only token only: a writable one is never used, so this script cannot change the list.
-const token = process.env.KV_REST_API_READ_ONLY_TOKEN
+const token = process.env.KV_REST_API_READ_ONLY_TOKEN || process.env.UPSTASH_REDIS_REST_READ_ONLY_TOKEN
 const productId = process.argv.slice(2).find((a) => !a.startsWith('--')) || 'starlight-academy-operator-lab'
 
 if (!url || !token) {
-  console.error('scoreboard: KV_REST_API_URL and KV_REST_API_READ_ONLY_TOKEN are required. Nothing was read.')
+  console.error(
+    'scoreboard: KV_REST_API_URL (or UPSTASH_REDIS_REST_URL) and KV_REST_API_READ_ONLY_TOKEN (or UPSTASH_REDIS_REST_READ_ONLY_TOKEN) are required. Nothing was read.',
+  )
   process.exit(2)
 }
 
