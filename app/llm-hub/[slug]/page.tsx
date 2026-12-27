@@ -14,7 +14,7 @@ import {
 } from '@/lib/llm-hub/registry'
 import { getEditorial } from '@/lib/llm-hub/editorial'
 import { comparisonsForModel } from '@/lib/llm-hub/comparisons'
-import { articleForModel } from '@/lib/llm-hub/articles'
+import { articleForModel, playbookForModel } from '@/lib/llm-hub/articles'
 import { fetchLivePricing } from '@/lib/llm-hub/openrouter'
 import { ldJson } from '@/lib/seo/jsonld'
 import { CapabilityBadge } from '@/components/llm-hub/CapabilityBadge'
@@ -78,6 +78,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 
   const comparisons = comparisonsForModel(slug)
   const articleSlug = articleForModel(model.id)
+  const playbook = playbookForModel(model.id)
   const platforms = (org?.agentic_platforms || [])
     .map((id) => getPlatform(id))
     .filter(Boolean)
@@ -152,15 +153,37 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
           </div>
           <h1 className="mb-3 text-4xl font-bold md:text-5xl">{model.name}</h1>
           {ed?.tagline ? <p className="max-w-2xl text-lg text-white/60">{ed.tagline}</p> : null}
-          {articleSlug ? (
-            <Link
-              href={`/blog/${articleSlug}`}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors"
-              style={{ borderColor: `${accent}55`, color: accent, backgroundColor: `${accent}14` }}
-            >
-              <BookOpen className="h-4 w-4" aria-hidden="true" /> Read the full {model.name} analysis
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+          {articleSlug || playbook ? (
+            <div className="mt-4 flex flex-wrap gap-3">
+              {articleSlug ? (
+                <Link
+                  href={`/blog/${articleSlug}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  style={{ borderColor: `${accent}55`, color: accent, backgroundColor: `${accent}14` }}
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" /> Read the full {model.name} analysis
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+              {playbook ? (
+                <>
+                  <Link
+                    href={`/guides/${playbook.guideSlug}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-sm font-medium text-emerald-200 transition-colors hover:border-emerald-300/60 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  >
+                    <BookOpen className="h-4 w-4" aria-hidden="true" /> Read the {model.name} prompting playbook
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/x/${playbook.dropSlug}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  >
+                    Copyable prompt sheet
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </>
+              ) : null}
+            </div>
           ) : null}
           {org?.capability_focus && org.capability_focus.length > 0 ? (
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -383,11 +406,11 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         ) : null}
 
         <footer className="flex items-center justify-between border-t border-white/5 pt-6 text-sm">
-          <Link href="/llm-hub" className="inline-flex items-center gap-1 text-white/50 transition-colors hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> All providers
+          <Link href="/llm-hub" className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All providers
           </Link>
-          <Link href="/ai-ops/models-2026" className="inline-flex items-center gap-1 text-white/50 transition-colors hover:text-white">
-            Benchmark arena <ArrowRight className="h-4 w-4" />
+          <Link href="/research/model-arena" className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+            Model Arena <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </footer>
       </main>

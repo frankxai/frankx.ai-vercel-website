@@ -6,6 +6,9 @@ import test from 'node:test'
 
 import { getGuide } from '../../lib/guides.ts'
 import { X_DROPS } from '../../data/x-drops.ts'
+import { WAVE_1_ARENA_SCORECARDS } from '../../data/model-arena.ts'
+import { MODEL_PLAYBOOKS } from '../../lib/llm-hub/articles.ts'
+import { MODEL_EDITORIAL } from '../../lib/llm-hub/editorial.ts'
 
 const ROOT = process.cwd()
 const MAX_PNG_BYTES = 1024 * 1024
@@ -85,4 +88,48 @@ test('local X post drafts file contains 9 drafts (3 per model) with no banned li
   assert.ok(!text.includes('/newsletter'))
   assert.ok(!text.includes('/work-with-me'))
   assert.ok(text.includes('https://www.frankx.ai/inner-circle'))
+})
+
+test('Wave 1 models wire registry, live OpenRouter IDs, editorial playbooks, and planned Arena slots', () => {
+  const registry = JSON.parse(readFileSync(join(ROOT, 'data/model-registry.json'), 'utf8'))
+  const expected = [
+    { id: 'claude-opus-5-6', openrouterId: 'anthropic/claude-opus-5.6', guideSlug: 'claude-opus-5-6-prompting-guide', dropSlug: 'claude-opus-5-6-prompt-sheet' },
+    { id: 'kimi-k3-2-flash', openrouterId: 'moonshotai/kimi-k3.2-flash', guideSlug: 'kimi-k3-2-flash-prompting-guide', dropSlug: 'kimi-k3-2-flash-prompt-sheet' },
+    { id: 'glm-5-4', openrouterId: 'z-ai/glm-5.4', guideSlug: 'glm-5-4-prompting-guide', dropSlug: 'glm-5-4-prompt-sheet' },
+  ]
+
+  for (const item of expected) {
+    assert.ok(registry.models[item.id], `missing registry entry: ${item.id}`)
+    assert.equal(MODEL_EDITORIAL[item.id]?.openrouterId, item.openrouterId, `openrouterId mismatch for ${item.id}`)
+    assert.deepEqual(MODEL_PLAYBOOKS[item.id], { guideSlug: item.guideSlug, dropSlug: item.dropSlug })
+    assert.ok(getGuide(item.guideSlug), `missing guide for ${item.id}`)
+    assert.ok(X_DROPS.some((d) => d.slug === item.dropSlug), `missing drop for ${item.id}`)
+
+    const card = WAVE_1_ARENA_SCORECARDS.find((c) => c.registryId === item.id)
+    assert.ok(card, `missing arena scorecard for ${item.id}`)
+    assert.equal(card.receiptSlots.length, 3, `${item.id} should have 3 planned receipt slots`)
+    for (const slot of card.receiptSlots) {
+      assert.equal(slot.status, 'pending_receipt')
+      assert.equal(slot.runnerStatus, 'planned')
+      assert.equal(slot.receiptPath, null)
+      assert.equal(slot.measuredAt, null)
+      assert.equal(slot.scoreSummary, null)
+    }
+  }
+})
+
+test('LLM Hub model page, llms.txt, and Kimi guide stay aligned', () => {
+  const slugPage = readFileSync(join(ROOT, 'app/llm-hub/[slug]/page.tsx'), 'utf8')
+  assert.match(slugPage, /playbookForModel/)
+  assert.match(slugPage, /href="\/research\/model-arena"/)
+  assert.doesNotMatch(slugPage, /\/ai-ops\/models-2026/)
+
+  const llms = readFileSync(join(ROOT, 'app/llms.txt/route.ts'), 'utf8')
+  assert.match(llms, /\$\{SITE_URL\}\/x\)/)
+  assert.match(llms, /\$\{SITE_URL\}\/llm-hub\)/)
+  assert.match(llms, /\$\{SITE_URL\}\/research\/model-arena\)/)
+
+  const kimi = readFileSync(join(ROOT, 'content/guides/kimi-k3-2-flash-prompting-guide.mdx'), 'utf8')
+  assert.match(kimi, /`kimi-k3\.2-flash`/)
+  assert.match(kimi, /moonshotai\/kimi-k3\.2-flash/)
 })
