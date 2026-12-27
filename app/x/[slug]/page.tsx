@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, Github } from "lucide-react";
 import { createMetadata } from "@/lib/seo";
 import { X_DROP_TYPE_LABELS, getAllXDrops, getXDrop } from "@/lib/x-drops";
 import CopyButton from "@/components/x/copy-button";
@@ -98,6 +99,16 @@ export default async function XDropPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
+            {drop.guideUrl ? (
+              <Link
+                href={drop.guideUrl}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#0a0a0b] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden />
+                Read the canonical guide
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            ) : null}
             <a
               href={drop.githubUrl}
               target="_blank"
@@ -110,6 +121,31 @@ export default async function XDropPage({
             </a>
             <CopyButton text={shareUrl} label="Copy drop link" />
           </div>
+
+          {drop.cheatCardImage ? (
+            <figure className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0f13]">
+              <Image
+                src={drop.cheatCardImage}
+                alt={`${drop.title} one-page dark editorial cheat card`}
+                width={1200}
+                height={1500}
+                className="h-auto w-full"
+                priority
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-2 text-xs text-white/55">
+                <span>One-page cheat card (1200×1500 PNG).</span>
+                <a
+                  href={drop.cheatCardImage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:bg-white/5 hover:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300"
+                >
+                  Open full-size PNG
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              </figcaption>
+            </figure>
+          ) : null}
 
           {drop.highlights?.length ? (
             <section
