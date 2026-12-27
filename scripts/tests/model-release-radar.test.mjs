@@ -95,8 +95,11 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
       '### December 27, 2026',
       '#### New models',
       '* Compared with `claude-opus-4-2`, we’ve launched **[Claude Opus 6.0](https://platform.claude.com/docs/en/models/opus-6-0/overview)** (`claude-opus-6-0`), replacing `claude-opus-4-1`.',
-      '* **[Claude Sonnet 6.1](https://platform.claude.com/docs/en/models/sonnet-6-1/overview)** (`claude-sonnet-6-1`) is now generally available.',
+      '* Building on previously released `claude-haiku-5-4`, we’ve launched **[Claude Sonnet 6.2](https://platform.claude.com/docs/en/models/sonnet-6-2/overview)** (`claude-sonnet-6-2`).',
+      '* As of today, **[Claude Sonnet 6.1](https://platform.claude.com/docs/en/models/sonnet-6-1/overview)** (`claude-sonnet-6-1`) is now generally available.',
       '#### Platform updates',
+      '* **[Claude Haiku 5.4](https://platform.claude.com/docs/en/models/haiku-5-4/overview)** (`claude-haiku-5-4`) is now available in the EU region.',
+      '* `claude-haiku-5-4` is now available on Amazon Bedrock.',
       '* We’ve launched async tools for `claude-opus-4-2`.',
       '* We’ve launched tool streaming for `claude-haiku-5-4`.',
       '* Tool streaming for `claude-haiku-5-4` is now available.',
@@ -112,9 +115,10 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
     NOW_MS,
     1,
   )
-  assert.deepEqual(ant.map((c) => c.key), ['claude-opus-6-0', 'claude-sonnet-6-1'])
+  assert.deepEqual(ant.map((c) => c.key), ['claude-opus-6-0', 'claude-sonnet-6-2', 'claude-sonnet-6-1'])
   assert.equal(ant[0].releasedAt, '2026-12-27')
   assert.equal(ant[1].releasedAt, '2026-12-27')
+  assert.equal(ant[2].releasedAt, '2026-12-27')
 
   const hf = parseHuggingFaceOrg(
     'zai-org',

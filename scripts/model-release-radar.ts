@@ -295,8 +295,8 @@ function parseHeadingDate(heading: string): string | null {
 }
 
 const ANTHROPIC_LAUNCH_PATTERNS: RegExp[] = [
-  /\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?/gi,
-  /^\s*(?:[-*]\s+)?(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?\s*\)?\s+is\s+now\s+(?:generally\s+)?available\b/i,
+  /(?<!\b(?:previously|earlier|originally|formerly)\s+)\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?/gi,
+  /^\s*(?:[-*]\s+)?(?:(?:as of today|starting today|today),?\s+)?(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?\s*\)?\s+is\s+now\s+(?:generally\s+)?available\b(?![\s,]*(?:in|on|via|through|for)\b)/i,
 ]
 
 function extractAnthropicLaunchedModelIds(line: string): string[] {
