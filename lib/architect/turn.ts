@@ -3,7 +3,9 @@ import { parsePartialJson, streamText, tool, type LanguageModel, type ModelMessa
 import { architectInstructions } from './instructions.ts'
 import { blueprintText } from './blueprint-text.ts'
 import { DEFAULT_OFFER_ID, type ResolvedOffer } from './offers.ts'
-import { blueprintSchema, draftSchema, MAX_QUESTIONS, questionSchema, type Blueprint, type Draft, type Entry, type Question } from './schema.ts'
+import { journeyById, type JourneyId } from './journeys.ts'
+import { blueprintSchema, draftSchema, questionSchema, type Blueprint, type Draft, type Entry, type Question } from './schema.ts'
+import { withoutLinks } from './without-links.ts'
 
 /** Newline-delimited JSON events sent to the page. */
 export type TurnEvent =
@@ -18,34 +20,23 @@ export function toMessages(entries: readonly Entry[]): ModelMessage[] {
     : { role: 'assistant', content: entry.from === 'question' ? entry.text : blueprintText(entry.blueprint) })
 }
 
-const URL_LIKE = /(?:https?:\/\/|www\.)\S+/gi
-
-/** Links come from the offer catalogue only. */
-function withoutLinks<T>(value: T): T {
-  if (typeof value === 'string') return value.replace(URL_LIKE, '').replace(/ {2,}/g, ' ').trim() as T
-  if (Array.isArray(value)) return value.map(withoutLinks) as T
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutLinks(item)])) as T
-  }
-  return value
-}
-
-export async function* runTurn({ model, entries, offerIds, resolve, admitRetry, providerOptions, abortSignal }: {
+export async function* runTurn({ model, journey = 'job', entries, offerIds, resolve, admitCall, providerOptions, abortSignal }: {
   model: LanguageModel
+  journey?: JourneyId
   entries: readonly Entry[]
   offerIds: readonly string[]
   resolve: (id: string) => ResolvedOffer | null
   /** The second attempt is a second paid call, so it needs its own yes. */
-  admitRetry: () => Promise<boolean>
+  admitCall: () => Promise<boolean>
   providerOptions?: Parameters<typeof streamText>[0]['providerOptions']
   abortSignal?: AbortSignal
 }): AsyncGenerator<TurnEvent> {
   // Current Claude models reject a forced tool call, so the model is asked for one
   // and gets a second try when it answers in prose or misses the schema.
   for (const retry of [false, true]) {
-    if (retry && !await admitRetry()) break
+    if (retry && !await admitCall()) break
     let settled = false
-    for await (const event of attempt({ model, entries, offerIds, resolve, providerOptions, abortSignal, retry })) {
+    for await (const event of attempt({ model, journey, entries, offerIds, resolve, providerOptions, abortSignal, retry })) {
       settled = event.type === 'question' || event.type === 'blueprint'
       yield event
     }
@@ -55,15 +46,15 @@ export async function* runTurn({ model, entries, offerIds, resolve, admitRetry, 
   yield { type: 'error' }
 }
 
-async function* attempt({ model, entries, offerIds, resolve, providerOptions, abortSignal, retry }:
-  Omit<Parameters<typeof runTurn>[0], 'admitRetry'> & { retry: boolean }): AsyncGenerator<TurnEvent> {
+async function* attempt({ model, journey = 'job', entries, offerIds, resolve, providerOptions, abortSignal, retry }:
+  Omit<Parameters<typeof runTurn>[0], 'admitCall'> & { retry: boolean }): AsyncGenerator<TurnEvent> {
   const asked = entries.filter(entry => entry.from === 'question').length
   const hasBlueprint = entries.some(entry => entry.from === 'blueprint')
-  const mayAsk = !hasBlueprint && asked < MAX_QUESTIONS
+  const mayAsk = !hasBlueprint && asked < journeyById(journey).questions
 
   const result = streamText({
     model,
-    instructions: architectInstructions({ offerIds, asked, hasBlueprint })
+    instructions: architectInstructions({ journey, offerIds, asked, hasBlueprint })
       + (retry ? '\n\nYour last attempt was discarded because it was not a valid tool call. Answer with one tool call that fits its schema.' : ''),
     messages: toMessages(entries),
     tools: {

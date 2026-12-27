@@ -1,54 +1,14 @@
-import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import type { ReactNode } from 'react'
-
-import { trackEvent } from '@/lib/analytics'
 import { WHO_LABEL } from '@/lib/architect/blueprint-text'
 import type { ResolvedOffer } from '@/lib/architect/offers'
 import type { Blueprint, Draft } from '@/lib/architect/schema'
+
+import { APPEAR, NextStep, Section } from './parts'
 
 const MARK = {
   person: 'bg-[#171915]',
   software: 'border-2 border-[#171915] bg-[#f3efe6]',
   agent: 'rounded-full bg-emerald-700',
 } as const
-
-const APPEAR = 'motion-safe:animate-[fadeIn_240ms_ease-out]'
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className={`border-t border-[#171915]/15 pt-5 ${APPEAR}`}>
-      <h3 className="text-sm font-semibold text-[#171915]">{title}</h3>
-      <div className="mt-2 space-y-2 text-[0.95rem] leading-7 text-[#3b3f37]">{children}</div>
-    </section>
-  )
-}
-
-function NextStep({ offer, why }: { offer: ResolvedOffer; why: string }) {
-  const track = () => trackEvent('architect_offer_opened', { offer: offer.id, kind: offer.kind })
-  const look = 'mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#171915] px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e1d2] motion-reduce:transition-none print:hidden'
-  return (
-    <section className={`rounded-3xl bg-[#e8e1d2] p-5 sm:p-6 ${APPEAR}`}>
-      <h3 className="text-sm font-semibold text-[#4e5149]">One next step</h3>
-      <p className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.01em]">{offer.title}</p>
-      <p className="mt-2 text-[0.95rem] leading-7 text-[#3b3f37]">{why}</p>
-      {why === offer.detail ? null : <p className="mt-1 text-[0.95rem] leading-7 text-[#3b3f37]">{offer.detail}</p>}
-      {offer.external ? (
-        <a href={offer.href} target="_blank" rel={offer.rel ?? 'noopener'} onClick={track} className={look}>
-          {offer.action}
-          <ArrowUpRight className="h-4 w-4" aria-hidden />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      ) : (
-        <Link href={offer.href} onClick={track} className={look}>
-          {offer.action}
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      )}
-      {offer.disclosure ? <p className="mt-3 text-sm text-[#4e5149]">{offer.disclosure}</p> : null}
-    </section>
-  )
-}
 
 export function BlueprintSheet({ blueprint, offer, label, writing = false }: {
   blueprint: Draft & Partial<Pick<Blueprint, 'next_step'>>

@@ -36,7 +36,7 @@ export function blueprintText(blueprint: Blueprint, offer?: ResolvedOffer, siteU
     lines.push('', '## Assumed', '', ...blueprint.assumptions.map(item => `- ${item}`))
   }
   if (offer) {
-    lines.push('', '## Next step', '', `${offer.title}: ${blueprint.next_step.why}`, `${siteUrl}${offer.href}`)
+    lines.push('', '## Next step', '', `${offer.title}: ${blueprint.next_step.why}`, new URL(offer.href, siteUrl).href)
     if (offer.disclosure) lines.push(offer.disclosure)
     lines.push('', 'Drafted by the AI Architect on frankx.ai. Check it before you build on it.')
   }

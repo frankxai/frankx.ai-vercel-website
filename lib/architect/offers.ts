@@ -114,6 +114,15 @@ export const OFFERS: readonly OfferEntry[] = [
     href: '/guides/enterprise-ai-architecture-and-mcp-control-planes',
   },
   {
+    id: 'guide-agent-ready-site',
+    kind: 'guide',
+    title: 'Is a website ready for AI agents?',
+    detail: 'Eight checks that you or your developer can run on a live site, with the commands.',
+    action: 'Read the free guide',
+    when: 'The project is their own website: being found, quoted or used by AI assistants.',
+    href: '/guides/ai-agent-ready-website-checklist',
+  },
+  {
     id: 'project-acos',
     kind: 'project',
     title: 'ACOS',
@@ -121,6 +130,15 @@ export const OFFERS: readonly OfferEntry[] = [
     action: 'See the project',
     when: 'They already use Claude Code and want a ready structure of skills and agents.',
     href: '/acos',
+  },
+  {
+    id: 'project-multi-agent',
+    kind: 'project',
+    title: 'Multi-agent Ops',
+    detail: "Starlight Intelligence's playbook for having one agent check another's work. It is still being written, so the page has a waiting list and nothing to buy.",
+    action: 'See the waiting list',
+    when: 'They already run two or more agents and the hard part is coordinating them or checking their work.',
+    href: 'https://starlightintelligence.ai/multi-agent-ops',
   },
   {
     id: 'tool-apify',
@@ -153,7 +171,7 @@ export const OFFERS: readonly OfferEntry[] = [
     id: 'frank-question',
     kind: 'frank',
     title: 'Take the hard decision to Frank',
-    detail: 'Email Frank from the contact page and attach this blueprint. Nothing is booked or charged there.',
+    detail: 'Email Frank from the contact page and attach this page. Nothing is booked or charged there.',
     action: 'Write to Frank',
     when: 'One decision is expensive to get wrong and this conversation cannot settle it: customer data, money, a live product, or a choice between architectures.',
     href: '/connect',
@@ -195,7 +213,7 @@ export function resolveOffer(
   if (!offer) return null
   const { kind, title, detail, action } = offer
   if (!offer.toolSlug) {
-    return offer.href ? { id, kind, title, detail, action, href: offer.href, external: false } : null
+    return offer.href ? { id, kind, title, detail, action, href: offer.href, external: offer.href.startsWith('https://') } : null
   }
 
   const destination = resolveGoDestination({

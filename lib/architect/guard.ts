@@ -11,6 +11,13 @@ export type TurnCounter = {
   expire(key: string, seconds: number): Promise<unknown>
 }
 
+/** A website check reads several pages and writes a longer answer, so it has its own, lower limits. */
+export const CHECKS_PER_VISITOR = 6
+export const CHECKS_PER_SITE = 10
+export const CHECKS_PER_DAY = 100
+
+const allowCheckLocally = createLocalLimiter(CHECKS_PER_VISITOR, 60 * 60_000)
+const allowSiteLocally = createLocalLimiter(CHECKS_PER_SITE, 60 * 60_000)
 const allowLocally = createLocalLimiter(HOURLY_PER_VISITOR, 60 * 60_000)
 
 /**
@@ -30,8 +37,7 @@ export async function admitTurn({ counter, deployed, visitor, now = new Date(), 
   }
   const day = now.toISOString().slice(0, 10)
   const hour = now.toISOString().slice(0, 13)
-  // The address is only needed to tell visitors apart, so it is stored hashed for an hour.
-  const id = createHash('sha256').update(`${day}:${visitor}`).digest('hex').slice(0, 24)
+  const id = hashed(day, visitor)
   try {
     if (await count(counter, `architect:visitor:${hour}:${id}`, 60 * 60) > HOURLY_PER_VISITOR) return 'slow-down'
     return await countCall(counter, day, dailyCalls) ? 'ok' : 'closed'
@@ -40,8 +46,46 @@ export async function admitTurn({ counter, deployed, visitor, now = new Date(), 
   }
 }
 
-/** Asked before a second attempt, so the daily limit covers it too. */
-export async function admitRetry({ counter, deployed, now = new Date(), dailyCalls = DAILY_CALLS }: {
+type SiteCheck = { counter: TurnCounter | null; deployed: boolean; site: URL; now?: Date }
+
+/** Names with and without www are one site. */
+const siteName = (site: URL) => site.hostname.replace(/^www\./, '').replace(/\.$/, '')
+
+/** One site is read only so often, whoever asks and whichever address led there. */
+export async function admitSite({ counter, deployed, site, now = new Date() }: SiteCheck): Promise<'ok' | 'slow-down' | 'closed'> {
+  if (!counter) return deployed ? 'closed' : allowSiteLocally(siteName(site)) ? 'ok' : 'slow-down'
+  const id = hashed(now.toISOString().slice(0, 10), siteName(site))
+  try {
+    return await count(counter, `architect:check:site:${now.toISOString().slice(0, 13)}:${id}`, 60 * 60) > CHECKS_PER_SITE ? 'slow-down' : 'ok'
+  } catch {
+    return 'closed'
+  }
+}
+
+/** Also limits how often one site is read, whoever asks for it. */
+export async function admitCheck({ counter, deployed, visitor, site, now = new Date() }: SiteCheck & { visitor: string }): Promise<'ok' | 'slow-down' | 'closed'> {
+  if (!counter) {
+    if (deployed) return 'closed'
+    return allowCheckLocally(visitor) ? admitSite({ counter, deployed, site, now }) : 'slow-down'
+  }
+  const day = now.toISOString().slice(0, 10)
+  const hour = now.toISOString().slice(0, 13)
+  try {
+    if (await count(counter, `architect:check:visitor:${hour}:${hashed(day, visitor)}`, 60 * 60) > CHECKS_PER_VISITOR) return 'slow-down'
+    const admitted = await admitSite({ counter, deployed, site, now })
+    if (admitted !== 'ok') return admitted
+    if (await count(counter, `architect:check:day:${day}`, 2 * 24 * 60 * 60) > CHECKS_PER_DAY) return 'closed'
+    return 'ok'
+  } catch {
+    return 'closed'
+  }
+}
+
+/** Addresses are only needed to tell visitors apart, so they are stored hashed for an hour. */
+const hashed = (day: string, value: string) => createHash('sha256').update(`${day}:${value}`).digest('hex').slice(0, 24)
+
+/** Asked before a second attempt on the desk and before every website report, so one daily limit covers them all. */
+export async function admitCall({ counter, deployed, now = new Date(), dailyCalls = DAILY_CALLS }: {
   counter: TurnCounter | null
   deployed: boolean
   now?: Date
@@ -75,4 +119,21 @@ export function isSameOrigin(headers: Headers) {
   } catch {
     return false
   }
+}
+
+/** Stops reading at the limit, so a large body is never held in memory. Null means it was too large. */
+export async function readBody(request: Request, maxBytes: number): Promise<string | null> {
+  if (!request.body) return ''
+  const chunks: Uint8Array[] = []
+  let size = 0
+  const reader = request.body.getReader()
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    size += part.value.byteLength
+    if (size > maxBytes) {
+      await reader.cancel()
+      return null
+    }
+    chunks.push(part.value)
+  }
+  return Buffer.concat(chunks).toString('utf8')
 }
