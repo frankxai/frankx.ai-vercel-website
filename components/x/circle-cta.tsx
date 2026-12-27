@@ -14,7 +14,7 @@ export default function XCircleCta() {
             Go deeper
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold md:text-4xl">
-            Want the full system, not just the drops?
+            Want the full system behind the drops?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-white/65">
             The Inner Circle is where the drops, templates, and live sessions
