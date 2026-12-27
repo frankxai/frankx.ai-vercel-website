@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1149,
+    "total": 1153,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 465,
+      "section": 466,
       "community": 17,
       "tool": 89,
       "static": 15,
       "blog": 308,
       "research": 23,
-      "guide": 54,
+      "guide": 57,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -6614,6 +6614,19 @@
       "type": "guide"
     },
     {
+      "href": "/guides/claude-opus-5-6-prompting-guide",
+      "title": "Claude Opus 5.6 prompting guide across API, Claude Code, and agent harnesses",
+      "description": "Configure Claude Opus 5.6 with calibrated effort, 128K streaming output, 1-hour caching, prefix-safe prompts, and separate rules for Claude Code vs the direct API.",
+      "tags": [
+        "Claude Opus 5.6",
+        "Prompt Engineering",
+        "Claude Code",
+        "Agent Harnesses",
+        "Anthropic"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/community-platform-for-creators",
       "title": "Circle vs Custom Community App: The 2026 Creator Guide",
       "description": "Compare 71 community platforms for creators: Circle, branded apps, official MCP, AI integrations, custom builds, ownership, pricing, and exit risk.",
@@ -6705,6 +6718,19 @@
         "agentic-systems",
         "skillforge",
         "operating-knowledge"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/glm-5-4-prompting-guide",
+      "title": "GLM-5.4 prompting guide for Loop Transformer reasoning and Generalized Coding",
+      "description": "Configure GLM-5.4 (754B Loop Transformer, 1M context, 128K output, vision/video) with temperature 1, top_p 0.95, clear_thinking false, tool_stream, and effort caps.",
+      "tags": [
+        "GLM-5.4",
+        "Z.ai",
+        "Loop Transformer",
+        "Generalized Coding",
+        "3D Codegen"
       ],
       "type": "guide"
     },
@@ -6830,6 +6856,19 @@
         "Personal Development",
         "Self-Leadership",
         "Decision Hygiene"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/kimi-k3-2-flash-prompting-guide",
+      "title": "Kimi K3.2 Flash prompting guide for 98% cache savings and safe agent loops",
+      "description": "Configure Kimi K3.2 Flash (1M context, text/image/video, $0.30/$1.20 MTok, $0.006 cached) by fixing default max effort, verbosity, and AGENTS.md scope overreach.",
+      "tags": [
+        "Kimi K3.2 Flash",
+        "Moonshot AI",
+        "Context Caching",
+        "AGENTS.md",
+        "OpenCode"
       ],
       "type": "guide"
     },
@@ -11660,6 +11699,12 @@
       "tags": [
         "workspace"
       ],
+      "type": "section"
+    },
+    {
+      "href": "/x",
+      "title": "X",
+      "tags": [],
       "type": "section"
     },
     {

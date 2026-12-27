@@ -1,0 +1,173 @@
+---
+title: "Claude Opus 5.6 prompting guide across API, Claude Code, and agent harnesses"
+description: "Configure Claude Opus 5.6 with calibrated effort, 128K streaming output, 1-hour caching, prefix-safe prompts, and separate rules for Claude Code vs the direct API."
+date: "2026-12-27"
+updated: "2026-12-27"
+author: "Frank Riemer"
+category: "AI Architecture"
+tags: ["Claude Opus 5.6", "Prompt Engineering", "Claude Code", "Agent Harnesses", "Anthropic"]
+keywords: ["claude opus 5.6 prompting guide", "claude-opus-5-6 output_config effort", "opus 5.6 1-hour cache", "claude code vs api prompts", "starlight kernel"]
+image: "/images/guides/model-playbooks/claude-opus-5-6-cheat-card.png"
+decisions:
+  - audience: "Direct API agent builders"
+    call: "adopt"
+    because: "Opus 5.6 gives you 1M context, 128K output, always-on adaptive thinking with effort calibration, and a $0.20/MTok cache read rate once prefix integrity and 30-day retention rules are met."
+    source: "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+  - audience: "Claude Code daily builders"
+    call: "adopt"
+    because: "Claude Code builds its own system prompts and tool loop, so keep your repository guidance in a stable CLAUDE.md and scoped SKILL.md files rather than pasting direct API prompt snippets."
+    source: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  - audience: "Zero-data-retention-only organizations"
+    call: "wait"
+    because: "Opus 5.6 requires 30-day data retention unless your organization is eligible for ZDR; ineligible API calls return HTTP 400 until retention is enabled or you stay on Opus 5.5."
+    source: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+faqs:
+  - question: "What is the default effort level and API model ID for Claude Opus 5.6?"
+    answer: "The Claude API model ID is claude-opus-5-6. Adaptive thinking is always on, and output_config.effort defaults to medium. Anthropic recommends testing low, medium, high, xhigh, and max on your own tasks because an effort label does not produce the same thinking volume as on Opus 5.5."
+  - question: "Why should I set max_tokens to 128000 with streaming for coding agents?"
+    answer: "Thinking tokens count toward max_tokens even when hidden from the response. Setting max_tokens below 128,000 can truncate long autonomous coding turns mid-execution, so pair max_tokens: 128000 with streaming enabled."
+  - question: "Should I copy Anthropic's Opus 5.6 prompting snippets into Claude Code?"
+    answer: "No. Anthropic states explicitly that the Opus 5.6 prompting guide targets applications calling the Messages API directly. Claude Code constructs its own prompt stack, so put durable repo rules in CLAUDE.md and repeatable workflows in SKILL.md skills instead."
+  - question: "When does the 1-hour prompt cache pay off on Claude Opus 5.6?"
+    answer: "When commands, builds, or test suites take longer than the default 5-minute TTL. A 1-hour cache write costs $8 per MTok (versus $5 for 5-minute writes), while cache reads stay $0.20 per MTok. In Anthropic's testing, the 1-hour cache cut total cost on tasks with long commands by about 20 to 25 percent."
+  - question: "Why does Claude Opus 5.6 return HTTP 400 errors on edited turns or changing MCP tools?"
+    answer: "Opus 5.6 enforces a strict prefix check whenever thinking blocks are sent back: modifying system prompts, removing empty thinking blocks, or mutating an MCP server's tool list mid-conversation triggers a bound-to-a-different-conversation 400 error. Apply system changes in new conversations only."
+  - question: "How do I get stronger UI or graphic polish from Claude Opus 5.6?"
+    answer: "Anthropic notes that Opus 5.6 keeps visual outputs minimal unless asked for more craft. Adding the literal sentence 'Make visuals look better.' to the user message improved most visuals in their testing at the cost of roughly 15 to 40 percent more output tokens."
+---
+
+Claude Opus 5.6 (`claude-opus-5-6`, released December 21, 2026) ships with a 1M-token context window, 128K max output, always-on adaptive thinking, and `$4 / $20` per MTok pricing (`$0.20` cache read). Getting reliable output from it depends less on longer prose and more on matching effort calibration, cache duration, and prefix stability to the harness you actually run.
+
+Grab the copyable prompt sheet and harness JSON from the free drop at [frankx.ai/x/claude-opus-5-6-prompt-sheet](/x/claude-opus-5-6-prompt-sheet).
+
+![Claude Opus 5.6 one-page dark editorial cheat card showing specs, API config, traps, and harness matrix](/images/guides/model-playbooks/claude-opus-5-6-cheat-card.png)
+
+## TL;DR config and traps table
+
+| Spec or parameter | Verified value (Dec 2026) | Production trap | Exact fix | Official source |
+| --- | --- | --- | --- | --- |
+| Model ID | `claude-opus-5-6` | Assuming Opus 5.5 migration flags stay identical | Audit retention, schema keywords, and prefix mutation before swapping | [Overview](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
+| Context / max output | `1,000,000` / `128,000` | Low `max_tokens` silently cuts off long coding turns during thinking | Set `max_tokens: 128000` with `stream: true` | [Prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) |
+| Effort calibration | `output_config.effort`: `medium` default | Reusing Opus 5.5 effort labels blindly over- or under-spends tokens | Sweep `low`, `medium`, `high`, `xhigh`, and `max` on your own evals | [Prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) |
+| Pricing (input / output) | `$4` / `$20` per MTok (Batch 50% off) | Letting long builds exceed the 5m cache TTL (`$5` write) | Use `ttl: "1h"` (`$8` write, `$0.20` read) on long-command runs | [Overview](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
+| Prefix integrity | Strict thinking-block prefix check | Editing system prompts, dropping empty thinking blocks, or changing MCP tool lists mid-thread returns HTTP 400 | Change system prompts only in new conversations; append mid-run instructions as new messages | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
+| Data retention | 30-day retention required unless ZDR-eligible | HTTP 400 on Claude API (HTTP 403 on Google-managed Vertex until data sharing is enabled) | Verify eligibility before production rollout | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
+| Structured outputs | Strict JSON Schema; `schema_enforcement_failed` stop reason | Using `nullable` or other nonstandard keywords returns 400; blind JSON parsing fails on rare mismatches | Strip nonstandard schema keywords and branch on `stop_reason` | [What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) |
+
+## Prompting mechanics from the official Opus 5.6 guide
+
+Anthropic advises keeping working Opus 5.5 prompts intact and patching only behaviors you actually reproduce on Opus 5.6. Treat the following levers as targeted fixes rather than a bloated boilerplate header.
+
+### 1. Calibrate effort and streaming output first
+
+Adaptive thinking cannot be switched off on Opus 5.6; `output_config.effort` controls how deeply the model thinks. Start at `medium`, benchmark `low` on sub-tasks where speed and cost dominate, and escalate to `high`, `xhigh`, or `max` only where an eval shows concrete lift. Always set `max_tokens: 128000` with streaming for agentic coding because internal thinking counts against that budget even when omitted from the response text.
+
+```json
+{
+  "model": "claude-opus-5-6",
+  "max_tokens": 128000,
+  "stream": true,
+  "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+  },
+  "output_config": {
+    "effort": "medium"
+  },
+  "system": [
+    {
+      "type": "text",
+      "text": "<static instructions>",
+      "cache_control": { "type": "ephemeral", "ttl": "1h" }
+    }
+  ]
+}
+```
+
+Include beta header `thinking-display-updates-2026-08-18` only if your client renders progress-update thinking blocks alongside normal `text` blocks.
+
+### 2. Keep non-coding tool research focused
+
+On search and document tasks, Opus 5.6 can pull more context than the task needs. For non-coding research agents, Anthropic publishes this concise opener for the system prompt:
+
+```text
+Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.
+```
+
+### 3. Surface plans and reduce unnecessary check-ins
+
+Two distinct agentic failure modes show up on long tasks: silent tool execution before sharing a plan, and stopping early over minor side effects or warnings left by other agents.
+
+- **Plan-first progress updates:** ask the model to state its plan in one or two sentences before starting, then emit short updates alongside tool calls whenever the plan shifts or a slow step starts. In Anthropic's testing this used roughly 10 percent more output tokens.
+- **Anti-stall guidance:** add a note at the end of the system prompt clarifying that warnings from earlier plans or sibling agents are items to verify, not blanket stop rules. Report minor side effects instead of stalling, and ask only when an action could cause serious unapproved harm.
+- **Enforcement rule:** prompts are never security boundaries. If a rule must always hold (spend caps, destructive git, credentials, billing), enforce it in application code or CI gates, not prose.
+
+### 4. Speed up slow commands and protect the 1-hour cache
+
+When a command runs longer than 15 seconds, Anthropic found that a mid-conversation reminder (sent at most once per minute and kept in history) cut average task time by about 15 percent, roughly double the ~8 percent gain from placing the same text in the system prompt. Parallelize independent checks inside one call rather than repeating sequential runs.
+
+When builds or test suites run past five minutes, switch from the default 5-minute prompt cache (`$5` per MTok write) to the **1-hour cache** (`$8` per MTok write, `$0.20` per MTok read). Anthropic measured roughly 20 to 25 percent lower cost on long-command tasks because the large repository prefix stops expiring mid-session.
+
+### 5. Visual polish and word-limit discipline
+
+For webpages, diagrams, and interactive artifacts, Opus 5.6 stays minimal by default. Adding `"Make visuals look better."` directly to the user message produced substantially sharper visuals in Anthropic's testing while adding 15 to 40 percent more output tokens. For strict word limits, pair your explicit target with a concrete buffer instruction (for example, aiming slightly short), and for prose that omits needed detail in reviews, explicitly state `"Do not leave any points out."`
+
+### 6. Safeguard refusals you must handle cleanly
+
+Responses stopped by a safety classifier return `stop_reason: "refusal"` with `stop_details.category` when present (`bio`, `cyber`, `cryptanalysis`, `frontier_llm`, `reasoning_extraction`). Never ask the model to dump its private reasoning into normal text; keep reasoning inside thinking blocks to avoid `reasoning_extraction` stops. When continuing after a refusal, pass error `tool_result` blocks for unfinished tool calls and tell the model the stop came from an automated safety check rather than a tool error.
+
+## Why API prompts differ from Claude Code
+
+Developers routinely paste raw Messages API prompting guides straight into `CLAUDE.md`. On Opus 5.6 that creates duplicate instructions and wastes cache tokens.
+
+| Surface | Direct API | Claude Code |
+| --- | --- | --- |
+| Who owns the system prompt | Your application code | Claude Code's built-in harness loop |
+| Where project rules go | `system[]` block with `cache_control` | Stable, prefix-cached `CLAUDE.md` |
+| Where repeatable playbooks go | Request-time message or tool schema | On-demand `SKILL.md` skills |
+| Where API prompts belong | Inside your SDK wrapper | Never duplicated verbatim inside `CLAUDE.md` |
+| What triggers cache misses | Mutating tools or earlier messages | Editing `CLAUDE.md` or toggling MCP servers mid-session |
+
+## Harness matrix
+
+| Harness | Primary job for Opus 5.6 | Config surface (`CLAUDE.md` / `AGENTS.md` / `SKILL.md` / API) | Exact configuration rule |
+| --- | --- | --- | --- |
+| Direct API | Autonomous product agents, strict JSON extraction, visual artifact endpoints | Raw `system[]` + strict JSON Schema | `max_tokens: 128000`, `stream: true`, `effort: "medium"` baseline, `ttl: "1h"` cache on long runs, handle `schema_enforcement_failed` |
+| Claude Code | Multi-file architecture, complex refactors, exact-SHA code review | `CLAUDE.md` for invariants + `SKILL.md` for workflow steps | Keep `CLAUDE.md` static for prefix caching; attach only needed MCP servers per project; skip API prompting boilerplate |
+| OpenCode / OmO / Ruflo | Lead orchestrator seat supervising cheaper parallel workers | `AGENTS.md` + frozen tool allowlist | Keep MCP tool definitions static across the session; delegate bulk exploration and test drafting to [Kimi K3.2 Flash](/guides/kimi-k3-2-flash-prompting-guide) |
+| Antigravity | Cross-model planning, UI inspection, and Maker != Checker verification | Task brief + exact revision SHA + `SKILL.md` rubric | Verify live source, build output, and rendered frames independently; never rubber-stamp another harness's prose |
+| Codex | Independent exact-SHA code review and test-first implementation | Review brief + scoped `AGENTS.md` | Compare changed files against official specs and return blocking vs non-blocking findings tied to exact line numbers |
+
+## Starlight Kernel overlay
+
+Paste this trimmed overlay inside your Direct API `system[]` block (for new sessions only) or adapt the invariants into `CLAUDE.md` without duplicating Claude Code's built-in instructions:
+
+```text
+EXECUTION CONTRACT — CLAUDE OPUS 5.6
+1. Plan first: state your approach in two sentences before calling tools.
+2. Evidence over assumption: verify versions, schemas, prices, and file contents against primary sources or live disk in the same turn. Treat notes from earlier plans or other agents as claims to check, not absolute rules.
+3. Scoped autonomy: complete the requested slice and report minor side effects instead of stalling. Stop and ask before irreversible actions, spend, credentials, pricing, or external sends. Hard rules belong in code and CI, never prose alone.
+4. Verification rhythm: run independent checks in parallel inside one call when safe. Verify changed code once with exact pass/fail counts; do not re-run passing suites without new edits.
+5. Output discipline: sentence case, concrete mechanisms, zero fluff, zero invented benchmarks. When a visual artifact is requested, raise typography, contrast, and spacing craft and inspect the rendered export before declaring done.
+```
+
+## Founder and AI Architect workflow
+
+In production engineering stacks, Opus 5.6 belongs in the high-judgment seat rather than the bulk-token seat:
+
+1. **Architecture and spec gate:** draft invariants, JSON Schemas, and acceptance tests with Opus 5.6 at `medium` or `high` effort. Strip nonstandard keywords (`nullable`) upfront.
+2. **Parallel execution split:** route repetitive repository search, extraction, test scaffolding, and narrow single-file edits to [Kimi K3.2 Flash](/guides/kimi-k3-2-flash-prompting-guide) (`$0.30 / $1.20`, `$0.006` cached read). Route interactive visual, shader, 3D, or CAD codegen to [GLM-5.4](/guides/glm-5-4-prompting-guide).
+3. **Cross-harness check:** run a separate reviewer harness on the exact commit SHA before merging, and inspect live receipts on the [Starlight Model Arena](/research/model-arena).
+
+**GenCreator note for multimodal creative workflows:** use Opus 5.6 to direct creative specs, audit rendered layouts (with `"Make visuals look better."` on visual generation requests), and check typography and contrast. Offload bulk video-frame tagging or storyboard extraction to Kimi K3.2 Flash, and offload procedural WebGL, 3D, or shader artifacts to GLM-5.4 so creative iteration stays fast and bounded.
+
+## Build the full workflow in the Inner Circle
+
+Want tested harness configs, weekly workflow drops, and architecture reviews alongside other founders and AI Architects? Join the [FrankX Inner Circle](/inner-circle).
+
+## Verified sources (checked 2026-12-27)
+
+- [Prompting Claude Opus 5.6 — Anthropic Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
+- [Claude Opus 5.6 Overview (IDs, limits, pricing) — Anthropic Docs](https://platform.claude.com/docs/en/models/opus-5-6/overview)
+- [What's new in Claude Opus 5.6 (breaking changes) — Anthropic Docs](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
+- [models.dev public catalog](https://models.dev/api.json)

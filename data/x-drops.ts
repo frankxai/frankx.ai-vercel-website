@@ -28,6 +28,10 @@ export interface XDrop {
   /** Optional command to verify or smoke-test the setup. */
   verifyCommand?: string;
   copyablePrompt: string;
+  /** Optional canonical on-site guide path, e.g. /guides/claude-opus-5-6-prompting-guide */
+  guideUrl?: string;
+  /** Optional 1-page cheat card image under public/images/guides/ */
+  cheatCardImage?: string;
   guideSteps: string[];
   tags: string[];
   featured?: boolean;
@@ -306,5 +310,137 @@ export const X_DROPS: XDrop[] = [
       "Paste the compiled style field and lyrics into Suno or your preferred music generator.",
     ],
     tags: ["asset", "mcp", "music", "suno", "typescript"],
+  },
+  {
+    slug: "claude-opus-5-6-prompt-sheet",
+    title: "Claude Opus 5.6 Prompt Sheet & Harness Config",
+    type: "prompt",
+    summary:
+      "Verified API config, 1-hour cache layout, effort calibration notes, prefix-safety rules, and Starlight Kernel overlay for Claude Opus 5.6 across API, Claude Code, and multi-agent harnesses.",
+    publishedDate: "2026-12-27",
+    tweetIds: [],
+    githubUrl:
+      "https://github.com/frankxai/frankx.ai-vercel-website/blob/main/content/guides/claude-opus-5-6-prompting-guide.mdx",
+    guideUrl: "/guides/claude-opus-5-6-prompting-guide",
+    cheatCardImage:
+      "/images/guides/model-playbooks/claude-opus-5-6-cheat-card.png",
+    highlights: [
+      "Verified specs: 1M context, 128K output, $4/$20 MTok, $0.20 cache read, 1h cache write $8",
+      "Direct Messages API JSON with max_tokens: 128000, streaming, adaptive thinking, and output_config.effort",
+      "Explains why API prompt snippets stay out of CLAUDE.md and belong in SDK wrappers only",
+      "Includes the Starlight Kernel overlay for plan-first, evidence-checked execution",
+    ],
+    copyablePrompt: [
+      "MODEL: claude-opus-5-6 (Direct API: max_tokens=128000, stream=true, output_config.effort=\"medium\", 1h ephemeral cache)",
+      "",
+      "EXECUTION CONTRACT — CLAUDE OPUS 5.6",
+      "1. Plan first: state your approach in two sentences before calling tools.",
+      "2. Evidence over assumption: verify versions, schemas, prices, and file contents against primary sources or live disk in the same turn. Treat notes from earlier plans or other agents as claims to check, not absolute rules.",
+      "3. Scoped autonomy: complete the requested slice and report minor side effects instead of stalling. Stop and ask before irreversible actions, spend, credentials, pricing, or external sends. Hard rules belong in code and CI, never prose alone.",
+      "4. Verification rhythm: run independent checks in parallel inside one call when safe. Verify changed code once with exact pass/fail counts; do not re-run passing suites without new edits.",
+      "5. Output discipline: sentence case, concrete mechanisms, zero fluff, zero invented benchmarks. When a visual artifact is requested, add \"Make visuals look better.\" to the user turn and inspect the rendered export.",
+      "",
+      "API GUARDRAILS (do not paste into Claude Code CLAUDE.md):",
+      "- Keep system prompts and MCP tool lists unchanged mid-conversation to avoid prefix-check 400 errors.",
+      "- Strip nonstandard JSON Schema keywords (such as nullable) and handle stop_reason: \"schema_enforcement_failed\".",
+      "- Verify 30-day data retention eligibility before production rollout.",
+    ].join("\n"),
+    guideSteps: [
+      "Open the canonical guide for the full TL;DR table, breaking changes, and harness matrix.",
+      "For Direct API apps, copy the JSON config and set output_config.effort to medium, then sweep low/high/xhigh/max on your own evals.",
+      "Switch cache_control to ttl: 1h on runs with builds or test suites longer than 5 minutes.",
+      "For Claude Code, leave API prompts out of CLAUDE.md and store durable invariants in CLAUDE.md plus repeatable steps in SKILL.md.",
+      "Attach the one-page cheat card above to your team wiki or engineering review channel.",
+    ],
+    tags: ["prompt", "claude-opus-5-6", "anthropic", "claude-code", "harness"],
+    featured: true,
+  },
+  {
+    slug: "kimi-k3-2-flash-prompt-sheet",
+    title: "Kimi K3.2 Flash Prompt Sheet & AGENTS.md Lock",
+    type: "prompt",
+    summary:
+      "Turnkey config to tame Kimi K3.2 Flash's three official limits (default max effort, verbosity, scope overreach) and hold $0.006/MTok cached reads across 1M context.",
+    publishedDate: "2026-12-27",
+    tweetIds: [],
+    githubUrl:
+      "https://github.com/frankxai/frankx.ai-vercel-website/blob/main/content/guides/kimi-k3-2-flash-prompting-guide.mdx",
+    guideUrl: "/guides/kimi-k3-2-flash-prompting-guide",
+    cheatCardImage:
+      "/images/guides/model-playbooks/kimi-k3-2-flash-cheat-card.png",
+    highlights: [
+      "Verified specs: 1M context, native text/image/video, $0.30/$1.20 MTok, $0.006 cached read (98% off)",
+      "Overrides default max reasoning_effort before turn one so prefix caching stays intact",
+      "Copyable AGENTS.md file-boundary lock for OpenCode, OmO, Ruflo, and parallel subagents",
+      "Strict output-cap and JSON schema discipline to eliminate essay-length replies",
+    ],
+    copyablePrompt: [
+      "MODEL: moonshotai/kimi-k3.2-flash (direct base_url: https://api.moonshot.ai/v1 when rolling out)",
+      "PARAMS: reasoning_effort=\"low\" (or \"high\" for multi-file debugging; lock before turn 1), max_tokens=4096, response_format={\"type\":\"json_object\"}",
+      "",
+      "EXECUTION CONTRACT — KIMI K3.2 FLASH",
+      "1. Boundary lock: touch only the files listed in the task card and allowed in AGENTS.md. Never read credentials, .env files, ~/.ssh, or sibling repos.",
+      "2. Output cap: zero preamble, zero essay, zero trailing recap. Return only the requested JSON schema, exact diff, or bounded bullet list.",
+      "3. Deterministic offloading: call a tool for arithmetic, date math, counts, or file verification instead of guessing from text.",
+      "4. Escalation over guessing: if a spec contradicts disk state or requires an architectural judgment outside your scope, stop and return one exact blocker line for the orchestrator.",
+      "",
+      "PREFIX FREEZE:",
+      "- Put system contract, AGENTS.md, and sorted tool definitions at the head.",
+      "- Put dynamic timestamps, SHAs, and active task diffs only at the tail.",
+      "- Never change reasoning_effort mid-session (invalidates prefix cache).",
+    ].join("\n"),
+    guideSteps: [
+      "Read the canonical guide for the full Moonshot failure-mode breakdown and Pro-Flash executor pattern.",
+      "Pin reasoning_effort to low or high before turn one; reserve max only for isolated hard debugging.",
+      "Freeze your static system prefix so cache reads stay at $0.006 per MTok.",
+      "Add the AGENTS.md allowed/forbidden path lock alongside OS sandboxing in OpenCode, OmO, or Ruflo.",
+      "Route architectural planning and code review to Opus 5.6 or Kimi K3.1 Pro, leaving parallel execution to Flash.",
+    ],
+    tags: ["prompt", "kimi-k3-2-flash", "moonshot", "opencode", "caching"],
+    featured: true,
+  },
+  {
+    slug: "glm-5-4-prompt-sheet",
+    title: "GLM-5.4 Prompt Sheet & Generalized Coding Config",
+    type: "prompt",
+    summary:
+      "Verified Z.ai API parameters (temperature 1, top_p 0.95, clear_thinking false, stream + tool_stream), marathon-thinking caps, and Starlight Kernel overlay for GLM-5.4.",
+    publishedDate: "2026-12-27",
+    tweetIds: [],
+    githubUrl:
+      "https://github.com/frankxai/frankx.ai-vercel-website/blob/main/content/guides/glm-5-4-prompting-guide.mdx",
+    guideUrl: "/guides/glm-5-4-prompting-guide",
+    cheatCardImage: "/images/guides/model-playbooks/glm-5-4-cheat-card.png",
+    highlights: [
+      "Verified specs: 754B Loop Transformer (28 shared layers x 2), 1M context, 128K output, $1.40/$4.40 MTok ($0.26 cached)",
+      "Exact Z.ai flags: temperature 1, top_p 0.95, thinking.type enabled, clear_thinking false, stream + tool_stream",
+      "Prevents marathon thinking loops (65K+ tokens) with explicit effort pinning and artifact stop conditions",
+      "Built for Generalized Coding: interactive HTML/WebGL/GLSL, CAD scripts, and programmatic video",
+    ],
+    copyablePrompt: [
+      "MODEL: glm-5.4 (open weights: zai-org/GLM-5.4, -FP8, -BF16)",
+      "PARAMS: temperature=1, top_p=0.95, reasoning_effort=\"high\", max_tokens=32768, stream=true, tool_stream=true, thinking={\"type\":\"enabled\",\"clear_thinking\":false}",
+      "",
+      "EXECUTION CONTRACT — GLM-5.4",
+      "1. Bounded thinking: pin effort to decisions that change the runnable artifact. Stop reflecting once constraints, interfaces, and failure modes are settled.",
+      "2. Preserved continuity: keep clear_thinking=false and return unmodified reasoning_content blocks verbatim in order across tool turns.",
+      "3. Generalized Coding output: deliver one runnable, deterministic artifact (HTML/WebGL/GLSL, Python CAD, TypeScript, Remotion) over conceptual prose.",
+      "4. Verification gate: name the exact build or render check required, inspect rendered frames via image_url blocks, and emit zero fabricated benchmarks or placeholder stubs.",
+      "",
+      "TASK BRIEF TEMPLATE:",
+      "- Target artifact: <single file or runnable module>",
+      "- Stack / libraries: <exact versions>",
+      "- Acceptance check: <build/render command>",
+      "- Stop condition: stop once the artifact builds and passes the check.",
+    ].join("\n"),
+    guideSteps: [
+      "Open the canonical guide for Loop Transformer internals, Preserved Thinking rules, and the harness matrix.",
+      "Always set thinking.type to enabled (disabled errors on GLM-5.4) and keep clear_thinking set to false.",
+      "Enable both stream: true and tool_stream: true on agentic streaming calls.",
+      "Pin reasoning_effort and max_tokens per milestone so open-ended prompts do not stall in 65K+ token reflection loops.",
+      "Inspect rendered frames or build outputs and feed one screenshot back via image_url for bounded visual refinement.",
+    ],
+    tags: ["prompt", "glm-5-4", "zai", "loop-transformer", "generalized-coding"],
+    featured: true,
   },
 ];

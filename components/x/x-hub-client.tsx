@@ -98,6 +98,15 @@ export function DropCard({
         {compact ? (
           <CopyButton text={drop.copyablePrompt} label="Copy prompt" />
         ) : null}
+        {drop.guideUrl ? (
+          <Link
+            href={drop.guideUrl}
+            className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-emerald-200 hover:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+          >
+            Guide
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        ) : null}
         <a
           href={drop.githubUrl}
           target="_blank"
