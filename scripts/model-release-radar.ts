@@ -3,7 +3,7 @@
  * Model Release Radar — zero-cost public catalog scanner.
  *
  * Checks public model catalogs (models.dev, OpenRouter public models API,
- * Anthropic release notes markdown, and Hugging Face public org feeds) against
+ * Anthropic official Models Overview table, and Hugging Face public org feeds) against
  * data/tracked-models.json. Never uses paid APIs, never auto-merges, never
  * commits code, and never posts to external social channels (X, LinkedIn, or
  * email); opens deduplicated GitHub issues in this repository only.
@@ -76,7 +76,7 @@ export interface RadarCandidate {
 export interface RadarFixtures {
   modelsDev?: Record<string, { models?: Record<string, Record<string, unknown>> }>
   openRouter?: { data?: Array<Record<string, unknown>> }
-  anthropicReleaseNotes?: string
+  anthropicModelsOverview?: string
   huggingFace?: Record<string, Array<Record<string, unknown>>>
   existingIssues?: ExistingIssueRef[]
 }
@@ -269,110 +269,98 @@ export function parseOpenRouter(
   return results
 }
 
-const MONTHS: Record<string, string> = {
-  january: '01',
-  february: '02',
-  march: '03',
-  april: '04',
-  may: '05',
-  june: '06',
-  july: '07',
-  august: '08',
-  september: '09',
-  october: '10',
-  november: '11',
-  december: '12',
+function parseTokenCount(cell: string): number | null {
+  const match = cell.match(/(\d+(?:\.\d+)?)\s*([MK])\b/i)
+  if (!match) return null
+  const value = Number(match[1])
+  if (!Number.isFinite(value) || value < 0) return null
+  const unit = match[2].toUpperCase()
+  return Math.round(value * (unit === 'M' ? 1_000_000 : 1_000))
 }
 
-function parseHeadingDate(heading: string): string | null {
-  const iso = heading.match(/\b(20\d{2}-\d{2}-\d{2})\b/)
-  if (iso) return iso[1]
-  const named = heading.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d{2})\b/i)
-  if (!named) return null
-  const mm = MONTHS[named[1].toLowerCase()]
-  const dd = named[2].padStart(2, '0')
-  return mm ? `${named[3]}-${mm}-${dd}` : null
+function splitMarkdownTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim())
 }
 
-const ANTHROPIC_LAUNCH_PATTERNS: RegExp[] = [
-  /(?<!\b(?:previously|earlier|originally|formerly)\s+)\b(?:launched|released|introducing|announcing)\s+(?:the\s+|new\s+|our\s+|model\s+)*(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?/gi,
-  /^\s*(?:[-*]\s+)?(?:(?:as of today|starting today|today),?\s+)?(?:(?:\*\*|__)?\[?claude\s+(?:opus|sonnet|fable|haiku)\s+\d[\w.\s-]{0,24}\]?(?:\([^)\r\n]*\))?(?:\*\*|__)?\s*\(\s*)?`?(\bclaude-(?:opus|sonnet|fable|haiku)-\d[\w.-]*\b)`?\s*\)?\s+is\s+now\s+(?:generally\s+)?available\b(?![\s,]*(?:in|on|via|through|for)\b)/i,
-]
-
-function extractAnthropicLaunchedModelIds(line: string): string[] {
-  const ids: string[] = []
-  for (const pattern of ANTHROPIC_LAUNCH_PATTERNS) {
-    if (pattern.global) {
-      pattern.lastIndex = 0
-      for (const match of line.matchAll(pattern)) {
-        if (match[1]) ids.push(match[1])
-      }
-    } else {
-      const match = line.match(pattern)
-      if (match?.[1]) ids.push(match[1])
-    }
-  }
-  return ids
+function stripMarkdownLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim()
 }
 
-export function parseAnthropicReleaseNotes(
+export function parseAnthropicModelsOverview(
   markdown: string,
   config: TrackedModelsConfig,
-  nowMs: number = Date.now(),
-  sinceDays: number = 30,
 ): RadarCandidate[] {
+  const headingMatch = markdown.match(/^##\s+Latest models\s*$/im)
+  if (!headingMatch || headingMatch.index === undefined) return []
+  const afterHeading = markdown.slice(headingMatch.index + headingMatch[0].length)
+  const nextSectionIdx = afterHeading.search(/^##\s+/m)
+  const section = nextSectionIdx === -1 ? afterHeading : afterHeading.slice(0, nextSectionIdx)
+
+  const tableLines = section
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith('|') && l.includes('|', 1))
+  if (tableLines.length < 3) return []
+
+  const headers = splitMarkdownTableRow(tableLines[0])
+  const rowsByLabel = new Map<string, string[]>()
+  for (const line of tableLines.slice(1)) {
+    const cells = splitMarkdownTableRow(line)
+    if (cells.length === 0 || cells.every((c) => /^:?-+:?$/.test(c))) continue
+    const label = stripMarkdownLinks(cells[0] ?? '').toLowerCase()
+    if (label) rowsByLabel.set(label, cells)
+  }
+
+  const idRow = rowsByLabel.get('claude api id')
+  if (!idRow) return []
+  const pricingRow = rowsByLabel.get('pricing')
+  const pageRow = rowsByLabel.get('model page')
+  const contextRow = rowsByLabel.get('context window')
+  const outputRow = rowsByLabel.get('max output')
+
   const seen = new Set<string>()
   const results: RadarCandidate[] = []
-  let currentDate: string | null = null
-  let currentDateLevel = 0
+  for (let col = 1; col < headers.length; col++) {
+    const rawId = (idRow[col] ?? '').replace(/[`\s]+/g, '')
+    if (!rawId) continue
+    if (shouldIgnoreModel(rawId, config)) continue
+    if (!isFlagshipCandidate(rawId, config)) continue
+    const key = normalizeModelKey(rawId)
+    if (!key || !isValidCanonicalId(key) || seen.has(key)) continue
+    seen.add(key)
 
-  for (const line of markdown.split(/\r?\n/)) {
-    const headingMatch = line.match(/^(#{1,6})\s+(.*)$/)
-    if (headingMatch) {
-      const level = headingMatch[1].length
-      const parsedDate = parseHeadingDate(headingMatch[2])
-      if (parsedDate) {
-        currentDate = parsedDate
-        currentDateLevel = level
-      } else if (level <= currentDateLevel) {
-        currentDate = null
-        currentDateLevel = 0
-      }
-      continue
+    const displayName = stripMarkdownLinks(headers[col] ?? '') || rawId
+    const pricingCell = pricingRow?.[col] ?? ''
+    const inputMatch = pricingCell.match(/\$([0-9]+(?:\.[0-9]+)?)\s*\/\s*input\s+mtok/i)
+    const outputMatch = pricingCell.match(/\$([0-9]+(?:\.[0-9]+)?)\s*\/\s*output\s+mtok/i)
+    const pageMatch = (pageRow?.[col] ?? '').match(/\((https:\/\/[^)\s]+)\)/)
+    const sourceUrls = ['https://platform.claude.com/docs/en/models/overview']
+    if (pageMatch?.[1] && isValidHttpsUrl(pageMatch[1])) {
+      sourceUrls.push(new URL(pageMatch[1]).toString())
     }
-    if (!currentDate || !isWithinSinceDays(currentDate, nowMs, sinceDays)) continue
 
-    const matches = extractAnthropicLaunchedModelIds(line)
-    for (const modelId of matches) {
-      if (shouldIgnoreModel(modelId, config)) continue
-      if (!isFlagshipCandidate(modelId, config)) continue
-      const key = normalizeModelKey(modelId)
-      if (!key || !isValidCanonicalId(key) || seen.has(key)) continue
-      seen.add(key)
-      const display = modelId
-        .replace(/-20\d{6}$/, '')
-        .split('-')
-        .map((part) => (part === 'claude' || /^[a-z]+$/.test(part) ? part[0].toUpperCase() + part.slice(1) : part))
-        .join(' ')
-        .replace(/(\d) (\d)/g, '$1.$2')
-      results.push({
-        key,
-        canonicalId: key,
-        displayName: display,
-        provider: 'anthropic',
-        modelIds: [modelId],
-        sources: ['anthropic-release-notes'],
-        sourceUrls: ['https://platform.claude.com/docs/en/release-notes/overview.md'],
-        releasedAt: currentDate,
-        contextWindow: null,
-        maxOutputTokens: null,
-        inputPricePer1m: null,
-        outputPricePer1m: null,
-        cachedInputPricePer1m: null,
-        modalities: [],
-        openWeights: false,
-      })
-    }
+    results.push({
+      key,
+      canonicalId: key,
+      displayName,
+      provider: 'anthropic',
+      modelIds: [rawId],
+      sources: ['anthropic-models-overview'],
+      sourceUrls,
+      releasedAt: null,
+      contextWindow: contextRow?.[col] ? parseTokenCount(contextRow[col]) : null,
+      maxOutputTokens: outputRow?.[col] ? parseTokenCount(outputRow[col]) : null,
+      inputPricePer1m: inputMatch ? toFiniteNumber(inputMatch[1]) : null,
+      outputPricePer1m: outputMatch ? toFiniteNumber(outputMatch[1]) : null,
+      cachedInputPricePer1m: null,
+      modalities: ['text', 'image'],
+      openWeights: false,
+    })
   }
   return results
 }
@@ -706,9 +694,9 @@ export async function runRadar(opts: {
       feeds.push({ feed: 'openrouter', ok: true, count: items.length })
       candidates.push(...items)
     }
-    if (typeof fx.anthropicReleaseNotes === 'string') {
-      const items = parseAnthropicReleaseNotes(fx.anthropicReleaseNotes, opts.config, nowMs, sinceDays)
-      feeds.push({ feed: 'anthropic-release-notes', ok: true, count: items.length })
+    if (typeof fx.anthropicModelsOverview === 'string') {
+      const items = parseAnthropicModelsOverview(fx.anthropicModelsOverview, opts.config)
+      feeds.push({ feed: 'anthropic-models-overview', ok: true, count: items.length })
       candidates.push(...items)
     }
     if (fx.huggingFace) {
@@ -729,13 +717,11 @@ export async function runRadar(opts: {
         run: async () => parseOpenRouter(await fetchJson('https://openrouter.ai/api/v1/models'), opts.config, nowMs, sinceDays),
       },
       {
-        feed: 'anthropic-release-notes',
+        feed: 'anthropic-models-overview',
         run: async () =>
-          parseAnthropicReleaseNotes(
-            await fetchText('https://platform.claude.com/docs/en/release-notes/overview.md'),
+          parseAnthropicModelsOverview(
+            await fetchText('https://platform.claude.com/docs/en/models/overview.md'),
             opts.config,
-            nowMs,
-            sinceDays,
           ),
       },
       ...opts.config.huggingfaceOrgs.map((org) => ({

@@ -8,7 +8,7 @@ import {
   isValidHttpsUrl,
   parseModelsDev,
   parseOpenRouter,
-  parseAnthropicReleaseNotes,
+  parseAnthropicModelsOverview,
   parseHuggingFaceOrg,
   detectNewReleases,
   hasExistingIssue,
@@ -90,35 +90,38 @@ test('parsers extract flagship candidates across all 4 feeds and filter variants
   assert.equal(glm55.outputPricePer1m, 4.5)
   assert.equal(glm55.cachedInputPricePer1m, 0.2)
 
-  const ant = parseAnthropicReleaseNotes(
+  const ant = parseAnthropicModelsOverview(
     [
-      '### December 27, 2026',
-      '#### New models',
-      '* Compared with `claude-opus-4-2`, we’ve launched **[Claude Opus 6.0](https://platform.claude.com/docs/en/models/opus-6-0/overview)** (`claude-opus-6-0`), replacing `claude-opus-4-1`.',
-      '* Building on previously released `claude-haiku-5-4`, we’ve launched **[Claude Sonnet 6.2](https://platform.claude.com/docs/en/models/sonnet-6-2/overview)** (`claude-sonnet-6-2`).',
-      '* As of today, **[Claude Sonnet 6.1](https://platform.claude.com/docs/en/models/sonnet-6-1/overview)** (`claude-sonnet-6-1`) is now generally available.',
-      '#### Platform updates',
-      '* **[Claude Haiku 5.4](https://platform.claude.com/docs/en/models/haiku-5-4/overview)** (`claude-haiku-5-4`) is now available in the EU region.',
-      '* `claude-haiku-5-4` is now available on Amazon Bedrock.',
-      '* We’ve launched async tools for `claude-opus-4-2`.',
-      '* We’ve launched tool streaming for `claude-haiku-5-4`.',
-      '* Tool streaming for `claude-haiku-5-4` is now available.',
-      '* Updated billing for `claude-sonnet-4-2`.',
+      '## Latest models',
       '',
-      '### December 25, 2026',
-      '* Released `claude-sonnet-6-0`.',
+      'Prose mentioning older `claude-haiku-5-4` regional updates and previously announced `claude-opus-4-2`.',
       '',
-      '### November 1, 2025',
-      '* Released historical `claude-opus-4-5-20251101`.',
+      '| Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Opus 6.0 |',
+      '| :---- | :---- | :---- | :---- |',
+      '| Model page | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) | [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) | [Claude Opus 6.0](https://platform.claude.com/docs/en/models/opus-6-0/overview) |',
+      '| [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) | $8 / input MTok, $40 / output MTok | $4 / input MTok, $20 / output MTok | $5 / input MTok, $25 / output MTok |',
+      '| Claude API ID | `claude-fable-5-2` | `claude-opus-5-6` | `claude-opus-6-0` |',
+      '| [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 1M tokens | 1M tokens | 1M tokens |',
+      '| Max output | 128K tokens | 128K tokens | 128K tokens |',
+      '',
+      '## All models',
+      '',
+      '| Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |',
+      '| :---- | :---- | :---- | :---- | :---- |',
+      '| [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |',
+      '| [Claude Opus 4.1](https://platform.claude.com/docs/en/models/opus-4-1/overview) | 200K tokens | 32K tokens | $15 / MTok | $75 / MTok |',
     ].join('\n'),
     trackedConfig,
-    NOW_MS,
-    1,
   )
-  assert.deepEqual(ant.map((c) => c.key), ['claude-opus-6-0', 'claude-sonnet-6-2', 'claude-sonnet-6-1'])
-  assert.equal(ant[0].releasedAt, '2026-12-27')
-  assert.equal(ant[1].releasedAt, '2026-12-27')
-  assert.equal(ant[2].releasedAt, '2026-12-27')
+  assert.deepEqual(ant.map((c) => c.key), ['claude-fable-5-2', 'claude-opus-5-6', 'claude-opus-6-0'])
+  const opus60 = ant.find((c) => c.key === 'claude-opus-6-0')
+  assert.equal(opus60.displayName, 'Claude Opus 6.0')
+  assert.equal(opus60.contextWindow, 1_000_000)
+  assert.equal(opus60.maxOutputTokens, 128_000)
+  assert.equal(opus60.inputPricePer1m, 5)
+  assert.equal(opus60.outputPricePer1m, 25)
+  assert.equal(opus60.openWeights, false)
+  assert.equal(opus60.sourceUrls.includes('https://platform.claude.com/docs/en/models/opus-6-0/overview'), true)
 
   const hf = parseHuggingFaceOrg(
     'zai-org',
