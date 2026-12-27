@@ -68,8 +68,7 @@ Adaptive thinking cannot be switched off on Opus 5.6; `output_config.effort` con
   "max_tokens": 128000,
   "stream": true,
   "thinking": {
-    "type": "adaptive",
-    "display": "updates"
+    "type": "adaptive"
   },
   "output_config": {
     "effort": "medium"
@@ -84,7 +83,7 @@ Adaptive thinking cannot be switched off on Opus 5.6; `output_config.effort` con
 }
 ```
 
-Include beta header `thinking-display-updates-2026-08-18` only if your client renders progress-update thinking blocks alongside normal `text` blocks.
+If your client renders long progress-update thinking blocks alongside normal `text` blocks, opt in by adding both `"display": "updates"` inside `thinking` and the `thinking-display-updates-2026-08-18` beta header together. Omit both in standard clients.
 
 ### 2. Keep non-coding tool research focused
 

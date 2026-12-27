@@ -313,7 +313,7 @@ export const X_DROPS: XDrop[] = [
   },
   {
     slug: "claude-opus-5-6-prompt-sheet",
-    title: "Claude Opus 5.6 Prompt Sheet & Harness Config",
+    title: "Claude Opus 5.6 prompt sheet and harness config",
     type: "prompt",
     summary:
       "Verified API config, 1-hour cache layout, effort calibration notes, prefix-safety rules, and Starlight Kernel overlay for Claude Opus 5.6 across API, Claude Code, and multi-agent harnesses.",
@@ -357,7 +357,7 @@ export const X_DROPS: XDrop[] = [
   },
   {
     slug: "kimi-k3-2-flash-prompt-sheet",
-    title: "Kimi K3.2 Flash Prompt Sheet & AGENTS.md Lock",
+    title: "Kimi K3.2 Flash prompt sheet and AGENTS.md lock",
     type: "prompt",
     summary:
       "Turnkey config to tame Kimi K3.2 Flash's three official limits (default max effort, verbosity, scope overreach) and hold $0.006/MTok cached reads across 1M context.",
@@ -401,7 +401,7 @@ export const X_DROPS: XDrop[] = [
   },
   {
     slug: "glm-5-4-prompt-sheet",
-    title: "GLM-5.4 Prompt Sheet & Generalized Coding Config",
+    title: "GLM-5.4 prompt sheet and Generalized Coding config",
     type: "prompt",
     summary:
       "Verified Z.ai API parameters (temperature 1, top_p 0.95, clear_thinking false, stream + tool_stream), marathon-thinking caps, and Starlight Kernel overlay for GLM-5.4.",
