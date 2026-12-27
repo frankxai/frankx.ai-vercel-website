@@ -144,7 +144,7 @@ export function AppliedAIPortfolioClient() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-sky-300">
-              Engineering reference · Starlight Reference Workflow (Draft PR #{PORTFOLIO_META.kernelPrNumber} @ {PORTFOLIO_META.kernelRevision})
+              Engineering reference · Starlight Reference Workflow (Draft PR #{PORTFOLIO_META.kernelPrNumber} @ {PORTFOLIO_META.kernelRevision}; eval @ {PORTFOLIO_META.kernelBenchmarkSha})
             </p>
             <h2 id="benchmark-heading" className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               3-way evaluation: regex vs. alias baseline vs. multi-turn Responses API
@@ -173,10 +173,10 @@ export function AppliedAIPortfolioClient() {
           {HELDOUT_META.totalAgenticRuns} live calls)
         </h3>
         <p className="mt-2 max-w-3xl text-sm text-white/70">
-          System prompt locked prior to authoring held-out cases. Unique <code className="font-mono text-xs">resp_*</code>{' '}
-          IDs: <strong className="text-white">{hAgentic.uniqueResponseIds}</strong> · Model tool calls:{' '}
+          System prompt locked prior to authoring held-out cases. Counted Responses API turns:{' '}
+          <strong className="text-white">{hAgentic.uniqueResponseIds}</strong> (6 sample <code className="font-mono text-xs">resp_*</code> IDs retained in d272714 JSON) · Model tool-call attempts:{' '}
           <strong className="text-white">{hAgentic.totalModelToolCalls}</strong> (avg {hAgentic.avgToolCallsPerCase}{' '}
-          tools / {hAgentic.avgTurnsPerCase} turns) · Repeat unanimity:{' '}
+          attempts / {hAgentic.avgTurnsPerCase} turns) · Repeat unanimity:{' '}
           <strong className="text-emerald-300">
             {hAgentic.repeatUnanimityCount}/{HELDOUT_META.caseCount}
           </strong>{' '}
@@ -293,11 +293,11 @@ export function AppliedAIPortfolioClient() {
                 <td className="px-4 py-3 font-mono">{agentic.decisionCorrect}/{agentic.cases} · {agentic.blockerFullRecall}/{agentic.cases} · {agentic.skuFullRecall}/{agentic.cases}</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-white">Model tool calls · unique resp_* IDs</td>
+                <td className="px-4 py-3 font-medium text-white">Model tool-call attempts · retained resp_* IDs</td>
                 <td className="px-4 py-3 font-mono">0 · 0</td>
                 <td className="px-4 py-3 font-mono">0 · 0</td>
                 <td className="px-4 py-3 font-mono text-emerald-300">
-                  {agentic.modelToolCalls.total} ({agentic.modelToolCalls.avgPerCase}/case) · {agentic.modelToolCalls.uniqueResponseIds}
+                  {agentic.modelToolCalls.total} (42 ok / 3 cap) · {agentic.modelToolCalls.uniqueResponseIds}
                 </td>
               </tr>
               <tr>

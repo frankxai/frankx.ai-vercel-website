@@ -7,12 +7,13 @@ export const PORTFOLIO_META = {
   verifiedDate: '2026-12-27',
   kernelBranch: 'agent/antigravity/openai-applied-workflow-clean',
   kernelPrNumber: 74,
-  kernelRevision: 'd272714',
-  kernelFullSha: 'd272714597f1164f1e207306d11e9ce874b72984',
+  kernelRevision: 'cca4219',
+  kernelFullSha: 'cca4219a1612213025cf2bae465a314fc1e1528a',
+  kernelBenchmarkSha: 'd272714',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: '9b65f98',
+  taosRevision: '13bcaec',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/9b65f98df95728a147e03254b2a519279f1d29c5',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/13bcaec8f410cc522715d6d63b11ef4d0fd92be7',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
@@ -21,7 +22,7 @@ export const FLAGSHIP_CASE_STUDY = {
     'In enterprise commerce discovery, the primary blocker is rarely model capability — it is unkeyed ERP catalogs, missing supplier datasheets, and tier-gated external APIs. This portfolio documents the discovery-first architecture pattern applied before writing model code. Live system measurements, private test suites, authentic screenshots, and capacity sensitivity models remain strictly in a private Data Class 1 dossier for authorized interview review until written customer consent exists.',
   highlights: [
     { label: 'Model-callable read/compute tools (staging code-only)', value: '4 tools', tag: 'MEASURED' as ProvenanceTag },
-    { label: 'Live Responses API calls across dev + 50x3 held-out', value: '431 resp_*', tag: 'MEASURED' as ProvenanceTag },
+    { label: 'Responses API turns counted across dev + 50x3 held-out', value: '431 turns', tag: 'MEASURED' as ProvenanceTag },
     { label: 'Blind held-out repeat unanimity (50 cases x 3)', value: '50 / 50', tag: 'MEASURED' as ProvenanceTag },
     { label: 'Customer consent & 2-week shadow baseline', value: 'OPEN', tag: 'OPEN' as ProvenanceTag },
   ],
@@ -196,7 +197,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: 'https://developers.openai.com/api/docs/pricing',
     detail:
-      'Executed live on 2026-12-27 with store: false (client-managed input history; no previous_response_id) using gpt-6.2-sol inside Starlight-Intelligence/starlight-kernel clean single-commit Draft PR #74 (revision d272714, private pending IP triage). Exposes 4 strict read/compute/compliance tools; stage_quote_draft stays strictly code-only. Recorded 431 unique resp_* IDs and 502 model tool calls across the 12-case dev suite ($0.151) and 50x3 held-out suite ($1.573).',
+      'Executed live on 2026-12-27 with store: false (client-managed input history; no previous_response_id) using gpt-6.2-sol inside Starlight-Intelligence/starlight-kernel Draft PR #74 (head cca4219; live benchmark captured at d272714, private pending IP triage; 30/30 unit tests, 175 linted modules). Exposes 4 strict read/compute/compliance tools with maxTurns <= 4 strictly enforced; stage_quote_draft stays strictly code-only. Recorded 33 fully retained dev resp_* IDs + 398 counted held-out turns (6 sample IDs retained in d272714 JSON; eval-heldout.mjs now retains allResponseIds on future runs) and 45 dev tool-call attempts (42 ok / 3 maxSteps=6 bounded) + 457 held-out attempts ($0.151 dev + $1.573 held-out).',
   },
   {
     item: '50-case x 3 blind held-out evaluation (3-way comparison)',
@@ -215,7 +216,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Fifteen files (12 core TAOS + 3 Amsterdam enterprise industry playbooks) proposed in AI-Architect-Studio/ai-coe open Draft PR #6, synced to clean Kernel Draft PR #74 @ d272714. Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Fifteen files (12 core TAOS + 3 Amsterdam enterprise industry playbooks) proposed in AI-Architect-Studio/ai-coe open Draft PR #6, synced to Kernel Draft PR #74 @ cca4219 (benchmark captured at d272714). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
     item: 'Private commercial engagement dossier (Data Class 1)',
