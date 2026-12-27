@@ -8,9 +8,9 @@ export const PORTFOLIO_META = {
   kernelRevision: '1a5cfda',
   kernelBenchmarkRevision: '9de9326',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: 'd1a5210',
+  taosRevision: 'c8afefe',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/d1a52101896dc0a2c8405809368fd58c59173e74',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/c8afefeb88dfa47abadd031a211dadbab9c43c2a',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
@@ -165,7 +165,7 @@ export const TAOS_STAGES: TaosStage[] = [
     title: 'Machine-readable Technical Account Plan',
     file: 'schemas/technical-account-plan.schema.json',
     outcome:
-      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) with a purely fictional reference fixture, proposed in open Draft PR #6 (revision d1a5210).',
+      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) with a purely fictional reference fixture, proposed in open Draft PR #6 (revision c8afefe).',
     gate: '6/6 automated TAOS validator tests passing (Draft PR #6, pending review)',
   },
 ]
@@ -195,7 +195,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision d1a5210; independent review pending). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Fifteen files (12 core TAOS + 3 Amsterdam enterprise industry playbooks) proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision c8afefe; core Rev 21 independently verified at d1a5210, 95/100 PASS). Fictional fixture (example-industrial-rfq-fictional) is decoupled from any live account. Full JSON Schema validator and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
     item: 'Private commercial engagement dossier (Data Class 1)',
