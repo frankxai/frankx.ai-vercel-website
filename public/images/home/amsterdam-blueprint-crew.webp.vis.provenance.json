@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "amsterdam-blueprint-crew",
+  "generator": "chatgpt-image-gen",
+  "role": "studio-crew-scene",
+  "source": {
+    "tool": "chatgpt-image-gen",
+    "archive_file": "0049_d4a394fa.png",
+    "prompt_sha256": "founder-curated-archive-2026-12-22"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Conceptual illustration of Mini Frank and studio companions drafting a bridge blueprint in Amsterdam.",
+  "generated_on": "2026-12-22",
+  "exports": {
+    "webp": {
+      "path": "/images/home/amsterdam-blueprint-crew.webp",
+      "mime_type": "image/webp",
+      "bytes": 215810,
+      "sha256": "8a7324c1ae0aa8da1410e07e1ddac0890df9d8cda48aafbba5f16e98c6210b11"
+    }
+  }
+}

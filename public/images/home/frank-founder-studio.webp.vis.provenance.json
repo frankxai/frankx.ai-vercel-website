@@ -1,0 +1,23 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "frank-founder-studio",
+  "generator": "founder-photograph",
+  "role": "founder-portrait",
+  "source": {
+    "tool": "camera-photo",
+    "archive_file": "IMG-20260512-WA0030.jpg",
+    "transform": "crop=1640:2050:880:1260,scale=1200:-1,eq=saturation=0.84:contrast=1.05:brightness=-0.01,vignette=PI/4.8"
+  },
+  "rights_status": "founder-owned-photo",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Authentic solo photograph of Frank Riemer in dark blazer, cropped and graded for homepage portrait framing.",
+  "generated_on": "2026-05-12",
+  "exports": {
+    "webp": {
+      "path": "/images/home/frank-founder-studio.webp",
+      "mime_type": "image/webp",
+      "bytes": 152132,
+      "sha256": "9246b0d89ee3c479dca1557f0853e4da238c9b07c47dcd98764954339122ebf4"
+    }
+  }
+}
