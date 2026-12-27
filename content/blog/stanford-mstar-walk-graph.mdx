@@ -37,9 +37,7 @@ series:
   title: "Graph Engineering Field Guide"
   part: 4
   total: 9
-lane: "archive"
-noindex: true
-unlisted: true
+lane: "editorial"
 ---
 
 The important idea in Stanford’s M-star work is not that every AI application has suddenly become an agent swarm. It is that a new class of **composite multimodal models** can no longer be served efficiently as one autoregressive text loop or one fixed pipeline.
@@ -47,10 +45,6 @@ The important idea in Stanford’s M-star work is not that every AI application 
 A unified image-and-text model may contain vision and VAE encoders, a transformer backbone, a diffusion or flow loop and an image decoder. An omni model may connect a Thinker, Talker and audio-codec decoder while streaming intermediate tensors. A world model may roll a cached predictor forward for a variable horizon. These are not merely larger models. They are different component topologies.
 
 The [Stanford AI Lab M\* article](https://ai.stanford.edu/blog/mstar/) and [M\* paper](https://arxiv.org/abs/2606.12688) propose a systems abstraction for that reality: the **Walk Graph**. The Stanford article credits a Stanford University and University of Washington collaboration, so “Stanford M\*” is useful shorthand rather than complete institutional attribution.
-
-## TL;DR
-
-M\* makes the internal structure of a composite multimodal model explicit, then lets a distributed runtime schedule only the components each request needs. It is strong systems research with open code. It is not present-day agent orchestration, and its benchmark wins must stay attached to the evaluated models, hardware, baselines and configurations.
 
 ## The first correction: which graph are we discussing?
 

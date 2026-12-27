@@ -1193,7 +1193,7 @@
         "Dual variants: Pro for reasoning, Flash for high-throughput",
         "Self-hostable; NVFP4 quantization available"
       ],
-      "frankx_notes": "The open-weight price floor for frontier-adjacent intelligence, not the frontier itself. SWE-bench Verified (80.6%) and AA Index (52, #2 open-weights) are independently corroborated; NIST/CAISI puts it ~8 months behind GPT-5.5 with clear gaps on agentic SWE, security, and HLE (37.7%). MIT license + open weights is the structural advantage no closed model can match \u2014 cheap V4-Pro API or self-host Flash on your own GPUs. Most spec-sheet rows beyond SWE-bench and AA Index are vendor-claimed.",
+      "frankx_notes": "The open-weight price floor for frontier-adjacent intelligence, trailing top closed models on harder agentic benchmarks. SWE-bench Verified (80.6%) and AA Index (52, #2 open-weights) are independently corroborated; NIST/CAISI puts it ~8 months behind GPT-5.5 with clear gaps on agentic SWE, security, and HLE (37.7%). MIT license + open weights is the structural advantage no closed model can match \u2014 cheap V4-Pro API or self-host Flash on your own GPUs. Most spec-sheet rows beyond SWE-bench and AA Index are vendor-claimed.",
       "sources": [
         "https://artificialanalysis.ai/models/deepseek-v4-pro",
         "https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro",
@@ -1395,7 +1395,7 @@
         "Self-host: FP8 weights need an 8x H100 80GB node (~600GB); Scout (109B/17B) self-hosts on one H100 at ~55GB Q4",
         "Run via vLLM / Ollama (Scout) / HF, or hosted APIs (~$0.15/$0.60 per 1M)"
       ],
-      "frankx_notes": "Still Meta's open flagship in June 2026 only because nothing newer shipped \u2014 Behemoth (~2T) was paused May 2026 with no public weights, and there's no Llama 4.5 or Llama 5. Weights are free and the license is permissive, but verified benchmarks now trail DeepSeek V4, Qwen3.7-Max, Kimi K2.6 and even the much smaller Gemma 4. Maverick is a data-center model, not a laptop one \u2014 Scout is the realistically self-hostable sibling. The widely-cited 1417 LMArena Elo was an experimental chat-tuned variant, not the public weights (which ranked ~32nd).",
+      "frankx_notes": "Still Meta's open flagship in June 2026 only because nothing newer shipped \u2014 Behemoth (~2T) was paused May 2026 with no public weights, and there's no Llama 4.5 or Llama 5. Weights are free and the license is permissive, but verified benchmarks now trail DeepSeek V4, Qwen3.7-Max, Kimi K2.6 and even the much smaller Gemma 4. Maverick requires data-center GPU clusters, while Scout is the realistically self-hostable sibling. The widely-cited 1417 LMArena Elo came from an experimental chat-tuned variant rather than the public weights (which ranked ~32nd).",
       "sources": [
         "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
         "https://www.llama.com/models/llama-4/",
@@ -1437,7 +1437,7 @@
         "Phi-4-reasoning-vision-15B (Mar 2026): adaptive think/no-think",
         "Runs on Ollama / LM Studio / llama.cpp / ONNX / Foundry Local / HF"
       ],
-      "frankx_notes": "The honest small-model pick. $0 per token, MIT license, runs on a gaming laptop \u2014 ideal for high-volume, privacy-sensitive, or offline work. STEM-dense specialist, not a generalist: short 16K base context and weaker general multimodal breadth than Gemma 4. Route hard, broad tasks to a frontier API; run well-scoped local work on Phi. No GA Phi-5 exists as of June 2026; reasoning/vision numbers are largely vendor-claimed.",
+      "frankx_notes": "The honest small-model pick. $0 per token, MIT license, runs on a gaming laptop \u2014 ideal for high-volume, privacy-sensitive, or offline work. STEM-dense specialist: short 16K base context and weaker general multimodal breadth than Gemma 4. Route hard, broad tasks to a frontier API; run well-scoped local work on Phi. No GA Phi-5 exists as of June 2026; reasoning/vision numbers are largely vendor-claimed.",
       "sources": [
         "https://arxiv.org/pdf/2412.08905",
         "https://huggingface.co/microsoft/phi-4",

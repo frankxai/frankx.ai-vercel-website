@@ -45,10 +45,10 @@ function RoutingEconomicsSvg() {
         </marker>
       </defs>
       <text x="16" y="28" fill="#10b981" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        TWO-LAYER ARCHITECTURE · MULTI-MODEL ROUTING ECONOMICS (DEC 2026)
+        Two-layer architecture · Multi-model routing economics (Dec 2026)
       </text>
       <text x="16" y="50" fill="#ffffff" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600">
-        Route by task difficulty and failure cost, never flat frontier billing
+        Route by task difficulty and failure cost across three tiers
       </text>
 
       {/* Router intake */}
@@ -66,17 +66,17 @@ function RoutingEconomicsSvg() {
 
       {/* Tier 0 */}
       <rect x="220" y="70" width="335" height="58" rx="12" fill="#0f1f1a" stroke="#10b981" strokeOpacity="0.55" />
-      <text x="236" y="92" fill="#34d399" fontFamily="JetBrains Mono, monospace" fontSize="10">TIER 0 · MECHANICAL / BUILD (~75–85% OF VOLUME)</text>
+      <text x="236" y="92" fill="#34d399" fontFamily="JetBrains Mono, monospace" fontSize="10">Tier 0 · Mechanical build (~75–85% of volume)</text>
       <text x="236" y="112" fill="#f3f4f6" fontFamily="Inter, sans-serif" fontSize="12.5" fontWeight="500">DeepSeek V4.1-Flash · Claude Haiku 5.5 · Gemini 3.8 Flash</text>
 
       {/* Tier 1 */}
       <rect x="220" y="138" width="335" height="58" rx="12" fill="#0d1d24" stroke="#06b6d4" strokeOpacity="0.55" />
-      <text x="236" y="160" fill="#22d3ee" fontFamily="JetBrains Mono, monospace" fontSize="10">TIER 1 · ARCHITECTURE / SYNTHESIS (~10–20%)</text>
+      <text x="236" y="160" fill="#22d3ee" fontFamily="JetBrains Mono, monospace" fontSize="10">Tier 1 · Architecture and synthesis (~10–20%)</text>
       <text x="236" y="180" fill="#f3f4f6" fontFamily="Inter, sans-serif" fontSize="12.5" fontWeight="500">Claude Sonnet 5.6 · GPT-6.2 Sol · Gemini 4 Neon</text>
 
       {/* Tier 2 */}
       <rect x="220" y="206" width="335" height="58" rx="12" fill="#1f190e" stroke="#f59e0b" strokeOpacity="0.55" />
-      <text x="236" y="228" fill="#fbbf24" fontFamily="JetBrains Mono, monospace" fontSize="10">TIER 2 · AMBIGUOUS / HIGH-STAKES (~5%)</text>
+      <text x="236" y="228" fill="#fbbf24" fontFamily="JetBrains Mono, monospace" fontSize="10">Tier 2 · Ambiguous high-stakes (~5%)</text>
       <text x="236" y="248" fill="#f3f4f6" fontFamily="Inter, sans-serif" fontSize="12.5" fontWeight="500">Claude Fable 5.2 / Opus 5.6 · GPT-6.2 Astra · Gemini 4 Carbon</text>
 
       {/* Arrows to verifier */}
@@ -121,7 +121,7 @@ function MakerCheckerLoopSvg() {
         </marker>
       </defs>
       <text x="16" y="28" fill="#06b6d4" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        CROSS-VENDOR VERIFICATION HARNESS · MAKER != CHECKER
+        Cross-vendor verification harness · Maker != Checker
       </text>
       <text x="16" y="50" fill="#ffffff" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600">
         Exact-SHA review bound to an independent model family before human approval
@@ -168,7 +168,7 @@ function LocalLlmRamMatrixSvg() {
   return (
     <svg viewBox="0 0 820 265" className="w-full min-w-[640px]" role="img" aria-label="Local LLM hardware RAM to recommended model size matrix">
       <text x="16" y="28" fill="#10b981" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        LOCAL INFERENCE MEMORY CEILING · Q4_K_M REFERENCE (DEC 2026 / 2027)
+        Local inference memory ceiling · Q4_K_M reference (Dec 2026 to 2027)
       </text>
       <text x="16" y="50" fill="#ffffff" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600">
         Leave 25–30% RAM headroom for OS + KV cache before picking a weight file
@@ -216,7 +216,7 @@ function SunoV5FormulaSvg() {
   return (
     <svg viewBox="0 0 820 220" className="w-full min-w-[640px]" role="img" aria-label="Six-slot Suno v5.5 prompt architecture formula">
       <text x="16" y="28" fill="#10b981" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        SUNO v5.5 PROMPT ARCHITECTURE · SIX-SLOT VECTOR REFERENCE
+        Suno v5.5 prompt architecture · Six-slot vector reference
       </text>
       <text x="16" y="50" fill="#ffffff" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600">
         Replace vibe adjectives with concrete arrangement, tempo, and mic-room constraints
@@ -249,7 +249,7 @@ function JarvisThreeLayersSvg() {
   return (
     <svg viewBox="0 0 820 278" className="w-full min-w-[640px]" role="img" aria-label="Multi-harness personal intelligence OS three-layer architecture">
       <text x="16" y="28" fill="#06b6d4" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        PERSONAL INTELLIGENCE OS · MULTI-HARNESS STACK (2027 EDITION)
+        Personal intelligence OS · Multi-harness stack (2027 edition)
       </text>
       <text x="16" y="50" fill="#ffffff" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600">
         Keep memory and skills portable in plain files so any frontier harness can execute
@@ -279,7 +279,7 @@ function EstateKnowledgeGraphSvg() {
   return (
     <svg viewBox="0 0 820 230" className="w-full min-w-[640px]" role="img" aria-label="Bidirectional research hub, blog, deals, and estate cross-link graph">
       <text x="16" y="28" fill="#10b981" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="1.6">
-        TWO-WAY AUTHORITY GRAPH · RESEARCH HUBS + BLOG + /DEALS + ESTATE
+        Two-way authority graph · Research hubs, blog, deals, and estate
       </text>
       <rect x="20" y="76" width="175" height="90" rx="12" fill="#111318" stroke="#10b981" strokeOpacity="0.7" />
       <text x="36" y="102" fill="#34d399" fontFamily="JetBrains Mono, monospace" fontSize="10">PILLAR</text>

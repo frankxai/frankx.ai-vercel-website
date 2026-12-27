@@ -89,7 +89,7 @@ All three run on macOS, Windows, and Linux. The nuance is GPU acceleration and p
 
 **Nvidia** is the fastest path on Windows and Linux. CUDA support is mature across all three, so a discrete Nvidia card is the safe choice for raw speed.
 
-**AMD and Intel GPUs** are the rough edge. On my Intel Arc iGPU, the reliable move is to lean on the CPU and 32 GB of system RAM rather than expect full iGPU offload. Ollama and LM Studio both run well in this CPU-plus-RAM mode — a quantized 7B–14B model is comfortable, and a heavily quantized 20B-class model is usable if you are patient. The lesson from a non-Nvidia rig: pick your quantization to fit RAM, and judge a runner by how gracefully it degrades, not by its best-case benchmark.
+**AMD and Intel GPUs** are the rough edge. On my Intel Arc iGPU, the reliable move is to lean on the CPU and 32 GB of system RAM rather than expect full iGPU offload. Ollama and LM Studio both run well in this CPU-plus-RAM mode — a quantized 7B–14B model is comfortable, and a heavily quantized 20B-class model is usable if you are patient. The lesson from a non-Nvidia rig: pick your quantization to fit RAM, and judge a runner by how gracefully it degrades under memory pressure.
 
 Platform parity note: Ollama's native GUI covers Mac and Windows but not Linux yet. LM Studio and Jan ship desktop apps across all three.
 
@@ -115,7 +115,7 @@ The ranking for strict privacy: **Jan, then Ollama, then LM Studio.** All three 
 | Server / homelab operator | Ollama | Runs headless, survives as a long-lived service |
 | Someone who wants one app for everything | Jan | Chat UI, model hub, and API server bundled |
 
-Most serious local-AI setups end up running **both Ollama and LM Studio** — Ollama as the always-on serving backend, LM Studio as the exploration and chat surface. They are complementary, not competitors. Jan replaces the pair if open-source privacy is your top constraint.
+Most serious local-AI setups end up running **both Ollama and LM Studio** — Ollama as the always-on serving backend, LM Studio as the exploration and chat surface. They complement each other. Jan replaces the pair if open-source privacy is your top constraint.
 
 Local runners are one layer of a larger setup. For how they fit a full creator workflow alongside hosted models and tools, see the [best AI superpowers stack for 2026](/blog/best-ai-superpowers-stack-2026).
 
@@ -170,6 +170,6 @@ Ollama for most cases — it runs as a persistent service and its API is the one
 
 **What's the catch with the free cloud option in Ollama?**
 
-Ollama's optional cloud tier lets you run models too large for your hardware. Those requests run on Ollama's servers, not your machine, so it trades local privacy for capability. The local path stays fully on-device — the cloud is opt-in per model.
+Ollama's optional cloud tier lets you run models too large for your hardware. Those requests run on Ollama's cloud servers, trading local privacy for larger model capacity. The local path stays fully on-device — the cloud is opt-in per model.
 
 The local-AI stack matured fast. In 2026 you do not have to choose between privacy and capability — you can run a capable model on your own hardware for free, today. Start with [the best local models for 2026](/blog/best-local-llm-2026), pick the runner that matches how you work, and keep your data on your machine.
