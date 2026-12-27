@@ -53,10 +53,12 @@ export default function AppliedAIPortfolioPage() {
             Stop building agents over missing SKUs.
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
-            Live discovery on an active Odoo 19 storefront found 21 catalog rows, zero exposed SKU codes,
-            and a tier-gated API before a single model prompt was deployed. This portfolio documents what
-            followed: deterministic commercial engines, an OpenAI workflow benchmarked against a local
-            regex baseline, and a reusable Technical Account Operating System with fail-closed gates.
+            A Dec 8 staged catalog snapshot recorded 21 products with zero exposed SKU codes, a
+            Dec 27 live HTTP probe confirmed Odoo 19 SaaS with zero SKU fields on the sampled
+            product page, and the subscription API plan tier remains open. This portfolio
+            documents the architecture built around those constraints: deterministic commercial
+            engines, an OpenAI development regression workflow benchmarked against a local regex
+            baseline, and a reusable Technical Account Operating System with fail-closed gates.
           </p>
 
           <nav aria-label="Portfolio sections" className="mt-8 flex flex-wrap gap-3">

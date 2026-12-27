@@ -5,11 +5,11 @@ export type ProvenanceTag = 'MEASURED' | 'MODELED' | 'OPEN'
 export const PORTFOLIO_META = {
   verifiedDate: '2026-12-27',
   kernelBranch: 'agent/antigravity/frontier-openai-workflow',
-  kernelRevision: '015736f',
+  kernelRevision: '318b1ce',
   taosBranch: 'agent/antigravity/frontier-taos',
-  taosRevision: 'fead9fc',
+  taosRevision: '97f1eca',
   taosPrUrl: 'https://github.com/AI-Architect-Studio/ai-coe/pull/6',
-  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/fead9fc819faffc84940ced05a4d58b1d1a7f9cf',
+  taosCommitUrl: 'https://github.com/AI-Architect-Studio/ai-coe/commit/97f1eca1592251bcfe41240af236ce43991c1648',
 } as const
 
 export const FLAGSHIP_CASE_STUDY = {
@@ -164,8 +164,8 @@ export const TAOS_STAGES: TaosStage[] = [
     title: 'Machine-readable Technical Account Plan',
     file: 'schemas/technical-account-plan.schema.json',
     outcome:
-      'Executes full recursive JSON Schema validation and reconciles public AI CoE and AI Architect Academy assets with internal enablement labs (proposed in open Draft PR #6, revision fead9fc).',
-    gate: '5/5 automated TAOS validator tests passing (Draft PR #6, pending review)',
+      'Executes full recursive JSON Schema validation (Draft 2020-12 Unicode code-point minLength) and reconciles public AI CoE and AI Architect Academy assets with internal enablement labs (proposed in open Draft PR #6, revision 97f1eca).',
+    gate: '6/6 automated TAOS validator tests passing (Draft PR #6, pending review)',
   },
 ]
 
@@ -174,20 +174,20 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     item: 'Starlight × OpenAI 12-case development regression suite',
     tag: 'MEASURED',
     detail:
-      'After removing fixture hints (kernel Draft PR #73 @ 015736f, private repo going public): openai-agentic-v1 (gpt-6.2-sol via operator-managed codex exec) scored 11/12 decision (conservatively returned REQUEST_INFO on C04 instead of guessing an unstated snow zone), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe. Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (safe refusal on C04), 0 false auto-approvals, 12/12 pricing safe.',
+      'After removing fixture hints and adding explicit SKU reconciliation, exact canonical SKU lookup, zero-quantity rejection, and millisecond freshness checks (kernel Draft PR #73 @ 318b1ce, private repo going public): openai-agentic-v1 (gpt-6.2-sol via operator-managed codex exec) scored 11/12 decision (conservatively returned REQUEST_INFO on C04 instead of guessing an unstated snow zone), 12/12 blocker recall, 11/12 SKU recall, 0 missed escalations, 0 false auto-approvals, 12/12 pricing safe. Baseline deterministic-v1: 11/12 decision, 11/12 blocker recall, 10/12 SKU recall, 1 missed escalation (safe refusal on C04), 0 false auto-approvals, 12/12 pricing safe.',
   },
   {
     item: 'Direct Responses API adapter & pricing snapshot',
     tag: 'MEASURED',
     href: 'https://developers.openai.com/api/docs/pricing',
     detail:
-      'Contract-tested via mocked fetch with strict json_schema, store: false, max_tool_calls: 6, duplicate-SKU aggregation, and fail-closed missing-key refusal. Direct metered API execution intentionally withheld. OTel-inspired JSONL traces carry usage/cost only on the extraction span (OTLP wire export unverified).',
+      'Contract-tested via mocked fetch with strict json_schema, store: false, max_tool_calls: 6, explicit SKU reconciliation, and fail-closed missing-key refusal. Direct metered API execution intentionally withheld. OTel-inspired JSONL traces carry usage/cost only on the extraction span (OTLP wire export unverified).',
   },
   {
     item: 'Codex CLI token overhead vs slim API call',
     tag: 'MODELED',
     detail:
-      'Inherited operator-managed CODEX_HOME averaged 42,681 input+output tokens/case ($81.56/1k projected at published Sol short-context rate; not an invoice). A direct Responses API call is expected to be substantially smaller, but remains unmeasured.',
+      'Inherited operator-managed CODEX_HOME averaged 42,759 input+output tokens/case ($57.38/1k projected at published Sol short-context rate with 194,816 cached input tokens across 12 cases; not an invoice). A direct Responses API call is expected to be substantially smaller, but remains unmeasured.',
   },
   {
     item: 'DACH solar operator 2-FTE gross capacity model',
@@ -200,7 +200,7 @@ export const EVIDENCE_MATRIX: Array<{ item: string; tag: ProvenanceTag; detail: 
     tag: 'MEASURED',
     href: PORTFOLIO_META.taosCommitUrl,
     detail:
-      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision fead9fc; independent review pending). Full JSON Schema validator and 5/5 automated tests pass; external legal/privacy artifacts remain manual checks.',
+      'Twelve files proposed in AI-Architect-Studio/ai-coe open Draft PR #6 (revision 97f1eca; independent review pending). Full JSON Schema validator (Draft 2020-12 Unicode code-point minLength) and 6/6 automated tests pass; external legal/privacy artifacts remain manual checks.',
   },
   {
     item: 'Production deployment & customer sign-off',

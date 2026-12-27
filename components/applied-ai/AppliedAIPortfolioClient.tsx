@@ -344,24 +344,35 @@ export function AppliedAIPortfolioClient() {
           })}
         </div>
 
-        <div
-          id={`taos-panel-${activeStage.id}`}
-          role="tabpanel"
-          aria-labelledby={`taos-tab-${activeStage.id}`}
-          tabIndex={0}
-          className="mt-4 rounded-lg border border-[#2a2a3a] bg-[#111115] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-lg font-semibold text-white">
-              Stage {activeStage.index}: {activeStage.title}
-            </h3>
-            <code className="font-mono text-xs text-sky-300">{activeStage.file}</code>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-white/75">{activeStage.outcome}</p>
-          <p className="mt-3 text-sm text-white/65">
-            <strong className="text-white/90">Primary gate / artifact:</strong> {activeStage.gate}
-          </p>
-        </div>
+        {TAOS_STAGES.map((stage) => {
+          const selected = stage.id === activeStage.id
+          return (
+            <div
+              key={stage.id}
+              id={`taos-panel-${stage.id}`}
+              role="tabpanel"
+              aria-labelledby={`taos-tab-${stage.id}`}
+              hidden={!selected}
+              tabIndex={selected ? 0 : -1}
+              className={
+                selected
+                  ? 'mt-4 rounded-lg border border-[#2a2a3a] bg-[#111115] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+                  : 'hidden'
+              }
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-white">
+                  Stage {stage.index}: {stage.title}
+                </h3>
+                <code className="font-mono text-xs text-sky-300">{stage.file}</code>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">{stage.outcome}</p>
+              <p className="mt-3 text-sm text-white/65">
+                <strong className="text-white/90">Primary gate / artifact:</strong> {stage.gate}
+              </p>
+            </div>
+          )
+        })}
       </section>
 
       {/* 4. Evidence & Limitations Matrix */}

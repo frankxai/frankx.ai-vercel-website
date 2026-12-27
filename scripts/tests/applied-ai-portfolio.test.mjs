@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+const require = createRequire(import.meta.url)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const scopedDirs = [
   path.join(root, 'app/applied-ai'),
@@ -41,6 +43,24 @@ const bannedSlopTerms = [
   /\btransform your\b/i,
   /\bhelper\b/i,
 ]
+
+function loadTsModule(absPath, customRequire) {
+  const ts = require('typescript')
+  const source = fs.readFileSync(absPath, 'utf8')
+  const { outputText } = ts.transpileModule(source, {
+    fileName: absPath,
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      jsx: ts.JsxEmit.ReactJSX,
+      esModuleInterop: true,
+    },
+  })
+  const mod = { exports: {} }
+  const fn = new Function('require', 'module', 'exports', '__filename', '__dirname', outputText)
+  fn(customRequire, mod, mod.exports, absPath, path.dirname(absPath))
+  return mod.exports
+}
 
 test('/applied-ai public bundle and test source contain zero secrets or local user paths', () => {
   const files = [...scopedDirs.flatMap(walkFiles), selfTestFile]
@@ -81,4 +101,29 @@ test('embedded Starlight x OpenAI benchmark JSON is internally consistent', () =
     assert.equal(s.interruptionCount, rows.filter((r) => r.interruptionCreated).length)
     assert.equal(s.schemaValid, rows.filter((r) => r.schemaValid).length)
   }
+})
+
+test('SSR markup renders all 7 TAOS tabpanels matching every tab aria-controls target', () => {
+  const React = require('react')
+  const { renderToStaticMarkup } = require('react-dom/server')
+  const benchPath = path.join(root, 'data/applied-ai/starlight-openai-benchmark.json')
+  const benchJson = JSON.parse(fs.readFileSync(benchPath, 'utf8'))
+
+  const portfolioMod = loadTsModule(path.join(root, 'data/applied-ai/portfolio.ts'), (id) => {
+    if (id === './starlight-openai-benchmark.json') return benchJson
+    return require(id)
+  })
+  const clientMod = loadTsModule(path.join(root, 'components/applied-ai/AppliedAIPortfolioClient.tsx'), (id) => {
+    if (id === '@/data/applied-ai/portfolio') return portfolioMod
+    return require(id)
+  })
+
+  const html = renderToStaticMarkup(React.createElement(clientMod.AppliedAIPortfolioClient))
+  const tabControls = [...html.matchAll(/aria-controls="(taos-panel-[^"]+)"/g)].map((m) => m[1])
+  const panelIds = [...html.matchAll(/id="(taos-panel-[^"]+)"[^>]*role="tabpanel"/g)].map((m) => m[1])
+  const hiddenPanels = [...html.matchAll(/<div[^>]*id="(taos-panel-[^"]+)"[^>]*hidden=""/g)].map((m) => m[1])
+
+  assert.equal(tabControls.length, 7, 'expected 7 TAOS tabs')
+  assert.deepEqual(panelIds.sort(), [...tabControls].sort(), 'every aria-controls target must exist in SSR DOM')
+  assert.equal(hiddenPanels.length, 6, 'expected 6 inactive panels hidden in initial SSR markup')
 })
