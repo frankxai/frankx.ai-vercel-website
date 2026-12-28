@@ -24,7 +24,7 @@
     "duration_method": "readyAt_minus_buildingAt_sampled",
     "ready_deploys_sampled": 8,
     "ready_deploys_total": 119,
-    "duration_note": "8/119 READY deploys sampled via get_deployment (ready - buildingAt), random sample. Sorted durations (s): 104.5, 115.1, 116.1, 116.3, 117.6, 122.5, 156.3, 235.7. p50=(116.3+117.6)/2=117. p95 by linear interpolation at idx 6.65 = 207.9. max is the sample max, not the population max. Small sample: treat p95/max as indicative.",
+    "duration_note": "8/119 READY deploys sampled via get_deployment (ready - buildingAt), random sample. Sorted durations (s): 104.5, 115.1, 116.1, 116.3, 117.6, 122.5, 156.3, 235.7. p50=(116.3+117.6)/2=117. p95 by linear interpolation at idx 6.65 = 207.9. max is the largest of the 8 sampled values. Small sample: treat p95/max as indicative.",
     "sampled_deploys": [
       {"uid": "dpl_3anRUHqizSKG1MiKfC7LuMNQYS9w", "target": "production", "durationSeconds": 104.5},
       {"uid": "dpl_GT7yJMYXWsJ9woJYj1BwSrds3GAN", "target": "production", "durationSeconds": 116.1},
