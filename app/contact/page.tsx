@@ -11,7 +11,7 @@ import Link from 'next/link'
 
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { MEET_AND_GROW_URL } from '@/lib/cta-links'
-import { INTENTS, type Intent } from '@/lib/contact-intake'
+import { CONTACT_INTENTS, type ContactIntent } from '@/lib/intake-types'
 import { ContactForm } from '@/components/contact/ContactForm'
 
 const SITE_URL = siteConfig.url
@@ -114,9 +114,9 @@ export const metadata = createMetadata({
   path: CANONICAL_PATH,
 })
 
-function resolveIntent(value: string | string[] | undefined): Intent {
+function resolveIntent(value: string | string[] | undefined): ContactIntent {
   const v = Array.isArray(value) ? value[0] : value
-  return (INTENTS as readonly string[]).includes(v ?? '') ? (v as Intent) : 'general'
+  return (CONTACT_INTENTS as readonly string[]).includes(v ?? '') ? (v as ContactIntent) : 'general'
 }
 
 export default async function ContactPage({

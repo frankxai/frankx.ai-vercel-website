@@ -1,0 +1,23 @@
+{
+  "id": "career-navigator",
+  "version": "2027.1",
+  "title": "Plan your move into applied AI",
+  "audience": "For cloud architects, solution engineers, consultants and software engineers",
+  "problem": "A course list cannot tell you what to do first.",
+  "method": "A fixed rule: how central a skill is to the role, less what you already bring.",
+  "output": ["Three priorities", "One portfolio project", "A 30-day plan"],
+  "evidence": "Based on three job postings from Anthropic and OpenAI, read on 29 December 2026",
+  "url": "frankx.ai/resources/career-navigator",
+  "imagery": "typeset only, no photography or characters",
+  "sheet": {
+    "heading": "From cloud architect to applied AI architect",
+    "rows": [["1", "Evaluation", "A repository where a bad change makes the evaluation fail"], ["2", "Customer discovery", "A one-page brief: the task, its cost and what would make you stop"], ["3", "Agent and tool design", "One small tool or MCP server that somebody else has used"]]
+  },
+  "panels": [
+    { "kind": "cover" },
+    { "kind": "point", "title": "Three postings, one shared requirement", "body": "Anthropic and OpenAI both ask for evaluation work. It is how you show that a system works, and how you notice the day it stops." },
+    { "kind": "sheet" },
+    { "kind": "point", "title": "Start here in the next 48 hours", "body": "Pick one AI feature you can access. Write ten inputs with the answer you would accept. Run them and record every miss." },
+    { "kind": "close", "title": "Build your own plan", "body": "Seven questions. Free, no email." }
+  ]
+}

@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 
-import { INTENTS, INTENT_LABEL, type Intent } from '@/lib/intake-types'
+import { CONTACT_INTENTS, INTENT_LABEL, type ContactIntent } from '@/lib/intake-types'
 
-const INITIAL_INTENT: Intent = 'general'
+const INITIAL_INTENT: ContactIntent = 'general'
 
 /**
  * Roving-tabindex arrow navigation for the intent radiogroup. The WAI-ARIA
@@ -17,20 +17,20 @@ const INITIAL_INTENT: Intent = 'general'
  */
 function handleIntentKeyDown(
   e: React.KeyboardEvent<HTMLDivElement>,
-  setIntent: (i: Intent) => void,
+  setIntent: (i: ContactIntent) => void,
 ) {
   const { key } = e
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return
   e.preventDefault()
 
-  const currentIndex = INTENTS.indexOf(
-    (e.target as HTMLElement).dataset.intent as Intent,
+  const currentIndex = CONTACT_INTENTS.indexOf(
+    (e.target as HTMLElement).dataset.intent as ContactIntent,
   )
   if (currentIndex === -1) return
 
   const delta = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1
-  const nextIndex = (currentIndex + delta + INTENTS.length) % INTENTS.length
-  const nextIntent = INTENTS[nextIndex]
+  const nextIndex = (currentIndex + delta + CONTACT_INTENTS.length) % CONTACT_INTENTS.length
+  const nextIntent = CONTACT_INTENTS[nextIndex]
   setIntent(nextIntent)
 
   const group = (e.target as HTMLElement).closest('[role="radiogroup"]')
@@ -42,11 +42,11 @@ function handleIntentKeyDown(
 
 interface Props {
   /** Pre-select an intent (e.g. when linked from /build with ?intent=sprint). */
-  defaultIntent?: Intent
+  defaultIntent?: ContactIntent
 }
 
 export function ContactForm({ defaultIntent = INITIAL_INTENT }: Props) {
-  const [intent, setIntent] = useState<Intent>(defaultIntent)
+  const [intent, setIntent] = useState<ContactIntent>(defaultIntent)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>(
     'idle',
   )
@@ -135,7 +135,7 @@ export function ContactForm({ defaultIntent = INITIAL_INTENT }: Props) {
           onKeyDown={(e) => handleIntentKeyDown(e, setIntent)}
           className="grid grid-cols-2 gap-2 sm:grid-cols-3"
         >
-          {INTENTS.map((i) => (
+          {CONTACT_INTENTS.map((i) => (
             <button
               key={i}
               type="button"

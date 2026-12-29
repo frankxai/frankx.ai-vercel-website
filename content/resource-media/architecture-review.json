@@ -1,0 +1,23 @@
+{
+  "id": "architecture-review",
+  "version": "2027.1",
+  "title": "Find the gaps in your agent design",
+  "audience": "For architects and technical leads with an agent in design or in use",
+  "problem": "An agent can do whatever its tools can do. Someone has to decide what that is.",
+  "method": "Nine areas, two checks each, answered with evidence you can show.",
+  "output": ["Gaps in the order to close them", "A report to download", "A blank template"],
+  "evidence": "Includes a finished review of a fictional refund assistant",
+  "url": "frankx.ai/resources/architecture-review",
+  "imagery": "typeset only, no photography or characters",
+  "sheet": {
+    "heading": "Refund assistant (fictional)",
+    "rows": [["1", "Context and data flows", "Treat every email as untrusted input"], ["2", "Tool permissions", "Split the shared admin key"], ["3", "Tool permissions", "Practise switching the agent off"]]
+  },
+  "panels": [
+    { "kind": "cover" },
+    { "kind": "point", "title": "One key, three powers", "body": "In the example, a single admin key covers refunds, order edits and outgoing email. One bad call could use all three." },
+    { "kind": "sheet" },
+    { "kind": "point", "title": "Try this today", "body": "Revoke one of the agent’s credentials and time how long it takes to stop. Write down who did it and when." },
+    { "kind": "close", "title": "Review your own design", "body": "Eighteen checks. Free, and your answers stay in your browser." }
+  ]
+}

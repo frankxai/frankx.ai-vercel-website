@@ -186,6 +186,12 @@ export default function ForwardDeployedEngineersPage() {
               Inspect claude-skills-library
             </a>
           </div>
+          <p className="mt-5 text-white/70">
+            Moving into this work?{' '}
+            <Link href="/resources/career-navigator?to=forward-deployed-engineer" className="rounded text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              Build your 30-day plan
+            </Link>
+          </p>
         </div>
       </section>
 

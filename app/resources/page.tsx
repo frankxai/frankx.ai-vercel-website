@@ -86,6 +86,23 @@ function ResourcesBackground() {
   )
 }
 
+const featuredTools = [
+  {
+    id: 'career_navigator',
+    name: 'Applied AI career navigator',
+    description: 'Seven questions, then a 30-day plan with one portfolio project to finish.',
+    href: '/resources/career-navigator',
+    cover: '/images/resources/career-navigator-cover.png',
+  },
+  {
+    id: 'architecture_review',
+    name: 'Agentic architecture review kit',
+    description: 'Check nine areas of an agent design and get the gaps in the order to close them.',
+    href: '/resources/architecture-review',
+    cover: '/images/resources/architecture-review-cover.png',
+  },
+]
+
 const productItems = [
   {
     name: 'Vibe OS',
@@ -474,6 +491,29 @@ export default function ResourcesPage() {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        <section aria-labelledby="featured-tools-title" className="mx-auto max-w-6xl px-6 pb-6">
+          <h2 id="featured-tools-title" className="text-2xl font-semibold text-white sm:text-3xl">Use these today</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {featuredTools.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                onClick={() => trackEvent('resource_hub_card_clicked', { section: 'featured', card: tool.id })}
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#111113] transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e9d8b4] motion-reduce:transition-none"
+              >
+                <Image src={tool.cover} alt="" width={1600} height={1000} sizes="(min-width: 768px) 540px, 100vw" className="h-auto w-full" />
+                <div className="p-6">
+                  <h3 className="flex items-center gap-2 text-xl font-semibold text-white">
+                    {tool.name}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </h3>
+                  <p className="mt-2 leading-7 text-slate-300">{tool.description}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
