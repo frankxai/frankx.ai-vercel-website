@@ -183,7 +183,7 @@ const toolItems = [
     icon: Layers,
   },
   {
-    name: 'Social Tool Decision Atlas',
+    name: 'Compare social media tools',
     description: 'Evidence-checked comparison of social tools by role and price.',
     href: '/tools/social-media',
     icon: Star,

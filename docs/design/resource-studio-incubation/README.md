@@ -100,7 +100,7 @@ The four packs are fictional and say so. Tests recompute their arithmetic. A col
 
 The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
 
-The new `/resources` keeps its address, title, description and every link of the current page, and a test compares the two lists. When it has been live for a while, delete `components/resources/ResourcesHub.tsx`.
+One card on the current page has a plainer name, "Compare social media tools", because the shared style check rejects the old one. The new `/resources` keeps its address, title, description and every link of the current page, and a test compares the two lists. When it has been live for a while, delete `components/resources/ResourcesHub.tsx`.
 
 When production serves the pages, set the Worker's `PHASE` to `retired`. It then sends each address to its permanent one with a 301. Delete the Worker and `experiments/resource-studio/` when the redirects have served their purpose. Until then the experiment is `noindex` and declares no canonical address.
 

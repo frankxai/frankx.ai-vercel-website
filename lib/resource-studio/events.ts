@@ -43,7 +43,7 @@ export function readEvent(input: unknown): StudioEvent | null {
 
 export type Funnel = { viewed: number; used: number; kept: number; offerOpened: number }
 
-/** Counts of actions, not people. Neither host stores an identifier that could join them up. */
+/** Counts actions. It cannot count people: neither host stores an identifier that could join them up. */
 export function funnelFor(resource: string, events: readonly StudioEvent[]): Funnel {
   const count = (name: EventName) => events.filter((e) => e.name === name && e.props.resource === resource).length
   return { viewed: count('resource_viewed'), used: count('resource_used'), kept: count('resource_kept'), offerOpened: count('resource_offer_opened') }
