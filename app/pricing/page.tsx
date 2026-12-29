@@ -36,7 +36,7 @@ const FOUNDING_KITS = [
   {
     name: 'Income Architecture Blueprint',
     price: '$67',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Four markdown operating kits (service, product, system, README) for solo builders.',
     href: 'https://www.agenticincome.ai',
     external: true,
@@ -44,7 +44,7 @@ const FOUNDING_KITS = [
   {
     name: 'Stream Pack 01 — Affiliate Publication',
     price: '$47',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Source-verified comparison template, disclosure schema, and 10-20 hr/mo operating plan.',
     href: 'https://www.agenticpassiveincome.com',
     external: true,
@@ -213,7 +213,7 @@ export default function PricingPage() {
             Curated toolkits and editions
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Self-serve Merchant-of-Record checkout (Polar.sh) is currently in final staging. Joining the founding wave below reserves launch priority—no card is charged today.
+            These kits are not on sale yet. Join the founding wave below and I will email you when one is ready. If you want to work with me now, the studio and advisory offers further down are open and paid by invoice.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {FOUNDING_KITS.map((kit) => (
@@ -388,7 +388,7 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Receive direct notice when Polar.sh self-serve checkout opens for the founding kits and the AI Architect Academy cohort. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Get an email when the founding kits and the AI Architect Academy cohort go on sale. You pay nothing today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup
