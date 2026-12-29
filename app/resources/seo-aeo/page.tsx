@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import KeywordLab from '@/components/search-intelligence/KeywordLab'
 import Link from 'next/link'
 import { ArrowRight, Download, FileJson, FileText, Table2 } from 'lucide-react'
 import { createMetadata } from '@/lib/seo'
@@ -7,9 +9,37 @@ import EvidenceBrief from '@/components/search-intelligence/EvidenceBrief'
 
 export const metadata = createMetadata({
   title: 'SEO and AEO playbooks for AI-assisted website work',
-  description: 'Turn search evidence into a reviewable website improvement. Explore the workflow, prepare a brief and download free evidence and measurement templates.',
+  description: 'Compare saved keyword reports, check AI citations and decide what to change on one page. Try the interactive lab and download four skills and a brief.',
   path: '/resources/seo-aeo',
 })
+
+const skills = [
+  ['search-page-decision', 'Choose a page edit', 'Map a reader task to an existing URL and explain which alternative you ruled out.'],
+  ['compare-keyword-exports', 'Compare keyword reports', 'Check the same phrases in both files and keep missing estimates visible.'],
+  ['audit-ai-citations', 'Check an AI citation', 'Trace one claim to the passage that supports it and record failed captures.'],
+  ['review-affiliate-placement', 'Review a commercial link', 'Check the disclosure, link destination and expiry behavior before release.'],
+]
+
+const sources = [
+  {
+    name: 'DataForSEO Labs',
+    href: 'https://docs.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live/',
+    quote: 'The data is based on Google Ads API.',
+    action: 'Use keyword_info.search_volume for this exercise. Optional clickstream estimates answer a different question. Keep them in their own column.',
+  },
+  {
+    name: 'Semrush',
+    href: 'https://www.semrush.com/knowledge-base/en/articles/18179662-what-is-search-volume-in-semrush',
+    quote: 'The data used for volume calculation is not split by device.',
+    action: 'Use the national Volume field. Semrush averages twelve months and combines devices. A mobile-only report would change the comparison.',
+  },
+  {
+    name: 'Google Search Central',
+    href: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide',
+    quote: 'Provide a unique point of view',
+    action: 'For a brief, show the edit you rejected and the evidence that ruled it out. A reader can then check whether your reasoning applies to their page.',
+  },
+]
 
 const reading = [
   { href: '/blog/apify-mcp-vs-actor-api', label: 'Page research', title: 'Choose Apify MCP or the Actor API', detail: 'Inspect equivalent requests, model event costs and download an offline starter. The live integration remains untested.' },
@@ -35,29 +65,66 @@ export default function SearchResourcesPage() {
     <main id="main" className="bg-[#0a0a0b] text-white">
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-sm text-slate-300"><Link href="/resources" className="underline underline-offset-4">Resources</Link><span aria-hidden="true" className="mx-3">/</span>SEO and AEO</nav>
-        <header className="grid items-start gap-10 border-b border-white/10 pb-14 pt-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <header className="grid items-start gap-10 border-b border-white/10 pb-14 pt-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">Search and website practice</p>
-            <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Make your next website change worth making.</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Use search evidence to decide what to improve, then give your AI assistant a brief you can inspect. Start with one page and carry its sources through to the finished change.</p>
-            <Link href="/resources/seo-aeo/workflow" className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald-300 px-6 py-3 font-semibold text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">Read the workflow<ArrowRight aria-hidden="true" size={18} /></Link>
-            <p className="mt-5 text-sm leading-6 text-slate-400">Guides and blank working templates. No paid account is needed to prepare a brief.</p>
+            <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Turn two search reports into one page decision.</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">I’d like to know which part of an SEO brief makes you stop and think, “What do I put here?” Try three searches, compare the estimates and decide where a worked example would help.</p>
+            <a href="#keyword-comparison" className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald-300 px-6 py-3 font-semibold text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">Try the search lab<ArrowRight aria-hidden="true" size={18} /></a>
+            <Link href="/resources/seo-aeo/workflow" className="ml-4 inline-flex min-h-11 items-center underline underline-offset-4">Read the workflow</Link>
+            <p className="mt-5 text-sm leading-6 text-slate-400">15 minutes with saved files or a synthetic example. No paid requests.</p>
           </div>
-          <aside aria-label="A page decision you can inspect" className="rounded-3xl border border-white/15 bg-[#111113] p-6 sm:p-8">
-            <p className="font-mono text-xs text-emerald-300">THE WORKING RECORD</p>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight">What supports this change?</h2>
-            <dl className="mt-6 divide-y divide-white/10 text-sm">
-              {[
-                ['Observation', 'A dated source or report'],
-                ['Decision', 'A reason to change this page'],
-                ['Implementation', 'A draft and inspectable diff'],
-                ['Review', 'Claims and behaviour checked'],
-                ['Outcome', 'Measured later, with limits'],
-              ].map(([term, detail], index) => <div key={term} className="py-4 first:pt-0"><dt className="font-semibold text-white"><span className="mr-3 font-mono text-emerald-300">0{index + 1}</span>{term}</dt><dd className="mt-2 pl-8 leading-6 text-slate-300">{detail}</dd></div>)}
-            </dl>
-            <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-slate-400">This is a workflow outline. It does not represent a completed traffic experiment.</p>
-          </aside>
+          <figure className="min-w-0 self-center">
+            <Image src="/images/blog/studio-2027/frankx-studio-architect-workbench-hero.webp"
+              width={1600} height={900} sizes="(min-width: 1152px) 550px, (min-width: 1024px) 48vw, 100vw"
+              priority alt="Mini Frank builds a model with two small robots and a red lobster at a canal-side workbench."
+              className="aspect-video w-full rounded-3xl border border-white/15" />
+            <figcaption className="mt-4 max-w-lg text-base leading-7 text-slate-300">A drawing tells you what to build. A model shows you which part doesn’t fit. Try filling in the <a href="#downloads" className="text-emerald-200 underline underline-offset-4">blank brief</a> before you change it.</figcaption>
+          </figure>
         </header>
+
+        <article id="keyword-comparison" aria-labelledby="comparison-title" className="scroll-mt-28 border-b border-white/10 py-14">
+          <p className="mb-3 font-mono text-sm text-emerald-300">The search lab · 01</p>
+          <h2 id="comparison-title" className="text-3xl font-semibold tracking-tight">DataForSEO vs Semrush for one page decision</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-200">Start with the three English phrases below. The example deliberately reverses the order of the first two. Does that change your edit? Switch to your own files to test the same question.</p>
+          <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 leading-7 text-slate-300 marker:text-emerald-300">
+            <li>Write down your decision first. Give yourself 15 minutes. Use up to three rows per saved Keyword Overview report. Missing a file? Record the gap and stop.</li>
+            <li>Review each report independently. Compare the order of phrases present in both. Leave missing estimates blank and keep each provider’s figures separate.</li>
+            <li>Check your judgment against one reader observation. Search demand alone can’t tell you which field needs an example.</li>
+          </ol>
+          <KeywordLab />
+          <details className="mt-6 rounded-2xl border border-white/15 p-5">
+            <summary className="cursor-pointer text-lg font-semibold">See a completed field from the brief</summary>
+            <p className="mt-5 font-medium text-emerald-200">Reason the selected change is preferable</p>
+            <p className="mt-2 max-w-3xl leading-7 text-slate-200">I’d fill in one field beside the original template. A second download would ask you to choose between two files before you’d written a word. I’d keep the example only if readers could then explain why they chose their edit.</p>
+            <p className="mt-3 text-slate-400">Illustrative answer. Reader outcomes are still unknown.</p>
+          </details>
+          <div className="mt-6 border-t border-white/10 pt-5 leading-7">
+            <p className="text-slate-300">I haven’t run a paid comparison. Both reports are optional for the practice case.</p>
+            {showReferral && (
+              <p id="dataforseo-disclosure" className="mt-3 font-medium text-slate-100">{disclosure}</p>
+            )}
+            <div className="mt-2 flex flex-wrap gap-x-6 text-emerald-300">
+              <Link href="/resources/seo-aeo/semrush-mcp" className="inline-flex min-h-11 items-center underline underline-offset-4">Read the Semrush access guide</Link>
+              {showReferral && (
+                <Link href="/go/dataforseo" prefetch={false} rel="sponsored noopener" aria-describedby="dataforseo-disclosure" className="inline-flex min-h-11 items-center underline underline-offset-4">Visit DataForSEO (affiliate link)</Link>
+              )}
+            </div>
+          </div>
+        </article>
+
+        <section aria-labelledby="methods-heading" className="border-b border-white/10 py-14">
+          <h2 id="methods-heading" className="text-3xl font-semibold tracking-tight">How to read the numbers</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">The three short excerpts below come from the providers’ own guides. I checked them on 29 December 2026.</p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-3">
+            {sources.map(source => <figure key={source.href} className="border-t border-emerald-200/30 pt-5">
+              <blockquote className="text-xl font-medium leading-8">“{source.quote}”</blockquote>
+              <figcaption className="mt-3"><a href={source.href} className="text-emerald-200 underline underline-offset-4">{source.name} documentation</a></figcaption>
+              <p className="mt-4 leading-7 text-slate-300">{source.action}</p>
+            </figure>)}
+          </div>
+          <p className="mt-8 max-w-3xl leading-7 text-slate-300">One more check before you edit. The <a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query" className="text-emerald-200 underline underline-offset-4">Search Console API can omit rows</a>. A missing query leaves the question open. Ask a reader to fill in the brief and watch where they pause.</p>
+        </section>
 
         <section aria-labelledby="reading-title" className="py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">Choose your task</p>
@@ -74,28 +141,7 @@ export default function SearchResourcesPage() {
             <div><h3 className="text-lg font-semibold">Market estimates</h3><p className="mt-3 leading-7 text-slate-300">Use a keyword report to compare how people phrase a question. Your own search reports tell you which queries brought people to your site.</p></div>
             <div><h3 className="text-lg font-semibold">Page content</h3><p className="mt-3 leading-7 text-slate-300">Use Firecrawl, a specified Apify Actor or a self-hosted crawler to inspect pages. Extraction alone cannot tell you search demand.</p></div>
           </div>
-          <article id="keyword-comparison" aria-labelledby="comparison-title" className="mt-10 scroll-mt-28 rounded-3xl border border-white/15 bg-[#111113] p-6 sm:p-8">
-            <h3 id="comparison-title" className="text-2xl font-semibold tracking-tight">DataForSEO vs Semrush for one page decision</h3>
-            <p className="mt-4 max-w-3xl leading-7 text-slate-200">This page gives you a <a href="#downloads" className="text-emerald-300 underline underline-offset-4">blank SEO brief</a>. Would a filled-in example help you write yours? Before opening either report, write down what the blank file leaves you guessing.</p>
-            <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 leading-7 text-slate-300 marker:text-emerald-300">
-              <li>Give yourself 15 minutes. Use saved Keyword Overview reports from DataForSEO Labs and Semrush for the same month and US market. Compare three English queries, “SEO brief template”, “SEO brief example” and “how to write an SEO brief”. Skip live requests. Missing a report? List the evidence you need and stop.</li>
-              <li>Use up to three rows per report. Record the monthly volume estimate for each phrase, the source date and any gaps. Leave missing values unknown. The providers model demand differently, so keep their figures separate.</li>
-              <li>Review each report on its own. Would you add the example or keep the template as it is? Check your choice against a reader question or a Search Console query for this page. When the evidence conflicts, record what would settle it.</li>
-            </ol>
-            <p className="mt-5 max-w-3xl leading-7 text-slate-300">Search volume can’t tell you which field needs an example. Ask a reader to fill in the brief and watch where they pause. <a href="#prepare-brief" className="text-emerald-300 underline underline-offset-4">Put your decision in the brief</a>.</p>
-            <div className="mt-6 border-t border-white/10 pt-5 leading-7">
-              <p className="text-slate-300">You can do this with saved files. I haven’t run a paid comparison.</p>
-              {showReferral && (
-                <p id="dataforseo-disclosure" className="mt-3 font-medium text-slate-100">{disclosure}</p>
-              )}
-              <div className="mt-2 flex flex-wrap gap-x-6 text-emerald-300">
-                <Link href="/resources/seo-aeo/semrush-mcp" className="inline-flex min-h-11 items-center underline underline-offset-4">Read the Semrush access guide</Link>
-                {showReferral && (
-                  <Link href="/go/dataforseo" prefetch={false} rel="sponsored noopener" aria-describedby="dataforseo-disclosure" className="inline-flex min-h-11 items-center underline underline-offset-4">Visit DataForSEO (affiliate link)</Link>
-                )}
-              </div>
-            </div>
-          </article>
+
         </section>
 
         <section id="downloads" aria-labelledby="downloads-title" className="scroll-mt-28 border-t border-white/10 py-16">
@@ -108,6 +154,17 @@ export default function SearchResourcesPage() {
         </section>
 
         <EvidenceBrief />
+
+        <section aria-labelledby="skills-title" id="search-skills" className="scroll-mt-28 border-t border-white/10 py-14">
+          <h2 id="skills-title" className="text-3xl font-semibold tracking-tight">Four skills for your AI assistant</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">Each Markdown file includes the inputs, a prompt and a check for the result. Review the instructions first. Use redacted files in an offline session with external tools disabled.</p>
+          <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+            {skills.map(([slug, name, detail]) => <li className="border-t border-white/15 py-5" key={slug}>
+              <a href={`/skills/${slug}/SKILL.md`} download={`${slug}.md`} className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-emerald-200 underline underline-offset-4">{name}<Download aria-hidden="true" size={17} /></a>
+              <p className="mt-1 leading-7 text-slate-300">{detail}</p>
+            </li>)}
+          </ul>
+        </section>
 
         <section aria-labelledby="experiments-title" className="border-t border-white/10 py-16">
           <h2 id="experiments-title" className="text-3xl font-semibold tracking-tight">Experiments worth repeating.</h2>
