@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import ts from 'typescript'
 
-import { SESSION_OFFERS, formatSessionPrice, sessionOffersOpen } from '../../lib/sessions/offers.ts'
+import { SESSION_APPROVALS, SESSION_OFFERS, formatSessionPrice, sessionOffersOpen } from '../../lib/sessions/offers.ts'
 import { SAMPLE_PACKS } from '../../lib/sessions/sample-packs.ts'
 import { composeSessionRequest } from '../../lib/sessions/request.ts'
 
@@ -76,17 +76,25 @@ test('both sessions are 45 minutes at the prepared prices', () => {
   )
 })
 
-test('production needs a dated approval in the code and the setting, never the setting alone', () => {
+test('production needs every dated approval in the code and the setting, never one alone', () => {
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: '1' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true)
   const on = { VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: 'true' }
-  const approval = { by: 'Frank Riemer', on: '2027-01-08', record: 'example' }
-  assert.equal(sessionOffersOpen(on, null), false)
-  assert.equal(sessionOffersOpen(on, { ...approval, record: '' }), false)
-  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production' }, approval), false)
-  assert.equal(sessionOffersOpen(on, approval), true)
+  const yes = { by: 'Frank Riemer', on: '2027-01-08', record: 'example' }
+  const all = { prices: yes, promises: yes, photo: yes }
+  for (const key of Object.keys(all)) {
+    assert.equal(sessionOffersOpen(on, { ...all, [key]: null }), false, `${key} is missing`)
+    assert.equal(sessionOffersOpen(on, { ...all, [key]: { ...yes, record: '' } }), false, `${key} has no record`)
+  }
+  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production' }, all), false)
+  assert.equal(sessionOffersOpen(on, all), true)
+})
+
+test('the approved prices are the prices on the page', () => {
+  const { record } = SESSION_APPROVALS.prices
+  for (const offer of Object.values(SESSION_OFFERS)) assert.ok(record.includes(`€${offer.priceEur}`), offer.name)
 })
 
 test('a request reaches Frank and gets an acknowledgement with price, reply time and the question', async () => {
@@ -160,21 +168,24 @@ test('the founder example adds up, using the figures printed in the pack', () =>
   const each = number(pack.situation, /(\d+) minutes/)
   const rate = number(pack.situation, /€(\d+) an hour/)
   const build = number(pack.situation, /€([\d,]+)\./)
-  const drafted = number(sum, /so (\d+)/)
-  const checking = number(sum, /checking takes (\d+) minutes/)
-  assert.equal(drafted, requests * 0.6)
+  const check = number(sum, /at (\d+) minutes each/)
+  const saved = (requests * 0.6 * each) / 60
+  const checking = (requests * check) / 60
   assert.equal(number(sum, /is (\d+) hours a month/), (requests * each) / 60)
-  assert.equal(number(sum, /you save (\d+) minutes/), each - checking)
-  const monthly = Math.round((drafted * (each - checking) * rate) / 60)
+  assert.equal(number(sum, /saves (\d+) hours/), saved)
+  assert.match(sum, new RegExp(`checks all ${requests} at`), 'every draft is checked, the bad ones too')
+  assert.equal(number(sum, /takes (\d+) hours back/), checking)
+  assert.equal(number(sum, /keep (\d+) hours/), saved - checking)
+  const monthly = (saved - checking) * rate
   assert.equal(number(sum, /or €(\d+) a month/), monthly)
-  assert.equal(number(sum, /is ([\d.]+) months/), Number((build / monthly).toFixed(1)))
-  assert.match(pack.answer, /sixteen months/)
+  assert.equal(number(sum, /is (\d+) months/), Math.round(build / monthly))
+  assert.match(pack.answer, /two years/)
 })
 
 test('the weakest assumption in the founder example is worked out correctly', () => {
   const pack = SAMPLE_PACKS.find((p) => p.id === 'founder-quote-assistant')
-  const months = 15000 / ((120 * 0.4 * (25 - 12) * 45) / 60)
-  assert.match(pack.points[1].body, new RegExp(`four in ten, with 12 minutes of checking, payback takes ${Math.round(months)} months`))
+  assert.match(pack.points[1].body, /four in ten, with 12 minutes of checking, you spend more time than you save/)
+  assert.ok(0.4 * 25 < 12)
   assert.equal(20 * 0.6, 12)
   assert.match(pack.leaveOut, /Fewer than 12 usable drafts out of 20/)
 })

@@ -21,7 +21,7 @@ test('the library uses the corner music chip until the player is opened', () => 
   )
   assert.match(
     source,
-    /const onStudio = \['\/mentorship', '\/advisory', '\/resources\/career-navigator', '\/resources\/architecture-review', '\/resources\/commitment-check', '\/resources\/where-to-run', '\/advisory\/experience'\]\.includes\(pathname\)/,
+    /const onStudio = \['\/resources', '\/mentorship', '\/advisory', '\/resources\/career-navigator', '\/resources\/architecture-review', '\/resources\/commitment-check', '\/resources\/where-to-run', '\/advisory\/experience'\]\.includes\(pathname\)/,
   )
   assert.match(
     source,

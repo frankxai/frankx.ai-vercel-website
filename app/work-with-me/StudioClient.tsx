@@ -124,7 +124,7 @@ const services = [
     deliverables: ['Architecture reviews', 'Design sessions', 'Team coaching', 'Strategic guidance'],
   },
   {
-    title: 'AI Strategy Session',
+    title: 'Leadership AI workshop',
     duration: '1 day',
     price: 'From EUR 5,000',
     icon: Lightbulb,

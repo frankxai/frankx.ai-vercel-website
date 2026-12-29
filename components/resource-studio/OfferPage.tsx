@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { CLAIMS } from '../../lib/resource-studio/experience.ts'
 import { ADVISORY_NAME, MONEY_BACK, OFFERS, packsFor, priceOf, STEPS, type SessionKey } from '../../lib/resource-studio/offers.ts'
 import { CANONICAL_ORIGIN } from '../../lib/resource-studio/routes.ts'
-import { Icon, PageLink, useHost } from './parts.tsx'
+import { Icon, PageLink, useHost, WorkbookLink } from './parts.tsx'
 import { Request } from './Request.tsx'
 import { Threads, type Thread } from './Threads.tsx'
 
@@ -208,9 +208,53 @@ export function OfferPage({ session }: { session: SessionKey }) {
           <p>Two finished packs, at the length you receive. Pick the one closer to you.</p>
         </div>
         <FullPack session={session} />
-        <a href="#request" className="rs-button">
-          {offer.action} <Icon name="arrow" />
-        </a>
+      </section>
+
+      <section aria-labelledby="ladder-title" className="rs-ladder">
+        <div className="rs-packs-head">
+          <h2 id="ladder-title">Do it yourself for free, or do it with me</h2>
+          <p>You can do every step yourself with the free workbook.{session === 'strategy' && ' The example sheet inside shows a finished one.'} It asks for no email.</p>
+        </div>
+        <div className="rs-ladder-grid">
+          <div className="rs-rung rs-rung-head">
+            <span />
+            <p>Free</p>
+            <p>
+              With me, <strong>{priceOf(session).split(' ')[0]}</strong>
+            </p>
+          </div>
+          {offer.ladder.map((r) => (
+            <div key={r.part} className="rs-rung">
+              <h3>{r.part}</h3>
+              <p>
+                <span className="rs-sr">Free: </span>
+                {r.free}
+              </p>
+              <p>
+                <span className="rs-sr">With me: </span>
+                {r.paid}
+              </p>
+            </div>
+          ))}
+          <div className="rs-rung rs-rung-end">
+            <span />
+            <div>
+              <WorkbookLink book={offer.workbook} from="offer" className="rs-text-link">
+                Download the workbook
+              </WorkbookLink>
+              {host === 'frankx' && (
+                <a href={offer.free.path} className="rs-text-link">
+                  Open the {offer.free.label.toLowerCase()}
+                </a>
+              )}
+            </div>
+            <div>
+              <a href="#request" className="rs-button">
+                {offer.action} <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="rs-who" aria-labelledby="who-title">
@@ -301,18 +345,6 @@ export function OfferPage({ session }: { session: SessionKey }) {
               <dd>{x.a}</dd>
             </div>
           ))}
-          {host === 'frankx' && (
-            <div>
-              <dt>I am not ready to write</dt>
-              <dd>
-                Use the free tool first.{' '}
-                <a href={offer.free.path} className="rs-text-link">
-                  {offer.free.label}
-                </a>{' '}
-                {offer.free.line}. It asks for no email.
-              </dd>
-            </div>
-          )}
           <div>
             <dt>{session === 'strategy' ? 'This is about my own career' : 'This is a decision for a company'}</dt>
             <dd>

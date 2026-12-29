@@ -87,7 +87,18 @@ This branch contains pull request #1574 and settles the two versions of the offe
 
 Why one session each and not a four-week mentorship: a buyer can judge a finished example and a fixed price in a minute, and Frank can deliver it without holding a month of calendar. The four-week version stays on `/coaching`. It can become the next step for people who have already bought one session.
 
-What each page does, in order: says what the reader gets, shows the price and a finished example on the first screen, prints two whole packs, says who does the work with sources, explains the steps and the money, answers two objections, then asks one question. The form has one text box, a name and an address. A result from a tool travels with the request when the visitor leaves it attached.
+## The path from free to paid
+
+| Step | What the reader gets | What it leads to |
+|---|---|---|
+| `/resources` | A payback calculator that opens on the founder example: 24 months, or never if the results are weaker | The decision workbook, or "have me check these numbers" |
+| Any free tool | The whole result, in the browser, with no email | A list of what a session adds to that result |
+| Two workbooks | The test on 20 real cases, the payback sum, the one-page decision; or a 30-day plan and test set | The same sheet, filled in with their case |
+| `/advisory`, `/mentorship` | A free column and a paid column, line by line | One question to answer |
+
+The paid pack goes past the free work in three ways: the workbook comes back filled in, the options are ruled out with reasons, and the client can send in the result of their own test within 60 days for one written reply. The calculator, the workbook and the founder pack share one sum, and a test compares all three. `scripts/build-advisory-workbooks.py` builds the workbooks.
+
+What each page does, in order: says what the reader gets, shows the price and a finished example on the first screen, prints two whole packs, sets the free column beside the paid one, says who does the work with sources, explains the steps and the money, answers two objections, then asks one question. The form has one text box, a name and an address. A result from a tool travels with the request when the visitor leaves it attached.
 
 The four packs are fictional and say so. Tests recompute their arithmetic. A cold reader found the first versions credited our own assumptions to the client; each strategy pack now names its weakest assumption and when to stop.
 
@@ -95,10 +106,10 @@ The four packs are fictional and say so. Tests recompute their arithmetic. A col
 
 | Setting on the Vercel project | Opens |
 |---|---|
-| `SESSION_OFFERS_OPEN=true`, **and** a dated `SESSION_APPROVAL` in `lib/sessions/offers.ts` | `/advisory`, `/mentorship`, `/advisory/experience` and the request form |
+| `SESSION_OFFERS_OPEN=true`, **and** every entry of `SESSION_APPROVALS` in `lib/sessions/offers.ts` | `/advisory`, `/mentorship`, `/advisory/experience` and the request form |
 | `RESOURCE_STUDIO_OPEN=true` | The new `/resources`, `/resources/commitment-check`, `/resources/where-to-run`, `/advisory/experience` |
 
-The sessions need both because of the rule in `lib/checkout-gate.ts`: an offer opens through a reviewed edit, never through an environment change alone. No approved price list in this repository holds €200 or €300 today, so `SESSION_APPROVAL` is null and the pages cannot open. The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
+The sessions need both because of the rule in `lib/checkout-gate.ts`: an offer opens through a reviewed edit, never through an environment change alone. Frank approved the two prices on 29 December 2026. The delivery promises and the workshop photo are still open there, so the pages cannot open yet. The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
 
 One card on the current page has a plainer name, "Compare social media tools", because the shared style check rejects the old one. The new `/resources` keeps its address, title, description and every link of the current page, and a test compares the two lists. When it has been live for a while, delete `components/resources/ResourcesHub.tsx`.
 
@@ -106,7 +117,6 @@ When production serves the pages, set the Worker's `PHASE` to `retired`. It then
 
 ## What Frank still has to decide about the offers around it
 
-- **Two things are called a strategy session.** `/work-with-me` sells an "AI Strategy Session", one day, from €5,000. A buyer who sees both will ask why. Recommendation: rename that one to "Leadership AI workshop", which is what its text describes. It is a protected page, so this branch leaves it alone.
 - **`/coaching`** offers a free call and the four-week Builder Sprint without a price. That can stay as the step after a session.
 - **Case studies.** Pull requests #1557 and #1567 hold evidence-backed architecture studies. Both are drafts, so nothing here links to them. When #1557 is live, its first study belongs beside "open and run my work" on `/advisory`.
 
@@ -120,7 +130,7 @@ It compares words and does not understand them. Expect false alarms on reworded 
 
 ## Measurement
 
-Eight events with closed lists of values. Tools: viewed, used, kept, instructions copied. Offers: opened from a tool, viewed, request started, request sent. The names match the other tools on frankx.ai, so one funnel covers all four. No pasted text, amounts, addresses or identities. On Cloudflare they go to Analytics Engine; on frankx.ai to the existing `trackEvent`. Do Not Track and Global Privacy Control stop them on the experiment.
+Nine events with closed lists of values. Tools: viewed, used, kept, instructions copied, workbook downloaded. Offers: opened from a tool, viewed, request started, request sent. The names match the other tools on frankx.ai, so one funnel covers all four. No pasted text, amounts, addresses or identities. On Cloudflare they go to Analytics Engine; on frankx.ai to the existing `trackEvent`. Do Not Track and Global Privacy Control stop them on the experiment.
 
 ## Commands
 

@@ -32,7 +32,7 @@ export const PAGES: readonly Page[] = [
     onFrankx: 'existing',
     nav: 'All resources',
     title: 'Resources: free tools for AI decisions',
-    description: 'Free working tools for AI decisions. Check a follow-up against your meeting notes, and decide where an AI workload may run. They run in your browser.',
+    description: 'See when an AI build pays for itself, check an AI draft against your notes and decide where a model may run. Free tools and workbooks, no email.',
   },
   {
     id: 'commitment-check',
@@ -59,7 +59,7 @@ export const PAGES: readonly Page[] = [
     onFrankx: 'new',
     nav: 'Private AI Strategy',
     title: 'Private AI strategy session with Frank Riemer',
-    description: 'A 45-minute session on one AI decision. You receive a recommended direction, the options you turned down and the next steps in writing.',
+    description: 'A 45-minute session on one AI decision. You get a recommendation in writing, your numbers worked out and one reply after your own test.',
   },
   {
     id: 'mentorship',
@@ -68,7 +68,7 @@ export const PAGES: readonly Page[] = [
     onFrankx: 'new',
     nav: 'Applied AI Mentorship',
     title: 'Applied AI mentorship with Frank Riemer',
-    description: 'A 45-minute session for engineers and architects moving into applied AI. You receive a 30-day plan, checked resources and a tested exercise.',
+    description: 'A 45-minute session for engineers and architects moving into applied AI. You get a 30-day plan in writing, a project to finish and one reply on what you made.',
   },
   {
     id: 'experience',

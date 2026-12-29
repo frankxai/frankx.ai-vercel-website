@@ -38,6 +38,18 @@ const TOOLS = [
     attached: /Where to run it: Nothing fits yet/i,
     use: (page) => page.getByRole('radio', { name: 'Data we may not share', exact: true }).check(),
   },
+  {
+    name: 'payback',
+    path: '/resources',
+    offer: '/advisory',
+    link: '.rs-payback a[href="/advisory"]',
+    attached: /Payback: It pays back within a year[\s\S]*€1,000/,
+    use: async (page) => {
+      await page.getByLabel('Price of the build, in euros').fill('1000')
+      await page.getByRole('slider').fill('80')
+      assert.match(await page.locator('.rs-payoff').innerText(), /within a year[\s\S]*1 month[\s\S]*4 months/)
+    },
+  },
 ]
 
 const results = []
@@ -78,9 +90,9 @@ const jobs = [375, 1440].flatMap((width) => [
     check(`${tool.name} at ${width}: the result reaches the request, and only when it is kept`, async () => {
       for (const keep of [true, false]) {
         const { page, context, sent } = await open(width)
-        await go(page, `/resources/${tool.name}`)
+        await go(page, tool.path ?? `/resources/${tool.name}`)
         await tool.use(page)
-        await page.locator(`main a[href="${tool.offer}"]`).last().click()
+        await page.locator(tool.link ?? `main a[href="${tool.offer}"]`).last().click()
         await page.waitForURL(`**${tool.offer}`)
         assert.match(await page.locator('.rs-attached').innerText(), tool.attached)
         if (!keep) await page.getByRole('button', { name: 'Leave this out' }).click()

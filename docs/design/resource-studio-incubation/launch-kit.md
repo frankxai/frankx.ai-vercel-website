@@ -6,10 +6,11 @@ Drafts for Frank. Nothing here has been sent or recorded. Every client, name and
 
 | Page | Reader | The one button | Quiet way out |
 |---|---|---|---|
-| `/advisory` | A founder or technology lead with one AI decision | Describe your decision | Architecture review, free |
-| `/mentorship` | An engineer or architect moving into applied AI | Send me your question | Career navigator, free |
-| `/resources/architecture-review` | Someone with an agent design | Finish the review | See what you get back, on `/advisory` |
-| `/resources/career-navigator` | Someone planning the move | Answer seven questions | See what you get back, on `/mentorship` |
+| `/advisory` | A founder or technology lead with one AI decision | Describe your decision | Decision workbook and architecture review, free |
+| `/mentorship` | An engineer or architect moving into applied AI | Send me your question | 30-day workbook and career navigator, free |
+| `/resources/architecture-review` | Someone with an agent design | Finish the review | See a finished example, on `/advisory` |
+| `/resources/career-navigator` | Someone planning the move | Answer seven questions | See a finished example, on `/mentorship` |
+| `/resources` | A founder with a quote on the desk | Download the test workbook | Have me check these numbers, on `/advisory` |
 
 ## Before and after
 
@@ -21,9 +22,9 @@ Drafts for Frank. Nothing here has been sent or recorded. Every client, name and
 
 **What goes back, first lines**
 
-> Not yet. If six in ten drafts are usable, the build takes about sixteen months to pay for itself, and it has not been compared with what your ERP vendor already sells.
+> Not yet. If six in ten drafts are usable, the build takes about two years to pay for itself, and it has not been compared with what your ERP vendor already sells.
 >
-> The weakest assumption: six in ten is my guess. At four in ten, with 12 minutes of checking, payback takes 32 months.
+> The weakest assumption: six in ten is my guess. At four in ten, with 12 minutes of checking, you spend more time than you save and it never pays back.
 >
 > This week: pull your last 20 requests in the order they came. Next week: run all 20 through your ERP vendor's add-on. Fewer than 12 usable drafts, and you leave it for six months.
 
@@ -95,7 +96,9 @@ Before sending: check the example still shows twelve gaps, send it to subscriber
 | "One exercise or workflow I have run myself" | None | **Frank confirms he can keep this for every client** |
 | Reply and written pack within two working days | `REPLY_WORKING_DAYS` | **Frank confirms the capacity** |
 | Tuesday to Thursday, 14:00 to 17:00 Amsterdam time | #1574 | **Frank confirms** |
-| €300 and €200, including VAT | `lib/sessions/offers.ts` | **Proposed.** `SESSION_APPROVAL` is null |
+| €300 and €200, including VAT | `lib/sessions/offers.ts` | Approved by Frank, 29 December 2026 |
+| The workbook filled in with the client's numbers | `lib/resource-studio/offers.ts` | **New. Frank confirms** |
+| One written reply to a test result or finished project, within 60 days | `lib/resource-studio/offers.ts` | **New. Frank confirms** |
 | Money back, moving a session up to 24 hours before | #1574 and `/legal/refund` | **Frank approves, and has the EU withdrawal rules checked** |
 | Every figure in the four packs | Invented and labelled so | Arithmetic tested |
 | Client results, testimonials | None exist for these sessions | Left out. Ask the first buyers for permission to quote them |

@@ -23,6 +23,7 @@ await build({
     contents: `
       import { renderToString } from 'react-dom/server'
       import { Studio } from './components/resource-studio/Studio.tsx'
+      export { WORKBOOKS } from './lib/resource-studio/offers.ts'
       export { PAGES, headFor } from './lib/resource-studio/routes.ts'
       export { tokens, themeVars } from './lib/resource-studio/tokens.ts'
       import { EXPERIMENT_HOST } from './components/resource-studio/parts.tsx'
@@ -34,7 +35,7 @@ await build({
   outfile: ssr,
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
 })
-const { PAGES, headFor, tokens, themeVars, render } = await import(pathToFileURL(ssr).href)
+const { WORKBOOKS, PAGES, headFor, tokens, themeVars, render } = await import(pathToFileURL(ssr).href)
 
 const client = await build({ ...shared, entryPoints: [resolve(HERE, 'client.tsx')], minify: true, format: 'esm', target: 'es2022', write: false })
 const put = (name, ext, data) => {
@@ -93,5 +94,9 @@ writeFileSync(
 const images = resolve(DIST, 'images/resource-studio')
 mkdirSync(images, { recursive: true })
 for (const f of [...Object.keys(JSON.parse(readFileSync(resolve(IMAGES, 'manifest.json'), 'utf8')).graphics), 'frank-workshop-2025.webp', 'frank-byline-2025.webp']) copyFileSync(resolve(IMAGES, f), resolve(images, f))
+
+const books = resolve(DIST, 'downloads/advisory')
+mkdirSync(books, { recursive: true })
+for (const { file } of Object.values(WORKBOOKS)) copyFileSync(resolve(ROOT, `public${file}`), resolve(books, basename(file)))
 
 console.log(`${PAGES.length} pages, script ${(client.outputFiles[0].contents.length / 1024).toFixed(0)} KB, styles ${(css.outputFiles[0].contents.length / 1024).toFixed(0)} KB`)

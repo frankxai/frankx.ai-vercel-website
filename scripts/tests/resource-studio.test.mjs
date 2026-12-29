@@ -2,11 +2,13 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { inflateRawSync } from 'node:zlib'
 
 import { checkFollowUp, MAX_LENGTH, SAMPLE_DRAFTS, SAMPLE_NOTES, summarise } from '../../lib/resource-studio/commitment-check.ts'
 import { findDetails } from '../../lib/resource-studio/details.ts'
 import { compareCost, decide, decisionMemo, QUESTIONS, SAMPLE_ANSWERS } from '../../lib/resource-studio/where-to-run.ts'
-import { OFFER_LIST, packsFor, priceOf, requestMail } from '../../lib/resource-studio/offers.ts'
+import { complete, monthsLabel, payback, PAYBACK_EXAMPLE, paybackSummary, verdict, weaker } from '../../lib/resource-studio/payback.ts'
+import { OFFER_LIST, packsFor, priceOf, requestMail, WORKBOOKS } from '../../lib/resource-studio/offers.ts'
 import { studioOpen } from '../../lib/resource-studio/release.ts'
 import { SESSION_OFFERS } from '../../lib/sessions/offers.ts'
 import { CLAIMS } from '../../lib/resource-studio/experience.ts'
@@ -278,7 +280,7 @@ test('price, length and address have one source, and no studio file repeats a pr
 
 test('every figure at the top of an offer page comes from the finished example below it', () => {
   for (const o of OFFER_LIST) {
-    const pack = JSON.stringify(packsFor(o.key)[0]).replace(/sixteen/g, '16').replace(/twenty/gi, '20').replace(/\bsix\b/gi, 'six')
+    const pack = JSON.stringify(packsFor(o.key)[0]).replace(/two years/g, 'Two years').replace(/twenty/gi, '20').replace(/\bsix\b/gi, 'six')
     const figures = JSON.stringify(o.exchange).match(/\d[\d,]*/g) ?? []
     assert.ok(figures.length)
     for (const f of figures) assert.ok(pack.includes(f), `${o.key}: ${f}`)
@@ -299,6 +301,68 @@ test('the email draft carries the question and an attached result, and goes to F
   assert.equal(url.pathname, 'frank@frankx.ai')
   const body = decodeURIComponent(url.search.split('body=')[1])
   assert.match(body, /Build or buy\?[\s\S]*From a FrankX resource:[\s\S]*Hosted API/)
+})
+
+// ---- Payback and the free workbooks -------------------------------------------------------------
+
+test('the calculator opens on the founder pack and reaches the same figures', () => {
+  const pack = JSON.stringify(packsFor('strategy').find((p) => p.id === 'founder-quote-assistant'))
+  const base = payback(PAYBACK_EXAMPLE)
+  assert.equal(Math.round(base.money), 630)
+  assert.equal(base.months.toFixed(0), '24')
+  assert.equal(monthsLabel(payback(weaker(PAYBACK_EXAMPLE)).months), 'Never')
+  for (const figure of ['14 hours', '€630', '24 months', 'never pays back']) assert.ok(pack.includes(figure), figure)
+  assert.equal(verdict(PAYBACK_EXAMPLE).headline, 'Test it before you sign')
+})
+
+test('the payback advice follows the numbers in every direction', () => {
+  assert.equal(verdict({ ...PAYBACK_EXAMPLE, check: 30 }).headline, 'Do not build this')
+  assert.equal(verdict({ ...PAYBACK_EXAMPLE, running: 2000 }).headline, 'Do not build this')
+  assert.equal(verdict({ ...PAYBACK_EXAMPLE, price: 80000 }).headline, 'Do not build this')
+  assert.equal(verdict({ ...PAYBACK_EXAMPLE, usable: 80, price: 3000 }).clear, true)
+  assert.match(verdict({ ...PAYBACK_EXAMPLE, usable: 0 }).reason, /^Checking/)
+  assert.match(verdict({ ...PAYBACK_EXAMPLE, running: 700 }).reason, /^Running/)
+  assert.match(verdict({ ...PAYBACK_EXAMPLE, usable: 45, price: 2000 }).reason, /never pays/)
+  assert.equal(monthsLabel(null), 'Never')
+  assert.equal(monthsLabel(0), 'Under a month')
+  assert.match(paybackSummary(PAYBACK_EXAMPLE), /120 tasks a month[\s\S]*Pays back in: 24 months. If weaker: Never/)
+  for (const field of ['tasks', 'minutes', 'hourly', 'price', 'usable', 'check', 'running']) assert.equal(complete({ ...PAYBACK_EXAMPLE, [field]: null }), false, field)
+  assert.equal(complete({ ...PAYBACK_EXAMPLE, price: 0 }), false)
+  assert.equal(complete(PAYBACK_EXAMPLE), true)
+})
+
+/** Reads one file from a zip through its central directory. */
+function unzip(file, name) {
+  const b = readFileSync(file)
+  for (let i = b.readUInt32LE(b.lastIndexOf('PK\x05\x06') + 16); b.readUInt32LE(i) === 0x02014b50; ) {
+    const [size, n, x, c, at] = [b.readUInt32LE(i + 20), b.readUInt16LE(i + 28), b.readUInt16LE(i + 30), b.readUInt16LE(i + 32), b.readUInt32LE(i + 42)]
+    if (b.toString('utf8', i + 46, i + 46 + n) === name) {
+      const start = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28)
+      return inflateRawSync(b.subarray(start, start + size)).toString('utf8')
+    }
+    i += 46 + n + x + c
+  }
+  throw new Error(`${name} is not in ${file}`)
+}
+
+test('the workbook holds the calculator’s inputs and the same formulas', () => {
+  const sheet = unzip(`public${WORKBOOKS.decision.file}`, 'xl/worksheets/sheet4.xml')
+  const cell = (ref, tag) => sheet.match(new RegExp(`<c r="${ref}"[^>]*>.*?<${tag}[^>]*>(.*?)</${tag}>`))?.[1].replaceAll('&quot;', '"')
+  const e = PAYBACK_EXAMPLE
+  assert.deepEqual(['B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11'].map((r) => Number(cell(r, 'v'))), [e.tasks, e.minutes, e.hourly, e.price, e.running, e.usable / 100, e.check])
+  assert.deepEqual([cell('C20', 'f'), cell('C21', 'f')], ['MAX(B10-0.2,0)', 'B11*1.5'])
+  assert.equal(cell('B15', 'f'), 'B5*(B10*B6-B11)/60')
+  assert.equal(cell('B16', 'f'), 'B15*B7-B9')
+  assert.equal(cell('B17', 'f'), 'IF(B16&gt;0,B8/B16,"Never")')
+  assert.equal(Math.round(Number(cell('B17', 'v'))), 24, 'the result is stored, so previews show it')
+})
+
+test('the free column is really free, and the paid one goes further on every line', () => {
+  for (const o of OFFER_LIST) {
+    assert.ok(readFileSync(`public${WORKBOOKS[o.workbook].file}`).length > 5000)
+    assert.equal(o.leaveWith.length, 3)
+    for (const r of o.ladder) assert.ok(r.paid.length > r.free.length, r.part)
+  }
 })
 
 // ---- Release switch ----------------------------------------------------------------------------
@@ -353,7 +417,7 @@ test('events accept only listed values, so pasted text cannot get through', () =
     { name: 'resource_viewed', props: ['where-to-run'] },
   ])
     assert.equal(readEvent(bad), null, JSON.stringify(bad))
-  assert.equal(Object.keys(EVENT_VALUES).length, 8)
+  assert.equal(Object.keys(EVENT_VALUES).length, 9)
 })
 
 test('the funnel counts offer visits back to the tool they started from', () => {

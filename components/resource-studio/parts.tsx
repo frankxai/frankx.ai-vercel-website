@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ComponentType, type ReactNode } from 'react'
 
 import type { Track } from '../../lib/resource-studio/events.ts'
-import { minutesOf, OFFERS, priceOf, type SessionKey } from '../../lib/resource-studio/offers.ts'
+import { ADDS, minutesOf, priceOf, WORKBOOKS, type SessionKey, type WorkbookId } from '../../lib/resource-studio/offers.ts'
 import { hrefFor, pageById, type Host, type PageId } from '../../lib/resource-studio/routes.ts'
 import { saveSessionContext } from '../../lib/sessions/context.ts'
 
@@ -103,7 +103,7 @@ export function TakeAway({ text, filename, label, onExport }: { text: () => stri
   )
 }
 
-export type StartedFrom = 'commitment-check' | 'where-to-run' | 'home' | 'experience'
+export type StartedFrom = 'commitment-check' | 'where-to-run' | 'payback' | 'home' | 'experience'
 
 /** Opens an offer page and says where the reader came from. */
 export function OfferLink({ session, from, context, className, children }: { session: SessionKey; from: StartedFrom; context?: () => string; className: string; children: ReactNode }) {
@@ -122,11 +122,21 @@ export function OfferLink({ session, from, context, className, children }: { ses
   )
 }
 
+/** A free workbook. A plain link, so it works without a script. */
+export function WorkbookLink({ book, from, className, children }: { book: WorkbookId; from: StartedFrom | 'offer'; className: string; children: ReactNode }) {
+  const { track } = useHost()
+  return (
+    <a href={WORKBOOKS[book].file} download className={className} onClick={() => track('workbook_downloaded', { workbook: book, from })}>
+      {children}
+      <span className="rs-sr"> (Excel file)</span>
+    </a>
+  )
+}
+
 /** The one invitation at the end of a tool. `context` is the result the reader may choose to send. */
-export function Invitation({ title, children, from, context }: { title: string; children: ReactNode; from: StartedFrom; context?: () => string }) {
+export function Invitation({ title, children, from, context }: { title: string; children: ReactNode; from: 'commitment-check' | 'where-to-run'; context?: () => string }) {
   const { offersOpen } = useHost()
   if (!offersOpen) return null
-  const offer = OFFERS.strategy
   return (
     <section className="rs-invite" aria-labelledby="rs-invite-title">
       <div>
@@ -134,13 +144,25 @@ export function Invitation({ title, children, from, context }: { title: string; 
         <p>{children}</p>
       </div>
       <div>
-        <p className="rs-terms">
-          <strong>{offer.name}</strong>
-          {minutesOf('strategy')} minutes one to one, {priceOf('strategy')}.
-        </p>
-        <OfferLink session="strategy" from={from} context={context} className="rs-button">
-          See what you get back <Icon name="arrow" />
-        </OfferLink>
+        <h3>
+          What {minutesOf('strategy')} minutes with me adds
+        </h3>
+        <ul className="rs-ticks">
+          {ADDS[from].map((a) => (
+            <li key={a}>
+              <Icon name="check" /> {a}
+            </li>
+          ))}
+        </ul>
+        <div className="rs-buy">
+          <OfferLink session="strategy" from={from} context={context} className="rs-button">
+            See a finished example <Icon name="arrow" />
+          </OfferLink>
+          <p>
+            <strong>{priceOf('strategy')}</strong>
+            Asking is free.
+          </p>
+        </div>
       </div>
     </section>
   )

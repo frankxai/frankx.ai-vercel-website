@@ -116,15 +116,15 @@ export const SAMPLE_PACKS: SamplePack[] = [
       'The owner of a 14-person company selling technical parts. About 120 quote requests a month arrive by email as PDFs and drawings, and each takes 25 minutes at €45 an hour. A developer has offered to build an AI quoting assistant for €15,000. The ERP system already holds stock and prices.',
     question: 'Should I pay €15,000 for an AI quoting assistant?',
     answer:
-      'Not yet. If six in ten drafts are usable, the build takes about sixteen months to pay for itself, and it has not been compared with what your ERP vendor already sells. Spend two weeks testing that number first.',
+      'Not yet. If six in ten drafts are usable, the build takes about two years to pay for itself, and it has not been compared with what your ERP vendor already sells. Spend two weeks testing that number first.',
     points: [
       {
         title: 'What the numbers say',
-        body: '120 requests at 25 minutes is 50 hours a month. Assume the assistant can draft six in ten, so 72, and that checking takes 8 minutes each. Then you save 17 minutes on 72 quotes: about 20 hours, or €918 a month at €45 an hour. €15,000 divided by €918 is 16.3 months, before any running costs.',
+        body: '120 requests at 25 minutes is 50 hours a month. Assume six in ten drafts are usable. That saves 30 hours. Somebody still checks all 120 at 8 minutes each, which takes 16 hours back. You keep 14 hours, or €630 a month at €45 an hour. €15,000 divided by €630 is 24 months, before any running costs.',
       },
       {
         title: 'The weakest assumption',
-        body: 'Six in ten is my guess, and the answer hangs on it. At four in ten, with 12 minutes of checking, payback takes 32 months.',
+        body: 'Six in ten is my guess, and the answer hangs on it. At four in ten, with 12 minutes of checking, you spend more time than you save and it never pays back.',
       },
       {
         title: 'What would change my mind',

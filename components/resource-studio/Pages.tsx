@@ -1,9 +1,10 @@
 'use client'
 
 import { CLAIMS, INDEPENDENCE, STANDING_LABEL, TRADEMARK_CREDIT } from '../../lib/resource-studio/experience.ts'
-import { ADVISORY_NAME, minutesOf, OFFER_LIST, priceOf } from '../../lib/resource-studio/offers.ts'
+import { ADVISORY_NAME, minutesOf, OFFER_LIST, priceOf, WORKBOOKS, type WorkbookId } from '../../lib/resource-studio/offers.ts'
 import { CANONICAL_ORIGIN, EXISTING_RESOURCES, FRANKX_TOOLS, type PageId } from '../../lib/resource-studio/routes.ts'
-import { Header, Icon, OfferLink, PageLink, useHost } from './parts.tsx'
+import { Header, Icon, OfferLink, PageLink, useHost, WorkbookLink } from './parts.tsx'
+import { Payback } from './Payback.tsx'
 import { Threads, type Thread } from './Threads.tsx'
 
 const TOOLS: ReadonlyArray<{ id: Extract<PageId, 'commitment-check' | 'where-to-run'>; name: string; line: string; action: string; alt: string }> = [
@@ -27,15 +28,16 @@ export function Home() {
   const { host, Link, offersOpen } = useHost()
   return (
     <>
-      <Header title="Check an AI draft. Decide where your AI runs.">
-        Free tools to use before you send or sign off. No account, no email, and what you type stays in your browser.
+      <Header title="See when an AI build would pay for itself">
+        Put in your own numbers before you sign. No account, no email, and what you type stays in your browser.
       </Header>
+      <Payback />
       <div className="rs-shelf">
         {TOOLS.map((t) => (
           <article key={t.id}>
             <picture>
               <source media="(max-width: 700px)" srcSet={`/images/resource-studio/${t.id}-square.webp`} width={1080} height={1080} />
-              <img src={`/images/resource-studio/${t.id}-wide.webp`} width={1600} height={900} alt={t.alt} fetchPriority={t.id === 'commitment-check' ? 'high' : undefined} loading={t.id === 'commitment-check' ? undefined : 'lazy'} />
+              <img src={`/images/resource-studio/${t.id}-wide.webp`} width={1600} height={900} alt={t.alt} loading="lazy" />
             </picture>
             <div>
               <h2>{t.name}</h2>
@@ -60,23 +62,48 @@ export function Home() {
           ))}
         </ul>
       )}
+      <section className="rs-ruled rs-books" aria-labelledby="home-books">
+        <h2 id="home-books">Take the work with you</h2>
+        <ul>
+          {(Object.keys(WORKBOOKS) as WorkbookId[]).map((id) => (
+            <li key={id}>
+              <h3>{WORKBOOKS[id].name}</h3>
+              <p>{WORKBOOKS[id].line}</p>
+              <WorkbookLink book={id} from="home" className="rs-text-link">
+                Download the {id === 'decision' ? 'decision' : '30-day'} workbook
+              </WorkbookLink>
+            </li>
+          ))}
+        </ul>
+      </section>
       {offersOpen && (
         <section className="rs-offers" aria-labelledby="home-advisory">
-          <div>
-            <h2 id="home-advisory">{ADVISORY_NAME}</h2>
-            <p>One question, 45 minutes with me, and an answer in writing.</p>
+          <div className="rs-offers-head">
+            <p className="rs-label">{ADVISORY_NAME}</p>
+            <h2 id="home-advisory">Work through it with me, one to one</h2>
+            <p>I read what you send before we talk, and you get my answer in writing.</p>
           </div>
           <ul>
             {OFFER_LIST.map((o) => (
-              <li key={o.key}>
-                <h3>{o.name}</h3>
-                <p>{o.promise}</p>
-                <p className="rs-note">
-                  {minutesOf(o.key)} minutes, {priceOf(o.key)}
-                </p>
-                <OfferLink session={o.key} from="home" className="rs-text-link">
-                  See a finished example
-                </OfferLink>
+              <li key={o.key} className="rs-paper">
+                <p className="rs-label">{o.name}</p>
+                <h3>{o.headline}</h3>
+                <ul className="rs-ticks">
+                  {o.leaveWith.map((x) => (
+                    <li key={x}>
+                      <Icon name="check" /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <div className="rs-buy">
+                  <OfferLink session={o.key} from="home" className="rs-button">
+                    See a finished example <Icon name="arrow" />
+                  </OfferLink>
+                  <p>
+                    <strong>{priceOf(o.key)}</strong>
+                    {minutesOf(o.key)} minutes, one to one
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
