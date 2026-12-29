@@ -232,6 +232,14 @@ export function OfferPage({ session }: { session: SessionKey }) {
           </p>
           <p>I work alone, and nobody else joins the call. I read your message, run the session and write the pack.</p>
           <p>
+            You can also open and run my work on this subject:{' '}
+            <a href={offer.code.href} target="_blank" rel="noopener noreferrer" className="rs-text-link">
+              {offer.code.label}
+              <span className="rs-sr"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+          <p>
             <PageLink to="experience" className="rs-text-link">
               Check my experience, with sources
             </PageLink>
@@ -293,6 +301,18 @@ export function OfferPage({ session }: { session: SessionKey }) {
               <dd>{x.a}</dd>
             </div>
           ))}
+          {host === 'frankx' && (
+            <div>
+              <dt>I am not ready to write</dt>
+              <dd>
+                Use the free tool first.{' '}
+                <a href={offer.free.path} className="rs-text-link">
+                  {offer.free.label}
+                </a>{' '}
+                {offer.free.line}. It asks for no email.
+              </dd>
+            </div>
+          )}
           <div>
             <dt>{session === 'strategy' ? 'This is about my own career' : 'This is a decision for a company'}</dt>
             <dd>

@@ -95,14 +95,22 @@ The four packs are fictional and say so. Tests recompute their arithmetic. A col
 
 | Setting on the Vercel project | Opens |
 |---|---|
-| `SESSION_OFFERS_OPEN=true` | `/advisory`, `/mentorship`, `/advisory/experience` and the request form |
+| `SESSION_OFFERS_OPEN=true`, **and** a dated `SESSION_APPROVAL` in `lib/sessions/offers.ts` | `/advisory`, `/mentorship`, `/advisory/experience` and the request form |
 | `RESOURCE_STUDIO_OPEN=true` | The new `/resources`, `/resources/commitment-check`, `/resources/where-to-run`, `/advisory/experience` |
 
-The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
+The sessions need both because of the rule in `lib/checkout-gate.ts`: an offer opens through a reviewed edit, never through an environment change alone. No approved price list in this repository holds €200 or €300 today, so `SESSION_APPROVAL` is null and the pages cannot open. The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
 
 One card on the current page has a plainer name, "Compare social media tools", because the shared style check rejects the old one. The new `/resources` keeps its address, title, description and every link of the current page, and a test compares the two lists. When it has been live for a while, delete `components/resources/ResourcesHub.tsx`.
 
 When production serves the pages, set the Worker's `PHASE` to `retired`. It then sends each address to its permanent one with a 301. Delete the Worker and `experiments/resource-studio/` when the redirects have served their purpose. Until then the experiment is `noindex` and declares no canonical address.
+
+## What Frank still has to decide about the offers around it
+
+- **Two things are called a strategy session.** `/work-with-me` sells an "AI Strategy Session", one day, from €5,000. A buyer who sees both will ask why. Recommendation: rename that one to "Leadership AI workshop", which is what its text describes. It is a protected page, so this branch leaves it alone.
+- **`/coaching`** offers a free call and the four-week Builder Sprint without a price. That can stay as the step after a session.
+- **Case studies.** Pull requests #1557 and #1567 hold evidence-backed architecture studies. Both are drafts, so nothing here links to them. When #1557 is live, its first study belongs beside "open and run my work" on `/advisory`.
+
+Copy for launch, the demo script, the before and after, and the source of every claim: `launch-kit.md`.
 
 ## How far the commitment check can be trusted
 
@@ -121,4 +129,5 @@ Eight events with closed lists of values. Tools: viewed, used, kept, instruction
 | Shared rules | `pnpm run test:resource-studio` |
 | Worker and sign-in | `cd experiments/resource-studio && npm test` |
 | Browser, accessibility, screenshots | `npm run test:browser -- <folder for screenshots>` |
+| From a tool to a request, nothing sent | `BASE_URL=http://localhost:3000 node scripts/tests/session-request.e2e.mjs` |
 | Recompile graphics | `npm run graphics` |

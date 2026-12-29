@@ -76,12 +76,17 @@ test('both sessions are 45 minutes at the prepared prices', () => {
   )
 })
 
-test('production stays closed until the setting is switched on', () => {
+test('production needs a dated approval in the code and the setting, never the setting alone', () => {
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: '1' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true)
-  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: 'true' }), true)
+  const on = { VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: 'true' }
+  const approval = { by: 'Frank Riemer', on: '2027-01-08', record: 'example' }
+  assert.equal(sessionOffersOpen(on, null), false)
+  assert.equal(sessionOffersOpen(on, { ...approval, record: '' }), false)
+  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production' }, approval), false)
+  assert.equal(sessionOffersOpen(on, approval), true)
 })
 
 test('a request reaches Frank and gets an acknowledgement with price, reply time and the question', async () => {

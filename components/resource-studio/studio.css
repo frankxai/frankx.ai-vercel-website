@@ -259,6 +259,7 @@ body:has(.rs-shell[data-host='frankx']), #main:has(.rs-shell) { overflow-x: clip
 .rs-promise-line { color: var(--rs-text); }
 .rs-timeline dd p + p { margin-top: 6px; }
 .rs-faq dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 28px clamp(28px, 4vw, 56px); margin-top: 24px; }
+.rs-faq dl:has(> :nth-child(4)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .rs-faq dt { font-weight: 600; color: var(--rs-text); }
 .rs-faq dd { margin-top: 6px; }
 .rs-main > .rs-independence { margin-top: 40px; }

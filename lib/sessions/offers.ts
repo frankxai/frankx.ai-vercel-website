@@ -50,15 +50,22 @@ export function formatSessionPrice(offer: SessionOffer): string {
 }
 
 /**
- * Prices, terms and capacity need Frank's approval, which is separate from
- * merging this code. Production stays closed until SESSION_OFFERS_OPEN=true is
- * set on the project; previews and local builds are open so the pages can be
- * reviewed.
+ * Frank's approval of the prices, terms, headlines and photo. Opening the sessions is a reviewed
+ * edit of this record, never only an environment change (the rule in lib/checkout-gate.ts).
+ * Example: { by: 'Frank Riemer', on: '2027-01-08', record: 'link to where he said so' }
+ */
+export type SessionApproval = { by: string; on: string; record: string }
+export const SESSION_APPROVAL: SessionApproval | null = null
+
+/**
+ * Production needs both the approval record and SESSION_OFFERS_OPEN=true. Previews and local
+ * builds are open so the pages can be reviewed.
  */
 export function sessionOffersOpen(
   env: Record<string, string | undefined> = process.env,
+  approval: SessionApproval | null = SESSION_APPROVAL,
 ): boolean {
-  if (env.SESSION_OFFERS_OPEN === 'true') return true
-  if (env.VERCEL_ENV) return env.VERCEL_ENV !== 'production'
-  return env.NODE_ENV !== 'production'
+  const production = env.VERCEL_ENV ? env.VERCEL_ENV === 'production' : env.NODE_ENV === 'production'
+  if (!production) return true
+  return env.SESSION_OFFERS_OPEN === 'true' && Boolean(approval?.by && approval.on && approval.record)
 }

@@ -4,6 +4,7 @@
  * Nothing here takes money: a request reaches Frank, who confirms a time and sends the invoice.
  */
 import { formatSessionPrice, REPLY_WORKING_DAYS, SESSION_OFFERS, type SessionKey } from '../sessions/offers.ts'
+import { FRANKX_TOOLS } from './routes.ts'
 import { SAMPLE_PACKS } from '../sessions/sample-packs.ts'
 
 export type { SessionKey } from '../sessions/offers.ts'
@@ -28,6 +29,10 @@ export type OfferCopy = {
   limits: readonly string[]
   request: { title: string; label: string; hint: string; send: string }
   questions: ReadonlyArray<{ q: string; a: string }>
+  /** For readers who are not ready to write. The tool's own page leads back here. */
+  free: { path: (typeof FRANKX_TOOLS)[number]['path']; label: string; line: string }
+  /** Something of mine on this subject that a reader can open and run. */
+  code: { href: string; label: string }
 }
 
 export const OFFERS: Record<SessionKey, OfferCopy> = {
@@ -59,6 +64,8 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
       { q: 'Can we sign a confidentiality agreement?', a: 'Ask in your message. Until something is signed, describe the system without client names or confidential figures.' },
       { q: 'What if one session is not enough?', a: 'The recommendation says whether more work is worth paying for, and you can take it to anyone.' },
     ],
+    free: { path: '/resources/architecture-review', label: 'Architecture review', line: 'checks nine areas of an agent design and lists the gaps in order' },
+    code: { href: 'https://github.com/frankxai/ai-architect-academy/tree/main/labs/05-tool-authority-gate', label: 'a lab on limiting what an agent may do' },
   },
   mentorship: {
     key: 'mentorship',
@@ -88,6 +95,8 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
       { q: 'Do I need to know how to code?', a: 'You need to be comfortable around software. Most applied AI roles expect some code, and the plan says how much for yours.' },
       { q: 'Can my employer pay?', a: 'Yes. Say so in your message and I make the invoice out to the company.' },
     ],
+    free: { path: '/resources/career-navigator', label: 'Career navigator', line: 'turns seven answers into a 30-day plan' },
+    code: { href: 'https://github.com/frankxai/ai-architect-academy/tree/main/labs/04-eval-harness', label: 'a lab on tests that can fail' },
   },
 }
 

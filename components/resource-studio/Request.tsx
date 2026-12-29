@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
-import { minutesOf, OFFERS, priceOf, requestMail, type SessionKey } from '../../lib/resource-studio/offers.ts'
+import { CONTACT_EMAIL, minutesOf, OFFERS, priceOf, requestMail, type SessionKey } from '../../lib/resource-studio/offers.ts'
 import { clearSessionContext, readSessionContext, type SessionContext } from '../../lib/sessions/context.ts'
 import { REPLY_WORKING_DAYS } from '../../lib/sessions/offers.ts'
 import { useHost } from './parts.tsx'
@@ -16,12 +16,13 @@ const MAX = 2000
 export function Request({ session }: { session: SessionKey }) {
   const { track, send } = useHost()
   const offer = OFFERS[session]
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'declined'>('idle')
   const [error, setError] = useState('')
   const [confirmed, setConfirmed] = useState(true)
   const [context, setContext] = useState<SessionContext | null>(null)
   const [zone, setZone] = useState('')
   const started = useRef(false)
+  const [draft, setDraft] = useState('')
   const outcome = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export function Request({ session }: { session: SessionKey }) {
     setZone(Intl.DateTimeFormat().resolvedOptions().timeZone ?? '')
   }, [session])
   useEffect(() => {
-    if (error || status === 'sent') outcome.current?.focus()
+    if (error || status === 'sent' || status === 'declined') outcome.current?.focus()
   }, [error, status])
 
   const begin = () => {
@@ -48,14 +49,22 @@ export function Request({ session }: { session: SessionKey }) {
       setStatus('mail')
       return
     }
-    setStatus('sending')
     setError('')
+    // Without permission nothing is sent or stored here. The visitor can still write to me directly.
+    if (data.get('consent') !== 'on') {
+      setDraft(requestMail(session, get('question'), context?.text))
+      setStatus('declined')
+      outcome.current?.focus()
+      return
+    }
+    setStatus('sending')
     const result = await send({
       session,
       name: get('name'),
       email: get('email'),
       question: get('question'),
       zone,
+      consent: true,
       attached: context?.text,
     })
     if (!result.ok) {
@@ -137,7 +146,12 @@ export function Request({ session }: { session: SessionKey }) {
           )}
           {send && (
             <label className="rs-consent">
-              <input type="checkbox" name="consent" required />
+              <input
+                type="checkbox"
+                name="consent"
+                aria-describedby={status === 'declined' ? 'request-declined' : undefined}
+                onChange={() => status === 'declined' && setStatus('idle')}
+              />
               <span>
                 FrankX may use this to answer me, as the{' '}
                 <a href="/legal/privacy" className="rs-text-link">
@@ -146,6 +160,15 @@ export function Request({ session }: { session: SessionKey }) {
                 says.
               </span>
             </label>
+          )}
+          {status === 'declined' && (
+            <p ref={outcome} tabIndex={-1} role="alert" id="request-declined" className="rs-error">
+              <strong>Nothing was sent.</strong> I need your permission to store your message and answer it. Tick the box and send it again, or{' '}
+              <a href={draft} className="rs-text-link">
+                open it as your own email
+              </a>{' '}
+              to {CONTACT_EMAIL}. Your text is still here.
+            </p>
           )}
           {error && (
             <p ref={outcome} tabIndex={-1} role="alert" className="rs-error">

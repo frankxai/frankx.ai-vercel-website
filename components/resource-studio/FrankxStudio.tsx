@@ -37,7 +37,7 @@ const send: SendRequest = async (r) => {
           context: r.attached,
         }),
         source: window.location.pathname,
-        consent: true,
+        consent: r.consent,
       }),
     })
     const result = await response.json().catch(() => ({}))

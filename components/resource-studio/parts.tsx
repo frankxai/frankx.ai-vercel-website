@@ -10,7 +10,7 @@ import { saveSessionContext } from '../../lib/sessions/context.ts'
 type LinkProps = { href: string; className?: string; children: ReactNode; onClick?: () => void; 'aria-current'?: 'page' }
 const PlainLink = (props: LinkProps) => <a {...props} />
 
-export type SessionRequest = { session: SessionKey; name: string; email: string; question: string; zone: string; attached?: string }
+export type SessionRequest = { session: SessionKey; name: string; email: string; question: string; zone: string; consent: true; attached?: string }
 export type SendRequest = (request: SessionRequest) => Promise<{ ok: true; confirmed: boolean } | { ok: false; error: string }>
 
 /** What differs between the two hosts: navigation, where an event goes, how a request leaves, what is open. */
