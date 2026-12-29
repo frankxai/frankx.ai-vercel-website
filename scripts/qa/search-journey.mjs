@@ -116,6 +116,16 @@ try {
     await writeFile(resolve(output, labName), labBytes)
     manifest.captures.push({ path: routes[0], width, file: labName, sha256: createHash('sha256').update(labBytes).digest('hex') })
     manifest.checks.push({ width, lab: 'practice and manual modes, zero and blank, isolation, image loaded', disclosure })
+    await page.focus('#citation-answer summary')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#citation-answer[open]')
+    assert.ok(await page.$eval('#citation-answer p', el => el.getBoundingClientRect().height > 0))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    const citationName = 'citation-check-' + width + '.png'
+    const citationBytes = await (await page.$('#citation-check')).screenshot()
+    await writeFile(resolve(output, citationName), citationBytes)
+    manifest.captures.push({ path: routes[0], width, file: citationName, sha256: createHash('sha256').update(citationBytes).digest('hex') })
+    manifest.checks.push({ width, citationExercise: 'keyboard reveal and reflow verified' })
     await page.type('#search-page', 'https://example.test/guide')
     await page.type('#search-market', 'Netherlands, English')
     await page.type('#search-task', 'Complete a synthetic setup exercise')
@@ -174,6 +184,32 @@ try {
     assert.deepEqual(commercialRequests, [], 'No automatic visit to the affiliate destination')
     assert.equal(transmitted.length, 0, 'Field values stay out of request bodies')
     manifest.checks.push({ width, dockWidth, commercialRequests: commercialRequests.length, keyboardOrderAndFocus: 'pass', brief: 'pass', generatedDownload: 'pass', copyOrFallback: 'pass', reset: 'pass', fieldTransmission: 'none observed' })
+    if (width <= 390) {
+      const height = width === 390 ? 844 : 812
+      const phone = await context.newPage()
+      await phone.setViewport({ width, height, deviceScaleFactor: 1, hasTouch: true, isMobile: true })
+      await phone.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+      await phone.goto(origin + routes[0], { waitUntil: 'networkidle2' })
+      await phone.waitForSelector('#search-lab fieldset:not([disabled])')
+      assert.equal(await phone.evaluate(() => innerWidth), width, 'Device width viewport')
+      assert.ok(await phone.evaluate(() => navigator.maxTouchPoints > 0 && document.documentElement.scrollWidth <= innerWidth + 1))
+      await phone.tap('a[href="#keyword-comparison"]')
+      await phone.waitForFunction(() => location.hash === '#keyword-comparison')
+      const modeButton = '#search-lab button[aria-pressed="false"]'
+      await phone.$eval(modeButton, el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await phone.tap(modeButton)
+      await phone.waitForFunction(() => document.querySelector('#lab-0-0').value === '')
+      await phone.tap(modeButton)
+      await phone.waitForFunction(() => document.querySelector('#lab-0-0').value === '180')
+      await phone.$eval('#estimates-caption', el => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+      await phone.evaluate(() => window.scrollBy({ top: -88, behavior: 'instant' }))
+      const file = 'touch-chart-' + width + '.png'
+      const bytes = await phone.screenshot()
+      await writeFile(resolve(output, file), bytes)
+      manifest.captures.push({ path: routes[0], width, height, file, sha256: createHash('sha256').update(bytes).digest('hex') })
+      manifest.checks.push({ width, height, touch: 'hero jump and both mode buttons', viewport: 'mobile emulation' })
+      await phone.close()
+    }
     await context.close()
   }
   for (const file of ['content-brief.md', 'evidence-record.json', 'measurement-log.csv', 'experiment-protocol.md']) {

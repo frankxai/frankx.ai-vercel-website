@@ -25,7 +25,7 @@ const sources = [
     name: 'DataForSEO Labs',
     href: 'https://docs.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live/',
     quote: 'The data is based on Google Ads API.',
-    action: 'Use keyword_info.search_volume for this exercise. Optional clickstream estimates answer a different question. Keep them in their own column.',
+    action: 'Use keyword_info.search_volume. Save the export date, since earlier estimates can change. Keep optional clickstream estimates separate.',
   },
   {
     name: 'Semrush',
@@ -73,6 +73,11 @@ export default function SearchResourcesPage() {
             <a href="#keyword-comparison" className="mt-8 mr-4 inline-flex items-center gap-3 sm:mr-0 rounded-full bg-emerald-300 px-6 py-3 font-semibold text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">Try the search lab<ArrowRight aria-hidden="true" size={18} /></a>
             <Link href="/resources/seo-aeo/workflow" className="inline-flex min-h-11 items-center underline underline-offset-4 sm:ml-4">Read the workflow</Link>
             <p className="mt-5 text-sm leading-6 text-slate-400">15 minutes with saved files or a synthetic example. No paid requests.</p>
+            <nav aria-label="On this page" className="mt-2 flex flex-wrap gap-x-5 text-sm text-emerald-200">
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#citation-check">AI citation check</a>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#downloads">Templates</a>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#search-skills">AI skills</a>
+            </nav>
           </div>
           <figure className="min-w-0 self-center">
             <Image src="/images/blog/studio-2027/frankx-studio-architect-workbench-hero.webp"
@@ -84,7 +89,7 @@ export default function SearchResourcesPage() {
         </header>
 
         <article id="keyword-comparison" aria-labelledby="comparison-title" className="scroll-mt-28 border-b border-white/10 py-14">
-          <p className="mb-3 font-mono text-sm text-emerald-300">The search lab · 01</p>
+          <p className="mb-3 font-mono text-sm text-emerald-300">Search lab · 01</p>
           <h2 id="comparison-title" className="text-3xl font-semibold tracking-tight">DataForSEO vs Semrush for one page decision</h2>
           <p className="mt-4 max-w-3xl leading-7 text-slate-200">Start with the three English phrases below. The example deliberately reverses the order of the first two. Does that change your edit? Switch to your own files to test the same question.</p>
           <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 leading-7 text-slate-300 marker:text-emerald-300">
@@ -115,7 +120,7 @@ export default function SearchResourcesPage() {
 
         <section aria-labelledby="methods-heading" className="border-b border-white/10 py-14">
           <h2 id="methods-heading" className="text-3xl font-semibold tracking-tight">How to read the numbers</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-slate-300">The three short excerpts below come from the providers’ own guides. I checked them on 29 December 2026.</p>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">I checked these excerpts against the original guides on 29 December 2026. Use the same report month for both sources. Their averages can cover many months.</p>
           <div className="mt-8 grid gap-8 lg:grid-cols-3">
             {sources.map(source => <figure key={source.href} className="border-t border-emerald-200/30 pt-5">
               <blockquote className="text-xl font-medium leading-8">“{source.quote}”</blockquote>
@@ -124,6 +129,30 @@ export default function SearchResourcesPage() {
             </figure>)}
           </div>
           <p className="mt-8 max-w-3xl leading-7 text-slate-300">One more check before you edit. The <a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query" className="text-emerald-200 underline underline-offset-4">Search Console API can omit rows</a>. A missing query leaves the question open. Ask a reader to fill in the brief and watch where they pause.</p>
+        </section>
+
+        <section id="citation-check" aria-labelledby="citation-heading" className="scroll-mt-28 border-b border-white/10 py-14">
+          <p className="mb-3 font-mono text-sm text-emerald-300">Search lab · 02</p>
+          <h2 id="citation-heading" className="text-3xl font-semibold tracking-tight">Does the citation support the claim?</h2>
+          <div className="mt-6 grid items-start gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-white/15 bg-[#111517] p-5 leading-7 sm:p-7">
+              <p className="text-sm font-medium text-amber-200">Practice case · synthetic data</p>
+              <p className="mt-3 text-xl font-medium leading-8">Can I call all 150 searches for “SEO brief example” US mobile searches?</p>
+              <p className="mt-4 text-slate-300">The draft cites the <a href={sources[1].href} className="text-emerald-200 underline underline-offset-4">Semrush volume guide</a>. What would you feel comfortable publishing?</p>
+              <details id="citation-answer" className="mt-4 border-t border-white/15 pt-3">
+                <summary className="min-h-11 cursor-pointer py-2 font-semibold text-emerald-200">Check your reasoning</summary>
+                <p className="mt-3">No. Semrush combines devices. The figure of 150 comes from the original practice case, and the guide gives no estimate for that phrase.</p>
+                <p className="mt-3 text-slate-300">I’d describe the combined monthly average. A dated US report could support a figure for that phrase. A mobile claim would still need separate device evidence.</p>
+              </details>
+            </div>
+            <div className="space-y-4 leading-7 text-slate-300">
+              <h3 className="text-xl font-semibold text-white">Choose the right evidence</h3>
+              <p>To find a page in an answer, check the source URLs in <a className="text-emerald-200 underline underline-offset-4" href="https://docs.dataforseo.com/v3/ai_optimization/llm_mentions/search_mentions/live/">DataForSEO LLM Mentions</a>. A brand name in the text counts separately. Read the passage behind the link before marking the claim as supported.</p>
+              <p>To repeat a buyer’s question, compare saved <a className="text-emerald-200 underline underline-offset-4" href="https://docs.dataforseo.com/v3/ai_optimization/llm_responses/overview/">LLM Responses</a> or use existing reports from <a className="text-emerald-200 underline underline-offset-4" href="https://www.semrush.com/knowledge-base/en/articles/18184324-where-does-the-data-in-semrush-s-ai-visibility-toolkit-come-from">Semrush Prompt Tracking</a> or <a className="text-emerald-200 underline underline-offset-4" href="https://ahrefs.com/academy/how-to-use-brand-radar/custom-prompts">Ahrefs Brand Radar</a>. Hold the wording, platform and market fixed.</p>
+              <p>Say you planned three captures. One failed and one of the two answers cited your page. Record completion as 2/3 and citation as 1/2. Leave support unknown until you check the passage.</p>
+              <a href="#search-skills" className="inline-flex min-h-11 items-center gap-2 font-medium text-emerald-200 underline underline-offset-4">Get the citation audit skill<ArrowRight aria-hidden="true" size={16} /></a>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="reading-title" className="py-16">
@@ -138,7 +167,7 @@ export default function SearchResourcesPage() {
           <h2 id="sources-title" className="text-3xl font-semibold tracking-tight">Choose data for the decision.</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             <div><h3 className="text-lg font-semibold">Your search performance</h3><p className="mt-3 leading-7 text-slate-300">Use the first-party reports available for your website. Record the period and missing coverage before interpreting a trend.</p></div>
-            <div><h3 className="text-lg font-semibold">Market estimates</h3><p className="mt-3 leading-7 text-slate-300">Use a keyword report to compare how people phrase a question. Your own search reports tell you which queries brought people to your site.</p></div>
+            <div><h3 className="text-lg font-semibold">Market estimates</h3><p className="mt-3 leading-7 text-slate-300">I’d start with a saved Semrush report for a single edit. For a recurring comparison, I’d use structured DataForSEO Labs rows and archive the field names, scope and dates.</p></div>
             <div><h3 className="text-lg font-semibold">Page content</h3><p className="mt-3 leading-7 text-slate-300">Use Firecrawl, a specified Apify Actor or a self-hosted crawler to inspect pages. Extraction alone cannot tell you search demand.</p></div>
           </div>
 
