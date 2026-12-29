@@ -1,6 +1,6 @@
 # Resource studio: runbook
 
-Private Cloudflare experiment for `resources.frankx.ai`, built to move into `www.frankx.ai/resources` later. Production stays on Vercel. No route on frankx.ai changes in this pull request.
+Private Cloudflare experiment for `resources.frankx.ai`, built from the same pages as `www.frankx.ai/resources`. Production stays on Vercel. Merging puts one thing live: the two free tools from #1574, `/resources/career-navigator` and `/resources/architecture-review`, with their section on the current `/resources` page. Everything else answers 404 and `/resources` keeps its current page until Frank switches it on.
 
 | Part | Where | Runs on |
 |---|---|---|
@@ -8,7 +8,7 @@ Private Cloudflare experiment for `resources.frankx.ai`, built to move into `www
 | Pages and styles | `components/resource-studio/` | both hosts |
 | Graphics, compiled from tool output | `public/images/resource-studio/` | both hosts |
 | Worker, sign-in check, build, compiler | `experiments/resource-studio/` | Cloudflare only |
-| Tested move to frankx.ai | `integration.patch` | Vercel, later |
+| Pages on frankx.ai, closed in production | `app/resources`, `app/advisory`, `app/mentorship` | Vercel |
 
 There is one copy of every sentence. The experiment never becomes a second source.
 
@@ -24,7 +24,7 @@ Both branches still exist, so nothing depends on this summary being complete.
 
 ## Hosting exception
 
-The estate standard is Vercel. Frank asked for this experiment on Cloudflare, so this is an exception with an end: it hosts five prerendered pages and one event endpoint, holds no data that matters, and closes when the pages move. It does not set a precedent for other sites. The architecture document and the registry in the private repositories could not be read in the session that built this, so the exception still needs recording there.
+The estate standard is Vercel. Frank asked for this experiment on Cloudflare, so this is an exception with an end: it hosts six prerendered pages and one event endpoint, holds no data that matters, and closes when the pages move. It does not set a precedent for other sites. The architecture document and the registry in the private repositories could not be read in the session that built this, so the exception still needs recording there.
 
 What was checked against Cloudflare's documentation on 29 December 2026:
 
@@ -67,46 +67,42 @@ Each step fails closed. Until the last one there is no address to visit.
 The code has no public phase. `PHASE` accepts `private` or `retired`; anything else returns 403. Opening the host takes a reviewed change plus Frank's approval of:
 
 - [ ] The name FrankX Advisory, after a Benelux trademark search (see `evidence.md`)
-- [ ] The €300 fee, and a fee or range for the mentorship
-- [ ] The five headlines
+- [ ] €300 for Private AI Strategy and €200 for Applied AI Mentorship, both including VAT
+- [ ] The headlines
 - [ ] The workshop photo: who took it, and permission to use it
-- [ ] The mentorship terms, which come from the Builder Sprint on `/coaching`
+- [ ] The cancellation terms, including the withdrawal rules for consumers in the EU
 
-An approved price is a dated record in `offers.ts`. Checkout stays null until one exists.
+There is no checkout. A request reaches Frank, who agrees a time and sends the invoice.
 
-## Overlap with pull request #1574
+## The offer
 
-#1574 was built at the same time and adds `/mentorship`, `/advisory`, two other tools and a section on `/resources`. The two branches merge without a code conflict, because this one changes no route. They disagree on the offer, and Frank has to choose:
+This branch contains pull request #1574 and settles the two versions of the offer. #1574's record won: `lib/sessions/offers.ts` is the only place with a price, a length or an address.
 
-| | This branch | #1574 |
+| | Private AI Strategy | Applied AI Mentorship |
 |---|---|---|
-| Applied AI Mentorship | Four weeks, one session a week, fee on request | One 45-minute session, €200 including VAT |
-| Private AI Strategy | 45 minutes, proposed €300, VAT not stated | 45 minutes, €300 including VAT |
-| Offer record | `lib/resource-studio/offers.ts` | `lib/sessions/offers.ts` |
-| `/advisory` | In `integration.patch` only | A route, 404 in production until opened |
+| Buyer | A founder or technology lead with one decision | An engineer or architect moving into applied AI |
+| Page | `/advisory` | `/mentorship` |
+| Session | 45 minutes, €300 including VAT | 45 minutes, €200 including VAT |
+| Result | A written recommendation | A written 30-day plan |
 
-After the choice, one offer record stays and the other is deleted. If #1574 merges first, `integration.patch` no longer applies and has to be redone: keep its `/advisory`, and add its two tools to this navigation.
+Why one session each and not a four-week mentorship: a buyer can judge a finished example and a fixed price in a minute, and Frank can deliver it without holding a month of calendar. The four-week version stays on `/coaching`. It can become the next step for people who have already bought one session.
 
-## Moving into frankx.ai
+What each page does, in order: says what the reader gets, shows the price and a finished example on the first screen, prints two whole packs, says who does the work with sources, explains the steps and the money, answers two objections, then asks one question. The form has one text box, a name and an address. A result from a tool travels with the request when the visitor leaves it attached.
 
-`integration.patch` is the whole move. It was applied to this branch, built and tested, then taken out again.
+The four packs are fictional and say so. Tests recompute their arithmetic. A cold reader found the first versions credited our own assumptions to the client; each strategy pack now names its weakest assumption and when to stop.
 
-| Page | Permanent address | Today |
-|---|---|---|
-| Home | `/resources` | Exists. Content changes, address, title and description do not |
-| Commitment check | `/resources/commitment-check` | New |
-| Where to run it | `/resources/where-to-run` | New |
-| Advisory | `/advisory` | New |
-| Experience | `/advisory/experience` | New |
+## Switching it on at frankx.ai
 
-1. `git apply docs/design/resource-studio-incubation/integration.patch`
-2. Run the gates, review a Vercel preview, merge.
-3. When production serves the pages, set `PHASE` to `retired`. The host then sends each address to its permanent one with a 301.
-4. Delete the Worker and `experiments/resource-studio/` when the redirects have served their purpose.
+| Setting on the Vercel project | Opens |
+|---|---|
+| `SESSION_OFFERS_OPEN=true` | `/advisory`, `/mentorship`, `/advisory/experience` and the request form |
+| `RESOURCE_STUDIO_OPEN=true` | The new `/resources`, `/resources/commitment-check`, `/resources/where-to-run`, `/advisory/experience` |
 
-The live `/resources` page links to about 40 other pages. The patch keeps that directory below the two tools. Dropping it would cost those pages their internal links.
+The pages are prerendered, so a change needs a redeploy. Unset both to go back. Any other value counts as off. Previews are open so the pages can be reviewed.
 
-The experiment is `noindex` and declares no canonical address. A canonical pointing at pages that do not exist yet would be ignored.
+The new `/resources` keeps its address, title, description and every link of the current page, and a test compares the two lists. When it has been live for a while, delete `components/resources/ResourcesHub.tsx`.
+
+When production serves the pages, set the Worker's `PHASE` to `retired`. It then sends each address to its permanent one with a 301. Delete the Worker and `experiments/resource-studio/` when the redirects have served their purpose. Until then the experiment is `noindex` and declares no canonical address.
 
 ## How far the commitment check can be trusted
 
@@ -116,7 +112,7 @@ It compares words and does not understand them. Expect false alarms on reworded 
 
 ## Measurement
 
-Six events with closed lists of values: opened, used, exported, instructions copied, offer viewed, request started. No pasted text, amounts, addresses or identities. On Cloudflare they go to Analytics Engine; on frankx.ai to the existing `trackEvent`. Do Not Track and Global Privacy Control stop them on the experiment.
+Eight events with closed lists of values. Tools: viewed, used, kept, instructions copied. Offers: opened from a tool, viewed, request started, request sent. The names match the other tools on frankx.ai, so one funnel covers all four. No pasted text, amounts, addresses or identities. On Cloudflare they go to Analytics Engine; on frankx.ai to the existing `trackEvent`. Do Not Track and Global Privacy Control stop them on the experiment.
 
 ## Commands
 
@@ -124,5 +120,5 @@ Six events with closed lists of values: opened, used, exported, instructions cop
 |---|---|
 | Shared rules | `pnpm run test:resource-studio` |
 | Worker and sign-in | `cd experiments/resource-studio && npm test` |
-| Browser, accessibility, screenshots | `npm run test:browser -- ../../docs/design/resource-studio-incubation/screens` |
+| Browser, accessibility, screenshots | `npm run test:browser -- <folder for screenshots>` |
 | Recompile graphics | `npm run graphics` |

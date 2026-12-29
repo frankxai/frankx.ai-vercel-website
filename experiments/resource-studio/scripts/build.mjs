@@ -24,8 +24,9 @@ await build({
       import { renderToString } from 'react-dom/server'
       import { Studio } from './components/resource-studio/Studio.tsx'
       export { PAGES, headFor } from './lib/resource-studio/routes.ts'
-      export { tokens, fonts } from './lib/resource-studio/tokens.ts'
-      export const render = (page) => renderToString(<Studio page={page} host="experiment" track={() => undefined} />)
+      export { tokens, themeVars } from './lib/resource-studio/tokens.ts'
+      import { EXPERIMENT_HOST } from './components/resource-studio/parts.tsx'
+      export const render = (page) => renderToString(<Studio {...EXPERIMENT_HOST} page={page} />)
     `,
   },
   platform: 'node',
@@ -33,7 +34,7 @@ await build({
   outfile: ssr,
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
 })
-const { PAGES, headFor, tokens, fonts, render } = await import(pathToFileURL(ssr).href)
+const { PAGES, headFor, tokens, themeVars, render } = await import(pathToFileURL(ssr).href)
 
 const client = await build({ ...shared, entryPoints: [resolve(HERE, 'client.tsx')], minify: true, format: 'esm', target: 'es2022', write: false })
 const put = (name, ext, data) => {
@@ -43,12 +44,11 @@ const put = (name, ext, data) => {
 }
 const script = put('studio', 'js', client.outputFiles[0].contents)
 
-const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 const fontUrls = FONT_FILES.map((f) => ({ ...f, url: put(basename(f.file, '.woff2'), 'woff2', readFileSync(resolve(HERE, f.file))) }))
 const theme = [
   ...fontUrls.map((f) => `@font-face{font-family:'${f.family}';font-style:normal;font-weight:${f.weight};font-display:swap;src:url(${f.url}) format('woff2')}`),
   `html,body{margin:0;background:${tokens.void}}`,
-  `.rs{${Object.entries(tokens).map(([k, v]) => `--rs-${kebab(k)}:${v}`).join(';')};${Object.entries(fonts).map(([k, v]) => `--rs-font-${k}:${v}`).join(';')}}`,
+  `.rs-shell{${Object.entries(themeVars()).map(([k, v]) => `${k}:${v}`).join(';')}}`,
 ].join('\n')
 const css = await build({
   stdin: { contents: `${theme}\n${readFileSync(resolve(ROOT, 'components/resource-studio/studio.css'), 'utf8')}`, loader: 'css' },
@@ -88,10 +88,10 @@ ${fontUrls.slice(0, 2).map((f) => `<link rel="preload" href="${f.url}" as="font"
 writeFileSync(resolve(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n')
 writeFileSync(
   resolve(DIST, '404.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | FrankX</title><link rel="stylesheet" href="${style}"></head><body><div class="rs"><main class="rs-main" style="margin:0"><h1>This page does not exist</h1><p class="rs-deck">The address may have changed. <a class="rs-text-link" href="/">See all resources</a></p></main></div></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | FrankX</title><link rel="stylesheet" href="${style}"></head><body><div class="rs-shell"><main class="rs rs-main" style="margin:0"><h1>This page does not exist</h1><p class="rs-deck">The address may have changed. <a class="rs-text-link" href="/">See all resources</a></p></main></div></body></html>`,
 )
 const images = resolve(DIST, 'images/resource-studio')
 mkdirSync(images, { recursive: true })
-for (const f of [...Object.keys(JSON.parse(readFileSync(resolve(IMAGES, 'manifest.json'), 'utf8')).graphics), 'frank-workshop-2025.webp']) copyFileSync(resolve(IMAGES, f), resolve(images, f))
+for (const f of [...Object.keys(JSON.parse(readFileSync(resolve(IMAGES, 'manifest.json'), 'utf8')).graphics), 'frank-workshop-2025.webp', 'frank-byline-2025.webp']) copyFileSync(resolve(IMAGES, f), resolve(images, f))
 
 console.log(`${PAGES.length} pages, script ${(client.outputFiles[0].contents.length / 1024).toFixed(0)} KB, styles ${(css.outputFiles[0].contents.length / 1024).toFixed(0)} KB`)

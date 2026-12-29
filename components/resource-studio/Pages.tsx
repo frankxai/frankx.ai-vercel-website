@@ -1,18 +1,16 @@
 'use client'
 
-import { useEffect } from 'react'
-
 import { CLAIMS, INDEPENDENCE, STANDING_LABEL, TRADEMARK_CREDIT } from '../../lib/resource-studio/experience.ts'
-import { ADVISORY_NAME, OFFERS, priceLabel, REQUEST_TERMS } from '../../lib/resource-studio/offers.ts'
-import { CANONICAL_ORIGIN, EXISTING_RESOURCES, type PageId } from '../../lib/resource-studio/routes.ts'
-import { Header, Icon, PageLink, RequestLink, useHost } from './parts.tsx'
+import { ADVISORY_NAME, minutesOf, OFFER_LIST, priceOf } from '../../lib/resource-studio/offers.ts'
+import { CANONICAL_ORIGIN, EXISTING_RESOURCES, FRANKX_TOOLS, type PageId } from '../../lib/resource-studio/routes.ts'
+import { Header, Icon, OfferLink, PageLink, useHost } from './parts.tsx'
 import { Threads, type Thread } from './Threads.tsx'
 
 const TOOLS: ReadonlyArray<{ id: Extract<PageId, 'commitment-check' | 'where-to-run'>; name: string; line: string; action: string; alt: string }> = [
   {
     id: 'commitment-check',
     name: 'Commitment check',
-    line: 'Find the owners, deadlines and dates that do not match your notes, before your client reads them.',
+    line: 'Find the owners and dates that do not match your notes, before your client reads them.',
     action: 'Check a draft',
     alt: 'Three lines of meeting notes joined to four lines of a draft. Two threads are broken: a Monday deadline and a May launch the notes never agreed.',
   },
@@ -26,10 +24,11 @@ const TOOLS: ReadonlyArray<{ id: Extract<PageId, 'commitment-check' | 'where-to-
 ]
 
 export function Home() {
+  const { host, Link, offersOpen } = useHost()
   return (
     <>
       <Header title="Check an AI draft. Decide where your AI runs.">
-        Two tools for the moment before you put your name to something. They run in your browser, and what you type stays there.
+        Free tools to use before you send or sign off. No account, no email, and what you type stays in your browser.
       </Header>
       <div className="rs-shelf">
         {TOOLS.map((t) => (
@@ -48,95 +47,41 @@ export function Home() {
           </article>
         ))}
       </div>
-      <section className="rs-split" aria-labelledby="home-advisory">
-        <h2 id="home-advisory">{ADVISORY_NAME}</h2>
-        <div>
-          <p>Some decisions need a second person in the room. I work one to one with people who own one: a single session to settle it, or four weeks to build it.</p>
-          <p>
-            <PageLink to="advisory" className="rs-text-link">
-              See both ways to work together
-            </PageLink>
-          </p>
-        </div>
-      </section>
-    </>
-  )
-}
-
-const PHOTO = { src: '/images/resource-studio/frank-workshop-2025.webp', width: 1500, height: 1125 }
-
-export function Advisory() {
-  const { track } = useHost()
-  useEffect(() => {
-    const seen = new Set<string>()
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const offer = (e.target as HTMLElement).dataset.offer
-          if (!e.isIntersecting || !offer || seen.has(offer)) continue
-          seen.add(offer)
-          track('offer_viewed', { offer })
-        }
-      },
-      { threshold: 0.35 },
-    )
-    document.querySelectorAll('[data-offer]').forEach((n) => observer.observe(n))
-    return () => observer.disconnect()
-  }, [track])
-
-  return (
-    <>
-      <div className="rs-opening">
-        <Header title="Settle an AI decision, or build the system, with Frank">
-          I’m Frank Riemer, an AI Architect in Amsterdam. {ADVISORY_NAME} is me, working one to one with the person who owns the result.
-        </Header>
-        <figure>
-          <img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt="Frank Riemer explaining an idea beside a flip chart, facing the people in the room" fetchPriority="high" />
-          <figcaption>Leading a workshop, 2025</figcaption>
-        </figure>
-      </div>
-
-      {OFFERS.map((o, i) => (
-        <section key={o.id} id={o.id} className="rs-offer" data-offer={o.id} aria-labelledby={`${o.id}-title`}>
+      {host === 'frankx' && (
+        <ul className="rs-more">
+          {FRANKX_TOOLS.map((t) => (
+            <li key={t.path}>
+              <img src={t.cover} width={1600} height={1000} alt="" loading="lazy" />
+              <h2>
+                <Link href={t.path}>{t.label}</Link>
+              </h2>
+              <p>{t.line}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {offersOpen && (
+        <section className="rs-offers" aria-labelledby="home-advisory">
           <div>
-            <h2 id={`${o.id}-title`}>{o.name}</h2>
-            <p className="rs-promise">{o.promise}</p>
-            <p>{o.forWhom}</p>
-            <p className="rs-terms">
-              <strong>{o.format}</strong>
-              {priceLabel(o.price)}
-            </p>
-            <RequestLink offerId={o.id} from="advisory" quiet={i > 0} />
+            <h2 id="home-advisory">{ADVISORY_NAME}</h2>
+            <p>One question, 45 minutes with me, and an answer in writing.</p>
           </div>
-          <dl className="rs-timeline">
-            {o.steps.map((s) => (
-              <div key={s.when}>
-                <dt>{s.when}</dt>
-                <dd>{s.what}</dd>
-              </div>
+          <ul>
+            {OFFER_LIST.map((o) => (
+              <li key={o.key}>
+                <h3>{o.name}</h3>
+                <p>{o.promise}</p>
+                <p className="rs-note">
+                  {minutesOf(o.key)} minutes, {priceOf(o.key)}
+                </p>
+                <OfferLink session={o.key} from="home" className="rs-text-link">
+                  See a finished example
+                </OfferLink>
+              </li>
             ))}
-            <div>
-              <dt>Not included</dt>
-              <dd>{o.notIncluded}</dd>
-            </div>
-          </dl>
+          </ul>
         </section>
-      ))}
-
-      <section className="rs-split" aria-labelledby="advisory-terms">
-        <h2 id="advisory-terms">Before you write</h2>
-        <div>
-          <p>{REQUEST_TERMS}</p>
-          <p>
-            Want to see how I think first? Try a tool, or read{' '}
-            <PageLink to="experience" className="rs-text-link">
-              my experience with its sources
-            </PageLink>
-            .
-          </p>
-          <p className="rs-note">{INDEPENDENCE}</p>
-        </div>
-      </section>
+      )}
     </>
   )
 }
@@ -144,6 +89,7 @@ export function Advisory() {
 const CLAIM_THREADS: Thread[] = CLAIMS.map((c) => ({ from: `c-${c.id}`, to: `s-${c.id}`, tone: 'good' }))
 
 export function Experience() {
+  const { offersOpen } = useHost()
   return (
     <>
       <Header title="Enterprise AI experience you can check">
@@ -180,11 +126,13 @@ export function Experience() {
         <div>
           <p>{INDEPENDENCE}</p>
           <p className="rs-note">{TRADEMARK_CREDIT}</p>
-          <p>
-            <PageLink to="advisory" className="rs-text-link">
-              Work with me
-            </PageLink>
-          </p>
+          {offersOpen && (
+            <p>
+              <OfferLink session="strategy" from="experience" className="rs-text-link">
+                See what a session gives you
+              </OfferLink>
+            </p>
+          )}
         </div>
       </section>
     </>

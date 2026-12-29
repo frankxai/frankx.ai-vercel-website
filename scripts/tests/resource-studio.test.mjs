@@ -6,11 +6,13 @@ import test from 'node:test'
 import { checkFollowUp, MAX_LENGTH, SAMPLE_DRAFTS, SAMPLE_NOTES, summarise } from '../../lib/resource-studio/commitment-check.ts'
 import { findDetails } from '../../lib/resource-studio/details.ts'
 import { compareCost, decide, decisionMemo, QUESTIONS, SAMPLE_ANSWERS } from '../../lib/resource-studio/where-to-run.ts'
-import { canCheckout, OFFERS, priceLabel, requestHref } from '../../lib/resource-studio/offers.ts'
+import { OFFER_LIST, packsFor, priceOf, requestMail } from '../../lib/resource-studio/offers.ts'
+import { studioOpen } from '../../lib/resource-studio/release.ts'
+import { SESSION_OFFERS } from '../../lib/sessions/offers.ts'
 import { CLAIMS } from '../../lib/resource-studio/experience.ts'
 import { EVENT_VALUES, funnelFor, readEvent } from '../../lib/resource-studio/events.ts'
-import { headFor, PAGES, retiredRedirect } from '../../lib/resource-studio/routes.ts'
-import { contrast, tailwindSource, tokens } from '../../lib/resource-studio/tokens.ts'
+import { FRANKX_TOOLS, headFor, PAGES, retiredRedirect } from '../../lib/resource-studio/routes.ts'
+import { contrast, tailwindSource, tokens, paper } from '../../lib/resource-studio/tokens.ts'
 
 const draft = (commitment, message, open = '') =>
   `COMMITMENTS\n${commitment}\n\nOPEN QUESTIONS\n${open}\n\nMESSAGE\n${message}`
@@ -264,25 +266,58 @@ test('no cost comparison is shown until all four amounts are real numbers', () =
 
 // ---- Offers ------------------------------------------------------------------------------------
 
-test('nothing can be bought: no checkout, and an unapproved price is labelled as proposed', () => {
-  for (const o of OFFERS) {
-    assert.equal(o.checkout, null)
-    assert.equal(canCheckout(o), false)
-    if (o.price.state === 'proposed') assert.match(priceLabel(o.price), /^Proposed fee/)
-    assert.notEqual(o.price.state, 'approved')
+test('price, length and address have one source, and no studio file repeats a price', () => {
+  for (const o of OFFER_LIST) {
+    assert.equal(priceOf(o.key), `€${SESSION_OFFERS[o.key].priceEur} including VAT`)
+    assert.equal(PAGES.find((p) => p.id === o.key).canonical, SESSION_OFFERS[o.key].path)
   }
-  const approval = { by: 'x', on: 'x', record: 'x' }
-  assert.equal(canCheckout({ ...OFFERS[0], checkout: { url: 'https://x', approval } }), false)
+  const text = readdirSync('components/resource-studio').map((f) => readFileSync(`components/resource-studio/${f}`, 'utf8')).join('\n') + readFileSync('lib/resource-studio/offers.ts', 'utf8')
+  assert.doesNotMatch(text, /€\s?[23]00\b/)
+  assert.doesNotMatch(text, /stripe|polar\.sh|checkout/i, 'nothing can be bought here')
 })
 
-test('the request is an editable draft to Frank and asks for nothing confidential', () => {
-  for (const o of OFFERS) {
-    const url = new URL(requestHref(o, 'Commitment check'))
-    assert.equal(url.pathname, 'frank@frankx.ai')
-    const body = decodeURIComponent(url.search.split('body=')[1])
-    assert.match(body, /nothing confidential/)
-    assert.match(body, /I came from: Commitment check/)
+test('every figure at the top of an offer page comes from the finished example below it', () => {
+  for (const o of OFFER_LIST) {
+    const pack = JSON.stringify(packsFor(o.key)[0]).replace(/sixteen/g, '16').replace(/twenty/gi, '20').replace(/\bsix\b/gi, 'six')
+    const figures = JSON.stringify(o.exchange).match(/\d[\d,]*/g) ?? []
+    assert.ok(figures.length)
+    for (const f of figures) assert.ok(pack.includes(f), `${o.key}: ${f}`)
   }
+})
+
+test('offer headlines say what the reader gets, and stay out of banned territory', () => {
+  for (const o of OFFER_LIST) {
+    assert.doesNotMatch(o.headline, /[?!]/)
+    assert.ok(o.headline.length <= 60)
+    assert.ok(o.limits.length >= 3 && o.questions.length >= 2)
+    assert.doesNotMatch(JSON.stringify(o), /unlock|elevate|transform|seamless|guarantee[sd]? (?!saving)|limited (time|spots)|only \d+ (left|spots)/i)
+  }
+})
+
+test('the email draft carries the question and an attached result, and goes to Frank', () => {
+  const url = new URL(requestMail('strategy', 'Build or buy?', 'Where to run it: Hosted API'))
+  assert.equal(url.pathname, 'frank@frankx.ai')
+  const body = decodeURIComponent(url.search.split('body=')[1])
+  assert.match(body, /Build or buy\?[\s\S]*From a FrankX resource:[\s\S]*Hosted API/)
+})
+
+// ---- Release switch ----------------------------------------------------------------------------
+
+test('production stays as it is until the founder switches the studio on', () => {
+  assert.equal(studioOpen({ VERCEL_ENV: 'production', NODE_ENV: 'production' }), false)
+  assert.equal(studioOpen({ NODE_ENV: 'production' }), false)
+  assert.equal(studioOpen({ VERCEL_ENV: 'production', RESOURCE_STUDIO_OPEN: '1' }), false)
+  assert.equal(studioOpen({ VERCEL_ENV: 'production', RESOURCE_STUDIO_OPEN: 'true' }), true)
+  assert.match(readFileSync('app/resources/page.tsx', 'utf8'), /if \(!studioOpen\(\)\) return <ResourcesHub \/>/)
+  for (const p of ['resources/commitment-check', 'resources/where-to-run', 'advisory/experience'])
+    assert.match(readFileSync(`app/${p}/page.tsx`, 'utf8'), /if \(!studioOpen\(\).*\) notFound\(\)\n  return/)
+})
+
+test('the new /resources page keeps every link of the current one', () => {
+  const links = (f) => [...readFileSync(f, 'utf8').matchAll(/href(?::|=)\s?["']((?:\/|https:)[^"']+)["']/g)].map((m) => m[1])
+  const kept = new Set([...links('components/resource-studio/ResourcesDirectory.tsx'), ...FRANKX_TOOLS.map((t) => t.path)])
+  const missing = [...new Set(links('components/resources/ResourcesHub.tsx'))].filter((l) => !kept.has(l))
+  assert.deepEqual(missing, [])
 })
 
 // ---- Experience --------------------------------------------------------------------------------
@@ -306,29 +341,29 @@ test('figures without a public source stay out of the studio', () => {
 // ---- Events, routes, tokens --------------------------------------------------------------------
 
 test('events accept only listed values, so pasted text cannot get through', () => {
-  assert.ok(readEvent({ name: 'resource_opened', props: { resource: 'where-to-run' } }))
+  assert.ok(readEvent({ name: 'resource_viewed', props: { resource: 'where-to-run' } }))
   for (const bad of [
     null,
     'x',
     { name: 'nope', props: {} },
     { name: 'toString', props: {} },
-    { name: 'resource_opened', props: {} },
-    { name: 'resource_opened', props: { resource: 'Maya agreed to share the demo' } },
-    { name: 'resource_opened', props: { resource: 'where-to-run', notes: 'secret' } },
-    { name: 'resource_opened', props: ['where-to-run'] },
+    { name: 'resource_viewed', props: {} },
+    { name: 'resource_viewed', props: { resource: 'Maya agreed to share the demo' } },
+    { name: 'resource_viewed', props: { resource: 'where-to-run', notes: 'secret' } },
+    { name: 'resource_viewed', props: ['where-to-run'] },
   ])
     assert.equal(readEvent(bad), null, JSON.stringify(bad))
-  assert.equal(Object.keys(EVENT_VALUES).length, 6)
+  assert.equal(Object.keys(EVENT_VALUES).length, 8)
 })
 
-test('the funnel counts requests back to the tool they started from', () => {
+test('the funnel counts offer visits back to the tool they started from', () => {
   const e = (name, props) => readEvent({ name, props })
   const f = funnelFor('where-to-run', [
-    e('resource_opened', { resource: 'where-to-run' }),
-    e('resource_opened', { resource: 'commitment-check' }),
-    e('offer_request_started', { offer: 'private-ai-strategy', from: 'where-to-run' }),
+    e('resource_viewed', { resource: 'where-to-run' }),
+    e('resource_viewed', { resource: 'commitment-check' }),
+    e('resource_offer_opened', { offer: 'strategy', resource: 'where-to-run' }),
   ])
-  assert.deepEqual(f, { opened: 1, used: 0, exported: 0, requested: 1 })
+  assert.deepEqual(f, { viewed: 1, used: 0, kept: 0, offerOpened: 1 })
 })
 
 test('the experiment is never indexed and never points a canonical at a page that does not exist', () => {
@@ -360,6 +395,9 @@ test('studio colours match tailwind.config.js and pass contrast', () => {
   for (const bg of ['void', 'space', 'elevated'])
     for (const fg of ['text', 'textSoft', 'textQuiet', 'accent', 'warn'])
       assert.ok(contrast(tokens[fg], tokens[bg]) >= 4.5, `${fg} on ${bg}`)
+  for (const bg of ['void', 'space'])
+    for (const fg of ['text', 'textSoft', 'textQuiet', 'accent', 'warn'])
+      assert.ok(contrast(paper[fg], paper[bg]) >= 4.5, `${fg} on paper ${bg}`)
   assert.ok(contrast(tokens.onAccent, tokens.accent) >= 4.5)
   assert.ok(contrast(tokens.lineStrong, tokens.space) >= 3, 'control borders')
 })

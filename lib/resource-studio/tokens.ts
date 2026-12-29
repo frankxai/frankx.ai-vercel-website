@@ -22,6 +22,24 @@ export const tokens = {
   onAccent: '#04130d',
 } as const
 
+/** The same roles on paper, for a document the reader keeps. */
+export const paper: Record<keyof typeof tokens, string> = {
+  ...tokens,
+  void: '#f3efe6',
+  space: '#e8e1d2',
+  elevated: '#e8e1d2',
+  subtle: '#ddd4c1',
+  accent: '#0b6b4d',
+  accentStrong: '#085239',
+  warn: '#8a4b00',
+  text: '#171915',
+  textSoft: '#3b3f37',
+  textQuiet: '#4e5149',
+  line: '#d3cbb9',
+  lineStrong: '#75776c',
+  onAccent: '#ffffff',
+}
+
 export type TokenName = keyof typeof tokens
 
 export const tailwindSource: Partial<Record<TokenName, string>> = {
@@ -39,6 +57,15 @@ export const fonts = {
   body: "'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif",
   mono: "'JetBrains Mono', ui-monospace, monospace",
 } as const
+
+const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+
+/** The CSS variables studio.css reads. Each host supplies its own font stacks. */
+export const themeVars = (type: Record<keyof typeof fonts, string> = fonts): Record<string, string> => ({
+  ...Object.fromEntries(Object.entries(tokens).map(([k, v]) => [`--rs-${kebab(k)}`, v])),
+  ...Object.fromEntries(Object.entries(paper).map(([k, v]) => [`--rs-paper-${kebab(k)}`, v])),
+  ...Object.fromEntries(Object.entries(type).map(([k, v]) => [`--rs-font-${k}`, v])),
+})
 
 const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
 

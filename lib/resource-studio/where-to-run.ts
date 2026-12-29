@@ -259,3 +259,9 @@ export function decisionMemo(a: Answers): string {
     '',
   ].join('\n')
 }
+
+/** The result in a few lines, for a request the reader chooses to send. */
+export function decisionSummary(a: Answers): string {
+  const p = decide(a)
+  return [`Where to run it: ${p.headline}. ${p.reason}`, ...QUESTIONS.map((q) => `${q.label} ${answerLabel(q.id, a[q.id])}`), p.costNote].join('\n')
+}

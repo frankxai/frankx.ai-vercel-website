@@ -139,7 +139,7 @@ test('the contact form does not list the paid sessions', () => {
 })
 
 test('sample packs keep to the promised contents', () => {
-  assert.equal(SAMPLE_PACKS.length, 3)
+  assert.equal(SAMPLE_PACKS.length, 4)
   for (const pack of SAMPLE_PACKS) {
     assert.ok(pack.resources.length >= 3 && pack.resources.length <= 5)
     assert.ok(pack.table.length >= 3)
@@ -164,6 +164,25 @@ test('the founder example adds up, using the figures printed in the pack', () =>
   assert.equal(number(sum, /or €(\d+) a month/), monthly)
   assert.equal(number(sum, /is ([\d.]+) months/), Number((build / monthly).toFixed(1)))
   assert.match(pack.answer, /sixteen months/)
+})
+
+test('the weakest assumption in the founder example is worked out correctly', () => {
+  const pack = SAMPLE_PACKS.find((p) => p.id === 'founder-quote-assistant')
+  const months = 15000 / ((120 * 0.4 * (25 - 12) * 45) / 60)
+  assert.match(pack.points[1].body, new RegExp(`four in ten, with 12 minutes of checking, payback takes ${Math.round(months)} months`))
+  assert.equal(20 * 0.6, 12)
+  assert.match(pack.leaveOut, /Fewer than 12 usable drafts out of 20/)
+})
+
+test('the CTO example adds up', () => {
+  const pack = SAMPLE_PACKS.find((p) => p.id === 'cto-support-agent')
+  const solved = 1800 * 0.4
+  const monthly = Math.round(solved * 0.9)
+  const build = 2 * 8 * 5 * 700
+  assert.match(pack.points[0].body, new RegExp(`${solved} tickets at €0.90, or €${monthly} a month`))
+  assert.ok(pack.points[0].body.includes(`€${build.toLocaleString('en-GB')}`))
+  assert.ok(pack.points[0].body.includes(`${Math.round(build / monthly)} months`))
+  assert.ok(build / (monthly * 10) < 9)
 })
 
 test('closed session pages are not advertised by the generated route index', async () => {

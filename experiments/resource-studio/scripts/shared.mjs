@@ -17,9 +17,10 @@ export const FONT_FILES = [
 /** Changes when the tool output, the layout code or a colour changes. */
 export async function graphicSource(id) {
   const { graphicModel } = await import(resolve(ROOT, 'lib/resource-studio/graphics.ts'))
+  const { tokens, fonts } = await import(resolve(ROOT, 'lib/resource-studio/tokens.ts'))
   return sha(
     JSON.stringify(graphicModel(id)) +
       readFileSync(resolve(ROOT, 'lib/resource-studio/graphics.ts'), 'utf8') +
-      readFileSync(resolve(ROOT, 'lib/resource-studio/tokens.ts'), 'utf8'),
+      JSON.stringify([tokens, fonts]),
   )
 }

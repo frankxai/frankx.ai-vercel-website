@@ -92,6 +92,12 @@ export function compileGraphic(id: GraphicId, format: FormatId, measure: Measure
     write('FrankX Resources', pad, height - pad - 6, inner, { size: 23, fill: tokens.textQuiet })
   }
   const bottom = height - pad - (format === 'social' ? 42 : 0)
+  if (format === 'wide') {
+    const [left, right] = id === 'commitment-check' ? ['Your notes', 'The AI’s draft'] : ['Your answers', 'Where it can run']
+    write(left, pad, top + 14, inner * 0.36, { size: small, fill: tokens.textQuiet })
+    write(right, pad + inner * (id === 'commitment-check' ? 0.56 : 0.54), top + 14, inner * 0.44, { size: small, fill: tokens.textQuiet })
+    top += 78
+  }
 
   if (id === 'commitment-check') {
     const result = checkFollowUp(SAMPLE_NOTES, SAMPLE_DRAFTS.invented.text)

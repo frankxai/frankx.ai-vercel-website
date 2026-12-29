@@ -7,7 +7,7 @@ import { graphicSource, HERE, IMAGES, sha } from '../scripts/shared.mjs'
 import { startSite } from './harness.mjs'
 
 const config = JSON.parse(readFileSync(resolve(HERE, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$|(?<=[,{\s])\/\/ .*$/gm, ''))
-const PATHS = ['/', '/commitment-check', '/where-to-run', '/advisory', '/experience']
+const PATHS = ['/', '/commitment-check', '/where-to-run', '/advisory', '/mentorship', '/experience']
 
 describe('private phase', () => {
   let site
@@ -53,8 +53,7 @@ describe('private phase', () => {
     for (const path of PATHS) {
       const html = await (await site.get(path)).text()
       for (const [, url] of html.matchAll(/(?:href|src|srcSet|content)="(\/[^"#]*)(?:#[^"]*)?"/g)) seen.add(url)
-      for (const [, id] of html.matchAll(/href="(?:\/advisory)?#([^"]+)"/g))
-        assert.match(await (await site.get(id.startsWith('rs-') ? path : '/advisory')).text(), new RegExp(`id="${id}"`))
+      for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"`))
     }
     for (const url of seen) assert.equal((await site.get(url)).status, 200, url)
     assert.ok(seen.size > 12)
@@ -63,7 +62,8 @@ describe('private phase', () => {
 
   test('claims, prices and trademark wording reach the page', async () => {
     const advisory = await (await site.get('/advisory')).text()
-    assert.match(advisory, /Proposed fee €300/)
+    assert.match(advisory, /€300 including VAT/)
+    assert.match(await (await site.get('/mentorship')).text(), /€200 including VAT/)
     assert.doesNotMatch(advisory, /checkout|buy now/i)
     const experience = await (await site.get('/experience')).text()
     assert.match(experience, /not affiliated with, endorsed by or sponsored by Oracle/)
@@ -72,11 +72,11 @@ describe('private phase', () => {
 
   test('events accept the contract and nothing else', async () => {
     const send = (body, headers = {}) => site.get('/api/event', { method: 'POST', body, headers: { origin: site.base, ...headers } })
-    const good = JSON.stringify({ name: 'resource_opened', props: { resource: 'where-to-run' } })
+    const good = JSON.stringify({ name: 'resource_viewed', props: { resource: 'where-to-run' } })
     assert.equal((await send(good)).status, 204)
     assert.equal((await send(good, { origin: 'https://evil.example' })).status, 403)
     assert.equal((await send('{')).status, 400)
-    assert.equal((await send(JSON.stringify({ name: 'resource_opened', props: { resource: 'my client notes' } }))).status, 400)
+    assert.equal((await send(JSON.stringify({ name: 'resource_viewed', props: { resource: 'my client notes' } }))).status, 400)
     assert.equal((await send(JSON.stringify({ name: 'x'.repeat(600) }))).status, 413)
     assert.equal((await site.get('/api/event')).status, 405)
     assert.equal((await site.get('/', { method: 'DELETE' })).status, 405)

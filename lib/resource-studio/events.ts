@@ -1,21 +1,22 @@
 /**
- * The measurement contract, the same on both hosts.
+ * The measurement contract, the same on both hosts and for every tool in the studio.
  *
- * Six events, closed lists of values, no free text. The text a visitor pastes, the amounts they
- * type and the file they download are never properties. frankx.ai sends these through
- * `trackEvent`; the Cloudflare experiment posts them to its own Worker. Both call `readEvent`.
+ * Closed lists of values, no free text. The text a visitor pastes, the amounts they type and the
+ * file they download are never properties. frankx.ai sends these through `trackEvent`; the
+ * Cloudflare experiment posts them to its own Worker. Both call `readEvent`.
  */
+const RESOURCE = ['commitment-check', 'where-to-run'] as const
+const OFFER = ['strategy', 'mentorship'] as const
 
 export const EVENT_VALUES = {
-  resource_opened: { resource: ['commitment-check', 'where-to-run'] },
-  resource_used: { resource: ['commitment-check', 'where-to-run'], with: ['sample', 'own'] },
-  resource_exported: { resource: ['commitment-check', 'where-to-run'], outcome: ['clear', 'needs-work'] },
+  resource_viewed: { resource: RESOURCE },
+  resource_used: { resource: RESOURCE, with: ['sample', 'own'] },
+  resource_kept: { resource: RESOURCE, outcome: ['clear', 'needs-work'] },
   instructions_copied: { resource: ['commitment-check'] },
-  offer_viewed: { offer: ['private-ai-strategy', 'applied-ai-mentorship'] },
-  offer_request_started: {
-    offer: ['private-ai-strategy', 'applied-ai-mentorship'],
-    from: ['commitment-check', 'where-to-run', 'advisory', 'experience', 'home'],
-  },
+  resource_offer_opened: { resource: [...RESOURCE, 'home', 'experience'], offer: OFFER },
+  offer_viewed: { offer: OFFER },
+  booking_started: { offer: OFFER },
+  intake_submitted: { intent: OFFER },
 } as const
 
 export type EventName = keyof typeof EVENT_VALUES
@@ -40,15 +41,10 @@ export function readEvent(input: unknown): StudioEvent | null {
   return { name: name as EventName, props: clean }
 }
 
-export type Funnel = { opened: number; used: number; exported: number; requested: number }
+export type Funnel = { viewed: number; used: number; kept: number; offerOpened: number }
 
 /** Counts of actions, not people. Neither host stores an identifier that could join them up. */
 export function funnelFor(resource: string, events: readonly StudioEvent[]): Funnel {
-  const count = (name: EventName, key: string) => events.filter((e) => e.name === name && e.props[key] === resource).length
-  return {
-    opened: count('resource_opened', 'resource'),
-    used: count('resource_used', 'resource'),
-    exported: count('resource_exported', 'resource'),
-    requested: count('offer_request_started', 'from'),
-  }
+  const count = (name: EventName) => events.filter((e) => e.name === name && e.props.resource === resource).length
+  return { viewed: count('resource_viewed'), used: count('resource_used'), kept: count('resource_kept'), offerOpened: count('resource_offer_opened') }
 }

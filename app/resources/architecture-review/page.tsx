@@ -1,5 +1,8 @@
+import '@/components/resource-studio/studio.css'
+
 import { ArchitectureReview } from '@/components/resource-studio/ArchitectureReview'
-import { StudioShell } from '@/components/resource-studio/StudioShell'
+import { FrankxStudio } from '@/components/resource-studio/FrankxStudio'
+import { studioOpen } from '@/lib/resource-studio/release'
 import { createMetadata } from '@/lib/seo'
 import { sessionOffersOpen } from '@/lib/sessions/offers'
 
@@ -24,9 +27,9 @@ const PRINT = `@media print {
 export default function ArchitectureReviewPage() {
   const open = sessionOffersOpen()
   return (
-    <StudioShell current="/resources/architecture-review" sessionsOpen={open}>
+    <FrankxStudio page={{ href: '/resources/architecture-review' }} studioOpen={studioOpen()} offersOpen={open}>
       <style>{PRINT}</style>
       <ArchitectureReview sessionsOpen={open} />
-    </StudioShell>
+    </FrankxStudio>
   )
 }

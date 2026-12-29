@@ -1,5 +1,8 @@
+import '@/components/resource-studio/studio.css'
+
 import { CareerNavigator } from '@/components/resource-studio/CareerNavigator'
-import { StudioShell } from '@/components/resource-studio/StudioShell'
+import { FrankxStudio } from '@/components/resource-studio/FrankxStudio'
+import { studioOpen } from '@/lib/resource-studio/release'
 import { createMetadata } from '@/lib/seo'
 import { sessionOffersOpen } from '@/lib/sessions/offers'
 
@@ -24,9 +27,9 @@ const PRINT = `@media print {
 export default function CareerNavigatorPage() {
   const open = sessionOffersOpen()
   return (
-    <StudioShell current="/resources/career-navigator" sessionsOpen={open}>
+    <FrankxStudio page={{ href: '/resources/career-navigator' }} studioOpen={studioOpen()} offersOpen={open}>
       <style>{PRINT}</style>
       <CareerNavigator sessionsOpen={open} />
-    </StudioShell>
+    </FrankxStudio>
   )
 }

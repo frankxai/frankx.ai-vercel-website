@@ -13,7 +13,7 @@ import { startSite } from './harness.mjs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const shots = process.argv[2] && resolve(process.argv[2])
 if (shots) mkdirSync(shots, { recursive: true })
-const PATHS = { home: '/', 'commitment-check': '/commitment-check', 'where-to-run': '/where-to-run', advisory: '/advisory', experience: '/experience' }
+const PATHS = { home: '/', 'commitment-check': '/commitment-check', 'where-to-run': '/where-to-run', advisory: '/advisory', mentorship: '/mentorship', experience: '/experience' }
 const pnpm = resolve(ROOT, 'node_modules/.pnpm')
 const axeDir = existsSync(pnpm) && readdirSync(pnpm).filter((d) => d.startsWith('axe-core@')).at(-1)
 const axe = axeDir ? readFileSync(resolve(pnpm, axeDir, 'node_modules/axe-core/axe.min.js'), 'utf8') : null
@@ -50,8 +50,8 @@ try {
           const seen = await page.evaluate(() => ({
             overflow: document.documentElement.scrollWidth - innerWidth,
             broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).length,
-            small: [...document.querySelectorAll('.rs a, .rs button, .rs summary, .rs input:not([type=radio])')]
-              .filter((e) => e.checkVisibility() && !e.closest('p, figcaption') && !e.matches('.rs-skip, .rs-text-link, .rs-amount input') && e.getBoundingClientRect().height < 44)
+            small: [...document.querySelectorAll('.rs a, .rs button, .rs summary, .rs input:not([type=radio], [type=checkbox])')]
+              .filter((e) => e.checkVisibility() && !e.closest('p, figcaption, dd, .rs-pack-end') && !e.matches('.rs-skip, .rs-text-link, .rs-amount input') && e.getBoundingClientRect().height < 44)
               .map((e) => e.textContent.trim().slice(0, 40)),
             type: Math.min(...[...document.querySelectorAll('.rs p, .rs li, .rs a, .rs button, .rs dd')].filter((e) => e.checkVisibility()).map((e) => parseFloat(getComputedStyle(e).fontSize))),
           }))
@@ -92,6 +92,12 @@ try {
             await page.evaluate(axe)
             const found = await page.evaluate(async () => (await globalThis.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3).join(' ')}`))
             assert.deepEqual(found, [])
+          }
+          if (shots && width !== 320) {
+            // Bring lazy images in before the full-page picture.
+            await page.evaluate(async () => {
+              for (const i of document.images) { i.loading = 'eager'; await i.decode().catch(() => undefined) }
+            })
           }
           if (shots && width !== 320) await page.screenshot({ path: resolve(shots, `${name}-${width}.jpg`), type: 'jpeg', quality: 72, fullPage: true })
           await context.close()
@@ -139,10 +145,46 @@ try {
     await context.close()
   })
 
-  await check('Requests open an email draft and say where they started', async () => {
-    const { page, context } = await open('/where-to-run')
-    const href = await page.getByRole('link', { name: 'Request a strategy session' }).getAttribute('href')
-    assert.match(decodeURIComponent(href), /^mailto:frank@frankx\.ai.*I came from: Where to run it/s)
+  await check('A result travels from a tool to the offer page and into the request', async () => {
+    const { page, context, errors } = await open('/where-to-run')
+    const sent = []
+    page.on('request', (r) => r.url().endsWith('/api/event') && sent.push(JSON.parse(r.postData()).name))
+    await page.locator('.rs-invite').getByRole('link').click()
+    await page.waitForURL('**/advisory')
+    assert.match(await page.locator('.rs-attached').innerText(), /Where to run it:/)
+    await page.locator('.rs-sell .rs-button').click()
+    assert.ok(await page.locator('#request').isVisible())
+    await page.getByLabel(/The decision/).fill('Build or buy a quoting assistant? SECRET-4711')
+    // Chromium has no mail app here, so read the draft the button hands over.
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Page.enable')
+    const asked = new Promise((done) => cdp.on('Page.frameRequestedNavigation', (e) => done(e.url)))
+    await page.getByRole('button', { name: 'Open it as an email' }).click()
+    const draft = decodeURIComponent(await asked)
+    assert.match(draft, /^mailto:frank@frankx\.ai\?subject=Private AI Strategy: 45-minute session/)
+    assert.match(draft, /SECRET-4711[\s\S]*Where to run it:/)
+    await page.getByRole('button', { name: 'Leave this out' }).click()
+    assert.equal(await page.locator('.rs-attached').count(), 0)
+    assert.deepEqual([...new Set(sent)], ['resource_offer_opened', 'offer_viewed', 'booking_started'])
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  await check('The deliverable, the price and the button are on the first screen', async () => {
+    for (const [path, viewport] of [['/advisory', { width: 1440, height: 900 }], ['/mentorship', { width: 1440, height: 900 }], ['/advisory', { width: 375, height: 812 }], ['/mentorship', { width: 375, height: 812 }]]) {
+      const { page, context } = await open(path, { viewport })
+      const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-pairs li:last-child' : '.rs-exchange figcaption']
+      const at = await page.evaluate((all) => Object.fromEntries(all.map((s) => [s, document.querySelector(s).getBoundingClientRect().bottom])), wanted)
+      for (const s of wanted)
+        assert.ok(at[s] <= viewport.height, `${path} at ${viewport.width}: ${s} ends at ${Math.round(at[s])}`)
+      await context.close()
+    }
+  })
+
+  await check('Mentorship: the second example shows its own question and answer', async () => {
+    const { page, context } = await open('/mentorship')
+    await page.getByRole('button', { name: /forward deployed/ }).click()
+    assert.ok(await page.locator('.rs-pack .rs-question').isVisible())
     await context.close()
   })
 

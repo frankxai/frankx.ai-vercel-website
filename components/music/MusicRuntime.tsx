@@ -102,7 +102,7 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const onBooks = pathname === '/books' || pathname.startsWith('/books/')
   const onBlueprints = pathname === '/blueprints'
   const onOrchestratorLab = pathname === '/orchestrator-lab'
-  const onStudio = ['/mentorship', '/advisory', '/resources/career-navigator', '/resources/architecture-review'].includes(pathname)
+  const onStudio = ['/mentorship', '/advisory', '/resources/career-navigator', '/resources/architecture-review', '/resources/commitment-check', '/resources/where-to-run', '/advisory/experience'].includes(pathname)
   // Reading surfaces keep the corner chip until the reader opens the player.
   // A wide bar covers the last shelf row at 375 and 1440.
   // /blueprints uses the same chip so the dock cannot cover a card price.

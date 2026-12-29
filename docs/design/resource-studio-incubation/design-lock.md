@@ -12,8 +12,12 @@ Three directions were compared, see `directions/`:
 
 Locked: fixed sidebar on the left, a menu from 1080 px down. FrankX dark surfaces from `tailwind.config.js`, copied into `tokens.ts` and held equal by a test. Emerald means supported or act. Amber means not supported or ruled out, and always comes with an icon and words. Poppins for headings, Inter for the rest, body text 16 px. One movement, 420 ms, when a result changes. None under reduced motion.
 
+Offer pages put the finished document on paper, in the values of `paper` in `tokens.ts`. It is the one light surface, because it is the one thing the buyer keeps. Threads there join what the client brings to what comes back. The two tools from #1574 use the same menu, paper and emerald.
+
+First screen of an offer page, held by a browser test at 1440 and 375 px: headline, price, button, who does the work, and the example.
+
 Every thread also exists as a number or a sentence. Phones, screen readers and pages without JavaScript lose nothing.
 
 Headlines are candidates until Frank approves them.
 
-Base revision: 2581302. Before: `before/`. After: `screens/` at 1440, 768 and 375 px. Brand pack: starlight-design-intelligence `66816b36392583b5a054f0910e66a38bed9e894b`. Constitution: `e25fab4c5a0dac2ea8c7b91e9397972f5af4b454`.
+Base revision: 2581302, with #1574 at 2cf8785 merged in. Before: `before/`. After: `screens/`, the pages inside frankx.ai at 1440 and 375 px, and the experiment menu. Automated checks also cover 768 and 320 px. Brand pack: starlight-design-intelligence `66816b36392583b5a054f0910e66a38bed9e894b`. Constitution: `e25fab4c5a0dac2ea8c7b91e9397972f5af4b454`.

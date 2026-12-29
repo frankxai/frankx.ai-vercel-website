@@ -3,25 +3,38 @@
 import { createContext, useContext, useState, type ComponentType, type ReactNode } from 'react'
 
 import type { Track } from '../../lib/resource-studio/events.ts'
-import { offerById, priceLabel, REQUEST_TERMS, requestHref, type OfferId } from '../../lib/resource-studio/offers.ts'
+import { minutesOf, OFFERS, priceOf, type SessionKey } from '../../lib/resource-studio/offers.ts'
 import { hrefFor, pageById, type Host, type PageId } from '../../lib/resource-studio/routes.ts'
+import { saveSessionContext } from '../../lib/sessions/context.ts'
 
-type LinkProps = { href: string; className?: string; children: ReactNode; 'aria-current'?: 'page' }
+type LinkProps = { href: string; className?: string; children: ReactNode; onClick?: () => void; 'aria-current'?: 'page' }
 const PlainLink = (props: LinkProps) => <a {...props} />
 
-/** What differs between the two hosts: how a link navigates and where an event goes. */
-export type StudioHost = { host: Host; track: Track; Link: ComponentType<LinkProps> }
-const HostContext = createContext<StudioHost>({ host: 'experiment', track: () => undefined, Link: PlainLink })
+export type SessionRequest = { session: SessionKey; name: string; email: string; question: string; zone: string; attached?: string }
+export type SendRequest = (request: SessionRequest) => Promise<{ ok: true; confirmed: boolean } | { ok: false; error: string }>
 
-export function HostProvider({ host, track, Link = PlainLink, children }: { host: Host; track: Track; Link?: StudioHost['Link']; children: ReactNode }) {
-  return <HostContext.Provider value={{ host, track, Link }}>{children}</HostContext.Provider>
+/** What differs between the two hosts: navigation, where an event goes, how a request leaves, what is open. */
+export type StudioHost = {
+  host: Host
+  track: Track
+  Link: ComponentType<LinkProps>
+  /** null when the host has no request endpoint. The form then opens an email draft. */
+  send: SendRequest | null
+  studioOpen: boolean
+  offersOpen: boolean
+}
+export const EXPERIMENT_HOST: StudioHost = { host: 'experiment', track: () => undefined, Link: PlainLink, send: null, studioOpen: true, offersOpen: true }
+const HostContext = createContext<StudioHost>(EXPERIMENT_HOST)
+
+export function HostProvider({ value, children }: { value: StudioHost; children: ReactNode }) {
+  return <HostContext.Provider value={value}>{children}</HostContext.Provider>
 }
 export const useHost = () => useContext(HostContext)
 
-export function PageLink({ to, children, className, current }: { to: PageId; children: ReactNode; className?: string; current?: boolean }) {
+export function PageLink({ to, children, className, current, onClick }: { to: PageId; children: ReactNode; className?: string; current?: boolean; onClick?: () => void }) {
   const { host, Link } = useHost()
   return (
-    <Link href={hrefFor(to, host)} className={className} aria-current={current ? 'page' : undefined}>
+    <Link href={hrefFor(to, host)} className={className} onClick={onClick} aria-current={current ? 'page' : undefined}>
       {children}
     </Link>
   )
@@ -90,25 +103,30 @@ export function TakeAway({ text, filename, label, onExport }: { text: () => stri
   )
 }
 
-export type StartedFrom = 'commitment-check' | 'where-to-run' | 'advisory' | 'experience' | 'home'
+export type StartedFrom = 'commitment-check' | 'where-to-run' | 'home' | 'experience'
 
-export function RequestLink({ offerId, from, quiet }: { offerId: OfferId; from: StartedFrom; quiet?: boolean }) {
+/** Opens an offer page and says where the reader came from. */
+export function OfferLink({ session, from, context, className, children }: { session: SessionKey; from: StartedFrom; context?: () => string; className: string; children: ReactNode }) {
   const { track } = useHost()
-  const offer = offerById(offerId)
   return (
-    <a
-      className={quiet ? 'rs-button rs-button-outline' : 'rs-button'}
-      href={requestHref(offer, pageById(from).nav)}
-      onClick={() => track('offer_request_started', { offer: offer.id, from })}
+    <PageLink
+      to={session}
+      className={className}
+      onClick={() => {
+        track('resource_offer_opened', { resource: from, offer: session })
+        if (context) saveSessionContext(session, from, context())
+      }}
     >
-      {offer.action} <Icon name="arrow" />
-    </a>
+      {children}
+    </PageLink>
   )
 }
 
-/** The one invitation at the end of a tool. */
-export function Invitation({ title, children, from }: { title: string; children: ReactNode; from: StartedFrom }) {
-  const offer = offerById('private-ai-strategy')
+/** The one invitation at the end of a tool. `context` is the result the reader may choose to send. */
+export function Invitation({ title, children, from, context }: { title: string; children: ReactNode; from: StartedFrom; context?: () => string }) {
+  const { offersOpen } = useHost()
+  if (!offersOpen) return null
+  const offer = OFFERS.strategy
   return (
     <section className="rs-invite" aria-labelledby="rs-invite-title">
       <div>
@@ -118,10 +136,11 @@ export function Invitation({ title, children, from }: { title: string; children:
       <div>
         <p className="rs-terms">
           <strong>{offer.name}</strong>
-          {offer.format}. {priceLabel(offer.price)}.
+          {minutesOf('strategy')} minutes one to one, {priceOf('strategy')}.
         </p>
-        <RequestLink offerId={offer.id} from={from} />
-        <p className="rs-note">{REQUEST_TERMS}</p>
+        <OfferLink session="strategy" from={from} context={context} className="rs-button">
+          See what you get back <Icon name="arrow" />
+        </OfferLink>
       </div>
     </section>
   )

@@ -8,7 +8,7 @@
 
 export const CANONICAL_ORIGIN = 'https://www.frankx.ai'
 
-export type PageId = 'home' | 'commitment-check' | 'where-to-run' | 'advisory' | 'experience'
+export type PageId = 'home' | 'commitment-check' | 'where-to-run' | 'strategy' | 'mentorship' | 'experience'
 export type Host = 'experiment' | 'frankx'
 
 export type Page = {
@@ -31,8 +31,8 @@ export const PAGES: readonly Page[] = [
     canonical: '/resources',
     onFrankx: 'existing',
     nav: 'All resources',
-    title: 'Resources: check an AI draft, decide where AI runs',
-    description: 'Two working tools for AI decisions. Check a follow-up against your meeting notes, and decide where an AI workload may run. Both run in your browser.',
+    title: 'Resources: free tools for AI decisions',
+    description: 'Free working tools for AI decisions. Check a follow-up against your meeting notes, and decide where an AI workload may run. They run in your browser.',
   },
   {
     id: 'commitment-check',
@@ -41,7 +41,7 @@ export const PAGES: readonly Page[] = [
     onFrankx: 'new',
     nav: 'Commitment check',
     title: 'Commitment check: test an AI follow-up against your notes',
-    description: 'Paste meeting notes and an AI-written follow-up. See which owners, deadlines and dates match the notes, and which ones to check before you send.',
+    description: 'Paste meeting notes and an AI-written follow-up. See which owners and dates match the notes, and which ones to check before you send.',
   },
   {
     id: 'where-to-run',
@@ -53,13 +53,22 @@ export const PAGES: readonly Page[] = [
     description: 'Answer four questions and add your own prices. See which options your limits rule out, compare an API with running it yourself, and take away a memo.',
   },
   {
-    id: 'advisory',
+    id: 'strategy',
     path: '/advisory',
     canonical: '/advisory',
     onFrankx: 'new',
-    nav: 'FrankX Advisory',
-    title: 'FrankX Advisory: AI strategy and mentorship with Frank Riemer',
-    description: 'Settle one AI decision in a 45-minute session, or build one working system over four weeks. One to one with Frank Riemer, AI Architect.',
+    nav: 'Private AI Strategy',
+    title: 'Private AI strategy session with Frank Riemer',
+    description: 'A 45-minute session on one AI decision. You receive a recommended direction, the options you turned down and the next steps in writing.',
+  },
+  {
+    id: 'mentorship',
+    path: '/mentorship',
+    canonical: '/mentorship',
+    onFrankx: 'new',
+    nav: 'Applied AI Mentorship',
+    title: 'Applied AI mentorship with Frank Riemer',
+    description: 'A 45-minute session for engineers and architects moving into applied AI. You receive a 30-day plan, checked resources and a tested exercise.',
   },
   {
     id: 'experience',
@@ -71,6 +80,12 @@ export const PAGES: readonly Page[] = [
     description: 'Each role with the public source behind it, whose word it is, and what it does not show.',
   },
 ]
+
+/** Tools with their own pages on frankx.ai. The experiment host does not carry them. */
+export const FRANKX_TOOLS = [
+  { label: 'Career navigator', path: '/resources/career-navigator', line: 'Seven questions, then a 30-day plan with one portfolio project to finish.', cover: '/images/resources/career-navigator-cover.png' },
+  { label: 'Architecture review', path: '/resources/architecture-review', line: 'Check nine areas of an agent design and get the gaps in the order to close them.', cover: '/images/resources/architecture-review-cover.png' },
+] as const
 
 /** Pages under /resources that already exist on frankx.ai and stay where they are. */
 export const EXISTING_RESOURCES = [

@@ -1,110 +1,111 @@
 /**
- * FrankX Advisory offers. One record for every host that shows them.
- *
- * Fail-closed: `checkout` stays null and a price stays `proposed` until Frank approves it. An
- * approval is a dated record in this file, reviewed like any other change. Nothing here takes money.
+ * How FrankX Advisory presents its two sessions. Price, length and address come from
+ * lib/sessions/offers.ts, the only offer record. The examples come from lib/sessions/sample-packs.ts.
+ * Nothing here takes money: a request reaches Frank, who confirms a time and sends the invoice.
  */
+import { formatSessionPrice, REPLY_WORKING_DAYS, SESSION_OFFERS, type SessionKey } from '../sessions/offers.ts'
+import { SAMPLE_PACKS } from '../sessions/sample-packs.ts'
 
-export type OfferId = 'private-ai-strategy' | 'applied-ai-mentorship'
-export type Approval = { by: string; on: string; record: string }
-
-export type Price =
-  | { state: 'on-request' }
-  | { state: 'proposed'; amountEur: number }
-  | { state: 'approved'; amountEur: number; approval: Approval }
-
-export type Offer = {
-  id: OfferId
-  name: string
-  promise: string
-  format: string
-  price: Price
-  checkout: null | { url: string; approval: Approval }
-  forWhom: string
-  steps: ReadonlyArray<{ when: string; what: string }>
-  notIncluded: string
-  action: string
-  subject: string
-  prompts: readonly string[]
-}
+export type { SessionKey } from '../sessions/offers.ts'
 
 export const ADVISORY_NAME = 'FrankX Advisory'
 export const CONTACT_EMAIL = 'frank@frankx.ai'
+const DAYS = ['zero', 'one', 'two', 'three', 'four', 'five'][REPLY_WORKING_DAYS] ?? String(REPLY_WORKING_DAYS)
 
-export const OFFERS: readonly Offer[] = [
-  {
-    // Terms carried over from closed PRs #1490 and #1492: 45 minutes, proposed fee €300.
-    id: 'private-ai-strategy',
+/** One fact the client brings and what it turns into. */
+export type Exchange = { bring: string; back: string }
+
+export type OfferCopy = {
+  key: SessionKey
+  name: string
+  /** One line for menus and cards. */
+  promise: string
+  headline: string
+  intro: string
+  action: string
+  exchange: readonly Exchange[]
+  includes: ReadonlyArray<{ when: string; items: readonly string[] }>
+  limits: readonly string[]
+  request: { title: string; label: string; hint: string; send: string }
+  questions: ReadonlyArray<{ q: string; a: string }>
+}
+
+export const OFFERS: Record<SessionKey, OfferCopy> = {
+  strategy: {
+    key: 'strategy',
     name: 'Private AI Strategy',
-    promise: 'Settle one AI decision with Frank, one to one.',
-    format: '45 minutes, one to one, by video',
-    price: { state: 'proposed', amountEur: 300 },
-    checkout: null,
-    forWhom: 'You own the decision and it is holding up the work: what to build first, where it may run, or whether AI belongs in it at all.',
-    steps: [
-      { when: 'Before', what: 'Send a few lines about the project and the decision. Leave out anything confidential. A file from either tool is a good start.' },
-      { when: 'In the session', what: 'We work through the options and their costs, choose one, and design a first test you can run yourself.' },
-      { when: 'After', what: 'You get my written recommendation and the test plan by email.' },
+    promise: 'Get a written recommendation on one AI decision.',
+    headline: 'Get a written recommendation on one AI decision',
+    intro: `For founders and technology leads: build or buy, one agent or several, continue or stop. I read what you have, we talk for ${SESSION_OFFERS.strategy.minutes} minutes, and ${DAYS} working days later you have an answer you can forward.`,
+    action: 'Describe your decision',
+    exchange: [
+      { bring: '120 quote requests a month, 25 minutes each', back: 'About 20 hours a month saved, if six in ten drafts are usable' },
+      { bring: 'A developer’s offer to build it for €15,000', back: '16 months to pay back on that guess, before running costs' },
+      { bring: 'An ERP system that already holds stock and prices', back: 'Test its quoting add-on first, on your last 20 requests' },
     ],
-    notIncluded: 'Building it, ongoing support, and legal or investment advice.',
-    action: 'Request a strategy session',
-    subject: 'Private AI Strategy: 45-minute session',
-    prompts: ['What I’m building (nothing confidential):', 'The decision I need to make:', 'Times that suit me, with time zone:'],
+    includes: [
+      { when: 'Before', items: ['I read what you send and prepare the open questions.'] },
+      { when: 'In the session', items: ['We compare your options and what each one costs you.', 'I name the weakest assumption in the plan.'] },
+      { when: 'In writing', items: ['The direction I recommend, and what would change it.', 'The options ruled out, with the reasons.', 'Next steps in order, with a blueprint or template that fits.'] },
+    ],
+    limits: ['Building, configuring or testing your system', 'Research beyond the one decision you bring', 'Legal, security-certification or compliance sign-off', 'A guaranteed saving or return'],
+    request: {
+      title: 'Describe your decision',
+      label: 'The decision, and what you know so far',
+      hint: 'A few sentences and any numbers you have. Leave out client names and confidential figures. If there is a deadline, say when.',
+      send: 'Send it to me',
+    },
+    questions: [
+      { q: 'Can we sign a confidentiality agreement?', a: 'Ask in your message. Until something is signed, describe the system without client names or confidential figures.' },
+      { q: 'What if one session is not enough?', a: 'The recommendation says whether more work is worth paying for, and you can take it to anyone.' },
+    ],
   },
-  {
-    // Shape taken from the live four-week Builder Sprint on /coaching. It has no published price.
-    id: 'applied-ai-mentorship',
+  mentorship: {
+    key: 'mentorship',
     name: 'Applied AI Mentorship',
-    promise: 'Build one working AI system in four weeks, with Frank reviewing every step.',
-    format: 'Four weeks, one session a week, one to one',
-    price: { state: 'on-request' },
-    checkout: null,
-    forWhom: 'You build things yourself and have a real task to work on. You want your design and your tests questioned while you still have time to change them.',
-    steps: [
-      { when: 'Week 1', what: 'Pick the task, write down what a good result looks like, and collect real examples to test against.' },
-      { when: 'Weeks 2 and 3', what: 'You build. We review the design, the failures and the cost in each session.' },
-      { when: 'Week 4', what: 'You run it on fresh examples and decide whether it goes live, with the limits written down.' },
+    promise: 'Get a 30-day plan for your move into applied AI.',
+    headline: 'Get a 30-day plan for your move into applied AI',
+    intro: `For cloud architects, solution engineers, consultants and developers. I read your background, we talk for ${SESSION_OFFERS.mentorship.minutes} minutes, and ${DAYS} working days later you have one project to finish and a goal for each week.`,
+    action: 'Send me your question',
+    exchange: [
+      { bring: 'Two chat demos that nobody uses', back: 'Stop building demos. Measure the better one' },
+      { bring: 'Hundreds of migration questionnaires, already read', back: 'Write 20 fictional ones with answers. That is your test set' },
+      { bring: 'Six hours a week', back: 'A four-week plan with a finish line each week' },
     ],
-    notIncluded: 'Writing the system for you, team training, and support after week four.',
-    action: 'Ask about mentorship',
-    subject: 'Applied AI Mentorship: four weeks',
-    prompts: ['The task I want to work on (nothing confidential):', 'What I have built so far:', 'When I would like to start, with time zone:'],
+    includes: [
+      { when: 'Before', items: ['I read your background and come prepared on your question.'] },
+      { when: 'In the session', items: ['We agree what you should do first.', 'I tell you what to skip.'] },
+      { when: 'In writing', items: ['A 30-day plan in priority order.', 'Three to five resources, each chosen for your case.', 'One exercise or workflow I have run myself.'] },
+    ],
+    limits: ['Building your project or rewriting your CV', 'Interview questions or inside information from any company', 'A promise of a job, a raise or an interview', 'Accredited coaching. I am an architect who mentors'],
+    request: {
+      title: 'Send me your question',
+      label: 'Where you are, where you want to go, and your one question',
+      hint: 'Your role, your years in it and the work you want. A narrow question gets a more useful answer.',
+      send: 'Send my question',
+    },
+    questions: [
+      { q: 'Do I need to know how to code?', a: 'You need to be comfortable around software. Most applied AI roles expect some code, and the plan says how much for yours.' },
+      { q: 'Can my employer pay?', a: 'Yes. Say so in your message and I make the invoice out to the company.' },
+    ],
   },
+}
+
+export const OFFER_LIST = [OFFERS.strategy, OFFERS.mentorship] as const
+export const packsFor = (key: SessionKey) => SAMPLE_PACKS.filter((p) => p.offer === key)
+export const priceOf = (key: SessionKey) => formatSessionPrice(SESSION_OFFERS[key])
+export const minutesOf = (key: SessionKey) => SESSION_OFFERS[key].minutes
+
+export const STEPS: ReadonlyArray<{ title: string; body: string }> = [
+  { title: 'You send it', body: 'A few sentences are enough. This part is free.' },
+  { title: 'I answer', body: `Within ${DAYS} working days, with a time. If I am the wrong person, I say so.` },
+  { title: 'You pay, and we meet', body: 'By invoice, then one to one by video. Tuesday to Thursday, 14:00 to 17:00 Amsterdam time.' },
+  { title: 'You get the pack', body: `In writing, within ${DAYS} working days after the session.` },
 ]
+export const MONEY_BACK = 'You can move the session up to 24 hours before it starts. If I cancel, or the pack does not arrive, you get your money back.'
 
-export const offerById = (id: OfferId): Offer => {
-  const offer = OFFERS.find((o) => o.id === id)
-  if (!offer) throw new Error(`Unknown offer: ${id}`)
-  return offer
-}
-
-export function priceLabel(price: Price): string {
-  switch (price.state) {
-    case 'approved':
-      return `€${price.amountEur}`
-    case 'proposed':
-      return `Proposed fee €${price.amountEur}`
-    case 'on-request':
-      return 'Fee agreed in writing before we start'
-  }
-}
-
-/** An offer can be bought only with an approved price and an approved checkout. */
-export const canCheckout = (offer: Offer): boolean =>
-  offer.price.state === 'approved' && offer.checkout !== null && offer.checkout.url.startsWith('https://')
-
-export const REQUEST_TERMS = 'This opens a draft in your email app. Sending it reserves nothing and charges nothing. We agree the time and the fee first.'
-
-/**
- * The visitor's own email draft. `startedFrom` is written into the text they can see and edit, so
- * the only attribution that reaches Frank is one the visitor chose to send.
- */
-export function requestHref(offer: Offer, startedFrom?: string): string {
-  const body = [
-    'Hi Frank,',
-    '',
-    ...offer.prompts.flatMap((p) => [p, '']),
-    ...(startedFrom ? [`I came from: ${startedFrom}`, ''] : []),
-  ].join('\r\n')
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(offer.subject)}&body=${encodeURIComponent(body)}`
+/** The request as an editable email, for the host that has no request endpoint. */
+export function requestMail(key: SessionKey, text: string, attached?: string): string {
+  const body = ['Hi Frank,', '', text.trim(), ...(attached ? ['', 'From a FrankX resource:', attached] : []), ''].join('\r\n')
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${OFFERS[key].name}: ${minutesOf(key)}-minute session`)}&body=${encodeURIComponent(body)}`
 }

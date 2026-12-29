@@ -100,7 +100,7 @@ export function Choice<T extends string>({
               onChange={() => onChange(option.id)}
               className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
-            <span className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-medium text-white/85 transition-colors hover:border-white/35 peer-checked:border-[#e9d8b4] peer-checked:bg-[#e9d8b4] peer-checked:text-[#171915] peer-focus-visible:ring-2 peer-focus-visible:ring-[#e9d8b4] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-void motion-reduce:transition-none">
+            <span className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-medium text-white/85 transition-colors hover:border-white/35 peer-checked:border-[#34d399] peer-checked:bg-[#34d399] peer-checked:text-[#171915] peer-focus-visible:ring-2 peer-focus-visible:ring-[#34d399] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-void motion-reduce:transition-none">
               {option.label}
             </span>
           </label>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { decide, decisionMemo, euro, QUESTIONS, SAMPLE_ANSWERS, type Answers, type QuestionId } from '../../lib/resource-studio/where-to-run.ts'
+import { decide, decisionMemo, decisionSummary, euro, QUESTIONS, SAMPLE_ANSWERS, type Answers, type QuestionId } from '../../lib/resource-studio/where-to-run.ts'
 import { Header, Icon, Invitation, TakeAway, useHost } from './parts.tsx'
 import { Threads, type Thread } from './Threads.tsx'
 
@@ -25,7 +25,7 @@ export function WhereToRun() {
     [p],
   )
 
-  useEffect(() => track('resource_opened', { resource: 'where-to-run' }), [track])
+  useEffect(() => track('resource_viewed', { resource: 'where-to-run' }), [track])
 
   const change = (patch: Partial<Answers>, redraw: boolean) => {
     setAnswers((a) => ({ ...a, ...patch }))
@@ -161,7 +161,7 @@ export function WhereToRun() {
             text={() => decisionMemo(answers)}
             filename="where-it-runs.md"
             label="the memo"
-            onExport={() => track('resource_exported', { resource: 'where-to-run', outcome: p.choice ? 'clear' : 'needs-work' })}
+            onExport={() => track('resource_kept', { resource: 'where-to-run', outcome: p.choice ? 'clear' : 'needs-work' })}
           />
           <p className="rs-note">The memo includes your answers, what was ruled out, and five questions to ask a provider before you sign.</p>
         </div>
@@ -176,8 +176,8 @@ export function WhereToRun() {
         </ul>
       </section>
 
-      <Invitation title="When two options remain" from="where-to-run">
-        Bring the memo. We will test the answers that decide it, settle on one option and plan the first two weeks.
+      <Invitation title="Get this decision checked before you commit" from="where-to-run" context={() => decisionSummary(answers)}>
+        Send me this result. In 45 minutes we test the answer that decides it, and you get a written recommendation you can forward to whoever signs.
       </Invitation>
     </>
   )

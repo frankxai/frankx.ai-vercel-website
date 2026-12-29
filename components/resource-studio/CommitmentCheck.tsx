@@ -81,7 +81,7 @@ export function CommitmentCheck() {
     [result],
   )
 
-  useEffect(() => track('resource_opened', { resource: 'commitment-check' }), [track])
+  useEffect(() => track('resource_viewed', { resource: 'commitment-check' }), [track])
 
   const load = (id: SampleId) => {
     if (mode === 'own') own.current = { notes, draft }
@@ -205,7 +205,7 @@ export function CommitmentCheck() {
                 text={() => checkRecord(result)}
                 filename="commitment-check.md"
                 label="the result"
-                onExport={() => track('resource_exported', { resource: 'commitment-check', outcome: clear ? 'clear' : 'needs-work' })}
+                onExport={() => track('resource_kept', { resource: 'commitment-check', outcome: clear ? 'clear' : 'needs-work' })}
               />
             )}
           </>
@@ -251,8 +251,8 @@ export function CommitmentCheck() {
         </ul>
       </section>
 
-      <Invitation title="When drafts keep failing" from="commitment-check">
-        Bring me the workflow, with the confidential parts removed. We will find where the AI starts guessing and design a test that catches it.
+      <Invitation title="Fix the workflow behind the drafts" from="commitment-check">
+        When the same kind of line keeps failing, the prompt is rarely the problem. Describe the workflow and I will tell you in writing where it starts guessing and which test catches it.
       </Invitation>
     </>
   )

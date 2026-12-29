@@ -1,5 +1,6 @@
 import { hydrateRoot } from 'react-dom/client'
 
+import { EXPERIMENT_HOST } from '../../components/resource-studio/parts.tsx'
 import { Studio } from '../../components/resource-studio/Studio.tsx'
 import { allowsAnalyticsMeasurement } from '../../lib/analytics-policy.ts'
 import { readEvent, type Track } from '../../lib/resource-studio/events.ts'
@@ -14,4 +15,4 @@ const track: Track = (name, props) => {
 }
 
 const root = document.getElementById('root')
-if (root) hydrateRoot(root, <Studio page={root.dataset.page as PageId} host="experiment" track={track} />)
+if (root) hydrateRoot(root, <Studio {...EXPERIMENT_HOST} page={root.dataset.page as PageId} track={track} />)
