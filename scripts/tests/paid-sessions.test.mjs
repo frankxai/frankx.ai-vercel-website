@@ -186,6 +186,8 @@ test('each session page answers 404 while closed', () => {
   for (const { path: href } of Object.values(SESSION_OFFERS)) {
     const source = readFileSync(path.join(root, `app${href}/page.tsx`), 'utf8')
     assert.match(source, /if \(!sessionOffersOpen\(\)\) notFound\(\)\n  return/)
+    assert.match(source, /generateMetadata\(\): Metadata \{\n  if \(!sessionOffersOpen\(\)\) return \{ title: 'Page not found'/)
+    assert.doesNotMatch(source, /export const metadata/)
   }
   const sitemap = readFileSync(path.join(root, 'app/sitemap.ts'), 'utf8')
   assert.match(sitemap, /\.\.\.\(sessionOffersOpen\(\)\n\s+\? Object\.values\(SESSION_OFFERS\)/)
