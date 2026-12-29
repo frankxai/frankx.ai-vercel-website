@@ -105,7 +105,7 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
   if (status === 'sent') {
     return (
       <div>
-        <h3 ref={doneHeading} tabIndex={-1} className="font-display text-2xl font-semibold tracking-[-0.02em] text-white outline-none">
+        <h3 ref={doneHeading} tabIndex={-1} className="font-display text-2xl font-semibold tracking-[-0.02em] text-white rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9d8b4]">
           Your request is with Frank
         </h3>
         <p className="mt-3 max-w-[52ch] leading-7 text-white/80">
@@ -181,7 +181,7 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
       </label>
 
       {error ? (
-        <p ref={errorBox} tabIndex={-1} role="alert" className="rounded-2xl border border-rose-300/50 bg-rose-400/10 p-4 leading-7 text-rose-100 outline-none">
+        <p ref={errorBox} tabIndex={-1} role="alert" className="rounded-2xl border border-rose-300/50 bg-rose-400/10 p-4 leading-7 text-rose-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9d8b4]">
           {error}
         </p>
       ) : null}

@@ -214,7 +214,7 @@ export function ArchitectureReview({ sessionsOpen }: { sessionsOpen: boolean }) 
                 id="area"
                 ref={areaHeading}
                 tabIndex={-1}
-                className="scroll-mt-32 font-display text-2xl font-semibold tracking-[-0.02em] text-white outline-none"
+                className="scroll-mt-32 font-display text-2xl font-semibold tracking-[-0.02em] text-white rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9d8b4]"
               >
                 {area.label}
               </h2>
