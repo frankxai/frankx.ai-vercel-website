@@ -74,6 +74,19 @@ The code has no public phase. `PHASE` accepts `private` or `retired`; anything e
 
 An approved price is a dated record in `offers.ts`. Checkout stays null until one exists.
 
+## Overlap with pull request #1574
+
+#1574 was built at the same time and adds `/mentorship`, `/advisory`, two other tools and a section on `/resources`. The two branches merge without a code conflict, because this one changes no route. They disagree on the offer, and Frank has to choose:
+
+| | This branch | #1574 |
+|---|---|---|
+| Applied AI Mentorship | Four weeks, one session a week, fee on request | One 45-minute session, €200 including VAT |
+| Private AI Strategy | 45 minutes, proposed €300, VAT not stated | 45 minutes, €300 including VAT |
+| Offer record | `lib/resource-studio/offers.ts` | `lib/sessions/offers.ts` |
+| `/advisory` | In `integration.patch` only | A route, 404 in production until opened |
+
+After the choice, one offer record stays and the other is deleted. If #1574 merges first, `integration.patch` no longer applies and has to be redone: keep its `/advisory`, and add its two tools to this navigation.
+
 ## Moving into frankx.ai
 
 `integration.patch` is the whole move. It was applied to this branch, built and tested, then taken out again.
@@ -86,7 +99,7 @@ An approved price is a dated record in `offers.ts`. Checkout stays null until on
 | Advisory | `/advisory` | New |
 | Experience | `/advisory/experience` | New |
 
-1. `git apply docs/design/resource-studio/integration.patch`
+1. `git apply docs/design/resource-studio-incubation/integration.patch`
 2. Run the gates, review a Vercel preview, merge.
 3. When production serves the pages, set `PHASE` to `retired`. The host then sends each address to its permanent one with a 301.
 4. Delete the Worker and `experiments/resource-studio/` when the redirects have served their purpose.
@@ -111,5 +124,5 @@ Six events with closed lists of values: opened, used, exported, instructions cop
 |---|---|
 | Shared rules | `pnpm run test:resource-studio` |
 | Worker and sign-in | `cd experiments/resource-studio && npm test` |
-| Browser, accessibility, screenshots | `npm run test:browser -- ../../docs/design/resource-studio/screens` |
+| Browser, accessibility, screenshots | `npm run test:browser -- ../../docs/design/resource-studio-incubation/screens` |
 | Recompile graphics | `npm run graphics` |

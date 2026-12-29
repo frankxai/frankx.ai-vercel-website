@@ -4,7 +4,7 @@
  * A claim appears only when a stranger can open its source. `standing` says whose word it is, so
  * Frank's own post is never presented as somebody else's confirmation. Checked by opening each
  * source on the date recorded. Claims without a public source are left out; the list and the
- * reasons are in docs/design/resource-studio/evidence.md.
+ * reasons are in docs/design/resource-studio-incubation/evidence.md.
  */
 
 export type Claim = {

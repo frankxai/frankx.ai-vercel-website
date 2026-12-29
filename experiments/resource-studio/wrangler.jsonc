@@ -1,6 +1,6 @@
 {
   // Private Cloudflare host for the resource studio. frankx.ai stays on Vercel and is not touched.
-  // Runbook and gates: docs/design/resource-studio/README.md
+  // Runbook and gates: docs/design/resource-studio-incubation/README.md
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "frankx-resources",
   "main": "worker/index.ts",
