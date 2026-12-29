@@ -377,6 +377,15 @@ test('production stays as it is until the founder switches the studio on', () =>
     assert.match(readFileSync(`app/${p}/page.tsx`, 'utf8'), /if \(!studioOpen\(\).*\) notFound\(\)\n  return/)
 })
 
+test('a closed page keeps its title and description out of the 404 response', () => {
+  for (const p of ['advisory', 'mentorship', 'advisory/experience', 'resources/commitment-check', 'resources/where-to-run']) {
+    const text = readFileSync(`app/${p}/page.tsx`, 'utf8')
+    assert.match(text, /export const generateMetadata = \(\) => studioMetadata\('[a-z-]+', (studioOpen|sessionOffersOpen)\(\)/, p)
+    assert.doesNotMatch(text, /export const metadata/, p)
+  }
+  assert.match(readFileSync('lib/resource-studio/metadata.ts', 'utf8'), /if \(!open\) return \{ title: 'Page not found', description: null, robots: \{ index: false \} \}/)
+})
+
 test('the new /resources page keeps every link of the current one', () => {
   const links = (f) => [...readFileSync(f, 'utf8').matchAll(/href(?::|=)\s?["']((?:\/|https:)[^"']+)["']/g)].map((m) => m[1])
   const kept = new Set([...links('components/resource-studio/ResourcesDirectory.tsx'), ...FRANKX_TOOLS.map((t) => t.path)])

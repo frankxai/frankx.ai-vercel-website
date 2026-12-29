@@ -108,6 +108,8 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   // /blueprints uses the same chip so the dock cannot cover a card price.
   // /orchestrator-lab has its own play control and a timeline in the same corner.
   const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab || onStudio) && !expanded
+  // On the two selling pages the idle chip would cover text and the form. It returns when something plays.
+  const hideIdleChip = (pathname === '/mentorship' || pathname === '/advisory') && collapsedChip && !active
   const dockRef = useRef<HTMLElement>(null)
   const playable = catalog.filter(track => safeMediaUrl(track.streamUrl))
   const results = searched ? suggestTracks(searchCatalog ?? catalog, request) : browseAll ? playable : playable.slice(0, 6)
@@ -355,7 +357,9 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
         aria-label="Music player"
         onKeyDown={event => { if (event.key === 'Escape' && expanded) { event.preventDefault(); event.stopPropagation(); minimize() } }}
         className={
-          collapsedChip
+          hideIdleChip
+            ? 'hidden'
+            : collapsedChip
             ? 'fixed bottom-3 right-3 z-50 flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white'
             : 'fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white sm:inset-x-auto sm:right-5 sm:w-[min(34rem,calc(100vw-2.5rem))]'
         }

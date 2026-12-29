@@ -87,11 +87,11 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     request: {
       title: 'Describe your decision',
       label: 'The decision, and what you know so far',
-      hint: 'A few sentences and any numbers you have. Leave out client names and confidential figures. If there is a deadline, say when.',
+      hint: 'A few sentences and rough numbers. Describe a quote or contract in general terms for now. If there is a deadline, say when.',
       send: 'Send it to me',
     },
     questions: [
-      { q: 'Can we sign a confidentiality agreement?', a: 'Ask in your message. Until something is signed, describe the system without client names or confidential figures.' },
+      { q: 'My quote is confidential', a: 'Leave it out of this form, with client names and confidential figures. Once we agree a time you can send the file by email. If you want a confidentiality agreement first, say so in your message.' },
       { q: 'What if one session is not enough?', a: 'The recommendation says whether more work is worth paying for, and you can take it to anyone.' },
     ],
     free: { path: '/resources/architecture-review', label: 'Architecture review', line: 'checks nine areas of an agent design and lists the gaps in order' },
