@@ -8,6 +8,7 @@ import {
   type IntakeLogEntry,
 } from '@/lib/contact-intake'
 import { clientKey, rateLimited } from '@/lib/rate-limit'
+import { isSessionKey, sessionOffersOpen } from '@/lib/sessions/offers'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -57,6 +58,15 @@ export async function POST(request: NextRequest) {
     // Honeypot tripped — pretend success, drop silently.
     if (parsed.data.website) {
       return NextResponse.json({ ok: true, message: 'Thanks.' }, { status: 200 })
+    }
+
+    // The acknowledgement states a price, so it must not go out before the
+    // sessions are open.
+    if (isSessionKey(parsed.data.intent) && !sessionOffersOpen()) {
+      return NextResponse.json(
+        { ok: false, error: 'Paid sessions are not open yet. You can reach Frank at frank@frankx.ai.' },
+        { status: 403 },
+      )
     }
 
     const result = await processIntake(parsed.data, {

@@ -39,6 +39,13 @@ import {
   INTENT_IS_COMMERCIAL,
   type Intent,
 } from './intake-types'
+import {
+  REPLY_WORKING_DAYS,
+  SESSION_OFFERS,
+  formatSessionPrice,
+  isSessionKey,
+  type SessionOffer,
+} from './sessions/offers'
 
 // ── Intent taxonomy ────────────────────────────────────────────────────────
 // Defined in the client-safe ./intake-types module (no node imports) and
@@ -216,6 +223,58 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;')
 }
 
+/**
+ * Acknowledgement for a paid-session request. It repeats what was asked, states
+ * the price and the reply time, and says that nothing is booked. It never
+ * carries a payment or booking link: Frank confirms the time himself.
+ */
+export function buildSessionAck(
+  payload: IntakePayload,
+  offer: SessionOffer,
+): { subject: string; text: string; html: string } {
+  const firstName = payload.name.split(' ')[0]
+  const price = formatSessionPrice(offer)
+  const opening = `Your request for the ${offer.name.replace(/^P/, 'p')} is with Frank. This is an automatic confirmation. Nothing is booked yet and you have not been charged.`
+  const next = [
+    `Frank reads it and replies within ${REPLY_WORKING_DAYS} working days with a time, or tells you if he is not the right person.`,
+    `If the time suits you, he sends an invoice for ${price}. The ${offer.minutes} minutes are yours once it is paid.`,
+    `Your written pack follows within ${REPLY_WORKING_DAYS} working days after the session.`,
+  ]
+  const close =
+    'To add or correct something, reply to this email. Please leave out confidential material from your employer or clients.'
+
+  return {
+    subject: `Your request for a session with Frank`,
+    text: [
+      `Hi ${firstName},`,
+      '',
+      opening,
+      '',
+      'What happens next',
+      ...next.map((line, i) => `${i + 1}. ${line}`),
+      '',
+      'What you sent',
+      payload.message,
+      '',
+      close,
+      '',
+      'Frank Riemer',
+      'frank@frankx.ai',
+    ].join('\n'),
+    html: `
+<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;color:#0f172a;line-height:1.6">
+  <p>Hi ${escapeHtml(firstName)},</p>
+  <p>${escapeHtml(opening)}</p>
+  <p style="margin-bottom:4px"><strong>What happens next</strong></p>
+  <ol style="margin-top:0;padding-left:20px">${next.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ol>
+  <p style="margin-bottom:4px"><strong>What you sent</strong></p>
+  <p style="background:#f3efe6;border-radius:8px;padding:12px 16px;font-size:14px;white-space:pre-wrap">${escapeHtml(payload.message)}</p>
+  <p>${escapeHtml(close)}</p>
+  <p style="margin-top:24px">Frank Riemer<br/>frank@frankx.ai</p>
+</div>`.trim(),
+  }
+}
+
 function buildAckBody(payload: IntakePayload): { text: string; html: string } {
   const firstNameRaw = payload.name.split(' ')[0]
   // Plain-text body has no injection vector; the HTML body does.
@@ -261,7 +320,9 @@ function buildAckBody(payload: IntakePayload): { text: string; html: string } {
 async function sendRequesterAck(payload: IntakePayload): Promise<StageStatus> {
   if (!RESEND_API_KEY) return 'skipped'
 
-  const { text, html } = buildAckBody(payload)
+  const { subject, text, html } = isSessionKey(payload.intent)
+    ? buildSessionAck(payload, SESSION_OFFERS[payload.intent])
+    : { subject: 'Got your message — Frank', ...buildAckBody(payload) }
   try {
     const res = await fetchWithTimeout('https://api.resend.com/emails', {
       method: 'POST',
@@ -273,7 +334,7 @@ async function sendRequesterAck(payload: IntakePayload): Promise<StageStatus> {
         from: FROM_FRANK,
         to: payload.email,
         reply_to: REPLY_TO,
-        subject: 'Got your message — Frank',
+        subject,
         text,
         html,
       }),

@@ -191,6 +191,12 @@ export default function ArchitectsLandingPage() {
               Forward deployed track
             </Link>
           </div>
+          <p className="mt-5 text-white/70">
+            Reviewing an agent design?{' '}
+            <Link href="/resources/architecture-review" className="rounded text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              Find the gaps in nine areas
+            </Link>
+          </p>
         </div>
       </section>
 

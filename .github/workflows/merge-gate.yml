@@ -116,6 +116,7 @@ jobs:
           pnpm run test:expert-authority
           pnpm run test:ai-architecture
           pnpm run test:architect
+          pnpm run test:sessions
           pnpm run test:email-safety
           pnpm run test:waitlist
           pnpm run test:book-reader

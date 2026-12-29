@@ -7,7 +7,8 @@
  * client bundle. lib/contact-intake.ts re-exports everything here.
  */
 
-export const INTENTS = [
+/** Offered in the general contact form. */
+export const CONTACT_INTENTS = [
   'workshop',
   'sprint',
   'partnership',
@@ -16,6 +17,15 @@ export const INTENTS = [
   'general',
 ] as const
 
+/**
+ * Paid 45-minute sessions. They have their own request form on /mentorship and
+ * /advisory, so they stay out of the contact form. Keys match SESSION_OFFERS.
+ */
+export const SESSION_INTENTS = ['mentorship', 'strategy'] as const
+
+export const INTENTS = [...CONTACT_INTENTS, ...SESSION_INTENTS] as const
+
+export type ContactIntent = (typeof CONTACT_INTENTS)[number]
 export type Intent = (typeof INTENTS)[number]
 
 export const INTENT_LABEL: Record<Intent, string> = {
@@ -25,6 +35,8 @@ export const INTENT_LABEL: Record<Intent, string> = {
   press: 'Press / speaking',
   advisory: 'Advisory / retainer',
   general: 'General inquiry',
+  mentorship: 'Applied AI mentorship (45 min)',
+  strategy: 'Private AI strategy session (45 min)',
 }
 
 /** Whether an intent is commercial (routes to the booking nudge in the ack). */
@@ -35,4 +47,6 @@ export const INTENT_IS_COMMERCIAL: Record<Intent, boolean> = {
   press: false,
   advisory: true,
   general: false,
+  mentorship: true,
+  strategy: true,
 }
