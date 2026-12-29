@@ -30,11 +30,11 @@ test('no page tells a visitor to install the reserved plugin name', () => {
     assert.doesNotMatch(read(file), /plugin install claude-skills-library@/, file)
 })
 
-test('the results headline matches the recorded rows and the pass rule', () => {
+test('the stated result matches the recorded rows and the pass rule', () => {
   const passed = evalResults.filter((row) => row.withSkill >= 0.8 && row.withSkill > row.without)
   assert.equal(evalResults.length, 7)
-  assert.equal(passed.length, 0, 'a skill passes now: update the headline')
-  assert.match(page, /Seven skills tested\. None has passed yet\./)
+  assert.equal(passed.length, 0, 'a skill passes now: update the results copy')
+  assert.match(page, /Seven skills have been tested so far, and none has passed yet\./)
 })
 
 test('the page keeps the internal links it had before the redesign', () => {

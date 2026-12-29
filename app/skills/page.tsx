@@ -192,10 +192,11 @@ export default function SkillsPage() {
       <section id="results" className="scroll-mt-24 border-t border-white/5">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16 lg:py-28">
           <div className="min-w-0">
-            <h2 className={sectionTitle}>Seven skills tested. None has passed yet.</h2>
+            <h2 className={sectionTitle}>See the test scores before you install</h2>
             <p className="mt-5 text-base leading-relaxed text-white/75">
-              On 6 October 2026 one model answered the same prompts with and without these skills. A pass needs a score of
-              0.8 or higher and a better result than the model alone.
+              Seven skills have been tested so far, and none has passed yet. On 6 October 2026 one model answered the same
+              prompts with and without them. A pass needs a score of 0.8 or higher and a better result than the model
+              alone.
             </p>
             <p className="mt-4 text-base leading-relaxed text-white/75">
               There were at most four runs per side, so read a gap as a hint. The two that improved most are{' '}

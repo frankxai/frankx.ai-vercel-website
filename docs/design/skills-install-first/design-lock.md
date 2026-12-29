@@ -25,7 +25,7 @@ The three were compared in writing. Directions 1 and 2 were not rendered.
 ## Copy and claims
 
 - Library size is 151, from `.claude-plugin/marketplace.json` at f9b6a25.
-- The results table copies `packs/skills-with-evals/results/2026-10-06/table.md`. The headline says none passed because none did. The two rows with invalid prompts are labelled as invalid.
+- The results table copies `packs/skills-with-evals/results/2026-10-06/table.md`. The headline names what the reader gets, as the brief requires. The first sentence under it says that none has passed, because none has. The two rows with invalid prompts are labelled as invalid.
 - Kit output comes from a run on 29 December 2026 and shows two of its checks.
 - Install folders were read from real installs with skills CLI 1.13.0: all six skills once, covering Claude Code, Codex, Gemini CLI and Cursor.
 - `github-code-review` was left out of the six because its instructions depend on another tool.
@@ -33,7 +33,7 @@ The three were compared in writing. Directions 1 and 2 were not rendered.
 
 ## Kept
 
-URL, title, meta description, CollectionPage and FAQPage data, the comparison table, all thirteen internal links, and the four existing questions. `scripts/tests/skills-hub-contract.test.mjs` holds the links, the commands and the results headline.
+URL, title, meta description, CollectionPage and FAQPage data, the comparison table, all thirteen internal links, and the four existing questions. `scripts/tests/skills-hub-contract.test.mjs` holds the links, the commands and the stated test result.
 
 ## Motion
 
