@@ -1,0 +1,31 @@
+{
+  // Private Cloudflare host for the resource studio. frankx.ai stays on Vercel and is not touched.
+  // Runbook and gates: docs/design/resource-studio/README.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frankx-resources",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // No address until Access is in place. Both stay false in git: turning on workers.dev is the
+  // last step of the private rollout, after the Access application exists.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // POLICY_AUD and TEAM_DOMAIN are set in the dashboard. Without them every request gets a 403.
+  "keep_vars": true,
+  "vars": { "PHASE": "private" },
+
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Every file passes the Access check. Costs one Worker request per file, see the runbook.
+    "run_worker_first": true
+  },
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "frankx_resources_events" }],
+
+  // No AI, database, queue, cron or container bindings, so there is nothing here that can run up a bill.
+  "limits": { "cpu_ms": 50 },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}
