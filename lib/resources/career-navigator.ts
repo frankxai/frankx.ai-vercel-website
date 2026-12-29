@@ -176,7 +176,7 @@ export const CAPABILITIES: Record<CapabilityId, Capability> = {
   },
   'production-code': {
     label: 'Production code',
-    why: 'The architect posting asks for people who can “work in a real codebase, not just notebooks”. Python is expected in both Anthropic roles.',
+    why: 'The architect posting expects you to work inside a real codebase. Notebooks alone will not show that. Python is expected in both Anthropic roles.',
     proof: 'A deployed service with tests, logs and a rollback you have used.',
     first48h:
       'Put one existing script behind an endpoint with a test, a timeout and a log line you would want at 3am.',
