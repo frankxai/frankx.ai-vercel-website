@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight, Download, FileJson, FileText, Table2 } from 'lucide-react'
 import { createMetadata } from '@/lib/seo'
+import programs from '@/data/affiliate/programs.json'
+import { resolveProgramDestination } from '@/lib/affiliates/resolve-destination'
 import EvidenceBrief from '@/components/search-intelligence/EvidenceBrief'
 
 export const metadata = createMetadata({
@@ -25,6 +27,10 @@ const downloads = [
 ]
 
 export default function SearchResourcesPage() {
+  const referral = resolveProgramDestination('dataforseo', programs.programs)
+  const disclosure = programs.programs.find(entry => entry.tool === 'DataForSEO')?.disclosure
+  const showReferral = referral?.sponsored && referral.href === '/go/dataforseo' && disclosure?.trim()
+
   return (
     <main id="main" className="bg-[#0a0a0b] text-white">
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-8">
@@ -65,10 +71,31 @@ export default function SearchResourcesPage() {
           <h2 id="sources-title" className="text-3xl font-semibold tracking-tight">Choose data for the decision.</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             <div><h3 className="text-lg font-semibold">Your search performance</h3><p className="mt-3 leading-7 text-slate-300">Use the first-party reports available for your website. Record the period and missing coverage before interpreting a trend.</p></div>
-            <div><h3 className="text-lg font-semibold">Market estimates</h3><p className="mt-3 leading-7 text-slate-300">Evaluate Semrush or DataForSEO for a bounded research task. Keep provider estimates distinct from your own site's results.</p></div>
+            <div><h3 className="text-lg font-semibold">Market estimates</h3><p className="mt-3 leading-7 text-slate-300">Use a keyword report to compare how people phrase a question. Your own search reports tell you which queries brought people to your site.</p></div>
             <div><h3 className="text-lg font-semibold">Page content</h3><p className="mt-3 leading-7 text-slate-300">Use Firecrawl, a specified Apify Actor or a self-hosted crawler to inspect pages. Extraction alone cannot tell you search demand.</p></div>
           </div>
-          <p className="mt-8 max-w-3xl text-sm leading-7 text-slate-400">These are editorial options. Links in this hub do not establish a partner relationship, account access or a tested comparison. See the <Link href="/affiliates" className="text-slate-200 underline underline-offset-4">affiliate policy</Link> for monetized recommendations elsewhere.</p>
+          <article id="keyword-comparison" aria-labelledby="comparison-title" className="mt-10 scroll-mt-28 rounded-3xl border border-white/15 bg-[#111113] p-6 sm:p-8">
+            <h3 id="comparison-title" className="text-2xl font-semibold tracking-tight">DataForSEO vs Semrush for one page decision</h3>
+            <p className="mt-4 max-w-3xl leading-7 text-slate-200">This page gives you a <a href="#downloads" className="text-emerald-300 underline underline-offset-4">blank SEO brief</a>. Would a filled-in example help you write yours? Before opening either report, write down what the blank file leaves you guessing.</p>
+            <ol className="mt-5 max-w-3xl list-decimal space-y-3 pl-5 leading-7 text-slate-300 marker:text-emerald-300">
+              <li>Give yourself 15 minutes. Use saved Keyword Overview reports from DataForSEO Labs and Semrush for the same month and US market. Compare three English queries, “SEO brief template”, “SEO brief example” and “how to write an SEO brief”. Skip live requests. Missing a report? List the evidence you need and stop.</li>
+              <li>Use up to three rows per report. Record the monthly volume estimate for each phrase, the source date and any gaps. Leave missing values unknown. The providers model demand differently, so keep their figures separate.</li>
+              <li>Review each report on its own. Would you add the example or keep the template as it is? Check your choice against a reader question or a Search Console query for this page. When the evidence conflicts, record what would settle it.</li>
+            </ol>
+            <p className="mt-5 max-w-3xl leading-7 text-slate-300">Search volume can’t tell you which field needs an example. Ask a reader to fill in the brief and watch where they pause. <a href="#prepare-brief" className="text-emerald-300 underline underline-offset-4">Put your decision in the brief</a>.</p>
+            <div className="mt-6 border-t border-white/10 pt-5 leading-7">
+              <p className="text-slate-300">You can do this with saved files. I haven’t run a paid comparison.</p>
+              {showReferral && (
+                <p id="dataforseo-disclosure" className="mt-3 font-medium text-slate-100">{disclosure}</p>
+              )}
+              <div className="mt-2 flex flex-wrap gap-x-6 text-emerald-300">
+                <Link href="/resources/seo-aeo/semrush-mcp" className="inline-flex min-h-11 items-center underline underline-offset-4">Read the Semrush access guide</Link>
+                {showReferral && (
+                  <Link href="/go/dataforseo" prefetch={false} rel="sponsored noopener" aria-describedby="dataforseo-disclosure" className="inline-flex min-h-11 items-center underline underline-offset-4">Visit DataForSEO (affiliate link)</Link>
+                )}
+              </div>
+            </div>
+          </article>
         </section>
 
         <section id="downloads" aria-labelledby="downloads-title" className="scroll-mt-28 border-t border-white/10 py-16">
@@ -91,7 +118,7 @@ export default function SearchResourcesPage() {
           </div>
         </section>
 
-        <footer className="border-t border-white/10 pt-8 text-sm leading-7 text-slate-400">Editorial revision: 27 October 2026. Search outcomes remain unmeasured here. <Link href="/blog/seo-aeo-optimization-acos" className="text-slate-200 underline underline-offset-4">Read the corrected ACOS content workflow.</Link></footer>
+        <footer className="border-t border-white/10 pt-8 text-sm leading-7 text-slate-400">Editorial revision: 29 December 2026. Search outcomes remain unmeasured here. <Link href="/blog/seo-aeo-optimization-acos" className="text-slate-200 underline underline-offset-4">Read the corrected ACOS content workflow.</Link></footer>
       </div>
     </main>
   )

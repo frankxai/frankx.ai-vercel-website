@@ -20,6 +20,13 @@ export interface OutboundLink {
 
 export const outboundLinks: OutboundLink[] = [
   {
+    slug: 'dataforseo',
+    destination: 'https://dataforseo.com',
+    label: 'DataForSEO',
+    category: 'tool',
+    description: 'Public homepage when the referral is inactive or its verification expires.',
+  },
+  {
     slug: 'circle',
     destination: 'https://circle.so/pricing',
     label: 'Circle',
