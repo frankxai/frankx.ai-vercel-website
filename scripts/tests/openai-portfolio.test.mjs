@@ -3,6 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { BLUEPRINTS, PERIMETER, SPINE, WORKSPACE } from '../../app/openai/_data/blueprints.ts'
 import { triage, TRIAGE_OPTIONS } from '../../app/openai/_data/playbook.ts'
+import { ACOS_LAYERS, DELIVERY, PROJECTS } from '../../app/openai/_data/portfolio.ts'
+import { SCENARIOS, monthlyCase } from '../../app/openai/_data/studio.ts'
 import { VENDOR_MARKS } from '../../app/openai/_data/vendor-marks.ts'
 
 const shared = [...PERIMETER, ...SPINE, WORKSPACE]
@@ -48,4 +50,36 @@ test('the site stays out of search and names no customer', () => {
 
 test('global styles stop applying outside the site', () => {
   for (const line of read('openai.css').split('\n')) if (/^\s*body/.test(line)) assert.match(line, /^\s*body:has\(\.oa\)/)
+})
+
+test('every studio scenario has a model step, a control and a person at the end', () => {
+  assert.deepEqual(SCENARIOS.map(item => item.id), ['knowledge', 'codex', 'operations'])
+  for (const scenario of SCENARIOS) {
+    const kinds = scenario.nodes.map(node => node.kind)
+    assert.ok(kinds.includes('openai') && kinds.includes('gate'), scenario.id)
+    assert.equal(kinds.at(-1), 'human', scenario.id)
+    assert.equal(scenario.nodes.length, 5, 'the drawing has five columns')
+    for (const field of ['people', 'constraints', 'products', 'security', 'evaluation', 'phases', 'metrics']) assert.ok(scenario[field].length >= 2, scenario.id + '.' + field)
+  }
+})
+
+test('the cost model counts accepted work only and handles empty input', () => {
+  const input = { cases: 100, minutesSaved: 30, accepted: 50, hourlyCost: 60, runCost: 1, fixedCost: 400 }
+  assert.deepEqual(monthlyCase(input), { value: 1500, cost: 500, net: 1000, breakEven: (500 / 3000) * 100 })
+  assert.equal(monthlyCase({ ...input, accepted: 0 }).net, -500)
+  assert.equal(monthlyCase({ ...input, cases: 0 }).breakEven, null)
+})
+
+test('the page settings for print and the retention wording stay correct', () => {
+  assert.doesNotMatch(read('openai.css'), /@page\s*\{/, 'an unnamed @page rule would change other routes')
+  const residency = PERIMETER.find(node => node.id === 'residency').control
+  assert.match(residency, /24 hours/)
+  assert.match(residency, /once OpenAI approves it/)
+})
+
+test('project evidence keeps its limits next to its numbers', () => {
+  assert.equal(ACOS_LAYERS.length, 4)
+  assert.match(JSON.stringify(PROJECTS.lab), /lowered the average score/)
+  assert.match(JSON.stringify(PROJECTS.acos), /experimental/)
+  assert.match(JSON.stringify(DELIVERY), /four problems/)
 })
