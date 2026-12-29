@@ -11,7 +11,7 @@ export default function OpenGraphImage() {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#ffffff', color: '#0a0a0b', padding: 72 }}>
         <div style={{ display: 'flex', fontSize: 30 }}>Frank Riemer, Amsterdam</div>
-        <div style={{ display: 'flex', fontSize: 84, lineHeight: 1.02, letterSpacing: -3, maxWidth: 1000 }}>AI architecture for large European enterprises</div>
+        <div style={{ display: 'flex', fontSize: 84, lineHeight: 1.02, maxWidth: 1000 }}>AI architecture for large European enterprises</div>
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {FLOW.map((name, index) => (
             <div key={name} style={{ display: 'flex', alignItems: 'center' }}>

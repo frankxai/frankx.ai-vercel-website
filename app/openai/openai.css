@@ -1,6 +1,7 @@
 /* Scoped to /openai. Every global rule starts with :has(.oa), so it stops applying when the reader leaves. */
 
 /* The root layout adds the FrankX menu, footer, music player and effects. This page shows none of them. */
+html:has(.oa) { color-scheme: light; background: #fff; }
 body:has(.oa) { background: #fff; color: #0a0a0b; }
 body:has(.oa) > *:not(#main):not(.skip-to-content):not(script):not(style):not(link):not(next-route-announcer) { display: none !important; }
 body:has(.oa) #main { overflow: visible; z-index: auto; }
@@ -96,6 +97,8 @@ body:has(.oa) { overflow-x: clip; }
 .oa-inspector dd { margin: 3px 0 0; font-size: 16px; line-height: 1.5; color: #3f3f46; }
 .oa-first { border-top: 1px solid var(--ink); padding-top: 14px; font-size: 16px; line-height: 1.5; }
 
+.oa-back { display: none; }
+
 /* Rows, tables */
 .oa-rows { margin-top: 34px; border-top: 1px solid var(--ink); }
 .oa-rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 8px 44px; padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -155,12 +158,15 @@ body:has(.oa) { overflow-x: clip; }
 @media (max-width: 1000px) {
   .oa-board, .oa-triage, .oa-hero, .oa-foot > div { grid-template-columns: minmax(0, 1fr); }
   .oa-inspector { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--ink); }
+  .oa-back { display: block; margin-top: 12px; }
   .oa-triage-out { border-left: 0; border-top: 1px solid var(--ink); }
   .oa-hero img { aspect-ratio: 4 / 3; object-position: 30% 42%; }
   .oa-phase { grid-template-columns: minmax(0, 1fr); } .oa-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .oa-loop li { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
-  .oa-top { position: static; } .oa-top-actions .oa-link-button { display: none; }
+  .oa-top { position: static; } .oa-id { flex: 1 1 150px; } .oa-top > div { column-gap: 14px; }
+  .oa-nav { margin: 0; justify-content: space-between; gap: 0; scrollbar-width: none; } .oa-nav a { padding: 10px 2px; }
+  .oa-top-actions .oa-link-button { display: none; }
   .oa-inspector { scroll-margin-top: 12px; }
   .oa-flow, .oa-row-3, .oa-row-5, .oa-doors, .oa-rows > div, .oa-facts, .oa-loop { grid-template-columns: minmax(0, 1fr); }
   .oa-flow { gap: 26px; }
@@ -184,7 +190,8 @@ body:has(.oa) { overflow-x: clip; }
   .oa-section { padding: 14px 0; } .oa-section + .oa-section { border-top: 0; }
   .oa-hero { grid-template-columns: 7fr 3fr; padding: 10px 0; } .oa-hero img { max-height: 210px; }
   .oa-tabs button[aria-selected='false'] { display: none; }
-  .oa-explorer { break-before: page; margin-top: 0; }
+  .oa-explorer { break-before: page; margin-top: 0; zoom: .78; } .oa-back { display: none; } .oa-kind { font-size: 11px; }
+  .oa-row-1 .oa-node { grid-template-columns: 48px auto 1fr; column-gap: 8px; align-items: center; } .oa-row-1 .oa-node .oa-word { margin: 0; }
   .oa-board { grid-template-columns: minmax(0, 1fr) 62mm; } .oa-map { gap: 8px; padding: 9px; } .oa-band { padding: 7px 9px; } .oa-band h4 { margin-bottom: 5px; }
   .oa-inspector { position: static; max-height: none; padding: 9px; } .oa-inspector dl div { padding: 5px 0; }
   .oa-node { padding: 6px !important; } .oa-node svg, .oa-node .oa-word { height: 14px; line-height: 14px; font-size: 10px; margin-bottom: 3px; } .oa-node svg { width: 14px; }

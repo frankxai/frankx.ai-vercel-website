@@ -127,7 +127,7 @@ export const BLUEPRINTS: Blueprint[] = [
             evalGate: 'Every recorded test call contains the notice. A missing notice blocks the release.' }),
           n({ id: 'live', name: 'GPT-Live session', detail: 'Dutch, German and English speech', kind: 'openai',
             boundary: 'Live speech needs interruption and turn-taking in one model. A chain of separate speech services adds delay at each step.',
-            target: 'Design target: below 350 ms at p95 from end of speech to first audio, measured on the operator\'s own phone lines. Start with gpt-live-1.2.',
+            target: 'Below 350 ms at p95 from end of speech to first audio, measured on the operator\'s own phone lines. Start with gpt-live-1.2.',
             control: 'Phone audio stays on the European route. The session holds no credentials for billing or network systems.',
             evalGate: 'Real accents, street noise and interruptions, scored by service staff in each language.' }),
           n({ id: 'linetest', name: 'Line test and billing', detail: 'Narrow tools behind the gateway', kind: 'system', glyph: 'tool',

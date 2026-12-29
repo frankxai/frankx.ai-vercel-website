@@ -66,6 +66,12 @@ export function BlueprintExplorer() {
     }
   }
 
+  function backToMap() {
+    const selectedButton = map.current?.querySelector<HTMLButtonElement>(`button[data-node="${node.id}"]`)
+    selectedButton?.focus({ preventScroll: true })
+    selectedButton?.scrollIntoView({ block: 'center' })
+  }
+
   const button = (item: BlueprintNode) => (
     <button
       key={item.id}
@@ -139,6 +145,7 @@ export function BlueprintExplorer() {
             <div><dt>Test before release</dt><dd>{node.evalGate}</dd></div>
           </dl>
           <p className="oa-first"><b>Where I would start:</b> {blueprint.firstProject}</p>
+          <button type="button" className="oa-back oa-link-button" onClick={backToMap}>Back to {node.name} in the design</button>
         </aside>
       </div>
     </div>
