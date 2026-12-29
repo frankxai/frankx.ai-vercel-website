@@ -18,3 +18,13 @@ Free/open proof → accessible paid packs → Personal AI CoE or domain edition 
 
 Measure CTA → lead → checkout → purchase → delivery → onboarding → activation, plus refund and support recovery where applicable.
 <!-- STARLIGHT-REPO-CONTRACT:END -->
+
+## Targets
+
+Each row is a number from an existing budget, and the command that measures it. `.claude/skills/verify` runs every row. Add a row only with a number that already exists in a test or a measurement.
+
+| Target | Number | Measured by |
+|---|---|---|
+| Homepage server HTML, production-equivalent bytes (ratchet; lower it whenever a change makes the page lighter) | 305,000 B | `pnpm test:homepage-html-budget:rendered` |
+
+The issue behind that budget (#1369) states a longer-term target of under 140 KB. The test enforces only the 305,000 B ratchet above.
