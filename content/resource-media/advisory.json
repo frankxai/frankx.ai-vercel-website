@@ -1,0 +1,49 @@
+{
+  "id": "advisory",
+  "version": "2027.1",
+  "title": "Know what to build with AI before you pay",
+  "audience": "For founders and technology leads",
+  "problem": "A build quote does not tell you whether to build.",
+  "method": "One decision, 45 minutes with Frank Riemer and a written recommendation.",
+  "output": [
+    "Written recommendation",
+    "Options and costs",
+    "Next steps in order"
+  ],
+  "evidence": "Invented example. No client is described.",
+  "url": "frankx.ai/advisory",
+  "imagery": "typeset only, no photography or characters",
+  "sheet": {
+    "heading": "Should I pay for this?",
+    "rows": [
+      [
+        "1",
+        "Your ERP’s own add-on",
+        "Try this first, on 20 old requests"
+      ],
+      [
+        "2",
+        "Specialist software",
+        "If drawings are most of the work"
+      ],
+      [
+        "3",
+        "Custom build",
+        "Only if the first two fail"
+      ]
+    ]
+  },
+  "panels": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "sheet"
+    },
+    {
+      "kind": "close",
+      "title": "Ask for a recommendation",
+      "body": "Free to send. You pay once we have a time."
+    }
+  ]
+}

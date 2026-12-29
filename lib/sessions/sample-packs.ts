@@ -48,7 +48,7 @@ export const SAMPLE_PACKS: SamplePack[] = [
     tableTitle: 'Thirty days at six hours a week',
     tableHead: ['When', 'Do', 'Finished when'],
     table: [
-      ['Week 1', 'Write 20 fictional questionnaires with the answers you would accept', 'A colleague disagrees with two and you settle both'],
+      ['Week 1', 'Write 20 fictional questionnaires with the answers you would accept', 'A colleague has challenged your answers and you agree on all 20'],
       ['Week 2', 'Run the existing demo on all 20 and sort every failure by cause', 'You can name the most common cause'],
       ['Week 3', 'Fix that one cause. Add a check that fails if it comes back', 'You break it on purpose and the check catches it'],
       ['Week 4', 'Write the decision page and record a five-minute walkthrough', 'One architect outside your company tries to find the hole'],
@@ -114,7 +114,7 @@ export const SAMPLE_PACKS: SamplePack[] = [
       'Runs a 14-person company selling technical parts. About 120 quote requests a month arrive by email as PDFs and drawings, and each takes 25 minutes at €45 an hour. A developer has offered to build an AI quoting assistant for €15,000.',
     question: 'Should I pay for this?',
     answer:
-      'Not yet. On your own numbers the build takes about sixteen months to pay for itself, and it has not been compared with what your ERP vendor already sells. Spend two weeks finding out whether the drafts are any good.',
+      'Not yet. On your volumes and two assumptions of mine, the build takes about sixteen months to pay for itself, and nobody has compared it with what your ERP vendor already sells. Spend two weeks finding out whether the drafts are any good.',
     points: [
       {
         title: 'What the numbers say',
@@ -146,7 +146,7 @@ export const SAMPLE_PACKS: SamplePack[] = [
       { label: 'AI Architect Academy: cost model module', href: 'https://github.com/frankxai/ai-architect-academy/tree/main/curriculum/production-agent-systems/06-cost-model' },
       { label: 'OWASP Top 10 for Agentic Applications 2026', href: 'https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/' },
     ],
-    leaveOut: 'Stop rule: if no option gets 14 of the 20 right to your own quoter’s standard, leave it for six months.',
+    leaveOut: 'The whole idea, if no option gets 14 of the 20 right. That is 70%, and the sum above already needs 60% to reach sixteen months.',
   },
 ]
 

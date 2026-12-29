@@ -41,7 +41,7 @@ const rows = (spec, size) =>
 
 const wide = (spec, s) => `
 <div style="position:absolute;left:${80 * s}px;top:${84 * s}px;width:${640 * s}px">
-  <h1 style="font-size:${84 * s}px">${esc(spec.title)}</h1>
+  <h1 style="font-size:${(spec.title.length > 40 ? 70 : 84) * s}px">${esc(spec.title)}</h1>
   <p class="muted" style="font-size:${29 * s}px;line-height:1.45;margin-top:${32 * s}px">${esc(spec.audience)}</p>
 </div>
 <div class="foot" style="left:${80 * s}px;bottom:${64 * s}px;font-size:${25 * s}px;font-weight:500"><span class="gold">${esc(spec.url)}</span></div>

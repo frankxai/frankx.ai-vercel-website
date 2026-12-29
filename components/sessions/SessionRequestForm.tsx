@@ -13,19 +13,38 @@ const FIELD = `mt-2 block min-h-12 w-full rounded-2xl border border-white/20 bg-
 const LABEL = 'font-medium text-white'
 const HINT = 'mt-1 text-sm leading-6 text-white/70'
 
-const ASK: Record<SessionKey, { about: string; aboutHint: string; question: string; questionHint: string }> = {
+const ASK: Record<SessionKey, { question: string; questionHint: string; about: string; aboutHint: string; action: string }> = {
   mentorship: {
-    about: 'Where are you now, and where do you want to go?',
-    aboutHint: 'Your role, your years in it and the kind of work you want.',
-    question: 'What is the one question you want answered?',
-    questionHint: 'A narrow question gets a more useful answer.',
+    question: 'Your question',
+    questionHint: 'One question. The narrower it is, the more useful the answer.',
+    about: 'Where you are now',
+    aboutHint: 'Your role, your experience and the work you want.',
+    action: 'Send your question',
   },
   strategy: {
-    about: 'What does the system or decision look like today?',
-    aboutHint: 'A few sentences. Leave out client names and confidential details.',
-    question: 'What do you have to decide?',
-    questionHint: 'Say when you need to decide, if there is a date.',
+    question: 'The decision',
+    questionHint: 'One decision, and the date it has to be made if there is one.',
+    about: 'Where things stand',
+    aboutHint: 'A few sentences. You can send the quote or design after I reply, so leave confidential details out here.',
+    action: 'Ask for a recommendation',
   },
+}
+
+/** Frank takes calls Tuesday to Thursday, 14:00 to 17:00 in Amsterdam. Say what that is for the visitor. */
+function localWindow(zone: string): string | null {
+  try {
+    const noon = new Date()
+    noon.setUTCHours(12, 0, 0, 0)
+    const hour = (timeZone: string) =>
+      Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(noon))
+    const start = new Date(noon.getTime() + (14 - hour('Europe/Amsterdam')) * 3_600_000)
+    const end = new Date(start.getTime() + 3 * 3_600_000)
+    const show = (date: Date, timeZone: string) =>
+      new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }).format(date)
+    return show(start, zone) === '14:00' ? null : `${show(start, zone)} to ${show(end, zone)} for you`
+  } catch {
+    return null
+  }
 }
 
 export function SessionRequestForm({ session }: { session: SessionKey }) {
@@ -36,6 +55,7 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
   const [ackSent, setAckSent] = useState(false)
   const [context, setContext] = useState<SessionContext | null>(null)
   const [zone, setZone] = useState('Europe/Amsterdam')
+  const local = localWindow(zone)
   const started = useRef(false)
   const doneHeading = useRef<HTMLHeadingElement>(null)
   const errorBox = useRef<HTMLParagraphElement>(null)
@@ -74,8 +94,7 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
           message: composeSessionRequest({
             about: get('about'),
             question: get('question'),
-            times: get('times'),
-            zone: get('zone'),
+            zone,
             context: context?.text,
           }),
           source: window.location.pathname,
@@ -106,16 +125,16 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
     return (
       <div>
         <h3 ref={doneHeading} tabIndex={-1} className="font-display text-2xl font-semibold tracking-[-0.02em] text-white rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9d8b4]">
-          Your request is with Frank
+          I have your message
         </h3>
         <p className="mt-3 max-w-[52ch] leading-7 text-white/80">
-          Nothing is booked and nothing has been charged. Frank replies by email within {REPLY_WORKING_DAYS} working
-          days with a time, or tells you if he is not the right person.
+          Nothing is booked and nothing has been charged. I reply by email within {REPLY_WORKING_DAYS} working days with
+          a time, or tell you if I am not the right person.
         </p>
         <p className="mt-3 max-w-[52ch] leading-7 text-white/80">
           {ackSent
             ? 'A confirmation with your question is in your inbox.'
-            : 'The confirmation email could not be sent, but your request was received.'}
+            : 'The confirmation email could not be sent, but your message arrived.'}
         </p>
       </div>
     )
@@ -123,6 +142,16 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
 
   return (
     <form method="post" onSubmit={submit} onFocus={begin} className="space-y-6">
+      <div>
+        <label htmlFor="question" className={LABEL}>{ask.question}</label>
+        <p id="question-hint" className={HINT}>{ask.questionHint}</p>
+        <textarea id="question" name="question" required rows={3} maxLength={1000} autoComplete="off" aria-describedby="question-hint" className={`${FIELD} resize-y`} />
+      </div>
+      <div>
+        <label htmlFor="about" className={LABEL}>{ask.about}</label>
+        <p id="about-hint" className={HINT}>{ask.aboutHint}</p>
+        <textarea id="about" name="about" required rows={3} maxLength={1000} autoComplete="off" aria-describedby="about-hint" className={`${FIELD} resize-y`} />
+      </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={LABEL}>Name</label>
@@ -131,27 +160,6 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
         <div>
           <label htmlFor="email" className={LABEL}>Email</label>
           <input id="email" name="email" type="email" autoComplete="email" spellCheck={false} required maxLength={200} className={FIELD} />
-        </div>
-      </div>
-      <div>
-        <label htmlFor="about" className={LABEL}>{ask.about}</label>
-        <p id="about-hint" className={HINT}>{ask.aboutHint}</p>
-        <textarea id="about" name="about" required rows={3} maxLength={900} autoComplete="off" aria-describedby="about-hint" className={`${FIELD} resize-y`} />
-      </div>
-      <div>
-        <label htmlFor="question" className={LABEL}>{ask.question}</label>
-        <p id="question-hint" className={HINT}>{ask.questionHint}</p>
-        <textarea id="question" name="question" required rows={3} maxLength={900} autoComplete="off" aria-describedby="question-hint" className={`${FIELD} resize-y`} />
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div>
-          <label htmlFor="times" className={LABEL}>Days that suit you</label>
-          <p id="times-hint" className={HINT}>Sessions are Tuesday to Thursday, 14:00 to 17:00 in Amsterdam.</p>
-          <input id="times" name="times" required maxLength={200} autoComplete="off" aria-describedby="times-hint" placeholder="Wednesday 13 or 20 January…" className={FIELD} />
-        </div>
-        <div className="flex flex-col justify-end">
-          <label htmlFor="zone" className={LABEL}>Your time zone</label>
-          <input id="zone" name="zone" required maxLength={60} autoComplete="off" value={zone} onChange={(e) => setZone(e.target.value)} className={FIELD} />
         </div>
       </div>
 
@@ -175,7 +183,7 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
       <label className="flex cursor-pointer items-start gap-3 leading-7 text-white/80">
         <input type="checkbox" name="consent" required className={`mt-1.5 h-5 w-5 shrink-0 accent-[#e9d8b4] ${FOCUS}`} />
         <span>
-          FrankX may use these details to answer my request, as described in the{' '}
+          Use these details to answer me, as described in the{' '}
           <Link href="/legal/privacy" className={`rounded underline underline-offset-4 ${FOCUS}`}>privacy policy</Link>.
         </span>
       </label>
@@ -188,10 +196,11 @@ export function SessionRequestForm({ session }: { session: SessionKey }) {
 
       <div>
         <button type="submit" disabled={status === 'sending'} className={PRIMARY}>
-          {status === 'sending' ? 'Sending…' : 'Request this session'}
+          {status === 'sending' ? 'Sending…' : ask.action}
         </button>
-        <p className={`${HINT} mt-3 max-w-[52ch]`}>
-          {formatSessionPrice(offer)}, paid by invoice after Frank confirms a time. Sending this costs nothing.
+        <p className={`${HINT} mt-4 max-w-[54ch]`}>
+          Free to send. {formatSessionPrice(offer)}, by invoice, once we have a time. I take calls Tuesday to Thursday,
+          14:00 to 17:00 in Amsterdam{local ? ` (${local})` : ''}.
         </p>
       </div>
     </form>

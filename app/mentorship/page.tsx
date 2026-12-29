@@ -7,8 +7,9 @@ import { sessionOffersOpen } from '@/lib/sessions/offers'
 export const metadata = createMetadata({
   title: 'Applied AI mentorship with Frank Riemer',
   description:
-    'A 45-minute session for engineers and architects moving into applied AI. You receive a 30-day roadmap, checked resources and a tested exercise.',
+    'Send one question about moving into applied AI. Frank works through it with you for 45 minutes and writes you a 30-day plan. €200 including VAT.',
   path: '/mentorship',
+  image: '/images/resources/mentorship-social.png',
 })
 
 export default function MentorshipPage() {

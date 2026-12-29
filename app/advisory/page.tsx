@@ -7,8 +7,9 @@ import { sessionOffersOpen } from '@/lib/sessions/offers'
 export const metadata = createMetadata({
   title: 'Private AI strategy session with Frank Riemer',
   description:
-    'A 45-minute session on one AI decision. You receive a recommended direction, the options you turned down and the next steps in writing.',
+    'Bring one AI decision. Frank challenges it with you for 45 minutes and gives you a written recommendation. €300 including VAT.',
   path: '/advisory',
+  image: '/images/resources/advisory-social.png',
 })
 
 export default function AdvisoryPage() {

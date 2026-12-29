@@ -12,8 +12,10 @@ export function SamplePacks({ packs }: { packs: SamplePack[] }) {
   const pack = packs.find((p) => p.id === active) ?? packs[0]
   return (
     <div>
-      {packs.length > 1 ? (
-        <fieldset className="mb-5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">This is what you receive</h2>
+        {packs.length > 1 ? (
+        <fieldset>
           <legend className="sr-only">Choose an example</legend>
           <div className="flex flex-wrap gap-2">
             {packs.map((p) => (
@@ -38,7 +40,8 @@ export function SamplePacks({ packs }: { packs: SamplePack[] }) {
             ))}
           </div>
         </fieldset>
-      ) : null}
+        ) : null}
+      </div>
       <PackSheet pack={pack} />
     </div>
   )
@@ -46,24 +49,22 @@ export function SamplePacks({ packs }: { packs: SamplePack[] }) {
 
 function PackSheet({ pack }: { pack: SamplePack }) {
   return (
-    <article aria-label={`Example: ${pack.tab}`} className={PAPER}>
-      <p className="text-sm text-[#4e5149]">Fictional example. This is not a customer.</p>
-      <p className="mt-4 max-w-[65ch] text-base leading-7 text-[#3b3f37]">{pack.situation}</p>
-      <h3 className="mt-6 text-balance font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
-        “{pack.question}”
-      </h3>
-      <p className="mt-4 max-w-[62ch] text-lg leading-8">{pack.answer}</p>
-
-      <div className="mt-9 grid gap-6 md:grid-cols-3">
-        {pack.points.map((point) => (
-          <div key={point.title} className="border-t border-[#171915]/20 pt-4">
-            <h4 className="font-semibold leading-6">{point.title}</h4>
-            <p className="mt-2 text-base leading-7 text-[#3b3f37]">{point.body}</p>
-          </div>
-        ))}
+    <article aria-label={`Example: ${pack.tab}`} className={`${PAPER} shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] lg:p-14`}>
+      <div className="grid gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div>
+          <h3 className="text-balance font-display text-[clamp(1.5rem,2.6vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.03em]">
+            “{pack.question}”
+          </h3>
+          <p className="mt-5 max-w-[56ch] text-lg leading-8">{pack.answer}</p>
+        </div>
+        <div className="border-t border-[#171915]/20 pt-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
+          <h4 className="text-sm font-semibold">Who asked</h4>
+          <p className="mt-2 leading-7 text-[#3b3f37]">{pack.situation}</p>
+          <p className="mt-3 text-sm leading-6 text-[#4e5149]">Invented example. No client is described.</p>
+        </div>
       </div>
 
-      <h4 className="mt-10 text-sm font-semibold">{pack.tableTitle}</h4>
+      <h4 className="mt-10 font-semibold">{pack.tableTitle}</h4>
       <table className="mt-2 block w-full text-left text-base leading-7 md:table">
         <thead className="hidden text-sm text-[#4e5149] md:table-header-group">
           <tr>
@@ -80,7 +81,10 @@ function PackSheet({ pack }: { pack: SamplePack }) {
               <th scope="row" className="block font-semibold md:table-cell md:w-[26%] md:py-3 md:pr-6 md:align-top">
                 {first}
               </th>
-              <td className="block text-[#3b3f37] md:table-cell md:w-[37%] md:py-3 md:pr-6 md:align-top">{second}</td>
+              <td className="block text-[#3b3f37] md:table-cell md:w-[37%] md:py-3 md:pr-6 md:align-top">
+                <span className="text-[#4e5149] md:hidden">{pack.tableHead[1]}: </span>
+                {second}
+              </td>
               <td className="block text-[#3b3f37] md:table-cell md:py-3 md:align-top">
                 <span className="text-[#4e5149] md:hidden">{pack.tableHead[2]}: </span>
                 {third}
@@ -90,8 +94,22 @@ function PackSheet({ pack }: { pack: SamplePack }) {
         </tbody>
       </table>
 
+      <details key={pack.id} className="group mt-9">
+        <summary className="inline-flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-full border border-[#171915]/30 px-6 text-sm font-semibold transition-colors hover:border-[#171915] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171915] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3efe6] motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+          <span className="group-open:hidden">Read the full example</span>
+          <span className="hidden group-open:inline">Show less</span>
+        </summary>
+      <div className="mt-8 grid gap-6 md:grid-cols-3">
+        {pack.points.map((point) => (
+          <div key={point.title} className="border-t border-[#171915]/20 pt-4">
+            <h4 className="font-semibold leading-6">{point.title}</h4>
+            <p className="mt-2 text-base leading-7 text-[#3b3f37]">{point.body}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="mt-10 grid gap-8 md:grid-cols-2">
-        <div className="rounded-3xl bg-[#e8e1d2] p-5 sm:p-6">
+        <div className="self-start rounded-3xl bg-[#e8e1d2] p-5 sm:p-6">
           <h4 className="font-semibold">{pack.exercise.title}</h4>
           <p className="mt-2 text-base leading-7 text-[#3b3f37]">{pack.exercise.body}</p>
         </div>
@@ -119,6 +137,7 @@ function PackSheet({ pack }: { pack: SamplePack }) {
           <p className="mt-1 text-base leading-7 text-[#3b3f37]">{pack.leaveOut}</p>
         </div>
       </div>
+      </details>
     </article>
   )
 }

@@ -43,7 +43,7 @@ const body = (over = {}) => ({
   intent: 'mentorship',
   name: 'Test Person',
   email: 'person@example.com',
-  message: composeSessionRequest({ about: 'Cloud architect.', question: 'What do I close first?', times: 'Wednesday', zone: 'Europe/Amsterdam' }),
+  message: composeSessionRequest({ about: 'Cloud architect.', question: 'What do I close first?', zone: 'Europe/Amsterdam' }),
   source: '/mentorship',
   consent: true,
   ...over,
@@ -128,7 +128,7 @@ test('text from the requester is escaped in the acknowledgement', async () => {
 
 test('the longest possible request fits the intake limit', () => {
   const longest = composeSessionRequest({
-    about: 'a'.repeat(900), question: 'b'.repeat(900), times: 'c'.repeat(200), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
+    about: 'a'.repeat(1000), question: 'b'.repeat(1000), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
   })
   assert.ok(longest.length <= 4000, `${longest.length} characters`)
 })
@@ -164,6 +164,7 @@ test('the founder example adds up, using the figures printed in the pack', () =>
   assert.equal(number(sum, /or €(\d+) a month/), monthly)
   assert.equal(number(sum, /is ([\d.]+) months/), Number((build / monthly).toFixed(1)))
   assert.match(pack.answer, /sixteen months/)
+  assert.match(sum, /Assume the assistant/)
 })
 
 test('closed session pages are not advertised by the generated route index', async () => {
@@ -172,6 +173,13 @@ test('closed session pages are not advertised by the generated route index', asy
   for (const { path: href } of Object.values(SESSION_OFFERS)) {
     assert.ok(!routes.some((r) => r.href === href), `${href} must stay out of the sitemap and search`)
   }
+})
+
+test('the page promises only what the runbook covers', () => {
+  const page = readFileSync(path.join(root, 'components/sessions/SessionOfferPage.tsx'), 'utf8')
+  assert.match(page, /no client reviews to show you yet/)
+  for (const offer of Object.values(SESSION_OFFERS)) assert.ok(page.includes(`you get your €${offer.priceEur} back`))
+  assert.doesNotMatch(page, /limited (time|slots|spots)|only \d+ (left|places)|guaranteed results/i)
 })
 
 test('each session page answers 404 while closed', () => {

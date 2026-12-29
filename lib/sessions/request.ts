@@ -2,14 +2,13 @@
 export function composeSessionRequest(input: {
   about: string
   question: string
-  times: string
   zone: string
   context?: string
 }): string {
   return [
     `Question\n${input.question}`,
     `Situation\n${input.about}`,
-    `Days that suit\n${input.times} (${input.zone})`,
+    `Time zone\n${input.zone}`,
     ...(input.context ? [`Attached from a FrankX resource\n${input.context}`] : []),
   ].join('\n\n')
 }
