@@ -1,31 +1,15 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, ClipboardList, Code2, ExternalLink, Layers, Sparkles, Terminal, Wand2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+
+import { EmailSignup } from '@/components/email-signup'
 import JsonLd, { buildFAQPageData } from '@/components/seo/JsonLd'
-
-const triggerPhrases = [
-  'Activate Technical Translator',
-  'Run Release Notes Writer',
-  'Engage Creation Engine',
-  'Consult System Architect',
-]
-
-const workflowSteps = [
-  {
-    title: 'Design your skill',
-    description:
-      'Use the Skill Builder to define YAML frontmatter (`name`, `description`), trigger phrases, and output contracts.',
-  },
-  {
-    title: 'Install in your harness',
-    description:
-      'Place the folder at `.claude/skills/<name>/SKILL.md` for one repo or `~/.claude/skills/<name>/SKILL.md` across projects.',
-  },
-  {
-    title: 'Verify with evals',
-    description:
-      'Test routing accuracy and output constraints with promptfoo test cases before sharing the skill with your team.',
-  },
-]
+import { InstallPanel } from './InstallPanel'
+import {
+  evalKitCommand,
+  evalKitOutput,
+  evalResults,
+  evalResultsUrl,
+} from './skills-data'
 
 const primitiveRows = [
   {
@@ -95,6 +79,11 @@ const guideCards = [
 
 const skillsFaqs = [
   {
+    question: 'Is it safe to install a skill from someone else?',
+    answer:
+      'Read it first. A skill is text your agent will follow, and any scripts in its folder run with the permissions your agent already has. Open the SKILL.md and the scripts folder on GitHub, then install one skill at a time so you know what changed. The installer itself, the open source `skills` CLI, sends anonymous usage data unless you set `DISABLE_TELEMETRY=1`.',
+  },
+  {
     question: 'What is a Claude Code skill (`SKILL.md`)?',
     answer:
       'A Claude Code skill is a directory containing a SKILL.md file with YAML frontmatter plus optional scripts, templates, and reference files. Every frontmatter field is optional; `description` is the one to write well, and `name` defaults to the folder name. Claude keeps the name and description in a short listing and reads the full instructions when the task matches.',
@@ -114,6 +103,16 @@ const skillsFaqs = [
     answer:
       'Yes. The open Agent Skills directory layout (`SKILL.md` with YAML frontmatter and optional `scripts/` and `references/` folders) works across Claude Code, OpenAI Codex CLI, Gemini CLI, OpenCode, Antigravity, and Cursor adapters.',
   },
+  {
+    question: 'Can I install the whole library as a Claude Code plugin?',
+    answer:
+      'Yes. In Claude Code run `/plugin marketplace add frankxai/claude-skills-library`, then open `/plugin` and install the library from the list. Every skill adds its name and description to your context, so start with one if you are unsure.',
+  },
+  {
+    question: 'How do I remove a skill?',
+    answer:
+      'Delete its folder. For a project install in Claude Code that is `.claude/skills/<skill-name>`. Codex, Gemini CLI and Cursor installs from this page go to `.agents/skills/<skill-name>`.',
+  },
 ]
 
 const skillAnatomySnippet = `---
@@ -126,8 +125,35 @@ description: Verify Next.js build, internal links, JSON-LD schema, and WCAG cont
 ## Steps
 1. Run \`pnpm run type-check\` and \`pnpm run content:check\`.
 2. Inspect canonical URLs and JSON-LD blocks on every changed route.
-3. Verify keyboard focus states and heading hierarchy (\`h1\` -> \`h2\` -> \`h3\`).
+3. Verify keyboard focus states and heading hierarchy (\`h1\` then \`h2\` then \`h3\`).
 4. Summarize test output in the pull request body.`
+
+const folderParts = [
+  { name: 'SKILL.md', role: 'The description that decides when the skill loads, then the steps to follow.' },
+  { name: 'scripts/', role: 'Optional Python, Bash or Node checks. The agent runs them and reads the output.' },
+  { name: 'references/', role: 'Optional longer material, opened only when a step needs it.' },
+]
+
+const textLink =
+  'rounded text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 transition-colors hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300'
+
+const sectionTitle = 'font-display text-3xl font-semibold tracking-tight text-white [text-wrap:balance] sm:text-4xl'
+
+const codeBlock =
+  'whitespace-pre-wrap break-words font-mono text-sm leading-relaxed'
+
+/** Renders the `backticked` parts of a data string as code. */
+function withCode(text: string) {
+  return text.split('`').map((part, index) =>
+    index % 2 ? (
+      <code key={index} translate="no" className="break-words font-mono text-[0.92em] text-white">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  )
+}
 
 export default function SkillsPage() {
   return (
@@ -139,7 +165,7 @@ export default function SkillsPage() {
           '@id': 'https://www.frankx.ai/skills#collection',
           name: 'Claude Code Skills & Agent Skill Library',
           description:
-            'Open SKILL.md templates, interactive builder, architectural comparisons, and evaluation workflows for Claude Code, Codex, and Gemini CLI.',
+            'Install open SKILL.md skills for Claude Code, Codex, Gemini CLI and Cursor, read their test results, and build your own.',
           url: 'https://www.frankx.ai/skills',
           isPartOf: { '@id': 'https://www.frankx.ai/#website' },
           author: { '@id': 'https://www.frankx.ai/#frank-riemer' },
@@ -147,244 +173,242 @@ export default function SkillsPage() {
       />
       <JsonLd type="FAQPage" id="skills-faq-jsonld" data={buildFAQPageData(skillsFaqs)} />
 
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-violet-500/10" />
-        <div className="relative max-w-6xl mx-auto px-6 py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs tracking-[0.2em] text-emerald-200/80">
-            <Sparkles className="h-4 w-4" />
-            <span>Agent skills hub</span>
-          </div>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-                Claude Code skills and portable SKILL.md workflows for your agent stack.
-              </h1>
-              <p className="mt-4 text-lg text-white/70 leading-relaxed">
-                For engineers and technical creators shipping with coding agents: package your domain rules, verification scripts, and architecture standards into modular <code className="text-emerald-200">SKILL.md</code> folders that load on demand across Claude Code, Codex, Gemini CLI, and Cursor.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  href="/skills/builder"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-violet-500 px-6 py-3 text-sm font-semibold text-white hover:opacity-95 transition-opacity"
-                >
-                  Open skill builder
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/resources/skills"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white/85 hover:bg-white/10 transition-colors"
-                >
-                  Browse domain overview
-                </Link>
-                <a
-                  href="https://github.com/frankxai/claude-skills-library"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/15 transition-colors"
-                >
-                  GitHub library (MIT)
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <div className="flex items-center gap-3">
-                <Terminal className="h-5 w-5 text-emerald-300" />
-                <div>
-                  <p className="text-sm font-semibold">Quick install (Claude Code plugin)</p>
-                  <p className="text-xs text-white/55">Install from the open-source MIT repository</p>
-                </div>
-              </div>
-              <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-[#050a12] p-4 text-xs leading-relaxed text-emerald-200">
-                <code>{`/plugin marketplace add frankxai/claude-skills-library\n/plugin install claude-skills-library@claude-skills-library`}</code>
-              </pre>
-              <div className="mt-5 flex items-center gap-2 text-xs text-white/60">
-                <ClipboardList className="h-4 w-4 text-emerald-300 shrink-0" />
-                <span>Example trigger phrases inside a session:</span>
-              </div>
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {triggerPhrases.map((phrase) => (
-                  <div
-                    key={phrase}
-                    className="rounded-xl border border-white/10 bg-[#050a12] px-3 py-2 text-xs text-white/75"
-                  >
-                    {phrase}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+      <section className="mx-auto grid max-w-6xl gap-7 px-6 pb-20 pt-20 sm:gap-10 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pb-28 lg:pt-28">
+        <div className="min-w-0 lg:pt-6">
+          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl lg:text-6xl">
+            Install a Claude Code skill with one command
+          </h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed sm:mt-6 text-white/75">
+            A skill is a folder of written instructions your coding agent opens when a task needs it. Choose a job and
+            copy the command. These six are free and MIT licensed, and you can read each one first.
+          </p>
+          <a href="#results" className={`mt-5 hidden text-base sm:inline-block ${textLink}`}>
+            See how seven of them tested
+          </a>
         </div>
+        <InstallPanel />
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 py-16 border-b border-white/10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] items-start">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs tracking-[0.2em] text-emerald-200/70">
-              <Code2 className="h-4 w-4" />
-              <span>File contract</span>
-            </div>
-            <h2 className="mt-3 text-3xl font-semibold">What goes inside a SKILL.md folder?</h2>
-            <p className="mt-4 text-sm text-white/70 leading-relaxed">
-              Every skill uses progressive disclosure so your context window stays lean. At session start, the harness reads only the YAML <code className="text-white/90">name</code> and <code className="text-white/90">description</code>. When your prompt matches that description, the agent loads the markdown body and any referenced helper scripts.
+      <section id="results" className="scroll-mt-24 border-t border-white/5">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16 lg:py-28">
+          <div className="min-w-0">
+            <h2 className={sectionTitle}>Seven skills tested. None has passed yet.</h2>
+            <p className="mt-5 text-base leading-relaxed text-white/75">
+              On 6 October 2026 one model answered the same prompts with and without these skills. A pass needs a score of
+              0.8 or higher and a better result than the model alone.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-white/75">
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-1 shrink-0" />
-                <span><strong className="text-white">SKILL.md</strong> — YAML routing description plus step-by-step operational rules.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-1 shrink-0" />
-                <span><strong className="text-white">scripts/</strong> — Deterministic Python, Bash, or Node validators that run without burning model tokens.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-1 shrink-0" />
-                <span><strong className="text-white">references/</strong> — Deep schema tables or brand rules read on demand.</span>
-              </li>
-            </ul>
+            <p className="mt-4 text-base leading-relaxed text-white/75">
+              There were at most four runs per side, so read a gap as a hint. The two that improved most are{' '}
+              <span translate="no" className="whitespace-nowrap">langgraph-patterns</span> and <span translate="no" className="whitespace-nowrap">ai-architect-review</span>.
+            </p>
+            <a href={evalResultsUrl} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-block text-base ${textLink}`}>
+              Read the method and every failure
+            </a>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#050a12] p-6">
-            <div className="flex items-center justify-between text-xs text-white/50 pb-3 border-b border-white/10">
-              <span>.claude/skills/release-contract-check/SKILL.md</span>
-              <span>Agent Skills format</span>
-            </div>
-            <pre className="mt-4 overflow-x-auto text-xs leading-relaxed text-white/85">
-              <code>{skillAnatomySnippet}</code>
-            </pre>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6 py-16 border-b border-white/10">
-        <div className="inline-flex items-center gap-2 text-xs tracking-[0.2em] text-emerald-200/70">
-          <Layers className="h-4 w-4" />
-          <span>Architecture comparison</span>
-        </div>
-        <h2 className="mt-3 text-3xl font-semibold">
-          Skills vs plugins vs slash commands vs subagents vs MCP servers
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm text-white/70 leading-relaxed">
-          Choose the lightest primitive that solves the failure mode. Keep static standards in skills, external API connections in MCP servers, and isolated parallel execution in subagents.
-        </p>
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-white/10">
-          <table className="w-full text-left border-collapse text-sm">
+          <table className="w-full border-collapse self-start text-left text-sm sm:text-base lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <caption className="sr-only">Average score with and without each skill, from 0 to 1</caption>
             <thead>
-              <tr className="border-b border-white/10 bg-white/[0.04] text-white/90">
-                <th className="py-3.5 px-4 font-semibold">Primitive</th>
-                <th className="py-3.5 px-4 font-semibold">How it works</th>
-                <th className="py-3.5 px-4 font-semibold">Best job</th>
-                <th className="py-3.5 px-4 font-semibold">Context window impact</th>
+              <tr className="border-b border-white/15 text-sm text-white/65">
+                <th scope="col" className="py-3 pr-3 font-medium">Skill</th>
+                <th scope="col" className="px-2 py-3 text-right font-medium">Without</th>
+                <th scope="col" className="py-3 pl-2 text-right font-medium sm:pr-6">With</th>
+                <th scope="col" className="hidden py-3 font-medium sm:table-cell">What happened</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10 text-white/75">
-              {primitiveRows.map((row) => (
-                <tr key={row.primitive} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-3.5 px-4 font-medium text-white whitespace-nowrap">{row.primitive}</td>
-                  <td className="py-3.5 px-4">{row.mechanism}</td>
-                  <td className="py-3.5 px-4">{row.scope}</td>
-                  <td className="py-3.5 px-4">{row.contextCost}</td>
+            <tbody>
+              {evalResults.map((row) => (
+                <tr key={row.skill} className="border-b border-white/[0.07] align-top">
+                  <th scope="row" className="py-3.5 pr-3 font-normal">
+                    <span translate="no" className="break-words font-mono text-sm text-white">{row.skill}</span>
+                    <span className="mt-1 block text-sm text-white/60 sm:hidden">{row.reading}</span>
+                  </th>
+                  <td className="px-2 py-3.5 text-right tabular-nums text-white/65">{row.without.toFixed(2)}</td>
+                  <td className="py-3.5 pl-2 text-right tabular-nums text-white sm:pr-6">{row.withSkill.toFixed(2)}</td>
+                  <td className="hidden py-3.5 text-white/70 sm:table-cell">{row.reading}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-4 text-sm">
-          <Link href="/ask/claude-skills-vs-agents" className="text-emerald-300 hover:text-emerald-200 transition-colors">
-            Read Q&amp;A: Claude skills vs subagents →
-          </Link>
-          <Link href="/ask/claude-code-plugins-vs-skills" className="text-emerald-300 hover:text-emerald-200 transition-colors">
-            Read Q&amp;A: Claude Code plugins vs skills →
-          </Link>
-          <Link href="/ai-architecture" className="text-emerald-300 hover:text-emerald-200 transition-colors">
-            Explore AI architecture blueprints →
-          </Link>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6 py-16 border-b border-white/10">
-        <div className="flex items-end justify-between gap-6 flex-wrap">
-          <div>
-            <p className="text-xs tracking-[0.2em] text-emerald-200/70">Skill workflow</p>
-            <h2 className="mt-3 text-3xl font-semibold">How to author and verify a skill</h2>
-          </div>
-          <Link
-            href="/vault"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-200 hover:text-emerald-100 transition-colors"
-          >
-            Go to vault
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {workflowSteps.map((step) => (
-            <div key={step.title} className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <Wand2 className="h-6 w-6 text-emerald-300" />
-              <h3 className="mt-4 text-xl font-semibold">{step.title}</h3>
-              <p className="mt-3 text-sm text-white/65 leading-relaxed">{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6 py-16 border-b border-white/10">
-        <p className="text-xs tracking-[0.2em] text-emerald-200/70">Implementation guides</p>
-        <h2 className="mt-3 text-3xl font-semibold">Deep-dive playbooks and starter kits</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {guideCards.map((card) => (
-            <Link
-              key={card.href}
-              href={card.href}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-emerald-400/40 hover:bg-white/[0.05] transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="text-lg font-semibold text-white group-hover:text-emerald-200 transition-colors">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-sm text-white/65 leading-relaxed">{card.description}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                Read guide
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="text-3xl font-semibold">Frequently asked questions</h2>
-        <div className="mt-8 space-y-4">
-          {skillsFaqs.map((faq) => (
-            <div key={faq.question} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <h3 className="text-lg font-semibold text-white">{faq.question}</h3>
-              <p className="mt-2 text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 bg-[#05060c]">
-        <div className="max-w-6xl mx-auto px-6 py-16">
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/10 via-transparent to-violet-500/10 p-10 text-center">
-            <h2 className="text-3xl font-semibold">Generate a ready-to-install SKILL.md</h2>
-            <p className="mt-4 max-w-2xl mx-auto text-white/65">
-              Use the interactive Skill Builder to draft frontmatter, trigger phrases, and verification steps for your repository.
+          <div className="min-w-0 border-t border-white/10 pt-8">
+            <h3 className="text-lg font-semibold text-white">Hear when one passes</h3>
+            <p className="mb-5 mt-2 text-base leading-relaxed text-white/75">
+              I will write up the next test run in the FrankX newsletter, whichever way it goes.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            <EmailSignup compact listType="newsletter" source="skills-hub" buttonText="Subscribe" />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="min-w-0">
+              <h2 className={sectionTitle}>Check the skills you already have</h2>
+              <p className="mt-5 text-base leading-relaxed text-white/75">
+                The free kit reads a folder of skills and reports overlapping descriptions, oversized files, broken
+                references and text that looks like a secret. It needs Node, makes no model calls, and sends nothing
+                from your machine.
+              </p>
+              <pre translate="no" className={`mt-6 rounded-2xl border border-white/10 bg-[#050a12] p-5 text-emerald-200 ${codeBlock}`}>
+                <code>{evalKitCommand}</code>
+              </pre>
+              <p className="mt-4 text-sm leading-relaxed text-white/65">
+                It checks how a skill is written. It cannot tell you whether the skill helps.
+              </p>
+            </div>
+            <figure className="min-w-0 lg:pt-2">
+              <pre translate="no" className="overflow-x-auto rounded-2xl border border-white/10 bg-[#050a12] p-5 font-mono text-xs leading-relaxed text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:text-sm" tabIndex={0} aria-label="Example output from the kit">
+                <code>{evalKitOutput}</code>
+              </pre>
+              <figcaption className="mt-3 text-sm text-white/60">
+                Two of the warnings from my own library, 29 December 2026.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className={sectionTitle}>What goes inside a SKILL.md folder</h2>
+              <p className="mt-5 text-base leading-relaxed text-white/75">
+                Your agent keeps only the name and description in view. When a task matches the description, it opens the
+                rest. A vague description means the skill never loads.
+              </p>
+              <dl className="mt-7">
+                {folderParts.map((part) => (
+                  <div key={part.name} className="border-t border-white/10 py-4">
+                    <dt translate="no" className="font-mono text-sm text-emerald-200">{part.name}</dt>
+                    <dd className="mt-1.5 text-base leading-relaxed text-white/70">{part.role}</dd>
+                  </div>
+                ))}
+              </dl>
               <Link
                 href="/skills/builder"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-violet-500 px-6 py-3 text-sm font-semibold text-white hover:opacity-95 transition-opacity"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
               >
-                Build a skill
-              </Link>
-              <Link
-                href="/inner-circle"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white/85 hover:bg-white/10 transition-colors"
-              >
-                Join Inner Circle
+                Write your own skill
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
+            <figure className="min-w-0 self-start rounded-2xl border border-white/10 bg-[#050a12] p-5 sm:p-7">
+              <figcaption translate="no" className="break-words border-b border-white/10 pb-4 font-mono text-sm text-white/60">
+                .claude/skills/release-contract-check/SKILL.md
+              </figcaption>
+              <pre translate="no" className={`mt-5 text-white/85 ${codeBlock}`}>
+                <code>{skillAnatomySnippet}</code>
+              </pre>
+            </figure>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+          <h2 className={`max-w-3xl ${sectionTitle}`}>Skill, plugin, slash command, subagent or MCP server</h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
+            Start with a skill when the agent needs instructions. Use an MCP server when it needs live data, and a
+            subagent when work should happen in a separate context.
+          </p>
+          <div
+            className="relative mt-10 overflow-x-auto rounded-2xl border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            tabIndex={0}
+            role="region"
+            aria-label="Comparison table, scrolls sideways"
+          >
+            <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.04] text-white/90">
+                  <th scope="col" className="w-[18%] px-4 py-3.5 font-semibold">Type</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">How it works</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">Use it for</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">Effect on context</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-white/75">
+                {primitiveRows.map((row) => (
+                  <tr key={row.primitive} className="align-top">
+                    <th scope="row" className="px-4 py-4 font-medium text-white">{withCode(row.primitive)}</th>
+                    <td className="px-4 py-4 leading-relaxed">{withCode(row.mechanism)}</td>
+                    <td className="px-4 py-4 leading-relaxed">{withCode(row.scope)}</td>
+                    <td className="px-4 py-4 leading-relaxed">{withCode(row.contextCost)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 text-base sm:flex-row sm:flex-wrap sm:gap-x-8">
+            <Link href="/ask/claude-skills-vs-agents" className={textLink}>Claude skills vs subagents</Link>
+            <Link href="/ask/claude-code-plugins-vs-skills" className={textLink}>Claude Code plugins vs skills</Link>
+            <Link href="/ai-architecture" className={textLink}>AI architecture blueprints</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-16 lg:py-28">
+          <div className="min-w-0">
+            <h2 className={sectionTitle}>Guides for the next step</h2>
+            <p className="mt-5 text-base leading-relaxed text-white/75">
+              Templates and files to download are in{' '}
+              <Link href="/vault" className={textLink}>the vault</Link>.
+            </p>
+          </div>
+          <ul className="min-w-0">
+            {guideCards.map((card) => (
+              <li key={card.href} className="border-t border-white/10 last:border-b">
+                <Link
+                  href={card.href}
+                  className="group block rounded-lg py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                >
+                  <h3 className="text-lg font-semibold text-white transition-colors group-hover:text-emerald-200">{card.title}</h3>
+                  <p className="mt-1.5 text-base leading-relaxed text-white/65">{card.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-3xl px-6 py-20 lg:py-28">
+          <h2 className={sectionTitle}>Questions about skills</h2>
+          <div className="mt-8">
+            {skillsFaqs.map((faq) => (
+              <details key={faq.question} className="group border-t border-white/10 last:border-b">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-5 text-lg font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 [&::-webkit-details-marker]:hidden">
+                  <h3>{withCode(faq.question)}</h3>
+                  <span aria-hidden className="shrink-0 text-2xl font-light text-emerald-300">
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p className="pb-6 text-base leading-relaxed text-white/75">{withCode(faq.answer)}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/5 bg-[#050a12]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:py-28">
+          <div className="min-w-0">
+            <h2 className={sectionTitle}>Get your agent setup reviewed</h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
+              I work with teams as a fractional AI Architect: architecture reviews, design sessions and team coaching.
+              If you would rather build alongside other people, look at the{' '}
+              <Link href="/inner-circle" className={textLink}>Inner Circle</Link>.
+            </p>
+          </div>
+          <Link
+            href="/work-with-me"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-emerald-400 px-7 py-3 text-base font-semibold text-[#07120d] transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a12] lg:self-auto"
+          >
+            See how I work
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
     </main>

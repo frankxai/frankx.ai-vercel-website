@@ -92,7 +92,7 @@ export const X_DROPS: XDrop[] = [
     guideSteps: [
       "Inspect the catalog first with npx --yes skills add frankxai/claude-skills-library --list.",
       "Install only the skill you need, e.g. npx --yes skills add frankxai/claude-skills-library --skill mcp-architecture.",
-      "Or install via Claude Code plugin commands: /plugin marketplace add frankxai/claude-skills-library then /plugin install claude-skills-library@claude-skills-library.",
+      "Or add the whole library as a Claude Code plugin: run /plugin marketplace add frankxai/claude-skills-library, then open /plugin and install the library from the list.",
       "Run the offline Skills Eval Kit against ~/.claude/skills to catch overlapping trigger descriptions, oversized SKILL.md bodies, or broken file references.",
       "Open the generated skills-eval-report.html in your browser to review warnings before adding more skills.",
     ],
