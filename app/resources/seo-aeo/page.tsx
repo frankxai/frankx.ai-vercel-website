@@ -69,9 +69,9 @@ export default function SearchResourcesPage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">Search and website practice</p>
             <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Turn two search reports into one page decision.</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">I’d like to know which part of an SEO brief makes you stop and think, “What do I put here?” Try three searches, compare the estimates and decide where a worked example would help.</p>
-            <a href="#keyword-comparison" className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald-300 px-6 py-3 font-semibold text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">Try the search lab<ArrowRight aria-hidden="true" size={18} /></a>
-            <Link href="/resources/seo-aeo/workflow" className="ml-4 inline-flex min-h-11 items-center underline underline-offset-4">Read the workflow</Link>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">You open an SEO brief, get to “Why this edit?” and pause. Would a worked example help? Compare three searches, then see what the numbers leave out.</p>
+            <a href="#keyword-comparison" className="mt-8 mr-4 inline-flex items-center gap-3 sm:mr-0 rounded-full bg-emerald-300 px-6 py-3 font-semibold text-[#0a0a0b] hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">Try the search lab<ArrowRight aria-hidden="true" size={18} /></a>
+            <Link href="/resources/seo-aeo/workflow" className="inline-flex min-h-11 items-center underline underline-offset-4 sm:ml-4">Read the workflow</Link>
             <p className="mt-5 text-sm leading-6 text-slate-400">15 minutes with saved files or a synthetic example. No paid requests.</p>
           </div>
           <figure className="min-w-0 self-center">

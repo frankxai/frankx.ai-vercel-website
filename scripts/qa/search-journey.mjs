@@ -80,13 +80,20 @@ try {
       manifest.captures.push({ path, width, height: 1000, reducedMotion: width <= 390, file: name, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), state })
     }
 
-    await page.goto(origin + routes[0], { waitUntil: 'networkidle2' })
     const transmitted = []
+    const commercialRequests = []
+    page.on('request', request => {
+      const url = new URL(request.url())
+      if (url.pathname === '/go/dataforseo' || url.hostname === 'try.dataforseo.com') commercialRequests.push(url.hostname)
+    })
     page.on('request', request => { if ((request.url() + (request.postData() || '')).includes('search-fixture-secret-marker')) transmitted.push(request.url()) })
+    await page.goto(origin + routes[0], { waitUntil: 'networkidle2' })
     await page.waitForSelector('#search-lab fieldset:not([disabled])')
     assert.match(await page.$eval('#lab-mode', el => el.textContent), /Invented/)
     assert.match(await page.$eval('#lab-result', el => el.textContent), /2 matched/)
     await page.waitForFunction(() => document.querySelector('main header img')?.naturalWidth > 0, { timeout: 15000 })
+    const dockWidth = await page.$eval('[aria-label="Music player"]', el => el.getBoundingClientRect().width)
+    assert.ok(dockWidth <= 52, 'Search lab starts with the compact music control')
     const disclosure = await page.evaluate(() => {
       const link = document.querySelector('a[href="/go/dataforseo"]')
       const note = document.querySelector('#dataforseo-disclosure')
@@ -149,7 +156,14 @@ try {
     await clickButton('Download brief')
     let downloaded
     for (let retry = 0; retry < 30; retry++) {
-      try { downloaded = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8'); break } catch { await pause(100) }
+      // Chrome may expose an empty or partial file before the download completes.
+      try {
+        downloaded = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8')
+        if (downloaded === brief) break
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+      }
+      await pause(100)
     }
     assert.equal(downloaded, brief, 'Generated file matches reviewed brief')
     await clickButton('Copy brief')
@@ -157,8 +171,9 @@ try {
     await page.click('button[type=reset]')
     assert.equal(await page.$('#search-brief-output'), null)
     assert.equal(await page.$eval('#search-page', x => x.value), '')
+    assert.deepEqual(commercialRequests, [], 'No automatic visit to the affiliate destination')
     assert.equal(transmitted.length, 0, 'Field values stay out of request bodies')
-    manifest.checks.push({ width, keyboardOrderAndFocus: 'pass', brief: 'pass', generatedDownload: 'pass', copyOrFallback: 'pass', reset: 'pass', fieldTransmission: 'none observed' })
+    manifest.checks.push({ width, dockWidth, commercialRequests: commercialRequests.length, keyboardOrderAndFocus: 'pass', brief: 'pass', generatedDownload: 'pass', copyOrFallback: 'pass', reset: 'pass', fieldTransmission: 'none observed' })
     await context.close()
   }
   for (const file of ['content-brief.md', 'evidence-record.json', 'measurement-log.csv', 'experiment-protocol.md']) {
