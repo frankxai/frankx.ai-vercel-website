@@ -62,7 +62,11 @@ export function BlueprintExplorer() {
     setSelected(id)
     if (window.matchMedia('(max-width: 1000px)').matches) {
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      requestAnimationFrame(() => inspector.current?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }))
+      // Focus moves with the view, so Tab continues from the details and not from the diagram above.
+      requestAnimationFrame(() => {
+        inspector.current?.focus({ preventScroll: true })
+        inspector.current?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' })
+      })
     }
   }
 
@@ -134,7 +138,7 @@ export function BlueprintExplorer() {
           </div>
         </div>
 
-        <aside className="oa-inspector" ref={inspector} aria-live="polite" aria-label="Details of the selected part">
+        <aside className="oa-inspector" ref={inspector} tabIndex={-1} aria-live="polite" aria-label="Details of the selected part">
           <p className="oa-kind" data-kind={node.kind}>{KIND_LABEL[node.kind]}</p>
           <h3>{node.name}</h3>
           <p>{node.detail}</p>
