@@ -1,27 +1,7 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useState, type KeyboardEvent } from 'react'
 import { PHASES, TRIAGE_OPTIONS, triage, type TriageInput } from '../_data/playbook'
-
-const TABS = [
-  ['/openai', 'Overview'],
-  ['/openai/blueprints', 'Blueprints'],
-  ['/openai/playbook', '90-day plan'],
-  ['/openai/systems', 'Systems'],
-] as const
-
-export function SiteTabs() {
-  const pathname = usePathname()
-  return (
-    <nav className="oa-nav" aria-label="Portfolio pages">
-      {TABS.map(([href, label]) => (
-        <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>
-      ))}
-    </nav>
-  )
-}
 
 export function PrintButton({ label = 'Print or save PDF' }: { label?: string }) {
   return <button type="button" className="oa-link-button" onClick={() => window.print()}>{label}</button>

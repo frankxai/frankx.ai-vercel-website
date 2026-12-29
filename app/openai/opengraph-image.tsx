@@ -1,24 +1,21 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Frank Riemer: Applied AI architecture for large enterprises'
+export const alt = 'Frank Riemer, AI Architect and founder, Amsterdam'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-const FLOW = ['Phone line', 'Call service', 'GPT-Live', 'Line test', 'Specialist']
+const STEPS = ['Discover', 'Design', 'Test', 'Release', 'Adopt']
 
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#ffffff', color: '#0a0a0b', padding: 72 }}>
-        <div style={{ display: 'flex', fontSize: 30 }}>Frank Riemer, Amsterdam</div>
-        <div style={{ display: 'flex', fontSize: 84, lineHeight: 1.02, maxWidth: 1000 }}>AI architecture for large European enterprises</div>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          {FLOW.map((name, index) => (
-            <div key={name} style={{ display: 'flex', alignItems: 'center' }}>
-              {index > 0 && <div style={{ width: 26, height: 2, background: '#0a0a0b' }} />}
-              <div style={{ display: 'flex', border: '2px solid #0a0a0b', padding: '18px 20px', fontSize: 25, background: index === 2 ? '#0a0a0b' : '#ffffff', color: index === 2 ? '#ffffff' : '#0a0a0b' }}>{name}</div>
-            </div>
-          ))}
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0d0e11', color: '#f3ede1', padding: 76 }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', fontSize: 118, lineHeight: 1 }}>Frank Riemer</div>
+          <div style={{ display: 'flex', fontSize: 38, marginTop: 26, color: '#dcbf8e' }}>AI Architect and founder, Amsterdam</div>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #5c574e', paddingTop: 26 }}>
+          {STEPS.map(step => <div key={step} style={{ display: 'flex', fontSize: 30 }}>{step}</div>)}
         </div>
       </div>
     ),

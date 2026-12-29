@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { BlueprintExplorer } from '../_components/BlueprintExplorer'
-import { PrintButton } from '../_components/Controls'
+import { CopyCode, PrintButton } from '../_components/Controls'
 import { RUNTIMES } from '../_data/blueprints'
+import { TRIAGE_SNIPPET } from '../_data/snippet'
 
 export const metadata: Metadata = { title: { absolute: 'Enterprise AI blueprints | Frank Riemer' } }
 
@@ -15,8 +17,9 @@ const LIMITS = [
 export default function BlueprintsPage() {
   return (
     <>
-      <section className="oa-section">
+      <section className="oa-section oa-sub">
         <div className="oa-wrap">
+          <p className="oa-back-link"><Link href="/openai">Frank Riemer, portfolio</Link></p>
           <h1>Enterprise blueprints</h1>
           <p className="oa-lead">Reference designs for a telecom operator, a digital company, and a bank or high-tech manufacturer. Use the arrow keys to move through a design. The printed version shows the industry and part you selected.</p>
           <div className="oa-actions"><PrintButton label="Print this design or save it as PDF" /></div>
@@ -46,6 +49,13 @@ export default function BlueprintsPage() {
           <div className="oa-rows">
             {LIMITS.map(item => <div key={item.title}><h3>{item.title}</h3><p>{item.text} <a href={item.href}>{item.source}</a></p></div>)}
           </div>
+        </div>
+      </section>
+      <section className="oa-section">
+        <div className="oa-wrap">
+          <h2>The network incident step in code</h2>
+          <p className="oa-lead">The model returns a fixed format and may say that the cause is unknown. Ordinary code removes any proposal without evidence.</p>
+          <CopyCode code={TRIAGE_SNIPPET} name="incident-triage.ts" />
         </div>
       </section>
     </>

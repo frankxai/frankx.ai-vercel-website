@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PhasePlan, TriageTool } from '../_components/Controls'
 
 export const metadata: Metadata = { title: { absolute: 'The first 90 days | Frank Riemer' } }
@@ -13,8 +14,9 @@ const MEETINGS = [
 export default function PlaybookPage() {
   return (
     <>
-      <section className="oa-section">
+      <section className="oa-section oa-sub">
         <div className="oa-wrap">
+          <p className="oa-back-link"><Link href="/openai">Frank Riemer, portfolio</Link></p>
           <h1>The first 90 days in an account</h1>
           <p className="oa-lead">The Account Director owns the commercial strategy. I own the technical plan and stay responsible for the result, also when specialists and partners do the implementation.</p>
           <PhasePlan />
