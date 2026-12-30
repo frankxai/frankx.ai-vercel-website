@@ -1,717 +1,267 @@
-'use client'
-
-import { useState } from 'react'
-import Link from 'next/link'
+import type { ReactElement } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Brain,
-  Check,
-  CheckCircle,
-  ChevronDown,
-  Heart,
-  Loader2,
-  Music,
-  FileText,
-  Rocket,
-  Send,
-  Shield,
-  Sparkles,
-  Target,
-  Zap,
-  Network,
-} from 'lucide-react'
+import Link from 'next/link'
 
-// ── Data ──
+import { SessionRequestForm } from '@/components/coaching/SessionRequestForm'
+import { DECISIONS, EXAMPLE, examplePayback, PRIVATE_SESSION } from '@/data/private-session'
+import { siteConfig } from '@/lib/seo'
 
-const coverageAreas = [
+import { coachingFaqs } from './faqs'
+
+const URL = `${siteConfig.url}${PRIVATE_SESSION.path}`
+
+const jsonLd = [
   {
-    icon: Brain,
-    title: 'AI Architecture',
-    description:
-      'Agent orchestration, MCP integration, Claude Code workflows, and production-ready AI systems.',
-    color: '#AB47C7',
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: PRIVATE_SESSION.name,
+    description: PRIVATE_SESSION.summary,
+    url: URL,
+    provider: { '@type': 'Person', name: 'Frank Riemer', jobTitle: 'AI Architect', url: siteConfig.url },
+    offers: {
+      '@type': 'Offer',
+      price: String(PRIVATE_SESSION.priceEur),
+      priceCurrency: 'EUR',
+      priceSpecification: { '@type': 'PriceSpecification', price: String(PRIVATE_SESSION.priceEur), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
+      url: `${URL}#request`,
+    },
   },
   {
-    icon: Rocket,
-    title: 'Creator Business Strategy',
-    description:
-      'Product development, funnel optimization, monetization strategies, and sustainable growth.',
-    color: '#43BFE3',
-  },
-  {
-    icon: Music,
-    title: 'Music Production with AI',
-    description:
-      'Suno workflows, AI-assisted composition, production techniques, and creative automation.',
-    color: '#F59E0B',
-  },
-  {
-    icon: FileText,
-    title: 'Content Systems',
-    description:
-      'SEO optimization, automated publishing pipelines, research workflows, and content strategy.',
-    color: '#10B981',
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: coachingFaqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
   },
 ]
 
-const processSteps = [
-  {
-    number: '01',
-    title: 'Discovery',
-    description: 'Map your current systems, goals, and challenges to build a custom roadmap.',
-    icon: Target,
-    color: '#43BFE3',
-  },
-  {
-    number: '02',
-    title: 'Strategy',
-    description:
-      'Design your AI architecture, define milestones, and create an actionable implementation plan.',
-    icon: Network,
-    color: '#AB47C7',
-  },
-  {
-    number: '03',
-    title: 'Build',
-    description: 'Hands-on implementation with guidance, code reviews, and real-time problem solving.',
-    icon: Zap,
-    color: '#F59E0B',
-  },
-  {
-    number: '04',
-    title: 'Launch',
-    description: 'Deploy with confidence, optimize performance, and establish sustainable growth systems.',
-    icon: Rocket,
-    color: '#10B981',
-  },
+const WRAP = 'mx-auto max-w-6xl px-5 sm:px-8'
+const SECTION = 'border-t border-white/[0.08] py-20 lg:py-28'
+const H2 = 'font-display text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-balance text-white sm:text-[2.75rem]'
+const LINK =
+  'underline decoration-white/40 underline-offset-4 outline-none hover:decoration-white focus-visible:ring-2 focus-visible:ring-emerald-400'
+
+const STEPS = [
+  ['You send the decision', 'A few sentences are enough. This part is free.'],
+  ['I reply with a time', `Within ${PRIVATE_SESSION.within}. If I am the wrong person, I say so and you owe nothing.`],
+  ['You pay, and we talk', `${PRIVATE_SESSION.minutes} minutes, one to one, by video. Tuesday to Thursday, 14:00 to 17:00 Amsterdam time.`],
+  ['You get it in writing', `My recommendation reaches you within ${PRIVATE_SESSION.within} after the session.`],
 ]
 
-const tiers = [
-  {
-    name: 'Strategy Session',
-    duration: '1 hour',
-    color: '#43BFE3',
-    features: [
-      'AI stack audit & analysis',
-      'Architecture review & recommendations',
-      'Growth roadmap planning',
-      'Q&A and strategic guidance',
-      'Action plan document',
-    ],
-  },
-  {
-    name: 'Builder Sprint',
-    duration: '4 weeks',
-    color: '#AB47C7',
-    popular: true,
-    features: [
-      'Weekly 1-on-1 coaching sessions',
-      'Custom AI agent setup & deployment',
-      'Architecture design & implementation',
-      'Shipping accountability & review',
-      'Async support between sessions',
-      'Code reviews & debugging help',
-    ],
-  },
-  {
-    name: 'Architect Residency',
-    duration: '12 weeks',
-    color: '#F59E0B',
-    features: [
-      'Full AI transformation roadmap',
-      'Enterprise architecture design',
-      'Bi-weekly deep-dive sessions',
-      'Ongoing support & consulting',
-      'Team training & documentation',
-      'Priority access to Frank',
-      'Launch support & optimization',
-    ],
-  },
+const KEEP = [
+  'The direction I recommend, and what would change my mind',
+  'The options I ruled out, with the reasons',
+  'The weakest assumption in your plan, and how to test it',
+  'Your next steps in order, and the point at which to stop',
 ]
 
-const idealFor = [
-  'Creators wanting to integrate AI into their workflow',
-  'Founders building AI-powered products or services',
-  'Professionals transitioning to AI-focused roles',
-  'Teams implementing AI tools for the first time',
-  'Developers building multi-agent systems',
-  'Musicians exploring AI-assisted production',
+const OTHERS = [
+  { name: 'The Orchestrator Lab', price: '€1,490 plus VAT', line: 'You build one working system in six live weeks.', href: '/orchestrator-lab' },
+  { name: 'AI Architecture Assessment', price: 'from €3,000', line: 'A review of your architecture and data, with a roadmap in order of priority.', href: '/work-with-me' },
+  { name: 'Founder’s Circle', price: '€2,997 a quarter', line: 'Four hours of my time each quarter, for decisions that keep coming.', href: '/founders-circle' },
+  { name: 'The free library', price: '€0', line: 'Working files and guides you can use today.', href: '/x' },
 ]
 
-const faqs = [
-  {
-    question: 'Who is this coaching for?',
-    answer:
-      'Technical creators, developers, and founders who want to build production-ready AI systems, grow their creator business, or transform their technical expertise into results. You should have basic programming knowledge and be ready to implement.',
-  },
-  {
-    question: 'What makes this coaching different?',
-    answer:
-      'I combine production AI architecture and hands-on ACOS agent orchestration with practical creator experience. You get implementation guidance grounded in systems I actively maintain.',
-  },
-  {
-    question: 'What tech stack do you work with?',
-    answer:
-      'I specialize in modern AI stacks: Claude Code, Next.js, TypeScript, Vercel, MCP servers, and agentic frameworks. I help you choose the right tools for your specific goals and constraints.',
-  },
-  {
-    question: 'How do I get started?',
-    answer:
-      'Submit an application using the form below. Frank reviews every application personally and responds within a few business days. If it looks like a good fit, you will receive a scheduling link to book your first session.',
-  },
-]
-
-// ── Components ──
-
-import { containerVariants, itemVariants } from '@/lib/motion'
-import { GlowCard } from '@/components/ui/glow-card'
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false)
-
+/** The product itself: what a client receives, at reading size. */
+function WrittenDecision(): ReactElement {
+  const p = examplePayback()
+  const rows = [
+    ['Time the drafts save', `${p.saved} hours a month`],
+    ['Time to check every draft', `${p.checking} hours a month`],
+    ['What you keep', `${p.hours} hours, or €${p.monthlyEur} a month`],
+    ['Payback on €15,000', `${p.months} months, before running costs`],
+  ]
   return (
-    <div className="border-b border-white/10 last:border-b-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-5 text-left"
-      >
-        <span className="pr-4 font-semibold text-white">{question}</span>
-        <ChevronDown
-          className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-        />
-      </button>
-      <motion.div
-        initial={false}
-        animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
-        transition={{ duration: 0.3 }}
-        className="overflow-hidden"
-      >
-        <p className="pb-5 leading-relaxed text-slate-400">{answer}</p>
-      </motion.div>
-    </div>
-  )
-}
-
-const FOCUS_AREAS = [
-  'AI Architecture',
-  'Creator Business',
-  'Music Production',
-  'Content Systems',
-] as const
-
-function ApplicationForm() {
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
-  const [errorMessage, setErrorMessage] = useState('')
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    focus: '',
-    situation: '',
-  })
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setFormState('submitting')
-    setErrorMessage('')
-
-    try {
-      const res = await fetch('/api/coaching-apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        setErrorMessage(data.error || 'Something went wrong. Please try again.')
-        setFormState('error')
-        return
-      }
-
-      setFormState('success')
-    } catch {
-      setErrorMessage('Network error. Please check your connection and try again.')
-      setFormState('error')
-    }
-  }
-
-  if (formState === 'success') {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="py-12 text-center"
-      >
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20">
-          <CheckCircle className="h-8 w-8 text-emerald-400" />
-        </div>
-        <h3 className="mb-3 text-2xl font-bold">Application Received</h3>
-        <p className="mx-auto max-w-md text-slate-400">
-          Frank reviews every application personally. Expect a response within a few business days.
-        </p>
-      </motion.div>
-    )
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-lg space-y-5 text-left">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="coaching-name" className="mb-1.5 block text-sm font-medium text-slate-300">
-            Name
-          </label>
-          <input
-            id="coaching-name"
-            type="text"
-            required
-            value={formData.name}
-            onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
-            placeholder="Your full name"
-          />
-        </div>
-        <div>
-          <label htmlFor="coaching-email" className="mb-1.5 block text-sm font-medium text-slate-300">
-            Email
-          </label>
-          <input
-            id="coaching-email"
-            type="email"
-            required
-            value={formData.email}
-            onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
-            placeholder="you@example.com"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="coaching-company" className="mb-1.5 block text-sm font-medium text-slate-300">
-          Company / Role
-        </label>
-        <input
-          id="coaching-company"
-          type="text"
-          value={formData.company}
-          onChange={(e) => setFormData((prev) => ({ ...prev, company: e.target.value }))}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
-          placeholder="e.g. CTO at Acme, Freelance Developer"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="coaching-focus" className="mb-1.5 block text-sm font-medium text-slate-300">
-          What do you need help with?
-        </label>
-        <select
-          id="coaching-focus"
-          required
-          value={formData.focus}
-          onChange={(e) => setFormData((prev) => ({ ...prev, focus: e.target.value }))}
-          className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25 [&>option]:bg-[#1a1a1b] [&>option]:text-white"
-        >
-          <option value="" disabled>Select a focus area</option>
-          {FOCUS_AREAS.map((area) => (
-            <option key={area} value={area}>{area}</option>
+    <figure>
+      <div className="rounded-[1.75rem] bg-[#f5f6f7] p-6 text-void sm:p-9">
+        <p className="mb-5 border-b border-void/15 pb-3 text-base font-medium">Example with an invented company</p>
+        <p className="text-base text-void/70">Your question</p>
+        <p className="mt-1 text-xl font-medium leading-snug">Should I pay €15,000 for an AI quoting assistant?</p>
+        <p className="mt-6 text-base text-void/70">My recommendation</p>
+        <p className="mt-1 font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.03em] sm:text-[2.1rem]">Not yet. Test it on 20 old requests first.</p>
+        <dl className="mt-6 border-b border-void/15">
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex flex-wrap justify-between gap-x-6 border-t border-void/15 py-2.5 text-base">
+              <dt className="text-void/75">{k}</dt>
+              <dd className="font-medium tabular-nums">{v}</dd>
+            </div>
           ))}
-        </select>
+        </dl>
+        <p className="mt-6 text-base leading-relaxed text-void/85">
+          <strong className="font-semibold text-void">Weakest assumption.</strong> That six in ten drafts are usable. At four in ten, the checking takes nearly all the time you save.
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-void/85">
+          <strong className="font-semibold text-void">Do this first.</strong> Run your last 20 requests through the quoting add-on your ERP vendor already sells.
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-void/85">
+          <strong className="font-semibold text-void">Stop if</strong> fewer than 12 of the 20 drafts are usable.
+        </p>
       </div>
-
-      <div>
-        <label htmlFor="coaching-situation" className="mb-1.5 block text-sm font-medium text-slate-300">
-          Tell me about your current situation
-        </label>
-        <textarea
-          id="coaching-situation"
-          required
-          rows={4}
-          value={formData.situation}
-          onChange={(e) => setFormData((prev) => ({ ...prev, situation: e.target.value }))}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
-          placeholder="What are you building? Where are you stuck? What does success look like for you?"
-        />
-      </div>
-
-      {formState === 'error' && (
-        <p className="text-sm text-red-400">{errorMessage}</p>
-      )}
-
-      <button
-        type="submit"
-        disabled={formState === 'submitting'}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#AB47C7] to-[#43BFE3] py-3.5 text-sm font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
-      >
-        {formState === 'submitting' ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Submitting...
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            Submit Application
-          </>
-        )}
-      </button>
-    </form>
+      <figcaption className="mt-4 text-base leading-relaxed text-white/65">
+        Shortened. It assumes {EXAMPLE.requests} quote requests a month at {EXAMPLE.minutesByHand} minutes each, {EXAMPLE.minutesToCheck} minutes to check a draft and €{EXAMPLE.hourlyEur} an hour.
+      </figcaption>
+    </figure>
   )
 }
 
-// ── Page ──
-
-export default function CoachingPage() {
+export default function CoachingPage(): ReactElement {
   return (
-    <div className="min-h-screen overflow-hidden bg-[#0a0a0b] text-white">
-      {/* Background Orbs */}
-      <div className="pointer-events-none fixed inset-0">
-        <motion.div
-          className="absolute -right-40 top-20 h-[600px] w-[600px] rounded-full bg-[#AB47C7]/[0.06] blur-[128px]"
-          animate={{ scale: [1, 1.15, 1], opacity: [1, 0.7, 1] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute -left-40 bottom-40 h-[500px] w-[500px] rounded-full bg-[#43BFE3]/[0.04] blur-[128px]"
-          animate={{ scale: [1.1, 1, 1.1], opacity: [1, 0.7, 1] }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </div>
+    <main className="bg-void text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="relative z-10">
-        {/* Hero */}
-        <motion.section
-          className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-24 md:pt-32"
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-        >
-          <motion.div className="mx-auto max-w-4xl" variants={itemVariants}>
-            <div className="mb-6 flex items-center gap-4">
-              <Image src="/images/mascot/mascot-v17-negative-space-mark.png" alt="Axi" width={48} height={48} className="rounded-xl" sizes="48px" style={{ boxShadow: '0 0 20px -6px rgba(139,92,246,0.3)' }} />
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#AB47C7]/30 bg-[#AB47C7]/10 px-4 py-2 text-sm font-medium text-[#AB47C7]">
-                <Sparkles className="h-4 w-4" />
-                Premium AI Coaching
-              </div>
-            </div>
-
-            <h1 className="mb-6 text-5xl font-bold leading-tight text-balance md:text-7xl">
-              AI Coaching{' '}
-              <span className="bg-gradient-to-r from-[#AB47C7] via-[#43BFE3] to-[#F59E0B] bg-clip-text text-transparent">
-                That Fits Your Reality
-              </span>
-            </h1>
-
-            <p className="mb-8 max-w-2xl text-xl leading-relaxed text-slate-400 text-balance">
-              Skip the generic AI advice. Work directly with someone who maintains ACOS,
-              ships production systems, and makes music with Suno.
-            </p>
-
-            <motion.div
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-400"
-              variants={itemVariants}
+      <section className={`${WRAP} grid gap-x-16 gap-y-14 pb-20 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:pb-28 lg:pt-32`}>
+        <div>
+          <p className="text-base text-emerald-400">{PRIVATE_SESSION.name}</p>
+          <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.04] tracking-[-0.04em] text-balance sm:text-6xl">
+            Settle one AI decision, and get the answer in writing
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-relaxed text-white/80 sm:text-xl sm:leading-relaxed">
+            Bring me the build, tool or agent you are unsure about. We spend {PRIVATE_SESSION.minutes} minutes on it by video. Within {PRIVATE_SESSION.within} after the call you have my recommendation, the reasons and what to do first.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a
+              href="#request"
+              className="inline-flex min-h-[52px] items-center rounded-full bg-emerald-500 px-8 text-base font-semibold text-void outline-none transition-colors duration-150 hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-4 focus-visible:ring-offset-void"
             >
-              <CheckCircle className="h-4 w-4" />
-              Now Accepting Applications
-            </motion.div>
-
-            {/* Social Proof Strip */}
-            <motion.div
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500"
-              variants={itemVariants}
-            >
-              <span>AI Architect & Creator</span>
-              <span className="text-white/20">|</span>
-              <span>99-Agent ACOS Catalog</span>
-            </motion.div>
-            <p className="mt-3 text-xs text-slate-600">
-              Independent project. Not affiliated with, endorsed by, or sponsored by Oracle.
-            </p>
-          </motion.div>
-        </motion.section>
-
-        {/* What We Cover */}
-        <motion.section
-          className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div className="mb-12 text-center" variants={itemVariants}>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">What Coaching Covers</h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Comprehensive guidance across AI systems, creator strategy, and technical excellence.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {coverageAreas.map((area, index) => {
-              const Icon = area.icon
-              return (
-                <motion.div key={area.title} variants={itemVariants}>
-                  <GlowCard className="p-8 h-full">
-                    <div
-                      className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"
-                      style={{ backgroundColor: `${area.color}20` }}
-                    >
-                      <Icon className="h-7 w-7" style={{ color: area.color }} />
-                    </div>
-                    <h3 className="mb-3 text-xl font-bold">{area.title}</h3>
-                    <p className="leading-relaxed text-slate-400">{area.description}</p>
-                  </GlowCard>
-                </motion.div>
-              )
-            })}
+              Send me the decision
+            </a>
+            <p className="text-lg font-medium">{PRIVATE_SESSION.price}</p>
           </div>
-        </motion.section>
+          <p className="mt-6 text-base text-white/65">With Frank Riemer, AI Architect. You pay once we have agreed a time.</p>
+        </div>
+        <WrittenDecision />
+      </section>
 
-        {/* The Process */}
-        <motion.section
-          className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div className="mb-16 text-center" variants={itemVariants}>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">The Process</h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              A proven framework that takes you from strategy to shipped product.
-            </p>
-          </motion.div>
-
-          <div className="relative">
-            {/* Connection Line */}
-            <div className="absolute left-0 right-0 top-1/2 hidden h-0.5 -translate-y-1/2 bg-gradient-to-r from-[#43BFE3] via-[#AB47C7] to-[#10B981] lg:block" />
-
-            <div className="relative z-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step) => {
-                const Icon = step.icon
-                return (
-                  <motion.div key={step.number} variants={itemVariants}>
-                    <GlowCard className="p-6 h-full">
-                      <div className="mb-4 flex items-center justify-between">
-                        <span className="text-5xl font-bold text-white/10">{step.number}</span>
-                        <div
-                          className="flex h-12 w-12 items-center justify-center rounded-xl transition-colors"
-                          style={{ backgroundColor: `${step.color}20` }}
-                        >
-                          <Icon className="h-6 w-6" style={{ color: step.color }} />
-                        </div>
-                      </div>
-                      <h3 className="mb-2 text-xl font-bold">{step.title}</h3>
-                      <p className="text-sm leading-relaxed text-slate-400">{step.description}</p>
-                    </GlowCard>
-                  </motion.div>
-                )
-              })}
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Program Tiers */}
-        <motion.section
-          className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div className="mb-12 text-center" variants={itemVariants}>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Choose Your Path</h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Three engagement formats designed for different needs and goals.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {tiers.map((tier) => (
-              <motion.div key={tier.name} variants={itemVariants}>
-                <div
-                  className={`group relative h-full rounded-2xl border bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
-                    tier.popular
-                      ? 'border-[#AB47C7]/40 hover:shadow-[#AB47C7]/15'
-                      : 'border-white/10 hover:shadow-[#AB47C7]/10'
-                  }`}
+      <section className={SECTION}>
+        <div className={WRAP}>
+          <h2 className={`${H2} max-w-[18em]`}>Decisions worth 45 minutes</h2>
+          <p className="mt-4 text-lg text-white/70">Choose one to start your request, or write your own.</p>
+          <ul className="mt-10 border-b border-white/15">
+            {DECISIONS.map((d) => (
+              <li key={d.ask} className="border-t border-white/15">
+                <a
+                  href="#request"
+                  data-decision={d.ask}
+                  className="group grid gap-x-10 gap-y-1 py-5 outline-none transition-colors duration-150 hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_1.5rem] lg:items-baseline lg:py-6"
                 >
-                  {tier.popular && (
-                    <div className="absolute -top-3 right-6">
-                      <div className="flex items-center gap-1 rounded-full bg-gradient-to-r from-[#AB47C7] to-[#43BFE3] px-3 py-1 text-xs font-bold text-white">
-                        <Sparkles className="h-3 w-3" />
-                        Most Popular
-                      </div>
-                    </div>
-                  )}
-
-                  <div
-                    className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: `${tier.color}20` }}
-                  >
-                    <Shield className="h-6 w-6" style={{ color: tier.color }} />
-                  </div>
-
-                  <h3 className="mb-1 text-2xl font-bold">{tier.name}</h3>
-                  <p className="mb-6 text-sm text-slate-500">{tier.duration}</p>
-
-                  <div className="mb-6">
-                    <span
-                      className="rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider"
-                      style={{ borderColor: `${tier.color}40`, color: tier.color }}
-                    >
-                      Apply Now
-                    </span>
-                  </div>
-
-                  <ul className="mb-8 space-y-3">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <Check className="mt-0.5 h-5 w-5 shrink-0" style={{ color: tier.color }} />
-                        <span className="text-sm text-slate-300">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto">
-                    <Link
-                      href="#apply"
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 py-3 text-sm font-semibold text-white/80 transition-all hover:bg-white/10"
-                    >
-                      Apply for Coaching
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
+                  <span className="font-display text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl">{d.ask}</span>
+                  <span className="text-lg text-white/70">{d.detail}</span>
+                  <span aria-hidden className="hidden text-xl text-emerald-400 lg:block">→</span>
+                </a>
+              </li>
             ))}
-          </div>
-        </motion.section>
+          </ul>
+        </div>
+      </section>
 
-        {/* Ideal For */}
-        <motion.section
-          className="mx-auto max-w-5xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div variants={itemVariants}>
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#AB47C7]/10 via-transparent to-[#43BFE3]/10 p-10">
-              <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-                <div>
-                  <div className="mb-4 flex items-center gap-3">
-                    <Heart className="h-5 w-5 text-[#AB47C7]" />
-                    <span className="text-sm font-semibold text-[#AB47C7]">Who This Is For</span>
+      <section className={SECTION}>
+        <div className={`${WRAP} grid gap-x-16 gap-y-14 lg:grid-cols-2`}>
+          <div>
+            <h2 className={H2}>How it runs</h2>
+            <ol className="mt-8 border-b border-white/15">
+              {STEPS.map(([title, body], i) => (
+                <li key={title} className="grid grid-cols-[2.25rem_1fr] border-t border-white/15 py-5">
+                  <span className="text-lg tabular-nums text-emerald-400">{i + 1}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{title}</h3>
+                    <p className="mt-1 text-lg leading-relaxed text-white/75">{body}</p>
                   </div>
-                  <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                    Built for Builders
-                  </h2>
-                  <p className="text-lg leading-relaxed text-slate-400">
-                    Whether you&apos;re a creator, founder, or developer — this coaching is designed for
-                    people who want practical, hands-on guidance that leads to real results.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  {idealFor.map((item, i) => (
-                    <motion.div
-                      key={item}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.08 }}
-                      className="flex items-start gap-3"
-                    >
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]" />
-                      <span className="text-slate-300">{item}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        {/* FAQ */}
-        <motion.section
-          className="mx-auto max-w-3xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div className="mb-12 text-center" variants={itemVariants}>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Frequently Asked Questions</h2>
-            <p className="text-lg text-slate-400">
-              Everything you need to know about coaching with Frank.
-            </p>
-          </motion.div>
-
-          <motion.div variants={itemVariants}>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 backdrop-blur-sm">
-              {faqs.map((faq) => (
-                <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+                </li>
               ))}
-            </div>
-          </motion.div>
-        </motion.section>
+            </ol>
+          </div>
+          <div>
+            <h2 className={H2}>What you keep</h2>
+            <ul className="mt-8 border-b border-white/15">
+              {KEEP.map((line) => (
+                <li key={line} className="border-t border-white/15 py-5 text-lg leading-relaxed">{line}</li>
+              ))}
+            </ul>
+            <p className="mt-6 text-lg leading-relaxed text-white/75">
+              Run the test and send me the result within 60 days. I reply once more, in writing, and say whether my answer changes.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        {/* Apply for Coaching */}
-        <motion.section
-          id="apply"
-          className="mx-auto max-w-4xl px-6 py-20"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={containerVariants}
-        >
-          <motion.div variants={itemVariants}>
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md sm:p-12">
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-[#AB47C7]/10 via-[#43BFE3]/10 to-[#F59E0B]/10"
-                animate={{ opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              />
+      <section className={SECTION}>
+        <div className={`${WRAP} grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center`}>
+          <Image
+            src="/images/orchestrator-lab/frank-teaching.webp"
+            alt="Frank Riemer speaking into a microphone to a room, one hand open."
+            width={1000}
+            height={1000}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            className="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-top lg:aspect-square"
+          />
+          <div>
+            <h2 className={H2}>You talk to me, and I write the answer</h2>
+            <p className="mt-6 text-lg leading-relaxed text-white/80">
+              Until May 2026 I was an AI Architect in Oracle’s AI Center of Excellence for Europe, the Middle East and Africa. I now work independently from Amsterdam and build Starlight Intelligence.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">
+              Nobody else joins the call. I sell no software licence in this session, so “buy the one you already have” and “stop” are answers you can get.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed">
+              <a className={LINK} href="https://github.com/frankxai" target="_blank" rel="noopener noreferrer">Read my code on GitHub</a>
+              <span aria-hidden className="mx-3 text-white/40">/</span>
+              <a className={LINK} href="https://www.linkedin.com/in/frank-x-riemer" target="_blank" rel="noopener noreferrer">Frank on LinkedIn</a>
+            </p>
+            <p className="mt-6 text-base text-white/65">FrankX is independent. It is not affiliated with, endorsed by or sponsored by Oracle.</p>
+          </div>
+        </div>
+      </section>
 
-              <div className="relative z-10">
-                <div className="mb-8 text-center">
-                  <motion.div
-                    className="mb-6 inline-flex items-center justify-center"
-                    animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  >
-                    <div className="relative">
-                      <motion.div
-                        className="absolute inset-0 rounded-full bg-[#14B8A6]/30 blur-xl"
-                        animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                      />
-                      <Image src="/images/mascot/mascot-v25-crystal-familiar.png" alt="Axi" width={64} height={64} className="relative z-10 rounded-2xl" sizes="64px" />
-                    </div>
-                  </motion.div>
+      <section className={SECTION}>
+        <div className={`${WRAP} grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)]`}>
+          <h2 className={H2}>Before you send it</h2>
+          <div className="border-b border-white/15">
+            {coachingFaqs.map((f) => (
+              <details key={f.question} className="group border-t border-white/15">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 [&::-webkit-details-marker]:hidden">
+                  {f.question}
+                  <span aria-hidden className="text-2xl font-light text-emerald-400 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">+</span>
+                </summary>
+                <p className="max-w-2xl pb-6 text-lg leading-relaxed text-white/75">{f.answer}</p>
+              </details>
+            ))}
+            <p className="border-t border-white/15 py-5 text-base text-white/65">
+              For anything else the <Link className={LINK} href="/legal/refund">refund policy</Link> applies.
+            </p>
+          </div>
+        </div>
+      </section>
 
-                  <h2 className="mb-4 text-3xl font-bold md:text-4xl">Apply for Coaching</h2>
-                  <p className="mb-2 text-lg leading-relaxed text-slate-400">
-                    Serious about building AI systems that compound? Submit your application and Frank reviews it personally.
-                  </p>
-                  <p className="text-sm text-slate-500">
-                    Limited slots — rolling intake for builders who are ready to ship.
-                  </p>
-                </div>
+      <section id="request" className={`${SECTION} scroll-mt-16`}>
+        <div className={`${WRAP} grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)]`}>
+          <div>
+            <h2 className={H2}>Send me the decision</h2>
+            <p className="mt-8 font-display text-6xl font-medium tracking-[-0.05em]">€{PRIVATE_SESSION.priceEur}</p>
+            <p className="mt-3 max-w-[22rem] text-lg leading-relaxed text-white/75">
+              including VAT, for {PRIVATE_SESSION.minutes} minutes by video and the written recommendation. I reply within {PRIVATE_SESSION.within}.
+            </p>
+          </div>
+          <SessionRequestForm />
+        </div>
+      </section>
 
-                <ApplicationForm />
-
-                <p className="mt-6 text-center text-xs text-slate-500">
-                  Frank reviews every application personally. Expect a response within a few business days.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
-      </div>
-    </div>
+      <section className={SECTION}>
+        <div className={WRAP}>
+          <h2 className={H2}>When one session is the wrong size</h2>
+          <ul className="mt-10 border-b border-white/15">
+            {OTHERS.map((o) => (
+              <li key={o.href} className="border-t border-white/15">
+                <Link
+                  href={o.href}
+                  className="grid gap-x-10 gap-y-1 py-5 outline-none transition-colors duration-150 hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_10rem] sm:items-baseline"
+                >
+                  <span className="text-lg font-semibold">{o.name}</span>
+                  <span className="text-lg text-white/70">{o.line}</span>
+                  <span className="text-lg tabular-nums sm:text-right">{o.price}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   )
 }

@@ -1,10 +1,11 @@
+import { PRIVATE_SESSION } from '@/data/private-session'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   canonical: './',
-  title: 'AI Coaching | 1-on-1 Architecture & Creator Mentorship | FrankX',
-  description: 'Private coaching for AI architects and creators. Build production AI systems, scale creative workflows, and accelerate your career with expert guidance.',
-  path: '/coaching',
+  title: 'Private AI strategy session with Frank Riemer, €300',
+  description: `${PRIVATE_SESSION.summary} ${PRIVATE_SESSION.price}.`,
+  path: PRIVATE_SESSION.path,
 })
 
 export default function Layout({ children }: { children: React.ReactNode }) {

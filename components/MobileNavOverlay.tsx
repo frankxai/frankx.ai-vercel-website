@@ -210,7 +210,7 @@ const sections: NavSection[] = [
       },
       { name: 'Workshops', href: '/workshops', icon: Users, description: 'Sessions built around a shipped result',
       },
-      { name: 'Coaching', href: '/coaching', icon: Target, description: 'Application-based architecture coaching',
+      { name: 'Private session', href: '/coaching', icon: Target, description: 'One AI decision, answered in writing',
       },
       { name: 'Shop', href: '/shop', icon: FileText, description: 'Templates, systems, and skills',
       },
