@@ -211,6 +211,8 @@ function ApplicationForm() {
     focus: '',
     situation: '',
   })
+  const [consent, setConsent] = useState(false)
+  const [trap, setTrap] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -221,12 +223,13 @@ function ApplicationForm() {
       const res = await fetch('/api/coaching-apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, consent, website: trap }),
       })
 
       const data = await res.json()
 
       if (!res.ok) {
+        if (data.code === 'spam_check') setTrap('')
         setErrorMessage(data.error || 'Something went wrong. Please try again.')
         setFormState('error')
         return
@@ -270,7 +273,7 @@ function ApplicationForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus-visible:border-[#AB47C7] focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60"
             placeholder="Your full name"
           />
         </div>
@@ -284,7 +287,7 @@ function ApplicationForm() {
             required
             value={formData.email}
             onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus-visible:border-[#AB47C7] focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60"
             placeholder="you@example.com"
           />
         </div>
@@ -299,7 +302,7 @@ function ApplicationForm() {
           type="text"
           value={formData.company}
           onChange={(e) => setFormData((prev) => ({ ...prev, company: e.target.value }))}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
+          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus-visible:border-[#AB47C7] focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60"
           placeholder="e.g. CTO at Acme, Freelance Developer"
         />
       </div>
@@ -313,7 +316,7 @@ function ApplicationForm() {
           required
           value={formData.focus}
           onChange={(e) => setFormData((prev) => ({ ...prev, focus: e.target.value }))}
-          className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25 [&>option]:bg-[#1a1a1b] [&>option]:text-white"
+          className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-colors focus-visible:border-[#AB47C7] focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60 [&>option]:bg-[#1a1a1b] [&>option]:text-white"
         >
           <option value="" disabled>Select a focus area</option>
           {FOCUS_AREAS.map((area) => (
@@ -332,19 +335,37 @@ function ApplicationForm() {
           rows={4}
           value={formData.situation}
           onChange={(e) => setFormData((prev) => ({ ...prev, situation: e.target.value }))}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#AB47C7]/50 focus:ring-1 focus:ring-[#AB47C7]/25"
+          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus-visible:border-[#AB47C7] focus-visible:ring-2 focus-visible:ring-[#AB47C7]/60"
           placeholder="What are you building? Where are you stuck? What does success look like for you?"
         />
       </div>
 
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input name="leave_blank" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        </label>
+      </div>
+
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-slate-300">
+        <input
+          type="checkbox"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="h-5 w-5 shrink-0 accent-[#43BFE3]"
+        />
+        Frank may store this to reply to me.
+      </label>
+
       {formState === 'error' && (
-        <p className="text-sm text-red-400">{errorMessage}</p>
+        <p role="alert" className="text-sm text-red-400">{errorMessage}</p>
       )}
 
       <button
         type="submit"
         disabled={formState === 'submitting'}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#AB47C7] to-[#43BFE3] py-3.5 text-sm font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#AB47C7] to-[#43BFE3] py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {formState === 'submitting' ? (
           <>
@@ -532,7 +553,7 @@ export default function CoachingPage() {
             {tiers.map((tier) => (
               <motion.div key={tier.name} variants={itemVariants}>
                 <div
-                  className={`group relative h-full rounded-2xl border bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
+                  className={`group relative h-full rounded-2xl border bg-white/[0.03] p-8 backdrop-blur-sm transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-2xl ${
                     tier.popular
                       ? 'border-[#AB47C7]/40 hover:shadow-[#AB47C7]/15'
                       : 'border-white/10 hover:shadow-[#AB47C7]/10'
@@ -578,7 +599,7 @@ export default function CoachingPage() {
                   <div className="mt-auto">
                     <Link
                       href="#apply"
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 py-3 text-sm font-semibold text-white/80 transition-all hover:bg-white/10"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 py-3 text-sm font-semibold text-white/80 transition-colors hover:bg-white/10"
                     >
                       Apply for Coaching
                       <ArrowRight className="h-4 w-4" />
