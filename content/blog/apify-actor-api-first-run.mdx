@@ -14,8 +14,8 @@ ogImage: "/images/blog/apify-actor-first-run-v1.webp"
 readingGoal: "Start one bounded Actor run, retrieve its dataset by ID, and verify one result against its source."
 tldr: "Start with one permitted page and an expected result. Save the run ID, wait for a terminal status, then read the exact dataset and check the returned URL and text before using it."
 schema: ["Article"]
+lane: "editorial"
 ---
-
 Give your first Apify Actor one page whose contents you already know. When the run finishes, you should be able to show a teammate the original page, the exact run that read it and the part of its output you accepted. Carry those three things into your next automation and you can investigate a bad result without guessing what an agent saw.
 
 This guide uses Apify’s Website Content Crawler and the Actor API. The walkthrough follows Apify’s published interface. The example uses a placeholder URL for a fixture you host, and the review examples are illustrative.

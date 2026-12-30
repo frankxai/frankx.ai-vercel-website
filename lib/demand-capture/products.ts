@@ -11,4 +11,24 @@ export const WAITLIST_PRODUCTS: ProductConfig[] = [
     stage: 'concept',
     waitlist: { enabled: true, publicCountThreshold: 50, foundingCohort: 25 },
   },
+  {
+    id: 'arcanea-academy-world-proof-lab',
+    stage: 'concept',
+    waitlist: { enabled: true, publicCountThreshold: 25, foundingCohort: 20 },
+  },
+  {
+    id: 'gencreator-community-cohort',
+    stage: 'concept',
+    waitlist: { enabled: true, publicCountThreshold: 50, foundingCohort: 25 },
+  },
 ]
+
+/**
+ * Ids that a live form sends although the registry uses another one. The signup is stored under
+ * the registry id. arcanea.academy and gencreator.community post from their servers, so they
+ * need no CORS grant.
+ */
+export const WAITLIST_ALIASES: Record<string, string> = {
+  'arcanea-academy-founding-lab': 'arcanea-academy-world-proof-lab',
+  'gencreator-community-proof-sprint': 'gencreator-community-cohort',
+}

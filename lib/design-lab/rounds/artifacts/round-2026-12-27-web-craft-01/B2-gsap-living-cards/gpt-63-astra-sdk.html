@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Living motion cards · Interaction studies</title>
+<meta name="description" content="Inspect three Starlight capabilities for teams building with AI agents.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Living motion cards","description":"Inspect three Starlight capabilities for teams building with AI agents."}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:rgba(255,255,255,0.08);--accent:#10b981;--dim:#a1a1aa;--mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+body{margin:0;background:#09090b;color:#f4f4f5;font:16px/1.6 system-ui,sans-serif;min-height: 100dvh;padding:env(safe-area-inset-top) max(5vw,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+header,main{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:86px;gap:12px}
+strong{font-size:20px;letter-spacing:-.04em}strong:before{content:'✳';color:var(--accent);margin-right:10px;font:26px Georgia;vertical-align:-2px}
+small,.meta{font:14px/1.5 var(--mono);color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:clamp(42px,6vw,86px);letter-spacing:-.064em;line-height:1.04;font-weight:550;text-wrap:balance}
+p{color:#babac2;max-width:53ch}
+button,input,select{font:inherit;font-size:16px;min-height:46px;color:inherit;background:#111114;border:1px solid #39393e;border-radius:8px;padding:10px 16px;min-width:0}
+button,select{cursor:pointer}button{font-weight:550;transition:transform 140ms,opacity 140ms}
+button:active{transform:scale(.975)}
+:focus-visible{outline: 2px solid var(--accent);outline-offset: 3px}
+@media (hover: hover) and (pointer: fine){button:hover,select:hover{border-color:var(--accent)}}
+@media(max-width:600px){header{min-height:68px}header small{font-size:12px}}
+
+main{padding:clamp(38px,8dvh,100px) 0}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.intro p{margin-top:16px;font-size:18px}
+#motion:before{content:'';display:inline-block;width:10px;height:10px;border:1px solid var(--dim);border-radius:50%;margin-right:10px}
+#motion[aria-pressed=true]:before{background:var(--accent);border-color:transparent}
+.grid{margin:40px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{position:relative;isolation:isolate;border-radius:14px;background:#111114;box-shadow:inset 0 0 0 1px #303034;overflow:hidden}
+article.open{grid-column:1/-1;box-shadow:inset 0 0 0 1px var(--accent)}
+.grid:has(.open) article:not(.open){grid-column:span 1}
+.grid:has(.open){grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid:has(article:nth-child(2).open) article:not(.open){grid-column:1/-1}
+.grid:has(article:nth-child(2).open) article:not(.open) .card{flex-direction:row;align-items:center}
+.grid:has(article:nth-child(2).open) article:not(.open) svg{width:24%;height:90px}
+.grid:has(article:nth-child(2).open) article:not(.open) span{width:auto;flex:1}
+@media(max-width:600px){.grid:has(article:nth-child(2).open) article:not(.open) .card{flex-wrap:wrap}}
+h2{font-size:inherit;height:100%}.open h2{height:auto}
+.card{background:none;border:none;text-align:left;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;padding:24px;gap:12px}
+.card:focus-visible{outline-offset:-5px}
+.card span{display:flex;justify-content:space-between;align-items:center;width:100%}
+.card b{font-size:clamp(21px,1.9vw,29px);letter-spacing:-.04em;font-weight:550;line-height:1.2}
+.card i{font:26px var(--mono);color:#70edc4}
+svg{width:100%;height:clamp(190px,19vw,265px);overflow:visible}
+.open .card{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr;column-gap:5%}
+.open svg{grid-row:1/3;grid-column:1}
+.open b{font-size:clamp(28px,4vw,48px)}
+.details{border-top:1px solid var(--line);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+[hidden]{display:none}
+.details p:last-child{font:15px/1.7 var(--mono);color:#86eace}
+.sheen{display:none}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
+body:not(.still) .sheen{display:block;position:absolute;inset:0 auto auto 0;width:440px;height:440px;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff12 48%,transparent 62%);opacity:0;transition:opacity 140ms}
+body:not(.still) article:hover .sheen{opacity:1}}
+.still *{transition:none;transform:none!important}
+@media(max-width:850px){.grid,.grid:has(.open),.details{grid-template-columns:1fr}.grid{margin-top:24px}.card{padding:20px}.open .card{display:flex}svg{height:172px}.details{padding:20px}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important}}
+</style></head>
+<body><header><strong>Starlight</strong><small>Interaction studies</small></header>
+<main>
+<div class="intro"><div><h1>Living motion cards</h1><p>Inspect three Starlight capabilities for teams building with AI agents.</p></div><button id="motion" aria-pressed="false">Reduced motion</button></div>
+<div class="grid"><article><h2><button class="card" aria-controls="panel0" aria-expanded="false">
+<span><small>01 / Trace a decision</small><i aria-hidden="true">+</i></span>
+<svg viewBox="-160 -120 320 240" fill="none" stroke="#61edbf" aria-hidden="true"></svg><b>Context Ledger</b></button></h2>
+<div class="details" id="panel0" hidden><p>A new agent inherits a request to change a public API. The ledger shows which decision still applies and where to find its source.</p><p>Keep the v1 response format<br>Recorded in the API migration plan</p></div><div class="sheen"></div></article><article><h2><button class="card" aria-controls="panel1" aria-expanded="false">
+<span><small>02 / Check a revision</small><i aria-hidden="true">+</i></span>
+<svg viewBox="-160 -120 320 240" fill="none" stroke="#61edbf" aria-hidden="true"></svg><b>Cross-Provider PR Gate</b></button></h2>
+<div class="details" id="panel1" hidden><p>A second provider reviews the proposed patch. If the branch changes after review, the new revision needs its own verdict.</p><p>Review covers revision a71c923<br>New commit detected. Review again.</p></div><div class="sheen"></div></article><article><h2><button class="card" aria-controls="panel2" aria-expanded="false">
+<span><small>03 / Protect an interaction</small><i aria-hidden="true">+</i></span>
+<svg viewBox="-160 -120 320 240" fill="none" stroke="#61edbf" aria-hidden="true"></svg><b>Living Design Contract</b></button></h2>
+<div class="details" id="panel2" hidden><p>A designer specifies how a panel should open. The contract gives the engineer a test that also covers people who turn motion off.</p><p>Open with Enter, close with Escape<br>Focus returns to the original control</p></div><div class="sheen"></div></article></div>
+<p class="meta" role="status" id="status">Select a card to inspect an example.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+const cards=[...document.querySelectorAll('article')],os=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
+let active=null,preview=false;
+const reduced=()=>preview||os.matches;
+const announce=t=>$('status').textContent=t;
+function mode(){
+ document.body.classList.toggle('still',reduced());
+ $('motion').setAttribute('aria-pressed',String(reduced()));
+ if(reduced())cards.forEach(c=>c.getAnimations({subtree:true}).forEach(a=>a.cancel()));
+ announce(os.matches?'Reduced motion is on in your system settings.':preview?'Reduced motion preview on.':'Live motion on.');
+}
+os.onchange=mode;$('motion').onclick=()=>{preview=!os.matches&&!preview;mode()};
+if(os.matches)mode();
+function toggle(card){
+ const first=cards.map(c=>c.getBoundingClientRect());
+ active=active===card?null:card;
+ cards.forEach(c=>{
+ c.getAnimations().forEach(a=>a.cancel());
+ const open=c===active;
+ c.classList.toggle('open',open);c.querySelector('button').setAttribute('aria-expanded',String(open));
+ c.querySelector('i').textContent=open?'−':'+';
+ c.querySelector('.details').hidden=!open;
+ });
+ const last=cards.map(c=>c.getBoundingClientRect());
+ if(!reduced())cards.forEach((c,i)=>{
+ const f=first[i],l=last[i];
+ c.animate([{transform:'translate('+(f.left-l.left)+'px,'+(f.top-l.top)+'px) scale('+f.width/l.width+','+f.height/l.height+')',transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+ if(c===active)c.querySelector('.details').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:190,delay:90,fill:'backwards'});
+ });
+ card.querySelector('button').focus({preventScroll:true});
+ announce(card.querySelector('b').textContent+(active?' expanded. Escape closes the panel.':' closed.'));
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){const trigger=active;toggle(trigger);trigger.querySelector('button').scrollIntoView({block:'nearest'})}});
+cards.forEach((c,k)=>{
+ c.querySelector('button').onclick=()=>toggle(c);
+ c.onpointermove=e=>{if(!fine.matches||reduced()||e.pointerType==='touch')return;
+ const r=c.getBoundingClientRect();c.querySelector('.sheen').style.transform='translate3d('+(e.clientX-r.left-220)+'px,'+(e.clientY-r.top-220)+'px,0)'};
+ const svg=c.querySelector('svg');
+ for(let i=0;i<42;i++){
+ const path=document.createElementNS(svg.namespaceURI,'path'),t=i/41;
+ let d='';
+ for(let j=0;j<=144;j++){
+ const a=j*Math.PI/72,b=a+t*2.7;
+ let x,y;
+ if(k===0){x=108*Math.cos(a)**3-31*Math.sin(a)**3;y=33*Math.cos(a)**3+45*Math.sin(a)**3+125*t-62}
+ if(k===1){x=110*Math.sin(a);y=84*Math.sin(2*a+t*1.6)*Math.cos(t*.7)}
+ if(k===2){const r=74+26*Math.cos(5*a)+12*t;x=r*Math.cos(b);y=r*Math.sin(b)}
+ d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+ }
+ path.setAttribute('d',d);path.setAttribute('stroke-width','.85');path.setAttribute('opacity',.22+.75*t);svg.append(path);
+ }
+});
+</script></body></html>

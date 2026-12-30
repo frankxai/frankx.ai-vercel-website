@@ -10,8 +10,10 @@ readingGoal: "Add a cookieless analytics beacon that waits for browser privacy s
 tldr: "frankx.ai added Cloudflare Web Analytics to the component that already wraps Vercel Analytics and Speed Insights. The component renders nothing until Do Not Track and Global Privacy Control allow measurement, then loads the Cloudflare beacon only on the two production hostnames. The CSP allows static.cloudflareinsights.com in script-src and cloudflareinsights.com in connect-src. Visitors who decline are not counted, so the figure is a floor."
 keywords: ["privacy-first analytics", "Cloudflare Web Analytics", "cookieless analytics", "Global Privacy Control", "Do Not Track analytics"]
 schema: ["Article"]
+lane: "editorial"
+featured: false
+image: "/images/blog/antigravity-swarm-coordinator-poster.webp"
 ---
-
 On 21 December 2026 the frankx.ai site added a Cloudflare Web Analytics beacon to its analytics component. The Cloudflare zone for the domain was still pending, so Cloudflare's automatic install had never put a beacon on the page. The site had no visitor figure of its own. The change keeps one rule across every analytics script on the page: nothing loads until the browser's privacy signals allow measurement.
 
 ## Two gates before any request

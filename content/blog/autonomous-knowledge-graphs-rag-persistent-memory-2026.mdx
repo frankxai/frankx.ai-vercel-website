@@ -25,6 +25,10 @@ faq:
     answer: "A temporal knowledge graph stores nodes (entities) and edges (relations) with explicit valid_from and valid_to timestamps. This enables agents to query state at specific points in time and systematically invalidate deprecated facts."
   - question: "How does the 4-tier memory hierarchy function in production?"
     answer: "The hierarchy routes state across: 1) Working Memory (in-context buffer), 2) Episodic Memory (vectorized execution traces), 3) Semantic Knowledge Graph (structured entity relations), and 4) Archival Storage (immutable cold logs)."
+lane: "archive"
+noindex: true
+unlisted: true
+featured: false
 ---
 
 In production agentic architectures, **memory is not a storage bucket; it is an active state machine**. 

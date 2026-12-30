@@ -19,6 +19,7 @@ import {
   METHODOLOGY_URL,
   PUBLISHED_BENCHMARKS,
   OCTOBER_2026_WAVE_BENCHMARKS,
+  WAVE_1_ARENA_SCORECARDS,
 } from './data'
 
 /**
@@ -375,6 +376,140 @@ export default function ModelArenaPage() {
                 </a>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Wave 1 prompting authority — verified specs and pending benchmark receipts */}
+        <section className="mb-14 border-t border-white/5 pt-14" aria-labelledby="wave-1-authority-heading">
+          <div className="mb-6">
+            <h2
+              id="wave-1-authority-heading"
+              className="text-sm font-semibold tracking-wide text-emerald-400 mb-2"
+            >
+              Wave 1 prompting authority — verified specs and planned receipt slots
+            </h2>
+            <p className="text-sm text-zinc-400 max-w-3xl">
+              Official specifications checked on 27 December 2026 alongside three planned
+              evaluation receipt slots per model. The Wave 1 harness runner has not shipped yet,
+              so every slot stays marked planned until a real run commits a JSON receipt under{' '}
+              <span className="font-mono text-zinc-300">public/research/arena-receipts/</span>.
+              No external vendor score is copied into first-party receipt fields.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {WAVE_1_ARENA_SCORECARDS.map((card) => (
+              <article
+                key={card.registryId}
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-950/60 p-6"
+              >
+                <div>
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-bold text-white">{card.model}</h3>
+                      <p className="text-xs text-zinc-400">
+                        {card.provider} · <span className="font-mono text-zinc-300">{card.apiId}</span>
+                      </p>
+                    </div>
+                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                      {card.released}
+                    </span>
+                  </div>
+
+                  <dl className="mb-4 space-y-2 rounded-2xl border border-white/5 bg-white/[0.02] p-3.5 text-xs">
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-zinc-400">Context / output</dt>
+                      <dd className="text-right font-mono text-zinc-200">
+                        {card.contextTokens.toLocaleString('en-US')} /{' '}
+                        {card.maxOutputTokens !== null
+                          ? card.maxOutputTokens.toLocaleString('en-US')
+                          : 'No fixed cap published'}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-zinc-400">Modalities</dt>
+                      <dd className="text-right font-mono text-zinc-200">
+                        {card.modalities.join(', ')}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-zinc-400">Weights</dt>
+                      <dd className="text-right text-zinc-200">
+                        {card.openWeights ? 'Open weights' : 'Hosted API'}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-zinc-400">Pricing</dt>
+                      <dd className="mt-0.5 font-mono text-[11px] text-emerald-300">
+                        {card.pricingSummary}
+                      </dd>
+                      <dd className="mt-0.5 text-[11px] leading-relaxed text-zinc-400">
+                        {card.pricingScope}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-zinc-400">Default harness</dt>
+                      <dd className="mt-0.5 text-zinc-200">{card.defaultHarness}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mb-4">
+                    <h4 className="mb-2 text-xs font-semibold text-zinc-300">
+                      Planned receipt slots ({card.receiptSlots.length})
+                    </h4>
+                    <ul className="space-y-2">
+                      {card.receiptSlots.map((slot) => (
+                        <li
+                          key={slot.slotId}
+                          className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3"
+                        >
+                          <div className="mb-1 flex items-start justify-between gap-2">
+                            <span className="text-xs font-medium text-white">{slot.taskName}</span>
+                            <span className="shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-200">
+                              Planned slot
+                            </span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed text-zinc-300">
+                            {slot.verificationGate}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="space-y-3 border-t border-white/5 pt-4">
+                  <div className="flex flex-wrap gap-2 text-xs">
+                    <Link
+                      href={card.playbookHref}
+                      className="inline-flex min-h-11 items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2 font-medium text-emerald-200 transition-colors hover:bg-emerald-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      Prompting playbook
+                    </Link>
+                    <Link
+                      href={card.dropHref}
+                      className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      Prompt sheet
+                    </Link>
+                  </div>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                    {card.sources.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-sm text-zinc-300 underline decoration-zinc-600 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      >
+                        {source.label}
+                        <ExternalLink className="h-3 w-3" aria-hidden />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

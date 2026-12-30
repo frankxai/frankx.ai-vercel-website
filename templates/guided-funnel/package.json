@@ -1,0 +1,23 @@
+{
+  "name": "guided-funnel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One config file becomes a guided offer page, llms.txt, offers.json and an MCP server that give the same answer",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc && node dist/src/check.js",
+    "site": "tsc && node dist/src/build.js",
+    "mcp": "node dist/src/mcp.js",
+    "test": "tsc && node --test dist/test/funnel.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
+}

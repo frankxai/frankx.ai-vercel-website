@@ -1,0 +1,102 @@
+{
+ "about": "Benchmark of the Orchestrator Lab reference system on an accounts-receivable workflow. The company and its cases are invented, and we wrote the rules and the expected answers. A run is accepted when a program finds no failed check in it. The orchestration runs were made just before a last edit to the checking code.",
+ "date": "2026-12-22",
+ "model": "one current Claude model",
+ "limits": "Small and synthetic. It shows how to measure and does not predict results for another workflow.",
+ "context": {
+  "cases": 6,
+  "runsPerCase": 3,
+  "results": [
+   {
+    "setup": "The request a user would type",
+    "accepted": 0,
+    "runs": 18
+   },
+   {
+    "setup": "With the specification, without memory",
+    "accepted": 9,
+    "runs": 18
+   },
+   {
+    "setup": "With the specification and memory",
+    "accepted": 18,
+    "runs": 18
+   },
+   {
+    "setup": "With the specification and memory, without the three files",
+    "accepted": 18,
+    "runs": 18
+   }
+  ]
+ },
+ "orchestration": {
+  "sixCases": {
+   "cases": 6,
+   "runsPerCase": 5,
+   "results": [
+    {
+     "setup": "One agent",
+     "accepted": 30,
+     "runs": 30,
+     "medianSeconds": 4.4,
+     "usdPerRun": 0.0108
+    },
+    {
+     "setup": "One agent and a checker",
+     "accepted": 30,
+     "runs": 30,
+     "medianSeconds": 7.2,
+     "usdPerRun": 0.0301
+    },
+    {
+     "setup": "Split over four agents",
+     "accepted": 30,
+     "runs": 30,
+     "medianSeconds": 4.5,
+     "usdPerRun": 0.0123
+    },
+    {
+     "setup": "Small model, checked by the main model",
+     "accepted": 30,
+     "runs": 30,
+     "medianSeconds": 12.6,
+     "usdPerRun": 0.0295
+    },
+    {
+     "setup": "Small model alone",
+     "accepted": 29,
+     "runs": 30,
+     "medianSeconds": 9.4,
+     "usdPerRun": 0.0012
+    }
+   ]
+  },
+  "sixtyInvoicesAtOnce": {
+   "cases": 1,
+   "runsPerCase": 3,
+   "results": [
+    {
+     "setup": "One agent",
+     "accepted": 3,
+     "runs": 3,
+     "medianSeconds": 26.4,
+     "usdPerRun": 0.0829
+    },
+    {
+     "setup": "One agent and a checker",
+     "accepted": 3,
+     "runs": 3,
+     "medianSeconds": 33.8,
+     "usdPerRun": 0.1692
+    },
+    {
+     "setup": "Split over four agents",
+     "accepted": 3,
+     "runs": 3,
+     "medianSeconds": 10.3,
+     "usdPerRun": 0.1012
+    }
+   ]
+  }
+ }
+}

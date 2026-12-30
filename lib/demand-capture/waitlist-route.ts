@@ -28,6 +28,8 @@ type Limiter = (key: string) => Promise<{ success: boolean }>
 
 type Options = {
   products: ProductConfig[]
+  /** Other ids a form may send, each with the id of the product it means. */
+  aliases?: Record<string, string>
   /**
    * Called with a per-IP key: `waitlist:ip:<ip>` on a join, `waitlist:refine:ip:<ip>` on step 2.
    * Separate buckets, so finishing step 2 does not spend a join token.
@@ -56,8 +58,11 @@ function clientIp(req: Request): string {
   return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'anonymous'
 }
 
-export function createWaitlistRoute({ products, limit, storeReady = defaultStoreReady }: Options) {
-  const find = (id: unknown) => products.find((product) => product.id === id)
+export function createWaitlistRoute({ products, aliases = {}, limit, storeReady = defaultStoreReady }: Options) {
+  const find = (sent: unknown) => {
+    const id = typeof sent === 'string' && Object.hasOwn(aliases, sent) ? aliases[sent] : sent
+    return products.find((product) => product.id === id)
+  }
 
   const reply = (req: Request, body: unknown, status: number) =>
     Response.json(body, {

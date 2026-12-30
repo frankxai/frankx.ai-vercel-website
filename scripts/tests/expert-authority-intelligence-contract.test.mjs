@@ -100,7 +100,7 @@ test('honeypot exits before rate limiting and every email path', () => {
 test('honeypot stays bot-fillable but is absent from assistive navigation', () => {
   assert.match(
     experience,
-    /<label[\s\S]{0,160}aria-hidden="true"[\s\S]{0,240}<input[\s\S]{0,120}name="website"[\s\S]{0,120}type="text"[\s\S]{0,120}tabIndex=\{-1\}/,
+    /<label[\s\S]{0,160}aria-hidden="true"[\s\S]{0,240}<input[\s\S]{0,120}name=\{SPAM_CHECK_FIELD\}[\s\S]{0,120}type="text"[\s\S]{0,120}tabIndex=\{-1\}/,
   )
 })
 

@@ -1,0 +1,1960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <title>Arcanea Gate 03 — A gate made of harmonic light</title>
+  <meta name="description" content="An interactive WebGL2 study for Arcanea Gate 03: a layered procedural field of concentric harmonic rings with three presets, pointer orbit, adaptive full, lite, and static render tiers, and a Canvas2D fallback.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Arcanea Gate 03 — A gate made of harmonic light",
+        "description": "An interactive WebGL2 study for Arcanea Gate 03: a layered procedural field of concentric harmonic rings with three presets, pointer orbit, adaptive full, lite, and static render tiers, and a Canvas2D fallback.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "Arcanea Gate 03",
+        "artform": "Procedural 3D hero",
+        "artMedium": "WebGL2 fragment shader with Canvas2D fallback",
+        "description": "A procedural gate of concentric harmonic rings rendered as a single self-contained WebGL2 shader with full, lite, and static tiers."
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #03060d;
+      --ink: #f4f1e8;
+      --soft: #c8d0dc;
+      --muted: #8d98a8;
+      --gold: #e9c98b;
+      --gold-bright: #ffd988;
+      --cyan: #6fe2ff;
+      --line: rgba(244, 241, 232, 0.14);
+      --line-strong: rgba(244, 241, 232, 0.26);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Code", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+      --gutter: clamp(18px, 4vw, 56px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100dvh;
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #0a1018;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      z-index: 200;
+      transform: translateY(-180%);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #090d14;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease;
+    }
+
+    .skip:focus {
+      transform: translateY(0);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Canvas container has explicit absolute bounds inside the hero, so it
+       cannot change layout or cause shift while the backing store resizes. */
+    .stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage__fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      --fx: 72%;
+      --fy: 50%;
+      background:
+        radial-gradient(circle at var(--fx) var(--fy), #ffe4ab 0 2px, rgba(255, 210, 122, 0.55) 3px 9px, rgba(95, 227, 255, 0.2) 10px 58px, transparent 60px),
+        repeating-radial-gradient(circle at var(--fx) var(--fy), transparent 0 52px, rgba(168, 210, 255, 0.15) 52px 55px, transparent 55px 108px),
+        radial-gradient(ellipse at var(--fx) var(--fy), #0e2b52 0%, #071224 44%, #03060d 82%);
+    }
+
+    .stage canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stage[data-tier="full"] #gl-canvas,
+    .stage[data-tier="lite"] #lite-canvas,
+    .stage[data-tier="static"] #lite-canvas {
+      opacity: 1;
+    }
+
+    .stage[data-fallback="true"] canvas {
+      opacity: 0;
+    }
+
+    .stage__vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(3, 5, 10, 0.88) 0%, rgba(3, 5, 10, 0.6) 26%, rgba(3, 5, 10, 0.14) 52%, transparent 70%),
+        linear-gradient(0deg, rgba(3, 5, 10, 0.86) 0%, rgba(3, 5, 10, 0.3) 24%, transparent 46%),
+        radial-gradient(ellipse at 72% 50%, transparent 32%, rgba(3, 5, 10, 0.5) 100%);
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-right: max(var(--gutter), env(safe-area-inset-right));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(var(--gutter), env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .hero__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 48px;
+      flex: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      flex: none;
+    }
+
+    .brand__name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .brand__tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 201, 139, 0.32);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .readout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 241, 232, 0.16);
+      background: rgba(5, 8, 14, 0.62);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 232, 0.84);
+      white-space: nowrap;
+    }
+
+    .readout__live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .readout__dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(255, 217, 136, 0.75);
+      animation: readout-pulse 2.8s ease-in-out infinite;
+    }
+
+    .hero[data-tier="lite"] .readout__dot {
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(111, 226, 255, 0.65);
+    }
+
+    .hero[data-tier="static"] .readout__dot {
+      background: #9fb4c9;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .hero[data-tier="static"] .readout__fps {
+      display: none;
+    }
+
+    .readout__state {
+      color: var(--gold);
+    }
+
+    .readout__fps {
+      padding-left: 10px;
+      border-left: 1px solid rgba(244, 241, 232, 0.16);
+      color: rgba(244, 241, 232, 0.64);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes readout-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 136, 0.42), 0 0 10px rgba(255, 217, 136, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(255, 217, 136, 0), 0 0 10px rgba(255, 217, 136, 0.65); }
+    }
+
+    .hero__body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 6px;
+    }
+
+    .hero__copy {
+      max-width: 560px;
+      padding-bottom: 4px;
+      text-shadow: 0 2px 26px rgba(2, 4, 9, 0.92), 0 1px 3px rgba(2, 4, 9, 0.85);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.8;
+      flex: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6.1vw, 5.4rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    .lede {
+      max-width: 45ch;
+      margin: 20px 0 0;
+      color: rgba(226, 232, 242, 0.82);
+      font-size: clamp(15.5px, 1.35vw, 18px);
+      line-height: 1.64;
+      text-wrap: pretty;
+    }
+
+    .orbit-hint {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 18px 0 0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: rgba(233, 201, 139, 0.88);
+    }
+
+    .orbit-hint svg {
+      flex: none;
+    }
+
+    .console {
+      position: relative;
+      z-index: 4;
+      flex: none;
+      width: 100%;
+      margin-top: 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(244, 241, 232, 0.16);
+      border-top-color: rgba(233, 201, 139, 0.34);
+      background: rgba(6, 9, 15, 0.86);
+      box-shadow: 0 28px 70px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      pointer-events: auto;
+    }
+
+    .console__group {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .console__label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 232, 0.52);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 241, 232, 0.09);
+      background: rgba(244, 241, 232, 0.045);
+    }
+
+    .preset {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 48px;
+      padding: 7px 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244, 241, 232, 0.68);
+      transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .preset__num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: rgba(244, 241, 232, 0.62);
+      transition: color 220ms ease;
+    }
+
+    .preset__name {
+      font-size: clamp(12.5px, 3.2vw, 14px);
+      font-weight: 650;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .preset[aria-pressed="true"] {
+      background: rgba(233, 201, 139, 0.14);
+      border-color: rgba(233, 201, 139, 0.62);
+      color: #fff8e9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .preset[aria-pressed="true"] .preset__num {
+      color: var(--gold);
+    }
+
+    .console__end {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pause-btn {
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 8px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 241, 232, 0.24);
+      background: rgba(244, 241, 232, 0.055);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: 0.005em;
+      transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pause-btn[data-state="paused"] {
+      border-color: rgba(233, 201, 139, 0.65);
+      background: rgba(233, 201, 139, 0.13);
+      color: #fff8e9;
+    }
+
+    .pause-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .pause-btn svg {
+      flex: none;
+    }
+
+    .pause-btn .icon-play,
+    .pause-btn .icon-static {
+      display: none;
+    }
+
+    .pause-btn[data-state="paused"] .icon-pause {
+      display: none;
+    }
+
+    .pause-btn[data-state="paused"] .icon-play {
+      display: block;
+    }
+
+    .pause-btn[data-state="static"] .icon-pause {
+      display: none;
+    }
+
+    .pause-btn[data-state="static"] .icon-static {
+      display: block;
+    }
+
+    .noscript-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 200, 170, 0.9);
+    }
+
+    @media (max-width: 559px) {
+      .readout__fps {
+        display: none;
+      }
+
+      .brand__tag {
+        display: none;
+      }
+    }
+
+    @media (min-width: 560px) and (max-width: 899px) {
+      .stage__fallback {
+        --fx: 50%;
+        --fy: 28%;
+      }
+    }
+
+    /* Narrow / portrait layout: gate sits above, copy anchors above console */
+    @media (max-width: 899px), (max-aspect-ratio: 6 / 5) {
+      .stage__fallback {
+        --fx: 50%;
+        --fy: 28%;
+      }
+
+      .stage__vignette {
+        background:
+          linear-gradient(180deg, rgba(3, 5, 10, 0.62) 0%, rgba(3, 5, 10, 0.1) 18%, rgba(3, 5, 10, 0.24) 36%, rgba(3, 5, 10, 0.86) 58%, #03060d 82%, #03060d 100%),
+          radial-gradient(circle at 50% 28%, transparent 0%, transparent 24%, rgba(3, 5, 10, 0.22) 58%);
+      }
+
+      .hero__body {
+        align-items: flex-end;
+        padding-bottom: 14px;
+      }
+
+      .hero__copy {
+        max-width: 600px;
+        padding-bottom: 2px;
+      }
+    }
+
+    /* Wide layout: copy left, gate right */
+    @media (min-width: 900px) and (min-aspect-ratio: 6 / 5) {
+      .hero__body {
+        align-items: center;
+        padding-bottom: 22px;
+      }
+
+      .hero__copy {
+        max-width: min(540px, 43vw);
+      }
+
+      .console {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 18px;
+      }
+
+      .console__group {
+        flex: 0 1 auto;
+      }
+
+      .presets {
+        flex-wrap: nowrap;
+      }
+
+      .preset {
+        flex: 0 0 auto;
+        padding: 7px 14px;
+        gap: 9px;
+      }
+
+      .preset__name {
+        font-size: 14px;
+      }
+
+      .console__end {
+        flex: 0 0 auto;
+      }
+
+      .pause-btn {
+        flex: 0 0 auto;
+        min-width: 142px;
+      }
+    }
+
+    @media (min-width: 1180px) and (min-aspect-ratio: 6 / 5) {
+      .hero__copy {
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 379px) {
+      .preset {
+        flex-direction: column;
+        gap: 1px;
+        padding: 6px 4px;
+      }
+
+      .preset__name {
+        font-size: 12px;
+      }
+
+      .preset__num {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-height: 660px) and (max-aspect-ratio: 6 / 5) {
+      h1 {
+        font-size: clamp(2.2rem, 9.5vw, 3rem);
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .lede {
+        margin-top: 12px;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      .orbit-hint {
+        margin-top: 10px;
+      }
+
+      .hero__body {
+        padding-bottom: 8px;
+      }
+
+      .console {
+        gap: 10px;
+        padding: 10px 12px;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage {
+        cursor: grab;
+      }
+
+      .stage.is-dragging {
+        cursor: grabbing;
+      }
+
+      .brand:hover .brand__name {
+        color: var(--gold-bright);
+      }
+
+      .preset:hover {
+        color: var(--ink);
+        background: rgba(244, 241, 232, 0.08);
+      }
+
+      .preset[aria-pressed="true"]:hover {
+        background: rgba(233, 201, 139, 0.2);
+        border-color: rgba(233, 201, 139, 0.8);
+      }
+
+      .pause-btn:not(:disabled):hover {
+        background: rgba(244, 241, 232, 0.12);
+        border-color: rgba(244, 241, 232, 0.42);
+        transform: translateY(-1px);
+      }
+
+      .pause-btn[data-state="paused"]:not(:disabled):hover {
+        background: rgba(233, 201, 139, 0.2);
+        border-color: rgba(233, 201, 139, 0.82);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .readout__dot {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="hero" id="hero" data-tier="loading" aria-labelledby="hero-title">
+      <div class="stage" id="stage" data-tier="loading" aria-hidden="true">
+        <div class="stage__fallback"></div>
+        <canvas id="gl-canvas" width="1600" height="900" aria-hidden="true"></canvas>
+        <canvas id="lite-canvas" width="1600" height="900" aria-hidden="true"></canvas>
+        <div class="stage__vignette"></div>
+      </div>
+
+      <div class="hero__inner">
+        <header class="hero__top">
+          <a class="brand" href="#main" aria-label="Arcanea Gate 03">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <circle cx="13" cy="13" r="11" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="13" cy="13" r="6.4" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M13 1v24M1 13h24" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+                <path d="M13 8.2 17.8 13 13 17.8 8.2 13Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand__name">Arcanea</span>
+            <span class="brand__tag">Gate 03</span>
+          </a>
+
+          <div class="readout" aria-label="Render status">
+            <span class="readout__live" id="tier-readout" role="status" aria-live="polite" aria-atomic="true">
+              <span class="readout__dot" aria-hidden="true"></span>
+              <span class="sr-only">Rendering tier: </span>
+              <span id="tier-text">starting renderer</span>
+              <span class="readout__state" id="tier-state"></span>
+              <span class="sr-only" id="tier-note"></span>
+            </span>
+            <span class="readout__fps" aria-hidden="true"><span id="fps-value">--</span> fps</span>
+          </div>
+        </header>
+
+        <div class="hero__body">
+          <div class="hero__copy">
+            <p class="eyebrow">Arcanea · Procedural gate study</p>
+            <h1 id="hero-title">A gate made of <em>harmonic light.</em></h1>
+            <p class="lede">An interactive WebGL2 study for Arcanea Gate 03: a layered field of concentric harmonic rings, three presets, and a renderer that steps down when the frame budget tightens.</p>
+            <p class="orbit-hint" aria-live="off">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2 7.5h11M7.5 2v11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M4.4 4.4 7.5 1.3l3.1 3.1M4.4 10.6 7.5 13.7l3.1-3.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="orbit-hint">Drag the field to tilt the gate.</span>
+            </p>
+            <noscript><p class="noscript-note">The interactive shader needs JavaScript. A static gradient stays visible without it.</p></noscript>
+          </div>
+        </div>
+
+        <footer class="console" aria-label="Gate controls">
+          <div class="console__group">
+            <span class="console__label" id="harmonic-label">Harmonic frequency</span>
+            <div class="presets" id="harmonic-presets" role="group" aria-labelledby="harmonic-label">
+              <button class="preset" type="button" data-harmonic="3" data-preset="0" aria-pressed="false">
+                <span class="preset__num">03</span>
+                <span class="preset__name">Still</span>
+              </button>
+              <button class="preset" type="button" data-harmonic="5" data-preset="1" aria-pressed="true">
+                <span class="preset__num">05</span>
+                <span class="preset__name">Threshold</span>
+              </button>
+              <button class="preset" type="button" data-harmonic="7" data-preset="2" aria-pressed="false">
+                <span class="preset__num">07</span>
+                <span class="preset__name">Crown</span>
+              </button>
+            </div>
+          </div>
+          <div class="console__end">
+            <button class="pause-btn" id="pause-toggle" type="button" data-state="running" aria-label="Pause motion">
+              <svg class="icon-pause" width="13" height="14" viewBox="0 0 13 14" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+                <rect x="8" y="1.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+              </svg>
+              <svg class="icon-play" width="13" height="14" viewBox="0 0 13 14" fill="none" aria-hidden="true">
+                <path d="M2.5 1.8v10.4a.7.7 0 0 0 1.05.6l8.5-5.2a.7.7 0 0 0 0-1.2l-8.5-5.2a.7.7 0 0 0-1.05.6Z" fill="currentColor"/>
+              </svg>
+              <svg class="icon-static" width="13" height="14" viewBox="0 0 13 14" fill="none" aria-hidden="true">
+                <circle cx="6.5" cy="7" r="4.8" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="6.5" cy="7" r="1.6" fill="currentColor"/>
+              </svg>
+              <span id="pause-label">Pause</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TAU = Math.PI * 2;
+      var STATIC_TIME = 2.6;
+
+      var hero = document.getElementById("hero");
+      var stage = document.getElementById("stage");
+      var glCanvas = document.getElementById("gl-canvas");
+      var liteCanvas = document.getElementById("lite-canvas");
+      var tierText = document.getElementById("tier-text");
+      var tierState = document.getElementById("tier-state");
+      var tierNote = document.getElementById("tier-note");
+      var fpsValue = document.getElementById("fps-value");
+      var pauseBtn = document.getElementById("pause-toggle");
+      var pauseLabel = document.getElementById("pause-label");
+      var orbitHint = document.getElementById("orbit-hint");
+      var presetsEl = document.getElementById("harmonic-presets");
+      var harmonicButtons = Array.prototype.slice.call(document.querySelectorAll(".preset"));
+
+      var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+      var fineQuery = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : { matches: false };
+
+      var HARMONIC_NAMES = { 3: "Still", 5: "Threshold", 7: "Crown" };
+
+      var state = {
+        tier: "loading",
+        harmonic: 5,
+        preset: 1,
+        userPaused: false,
+        inView: true,
+        note: "",
+        simTime: 0,
+        pointerX: 0,
+        pointerY: 0,
+        targetX: 0,
+        targetY: 0,
+        dragging: false,
+        dragPointerId: null,
+        dragStartX: 0,
+        dragStartY: 0,
+        dragBaseX: 0,
+        dragBaseY: 0,
+        glTried: false,
+        glReady: false,
+        liteTried: false,
+        liteReady: false,
+        liteW: 0,
+        liteH: 0,
+        liteDpr: 1,
+        frameWarmup: 0,
+        frameTimes: [],
+        rawLast: 0,
+        lastFrame: 0,
+        lastLiteDraw: 0,
+        lastFpsUpdate: 0,
+        fpsAccum: 0,
+        fpsFrames: 0,
+        fps: 60
+      };
+
+      var gl = null;
+      var glProgram = null;
+      var glUniforms = {};
+      var lctx = null;
+      var running = false;
+      var rafId = 0;
+
+      var VERTEX_SHADER = [
+        "#version 300 es",
+        "precision highp float;",
+        "void main() {",
+        "  vec2 pos = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);",
+        "  gl_Position = vec4(pos, 0.0, 1.0);",
+        "}"
+      ].join("\n");
+
+      var FRAGMENT_SHADER = [
+        "#version 300 es",
+        "precision highp float;",
+        "",
+        "uniform vec2 uResolution;",
+        "uniform vec2 uCenter;",
+        "uniform float uSpread;",
+        "uniform float uTime;",
+        "uniform float uHarmonic;",
+        "uniform float uPreset;",
+        "uniform vec2 uPointer;",
+        "",
+        "out vec4 outColor;",
+        "",
+        "const float TAU = 6.28318530718;",
+        "",
+        "mat2 rot2(float a) {",
+        "  float c = cos(a), s = sin(a);",
+        "  return mat2(c, -s, s, c);",
+        "}",
+        "",
+        "float hash21(vec2 p) {",
+        "  p = fract(p * vec2(123.34, 456.21));",
+        "  p += dot(p, p + 45.32);",
+        "  return fract(p.x * p.y);",
+        "}",
+        "",
+        "float noise(vec2 p) {",
+        "  vec2 i = floor(p);",
+        "  vec2 f = fract(p);",
+        "  f = f * f * (3.0 - 2.0 * f);",
+        "  float a = hash21(i);",
+        "  float b = hash21(i + vec2(1.0, 0.0));",
+        "  float c = hash21(i + vec2(0.0, 1.0));",
+        "  float d = hash21(i + vec2(1.0, 1.0));",
+        "  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);",
+        "}",
+        "",
+        "float fbm(vec2 p) {",
+        "  float v = 0.0;",
+        "  float amp = 0.5;",
+        "  for (int i = 0; i < 4; i++) {",
+        "    v += amp * noise(p);",
+        "    p = rot2(0.58) * p * 2.03 + 7.1;",
+        "    amp *= 0.5;",
+        "  }",
+        "  return v;",
+        "}",
+        "",
+        "void main() {",
+        "  vec2 res = max(uResolution, vec2(1.0));",
+        "  float minRes = min(res.x, res.y);",
+        "  vec2 p = (gl_FragCoord.xy - uCenter * res) / (minRes * 0.5);",
+        "  vec2 uv = gl_FragCoord.xy / res;",
+        "  float aspect = res.x / res.y;",
+        "",
+        "  float p1 = clamp(uPreset, 0.0, 2.0);",
+        "  vec3 coolA = vec3(0.38, 0.74, 1.00);",
+        "  vec3 coolB = vec3(0.30, 0.92, 0.98);",
+        "  vec3 coolC = vec3(0.72, 0.42, 1.00);",
+        "  vec3 cool = p1 < 1.0 ? mix(coolA, coolB, p1) : mix(coolB, coolC, p1 - 1.0);",
+        "  vec3 warm = mix(vec3(0.72, 0.84, 1.00), vec3(1.00, 0.79, 0.43), clamp(p1, 0.0, 1.0));",
+        "  vec3 rose = vec3(0.95, 0.45, 0.64);",
+        "  vec3 deep = vec3(0.012, 0.018, 0.040);",
+        "",
+        "  float yaw = uPointer.x * 0.42;",
+        "  float pitch = 0.11 + uPointer.y * 0.26;",
+        "  float cy = cos(yaw), sy = sin(yaw);",
+        "  float cp = cos(pitch), sp = sin(pitch);",
+        "  mat3 rotY = mat3(cy, 0.0, -sy, 0.0, 1.0, 0.0, sy, 0.0, cy);",
+        "  mat3 rotX = mat3(1.0, 0.0, 0.0, 0.0, cp, sp, 0.0, -sp, cp);",
+        "  mat3 cam = rotX * rotY;",
+        "  vec3 ro = cam * vec3(0.0, 0.0, 3.0);",
+        "  vec3 rd = normalize(vec3(p * uSpread, -1.0));",
+        "  rd = cam * rd;",
+        "  float rz = min(rd.z, -0.22);",
+        "  float tHit = -ro.z / rz;",
+        "  vec2 g = ro.xy + rd.xy * tHit;",
+        "  float r = length(g);",
+        "  float ang = atan(g.y, g.x);",
+        "  float t = uTime;",
+        "  float N = uHarmonic;",
+        "",
+        "  vec3 col = deep;",
+        "  float screenR = length(p);",
+        "  col += vec3(0.022, 0.042, 0.095) * exp(-screenR * 1.5);",
+        "  float neb = fbm(vec2(uv.x * aspect, uv.y) * 2.35 + vec2(t * 0.008, -t * 0.006));",
+        "  float nebFine = noise(vec2(uv.x * aspect, uv.y) * 6.5 + vec2(-t * 0.02, t * 0.015));",
+        "  col += cool * (0.075 * neb + 0.025 * nebFine) * (0.45 + 0.55 * exp(-screenR * 0.9));",
+        "  col += rose * 0.022 * smoothstep(0.45, 0.9, neb) * exp(-screenR * 1.1);",
+        "",
+        "  vec2 gridUv = vec2(uv.x * aspect, uv.y) * 86.0;",
+        "  vec2 cell = floor(gridUv);",
+        "  float sh = hash21(cell);",
+        "  vec2 sf = fract(gridUv) - 0.5;",
+        "  float star = step(0.986, sh) * (1.0 - smoothstep(0.05, 0.24, length(sf)));",
+        "  float twinkle = 0.62 + 0.38 * sin(t * (0.8 + sh * 2.2) + sh * 37.0);",
+        "  col += mix(vec3(0.68, 0.80, 1.0), warm, 0.35) * star * twinkle * 0.95;",
+        "",
+        "  float gateHalo = exp(-r * 1.28);",
+        "  col += mix(cool, warm, 0.35) * gateHalo * 0.20;",
+        "  col += cool * exp(-abs(r - 1.05) * 3.0) * 0.055;",
+        "",
+        "  float portalR = 0.34;",
+        "  float aaR = fwidth(r) * 1.12 + 0.0007;",
+        "  float inner = 1.0 - smoothstep(portalR - 0.012, portalR + 0.012, r);",
+        "  float iris = smoothstep(0.0, 0.24, r);",
+        "  col *= mix(0.38, 1.0, iris);",
+        "  float swirlPhase = ang * (N + 2.0) + log(r + 0.055) * 5.2 - t * (0.46 + 0.065 * N);",
+        "  float swirl = 0.5 + 0.5 * sin(swirlPhase + 1.3 * sin(ang * 3.0 - t * 0.35));",
+        "  float filaments = pow(max(swirl, 0.0), 3.2) * inner * smoothstep(0.02, 0.10, r);",
+        "  vec3 portalTint = mix(cool, warm, 0.55 + 0.45 * sin(ang * 2.0 + t * 0.22));",
+        "  col += portalTint * filaments * 0.85;",
+        "  float mist = noise(g * 4.2 + vec2(t * 0.10, -t * 0.07));",
+        "  col += mix(cool, warm, 0.45) * inner * (0.045 + 0.13 * mist);",
+        "  col += vec3(1.0, 0.93, 0.82) * exp(-r * 13.0) * 0.85;",
+        "  col += warm * exp(-abs(r - portalR) * 30.0) * 0.35;",
+        "  float rim = 1.0 - smoothstep(0.004, 0.004 + aaR + 0.003, abs(r - portalR));",
+        "  col += mix(cool, warm, 0.75) * rim * 1.3;",
+        "",
+        "  for (int i = 0; i < 7; i++) {",
+        "    float fi = float(i);",
+        "    if (fi < N - 0.5) {",
+        "      float frac = fi / max(N - 1.0, 1.0);",
+        "      float rad = mix(0.50, 1.52, frac);",
+        "      float width = mix(0.0070, 0.0046, frac);",
+        "      float d = abs(r - rad);",
+        "      float core = 1.0 - smoothstep(width, width + aaR * 1.2, d);",
+        "      float segs = 8.0 + fi * 2.0 + N * 2.0;",
+        "      float spin = t * (0.10 + 0.032 * fi) * (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0);",
+        "      float cellf = fract((ang + spin) / TAU * segs + fi * 0.37);",
+        "      float vis = smoothstep(0.055, 0.105, cellf) * (1.0 - smoothstep(0.895, 0.945, cellf));",
+        "      float segMask = fi < 0.5 ? 1.0 : mix(0.08, 1.0, vis);",
+        "      vec3 ringCol = mix(warm, cool, smoothstep(0.0, 1.0, frac));",
+        "      float pulse = 0.82 + 0.18 * sin(fi * 2.1 + t * 0.7 + N * 0.4);",
+        "      col += ringCol * core * segMask * 1.28 * pulse;",
+        "      col += ringCol * exp(-d * 28.0) * segMask * 0.15 * pulse;",
+        "    }",
+        "  }",
+        "",
+        "  float spokeN = N * 2.0;",
+        "  float spokeCoord = fract((ang + t * 0.035) / TAU * spokeN);",
+        "  float spokeLine = 1.0 - smoothstep(0.0, 0.032, abs(spokeCoord - 0.5));",
+        "  float spokeMask = smoothstep(0.36, 0.58, r) * (1.0 - smoothstep(1.48, 1.68, r));",
+        "  col += cool * spokeLine * spokeMask * 0.075;",
+        "",
+        "  float petal = pow(max(0.5 + 0.5 * cos(ang * N * 2.0 + t * 0.28 - r * 3.4), 0.0), 14.0);",
+        "  float petalMask = smoothstep(0.34, 0.64, r) * (1.0 - smoothstep(1.45, 1.78, r));",
+        "  col += cool * petal * petalMask * 0.14;",
+        "",
+        "  float tickCount = 72.0 + N * 8.0;",
+        "  float tickPos = (ang + t * 0.018) / TAU * tickCount;",
+        "  float tickCell = floor(tickPos);",
+        "  float tickF = fract(tickPos);",
+        "  float longTick = step(0.5, mod(tickCell, 4.0));",
+        "  float tickR0 = 1.66;",
+        "  float tickR1 = tickR0 + mix(0.034, 0.072, longTick);",
+        "  float tickBand = smoothstep(tickR0 - aaR, tickR0 + aaR, r) * (1.0 - smoothstep(tickR1 - aaR, tickR1 + aaR, r));",
+        "  float tickAng = 1.0 - smoothstep(0.045, 0.10, abs(tickF - 0.5));",
+        "  col += mix(cool, warm, 0.62) * tickBand * tickAng * 0.62;",
+        "  col += mix(cool, warm, 0.4) * (1.0 - smoothstep(0.0018, 0.0018 + aaR, abs(r - 1.66))) * 0.55;",
+        "  col += cool * (1.0 - smoothstep(0.001, 0.001 + aaR, abs(r - 1.82))) * 0.28;",
+        "",
+        "  col = 1.0 - exp(-col * 1.18);",
+        "  col = pow(max(col, 0.0), vec3(0.92));",
+        "",
+        "  vec2 q = gl_FragCoord.xy / res - 0.5;",
+        "  q.x *= aspect;",
+        "  float vig = smoothstep(0.32, 0.95, length(q * vec2(1.0, 1.05)));",
+        "  col *= 1.0 - 0.58 * vig;",
+        "",
+        "  float dither = (hash21(gl_FragCoord.xy + floor(t * 24.0) * 1.37) - 0.5) / 220.0;",
+        "  col += dither;",
+        "  outColor = vec4(max(col, 0.0), 1.0);",
+        "}"
+      ].join("\n");
+
+      var liteStars = (function () {
+        var stars = [];
+        var seed = 1337;
+        function rnd() {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+        for (var i = 0; i < 54; i++) {
+          stars.push({
+            x: rnd(),
+            y: rnd(),
+            size: 0.6 + rnd() * 1.3,
+            phase: rnd() * TAU,
+            speed: 0.5 + rnd() * 1.4,
+            alpha: 0.25 + rnd() * 0.6
+          });
+        }
+        return stars;
+      })();
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function hasSaveData() {
+        if (navigator.connection && navigator.connection.saveData === true) return true;
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-data: reduce)").matches);
+      }
+
+      function getMetrics(w, h) {
+        var aspect = w / Math.max(1, h);
+        var wide = w >= 900 && aspect >= 1.2;
+        var spread = wide ? (w < 1180 ? 0.68 : 0.58) : 0.62;
+        return {
+          wide: wide,
+          cx: w * (wide ? 0.72 : 0.5),
+          cyTopRatio: wide ? 0.50 : 0.28,
+          cxNorm: wide ? 0.72 : 0.50,
+          cyNorm: wide ? 0.50 : 0.72,
+          spread: spread,
+          unit: Math.min(w, h) / (6 * spread)
+        };
+      }
+
+      function compileShader(type, source) {
+        var shader = gl.createShader(type);
+        if (!shader) throw new Error("shader allocation");
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          var log = gl.getShaderInfoLog(shader) || "shader compile failed";
+          gl.deleteShader(shader);
+          throw new Error(log);
+        }
+        return shader;
+      }
+
+      function initGL() {
+        if (state.glTried) return state.glReady;
+        state.glTried = true;
+        try {
+          gl = glCanvas.getContext("webgl2", {
+            alpha: false,
+            antialias: false,
+            depth: false,
+            stencil: false,
+            premultipliedAlpha: false,
+            preserveDrawingBuffer: false,
+            powerPreference: "high-performance"
+          });
+          if (!gl) return false;
+
+          var vs = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER);
+          var fs = compileShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+          var program = gl.createProgram();
+          if (!program) throw new Error("program allocation");
+          gl.attachShader(program, vs);
+          gl.attachShader(program, fs);
+          gl.linkProgram(program);
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            var linkLog = gl.getProgramInfoLog(program) || "program link failed";
+            gl.deleteProgram(program);
+            throw new Error(linkLog);
+          }
+          glProgram = program;
+          gl.useProgram(glProgram);
+          glUniforms = {
+            resolution: gl.getUniformLocation(glProgram, "uResolution"),
+            center: gl.getUniformLocation(glProgram, "uCenter"),
+            spread: gl.getUniformLocation(glProgram, "uSpread"),
+            time: gl.getUniformLocation(glProgram, "uTime"),
+            harmonic: gl.getUniformLocation(glProgram, "uHarmonic"),
+            preset: gl.getUniformLocation(glProgram, "uPreset"),
+            pointer: gl.getUniformLocation(glProgram, "uPointer")
+          };
+          gl.bindVertexArray(gl.createVertexArray());
+          gl.disable(gl.DEPTH_TEST);
+          gl.disable(gl.BLEND);
+          gl.disable(gl.CULL_FACE);
+
+          glCanvas.addEventListener("webglcontextlost", function (event) {
+            event.preventDefault();
+            state.glReady = false;
+            gl = null;
+            glProgram = null;
+            if (state.tier === "full") {
+              setTier("lite", "WebGL context lost; using Canvas2D.");
+            }
+          }, false);
+
+          state.glReady = true;
+          resizeGL();
+          return true;
+        } catch (error) {
+          gl = null;
+          glProgram = null;
+          state.glReady = false;
+          return false;
+        }
+      }
+
+      function ensureLite() {
+        if (state.liteTried) return state.liteReady;
+        state.liteTried = true;
+        try {
+          lctx = liteCanvas.getContext("2d", { alpha: false });
+          state.liteReady = !!lctx;
+          if (lctx) {
+            lctx.lineCap = "round";
+            lctx.lineJoin = "round";
+          }
+        } catch (error) {
+          lctx = null;
+          state.liteReady = false;
+        }
+        return state.liteReady;
+      }
+
+      function resizeGL() {
+        if (!gl) return;
+        var w = Math.max(1, stage.clientWidth || window.innerWidth || 1);
+        var h = Math.max(1, stage.clientHeight || window.innerHeight || 1);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pw = Math.max(1, Math.round(w * dpr));
+        var ph = Math.max(1, Math.round(h * dpr));
+        if (glCanvas.width !== pw || glCanvas.height !== ph) {
+          glCanvas.width = pw;
+          glCanvas.height = ph;
+        }
+        gl.viewport(0, 0, pw, ph);
+      }
+
+      function resizeLite() {
+        if (!lctx) return;
+        var w = Math.max(1, stage.clientWidth || window.innerWidth || 1);
+        var h = Math.max(1, stage.clientHeight || window.innerHeight || 1);
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var pw = Math.max(1, Math.round(w * dpr));
+        var ph = Math.max(1, Math.round(h * dpr));
+        if (liteCanvas.width !== pw || liteCanvas.height !== ph) {
+          liteCanvas.width = pw;
+          liteCanvas.height = ph;
+        }
+        state.liteW = w;
+        state.liteH = h;
+        state.liteDpr = dpr;
+      }
+
+      function renderGL(time) {
+        if (!gl || !state.glReady || !glProgram) return;
+        var w = Math.max(1, stage.clientWidth || window.innerWidth || 1);
+        var h = Math.max(1, stage.clientHeight || window.innerHeight || 1);
+        var m = getMetrics(w, h);
+        gl.useProgram(glProgram);
+        gl.uniform2f(glUniforms.resolution, glCanvas.width, glCanvas.height);
+        gl.uniform2f(glUniforms.center, m.cxNorm, m.cyNorm);
+        gl.uniform1f(glUniforms.spread, m.spread);
+        gl.uniform1f(glUniforms.time, time);
+        gl.uniform1f(glUniforms.harmonic, state.harmonic);
+        gl.uniform1f(glUniforms.preset, state.preset);
+        gl.uniform2f(glUniforms.pointer, state.pointerX, state.pointerY);
+        gl.clearColor(0.012, 0.018, 0.04, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      function paletteFor(preset) {
+        if (preset === 0) {
+          return {
+            warm: "#bcd4ff",
+            cool: "#76c0ff",
+            tick: "rgba(180, 214, 255, 0.9)",
+            bg0: "rgba(24, 48, 104, 0.72)",
+            bg1: "rgba(8, 14, 34, 0.58)",
+            bg2: "#03050c",
+            glow: "rgba(90, 145, 255, 0.34)",
+            glowSoft: "rgba(72, 110, 240, 0.08)",
+            portal: "rgba(126, 192, 255, 0.48)",
+            rimSoft: "rgba(80, 126, 255, 0.12)",
+            core: "rgba(255, 255, 255, 0.95)"
+          };
+        }
+        if (preset === 1) {
+          return {
+            warm: "#ffd27a",
+            cool: "#5fe3ff",
+            tick: "rgba(214, 232, 255, 0.86)",
+            bg0: "rgba(20, 46, 82, 0.72)",
+            bg1: "rgba(7, 17, 32, 0.6)",
+            bg2: "#03060d",
+            glow: "rgba(255, 205, 120, 0.3)",
+            glowSoft: "rgba(86, 205, 255, 0.1)",
+            portal: "rgba(255, 214, 140, 0.46)",
+            rimSoft: "rgba(95, 227, 255, 0.14)",
+            core: "rgba(255, 248, 232, 0.96)"
+          };
+        }
+        return {
+          warm: "#ffd27a",
+          cool: "#b58cff",
+          tick: "rgba(228, 214, 255, 0.86)",
+          bg0: "rgba(38, 26, 84, 0.72)",
+          bg1: "rgba(10, 9, 30, 0.6)",
+          bg2: "#04040d",
+          glow: "rgba(198, 142, 255, 0.3)",
+          glowSoft: "rgba(255, 196, 120, 0.09)",
+          portal: "rgba(225, 178, 255, 0.46)",
+          rimSoft: "rgba(255, 196, 120, 0.14)",
+          core: "rgba(255, 248, 238, 0.96)"
+        };
+      }
+
+      function drawLite(time) {
+        if (!lctx || !state.liteReady) return;
+        var w = state.liteW;
+        var h = state.liteH;
+        if (!w || !h) return;
+        var ctx = lctx;
+        var m = getMetrics(w, h);
+        var cx = m.cx;
+        var cy = h * m.cyTopRatio;
+        var unit = m.unit;
+        var N = state.harmonic;
+        var pal = paletteFor(state.preset);
+        var i;
+
+        ctx.setTransform(state.liteDpr, 0, 0, state.liteDpr, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.setLineDash([]);
+
+        var bg = ctx.createRadialGradient(cx, cy, unit * 0.1, cx, cy, Math.max(w, h) * 0.82);
+        bg.addColorStop(0, pal.bg0);
+        bg.addColorStop(0.45, pal.bg1);
+        bg.addColorStop(1, pal.bg2);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "rgba(205, 220, 255, 0.9)";
+        for (i = 0; i < liteStars.length; i++) {
+          var s = liteStars[i];
+          var starAlpha = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
+          if (starAlpha <= 0.02) continue;
+          ctx.globalAlpha = starAlpha;
+          ctx.fillRect(s.x * w, s.y * h, s.size, s.size);
+        }
+        ctx.globalAlpha = 1;
+
+        var pxc = cx + state.pointerX * unit * 0.10;
+        var pyc = cy + state.pointerY * unit * 0.07;
+        ctx.save();
+        ctx.translate(pxc, pyc);
+        ctx.rotate(state.pointerX * 0.11);
+        ctx.scale(1.0, 1.0 - Math.abs(state.pointerY) * 0.10);
+
+        var halo = ctx.createRadialGradient(0, 0, unit * 0.1, 0, 0, unit * 2.05);
+        halo.addColorStop(0, pal.glow);
+        halo.addColorStop(0.42, pal.glowSoft);
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, unit * 2.05, 0, TAU);
+        ctx.fill();
+
+        var pass, frac, rad, col, spin, dashLen, gapLen;
+        for (pass = 0; pass < 2; pass++) {
+          for (i = 0; i < N; i++) {
+            frac = N > 1 ? i / (N - 1) : 0;
+            rad = unit * (0.50 + frac * 1.02);
+            col = i % 2 === 0 ? pal.warm : pal.cool;
+            spin = time * (0.10 + 0.032 * i) * (i % 2 === 0 ? 1 : -1);
+            ctx.strokeStyle = col;
+            if (i === 0) {
+              ctx.setLineDash([]);
+            } else {
+              dashLen = unit * (0.15 - frac * 0.03);
+              gapLen = unit * (0.055 + frac * 0.02);
+              ctx.setLineDash([dashLen, gapLen]);
+              ctx.lineDashOffset = -spin * rad;
+            }
+            if (pass === 0) {
+              ctx.globalAlpha = 0.16;
+              ctx.lineWidth = Math.max(3, unit * 0.06);
+            } else {
+              ctx.globalAlpha = 0.92 - frac * 0.12;
+              ctx.lineWidth = Math.max(1.1, unit * (0.015 - frac * 0.005));
+            }
+            ctx.beginPath();
+            ctx.arc(0, 0, rad, 0, TAU);
+            ctx.stroke();
+          }
+        }
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+
+        var spokeN = N * 2;
+        ctx.strokeStyle = pal.cool;
+        ctx.lineWidth = Math.max(1, unit * 0.008);
+        ctx.globalAlpha = 0.12;
+        for (i = 0; i < spokeN; i++) {
+          var sa = (i / spokeN) * TAU + time * 0.03;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(sa) * unit * 0.40, Math.sin(sa) * unit * 0.40);
+          ctx.lineTo(Math.cos(sa) * unit * 1.56, Math.sin(sa) * unit * 1.56);
+          ctx.stroke();
+        }
+
+        var ticks = 48 + N * 6;
+        ctx.strokeStyle = pal.tick;
+        ctx.lineWidth = Math.max(1, unit * 0.011);
+        for (i = 0; i < ticks; i++) {
+          var ta = (i / ticks) * TAU + time * 0.018;
+          var longTick = (i % 4) === 0;
+          var r0 = unit * 1.66;
+          var r1 = unit * (1.66 + (longTick ? 0.072 : 0.034));
+          ctx.globalAlpha = longTick ? 0.62 : 0.38;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ta) * r0, Math.sin(ta) * r0);
+          ctx.lineTo(Math.cos(ta) * r1, Math.sin(ta) * r1);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 0.28;
+        ctx.strokeStyle = pal.cool;
+        ctx.lineWidth = Math.max(1, unit * 0.006);
+        ctx.beginPath();
+        ctx.arc(0, 0, unit * 1.82, 0, TAU);
+        ctx.stroke();
+
+        var pr = unit * 0.34;
+        var pg = ctx.createRadialGradient(0, 0, 0, 0, 0, pr * 1.55);
+        pg.addColorStop(0, pal.core);
+        pg.addColorStop(0.16, pal.portal);
+        pg.addColorStop(0.62, pal.rimSoft);
+        pg.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(0, 0, pr * 1.55, 0, TAU);
+        ctx.fill();
+
+        ctx.strokeStyle = pal.warm;
+        for (i = 0; i < 4; i++) {
+          var sr = pr * (0.34 + i * 0.16);
+          var dir = i % 2 === 0 ? 1 : -1;
+          var startA = time * (0.34 + i * 0.09) * dir + i * 1.35;
+          ctx.globalAlpha = 0.22 + i * 0.07;
+          ctx.lineWidth = Math.max(1, unit * 0.012);
+          ctx.beginPath();
+          ctx.arc(0, 0, sr, startA, startA + 2.1);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = pal.warm;
+        ctx.globalAlpha = 0.22;
+        ctx.lineWidth = Math.max(4, unit * 0.065);
+        ctx.beginPath();
+        ctx.arc(0, 0, pr, 0, TAU);
+        ctx.stroke();
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = Math.max(1.4, unit * 0.017);
+        ctx.beginPath();
+        ctx.arc(0, 0, pr, 0, TAU);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.core;
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1, unit * 0.026), 0, TAU);
+        ctx.fill();
+
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.setLineDash([]);
+      }
+
+      function canAnimate() {
+        return (state.tier === "full" || state.tier === "lite") &&
+          !state.userPaused &&
+          state.inView &&
+          !document.hidden;
+      }
+
+      function startLoopIfAllowed() {
+        if (running) return;
+        if (!canAnimate()) return;
+        running = true;
+        state.lastFrame = 0;
+        state.lastLiteDraw = 0;
+        state.rawLast = 0;
+        state.lastFpsUpdate = 0;
+        state.fpsAccum = 0;
+        state.fpsFrames = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stopLoop() {
+        running = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      function frame(now) {
+        rafId = 0;
+        if (!canAnimate()) {
+          running = false;
+          return;
+        }
+        running = true;
+        if (!state.lastFrame) {
+          state.lastFrame = now;
+          state.rawLast = 0;
+          state.lastLiteDraw = 0;
+        }
+        var dt = (now - state.lastFrame) / 1000;
+        state.lastFrame = now;
+        if (dt < 0) dt = 0;
+        if (dt > 0.12) dt = 0.12;
+
+        var smoothing = 1 - Math.exp(-dt * 6.5);
+        state.pointerX += (state.targetX - state.pointerX) * smoothing;
+        state.pointerY += (state.targetY - state.pointerY) * smoothing;
+
+        if (state.tier === "full") {
+          var rawMs = state.rawLast ? now - state.rawLast : 0;
+          state.rawLast = now;
+          if (rawMs > 0 && rawMs < 120) {
+            state.frameWarmup += 1;
+            if (state.frameWarmup > 24) {
+              state.frameTimes.push(rawMs);
+              if (state.frameTimes.length > 48) state.frameTimes.shift();
+              if (state.frameTimes.length === 48) {
+                var sum = 0;
+                var slow = 0;
+                for (var i = 0; i < state.frameTimes.length; i++) {
+                  sum += state.frameTimes[i];
+                  if (state.frameTimes[i] > 24) slow += 1;
+                }
+                if ((sum / state.frameTimes.length) > 24 && slow >= 28) {
+                  setTier("lite", "Sustained frames ran past the 24 ms budget.");
+                  return;
+                }
+              }
+            }
+            state.fpsAccum += rawMs;
+            state.fpsFrames += 1;
+            if (!state.lastFpsUpdate) state.lastFpsUpdate = now;
+            if (now - state.lastFpsUpdate >= 500) {
+              if (state.fpsFrames > 0) {
+                state.fps = 1000 / (state.fpsAccum / state.fpsFrames);
+                fpsValue.textContent = String(Math.max(1, Math.min(240, Math.round(state.fps))));
+              }
+              state.fpsAccum = 0;
+              state.fpsFrames = 0;
+              state.lastFpsUpdate = now;
+            }
+          }
+          state.simTime += dt;
+          renderGL(state.simTime);
+        } else if (state.tier === "lite") {
+          state.simTime += dt;
+          if (now - state.lastLiteDraw >= 30) {
+            state.lastLiteDraw = now;
+            drawLite(state.simTime);
+          }
+        } else {
+          running = false;
+          return;
+        }
+
+        if (canAnimate()) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          running = false;
+        }
+      }
+
+      function renderSingleFrame() {
+        if (state.tier === "full" && state.glReady) {
+          resizeGL();
+          renderGL(state.simTime);
+        } else if (state.tier === "lite" && state.liteReady) {
+          resizeLite();
+          drawLite(state.simTime);
+        } else if (state.tier === "static" && state.liteReady) {
+          resizeLite();
+          drawLite(STATIC_TIME);
+        }
+      }
+
+      function syncPauseButton() {
+        if (state.tier === "static") {
+          pauseBtn.disabled = true;
+          pauseBtn.dataset.state = "static";
+          pauseLabel.textContent = "Static frame";
+          pauseBtn.setAttribute("aria-label", "Static frame — motion is reduced");
+          return;
+        }
+        pauseBtn.disabled = false;
+        pauseBtn.dataset.state = state.userPaused ? "paused" : "running";
+        pauseLabel.textContent = state.userPaused ? "Resume" : "Pause";
+        pauseBtn.setAttribute("aria-label", state.userPaused ? "Resume motion" : "Pause motion");
+      }
+
+      function updateReadout(note) {
+        var label = state.tier === "full" ? "full · WebGL2" : state.tier === "lite" ? "lite · Canvas2D" : "static · resting frame";
+        tierText.textContent = label;
+        tierState.textContent = (state.tier !== "static" && state.userPaused) ? " · paused" : "";
+        tierNote.textContent = note ? " " + note : "";
+      }
+
+      function updateOrbitHint() {
+        if (state.tier === "static" || reduceQuery.matches) {
+          orbitHint.textContent = "Static frame — no motion loop";
+        } else if (!fineQuery.matches) {
+          orbitHint.textContent = "Pointer orbit is desktop-only; presets work on touch.";
+        } else if (state.userPaused) {
+          orbitHint.textContent = "Paused — resume motion to orbit the field.";
+        } else {
+          orbitHint.textContent = "Drag the field to tilt the gate.";
+        }
+      }
+
+      function setTier(nextTier, reason) {
+        reason = reason || "";
+        if (nextTier === "full" && !state.glReady) {
+          nextTier = "lite";
+          reason = reason || "WebGL2 unavailable; using Canvas2D.";
+        }
+        if (nextTier === "lite" && !ensureLite()) {
+          nextTier = "static";
+          reason = "Canvas unavailable; static gradient shown.";
+        }
+
+        stopLoop();
+        state.tier = nextTier;
+        state.note = reason;
+        stage.dataset.tier = nextTier;
+        hero.dataset.tier = nextTier;
+
+        if (nextTier === "full") {
+          delete stage.dataset.fallback;
+          state.frameWarmup = 0;
+          state.frameTimes = [];
+          state.rawLast = 0;
+          state.lastFrame = 0;
+          state.lastFpsUpdate = 0;
+          fpsValue.textContent = "--";
+          resizeGL();
+        } else if (nextTier === "lite") {
+          delete stage.dataset.fallback;
+          resizeLite();
+          state.lastLiteDraw = 0;
+          fpsValue.textContent = "30";
+        } else {
+          state.targetX = 0;
+          state.targetY = 0;
+          state.pointerX = 0;
+          state.pointerY = 0;
+          endDrag();
+          if (state.liteReady) {
+            delete stage.dataset.fallback;
+            resizeLite();
+            drawLite(STATIC_TIME);
+          } else {
+            stage.dataset.fallback = "true";
+          }
+          fpsValue.textContent = "—";
+        }
+
+        syncPauseButton();
+        updateOrbitHint();
+
+        if (nextTier !== "static") {
+          if (state.userPaused) {
+            renderSingleFrame();
+          } else {
+            startLoopIfAllowed();
+          }
+        }
+        updateReadout(reason);
+      }
+
+      function applyPreferredTier() {
+        state.pointerX = 0;
+        state.targetX = 0;
+        state.pointerY = 0;
+        state.targetY = 0;
+        endDrag();
+        if (reduceQuery.matches) {
+          setTier("static", "Reduced motion is on.");
+          return;
+        }
+        if (hasSaveData()) {
+          setTier("lite", "Data saver is on.");
+          return;
+        }
+        if (initGL()) {
+          setTier("full", "");
+          return;
+        }
+        if (ensureLite()) {
+          setTier("lite", "WebGL2 unavailable; using Canvas2D.");
+          return;
+        }
+        setTier("static", "Canvas unavailable; static gradient shown.");
+      }
+
+      function endDrag(event) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        var pointerId = state.dragPointerId;
+        state.dragPointerId = null;
+        stage.classList.remove("is-dragging");
+        if (pointerId !== null && stage.releasePointerCapture) {
+          try {
+            if (stage.hasPointerCapture && stage.hasPointerCapture(pointerId)) {
+              stage.releasePointerCapture(pointerId);
+            }
+          } catch (error) {}
+        }
+      }
+
+      function canOrbit(event) {
+        return !reduceQuery.matches &&
+          fineQuery.matches &&
+          state.tier !== "static" &&
+          !state.userPaused &&
+          event.pointerType !== "touch";
+      }
+
+      function onPointerDown(event) {
+        if (!canOrbit(event)) return;
+        if (event.button !== undefined && event.button !== 0 && event.pointerType === "mouse") return;
+        state.dragging = true;
+        state.dragPointerId = event.pointerId;
+        state.dragStartX = event.clientX;
+        state.dragStartY = event.clientY;
+        state.dragBaseX = state.targetX;
+        state.dragBaseY = state.targetY;
+        stage.classList.add("is-dragging");
+        if (stage.setPointerCapture) {
+          try { stage.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      }
+
+      function onPointerMove(event) {
+        if (!state.dragging || event.pointerId !== state.dragPointerId) return;
+        if (reduceQuery.matches || !fineQuery.matches || state.tier === "static" || state.userPaused) {
+          endDrag(event);
+          return;
+        }
+        var spanX = Math.max(240, window.innerWidth * 0.36);
+        var spanY = Math.max(200, window.innerHeight * 0.36);
+        state.targetX = clamp(state.dragBaseX + (event.clientX - state.dragStartX) / spanX, -1, 1);
+        state.targetY = clamp(state.dragBaseY + (event.clientY - state.dragStartY) / spanY, -1, 1);
+        if (!running) {
+          state.pointerX = state.targetX;
+          state.pointerY = state.targetY;
+          renderSingleFrame();
+        }
+      }
+
+      stage.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerup", endDrag, { passive: true });
+      window.addEventListener("pointercancel", endDrag, { passive: true });
+      stage.addEventListener("dragstart", function (event) { event.preventDefault(); });
+
+      stage.addEventListener("dblclick", function () {
+        if (!fineQuery.matches || reduceQuery.matches || state.tier === "static" || state.userPaused) return;
+        state.targetX = 0;
+        state.targetY = 0;
+        if (!running) {
+          state.pointerX = 0;
+          state.pointerY = 0;
+          renderSingleFrame();
+        }
+      });
+
+      function selectPreset(button) {
+        if (!button) return;
+        var h = parseInt(button.dataset.harmonic, 10);
+        var preset = parseInt(button.dataset.preset, 10);
+        if (!HARMONIC_NAMES[h] || isNaN(preset)) return;
+        state.harmonic = h;
+        state.preset = preset;
+        harmonicButtons.forEach(function (item) {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        state.note = "Harmonic " + h + " — " + HARMONIC_NAMES[h] + ".";
+        if (state.tier === "static") {
+          if (state.liteReady) drawLite(STATIC_TIME);
+        } else if (!running) {
+          renderSingleFrame();
+        }
+        updateReadout(state.note);
+      }
+
+      harmonicButtons.forEach(function (button) {
+        button.addEventListener("click", function () { selectPreset(button); });
+      });
+
+      presetsEl.addEventListener("keydown", function (event) {
+        var keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+        if (keys.indexOf(event.key) === -1) return;
+        event.preventDefault();
+        var current = harmonicButtons.indexOf(document.activeElement);
+        if (current < 0) current = 0;
+        var next = current;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % harmonicButtons.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + harmonicButtons.length) % harmonicButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = harmonicButtons.length - 1;
+        harmonicButtons[next].focus();
+        selectPreset(harmonicButtons[next]);
+      });
+
+      pauseBtn.addEventListener("click", function () {
+        if (state.tier === "static") return;
+        state.userPaused = !state.userPaused;
+        if (state.userPaused) {
+          endDrag();
+          stopLoop();
+          renderSingleFrame();
+        } else {
+          if (state.tier === "full") {
+            state.frameWarmup = 0;
+            state.frameTimes = [];
+            state.rawLast = 0;
+            state.lastFpsUpdate = 0;
+            state.fpsAccum = 0;
+            state.fpsFrames = 0;
+          }
+          state.lastFrame = 0;
+          state.lastLiteDraw = 0;
+          startLoopIfAllowed();
+        }
+        syncPauseButton();
+        updateOrbitHint();
+        updateReadout(state.note);
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopLoop();
+          return;
+        }
+        if (state.tier === "full") {
+          state.frameWarmup = 0;
+          state.frameTimes = [];
+          state.rawLast = 0;
+          state.lastFpsUpdate = 0;
+          state.fpsAccum = 0;
+          state.fpsFrames = 0;
+        }
+        state.lastFrame = 0;
+        state.lastLiteDraw = 0;
+        startLoopIfAllowed();
+      });
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          var entry = entries[entries.length - 1];
+          state.inView = entry.isIntersecting;
+          if (canAnimate()) {
+            startLoopIfAllowed();
+          } else {
+            stopLoop();
+          }
+        }, { threshold: 0 });
+        observer.observe(hero);
+      } else {
+        state.inView = true;
+      }
+
+      var resizeQueued = false;
+      function handleResize() {
+        if (state.tier === "static") {
+          if (state.liteReady) {
+            resizeLite();
+            drawLite(STATIC_TIME);
+          }
+          return;
+        }
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(function () {
+          resizeQueued = false;
+          if (state.tier === "full" && state.glReady) {
+            resizeGL();
+            if (running) renderGL(state.simTime);
+            else renderSingleFrame();
+          } else if (state.liteReady) {
+            resizeLite();
+            if (running) drawLite(state.simTime);
+            else renderSingleFrame();
+          }
+        });
+      }
+
+      if ("ResizeObserver" in window) {
+        var resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(stage);
+      }
+      window.addEventListener("resize", handleResize);
+      window.addEventListener("orientationchange", handleResize);
+
+      if (reduceQuery.addEventListener) {
+        reduceQuery.addEventListener("change", function () {
+          state.pointerX = 0;
+          state.targetX = 0;
+          state.pointerY = 0;
+          state.targetY = 0;
+          endDrag();
+          applyPreferredTier();
+        });
+      }
+
+      if (fineQuery.addEventListener) {
+        fineQuery.addEventListener("change", function () {
+          if (!fineQuery.matches) {
+            endDrag();
+            state.targetX = 0;
+            state.targetY = 0;
+            state.pointerX = 0;
+            state.pointerY = 0;
+            if (state.tier !== "static" && !running) renderSingleFrame();
+          }
+          updateOrbitHint();
+        });
+      }
+
+      window.addEventListener("pagehide", stopLoop);
+
+      applyPreferredTier();
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { REFUND_MAILTO } from '@/lib/guarantee'
 
 export const metadata: Metadata = {
   title: 'Refund Policy',
@@ -9,7 +10,7 @@ export default function RefundPage() {
   return (
     <article className="prose prose-invert prose-zinc max-w-none">
       <h1 className="text-3xl font-bold text-white mb-2">Refund Policy</h1>
-      <p className="text-zinc-500 text-sm mb-8">Effective: October 7, 2026 &bull; Last updated: November 2026</p>
+      <p className="text-zinc-500 text-sm mb-8">Effective: October 7, 2026 &bull; Last updated: December 2026</p>
 
       <Section title="Digital Products (Downloads)">
         <p>Under the EU Consumer Rights Directive, you have a 14-day right of withdrawal for online purchases. However, for digital products with immediate delivery, this right is waived when you:</p>
@@ -17,7 +18,17 @@ export default function RefundPage() {
           <li>Give explicit consent to begin the download/access immediately</li>
           <li>Acknowledge that you lose your right of withdrawal</li>
         </ol>
-        <p>This consent is requested during checkout. If you did not waive this right, you may request a refund within 14 days of purchase.</p>
+        <p>This consent is requested during checkout. If you did not waive this right, you may request a refund within 14 days of purchase. FrankX also gives you the longer 30-day window below, whether or not you waived it.</p>
+      </Section>
+
+      <Section title="Digital kits and cohorts">
+        <p>FrankX digital kits and cohorts carry a 30-day refund window starting on the delivery date or cohort kickoff, never on the pre-sell checkout day. This sits alongside the statutory rights above. Digital kits include the packs, templates and blueprints sold on frankx.ai.</p>
+        <p><a href={REFUND_MAILTO} className="text-violet-400">Send this one-line refund email</a>, or reply &ldquo;refund&rdquo; to your receipt. You get the full amount back. You do not have to give a reason or fill in a form, and you can keep the files you downloaded.</p>
+      </Section>
+
+      <Section title="Another month for cohort members">
+        <p>In week one of a live cohort you and Frank write down the build you want running by the last session, and the checks it has to pass. If it is not passing them by then, you get another month at no extra cost: four weekly group reviews and written feedback on your build.</p>
+        <p>To qualify, take part in each weekly session live or by recording, submit each week&apos;s work, and ask within 14 days of the last session. It applies once per seat, to the build agreed in week one. It covers the working build only. It is not a promise of income or business results.</p>
       </Section>
 
       <Section title="Subscriptions">
@@ -25,7 +36,8 @@ export default function RefundPage() {
         <p>Annual subscriptions may be refunded within 14 days of purchase or renewal if you have not significantly used the service during that period.</p>
       </Section>
 
-      <Section title="Courses and Workshops">
+      <Section title="Self-paced Courses and Workshops">
+        <p>Live cohorts follow the 30-day window above. The rules here cover self-paced courses and single events.</p>
         <p>Online courses may be refunded within 14 days of purchase if you have accessed less than 25% of the course content. Beyond 25% access, no refund is available.</p>
         <p>Live workshops and events may be refunded up to 7 days before the scheduled date.</p>
       </Section>
@@ -38,7 +50,7 @@ export default function RefundPage() {
         <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 mt-3">
           <p className="text-zinc-300 font-medium mb-2">Contact us at:</p>
           <p><a href="mailto:frank@frankx.ai" className="text-violet-400">frank@frankx.ai</a></p>
-          <p className="mt-3 text-zinc-500 text-xs">Please include your order number, the product purchased, and the reason for your refund request. We aim to respond within 2 business days.</p>
+          <p className="mt-3 text-zinc-500 text-xs">Tell us the product and the email address you bought it with. We aim to respond within 2 business days.</p>
         </div>
       </Section>
 
@@ -47,7 +59,7 @@ export default function RefundPage() {
       </Section>
 
       <Section title="Exceptions">
-        <p>We reserve the right to refuse refund requests that we reasonably believe are made in bad faith, including but not limited to: repeated purchases and refund requests, or evidence that the product was fully consumed before requesting a refund.</p>
+        <p>We reserve the right to refuse refund requests that we reasonably believe are made in bad faith, including but not limited to: repeated purchases and refund requests, or, for self-paced courses, evidence that the course was completed before requesting a refund. Downloading or using a kit does not affect its 30-day window.</p>
       </Section>
 
       <Section title="Your Consumer Rights">
@@ -62,7 +74,7 @@ export default function RefundPage() {
         </p>
       </Section>
 
-      <p className="text-zinc-600 text-xs mt-12">Last updated: November 2026</p>
+      <p className="text-zinc-600 text-xs mt-12">Last updated: December 2026</p>
     </article>
   )
 }

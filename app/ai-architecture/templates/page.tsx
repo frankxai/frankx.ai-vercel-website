@@ -403,7 +403,7 @@ export default function TemplatesPage() {
               },
               {
                 q: 'Are there refunds?',
-                a: 'Due to the digital nature of templates (you receive source code immediately), we cannot offer refunds. Please review the features carefully before purchasing.',
+                a: 'Yes. You have 30 days from delivery. Reply “refund” to your receipt or email frank@frankx.ai. No reason needed, and you keep the files.',
               },
             ].map((faq) => (
               <div key={faq.q} className="rounded-xl border border-white/10 bg-white/5 p-6">
