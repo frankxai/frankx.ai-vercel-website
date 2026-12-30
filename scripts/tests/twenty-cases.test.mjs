@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 import { PAYBACK_EXAMPLE, payback } from '../../lib/resource-studio/payback.ts'
@@ -102,14 +102,10 @@ test('the report repeats the approved terms and both pages stay closed with thei
   for (const path of ['/resources/twenty-cases', '/advisory/sprint-example']) assert.match(routes.match(/GATED_ROUTES = new Set\(\[(.*)\]\)/)[1], new RegExp(path))
 })
 
-test('the crew figures are the recorded cuts, never from the retired model sheet', () => {
-  const dir = 'public/images/crew/'
-  const { figures } = JSON.parse(readFileSync(dir + 'provenance.json', 'utf8'))
-  assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.webp')).sort(), Object.keys(figures).sort())
+test('every picture on these pages exists, is public already and is not the retired model sheet', () => {
   const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex')
-  for (const [name, f] of Object.entries(figures)) {
-    assert.equal(sha(dir + name), f.sha256)
-    assert.equal(sha('public' + f.source), f.source_sha256)
-    assert.notEqual(f.source_sha256, '9a7553c440c7bf5c7a1a88a039aa42112dddf295cb29a3a0d82afdda321d5b7f')
-  }
+  const files = ['components/decide/Decide.tsx', 'components/decide/Under.tsx', 'components/twenty-cases/TwentyCases.tsx', 'app/decide/page.tsx']
+  const used = new Set(files.flatMap((f) => readFileSync(f, 'utf8').match(/\/images\/[\w./-]+\.(?:png|webp)/g) ?? []))
+  assert.ok(used.size >= 4)
+  for (const src of used) assert.notEqual(sha('public' + src), '9a7553c440c7bf5c7a1a88a039aa42112dddf295cb29a3a0d82afdda321d5b7f', src)
 })

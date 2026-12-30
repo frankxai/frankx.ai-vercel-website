@@ -71,8 +71,8 @@ export function suggest(a: Answers, b: Brief, open: Open): Suggestion {
   if (b.kind === 'small') return { offer: 'test', because: 'You do not need me for this one. The brief already answers it.' }
   if (b.kind === 'no') return { offer: 'test', because: 'The sum already says no, so keep your money. If a cheaper tool turns up, test that one the same way.' }
   if (stake >= SPRINT_FROM && open.sprint) return { offer: 'sprint', because: `${eur(stake)} depends on this score, so have it counted before you sign.` }
-  if (stake >= SESSION_FROM && open.session) return { offer: 'session', because: `${eur(stake)} is worth 45 minutes with somebody who has no product to sell you.` }
-  if (stake >= OPINION_FROM && open.opinion) return { offer: 'opinion', because: `For ${eur(stake)} you do not need a project. One page from somebody who sells no AI tools is enough.` }
+  if (stake >= SESSION_FROM && open.session) return { offer: 'session', because: `${eur(stake)} is worth 45 minutes of checking before you sign.` }
+  if (stake >= OPINION_FROM && open.opinion) return { offer: 'opinion', because: `For ${eur(stake)} you do not need a project. One page with a clear answer is enough.` }
   return { offer: 'test', because: 'You can settle this one yourself in an afternoon.' }
 }
 

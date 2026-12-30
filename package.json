@@ -204,7 +204,7 @@
     "test:affiliate-links": "node --experimental-strip-types --test scripts/tests/affiliate-destination.test.mjs scripts/tests/tool-record-contract.test.mjs scripts/tests/tool-embed-contract.test.mjs scripts/tests/elevenlabs-partner-slice.test.mjs",
     "test:higgsfield-reader": "node --test scripts/tests/higgsfield-reader-contract.test.mjs",
     "test:mcp": "node --test scripts/tests/mcp-endpoint-contract.test.mjs",
-    "test:sessions": "node --experimental-strip-types --test scripts/tests/paid-sessions.test.mjs scripts/tests/resource-tools.test.mjs scripts/tests/twenty-cases.test.mjs",
+    "test:sessions": "node --experimental-strip-types --test scripts/tests/paid-sessions.test.mjs scripts/tests/resource-tools.test.mjs scripts/tests/twenty-cases.test.mjs scripts/tests/decide.test.mjs scripts/tests/guided-decision-template.test.mjs",
     "test:architect": "node --experimental-strip-types --test scripts/tests/architect.test.mjs",
     "test:ai-sdk-routes": "node --test scripts/tests/ai-sdk-routes.test.mjs scripts/tests/ai-sdk-template-routes.test.mjs",
     "test:mcp:e2e": "node --test scripts/tests/mcp-endpoint.e2e.mjs",

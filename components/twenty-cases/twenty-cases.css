@@ -99,7 +99,7 @@
 @media (max-width: 900px) {
   .tc-head, .tc-evidence, .tc-do { grid-template-columns: minmax(0, 1fr); }
   .tc-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-  .tc-how { grid-template-columns: minmax(0, 1fr); padding-top: min(56vw, 420px); }
+  .tc-how { grid-template-columns: minmax(0, 1fr); padding-top: min(64vw, 470px); }
   .tc-how > div:last-child { grid-column: 1; }
   .tc-how-picture { inset: 0 0 auto; height: min(66vw, 500px); border-radius: 20px 20px 0 0; -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 46%); mask-image: linear-gradient(0deg, transparent 0, #000 46%); }
 }

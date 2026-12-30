@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import { NumberField } from '@/components/resource-studio/NumberField'
 import { trackEvent } from '@/lib/analytics'
 import { EXPECTED, HARM, STEPS, WORK, type WorkId } from '@/lib/decide/config'
-import { brief, CASES, euro, fromHash, guessCheck, insight, mostAt, needAt, toHash, toMarkdown, toPrompt, toSummary, workOf, type Answers } from '@/lib/decide/decision'
+import { askFromHash, brief, CASES, euro, fromHash, guessCheck, insight, mostAt, needAt, toHash, toMarkdown, toPrompt, toSummary, workOf, type Answers } from '@/lib/decide/decision'
 import { OFFERS, others, suggest, type Offer, type OfferId, type Open } from '@/lib/decide/offers'
 import { MINUTES, times, type Day } from '@/lib/decide/times'
 import { REPLY_WORKING_DAYS } from '@/lib/sessions/offers'
@@ -36,11 +36,14 @@ function Slider({ value, onValue, min, max, label, text }: { value: number; onVa
   return <input className="dc-slider" type="range" min={0} max={SCALE} value={s} style={{ '--at': `${s / 10}%` } as React.CSSProperties} aria-label={label} aria-valuetext={text(value)} onChange={(e) => onValue(fromSlider(Number(e.target.value), min, max))} />
 }
 
-export function Decide({ open }: { open: Open }) {
+type Prepared = { offer: OfferId; at: string[] }
+
+export function Decide({ open, children }: { open: Open; /** What stands under the opening. */ children?: ReactNode }) {
   /** -1 is the opening, 0 to 4 the questions, 5 the brief. */
   const [step, setStep] = useState(-1)
   const [a, setA] = useState<Answers>(() => start('quotes'))
   const [saved, setSaved] = useState<Answers | null>(null)
+  const [prepared, setPrepared] = useState<Prepared | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
   const set = (change: Partial<Answers>) => setA((old) => ({ ...old, ...change }))
@@ -57,6 +60,8 @@ export function Decide({ open }: { open: Open }) {
     if (linked) {
       setA(linked)
       setStep(DONE)
+      const ask = askFromHash(window.location.hash)
+      if (ask && ask.offer !== 'test' && open[ask.offer as keyof Open]) setPrepared({ offer: ask.offer as OfferId, at: ask.at })
       trackEvent('decide_step', { step: 'brief_from_link' })
     } else {
       try {
@@ -71,7 +76,7 @@ export function Decide({ open }: { open: Open }) {
     }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
-  }, [])
+  }, [open])
 
   useEffect(() => {
     if (!moved.current) return
@@ -93,7 +98,7 @@ export function Decide({ open }: { open: Open }) {
     go(1)
   }
 
-  if (step === DONE) return <Result a={a} set={set} open={open} heading={heading} again={() => go(-1)} change={() => go(1)} />
+  if (step === DONE) return <Result key={prepared ? 'prepared' : 'own'} prepared={prepared} a={a} set={set} open={open} heading={heading} again={() => go(-1)} change={() => go(1)} />
 
   const q = STEPS[Math.max(step, 0)]
   const scene = step <= 0 ? 'wide' : { work: 'brio', volume: 'nilo', time: 'nilo', cost: 'frank', harm: 'riff' }[q.id]
@@ -243,6 +248,7 @@ export function Decide({ open }: { open: Open }) {
           </button>
         </form>
       )}
+      {step < 1 && children}
     </div>
   )
 }
@@ -258,7 +264,7 @@ const Note = ({ children }: { children: ReactNode }) => (
   </p>
 )
 
-function Result({ a, set, open, heading, again, change }: { a: Answers; set: (c: Partial<Answers>) => void; open: Open; heading: React.RefObject<HTMLHeadingElement | null>; again: () => void; change: () => void }) {
+function Result({ a, set, open, prepared, heading, again, change }: { prepared: Prepared | null; a: Answers; set: (c: Partial<Answers>) => void; open: Open; heading: React.RefObject<HTMLHeadingElement | null>; again: () => void; change: () => void }) {
   const [expected, setExpected] = useState(EXPECTED)
   const quoted = a.price !== null
   /** The price the reader tries out. It never changes the brief itself. */
@@ -266,7 +272,7 @@ function Result({ a, set, open, heading, again, change }: { a: Answers; set: (c:
   useEffect(() => setTrial(a.price ?? 0), [a.price])
   const b = useMemo(() => brief(a, expected), [a, expected])
   const s = useMemo(() => suggest(a, b, open), [a, b, open])
-  const [picked, setPicked] = useState<OfferId | null>(null)
+  const [picked, setPicked] = useState<OfferId | null>(prepared?.offer ?? null)
   useEffect(() => trackEvent('decide_result', { kind: b.kind, suggested: s.offer }), [b.kind, s.offer])
   const need = quoted ? needAt(a, trial) : null
   const same = trial === a.price
@@ -274,7 +280,7 @@ function Result({ a, set, open, heading, again, change }: { a: Answers; set: (c:
 
   return (
     <div className="dc dc-done">
-      <header className="dc-answer">
+      <div className="dc-answer">
         <div className="dc-bridge" aria-hidden="true">
           <Image src={BRIDGE} alt="" fill sizes="(max-width: 860px) 100vw, 60vw" />
         </div>
@@ -292,7 +298,7 @@ function Result({ a, set, open, heading, again, change }: { a: Answers; set: (c:
             </button>
           </p>
         </div>
-      </header>
+      </div>
 
       {b.kind !== 'small' && (
         <section className="dc-lights" aria-labelledby="lights-title">
@@ -365,14 +371,14 @@ function Result({ a, set, open, heading, again, change }: { a: Answers; set: (c:
             <span className="dc-inline">
               <NumberField value={b.check} onValue={(v) => set({ check: v === null ? null : Math.min(v, a.minutes) })} max={10000} room={1} label="Minutes to check one result" />
             </span>{' '}
-            minutes to check one result{a.check != null && a.check !== guessCheck(a.minutes, a.harm) ? ', your number' : ''}. This changes the answer more than anything else, so measure it.
+            minutes to check one result{a.check != null && a.check !== guessCheck(a.minutes, a.harm) ? ', your number' : ''}. It changes the answer a lot, so measure it.
           </p>
         )}
       </section>
 
       <Keep a={a} expected={expected} />
 
-      <Next suggested={OFFERS[s.offer]} because={s.because} more={others(s.offer, open)} picked={picked} pick={setPicked} a={a} expected={expected} />
+      <Next suggested={OFFERS[s.offer]} because={s.because} more={others(s.offer, open)} picked={picked} pick={setPicked} at={prepared?.at} a={a} expected={expected} />
     </div>
   )
 }
@@ -416,7 +422,7 @@ function Keep({ a, expected }: { a: Answers; expected: number }) {
   )
 }
 
-function Next({ suggested, because, more, picked, pick, a, expected }: { suggested: Offer; because: string; more: Offer[]; picked: OfferId | null; pick: (id: OfferId | null) => void; a: Answers; expected: number }) {
+function Next({ suggested, because, more, picked, pick, at, a, expected }: { at?: string[]; suggested: Offer; because: string; more: Offer[]; picked: OfferId | null; pick: (id: OfferId | null) => void; a: Answers; expected: number }) {
   const b = brief(a, expected)
   const act = (o: Offer, className: string) =>
     o.id === 'test' ? (
@@ -476,13 +482,15 @@ function Next({ suggested, because, more, picked, pick, a, expected }: { suggest
           </ul>
         </details>
       )}
-      {picked && picked !== 'test' && <Ask key={picked} offer={OFFERS[picked]} a={a} expected={expected} close={() => pick(null)} />}
+      {picked && picked !== 'test' && <Ask key={picked} offer={OFFERS[picked]} at={at} a={a} expected={expected} close={() => pick(null)} />}
     </section>
   )
 }
 
+const NONE: string[] = []
+
 /** One request, with the brief attached. It asks for times only when we would talk. */
-function Ask({ offer, a, expected, close }: { offer: Offer; a: Answers; expected: number; close: () => void }) {
+function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: string[]; a: Answers; expected: number; close: () => void }) {
   const talk = offer.id !== 'opinion'
   const [days, setDays] = useState<Day[]>([])
   const [zone, setZone] = useState('')
@@ -493,10 +501,12 @@ function Ask({ offer, a, expected, close }: { offer: Offer; a: Answers; expected
   const title = useRef<HTMLHeadingElement>(null)
   const problem = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
-    setDays(times())
+    const free = times()
+    setDays(free)
+    setChosen(at.filter((t) => free.some((d) => d.starts.includes(t))))
     setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Amsterdam')
     title.current?.focus()
-  }, [])
+  }, [at])
   useEffect(() => {
     if (state === 'sent') title.current?.focus()
     else if (error) problem.current?.focus()

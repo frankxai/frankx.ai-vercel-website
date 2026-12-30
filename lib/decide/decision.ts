@@ -147,6 +147,13 @@ export function fromHash(hash: string): Answers | null {
   return { work: work.id, tasks, minutes, hourly, price, running, harm: harm.id, check: q.has('check') && Number.isFinite(c) && c >= 0 ? Math.min(c, minutes) : null }
 }
 
+/** A request prepared by an agent: which offer, and the times it chose. The person still checks and sends it. */
+export function askFromHash(hash: string): { offer: string; at: string[] } | null {
+  const q = new URLSearchParams(hash.replace(/^#/, ''))
+  const offer = q.get('ask')
+  return offer ? { offer, at: (q.get('at') ?? '').split(',').filter(Boolean).slice(0, 3) } : null
+}
+
 const given = (a: Answers) => {
   const w = workOf(a.work)
   return [

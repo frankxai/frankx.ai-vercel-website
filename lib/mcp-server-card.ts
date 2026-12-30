@@ -29,7 +29,7 @@ export function frankxServerCard(): FrankxServerCard {
     $schema: SERVER_CARD_SCHEMA,
     name: frankxMcpServerInfo.name,
     version: frankxMcpServerInfo.version,
-    description: 'Read-only MCP for FrankX search, articles, and the public product list.',
+    description: 'Read-only MCP for FrankX search, articles, products and the free AI purchase decision.',
     title: 'FrankX',
     websiteUrl: `${SITE}/developers`,
     repository: {

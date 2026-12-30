@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Decide } from '@/components/decide/Decide'
+import { Under } from '@/components/decide/Under'
 import JsonLd from '@/components/seo/JsonLd'
 import { openOffers } from '@/lib/decide/offers'
 import { studioOpen } from '@/lib/resource-studio/release'
@@ -33,7 +34,9 @@ export default function DecidePage() {
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
         }}
       />
-      <Decide open={openOffers()} />
+      <Decide open={openOffers()}>
+        <Under />
+      </Decide>
     </>
   )
 }

@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { trackEvent } from '@/lib/analytics'
 import { MONTHS as BRIEF_MONTHS } from '@/lib/decide/config'
 import { brief, fromHash } from '@/lib/decide/decision'
-import { minutesOf, priceOf } from '@/lib/resource-studio/offers'
+import { minutesOf } from '@/lib/resource-studio/offers'
 import { saveSessionContext } from '@/lib/sessions/context'
 import { CASES, CAUSES, EXAMPLE_CASES, EXAMPLE_MONTHS, EXAMPLE_WORK, MONTHS, monthsAt, read, score, summary, yearsLabel, type Case, type Cause, type Result, type Work } from '@/lib/twenty-cases/test'
 
@@ -105,7 +105,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
   const last = own ? (picked !== null ? cases[picked] : cases[cases.length - 1]) : undefined
   const lastAt = picked ?? cases.length - 1
 
-  const useBrief = (w: Work) => {
+  const takeBrief = (w: Work) => {
     begin(w)
     setWaiting(null)
     requestAnimationFrame(() => first.current?.focus())
@@ -180,7 +180,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
               <button type="button" className="rs-button" onClick={() => setWaiting(null)}>
                 Keep my test
               </button>
-              <button type="button" className="rs-quiet" onClick={() => useBrief(waiting)}>
+              <button type="button" className="rs-quiet" onClick={() => takeBrief(waiting)}>
                 Start with my brief
               </button>
             </div>
@@ -374,7 +374,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
               <p>A wrong price that reaches a customer is worse than ten clumsy sentences. It gets its own button.</p>
             </li>
           </ol>
-          <p className="rs-note">Nilo and Brio are part of my illustrated crew.</p>
+          <p className="rs-note">Nilo and Brio are my illustrated characters.</p>
         </div>
       </section>
 
@@ -396,8 +396,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
               {own && s.tested > 0 ? 'Send me this result' : 'See what you receive'}
             </Link>
             <p>
-              <strong>{priceOf('strategy')}</strong>
-              {minutesOf('strategy')} minutes and a written answer. Asking is free.
+              {minutesOf('strategy')} minutes with me and a written answer. Asking is free.
             </p>
           </div>
         </section>

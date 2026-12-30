@@ -44,6 +44,11 @@ function Navigation({ current }: { current: string }) {
     <>
       <Group title="Tools">
         <Item id="home" current={current} />
+        {host === 'frankx' && studioOpen && (
+          <li>
+            <Link href="/decide">Is this AI worth it</Link>
+          </li>
+        )}
         {studioOpen && (
           <>
             <Item id="commitment-check" current={current} />

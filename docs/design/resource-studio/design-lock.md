@@ -45,6 +45,8 @@ Marketing brief: `Starlight-Intelligence/starlight-design-intelligence@d2486a379
 
 ## The 20-case test and the finished sprint
 
+*The bridge and its cut-out figures were replaced on 30 December 2026. See the last section.*
+
 Routes: `/resources/twenty-cases` (opens with `RESOURCE_STUDIO_OPEN`) and `/advisory/sprint-example` (opens when the paid sessions and the sprint are both open).
 
 The default page for this brief is a headline and a button on the left, a card on the right, then a form and a scorecard. It lost to a picture that is the calculation:
@@ -62,3 +64,41 @@ The default page for this brief is a headline and a button on the left, a card o
 - The sprint example uses the support-email company from that letter, so it never contradicts the short quoting sample on the same page. Price, days and terms come from `lib/sessions/sprint.ts`.
 
 Screens: [tool 1440](screens/twenty-cases-1440.png), [tool 390](screens/twenty-cases-390.png), [report 1440](screens/sprint-example-1440.png), [report 390](screens/sprint-example-390.png).
+
+## 30 December 2026: `/decide`, dark sheets and lit windows
+
+Frank asked for the dark brand instead of cream sheets, better pictures, free value before any proposal, no price in
+the reader's face, and guided pages.
+
+**Reader and action.** An owner with an AI quote on the table. They leave with an answer they can act on. The next step
+comes after it, and it is often the free one.
+
+**The default we did not build.** A headline and a button on the left, a card on the right, three steps, a price list,
+a form.
+
+**Three directions.**
+
+| Direction | First screen | What carries it | Verdict |
+|---|---|---|---|
+| A letter you edit | The reader's own sentence with blanks | Type | Already lives on `/advisory`. Good for someone who knows the numbers. It asks for all of them at once. |
+| A chat with an assistant | An empty text box | Conversation | It hides the length and the sum, and it needs a model to say what arithmetic can say. |
+| **A night in the workshop** | One scene, one question | Picture and one number at a time | Built. The scene moves to whoever is asking, and each answer gives something back. |
+
+**Reference lock.**
+
+- Primary: Tapbots. Characters on near-black, the picture speaks first, colour lives only in the scene, a price is a line of text.
+- Borrowed from Linear: panels one step lighter than the page with a hairline edge, pictures that fade into the canvas.
+- Journey: Microsoft 365 plan finder (one question per screen, one recommendation), Prose (what each answer changes), Cal.com (choose times first, details last).
+- Rejected: Nudea's email wall before the result, and plan tables with a highlighted column.
+
+| Decision | Source | Why |
+|---|---|---|
+| One amber light, a pale main button | Tapbots, `taste.md` one spectrum per page | The lit thing is always the information. |
+| Twenty windows in a canal street | Ours: the Amsterdam scene and the 20-case test | A score of 20 can be seen at once. It is drawn in code and reads aloud. |
+| The street replaces the plank bridge in the 20-case test and the sprint sample | Consistency | One picture for one number across all three pages. |
+| Sheets are dark on screen and paper in print | Frank, 30 December | Print still has to be readable and save ink. |
+| The price stands beside the action it buys, after the answer | Frank, 30 December | It is always visible before a request is sent. |
+| The brief can say no | Our own rule | A tool that always ends in a sale is not worth filling in. A test checks that a "no" never leads to a paid offer. |
+
+**Pictures.** `brass-wireframe-studio`, `book-bridge` (brought down to dusk in CSS), `rooftop-telescope` and
+`reading-room-nilo-brio-v1`. All were public already. None was generated for this page, and none is used as proof.
