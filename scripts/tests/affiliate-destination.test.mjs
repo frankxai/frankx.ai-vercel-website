@@ -53,3 +53,39 @@ test('Apify and Riverside referrals preserve issued URLs and expire to official 
     assert.deepEqual(resolveGoDestination({ slug, records, outboundDestination, now: new Date('2027-02-01T12:00:00Z') }), { action: 'outbound', href: officialUrl })
   }
 })
+
+test('DataForSEO has one disclosed hop and a clean fallback when eligibility lapses', async () => {
+  const { getOutboundLink } = await import('../../data/outbound-links.ts')
+  const { resolveGoDestination, outboundRedirect } = await import('../../lib/tools/go-destination.ts')
+  const { recordsFromPrograms, validatePartnerProgram } = await import('../../lib/tools/record.ts')
+  const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
+  const slug = 'dataforseo'
+  const matches = programs.filter(p => p.tool.toLowerCase() === slug || p.id === slug)
+  assert.equal(matches.length, 1)
+  const [partner] = matches
+  const outboundDestination = getOutboundLink(slug)?.destination
+  assert.equal(outboundDestination, 'https://dataforseo.com')
+  const now = new Date(partner.checkedOn)
+  assert.ok(validatePartnerProgram(partner, now).sponsoredEligible)
+  assert.match(partner.ourLink, /^https:\/\/try\.dataforseo\.com\/[a-z0-9]+$/i)
+  assert.deepEqual(resolveProgramDestination(slug, programs, undefined, now), { href: '/go/dataforseo', sponsored: true })
+  const resolve = (entry, at) => resolveGoDestination({ slug, records: recordsFromPrograms([entry]), outboundDestination, now: at })
+  const live = resolve(partner, now)
+  assert.deepEqual(live, { action: 'hop', href: partner.ourLink })
+  const response = outboundRedirect(live.href)
+  assert.equal(response.status, 302)
+  assert.equal(response.headers.get('Location'), partner.ourLink)
+  assert.equal(response.headers.get('Cache-Control'), 'private, no-store')
+  const fallback = { action: 'outbound', href: outboundDestination }
+  assert.deepEqual(resolve(partner, new Date(+now + 46 * 86400000)), fallback)
+  for (const change of [{ status: 'paused' }, { checkedOn: '' }, { ourLink: null }, { evidence: 'vendor-claim' }]) {
+    assert.deepEqual(resolve({ ...partner, ...change }, now), fallback)
+  }
+  const page = readFileSync(new URL('../../app/resources/seo-aeo/page.tsx', import.meta.url), 'utf8')
+  assert.ok(!page.includes(partner.ourLink))
+  assert.equal(page.match(/href="\/go\/dataforseo"/g)?.length, 1)
+  assert.match(page, /href="\/go\/dataforseo" prefetch=\{false\} rel="sponsored noopener"/)
+  assert.match(partner.disclosure, /may earn a commission/i)
+  assert.ok(page.includes('{disclosure}') && page.indexOf('{disclosure}') < page.indexOf('href="/go/dataforseo"'))
+  assert.match(page, /aria-describedby="dataforseo-disclosure"/)
+})

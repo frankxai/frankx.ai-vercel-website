@@ -19,9 +19,10 @@ test('the library uses the corner music chip until the player is opened', () => 
     source,
     /const onOrchestratorLab = pathname === '\/orchestrator-lab'/,
   )
+  assert.match(source, /const onSearchLab = pathname === '\/resources\/seo-aeo'/)
   assert.match(
     source,
-    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints \|\| onOrchestratorLab\) && !expanded/,
+    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints \|\| onOrchestratorLab \|\| onSearchLab\) && !expanded/,
   )
   assert.match(
     source,

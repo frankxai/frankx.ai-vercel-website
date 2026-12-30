@@ -46,12 +46,12 @@ try {
   assert.ok(fallbackRequests.every(url => !url.includes('search-fixture-secret-marker')), 'No-JavaScript interaction sends no evidence')
   manifest.checks.push({ noJavaScript: 'disabled form and downloadable alternative verified' })
   await fallbackContext.close()
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 768, 390, 375]) {
     const context = await browser.createBrowserContext()
     const page = await context.newPage()
     await page.setViewport({ width, height: 1000, deviceScaleFactor: 1 })
-    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: width === 390 ? 'reduce' : 'no-preference' }])
-    for (const path of routes) {
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: width <= 390 ? 'reduce' : 'no-preference' }])
+    for (const path of (width === 768 || width === 375 ? [routes[0]] : routes)) {
       await page.setCacheEnabled(false)
       const response = await page.goto(origin + path, { waitUntil: 'networkidle2', timeout: 60000 })
       assert.equal(response.status(), 200, path)
@@ -77,12 +77,55 @@ try {
       const bytes = await page.screenshot({ fullPage: true })
       const name = `${path.slice(1).replaceAll('/', '-')}-${width}.png`
       await writeFile(resolve(output, name), bytes)
-      manifest.captures.push({ path, width, height: 1000, reducedMotion: width === 390, file: name, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), state })
+      manifest.captures.push({ path, width, height: 1000, reducedMotion: width <= 390, file: name, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), state })
     }
 
-    await page.goto(origin + routes[0], { waitUntil: 'networkidle2' })
     const transmitted = []
+    const commercialRequests = []
+    page.on('request', request => {
+      const url = new URL(request.url())
+      if (url.pathname === '/go/dataforseo' || url.hostname === 'try.dataforseo.com') commercialRequests.push(url.hostname)
+    })
     page.on('request', request => { if ((request.url() + (request.postData() || '')).includes('search-fixture-secret-marker')) transmitted.push(request.url()) })
+    await page.goto(origin + routes[0], { waitUntil: 'networkidle2' })
+    await page.waitForSelector('#search-lab fieldset:not([disabled])')
+    assert.match(await page.$eval('#lab-mode', el => el.textContent), /Invented/)
+    assert.match(await page.$eval('#lab-result', el => el.textContent), /2 matched/)
+    await page.waitForFunction(() => document.querySelector('main header img')?.naturalWidth > 0, { timeout: 15000 })
+    const dockWidth = await page.$eval('[aria-label="Music player"]', el => el.getBoundingClientRect().width)
+    assert.ok(dockWidth <= 52, 'Search lab starts with the compact music control')
+    const disclosure = await page.evaluate(() => {
+      const link = document.querySelector('a[href="/go/dataforseo"]')
+      const note = document.querySelector('#dataforseo-disclosure')
+      if (!link && !note) return 'inactive'
+      return link?.rel.includes('sponsored') && note?.getBoundingClientRect().height > 0 &&
+        note.getBoundingClientRect().bottom <= link.getBoundingClientRect().top + 1 ? 'before link' : 'invalid'
+    })
+    assert.notEqual(disclosure, 'invalid')
+    await page.click('#search-lab button[aria-pressed="false"]')
+    await page.waitForFunction(() => document.querySelector('#lab-0-0').value === '')
+    await page.type('#lab-ref-0', 'search-fixture-secret-marker')
+    await page.type('#lab-0-0', '0')
+    await page.type('#lab-1-0', '27')
+    await page.waitForFunction(() => document.querySelector('#lab-result').textContent.includes('1 matched'))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await page.click('#search-lab button[aria-pressed="false"]')
+    await page.waitForFunction(() => document.querySelector('#lab-0-0').value === '180')
+    const labName = 'keyword-lab-' + width + '.png'
+    const labBytes = await (await page.$('#search-lab')).screenshot()
+    await writeFile(resolve(output, labName), labBytes)
+    manifest.captures.push({ path: routes[0], width, file: labName, sha256: createHash('sha256').update(labBytes).digest('hex') })
+    manifest.checks.push({ width, lab: 'practice and manual modes, zero and blank, isolation, image loaded', disclosure })
+    await page.focus('#citation-answer summary')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#citation-answer[open]')
+    assert.ok(await page.$eval('#citation-answer p', el => el.getBoundingClientRect().height > 0))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    const citationName = 'citation-check-' + width + '.png'
+    const citationBytes = await (await page.$('#citation-check')).screenshot()
+    await writeFile(resolve(output, citationName), citationBytes)
+    manifest.captures.push({ path: routes[0], width, file: citationName, sha256: createHash('sha256').update(citationBytes).digest('hex') })
+    manifest.checks.push({ width, citationExercise: 'keyboard reveal and reflow verified' })
     await page.type('#search-page', 'https://example.test/guide')
     await page.type('#search-market', 'Netherlands, English')
     await page.type('#search-task', 'Complete a synthetic setup exercise')
@@ -111,10 +154,26 @@ try {
       }
       throw new Error(`Missing button: ${label}`)
     }
+    await page.click('#lab-save')
+    const recordPath = resolve(downloadPath, 'synthetic-search-decision.json')
+    let saved
+    for (let retry = 0; retry < 30; retry++) {
+      try { saved = JSON.parse(await readFile(recordPath, 'utf8')); break } catch { await pause(100) }
+    }
+    assert.equal(saved?.kind, 'synthetic_exercise')
+    assert.equal(saved?.matched.length, 2)
+    assert.equal(saved?.publicationAuthorized, false)
     await clickButton('Download brief')
     let downloaded
     for (let retry = 0; retry < 30; retry++) {
-      try { downloaded = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8'); break } catch { await pause(100) }
+      // Chrome may expose an empty or partial file before the download completes.
+      try {
+        downloaded = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8')
+        if (downloaded === brief) break
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+      }
+      await pause(100)
     }
     assert.equal(downloaded, brief, 'Generated file matches reviewed brief')
     await clickButton('Copy brief')
@@ -122,8 +181,35 @@ try {
     await page.click('button[type=reset]')
     assert.equal(await page.$('#search-brief-output'), null)
     assert.equal(await page.$eval('#search-page', x => x.value), '')
+    assert.deepEqual(commercialRequests, [], 'No automatic visit to the affiliate destination')
     assert.equal(transmitted.length, 0, 'Field values stay out of request bodies')
-    manifest.checks.push({ width, keyboardOrderAndFocus: 'pass', brief: 'pass', generatedDownload: 'pass', copyOrFallback: 'pass', reset: 'pass', fieldTransmission: 'none observed' })
+    manifest.checks.push({ width, dockWidth, commercialRequests: commercialRequests.length, keyboardOrderAndFocus: 'pass', brief: 'pass', generatedDownload: 'pass', copyOrFallback: 'pass', reset: 'pass', fieldTransmission: 'none observed' })
+    if (width <= 390) {
+      const height = width === 390 ? 844 : 812
+      const phone = await context.newPage()
+      await phone.setViewport({ width, height, deviceScaleFactor: 1, hasTouch: true, isMobile: true })
+      await phone.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+      await phone.goto(origin + routes[0], { waitUntil: 'networkidle2' })
+      await phone.waitForSelector('#search-lab fieldset:not([disabled])')
+      assert.equal(await phone.evaluate(() => innerWidth), width, 'Device width viewport')
+      assert.ok(await phone.evaluate(() => navigator.maxTouchPoints > 0 && document.documentElement.scrollWidth <= innerWidth + 1))
+      await phone.tap('a[href="#keyword-comparison"]')
+      await phone.waitForFunction(() => location.hash === '#keyword-comparison')
+      const modeButton = '#search-lab button[aria-pressed="false"]'
+      await phone.$eval(modeButton, el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await phone.tap(modeButton)
+      await phone.waitForFunction(() => document.querySelector('#lab-0-0').value === '')
+      await phone.tap(modeButton)
+      await phone.waitForFunction(() => document.querySelector('#lab-0-0').value === '180')
+      await phone.$eval('#estimates-caption', el => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+      await phone.evaluate(() => window.scrollBy({ top: -88, behavior: 'instant' }))
+      const file = 'touch-chart-' + width + '.png'
+      const bytes = await phone.screenshot()
+      await writeFile(resolve(output, file), bytes)
+      manifest.captures.push({ path: routes[0], width, height, file, sha256: createHash('sha256').update(bytes).digest('hex') })
+      manifest.checks.push({ width, height, touch: 'hero jump and both mode buttons', viewport: 'mobile emulation' })
+      await phone.close()
+    }
     await context.close()
   }
   for (const file of ['content-brief.md', 'evidence-record.json', 'measurement-log.csv', 'experiment-protocol.md']) {
@@ -133,6 +219,12 @@ try {
     assert.ok(body.length > 100)
     if (file.endsWith('.json')) assert.equal(JSON.parse(body).metrics.estimatedVolume, null)
     manifest.checks.push({ download: file, status: 200 })
+  }
+  for (const slug of ['search-page-decision', 'compare-keyword-exports', 'audit-ai-citations', 'review-affiliate-placement']) {
+    const response = await fetch(origin + '/skills/' + slug + '/SKILL.md')
+    assert.equal(response.status, 200)
+    assert.ok((await response.text()).includes('name: ' + slug))
+    manifest.checks.push({ skill: slug, status: 200 })
   }
   await writeFile(resolve(output, 'manifest.json'), JSON.stringify(manifest, null, 2))
 } finally {
