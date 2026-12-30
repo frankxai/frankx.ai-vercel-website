@@ -33,6 +33,7 @@ const send: SendRequest = async (r) => {
         email: r.email,
         message: composeSessionRequest({
           question: r.question,
+          wants: r.wants,
           zone: r.zone,
           context: r.attached,
         }),
@@ -59,10 +60,10 @@ const send: SendRequest = async (r) => {
   }
 }
 
-export function FrankxStudio(props: Pick<StudioProps, 'page' | 'after' | 'children' | 'studioOpen' | 'offersOpen'>) {
+export function FrankxStudio({ sprintOpen = false, ...props }: Pick<StudioProps, 'page' | 'after' | 'children' | 'studioOpen' | 'offersOpen'> & { sprintOpen?: boolean }) {
   return (
     <div style={theme}>
-      <Studio {...props} host="frankx" track={track} Link={Link} send={send} />
+      <Studio {...props} sprintOpen={sprintOpen} host="frankx" track={track} Link={Link} send={send} />
     </div>
   )
 }

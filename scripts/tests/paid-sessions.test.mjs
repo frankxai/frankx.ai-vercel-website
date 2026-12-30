@@ -6,6 +6,7 @@ import test from 'node:test'
 import ts from 'typescript'
 
 import { SESSION_APPROVALS, SESSION_OFFERS, formatSessionPrice, sessionOffersOpen } from '../../lib/sessions/offers.ts'
+import { SPRINT, SPRINT_APPROVALS, sprintOpen } from '../../lib/sessions/sprint.ts'
 import { SAMPLE_PACKS } from '../../lib/sessions/sample-packs.ts'
 import { composeSessionRequest } from '../../lib/sessions/request.ts'
 
@@ -97,6 +98,33 @@ test('the approved prices are the prices on the page', () => {
   for (const offer of Object.values(SESSION_OFFERS)) assert.ok(record.includes(`€${offer.priceEur}`), offer.name)
 })
 
+test('Frank has approved the prices, the promises and the photo, each in his own words', () => {
+  for (const [key, a] of Object.entries(SESSION_APPROVALS)) assert.match(a.record, /"[^"]+"/, key)
+  assert.match(SESSION_APPROVALS.promises.record, /confirm the promises/)
+  assert.match(SESSION_APPROVALS.photo.record, /photo/)
+})
+
+test('the sprint stays closed in production until its terms are approved, whatever the settings say', () => {
+  assert.ok(SPRINT_APPROVALS.offer.record.includes(`€${SPRINT.priceEur.toLocaleString('en-GB')}`))
+  assert.equal(SPRINT_APPROVALS.terms, null)
+  const on = { VERCEL_ENV: 'production', SPRINT_OPEN: 'true', SESSION_OFFERS_OPEN: 'true' }
+  assert.equal(sprintOpen(on), false)
+  const yes = { by: 'Frank Riemer', on: '2027-01-08', record: 'example' }
+  assert.equal(sprintOpen(on, { offer: yes, terms: yes }), true)
+  assert.equal(sprintOpen({ VERCEL_ENV: 'production' }, { offer: yes, terms: yes }), false)
+  assert.equal(sprintOpen({ VERCEL_ENV: 'preview' }), true)
+})
+
+test('what the visitor asked for reaches Frank, and a closed sprint is never mentioned', async () => {
+  const message = composeSessionRequest({ question: 'Build or buy?', wants: 'Decision sprint, €2,900' })
+  const { mails } = await submit(body({ intent: 'strategy', message }))
+  const to = (who) => mails.find((m) => [m.to].flat().includes(who))
+  assert.match(JSON.stringify(to('frank@frankx.ai')), /Decision sprint, €2,900/)
+  assert.match(to('person@example.com').text, /decision sprint, he first sends you the scope and the price/)
+  const career = await submit(body())
+  assert.doesNotMatch(career.mails.map((m) => m.text).join(' '), /decision sprint/i)
+})
+
 test('a request reaches Frank and gets an acknowledgement with price, reply time and the question', async () => {
   for (const offer of Object.values(SESSION_OFFERS)) {
     const { status, json, mails } = await submit(body({ intent: offer.key }))
@@ -141,7 +169,7 @@ test('text from the requester is escaped in the acknowledgement', async () => {
 
 test('the longest possible request fits the intake limit', () => {
   const longest = composeSessionRequest({
-    about: 'a'.repeat(900), question: 'b'.repeat(900), times: 'c'.repeat(200), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
+    question: 'b'.repeat(1900), wants: 'w'.repeat(60), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
   })
   assert.ok(longest.length <= 4000, `${longest.length} characters`)
 })

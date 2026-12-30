@@ -10,7 +10,7 @@ import { saveSessionContext } from '../../lib/sessions/context.ts'
 type LinkProps = { href: string; className?: string; children: ReactNode; onClick?: () => void; 'aria-current'?: 'page' }
 const PlainLink = (props: LinkProps) => <a {...props} />
 
-export type SessionRequest = { session: SessionKey; name: string; email: string; question: string; zone: string; consent: true; attached?: string }
+export type SessionRequest = { session: SessionKey; name: string; email: string; question: string; wants?: string; zone: string; consent: true; attached?: string }
 export type SendRequest = (request: SessionRequest) => Promise<{ ok: true; confirmed: boolean } | { ok: false; error: string }>
 
 /** What differs between the two hosts: navigation, where an event goes, how a request leaves, what is open. */
@@ -22,8 +22,10 @@ export type StudioHost = {
   send: SendRequest | null
   studioOpen: boolean
   offersOpen: boolean
+  /** The decision sprint has its own switch, so the sessions can open first. */
+  sprintOpen: boolean
 }
-export const EXPERIMENT_HOST: StudioHost = { host: 'experiment', track: () => undefined, Link: PlainLink, send: null, studioOpen: true, offersOpen: true }
+export const EXPERIMENT_HOST: StudioHost = { host: 'experiment', track: () => undefined, Link: PlainLink, send: null, studioOpen: true, offersOpen: true, sprintOpen: true }
 const HostContext = createContext<StudioHost>(EXPERIMENT_HOST)
 
 export function HostProvider({ value, children }: { value: StudioHost; children: ReactNode }) {
@@ -46,6 +48,7 @@ const ICONS = {
   open: 'M10 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM10 7v3.5l2.2 1.6',
   arrow: 'M4 10h12M11 5l5 5-5 5',
   out: 'M7 4h9v9M16 4 5 15',
+  down: 'M5 8l5 5 5-5',
   menu: 'M3 6h14M3 10h14M3 14h14',
 } as const
 

@@ -59,9 +59,9 @@ export type SessionApprovals = Record<'prices' | 'promises' | 'photo', Approval 
 export const SESSION_APPROVALS: SessionApprovals = {
   prices: { by: 'Frank Riemer', on: '2026-12-29', record: 'Claude Code session for pull request 1575: "approve €300 and €200"' },
   /** Reply and pack within two working days, the weekly hours, the exercise I have run, and the one written reply afterwards. */
-  promises: null,
+  promises: { by: 'Frank Riemer', on: '2026-12-30', record: 'Claude Code session for pull request 1575: "confirm the promises and photo"' },
   /** Permission to publish the 2025 workshop photo. */
-  photo: null,
+  photo: { by: 'Frank Riemer', on: '2026-12-30', record: 'Claude Code session for pull request 1575: "confirm the promises and photo"' },
 }
 
 /**

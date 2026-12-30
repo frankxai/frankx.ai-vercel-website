@@ -46,6 +46,7 @@ import {
   isSessionKey,
   type SessionOffer,
 } from './sessions/offers'
+import { sprintOpen } from './sessions/sprint'
 
 // ── Intent taxonomy ────────────────────────────────────────────────────────
 // Defined in the client-safe ./intake-types module (no node imports) and
@@ -239,6 +240,7 @@ export function buildSessionAck(
     `Frank reads it and replies within ${REPLY_WORKING_DAYS} working days with a time, or tells you if he is not the right person.`,
     `If the time suits you, he sends an invoice for ${price}. The ${offer.minutes} minutes are yours once it is paid.`,
     `Your written pack follows within ${REPLY_WORKING_DAYS} working days after the session.`,
+    ...(offer.key === 'strategy' && sprintOpen() ? ['If you asked for the decision sprint, he first sends you the scope and the price in writing.'] : []),
   ]
   const close =
     'To add or correct something, reply to this email. Please leave out confidential material from your employer or clients.'

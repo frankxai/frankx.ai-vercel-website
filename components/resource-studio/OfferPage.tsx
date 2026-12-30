@@ -3,49 +3,18 @@
 import { useEffect, useState } from 'react'
 
 import { CLAIMS } from '../../lib/resource-studio/experience.ts'
+import { CAREER_LETTER, careerSummary, LETTERS, letterSummary } from '../../lib/resource-studio/letter.ts'
 import { ADVISORY_NAME, MONEY_BACK, OFFERS, packsFor, priceOf, STEPS, type SessionKey } from '../../lib/resource-studio/offers.ts'
 import { CANONICAL_ORIGIN } from '../../lib/resource-studio/routes.ts'
+import { asLetter, CareerSheet, DecisionSheet, type LetterDraft } from './Letter.tsx'
 import { Icon, PageLink, useHost, WorkbookLink } from './parts.tsx'
-import { Request } from './Request.tsx'
+import { Request, type Way } from './Request.tsx'
+import { SprintVerdict, Ways } from './Ways.tsx'
 
 const PHOTO = {
   src: '/images/resource-studio/frank-workshop-2025.webp',
   width: 1500,
   height: 1125,
-}
-
-/** A client's message at reading size, marked and answered line by line: the service itself, before anyone pays for it. */
-function MarkedLetter({ session }: { session: SessionKey }) {
-  const { letter } = OFFERS[session]
-  return (
-    <figure className="rs-letter">
-      <figcaption>A message as it might reach me, with my notes in green. The client is invented.</figcaption>
-      <ol>
-        {letter.map(({ say, mark, ring, note }) => {
-          const at = mark ? say.indexOf(mark) : -1
-          return (
-            <li key={say}>
-              <p>
-                {mark && at >= 0 ? (
-                  <>
-                    {say.slice(0, at)}
-                    <mark className={ring ? 'rs-ring' : undefined}>{mark}</mark>
-                    {say.slice(at + mark.length)}
-                  </>
-                ) : (
-                  say
-                )}
-              </p>
-              <p className="rs-pen">
-                <span className="rs-sr">My note: </span>
-                {note}
-              </p>
-            </li>
-          )
-        })}
-      </ol>
-    </figure>
-  )
 }
 
 /** The pack itself, complete, so a buyer can judge the work before paying for it. */
@@ -151,11 +120,23 @@ function FullPack({ session }: { session: SessionKey }) {
 }
 
 export function OfferPage({ session }: { session: SessionKey }) {
-  const { track, host } = useHost()
+  const { track, host, sprintOpen } = useHost()
+  const [draft, setDraft] = useState<LetterDraft>(LETTERS[0].letter)
+  const [career, setCareer] = useState(CAREER_LETTER)
+  const [used, setUsed] = useState<'sample' | 'own' | null>(null)
+  const [way, setWay] = useState<Way>('unsure')
+  const letter = asLetter(draft)
   const offer = OFFERS[session]
   const other = OFFERS[session === 'strategy' ? 'mentorship' : 'strategy']
   const left = CLAIMS.find((c) => c.id === 'ai-coe')!.period.split(' to ')[1]
   useEffect(() => track('offer_viewed', { offer: session }), [session, track])
+  const touch = (kind: 'sample' | 'own') => {
+    if (used === kind || used === 'own') return
+    setUsed(kind)
+    track('resource_used', { resource: 'letter', with: kind })
+  }
+  // The example never travels. Only a letter the reader changed goes with the request.
+  const own = used !== 'own' ? undefined : session === 'mentorship' ? careerSummary(career) : letter ? letterSummary(letter) : undefined
 
   return (
     <>
@@ -190,21 +171,51 @@ export function OfferPage({ session }: { session: SessionKey }) {
             </div>
           </div>
         </header>
-        <MarkedLetter session={session} />
+        {session === 'strategy' ? (
+          <DecisionSheet
+            draft={draft}
+            onChange={(d) => {
+              touch('own')
+              setDraft(d)
+            }}
+            onPreset={(_, d) => {
+              touch('sample')
+              setDraft(d)
+            }}
+          />
+        ) : (
+          <CareerSheet
+            letter={career}
+            onChange={(c) => {
+              touch('own')
+              setCareer(c)
+            }}
+          />
+        )}
+        <p className="rs-note rs-letter-foot">
+          {session === 'strategy'
+            ? 'The three examples are invented. The sum allows two years to earn the price back and leaves out running costs. '
+            : 'The example is invented. '}
+          Nothing you type here leaves your browser until you send it to me.
+        </p>
       </div>
+
+      {session === 'strategy' && <Ways letter={letter} onChoose={setWay} />}
+      {session === 'strategy' && sprintOpen && <SprintVerdict example={LETTERS[0].letter} />}
 
       <section aria-labelledby="pack-title" className="rs-packs">
         <div className="rs-packs-head">
-          <h2 id="pack-title">Judge the work before you pay for it</h2>
-          <p>Two finished packs, at the length you receive. Pick the one closer to you.</p>
+          <h2 id="pack-title">{session === 'strategy' ? 'Read what a session gives you' : 'Judge the work before you pay for it'}</h2>
+          <p>Two finished packs, invented and at the length you receive. Pick the one closer to you.</p>
         </div>
         <FullPack session={session} />
       </section>
 
+      {session === 'mentorship' && (
       <section aria-labelledby="ladder-title" className="rs-ladder">
         <div className="rs-packs-head">
           <h2 id="ladder-title">Do it yourself for free, or do it with me</h2>
-          <p>You can do every step yourself with the free workbook.{session === 'strategy' && ' The example sheet inside shows a finished one.'} It asks for no email.</p>
+          <p>You can do every step yourself with the free workbook. It asks for no email.</p>
         </div>
         <div className="rs-ladder-grid">
           <div className="rs-rung rs-rung-head">
@@ -247,6 +258,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
           </div>
         </div>
       </section>
+      )}
 
       <section className="rs-who" aria-labelledby="who-title">
         <figure>
@@ -283,7 +295,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
       </section>
 
       <section className="rs-ruled" aria-labelledby="how-title">
-        <h2 id="how-title">From your message to the written pack</h2>
+        <h2 id="how-title">{session === 'strategy' ? 'How a session runs' : 'From your message to the written pack'}</h2>
         <ol className="rs-stages">
           {STEPS.map((s) => (
             <li key={s.title}>
@@ -303,7 +315,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
 
       <div className="rs-covers">
         <section aria-labelledby="included-title">
-          <h2 id="included-title">What {priceOf(session).split(' ')[0]} covers</h2>
+          <h2 id="included-title">What the {priceOf(session).split(' ')[0]} session covers</h2>
           <dl className="rs-timeline">
             {offer.includes.map((stage) => (
               <div key={stage.when}>
@@ -330,6 +342,15 @@ export function OfferPage({ session }: { session: SessionKey }) {
       <section className="rs-ruled rs-faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Before you send it</h2>
         <dl>
+          {session === 'strategy' && sprintOpen && (
+            <div>
+              <dt>What happens to the cases we send for a sprint</dt>
+              <dd>
+                You take out names and personal details first. Before you send anything I tell you which model provider will process them. I use the cases for this test only and delete them once
+                you have the verdict.
+              </dd>
+            </div>
+          )}
           {offer.questions.map((x) => (
             <div key={x.q}>
               <dt>{x.q}</dt>
@@ -349,7 +370,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
         </dl>
       </section>
 
-      <Request session={session} />
+      <Request session={session} letter={own} way={way} onWay={setWay} />
 
       <p className="rs-note rs-independence">
         FrankX is independent. It is not affiliated with, endorsed by or sponsored by Oracle or the University of Amsterdam.
