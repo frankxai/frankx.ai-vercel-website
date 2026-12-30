@@ -56,9 +56,7 @@ export function ApplyForm(): ReactElement {
         }),
       })
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; ackSent?: boolean; error?: string }
-      // The endpoint answers "ok" without `ackSent` when the hidden field was filled, and drops the request.
-      const dropped = json.ok && json.ackSent === undefined
-      if (!res.ok || !json.ok || dropped) throw new Error((!dropped && json.error) || 'That did not go through. Please press the button again.')
+      if (!res.ok || !json.ok) throw new Error(json.error || 'That did not go through. Please press the button again.')
       setAckSent(Boolean(json.ackSent))
       setStatus('done')
       trackEvent('annual_tier_applied', { tier })

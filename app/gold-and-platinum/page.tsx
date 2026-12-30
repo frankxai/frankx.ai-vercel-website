@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ApplyForm } from '@/components/gold-platinum/ApplyForm'
-import { GOLD, PLATINUM, euro, goldPrice, yearPriceIsOpen } from '@/data/annual-tiers'
+import { GOLD, PLATINUM, canSplitGold, euro, goldPrice, yearPriceIsOpen } from '@/data/annual-tiers'
 import { createMetadata, siteConfig } from '@/lib/seo'
 
 const PATH = '/gold-and-platinum'
@@ -52,7 +52,7 @@ export default function GoldAndPlatinumPage(): ReactElement {
   const quarter = euro(price / 4)
 
   const questions: [string, ReactNode][] = [
-    ['What happens after I apply?', 'I read it myself and write back within two working days. If it looks right we talk for 30 minutes, and then you decide. You pay by invoice after that call. Gold is paid all at once, or half then and half on 1 April. Platinum is paid in three parts: 40, 30 and 30 percent, as each stage is accepted. Applying costs nothing and commits you to nothing.'],
+    ['What happens after I apply?', `I read it myself and write back within two working days. If it looks right we talk for 30 minutes, and then you decide. You pay by invoice after that call. Gold is paid all at once${canSplitGold(now) ? ', or half then and half on 1 April' : ''}. Platinum is paid in three parts: 40, 30 and 30 percent, as each stage is accepted. Applying costs nothing and commits you to nothing.`],
     ['Who has done this before me?', <>You would be among the first, so I have no Gold or Platinum client to quote. Judge the work itself: the <Link href="/orchestrator-lab" className={LINK}>agent system I teach</Link>, with its test results to download, and my <a href="https://github.com/frankxai" className={LINK}>code on GitHub</a>.</>],
     ['What if it is the wrong fit?', `Tell me after our first call and you get all your money back. After that you can stop at the end of any quarter, and I refund the quarters that have not started, ${quarter} each for Gold. For Platinum, the parts for stages that have not started are not invoiced.`],
     ['Do I need developers?', 'For Gold, no. You need someone who knows the job well, and a paid ChatGPT or Claude plan. For Platinum we agree in the first weeks who on your side will run the system.'],

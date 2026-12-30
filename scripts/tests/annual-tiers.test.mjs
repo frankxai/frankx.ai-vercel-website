@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
-import { GOLD, PLATINUM, euro, goldPrice, yearPriceIsOpen } from '../../data/annual-tiers.ts'
+import { GOLD, PLATINUM, canSplitGold, euro, goldPrice, yearPriceIsOpen } from '../../data/annual-tiers.ts'
 
 const read = (path) => readFileSync(path, 'utf8')
 const page = read('app/gold-and-platinum/page.tsx')
@@ -11,6 +11,11 @@ test('the Gold price rises at midnight in Amsterdam', () => {
   assert.equal(goldPrice(new Date('2026-12-31T22:59:59Z')), 10_000)
   assert.equal(goldPrice(new Date('2026-12-31T23:00:00Z')), 11_988)
   assert.equal(yearPriceIsOpen(new Date('2027-01-05T12:00:00Z')), false)
+})
+
+test('paying in two halves ends when the second half is due', () => {
+  assert.equal(canSplitGold(new Date('2027-03-31T21:59:59Z')), true)
+  assert.equal(canSplitGold(new Date('2027-03-31T22:00:00Z')), false)
 })
 
 test('the later price is four quarters at the live Circle price', () => {
@@ -31,6 +36,7 @@ test('the page states what the data promises', () => {
 
 test('the form never reports a dropped application as sent', () => {
   const form = read('components/gold-platinum/ApplyForm.tsx')
-  assert.match(form, /dropped = json\.ok && json\.ackSent === undefined/)
+  assert.match(form, /if \(!res\.ok \|\| !json\.ok\) throw/)
+  assert.match(read('app/api/intake/route.ts'), /ok: false, code: SPAM_CHECK_CODE/)
   assert.doesNotMatch(form, /name="website"/)
 })
