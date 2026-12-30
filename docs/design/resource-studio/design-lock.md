@@ -42,3 +42,22 @@ Printed report: [A4](screens/print.png). Four of the pages are new, so only `/re
 Web Interface Guidelines audit: three findings fixed (plan updates announced to screen readers, active tab scrolled into view on phones, longer request text kept after a failed send). Waived because the house style differs: title case, and numerals for small counts. Waived: a warning before leaving a half-filled request form.
 
 Marketing brief: `Starlight-Intelligence/starlight-design-intelligence@d2486a379b2eb57946e47c230e28e9b6c33d9aba`. Design authority: `e25fab4c5a0dac2ea8c7b91e9397972f5af4b454`. Related issues: [#1493](https://github.com/frankxai/frankx.ai-vercel-website/issues/1493), [#706](https://github.com/frankxai/frankx.ai-vercel-website/issues/706).
+
+## The 20-case test and the finished sprint
+
+Routes: `/resources/twenty-cases` (opens with `RESOURCE_STUDIO_OPEN`) and `/advisory/sprint-example` (opens with the paid sessions).
+
+The default page for this brief is a headline and a button on the left, a card on the right, then a form and a scorecard. It lost to a picture that is the calculation:
+
+| Direction | Verdict |
+| --- | --- |
+| A bridge: the gap is as wide as the score the tool needs, each usable result lays a plank, a harmful one breaks it | Chosen. A founder reads the answer before the numbers. |
+| B scorecard table | Rejected. The free workbook already is one. |
+| C one case per screen, like an exam | Rejected. It hides the mark, which is the point. |
+
+- Mini Frank judges at the desk, Brio is the tool that wants to cross, Riff stops it when a result would do damage. They appear in the free tool only. The report for a paying client has no figures in it: a cold reader said a board would not take it seriously, and I agree.
+- The figures are cuts from two pictures that are already public (`scripts/build-crew-figures.py`, `public/images/crew/provenance.json`). The October model sheet of Mini Frank is a retired identity and a test keeps it out.
+- The score comes with its spread (90% Wilson interval), because 12 of 20 does not prove 60 percent.
+- Every figure in the sprint example is computed from its 40 results. Tests recompute them.
+
+Screens: [tool 1440](screens/twenty-cases-1440.png), [tool 390](screens/twenty-cases-390.png), [report 1440](screens/sprint-example-1440.png), [report 390](screens/sprint-example-390.png).
