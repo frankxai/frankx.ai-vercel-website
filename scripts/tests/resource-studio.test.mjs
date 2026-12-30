@@ -9,6 +9,8 @@ import { findDetails } from '../../lib/resource-studio/details.ts'
 import { compareCost, decide, decisionMemo, QUESTIONS, SAMPLE_ANSWERS } from '../../lib/resource-studio/where-to-run.ts'
 import { complete, monthsLabel, payback, PAYBACK_EXAMPLE, paybackSummary, verdict, weaker } from '../../lib/resource-studio/payback.ts'
 import { OFFER_LIST, packsFor, priceOf, requestMail, WORKBOOKS } from '../../lib/resource-studio/offers.ts'
+import { CAREER_LETTER, careerSummary, HORIZON_MONTHS, LETTERS, letterSummary, monthsAt, passMark, readLetter, readNumber, readyLetter, STARTS } from '../../lib/resource-studio/letter.ts'
+import { afterFix, SPRINT, SPRINT_SAMPLE, usableIn } from '../../lib/sessions/sprint.ts'
 import { studioOpen } from '../../lib/resource-studio/release.ts'
 import { SESSION_OFFERS } from '../../lib/sessions/offers.ts'
 import { CLAIMS } from '../../lib/resource-studio/experience.ts'
@@ -274,17 +276,69 @@ test('price, length and address have one source, and no studio file repeats a pr
     assert.equal(PAGES.find((p) => p.id === o.key).canonical, SESSION_OFFERS[o.key].path)
   }
   const text = readdirSync('components/resource-studio').map((f) => readFileSync(`components/resource-studio/${f}`, 'utf8')).join('\n') + readFileSync('lib/resource-studio/offers.ts', 'utf8')
-  assert.doesNotMatch(text, /€\s?[23]00\b/)
+  assert.doesNotMatch(text, /€\s?[23]00\b|2,900/)
   assert.doesNotMatch(text, /stripe|polar\.sh|checkout/i, 'nothing can be bought here')
 })
 
-test('every figure at the top of an offer page comes from the finished example below it', () => {
-  for (const o of OFFER_LIST) {
-    const pack = JSON.stringify(packsFor(o.key)[0]).replace(/two years/g, 'Two years').replace(/twenty/gi, '20').replace(/\bsix\b/gi, 'six')
-    const figures = JSON.stringify(o.letter).match(/\d[\d,]*/g) ?? []
-    assert.ok(figures.length)
-    for (const f of figures) assert.ok(pack.includes(f), `${o.key}: ${f}`)
+test('the decision letter opens on the founder pack and gives its answer', () => {
+  const { letter } = LETTERS[0]
+  const pack = JSON.stringify(packsFor('strategy').find((p) => p.id === 'founder-quote-assistant'))
+  for (const f of [letter.tasks, letter.minutes, `€${letter.hourly}`, '€15,000', `at ${letter.check} minutes`]) assert.ok(pack.includes(String(f)), String(f))
+  const r = readLetter(letter)
+  assert.equal(r.mark, 12)
+  assert.match(pack, /Fewer than 12 usable drafts/)
+  assert.equal(Math.round(monthsAt(letter, 12)), monthsLabel(payback(PAYBACK_EXAMPLE).months).match(/\d+/)[0] * 1)
+  assert.match(r.answer, /^Not yet/)
+  assert.match(r.next, /Fewer than 12 usable: stop/)
+})
+
+test('amounts read the same with an English, Dutch or missing separator', () => {
+  for (const text of ['15000', '15,000', '15.000']) assert.equal(readNumber(text, true), 15000, text)
+  for (const text of ['1.5', '1,5']) assert.equal(readNumber(text, false), 1.5, text)
+  for (const text of ['', ',', '1.2.3']) assert.equal(readNumber(text, false), null, text)
+})
+
+test('the pass mark is the first score that pays the price back in time, for every example', () => {
+  for (const { letter } of LETTERS) {
+    const mark = passMark(letter)
+    assert.ok(monthsAt(letter, mark) <= HORIZON_MONTHS)
+    const below = monthsAt(letter, mark - 1)
+    assert.ok(below === null || below > HORIZON_MONTHS)
   }
+  assert.equal(passMark({ ...LETTERS[0].letter, price: 1e6 }), null)
+})
+
+test('the letter advises against paying me whenever the numbers do', () => {
+  const at = (patch, sprint) => readLetter({ ...LETTERS[0].letter, ...patch }, sprint)
+  assert.equal(at({}).suggests, 'sprint')
+  assert.equal(at({}, false).suggests, 'session', 'no sprint is suggested while it is closed')
+  assert.equal(at({ price: 5000 }).suggests, 'session')
+  assert.equal(at({ price: 1000 }).suggests, 'free')
+  assert.equal(at({ price: 60000 }).suggests, 'free')
+  assert.match(at({ price: 60000 }).answer, /^No, at this price/)
+  assert.match(at({ usable: 6 }).answer, /^No, on these numbers/)
+  assert.equal(at({ usable: 6 }).suggests, 'free')
+  assert.match(at({ usable: 11 }).answer, /^Too close to say/)
+  assert.match(at({ usable: 18 }).answer, /^Probably/)
+})
+
+test('no letter a reader can write breaks the notes', () => {
+  for (const tasks of [1, 120, 1e7]) for (const minutes of [0.5, 25, 600]) for (const price of [1, 15000, 1e7]) for (const usable of [0, 1, 12, 20]) for (const check of [0, 8, 900]) {
+    const l = { work: ' ', tasks, minutes, hourly: 45, price, usable, check }
+    assert.doesNotMatch(JSON.stringify(readLetter(l)) + letterSummary(l), /NaN|Infinity|undefined|null in|  /)
+  }
+  assert.equal(readyLetter({ ...LETTERS[0].letter, price: null }), false)
+  assert.equal(readyLetter({ ...LETTERS[0].letter, usable: 0, check: 0 }), true)
+  for (const s of STARTS) for (const hours of [1, 6, 40]) assert.doesNotMatch(careerSummary({ ...CAREER_LETTER, start: s.id, hours }), /NaN|undefined/)
+})
+
+test('the sprint example adds up and crosses the pass mark only after the fix', () => {
+  const [first, second] = [usableIn(SPRINT_SAMPLE), usableIn(SPRINT_SAMPLE.map(afterFix))]
+  const mark = passMark(LETTERS[0].letter)
+  assert.equal(SPRINT_SAMPLE.length, SPRINT.cases)
+  assert.deepEqual([first, second], [9, 15])
+  assert.ok(first < mark && second >= mark)
+  assert.ok(monthsAt(LETTERS[0].letter, second) < HORIZON_MONTHS)
 })
 
 test('offer headlines say what the reader gets, and stay out of banned territory', () => {
@@ -292,16 +346,15 @@ test('offer headlines say what the reader gets, and stay out of banned territory
     assert.doesNotMatch(o.headline, /[?!]/)
     assert.ok(o.headline.length <= 60)
     assert.ok(o.limits.length >= 3 && o.questions.length >= 2)
-    for (const l of o.letter) assert.ok(!l.mark || l.say.includes(l.mark), `the marked words stand in the line: ${l.mark}`)
     assert.doesNotMatch(JSON.stringify(o), /unlock|elevate|transform|seamless|guarantee[sd]? (?!saving)|limited (time|spots)|only \d+ (left|spots)/i)
   }
 })
 
 test('the email draft carries the question and an attached result, and goes to Frank', () => {
-  const url = new URL(requestMail('strategy', 'Build or buy?', 'Where to run it: Hosted API'))
+  const url = new URL(requestMail('strategy', 'Build or buy?', 'Where to run it: Hosted API', 'Decision sprint'))
   assert.equal(url.pathname, 'frank@frankx.ai')
   const body = decodeURIComponent(url.search.split('body=')[1])
-  assert.match(body, /Build or buy\?[\s\S]*From a FrankX resource:[\s\S]*Hosted API/)
+  assert.match(body, /I am asking for: Decision sprint[\s\S]*Build or buy\?[\s\S]*From a FrankX resource:[\s\S]*Hosted API/)
 })
 
 // ---- Payback and the free workbooks -------------------------------------------------------------
@@ -427,7 +480,7 @@ test('events accept only listed values, so pasted text cannot get through', () =
     { name: 'resource_viewed', props: ['where-to-run'] },
   ])
     assert.equal(readEvent(bad), null, JSON.stringify(bad))
-  assert.equal(Object.keys(EVENT_VALUES).length, 9)
+  assert.equal(Object.keys(EVENT_VALUES).length, 10)
 })
 
 test('the funnel counts offer visits back to the tool they started from', () => {

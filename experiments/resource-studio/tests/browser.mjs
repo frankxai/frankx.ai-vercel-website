@@ -173,12 +173,71 @@ try {
   await check('The deliverable, the price and the button are on the first screen', async () => {
     for (const [path, viewport] of [['/advisory', { width: 1440, height: 900 }], ['/mentorship', { width: 1440, height: 900 }], ['/advisory', { width: 375, height: 812 }], ['/mentorship', { width: 375, height: 812 }]]) {
       const { page, context } = await open(path, { viewport })
-      const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-letter li:last-child' : '.rs-letter figcaption']
+      const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-letter li:last-child' : '.rs-letter h2']
       const at = await page.evaluate((all) => Object.fromEntries(all.map((s) => [s, document.querySelector(s).getBoundingClientRect().bottom])), wanted)
       for (const s of wanted)
         assert.ok(at[s] <= viewport.height, `${path} at ${viewport.width}: ${s} ends at ${Math.round(at[s])}`)
       await context.close()
     }
+  })
+
+  await check('The letter: change a number, get a new answer, and send exactly that', async () => {
+    const { page, context, errors } = await open('/advisory')
+    const sent = []
+    page.on('request', (r) => r.url().endsWith('/api/event') && sent.push(r.postData()))
+    const answer = page.locator('.rs-letter li:last-child [role=status]')
+    assert.match(await answer.innerText(), /Not yet.*Fewer than 12 usable: stop/s)
+    assert.equal(await page.locator('.rs-attached').count(), 0, 'the example never travels')
+    const price = page.getByLabel('Price of the build, in euros')
+    await price.fill('60000')
+    assert.match(await answer.innerText(), /No, at this price/)
+    assert.equal(await page.locator('.rs-ways li[data-suggested] .rs-way-n').innerText(), 'You count it')
+    await price.fill('6000')
+    assert.match(await answer.innerText(), /Not yet.*Fewer than 9 usable/s, 'the old number is replaced, never extended')
+    await page.getByLabel('Minutes for each one today').click()
+    await price.click()
+    await page.keyboard.type('15.000')
+    assert.match(await answer.innerText(), /Fewer than 12 usable/)
+    await price.fill('')
+    assert.match(await answer.innerText(), /Fill in the empty number/)
+    await price.fill('18,500')
+    await page.keyboard.press('Tab')
+    assert.equal(await price.inputValue(), '18,500')
+    await page.getByLabel('What you handle').fill('SECRET-4712 claims')
+    assert.match(await answer.innerText(), /SECRET-4712 claims/)
+    await page.getByRole('link', { name: 'Ask for a sprint' }).click()
+    assert.ok(await page.getByLabel(/Decision sprint/).isChecked())
+    assert.match(await page.locator('.rs-attached-letter').innerText(), /€18,500/)
+    await page.getByLabel(/The decision/).fill('We have to answer by Friday.')
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Page.enable')
+    const asked = new Promise((done) => cdp.on('Page.frameRequestedNavigation', (e) => done(e.url)))
+    await page.getByRole('button', { name: 'Open it as an email' }).click()
+    assert.match(decodeURIComponent(await asked), /decision sprint[\s\S]*I am asking for: Decision sprint, €2,900[\s\S]*Friday[\s\S]*SECRET-4712 claims[\s\S]*€18,500/)
+    assert.ok(sent.length > 0 && sent.every((b) => !/SECRET|18/.test(b)), 'no event carries what was typed')
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  await check('The sprint example changes its answer after the fix', async () => {
+    const { page, context } = await open('/advisory')
+    assert.equal(await page.locator('.rs-cases li[data-outcome=usable]').count(), 9)
+    await page.getByRole('button', { name: 'After one fix' }).click()
+    assert.equal(await page.locator('.rs-cases li[data-outcome=usable]').count(), 15)
+    assert.match(await page.locator('.rs-sprint [role=status]').innerText(), /15\s*in 20[\s\S]*Yes, with the price list fixed first/)
+    await context.close()
+  })
+
+  await check('Mentorship: the letter answers three starting points', async () => {
+    const { page, context } = await open('/mentorship')
+    const answer = page.locator('.rs-letter li:last-child [role=status]')
+    assert.match(await answer.innerText(), /Evaluation/)
+    await page.getByLabel('Where you are now').selectOption('hidden')
+    assert.match(await answer.innerText(), /Proof/)
+    await page.getByLabel('Hours a week').fill('2')
+    assert.match(await page.locator('.rs-letter').innerText(), /8 hours in four weeks/)
+    assert.match(await page.locator('.rs-attached-letter').innerText(), /2 hours a week/)
+    await context.close()
   })
 
   await check('Mentorship: the second example shows its own question and answer', async () => {

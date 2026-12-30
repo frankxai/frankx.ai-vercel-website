@@ -5,6 +5,7 @@
  */
 import { formatSessionPrice, REPLY_WORKING_DAYS, SESSION_OFFERS, type SessionKey } from '../sessions/offers.ts'
 import { FRANKX_TOOLS } from './routes.ts'
+import { SPRINT } from '../sessions/sprint.ts'
 import { SAMPLE_PACKS } from '../sessions/sample-packs.ts'
 
 export type { SessionKey } from '../sessions/offers.ts'
@@ -12,9 +13,6 @@ export type { SessionKey } from '../sessions/offers.ts'
 export const ADVISORY_NAME = 'FrankX Advisory'
 export const CONTACT_EMAIL = 'frank@frankx.ai'
 const DAYS = ['zero', 'one', 'two', 'three', 'four', 'five'][REPLY_WORKING_DAYS] ?? String(REPLY_WORKING_DAYS)
-
-/** One line of a client's message and what I write beside it. `mark` is the part of the line I mark. */
-export type LetterLine = { say: string; mark?: string; ring?: boolean; note: string }
 
 export type OfferCopy = {
   key: SessionKey
@@ -24,8 +22,6 @@ export type OfferCopy = {
   headline: string
   intro: string
   action: string
-  /** The invented client's message with my notes. The last line is the question and my answer. */
-  letter: readonly LetterLine[]
   /** Three things the buyer has afterwards, for cards. */
   leaveWith: readonly string[]
   includes: ReadonlyArray<{ when: string; items: readonly string[] }>
@@ -61,15 +57,9 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     key: 'strategy',
     name: 'Private AI Strategy',
     promise: 'Get a written recommendation on one AI decision.',
-    headline: 'Send me the AI decision before you pay for it',
-    intro: `For founders and technology leads: build or buy, one agent or several, continue or stop. I read what you have, we talk for ${SESSION_OFFERS.strategy.minutes} minutes, and ${DAYS} working days later you have a recommendation you can forward, with your own numbers worked out.`,
-    action: 'Describe your decision',
-    letter: [
-      { say: 'We answer about 120 quote requests a month. Each one takes 25 minutes.', mark: '120 quote requests a month', note: 'That is 50 hours a month. Worth fixing.' },
-      { say: 'A developer wants €15,000 to build us an AI quoting assistant.', mark: '€15,000', ring: true, note: 'It takes two years to earn that back if six drafts in ten are usable. Six is a guess. Nobody has counted.' },
-      { say: 'Our ERP system already holds stock and prices.', mark: 'already holds stock and prices', note: 'Its vendor sells a quoting add-on. Start there, before you pay to connect something new.' },
-      { say: 'Do we say yes to the build?', note: 'Not yet. Run your last 20 requests through the add-on first. Fewer than 12 usable drafts: stop.' },
-    ],
+    headline: 'Find out if an AI build pays before you buy it',
+    intro: 'Change the numbers in this letter to yours. My notes then work out how many of 20 real cases the tool has to get right before it pays for itself. Free, and nothing you type is stored.',
+    action: 'Send me your letter',
     leaveWith: ['The answer in writing, with the options I ruled out', 'Your numbers worked out in the workbook', 'One written reply after you run the test'],
     ladder: [
       { part: 'The numbers', free: 'You fill in the workbook', paid: 'I fill it in from what you send, and you keep the file' },
@@ -87,14 +77,15 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     ],
     limits: ['Building, configuring or testing your system', 'Research beyond the one decision you bring', 'Legal, security-certification or compliance sign-off', 'A guaranteed saving or return'],
     request: {
-      title: 'Now write me yours',
+      title: 'Send me your letter',
       label: 'The decision, and what you know so far',
-      hint: 'A few sentences and rough numbers. Describe a quote or contract in general terms for now. If there is a deadline, say when.',
+      hint: 'Two or three sentences about what the numbers leave out: who offered it, what you use today, when you have to decide. Keep names and confidential figures out for now.',
       send: 'Send it to me',
     },
     questions: [
       { q: 'My quote is confidential', a: 'Leave it out of this form, with client names and confidential figures. Once we agree a time you can send the file by email. If you want a confidentiality agreement first, say so in your message.' },
       { q: 'What if one session is not enough?', a: 'The recommendation says whether more work is worth paying for, and you can take it to anyone.' },
+      { q: 'Is the sum in the letter exact?', a: 'It is as good as your numbers. It leaves out running costs, so ask the developer for them, and it cannot see lost orders or mistakes that reach a customer. Tell me about those in your message.' },
     ],
     free: { path: '/resources/architecture-review', label: 'Architecture review', line: 'checks nine areas of an agent design and lists the gaps in order' },
     code: { href: 'https://github.com/frankxai/ai-architect-academy/tree/main/labs/05-tool-authority-gate', label: 'a lab on limiting what an agent may do' },
@@ -104,14 +95,8 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     name: 'Applied AI Mentorship',
     promise: 'Get a 30-day plan for your move into applied AI.',
     headline: 'Get a 30-day plan that ends in a project you can show',
-    intro: `For cloud architects, solution engineers, consultants and developers moving into applied AI. I read your background, we talk for ${SESSION_OFFERS.mentorship.minutes} minutes, and ${DAYS} working days later you have one project to finish and a goal for each week.`,
+    intro: `For architects, engineers and consultants moving into applied AI. Change this letter to your situation and my first answer changes with it. In a session we go further, and ${DAYS} working days later you have one project to finish and a goal for each week.`,
     action: 'Send me your question',
-    letter: [
-      { say: 'I have built two chat demos. Nobody uses them.', mark: 'Nobody uses them.', note: 'A third demo says the same thing again. Take the better one and measure it.' },
-      { say: 'At work I have read hundreds of migration questionnaires.', mark: 'hundreds of migration questionnaires', note: 'That is your advantage. Write 20 fictional ones with the answers you would accept, and you have a test set.' },
-      { say: 'I can spend six hours a week on this.', mark: 'six hours a week', ring: true, note: 'Enough for one project in four weeks, with a finish line in each.' },
-      { say: 'Which gap do I close first?', note: 'Evaluation. You are missing one thing you built, with test results you can show.' },
-    ],
     leaveWith: ['A 30-day plan written from your background', 'One project to finish, chosen for your case', 'One written reply on what you finished'],
     ladder: [
       { part: 'The plan', free: 'Seven answers and a standard order', paid: 'Written from your background, your hours and your target' },
@@ -157,7 +142,7 @@ export const STEPS: ReadonlyArray<{ title: string; body: string }> = [
 export const MONEY_BACK = 'You can move the session up to 24 hours before it starts. If I cancel, or the pack does not arrive, you get your money back.'
 
 /** The request as an editable email, for the host that has no request endpoint. */
-export function requestMail(key: SessionKey, text: string, attached?: string): string {
-  const body = ['Hi Frank,', '', text.trim(), ...(attached ? ['', 'From a FrankX resource:', attached] : []), ''].join('\r\n')
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${OFFERS[key].name}: ${minutesOf(key)}-minute session`)}&body=${encodeURIComponent(body)}`
+export function requestMail(key: SessionKey, text: string, attached?: string, wants?: string): string {
+  const body = ['Hi Frank,', '', ...(wants ? [`I am asking for: ${wants}`, ''] : []), text.trim(), ...(attached ? ['', 'From a FrankX resource:', attached] : []), ''].join('\r\n')
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${OFFERS[key].name}: ${wants?.startsWith(SPRINT.name) ? 'decision sprint' : `${minutesOf(key)}-minute session`}`)}&body=${encodeURIComponent(body)}`
 }

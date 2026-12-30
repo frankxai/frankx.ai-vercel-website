@@ -5,16 +5,20 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CONTACT_EMAIL, minutesOf, OFFERS, priceOf, requestMail, type SessionKey } from '../../lib/resource-studio/offers.ts'
 import { clearSessionContext, readSessionContext, type SessionContext } from '../../lib/sessions/context.ts'
 import { REPLY_WORKING_DAYS } from '../../lib/sessions/offers.ts'
+import { SPRINT, sprintPrice } from '../../lib/sessions/sprint.ts'
 import { useHost } from './parts.tsx'
 
-const MAX = 2000
+const MAX = 1900
+const MAX_ATTACHED = 1400
+
+export type Way = 'unsure' | 'session' | 'sprint'
 
 /**
  * One question, on both hosts. frankx.ai sends it to the intake endpoint, so it also asks for a
  * name and an address to answer to. The private host has no endpoint and opens an email draft.
  */
-export function Request({ session }: { session: SessionKey }) {
-  const { track, send } = useHost()
+export function Request({ session, letter, way, onWay }: { session: SessionKey; letter?: string; way: Way; onWay: (w: Way) => void }) {
+  const { track, send, sprintOpen } = useHost()
   const offer = OFFERS[session]
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'declined'>('idle')
   const [error, setError] = useState('')
@@ -24,6 +28,15 @@ export function Request({ session }: { session: SessionKey }) {
   const started = useRef(false)
   const [draft, setDraft] = useState('')
   const outcome = useRef<HTMLParagraphElement>(null)
+  const [skipLetter, setSkipLetter] = useState(false)
+  const attached = [skipLetter ? undefined : letter, context?.text].filter(Boolean).join('\n\n').slice(0, MAX_ATTACHED) || undefined
+  const choosing = session === 'strategy' && sprintOpen
+  const WAYS: ReadonlyArray<{ id: Way; label: string }> = [
+    { id: 'unsure', label: 'Tell me which fits' },
+    { id: 'session', label: `Session, ${priceOf('strategy').split(' ')[0]}` },
+    { id: 'sprint', label: `${SPRINT.name}, ${sprintPrice()}` },
+  ]
+  const wants = choosing ? WAYS.find((w) => w.id === way)!.label : undefined
 
   useEffect(() => {
     setContext(readSessionContext(session))
@@ -45,14 +58,14 @@ export function Request({ session }: { session: SessionKey }) {
     const data = new FormData(e.currentTarget)
     const get = (k: string) => String(data.get(k) ?? '').trim()
     if (!send) {
-      window.location.href = requestMail(session, get('question'), context?.text)
+      window.location.href = requestMail(session, get('question'), attached, wants)
       setStatus('mail')
       return
     }
     setError('')
     // Without permission nothing is sent or stored here. The visitor can still write to me directly.
     if (data.get('consent') !== 'on') {
-      setDraft(requestMail(session, get('question'), context?.text))
+      setDraft(requestMail(session, get('question'), attached, wants))
       setStatus('declined')
       outcome.current?.focus()
       return
@@ -65,7 +78,8 @@ export function Request({ session }: { session: SessionKey }) {
       question: get('question'),
       zone,
       consent: true,
-      attached: context?.text,
+      wants,
+      attached,
     })
     if (!result.ok) {
       setStatus('idle')
@@ -87,18 +101,39 @@ export function Request({ session }: { session: SessionKey }) {
             <dt>Reply</dt>
             <dd>Within {REPLY_WORKING_DAYS} working days</dd>
           </div>
-          <div>
-            <dt>Session</dt>
-            <dd>{minutesOf(session)} minutes, by video</dd>
-          </div>
-          <div>
-            <dt>Price</dt>
-            <dd>{priceOf(session)}</dd>
-          </div>
-          <div>
-            <dt>Payment</dt>
-            <dd>By invoice, after we agree a time</dd>
-          </div>
+          {choosing && way === 'sprint' ? (
+            <>
+              <div>
+                <dt>Sprint</dt>
+                <dd>{SPRINT.cases} of your cases, {SPRINT.workingDays} working days</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd>
+                  {sprintPrice()} {SPRINT.priceNote}
+                </dd>
+              </div>
+              <div>
+                <dt>Payment</dt>
+                <dd>By invoice, after you approve the scope in writing</dd>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <dt>Session</dt>
+                <dd>{minutesOf(session)} minutes, by video</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd>{choosing && way === 'unsure' ? `${priceOf('strategy').split(' ')[0]} for a session, ${sprintPrice()} for a sprint` : priceOf(session)}</dd>
+              </div>
+              <div>
+                <dt>Payment</dt>
+                <dd>By invoice, after we agree a time</dd>
+              </div>
+            </>
+          )}
         </dl>
       </div>
       {status === 'sent' ? (
@@ -109,6 +144,30 @@ export function Request({ session }: { session: SessionKey }) {
         </p>
       ) : (
         <form onSubmit={submit} onFocus={begin} method="post">
+          {letter && !skipLetter && (
+            <div className="rs-attached rs-attached-letter">
+              <p>
+                <strong>Your letter, sent with it</strong>
+                {letter}
+              </p>
+              <button type="button" className="rs-quiet" onClick={() => setSkipLetter(true)}>
+                Leave this out
+              </button>
+            </div>
+          )}
+          {choosing && (
+            <fieldset className="rs-wants">
+              <legend>What are you asking for?</legend>
+              <div className="rs-choices">
+                {WAYS.map((w) => (
+                  <label key={w.id}>
+                    <input type="radio" name="way" value={w.id} checked={way === w.id} onChange={() => onWay(w.id)} />
+                    <span>{w.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <label>
             <span>{offer.request.label}</span>
             <small id="request-hint">{offer.request.hint}</small>
