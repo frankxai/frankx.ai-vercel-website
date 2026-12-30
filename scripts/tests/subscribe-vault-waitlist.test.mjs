@@ -38,6 +38,7 @@ function loadSubscribeRoute(fetchStub) {
       emailRatelimit: { limit: async () => ({ success: true }) },
       getClientIdentifier: () => 'test-client',
     },
+    '@/lib/intake-spam-check': { SPAM_CHECK_CODE: 'spam_check', SIGNUP_SPAM_CHECK_MESSAGE: 'refused' },
     '@/lib/seo': { siteConfig: { url: 'https://www.frankx.ai' } },
   }
   const module = { exports: {} }

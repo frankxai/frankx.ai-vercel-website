@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 
 import { INTENTS, INTENT_LABEL, type Intent } from '@/lib/intake-types'
+import { clearSpamCheck, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 const INITIAL_INTENT: Intent = 'general'
 
@@ -66,7 +67,7 @@ export function ContactForm({ defaultIntent = INITIAL_INTENT }: Props) {
       email: String(data.get('email') || ''),
       company: String(data.get('company') || ''),
       message: String(data.get('message') || ''),
-      website: String(data.get('website') || ''), // honeypot
+      website: String(data.get(SPAM_CHECK_FIELD) || ''), // honeypot
       // 'use client' + form submit handler → window is always defined here.
       source: window.location.pathname,
       consent: data.get('consent') === 'on',
@@ -84,6 +85,7 @@ export function ContactForm({ defaultIntent = INITIAL_INTENT }: Props) {
         setAckSent(Boolean(json.ackSent))
         form.reset()
       } else {
+        clearSpamCheck(form, json.code)
         setStatus('error')
         setError(json.error || 'Something went wrong. Please try again.')
       }
@@ -221,8 +223,8 @@ export function ContactForm({ defaultIntent = INITIAL_INTENT }: Props) {
 
       {/* Honeypot — hidden from humans, catches bots */}
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="contact-leave-blank">{SPAM_CHECK_LABEL}</label>
+        <input id="contact-leave-blank" name={SPAM_CHECK_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="flex items-start gap-2.5 text-sm text-slate-400">
