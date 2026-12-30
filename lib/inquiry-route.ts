@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import { IntakeSchema, processIntake, type IntakePayload } from './contact-intake'
+import { SPAM_CHECK_CODE, SPAM_CHECK_MESSAGE } from './intake-spam-check'
 import { clientKey, rateLimited } from './rate-limit'
 
 type Fields = Record<string, unknown>
@@ -33,9 +34,7 @@ export async function handleInquiry(request: NextRequest, read: (body: Fields) =
 
     // Autofill can fill the hidden field for a real person, so say that nothing was sent.
     if (fields.website) {
-      return refuse('Your message was not sent because a hidden field was filled in. Please press send again.', 422, {
-        code: 'spam_check',
-      })
+      return refuse(SPAM_CHECK_MESSAGE, 422, { code: SPAM_CHECK_CODE })
     }
 
     const specific = read(fields)

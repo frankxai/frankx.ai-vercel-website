@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2, Mail, MapPin, Users } from 'lucide-react'
 import { LAB_OFFER } from '@/data/offers'
 import { LAB } from '@/data/orchestrator-lab'
 import { trackEvent } from '@/lib/analytics'
+import { clearSpamCheck, SPAM_CHECK_FIELD } from '@/lib/intake-spam-check'
 import { clearBrief, readBrief } from '@/lib/proposal/handoff'
 
 /* ─── Ambient background ─── */
@@ -37,7 +38,6 @@ function StudioBackground() {
 const services = [
   {
     title: 'AI Architecture Assessment',
-    duration: '1 — 2 days',
     price: 'From EUR 3,000',
     description:
       'I review the AI you run today, the infrastructure under it and the goals it serves. You get the gaps and the order to fix them in.',
@@ -187,7 +187,7 @@ function ServicesSection({ onAsk }: { onAsk: (id: string) => void }) {
             <li key={s.id} className="grid gap-x-12 gap-y-5 py-9 lg:grid-cols-[1fr_1.35fr_13rem]">
               <div>
                 <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-white">{s.title}</h3>
-                <p className="mt-2 text-base text-white/65">{s.duration}</p>
+                {s.duration && <p className="mt-2 text-base text-white/65">{s.duration}</p>}
               </div>
               <div>
                 <p className="text-base leading-7 text-white/75">{s.description}</p>
@@ -353,8 +353,6 @@ function ContactSection({ offerId, setOfferId }: { offerId: string; setOfferId: 
 const FIELD =
   'mt-2 block w-full rounded-xl border border-white/20 bg-[#111413] px-4 py-3 text-base text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-300/50'
 const LABEL = 'block text-base font-medium text-white'
-/** Not called "website": autofill puts a real address in a field with that name. */
-const TRAP = 'leave_blank'
 
 function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id: string) => void }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
@@ -397,14 +395,13 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
           message: value('message'),
           offerId,
           offer: services.find((s) => s.id === offerId)?.title ?? '',
-          website: value(TRAP),
+          website: value(SPAM_CHECK_FIELD),
           consent: data.get('consent') === 'on',
         }),
       })
       const json = (await res.json().catch(() => ({}))) as { ackSent?: boolean; error?: string; code?: string }
       if (!res.ok) {
-        const trap = form.elements.namedItem(TRAP)
-        if (json.code === 'spam_check' && trap instanceof HTMLInputElement) trap.value = ''
+        clearSpamCheck(form, json.code)
         setError(json.error || 'That did not go through. Please try again or email frank@frankx.ai.')
         setStatus('idle')
         return
@@ -482,7 +479,7 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
       <div className="hidden" aria-hidden="true">
         <label>
           Leave this field empty
-          <input name={TRAP} type="text" tabIndex={-1} autoComplete="off" />
+          <input name={SPAM_CHECK_FIELD} type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-white/75">

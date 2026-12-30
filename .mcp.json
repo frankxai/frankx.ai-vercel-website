@@ -3,7 +3,7 @@
     "google-analytics": {
       "command": "uvx",
       "args": [
-        "analytics-mcp"
+        "analytics-mcp==1.1.1"
       ],
       "env": {
         "GA4_PROPERTY_ID": "13609240621"

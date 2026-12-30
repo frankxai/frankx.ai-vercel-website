@@ -7,8 +7,8 @@ import JsonLd from '@/components/seo/JsonLd'
 import { openOffers } from '@/lib/proposal/recommend'
 import { createMetadata, siteConfig } from '@/lib/seo'
 
-// The Lab leaves the structured data on its first day, so the page is rebuilt once a day.
-export const revalidate = 86400
+// The Lab leaves the structured data on its first day, so the page is rebuilt every hour.
+export const revalidate = 3600
 
 export const metadata = createMetadata({
   title: 'Start here: a free plan for one AI job',

@@ -11,7 +11,7 @@ import { MCP_ENDPOINT } from '@/lib/mcp-server-card'
 import { openOffers, recommend } from '@/lib/proposal/recommend'
 
 // Offers close by date, so the example answers are rebuilt once a day.
-export const revalidate = 86400
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Agents and skills for Claude Code',

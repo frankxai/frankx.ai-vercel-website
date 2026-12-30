@@ -13,8 +13,9 @@ register(
 )
 // Read at import time by lib/contact-intake.ts. Every request is answered below, so nothing is sent.
 process.env.RESEND_API_KEY = 'test-key'
-delete process.env.NOTION_TOKEN
-delete process.env.SLACK_WEBHOOK_URL
+process.env.NOTION_TOKEN = 'test-token'
+process.env.NOTION_INQUIRIES_DB_ID = 'test-db'
+process.env.SLACK_WEBHOOK_URL = 'https://slack.test/hook'
 process.env.VERCEL = '1'
 
 const read = (path) => readFile(new URL(path, root), 'utf8')
@@ -108,41 +109,82 @@ const person = { name: 'Test Visitor', email: 'visitor@example.com', company: ''
 const project = { ...person, message: 'We want our contracts searchable by the legal team.', offerId: 'sprint', offer: 'Architecture Sprint' }
 const application = { ...person, focus: 'AI Architecture', situation: 'I lead a small team and need a second opinion.' }
 
-function mail(t, status = 200) {
-  return t.mock.method(globalThis, 'fetch', async () => new Response('{"id":"x"}', { status }))
+const PROVIDER = { 'api.resend.com': 'email', 'api.notion.com': 'record', 'slack.test': 'slack' }
+/** Answers every provider. `down` names the ones that fail. */
+function providers(t, ...down) {
+  return t.mock.method(globalThis, 'fetch', async (url) => {
+    const name = PROVIDER[new URL(url).hostname]
+    assert.ok(name, `unexpected request to ${url}`)
+    return new Response('{"id":"x"}', { status: down.includes(name) ? 500 : 200 })
+  })
 }
 const sent = (mock) => mock.mock.calls.map((call) => ({ url: String(call.arguments[0]), body: String(call.arguments[1]?.body ?? '') }))
 
-test('a studio enquiry reaches Frank with the engagement named, and the visitor gets a receipt', async (t) => {
-  const mock = mail(t)
-  const response = await post(studio, project)
-  assert.equal(response.status, 200)
-  assert.deepEqual(await response.json(), { success: true, ackSent: true })
-  const mails = sent(mock)
-  assert.equal(mails.length, 2)
-  assert.match(mails[0].body, /About: Architecture Sprint/)
-  assert.match(mails[1].body, /visitor@example\.com/)
-})
+const FORMS = [
+  { name: 'studio', handler: studio, body: project, holds: /Architecture Sprint/ },
+  { name: 'coaching', handler: coaching, body: application, holds: /Focus: AI Architecture/ },
+]
+const ALL_DOWN = ['email', 'record', 'slack']
 
-test('a coaching application is delivered and subscribes nobody', async (t) => {
-  const mock = mail(t)
-  const response = await post(coaching, application)
-  assert.equal(response.status, 200)
-  assert.ok(sent(mock).length > 0)
-  assert.ok(sent(mock).every(({ url }) => !url.includes('/audiences/')))
-})
-
-test('a failed delivery is reported as a failure', async (t) => {
-  mail(t, 500)
-  for (const [handler, body] of [[studio, project], [coaching, application]]) {
+test('both forms email Frank, keep a record, ping Slack and send the visitor a receipt', async (t) => {
+  for (const { name, handler, body, holds } of FORMS) {
+    const mock = providers(t)
     const response = await post(handler, body)
-    assert.equal(response.status, 500)
-    assert.match((await response.json()).error, /frank@frankx\.ai/)
+    assert.equal(response.status, 200, name)
+    assert.deepEqual(await response.json(), { success: true, ackSent: true }, name)
+    const calls = sent(mock)
+    const to = (host) => calls.filter(({ url }) => new URL(url).hostname === host)
+    assert.equal(calls.length, 4, name)
+    const [toFrank, receipt] = to('api.resend.com').map((call) => JSON.parse(call.body))
+    assert.equal(toFrank.reply_to, person.email, name)
+    assert.match(toFrank.text, holds, name)
+    assert.equal(receipt.to, person.email, name)
+    const record = JSON.parse(to('api.notion.com')[0].body).properties
+    assert.equal(record.Email.email, person.email, name)
+    assert.match(record.Message.rich_text.map((part) => part.text.content).join(''), holds, name)
+    assert.equal(to('slack.test').length, 1, name)
+    mock.mock.restore()
+  }
+})
+
+test('the answer is true when only some providers work', async (t) => {
+  const cases = [
+    { down: ['record', 'slack'], status: 200, ackSent: true },
+    // Recorded in Notion, but no receipt can be sent, so the form must not mention one.
+    { down: ['email'], status: 200, ackSent: false },
+    // A Slack ping alone is not a delivery.
+    { down: ['email', 'record'], status: 500 },
+    { down: ALL_DOWN, status: 500 },
+  ]
+  for (const { name, handler, body } of FORMS) {
+    for (const { down, status, ackSent } of cases) {
+      const mock = providers(t, ...down)
+      const response = await post(handler, body)
+      const label = `${name}, down: ${down}`
+      assert.equal(response.status, status, label)
+      const json = await response.json()
+      if (status === 200) assert.deepEqual(json, { success: true, ackSent }, label)
+      else {
+        assert.equal(json.success, undefined, label)
+        assert.match(json.error, /frank@frankx\.ai/, label)
+      }
+      mock.mock.restore()
+    }
+  }
+})
+
+test('an unknown engagement is filed as a general enquiry, inherited property names included', async (t) => {
+  for (const offerId of ['constructor', 'toString', '__proto__', 'nothing', undefined]) {
+    const mock = providers(t)
+    const response = await post(studio, { ...project, offerId })
+    assert.equal(response.status, 200, String(offerId))
+    assert.match(JSON.parse(sent(mock)[0].body).text, /Intent:\s+general/, String(offerId))
+    mock.mock.restore()
   }
 })
 
 test('incomplete and refused forms send nothing and say why', async (t) => {
-  const mock = mail(t)
+  const mock = providers(t)
   const cases = [
     [studio, { ...project, message: 'Too short' }, 400],
     [studio, { ...project, name: undefined }, 400],
@@ -163,13 +205,14 @@ test('incomplete and refused forms send nothing and say why', async (t) => {
   assert.equal(mock.mock.callCount(), 0)
 })
 
-test('one visitor cannot flood the form', async (t) => {
-  mail(t)
+test('one visitor cannot flood the form, and a refused request reaches no provider', async (t) => {
+  const mock = providers(t)
   const same = () =>
     studio(new NextRequest('https://example.com/api', { method: 'POST', headers: { 'x-forwarded-for': '198.51.100.9' }, body: JSON.stringify(project) }))
   const statuses = []
   for (let i = 0; i < 6; i++) statuses.push((await same()).status)
   assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429])
+  assert.equal(mock.mock.callCount(), 5 * 4)
 })
 
 test('the engagements are readable with reduced motion: nothing on the page starts hidden', async () => {

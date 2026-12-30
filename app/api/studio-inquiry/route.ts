@@ -20,8 +20,9 @@ export async function POST(request: NextRequest) {
     const message = text(body.message)
     if (message.length < 20) return { error: 'Please describe the project in a few sentences, so the reply can be specific.' }
     const offer = text(body.offer).slice(0, 100)
+    const offerId = text(body.offerId)
     return {
-      intent: INTENT[text(body.offerId)] ?? 'general',
+      intent: Object.hasOwn(INTENT, offerId) ? INTENT[offerId] : 'general',
       message: `STUDIO ENQUIRY\nAbout: ${offer || 'Not sure yet'}\n\n${message}`,
       source: '/work-with-me',
     }

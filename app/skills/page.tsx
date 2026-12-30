@@ -183,7 +183,7 @@ export default function SkillsPage() {
             copy the command. These six are free and MIT licensed, and you can read each one first.
           </p>
           <a href="#results" className={`mt-5 hidden text-base sm:inline-block ${textLink}`}>
-            See how seven of them tested
+            See the test scores, including the failures
           </a>
         </div>
         <InstallPanel />
@@ -201,6 +201,10 @@ export default function SkillsPage() {
             <p className="mt-4 text-base leading-relaxed text-white/75">
               There were at most four runs per side, so read a gap as a hint. The two that improved most are{' '}
               <span translate="no" className="whitespace-nowrap">langgraph-patterns</span> and <span translate="no" className="whitespace-nowrap">ai-architect-review</span>.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-white/75">
+              Four of the six skills you can install above are in the table, and one of those four had an invalid test.{' '}
+              <span translate="no" className="whitespace-nowrap">nextjs-expert</span> and <span translate="no" className="whitespace-nowrap">model-routing</span> have no score yet.
             </p>
             <a href={evalResultsUrl} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-block text-base ${textLink}`}>
               Read the method and every failure
@@ -231,9 +235,9 @@ export default function SkillsPage() {
             </tbody>
           </table>
           <div className="min-w-0 border-t border-white/10 pt-8">
-            <h3 className="text-lg font-semibold text-white">Hear when one passes</h3>
+            <h3 className="text-lg font-semibold text-white">Get the FrankX newsletter</h3>
             <p className="mb-5 mt-2 text-base leading-relaxed text-white/75">
-              I will write up the next test run in the FrankX newsletter, whichever way it goes.
+              Research, builds and field notes, sent occasionally.
             </p>
             <EmailSignup compact listType="newsletter" source="skills-hub" buttonText="Subscribe" />
           </div>

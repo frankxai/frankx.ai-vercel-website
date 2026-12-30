@@ -4,7 +4,7 @@ import { labIsOpen } from '@/data/offers'
 import StudioClient from './StudioClient'
 
 // The Lab leaves this page on its first day, so the page is rebuilt once a day.
-export const revalidate = 86400
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'AI Architecture Studio',
