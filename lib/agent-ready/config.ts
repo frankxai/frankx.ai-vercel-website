@@ -76,6 +76,47 @@ const config: SiteConfig = {
       "annotations": { "readOnlyHint": true }
     },
     {
+      "name": "frankx_list_offers",
+      "description": "List what Frank Riemer offers today, from the free guide to architecture work, each with its price, what is included and the page URL. Closed offers are left out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 20, "description": "Maximum number of offers to return (1-20, default 20)" },
+          "freeOnly": { "type": "boolean", "default": false, "description": "Set true to return only offers that cost nothing (default false)" }
+        },
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "frankx_recommend_offer",
+      "description": "Return the one offer Frank would propose for a situation, with the reason and what could come later. Uses the same fixed rules as https://frankx.ai/start and answers with something free when that is enough.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "answer": { "type": "string", "enum": ["only-me", "others", "new", "running", "one-system", "whole-business", "one-decision", "every-month"], "description": "The answer that matches what the person said" }
+        },
+        "required": ["answer"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "frankx_prepare_enquiry",
+      "description": "Prepare a message to Frank Riemer for a person to send. Returns the page to open and the text to paste. It sends nothing, books nothing and stores nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offer": { "type": "string", "enum": ["guide", "question", "lab", "assessment", "sprint", "partner", "foundry", "circle"], "description": "Offer id from frankx_list_offers" },
+          "job": { "type": "string", "minLength": 20, "maxLength": 2500, "description": "What the system should do and what exists today, in the words of the person" },
+          "question": { "type": "string", "maxLength": 400, "description": "One thing the person wants answered" }
+        },
+        "required": ["offer", "job"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
       "name": "frankx_list_products",
       "description": "List the products and programs shown on frankx.ai, each with its name, a one-line headline and the product page URL. Pricing and availability live on the page, not in this response.",
       "inputSchema": {
