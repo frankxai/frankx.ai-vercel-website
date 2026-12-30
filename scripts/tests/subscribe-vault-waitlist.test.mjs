@@ -62,7 +62,7 @@ const PROGRAM_NOT_ALLOWED = {
   ok: false, status: 400, json: async () => ({ accepted: false, error: 'program_not_allowed' }),
 }
 
-async function subscribe(body, { growth = ACCEPTED, createStatus = 200, patchStatus = 200 } = {}) {
+async function subscribe(body, { growth = ACCEPTED, createStatus = 200, emailStatus = 200 } = {}) {
   const calls = []
   const route = loadSubscribeRoute(async (url, options = {}) => {
     calls.push({ url: String(url), method: options.method, body: options.body ? JSON.parse(options.body) : undefined })
@@ -70,8 +70,8 @@ async function subscribe(body, { growth = ACCEPTED, createStatus = 200, patchSta
     if (String(url).endsWith('/contacts')) {
       return { ok: createStatus < 400, status: createStatus, json: async () => ({ id: 'contact-1' }) }
     }
-    if (options.method === 'PATCH' && !String(url).endsWith('/topics')) {
-      return { ok: patchStatus < 400, status: patchStatus, json: async () => ({}) }
+    if (String(url).endsWith('/emails')) {
+      return { ok: emailStatus < 400, status: emailStatus, json: async () => ({}) }
     }
     return { ok: true, status: 200, json: async () => ({}) }
   })
@@ -150,20 +150,27 @@ test('an application is still kept when Growth Core does not know the Vault prog
   assert.deepEqual(emailsSent(calls), [])
 })
 
-test('an existing contact who applies has the application written to that contact, topics untouched', async () => {
+test('an existing contact who applies is sent to the operator and nothing stored is overwritten', async () => {
   const { response, calls } = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 409 })
 
   assert.equal(response.status, 200)
-  const patches = calls.filter((call) => call.method === 'PATCH')
-  assert.equal(patches.length, 1)
-  assert.equal(patches[0].url, 'https://api.resend.com/contacts/applicant%40example.invalid')
-  assert.deepEqual(patches[0].body, {
-    properties: {
-      source: 'reality-architect-vault-waitlist',
-      referrer: 'realityarchitect.ai/apply',
-      intention: APPLICATION.intention,
-    },
-  })
+  assert.equal(calls.some((call) => call.method === 'PATCH'), false)
+  const emails = emailsSent(calls)
+  assert.equal(emails.length, 1)
+  const [message] = emails.map((call) => call.body ?? call)
+  assert.notEqual(message.to, APPLICATION.email)
+  assert.equal(message.reply_to, APPLICATION.email)
+  assert.ok(message.text.includes(APPLICATION.intention))
+})
+
+test('only the Vault list may skip Growth Core', async () => {
+  const { response, calls } = await subscribe(
+    { email: 'reader@example.invalid', listType: 'newsletter' },
+    { growth: PROGRAM_NOT_ALLOWED },
+  )
+
+  assert.equal(response.status, 503)
+  assert.equal(calls.some((call) => call.url.includes('resend.com')), false)
 })
 
 test('an application that no store kept is reported as failed, never as success', async () => {
@@ -171,8 +178,8 @@ test('an application that no store kept is reported as failed, never as success'
   assert.equal(unlabelled.response.status, 503)
   assert.equal(unlabelled.calls.filter((call) => call.url.endsWith('/contacts')).length, 1)
 
-  const unpatched = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 409, patchStatus: 422 })
-  assert.equal(unpatched.response.status, 503)
+  const undelivered = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 409, emailStatus: 500 })
+  assert.equal(undelivered.response.status, 503)
 })
 
 test('any other Growth Core failure still stops the signup before a contact is created', async () => {

@@ -61,6 +61,8 @@ const LIST_CONFIG: Record<string, { topics: string[] }> = {
 // one. They are stored and segmented like any other signup but receive no
 // welcome email, so the generic newsletter welcome can never reach them.
 const NO_AUTO_REPLY_LISTS = new Set(['reality-architect-vault-waitlist'])
+// Lists that may be kept in Resend alone while Growth Core has no program for them.
+const RESEND_ONLY_LISTS = new Set(['reality-architect-vault-waitlist'])
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_EMAIL_LEN = 320
@@ -133,7 +135,7 @@ async function captureGrowthLead(request: NextRequest, input: GrowthCaptureInput
       // Growth Core has no program for this list, so retrying never helps. Let Resend
       // keep the signup; `resendOnly` makes POST refuse to report success unless
       // Resend kept the details.
-      if (result?.error === 'program_not_allowed') {
+      if (result?.error === 'program_not_allowed' && RESEND_ONLY_LISTS.has(input.listType)) {
         return { ok: true, status: response.status, resendOnly: true }
       }
       return { ok: false, status: response.status === 429 ? 429 : 503 }
@@ -377,14 +379,28 @@ async function createContact(body: ContactBody) {
   })
 }
 
-async function updateContactProperties(email: string, properties: Record<string, string>) {
-  return fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
-    method: 'PATCH',
-    headers: {
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ properties }),
+// The signup form cannot prove who owns an email, so an application for an existing
+// contact goes to the operator and never overwrites what that contact already has.
+async function sendApplicationToOperator(input: {
+  email: string
+  name: string
+  listType: string
+  source: string
+  intention: string
+}) {
+  await sendEmail({
+    to: process.env.MVU_ALERT_EMAIL || 'friemerx@gmail.com',
+    reply_to: input.email,
+    subject: `Application from an existing contact (${input.listType})`,
+    text: [
+      `Email: ${input.email}`,
+      `Name: ${input.name || 'not given'}`,
+      `Source: ${input.source || 'not given'}`,
+      '',
+      input.intention || 'No details given.',
+      '',
+      'This email is the only record of the application. The sender has not been verified.',
+    ].join('\n'),
   })
 }
 
@@ -566,15 +582,18 @@ export async function POST(request: NextRequest) {
 
     let resendResponse = await createContact(fullBody)
 
-    // No other store has this signup, so an existing contact gets the new details
-    // and a contact stripped of its properties does not count as stored.
+    // No other store has this signup. A contact stripped of its properties does not
+    // count as stored, and an existing contact's application is kept by email.
     if (growthCapture.resendOnly && (resendResponse.status === 409 || resendResponse.status === 422)) {
-      const updated =
-        resendResponse.status === 409
-          ? await updateContactProperties(email, properties).catch(() => null)
-          : null
-      if (!updated?.ok) {
-        console.error('Signup not stored anywhere:', listType, resendResponse.status, updated?.status)
+      let kept = false
+      if (resendResponse.status === 409) {
+        kept = await sendApplicationToOperator({ email, name, listType, source, intention }).then(
+          () => true,
+          () => false,
+        )
+      }
+      if (!kept) {
+        console.error('Signup not stored anywhere:', listType, resendResponse.status)
         return NextResponse.json(
           { error: 'Subscription storage is temporarily unavailable. Please try again.' },
           { status: 503 },
