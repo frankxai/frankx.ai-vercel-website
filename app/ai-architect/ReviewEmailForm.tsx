@@ -77,13 +77,13 @@ export default function ReviewEmailForm({ answers }: { answers: ReviewAnswers | 
       <div role="status">
         {state === 'sent' ? (
           <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-            Check your inbox, and the spam folder if it is not there in a few minutes. Three more
+            Check your inbox. If nothing arrives in a few minutes, look in the spam folder. Three more
             emails follow, on day 2, day 5 and day 9.
           </p>
         ) : null}
         {state === 'sent-once' ? (
           <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-            Check your inbox, and the spam folder if it is not there in a few minutes. This is one
+            Check your inbox. If nothing arrives in a few minutes, look in the spam folder. This is one
             email. Nothing else changes about the emails you get from me.
           </p>
         ) : null}
