@@ -8,12 +8,13 @@ import {
   SPRINT_FROM_EUR,
   formatEur,
 } from '@/data/founders-circle-tiers'
-import { createMetadata } from '@/lib/seo'
+import { createMetadata, siteConfig } from '@/lib/seo'
 
 const platinumPrice = formatEur(PLATINUM_FROM_EUR)
 const sprintPrice = formatEur(SPRINT_FROM_EUR)
 const quarterPrice = formatEur(CIRCLE_QUARTER_EUR)
 const applyHref = '/founders-circle/apply?tier=platinum'
+const pageUrl = new URL('/founders-circle/platinum', siteConfig.url).toString()
 
 export const metadata = createMetadata({
   title: 'Founder’s Circle Platinum: AI architecture sprint and advisory quarter',
@@ -70,13 +71,13 @@ const serviceJsonLd = {
   '@type': 'Service',
   name: 'Founder’s Circle Platinum',
   serviceType: 'AI architecture and advisory',
-  url: 'https://frankx.ai/founders-circle/platinum',
+  url: pageUrl,
   description:
     'An AI architecture sprint for one use case, followed by one quarter of advisory with Frank Riemer.',
-  provider: { '@type': 'Person', name: 'Frank Riemer', url: 'https://frankx.ai/frank-riemer' },
+  provider: { '@type': 'Person', name: 'Frank Riemer', url: new URL('/frank-riemer', siteConfig.url).toString() },
   offers: {
     '@type': 'Offer',
-    url: 'https://frankx.ai/founders-circle/platinum',
+    url: pageUrl,
     priceSpecification: {
       '@type': 'PriceSpecification',
       minPrice: PLATINUM_FROM_EUR,
