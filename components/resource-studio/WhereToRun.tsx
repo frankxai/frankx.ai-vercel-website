@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { decide, decisionMemo, decisionSummary, euro, QUESTIONS, SAMPLE_ANSWERS, type Answers, type QuestionId } from '../../lib/resource-studio/where-to-run.ts'
+import { NumberField } from './NumberField.tsx'
 import { Header, Icon, Invitation, TakeAway, useHost } from './parts.tsx'
 import { Threads, type Thread } from './Threads.tsx'
 
@@ -121,19 +122,7 @@ export function WhereToRun() {
                 <span>{a.label}</span>
                 <span className="rs-amount">
                   <span aria-hidden="true">{a.unit}</span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={0}
-                    step="any"
-                    name={a.id}
-                    autoComplete="off"
-                    value={answers[a.id] ?? ''}
-                    onChange={(e) => {
-                      const n = e.target.valueAsNumber
-                      change({ [a.id]: Number.isFinite(n) ? n : null } as Partial<Answers>, false)
-                    }}
-                  />
+                  <NumberField name={a.id} value={answers[a.id]} whole={a.unit === '€'} max={1_000_000_000} onValue={(n) => change({ [a.id]: n } as Partial<Answers>, false)} />
                 </span>
               </label>
             ))}

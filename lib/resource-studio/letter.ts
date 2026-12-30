@@ -35,12 +35,6 @@ export function passMark(l: DecisionLetter): number | null {
 export const readyLetter = (l: Record<LetterNumber, number | null>) =>
   (['tasks', 'minutes', 'hourly', 'price'] as const).every((k) => (l[k] ?? 0) > 0) && l.usable !== null && l.check !== null
 
-/** Whole numbers take 15,000 and 15.000 alike. Minutes and hours take a decimal, with a point or a comma. */
-export function readNumber(text: string, whole: boolean): number | null {
-  const clean = whole ? text.replace(/\D/g, '') : text.replace(',', '.')
-  return clean === '' || !Number.isFinite(Number(clean)) ? null : Number(clean)
-}
-
 const count = (n: number) => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString('en-GB')
 export const euro = (n: number) => `€${Math.round(n).toLocaleString('en-GB')}`
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)

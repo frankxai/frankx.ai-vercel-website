@@ -5,7 +5,7 @@
  * file they download are never properties. frankx.ai sends these through `trackEvent`; the
  * Cloudflare experiment posts them to its own Worker. Both call `readEvent`.
  */
-const RESOURCE = ['commitment-check', 'where-to-run', 'payback', 'letter'] as const
+const RESOURCE = ['commitment-check', 'where-to-run', 'payback', 'letter', 'twenty-cases'] as const
 const OFFER = ['strategy', 'mentorship'] as const
 
 export const EVENT_VALUES = {

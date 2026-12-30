@@ -10,7 +10,9 @@ import { Icon, useHost, WorkbookLink } from './parts.tsx'
 
 /** The same number, three times: guessed by you, checked by me, counted on real cases. */
 export function Ways({ letter, onChoose }: { letter: DecisionLetter | null; onChoose: (way: Exclude<Depth, 'free'>) => void }) {
-  const { track, sprintOpen } = useHost()
+  const { track, sprintOpen, studioOpen, host } = useHost()
+  /** The 20-case test is a page of frankx.ai. The private host does not have it. */
+  const test = host === 'frankx' && studioOpen
   const [copied, setCopied] = useState('')
   const r = letter && readLetter(letter, sprintOpen)
   const n = letter ? letter.usable : 12
@@ -39,11 +41,20 @@ export function Ways({ letter, onChoose }: { letter: DecisionLetter | null; onCh
           <p className="rs-way-n">You count it</p>
           <div>
             {r?.suggests === 'free' && pick}
-            <h3>Do it yourself with the workbook</h3>
-            <p>A sheet for your 20 cases, the same sum with running costs, and a page for the decision. A finished example is inside. No email needed.</p>
+            <h3>{test ? 'Score your 20 cases yourself' : 'Do it yourself with the workbook'}</h3>
+            <p>
+              {test
+                ? 'Mark each result as you go and get a verdict with the terms to ask for in the contract. Prefer a spreadsheet? The workbook does the same sum. No email needed.'
+                : 'A sheet for your 20 cases, the same sum with running costs, and a page for the decision. A finished example is inside. No email needed.'}
+            </p>
           </div>
           <div className="rs-way-end">
             <strong>Free</strong>
+            {test && (
+              <a href="/resources/twenty-cases" className="rs-text-link" onClick={() => seen('free')}>
+                Open the 20-case test
+              </a>
+            )}
             <span onClick={() => seen('free')}>
               <WorkbookLink book="decision" from="offer" className="rs-text-link">
                 Download the workbook
@@ -120,6 +131,7 @@ const MARK: Record<Outcome, string> = { usable: '✓', price: '€', date: 'D', 
 
 /** What a sprint finds out: twenty results you can look at, and the one cause that changes the answer. */
 export function SprintVerdict({ example }: { example: DecisionLetter }) {
+  const { host } = useHost()
   const [fixed, setFixed] = useState(false)
   const list = fixed ? SPRINT_SAMPLE.map(afterFix) : SPRINT_SAMPLE
   const [first, second] = [usableIn(SPRINT_SAMPLE), usableIn(SPRINT_SAMPLE.map(afterFix))]
@@ -201,6 +213,14 @@ export function SprintVerdict({ example }: { example: DecisionLetter }) {
       </ol>
       <p className="rs-note">
         <Icon name="check" /> The clock starts when your cases arrive. The test, the scores and the verdict are yours to keep.
+        {host === 'frankx' && (
+          <>
+            {' '}
+            <a href="/advisory/sprint-example" className="rs-text-link">
+              Read a finished sprint, all 20 cases
+            </a>
+          </>
+        )}
       </p>
     </section>
   )

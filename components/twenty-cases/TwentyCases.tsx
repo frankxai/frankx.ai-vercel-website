@@ -5,10 +5,10 @@ import Link from 'next/link'
 
 import { trackEvent } from '@/lib/analytics'
 import { minutesOf, priceOf } from '@/lib/resource-studio/offers'
-import { MAX_INPUT } from '@/lib/resource-studio/payback'
 import { saveSessionContext } from '@/lib/sessions/context'
 import { CASES, CAUSES, EXAMPLE_CASES, EXAMPLE_MONTHS, EXAMPLE_WORK, MONTHS, monthsAt, read, score, summary, yearsLabel, type Case, type Cause, type Result, type Work } from '@/lib/twenty-cases/test'
 
+import { NumberField } from '../resource-studio/NumberField'
 import { TakeAway } from '../resource-studio/parts'
 import { Bridge, Ruler } from './Bridge'
 
@@ -105,21 +105,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
   const box = (field: keyof Work, unit = '') => (
     <span className="rs-inline">
       {unit && <span aria-hidden="true">{unit}</span>}
-      <input
-        type="number"
-        inputMode="decimal"
-        min={0}
-        step="any"
-        name={field}
-        autoComplete="off"
-        aria-label={FIELD[field]}
-        style={{ width: `${Math.max(String(draft[field] ?? '').length, 2) + 0.8}ch` }}
-        value={draft[field] ?? ''}
-        onChange={(e) => {
-          const v = e.target.valueAsNumber
-          setDraft((d) => ({ ...d, [field]: Number.isFinite(v) ? Math.min(Math.max(v, 0), MAX_INPUT) : null }))
-        }}
-      />
+      <NumberField label={FIELD[field]} name={field} value={draft[field]} whole={field !== 'minutes' && field !== 'check'} room={0.8} onValue={(v) => setDraft((d) => ({ ...d, [field]: v }))} />
     </span>
   )
 

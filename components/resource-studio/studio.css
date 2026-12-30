@@ -217,7 +217,7 @@ body:has(.rs-shell[data-host='frankx']), #main:has(.rs-shell) { overflow-x: clip
 .rs-presets button[aria-pressed='true'] { color: var(--rs-text); font-weight: 600; text-decoration: underline 2px var(--rs-accent); }
 .rs-letter .rs-inline { line-height: 1.12; font-weight: 500; border-bottom-width: 2px; }
 .rs-letter .rs-inline input { width: var(--w); padding-inline: 0.12em; letter-spacing: inherit; }
-@supports (field-sizing: content) { .rs-letter .rs-inline input { width: auto; min-width: 0.6em; max-width: 100%; field-sizing: content; } }
+@supports (field-sizing: content) { .rs-letter .rs-inline input { --field-w: auto; width: auto; min-width: 0.6em; max-width: 100%; field-sizing: content; } }
 .rs-letter .rs-inline[data-empty] { min-width: 1.6em; border-color: var(--rs-warn); }
 .rs-letter .rs-words input { text-align: left; }
 .rs-letter .rs-pick { position: relative; max-width: 100%; }

@@ -20,6 +20,12 @@ export function payback(i: PaybackInput): PaybackResult {
 export const weaker = (i: PaybackInput): PaybackInput => ({ ...i, usable: Math.max(i.usable - 20, 0), check: i.check * 1.5 })
 
 export const MAX_INPUT = 10_000_000
+/** Whole numbers take 15,000 and 15.000 alike. Minutes and hours take a decimal, with a point or a comma. */
+export function readNumber(text: string, whole: boolean): number | null {
+  const clean = whole ? text.replace(/\D/g, '') : text.replace(',', '.')
+  return clean === '' || !Number.isFinite(Number(clean)) ? null : Number(clean)
+}
+
 /** A running cost, a share or a checking time may be zero. A task, its length, its cost and a price may not. */
 export const complete = (d: Record<PaybackField, number | null>): d is PaybackInput =>
   Object.values(d).every((v) => v !== null) && [d.tasks, d.minutes, d.hourly, d.price].every((v) => v !== null && v > 0)

@@ -50,6 +50,13 @@ function Navigation({ current }: { current: string }) {
             <Item id="where-to-run" current={current} />
           </>
         )}
+        {host === 'frankx' && studioOpen && (
+          <li>
+            <Link href="/resources/twenty-cases" aria-current={current === '/resources/twenty-cases' ? 'page' : undefined}>
+              20-case test
+            </Link>
+          </li>
+        )}
         {host === 'frankx' &&
           FRANKX_TOOLS.map((t) => (
             <li key={t.path}>

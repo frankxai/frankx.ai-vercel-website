@@ -2,8 +2,8 @@
 
 import { useState, type CSSProperties, type ReactNode } from 'react'
 
-import { MAX_INPUT } from '../../lib/resource-studio/payback.ts'
-import { CASES, LETTERS, readCareer, readNumber, readLetter, readyLetter, STARTS, type CareerLetter, type DecisionLetter, type LetterNumber, type Start } from '../../lib/resource-studio/letter.ts'
+import { CASES, LETTERS, readCareer, readLetter, readyLetter, STARTS, type CareerLetter, type DecisionLetter, type LetterNumber, type Start } from '../../lib/resource-studio/letter.ts'
+import { NumberField } from './NumberField.tsx'
 import { Icon } from './parts.tsx'
 
 export type LetterDraft = Record<LetterNumber, number | null> & { work: string }
@@ -18,29 +18,12 @@ const LABEL: Record<LetterNumber, string> = {
   check: 'Minutes to check one result',
 }
 
-/** A number inside a sentence. What is typed stays as typed; it is tidied when you leave the field. */
-function Num({ label, value, unit = '', max = MAX_INPUT, whole = false, onChange }: { label: string; value: number | null; unit?: string; max?: number; whole?: boolean; onChange: (v: number | null) => void }) {
-  const [typing, setTyping] = useState<string | null>(null)
-  const shown = typing ?? (value === null ? '' : value.toLocaleString('en-GB', { useGrouping: whole }))
+function Num({ unit = '', ...field }: { label: string; value: number | null; unit?: string; max?: number; whole?: boolean; onChange: (v: number | null) => void }) {
+  const { onChange, ...rest } = field
   return (
-    <span className="rs-inline" data-empty={value === null || undefined}>
+    <span className="rs-inline" data-empty={field.value === null || undefined}>
       {unit && <span aria-hidden="true">{unit}</span>}
-      <input
-        type="text"
-        inputMode={whole ? 'numeric' : 'decimal'}
-        autoComplete="off"
-        aria-label={label}
-        style={{ '--w': `${Math.max(shown.length, 1) + 0.5}ch` } as CSSProperties}
-        value={shown}
-        onFocus={(e) => e.currentTarget.select()}
-        onBlur={() => setTyping(null)}
-        onChange={(e) => {
-          const text = e.target.value.replace(/[^\d.,]/g, '').slice(0, 11)
-          setTyping(text)
-          const n = readNumber(text, whole)
-          onChange(n === null ? null : Math.min(n, max))
-        }}
-      />
+      <NumberField {...rest} onValue={onChange} room={0.5} />
     </span>
   )
 }

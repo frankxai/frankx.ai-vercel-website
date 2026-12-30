@@ -3,7 +3,8 @@
 import { useState } from 'react'
 
 import { minutesOf, priceOf } from '../../lib/resource-studio/offers.ts'
-import { complete, MAX_INPUT, monthsLabel, payback, PAYBACK_EXAMPLE, paybackSummary, verdict, weaker, type PaybackField, type PaybackInput } from '../../lib/resource-studio/payback.ts'
+import { complete, monthsLabel, payback, PAYBACK_EXAMPLE, paybackSummary, verdict, weaker, type PaybackField, type PaybackInput } from '../../lib/resource-studio/payback.ts'
+import { NumberField } from './NumberField.tsx'
 import { OfferLink, useHost, WorkbookLink } from './parts.tsx'
 
 type Draft = Record<PaybackField, number | null>
@@ -30,28 +31,17 @@ export function Payback() {
   const longest = Math.max(base.months ?? 0, low.months ?? 0)
   const scale = longest <= 9 ? 12 : longest <= 18 ? 24 : longest <= 30 ? 36 : 60
 
-  const set = (field: PaybackField, value: number) => {
+  const set = (field: PaybackField, value: number | null) => {
     if (!used) {
       setUsed(true)
       track('resource_used', { resource: 'payback', with: 'own' })
     }
-    setDraft((d) => ({ ...d, [field]: Number.isFinite(value) ? Math.min(Math.max(value, 0), MAX_INPUT) : null }))
+    setDraft((d) => ({ ...d, [field]: value }))
   }
   const box = (field: PaybackField, unit = '') => (
     <span className="rs-inline">
       {unit && <span aria-hidden="true">{unit}</span>}
-      <input
-        type="number"
-        inputMode="decimal"
-        min={0}
-        step="any"
-        name={field}
-        autoComplete="off"
-        aria-label={LABEL[field]}
-        style={{ width: `${Math.max(String(draft[field] ?? '').length, 2) + 0.8}ch` }}
-        value={draft[field] ?? ''}
-        onChange={(e) => set(field, e.target.valueAsNumber)}
-      />
+      <NumberField label={LABEL[field]} name={field} value={draft[field]} whole={field !== 'minutes' && field !== 'check'} room={0.8} onValue={(v) => set(field, v)} />
     </span>
   )
   const bar = (label: string, months: number | null, tone: 'good' | 'warn') => (
