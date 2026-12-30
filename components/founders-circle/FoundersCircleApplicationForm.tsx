@@ -1,7 +1,8 @@
 'use client'
 
-import { type ChangeEvent, FormEvent, useRef, useState } from 'react'
+import { type ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react'
 
+import { CIRCLE_QUARTER_EUR, PLATINUM_FROM_EUR, formatEur } from '@/data/founders-circle-tiers'
 import { trackEvent } from '@/lib/analytics'
 import { SPAM_CHECK_CODE, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
@@ -12,6 +13,11 @@ const founderContexts = [
   { value: 'executive', label: 'C-level operator' },
   { value: 'advisor', label: 'Investor or family-office advisor' },
   { value: 'other', label: 'Another decision-making role' },
+] as const
+
+const tierOptions = [
+  { value: 'gold', label: `Gold: one quarter, ${formatEur(CIRCLE_QUARTER_EUR)}` },
+  { value: 'platinum', label: `Platinum: sprint and quarter, from ${formatEur(PLATINUM_FROM_EUR)}` },
 ] as const
 
 const timingOptions = [
@@ -32,6 +38,7 @@ const inputClass =
   'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/35 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-rose-400/65 disabled:opacity-50'
 
 const initialForm = {
+  tier: 'gold',
   name: '',
   email: '',
   company: '',
@@ -54,6 +61,11 @@ export function FoundersCircleApplicationForm() {
   const [ackSent, setAckSent] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const hasStarted = useRef(false)
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('tier') === 'platinum')
+      setForm((current) => ({ ...current, tier: 'platinum' }))
+  }, [])
 
   const set =
     (key: Exclude<keyof typeof form, 'consent'>) =>
@@ -231,6 +243,35 @@ export function FoundersCircleApplicationForm() {
             placeholder="https://company.com…"
           />
         </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor="circle-tier"
+          className="mb-2 block text-sm font-medium text-white/72"
+        >
+          Level
+        </label>
+        <select
+          id="circle-tier"
+          name="tier"
+          autoComplete="off"
+          required
+          value={form.tier}
+          onChange={set('tier')}
+          disabled={status === 'loading'}
+          className={inputClass}
+        >
+          {tierOptions.map((option) => (
+            <option
+              key={option.value}
+              value={option.value}
+              className="bg-[#111113]"
+            >
+              {option.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>
