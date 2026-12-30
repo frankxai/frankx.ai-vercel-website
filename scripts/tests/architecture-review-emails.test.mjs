@@ -116,6 +116,9 @@ test('each email can stop exactly the emails after it', async () => {
   assert.deepEqual(stopIds(day2), [uuid(2), uuid(1)])
   assert.deepEqual(stopIds(day5), [uuid(1)])
   assert.equal(stopIds(day9), null)
+  // /newsletter does nothing for an address already on file, so the last email must not send them there.
+  assert.match(day9.text, /\/newsletter\/preferences$/m)
+  assert.doesNotMatch(day9.text, /\/newsletter$/m)
   assert.match(result.headers['List-Unsubscribe'], /stop-emails/)
 })
 

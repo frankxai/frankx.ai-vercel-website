@@ -171,8 +171,9 @@ export function reviewFollowUps(paid: PaidStep): FollowUp[] {
           'If the decision is expensive and you want me to review it with you, my services and prices are here:',
           `${SITE}/work-with-me`,
           '',
-          'This request did not add you to my newsletter. If you want it, sign up here:',
-          `${SITE}/newsletter`,
+          // Not /newsletter: that form changes nothing for an address already on file, and this one is.
+          'This request did not add you to my newsletter. If you want it, choose it here and confirm by email:',
+          `${SITE}/newsletter/preferences`,
           '',
           'Frank',
           '',
