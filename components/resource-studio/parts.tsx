@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ComponentType, type ReactNode } from 'react'
 
 import type { Track } from '../../lib/resource-studio/events.ts'
-import { ADDS, minutesOf, priceOf, WORKBOOKS, type SessionKey, type WorkbookId } from '../../lib/resource-studio/offers.ts'
+import { ADDS, minutesOf, WORKBOOKS, type SessionKey, type WorkbookId } from '../../lib/resource-studio/offers.ts'
 import { hrefFor, pageById, type Host, type PageId } from '../../lib/resource-studio/routes.ts'
 import { saveSessionContext } from '../../lib/sessions/context.ts'
 
@@ -162,8 +162,8 @@ export function Invitation({ title, children, from, context }: { title: string; 
             See a finished example <Icon name="arrow" />
           </OfferLink>
           <p>
-            <strong>{priceOf('strategy')}</strong>
-            Asking is free.
+            <strong>Read it before you decide</strong>
+            Asking me is free.
           </p>
         </div>
       </div>

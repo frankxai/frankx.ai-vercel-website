@@ -148,12 +148,14 @@ export function OfferPage({ session }: { session: SessionKey }) {
             </p>
             <h1>{offer.headline}</h1>
             <div className="rs-buy">
-              <a href="#request" className="rs-button">
-                {offer.action} <Icon name="arrow" />
+              <a href="#letter-title" className="rs-button">
+                {session === 'strategy' ? 'Put in my numbers' : 'Put in my situation'} <Icon name="down" />
               </a>
               <p>
-                <strong>{priceOf(session)}</strong>
-                Asking is free. You pay after we agree a time.
+                <strong>Free, and you get the answer here</strong>
+                <a href={session === 'strategy' ? '#ways-title' : '#ladder-title'} className="rs-text-link">
+                  See what I add and what it costs
+                </a>
               </p>
             </div>
           </div>
@@ -315,7 +317,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
 
       <div className="rs-covers">
         <section aria-labelledby="included-title">
-          <h2 id="included-title">What the {priceOf(session).split(' ')[0]} session covers</h2>
+          <h2 id="included-title">What the session covers</h2>
           <dl className="rs-timeline">
             {offer.includes.map((stage) => (
               <div key={stage.when}>
@@ -364,7 +366,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
               <PageLink to={other.key} className="rs-text-link">
                 {other.promise.replace(/\.$/, '')}
               </PageLink>
-              , {priceOf(other.key)}.
+              .
             </dd>
           </div>
         </dl>

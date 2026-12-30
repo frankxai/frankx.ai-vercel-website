@@ -1,7 +1,7 @@
 'use client'
 
 import { CLAIMS, INDEPENDENCE, STANDING_LABEL, TRADEMARK_CREDIT } from '../../lib/resource-studio/experience.ts'
-import { ADVISORY_NAME, minutesOf, OFFER_LIST, priceOf, WORKBOOKS, type WorkbookId } from '../../lib/resource-studio/offers.ts'
+import { ADVISORY_NAME, minutesOf, OFFER_LIST, WORKBOOKS, type WorkbookId } from '../../lib/resource-studio/offers.ts'
 import { CANONICAL_ORIGIN, EXISTING_RESOURCES, FRANKX_TOOLS, type PageId } from '../../lib/resource-studio/routes.ts'
 import { Header, Icon, OfferLink, PageLink, useHost, WorkbookLink } from './parts.tsx'
 import { Payback } from './Payback.tsx'
@@ -100,7 +100,7 @@ export function Home() {
                     See a finished example <Icon name="arrow" />
                   </OfferLink>
                   <p>
-                    <strong>{priceOf(o.key)}</strong>
+                    <strong>Read it before you decide</strong>
                     {minutesOf(o.key)} minutes, one to one
                   </p>
                 </div>
