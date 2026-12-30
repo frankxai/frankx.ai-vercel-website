@@ -7,6 +7,7 @@ import { osModules } from '@/data/os-modules'
 import { researchDomains } from '@/lib/research/domains'
 import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
+import { buildServicesLlmsSection } from '@/lib/services-llms'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
@@ -95,6 +96,9 @@ export async function GET() {
 > Personal hub of Frank X. Riemer, AI Architect and Creator. Songs made with Suno. ${siteConfig.description}
 
 The site combines enterprise-grade AI architecture (multi-agent orchestration, MCP, agentic SDLC) with creative practice (AI music production, content systems, practical creator workflows). Frank translates lessons from enterprise-scale AI/cloud work into free, personal-scale tooling for creators, individuals, and families. Independent project. Not affiliated with, endorsed by, or sponsored by Oracle.
+
+## Work with Frank
+${buildServicesLlmsSection(SITE_URL)}
 
 ## Foundations
 - [Homepage](${SITE_URL}/): Hub with recent work and primary funnels
