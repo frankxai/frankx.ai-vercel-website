@@ -33,3 +33,11 @@ test('the request form uses the shared intake, asks for consent and recovers fro
   assert.match(form, /name="consent" type="checkbox" required/)
   assert.match(form, /clearSpamCheck\(form, json\.code\)/)
 })
+
+test('every name in a desktop menu group belongs to a menu item', () => {
+  const nav = read('components/NavigationMega.tsx')
+  const names = new Set([...nav.matchAll(/name: (['"])(.*?)\1/g)].map((m) => m[2]))
+  const grouped = [...nav.matchAll(/items: \[('[^\]]*')\]/g)].flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((n) => n[1]))
+  assert.ok(grouped.includes('Private session'))
+  assert.deepEqual(grouped.filter((n) => !names.has(n)), [])
+})

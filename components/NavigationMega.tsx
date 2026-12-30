@@ -193,7 +193,7 @@ const navigation = {
       },
       {
         label: 'Work with Frank',
-        items: ['AI Studio', 'Consulting', 'Workshops', 'Coaching', 'Shop'],
+        items: ['AI Studio', 'Consulting', 'Workshops', 'Private session', 'Shop'],
       },
       {
         label: 'Invest',
