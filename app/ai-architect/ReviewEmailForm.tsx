@@ -83,8 +83,8 @@ export default function ReviewEmailForm({ answers }: { answers: ReviewAnswers | 
         ) : null}
         {state === 'sent-once' ? (
           <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-            Check your inbox. If nothing arrives in a few minutes, look in the spam folder. This is one
-            email. Nothing else changes about the emails you get from me.
+            Check your inbox. If nothing arrives in a few minutes, look in the spam folder. This
+            request does not change the other emails you get from me.
           </p>
         ) : null}
       </div>

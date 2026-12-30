@@ -52,7 +52,7 @@ function load(path, fetchStub, extra = {}) {
   return module.exports
 }
 
-async function signup({ contactStatus = 201, failEmail = () => false, body = {} } = {}) {
+async function signup({ contactStatus = 201, failEmail = () => false, failCancel = () => false, body = {} } = {}) {
   const calls = []
   let n = 0
   const route = load('app/api/subscribe/route.ts', async (url, options = {}) => {
@@ -65,6 +65,7 @@ async function signup({ contactStatus = 201, failEmail = () => false, body = {} 
       n += 1
       return failEmail(n) ? reply(500, {}) : reply(200, { id: uuid(n) })
     }
+    if (call.url.endsWith('/cancel')) return reply(failCancel(call.url.split('/').at(-2)) ? 500 : 200, {})
     return reply(200, {})
   })
   const response = await route.POST({
@@ -130,6 +131,17 @@ test('when scheduling fails, the series is cancelled and the result still goes o
   assert.equal(response.body.followUps, false)
   assert.deepEqual(cancelled, [uuid(1)])
   assert.doesNotMatch(sent.at(-1).text, /Three more emails/)
+})
+
+test('a follow-up that cannot be cancelled is disclosed and can still be stopped', async () => {
+  const { response, sent, cancelled } = await signup({ failEmail: (n) => n === 3, failCancel: (id) => id === uuid(1) })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.followUps, false)
+  assert.deepEqual(cancelled, [uuid(2), uuid(1), uuid(1)], 'only the failed cancellation is tried again')
+  const result = sent.at(-1)
+  assert.deepEqual(stopIds(result), [uuid(1)])
+  assert.match(result.text, /may still arrive/)
+  assert.doesNotMatch(result.text, /only email|Three more emails/)
 })
 
 test('when the result cannot be sent, nothing stays scheduled and the page is told', async () => {

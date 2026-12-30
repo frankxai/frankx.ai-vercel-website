@@ -70,7 +70,9 @@ export function reviewResultEmail(
       '',
       ...(followUps
         ? ['Three more emails follow, on day 2, day 5 and day 9. Each one helps you close a decision. After that they stop.', '']
-        : []),
+        : stopUrl
+          ? ['A follow-up about this review may still arrive in the next nine days. The link at the end stops it.', '']
+          : []),
       'Frank',
       '',
       ASKED,
@@ -233,12 +235,14 @@ interface DeliveryInput {
 /**
  * Sends the result and schedules the follow-ups. The last follow-up is scheduled first, so each
  * earlier email can carry a link that stops all later ones. The series is all or nothing: if one
- * follow-up cannot be scheduled, the others are cancelled and the result goes out alone.
+ * follow-up cannot be scheduled, the others are cancelled and the result goes out alone. If a
+ * cancellation fails too, the result says so and carries the stop link.
  */
 export async function deliverReview(input: DeliveryInput): Promise<{ followUps: boolean }> {
   const { email, secret, send, cancel } = input
   const now = input.now ?? Date.now()
   let ids: string[] = []
+  let followUps = input.withFollowUps
 
   const outgoing = (content: ReviewEmail, stopUrl: string | null): OutgoingEmail => ({
     to: email,
@@ -253,12 +257,13 @@ export async function deliverReview(input: DeliveryInput): Promise<{ followUps: 
         }
       : {}),
   })
+  // Keeps the ids that could not be cancelled, so the result can still carry a link that stops them.
   const cancelAll = async () => {
-    const results = await Promise.allSettled(ids.map(cancel))
-    if (results.some((r) => r.status === 'rejected')) {
-      console.error('Some review follow-ups could not be cancelled after a failed signup')
+    for (let attempt = 0; attempt < 2 && ids.length; attempt += 1) {
+      const results = await Promise.allSettled(ids.map(cancel))
+      ids = ids.filter((_, i) => results[i].status === 'rejected')
     }
-    ids = []
+    if (ids.length) console.error('Review follow-ups still scheduled, cancel them in Resend:', ids.join(', '))
   }
 
   if (input.withFollowUps) {
@@ -274,11 +279,11 @@ export async function deliverReview(input: DeliveryInput): Promise<{ followUps: 
       }
     } catch (error) {
       console.error('Review follow-ups not scheduled:', error)
+      followUps = false
       await cancelAll()
     }
   }
 
-  const followUps = ids.length > 0
   const stopUrl = buildStopUrl(ids, secret)
   try {
     await send(outgoing(reviewResultEmail(input.answers, followUps, stopUrl), stopUrl))
