@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 
 import { PAYBACK_EXAMPLE, payback } from '../../lib/resource-studio/payback.ts'
+import { LETTERS, passMark as letterMark } from '../../lib/resource-studio/letter.ts'
 import { MAX_CONTEXT_CHARS } from '../../lib/sessions/context.ts'
 import { CASES, EXAMPLE_CASES, EXAMPLE_MONTHS, EXAMPLE_WORK, MONTHS, passMark, read, score, spread, summary } from '../../lib/twenty-cases/test.ts'
 import { LINES, OPTIONS, REPORT, REQUESTS, sumFor } from '../../lib/twenty-cases/sprint.ts'
@@ -62,36 +63,38 @@ test('every verdict reads as finished sentences and fits the request form', () =
   }
 })
 
+test('the letter on the advisory page and this tool give one pass mark', () => {
+  for (const { letter } of LETTERS) assert.equal(passMark({ ...letter, running: 0 }, 24).need, letterMark(letter))
+})
+
 test('the sprint report says what its 40 results say', () => {
   const [addon, build] = LINES
-  assert.deepEqual([OPTIONS[0].cases.length, OPTIONS[1].cases.length], [CASES, CASES])
+  assert.deepEqual([OPTIONS[0].cases.length, OPTIONS[1].cases.length, REQUESTS.length], [CASES, CASES, CASES])
   assert.deepEqual([addon.score.verdict, addon.score.usable, addon.score.damage], ['pass', 15, 0])
   assert.deepEqual([build.score.verdict, build.score.usable, build.score.damage], ['damage', 13, 1])
   assert.equal(OPTIONS[1].cases[8].result, 'damage')
-  assert.equal(OPTIONS[0].cases[8].cause, 'Missing information')
-  assert.equal(REQUESTS.length, CASES)
-  for (const [i, c] of OPTIONS[0].cases.entries()) assert.equal(c.result === 'usable', !/drawing/.test(REQUESTS[i][0]), `case ${i + 1}`)
+  assert.equal(OPTIONS[0].cases[8].result, 'rewrite')
+  assert.match(REPORT.because, /use 15 replies from the add-on and 13 from the build/)
+  assert.match(REPORT.turning.title, /number 9$/)
+  assert.match(REPORT.turning.body, new RegExp(`${OPTIONS[0].work.minutes} minutes`))
+  assert.match(REPORT.conditions[0], /five of these 20/)
+  assert.match(REPORT.conditions[2], new RegExp(`Below ${addon.score.mark.need} usable`))
+  assert.match(REPORT.answer, /€20,000/)
   for (const o of OPTIONS) {
     const share = o.cases.filter((c) => c.result === 'usable').length * 5
     assert.equal(sumFor(o).at(-1)[1], payback({ ...o.work, usable: share }).months.toFixed(1))
   }
-  assert.match(REPORT.because, /got 15 right and the build 13/)
-  assert.match(REPORT.turning.title, /number 9$/)
-  assert.equal(CASES - addon.score.usable, 5)
-  assert.match(REPORT.conditions[0], /five of these 20/)
-  assert.match(REPORT.conditions[2], new RegExp(`Below ${addon.score.mark.need} usable`))
-  const setup = OPTIONS[0].work
-  const verdictAt = (running) => score(OPTIONS[0].cases, { ...setup, running }, EXAMPLE_MONTHS).verdict
-  assert.deepEqual([verdictAt(500), verdictAt(510)], ['pass', 'close'], 'the price limit in the report')
-  const weeks = payback({ ...setup, usable: 75 }).months * (365 / 12 / 7)
-  assert.equal(Math.round(weeks), 7)
+  const verdictAt = (change) => score(OPTIONS[0].cases, { ...OPTIONS[0].work, ...change }, EXAMPLE_MONTHS).verdict
+  assert.deepEqual([verdictAt({ running: 1300 }), verdictAt({ running: 1400 })], ['pass', 'close'], 'the price limit in the report')
+  assert.deepEqual([verdictAt({ tasks: 500 }), verdictAt({ tasks: 450 })], ['pass', 'close'], 'the volume limit in the report')
 })
 
-test('no price of the sprint is on the example, and both pages stay closed with their switches', () => {
-  const files = ['lib/twenty-cases/sprint.ts', 'components/twenty-cases/SprintReport.tsx', 'app/advisory/sprint-example/page.tsx'].map((f) => readFileSync(f, 'utf8'))
-  for (const f of files) assert.doesNotMatch(f, /2[.,]?900/)
-  assert.match(files[2], /if \(!sessionOffersOpen\(\)\) notFound\(\)/)
-  assert.match(files[2], /if \(!sessionOffersOpen\(\)\) return \{ title: 'Page not found'/)
+test('the report repeats the approved terms and both pages stay closed with their switches', () => {
+  const page = readFileSync('app/advisory/sprint-example/page.tsx', 'utf8')
+  for (const f of ['lib/twenty-cases/sprint.ts', 'components/twenty-cases/SprintReport.tsx', 'app/advisory/sprint-example/page.tsx']) assert.doesNotMatch(readFileSync(f, 'utf8'), /2[.,]?900/, 'the price lives in lib/sessions/sprint.ts')
+  assert.match(page, /const open = \(\) => sessionOffersOpen\(\) && sprintOpen\(\)/)
+  assert.match(page, /if \(!open\(\)\) notFound\(\)/)
+  assert.match(page, /if \(!open\(\)\) return \{ title: 'Page not found'/)
   const tool = readFileSync('app/resources/twenty-cases/page.tsx', 'utf8')
   assert.match(tool, /if \(!studioOpen\(\)\) notFound\(\)/)
   assert.match(tool, /if \(!studioOpen\(\)\) return \{ title: 'Page not found'/)

@@ -45,7 +45,7 @@ Marketing brief: `Starlight-Intelligence/starlight-design-intelligence@d2486a379
 
 ## The 20-case test and the finished sprint
 
-Routes: `/resources/twenty-cases` (opens with `RESOURCE_STUDIO_OPEN`) and `/advisory/sprint-example` (opens with the paid sessions).
+Routes: `/resources/twenty-cases` (opens with `RESOURCE_STUDIO_OPEN`) and `/advisory/sprint-example` (opens when the paid sessions and the sprint are both open).
 
 The default page for this brief is a headline and a button on the left, a card on the right, then a form and a scorecard. It lost to a picture that is the calculation:
 
@@ -58,6 +58,7 @@ The default page for this brief is a headline and a button on the left, a card o
 - Mini Frank judges at the desk, Brio is the tool that wants to cross, Riff stops it when a result would do damage. They appear in the free tool only. The report for a paying client has no figures in it: a cold reader said a board would not take it seriously, and I agree.
 - The figures are cuts from two pictures that are already public (`scripts/build-crew-figures.py`, `public/images/crew/provenance.json`). The October model sheet of Mini Frank is a retired identity and a test keeps it out.
 - The score comes with its spread (90% Wilson interval), because 12 of 20 does not prove 60 percent.
-- Every figure in the sprint example is computed from its 40 results. Tests recompute them.
+- Every figure in the sprint example is computed from its 40 results. Tests recompute them, and check that this tool and the letter on `/advisory` give one pass mark.
+- The sprint example uses the support-email company from that letter, so it never contradicts the short quoting sample on the same page. Price, days and terms come from `lib/sessions/sprint.ts`.
 
 Screens: [tool 1440](screens/twenty-cases-1440.png), [tool 390](screens/twenty-cases-390.png), [report 1440](screens/sprint-example-1440.png), [report 390](screens/sprint-example-390.png).

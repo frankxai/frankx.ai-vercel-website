@@ -61,7 +61,7 @@ export function SprintReport() {
         <h3>The sum behind both</h3>
         <p>
           Both have to be paid back in two years. The add-on costs less, so it needs {LINES[0].score.mark.need} usable results of 20 and the build needs {LINES[1].score.mark.need}. Setup and running costs are in here.
-          Your own hours to switch it on are not.
+          The hours of your own team to set it up are not.
         </p>
         <div className="sr-scroll" tabIndex={0} role="region" aria-label="The sum, line by line">
           <table className="sr-sums">
@@ -75,7 +75,7 @@ export function SprintReport() {
             <tbody>
               {sums[0].map(([label, value], i) => (
                 <tr key={label}>
-                  <th scope="row">{i === 0 ? 'Writing time saved by the usable drafts' : label}</th>
+                  <th scope="row">{label}</th>
                   <td>{value}</td>
                   <td>{sums[1][i][1]}</td>
                 </tr>
@@ -92,13 +92,13 @@ export function SprintReport() {
 
       <section className="sr-block">
         <h3>All 20 cases</h3>
-        <p>Your quoter wrote the right answer first. Then I ran the request through both tools and marked what came back. Your quoter checked my marks.</p>
+        <p>Your colleague wrote down the right answer first. Then I ran each email through both tools, and your colleague marked what came back.</p>
         <div className="sr-scroll" tabIndex={0} role="region" aria-label="All 20 cases">
           <table className="sr-cases">
             <thead>
               <tr>
                 <th scope="col">No.</th>
-                <th scope="col">Request</th>
+                <th scope="col">Email</th>
                 <th scope="col">The right answer</th>
                 <th scope="col">Add-on</th>
                 <th scope="col">Build</th>

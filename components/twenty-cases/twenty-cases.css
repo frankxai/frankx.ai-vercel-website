@@ -193,6 +193,8 @@
 .sr-order li { padding: 6px 0; }
 .sr-order ol { list-style: none; }
 .sr-order ol li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; }
+.sr-price { margin-top: 18px !important; }
+.sr-price strong { font-family: var(--rs-font-display); font-size: 1.5rem; color: var(--rs-text); }
 .sr-order ol strong { font-weight: 600; }
 .sr-order ul { list-style: disc; padding-left: 1.2em; }
 .sr-order .rs-button { margin-top: 18px; }
