@@ -125,11 +125,17 @@ async function captureGrowthLead(request: NextRequest, input: GrowthCaptureInput
       }),
     })
     const result = (await response.json().catch(() => null)) as
-      | { accepted?: boolean }
+      | { accepted?: boolean; error?: string }
       | null
 
     if (!response.ok || result?.accepted !== true) {
-      console.error('Growth Core capture rejected:', response.status)
+      console.error('Growth Core capture rejected:', response.status, input.listType, result?.error)
+      // A list registered here but not in Growth Core is a setup gap, not an outage:
+      // retrying never helps. Let Resend keep the signup; `resendOnly` makes POST
+      // refuse to report success unless Resend kept the details.
+      if (result?.error === 'program_not_allowed') {
+        return { ok: true, status: response.status, resendOnly: true }
+      }
       return { ok: false, status: response.status === 429 ? 429 : 503 }
     }
     return { ok: true, status: response.status }
@@ -371,6 +377,17 @@ async function createContact(body: ContactBody) {
   })
 }
 
+async function updateContactProperties(email: string, properties: Record<string, string>) {
+  return fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ properties }),
+  })
+}
+
 async function updateContactTopics(email: string, selectedTopicKeys: Array<keyof typeof TOPICS>) {
   const selected = new Set(selectedTopicKeys)
   return fetch(
@@ -548,6 +565,22 @@ export async function POST(request: NextRequest) {
     }
 
     let resendResponse = await createContact(fullBody)
+
+    // No other store has this signup, so an existing contact gets the new details
+    // and a contact stripped of its properties does not count as stored.
+    if (growthCapture.resendOnly && (resendResponse.status === 409 || resendResponse.status === 422)) {
+      const updated =
+        resendResponse.status === 409
+          ? await updateContactProperties(email, properties).catch(() => null)
+          : null
+      if (!updated?.ok) {
+        console.error('Signup not stored anywhere:', listType, resendResponse.status, updated?.status)
+        return NextResponse.json(
+          { error: 'Subscription storage is temporarily unavailable. Please try again.' },
+          { status: 503 },
+        )
+      }
+    }
 
     // Resilience: if the audience/plan rejects custom properties (422), retry
     // once with the minimal payload so segmentation can never block a signup.
