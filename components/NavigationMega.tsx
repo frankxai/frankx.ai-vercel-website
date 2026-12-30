@@ -176,7 +176,7 @@ const navigation = {
       },
       { name: 'Workshops', href: '/workshops', icon: Users, description: 'Sessions built around one shipped result',
       },
-      { name: 'Coaching', href: '/coaching', icon: Target, description: '1:1 architecture coaching, application-based',
+      { name: 'Private session', href: '/coaching', icon: Target, description: 'One AI decision, answered in writing',
       },
       { name: 'Shop', href: '/shop', icon: Download, description: 'Templates & skills ($27\u2013$297)',
       },
@@ -193,7 +193,7 @@ const navigation = {
       },
       {
         label: 'Work with Frank',
-        items: ['AI Studio', 'Consulting', 'Workshops', 'Coaching', 'Shop'],
+        items: ['AI Studio', 'Consulting', 'Workshops', 'Private session', 'Shop'],
       },
       {
         label: 'Invest',

@@ -1,25 +1,28 @@
-// Shared FAQ data — used by both the server page (for JSON-LD) and the client shell (for UI).
-// Lives at app/coaching/ so it does not carry a 'use client' boundary.
+// Shared by the page and its FAQ structured data.
 
 export const coachingFaqs: { question: string; answer: string }[] = [
   {
-    question: 'Who is this coaching for?',
+    question: 'Our figures are confidential',
     answer:
-      'Technical creators, developers, and founders who want to build production-ready AI systems, grow their creator business, or transform their technical expertise into results. You should have basic programming knowledge and be ready to implement.',
+      'Leave names and confidential figures out of the form. Once we have agreed a time you can send them by email. If you want a confidentiality agreement first, say so in your request.',
   },
   {
-    question: 'What makes this coaching different?',
+    question: 'What does the €300 not cover?',
     answer:
-      'I combine deep technical expertise in AI systems (38 agents, 75+ skills in ACOS) with practical creator experience. You get hands-on architecture guidance plus strategies that actually work in production.',
+      'Building or configuring your system, research beyond the one decision you bring, and legal or compliance sign-off. I do not promise a saving or a return. If more work is worth paying for, the recommendation says so and you can take it to anyone.',
   },
   {
-    question: 'What tech stack do you work with?',
-    answer:
-      'I specialize in modern AI stacks: Claude Code, Next.js, TypeScript, Vercel, MCP servers, and agentic frameworks. I help you choose the right tools for your specific goals and constraints.',
+    question: 'Can my company pay?',
+    answer: 'Yes. Put the company name in the form and I make the invoice out to it. The €300 includes VAT.',
   },
   {
-    question: 'How do I get started?',
+    question: 'Can I move or cancel the session?',
     answer:
-      'Submit an application using the form below. Frank reviews every application personally and responds within a few business days. If it looks like a good fit, you will receive a scheduling link to book your first session.',
+      'You can move it up to 24 hours before it starts. If I cancel, or the written recommendation does not arrive, you get your money back.',
+  },
+  {
+    question: 'I want to learn to build this myself',
+    answer:
+      'Then the Orchestrator Lab fits better. It is six live weeks from 1 February 2027 in which you build one working system with me, for €1,490 plus VAT.',
   },
 ]

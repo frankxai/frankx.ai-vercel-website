@@ -75,9 +75,9 @@ const SERVICE_PAGES: Partial<Record<string, Pick<SiteSearchItem, 'title' | 'desc
     tags: ['contact', 'enquiry', 'inquiry', 'email', 'services'],
   },
   '/coaching': {
-    title: 'Coaching',
-    description: 'Private 1:1 coaching for AI architects and creators',
-    tags: ['coaching', 'mentoring', 'services', 'advisory'],
+    title: 'Private AI strategy session (coaching)',
+    description: '45 minutes with Frank on one AI decision and a written recommendation, €300 including VAT',
+    tags: ['coaching', 'mentoring', 'services', 'advisory', 'session', 'strategy', 'consultation'],
   },
   '/pricing': {
     title: 'Pricing',

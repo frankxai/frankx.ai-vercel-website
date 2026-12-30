@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { PRIVATE_SESSION } from '@/data/private-session'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Pricing — Open foundations, founding kits, cohorts, and studio',
+  title: 'Pricing — Free foundations, kits, the Orchestrator Lab and private sessions',
   description:
-    'Honest pricing across four layers: free open-source substrates, founding digital kits, the 2027 AI Architect Academy cohort, and AI Architecture Studio advisory.',
+    'Every FrankX price on one page: free open-source work, digital kits, the Orchestrator Lab at €1,490 plus VAT, a €300 private session, and studio and founder advisory.',
   path: '/pricing',
 })
 
@@ -80,16 +81,15 @@ const COHORTS = [
     detail: 'Six live weeks with Frank. You design, direct, evaluate and run an intelligence system of your own, and keep the repository.',
     href: '/orchestrator-lab',
   },
-  {
-    name: 'AI Architect Academy — 2027 Founding Cohort',
-    price: '€1,450',
-    note: 'Founding pre-sell (25 seats max; €2,250 standard) · Includes lifetime cohort re-join rights',
-    detail: 'Six-week live systems curriculum covering trust boundaries, eval admission gates, and production agent governance.',
-    href: '/cohorts',
-  },
 ]
 
 const ADVISORY = [
+  {
+    name: PRIVATE_SESSION.name,
+    price: PRIVATE_SESSION.price,
+    detail: PRIVATE_SESSION.summary,
+    href: PRIVATE_SESSION.path,
+  },
   {
     name: 'AI Architecture Assessment',
     price: '€3,000',
@@ -144,10 +144,10 @@ export default function PricingPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
-              href="/cohorts"
+              href="/orchestrator-lab"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              View the 2027 cohort
+              See the Orchestrator Lab
             </Link>
           </div>
         </div>
@@ -262,10 +262,10 @@ export default function PricingPage() {
       <section className="border-b border-white/[0.06] py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400">
-            Layer 2 · 2027 cohort
+            Layer 2 · Live with Frank
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            AI Architect Academy founding cohort
+            Six live weeks, one working system of your own
           </h2>
           <div className="mt-8 grid max-w-2xl gap-4">
             {COHORTS.map((item) => (
@@ -284,7 +284,7 @@ export default function PricingPage() {
                     href={item.href}
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-emerald-300 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
-                    See schedule & guarantee
+                    See the weeks and the refund terms
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -388,14 +388,14 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Get an email when the founding kits and the AI Architect Academy cohort go on sale. You pay nothing today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Get an email when the founding kits go on sale. You pay nothing today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup
                   listType="premium-packs"
                   source="pricing-founding-wave"
                   intent="founding-wave-pricing"
-                  intentLabel="Founding Wave Kits & Cohorts"
+                  intentLabel="Founding Wave Kits"
                   buttonText="Join founding wave"
                   placeholder="Founder or work email"
                   compact
