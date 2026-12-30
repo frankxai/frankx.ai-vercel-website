@@ -59,6 +59,12 @@ export default function FoundersCirclePage() {
             remains direct. The application is reviewed personally for fit,
             availability, and conflicts.
           </p>
+          <p className="text-sm text-zinc-300 mt-3">
+            Planning for a whole year?{' '}
+            <Link href="/gold-and-platinum" className="text-white underline underline-offset-4 hover:text-rose-300">
+              Gold is four quarters, plus agents set up for one job.
+            </Link>
+          </p>
         </div>
       </section>
 
