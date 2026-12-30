@@ -130,9 +130,9 @@ async function captureGrowthLead(request: NextRequest, input: GrowthCaptureInput
 
     if (!response.ok || result?.accepted !== true) {
       console.error('Growth Core capture rejected:', response.status, input.listType, result?.error)
-      // A list registered here but not in Growth Core is a setup gap, not an outage:
-      // retrying never helps. Let Resend keep the signup; `resendOnly` makes POST
-      // refuse to report success unless Resend kept the details.
+      // Growth Core has no program for this list, so retrying never helps. Let Resend
+      // keep the signup; `resendOnly` makes POST refuse to report success unless
+      // Resend kept the details.
       if (result?.error === 'program_not_allowed') {
         return { ok: true, status: response.status, resendOnly: true }
       }
