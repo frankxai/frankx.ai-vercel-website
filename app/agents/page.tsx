@@ -4,66 +4,68 @@ import Script from 'next/script'
 import type { Metadata } from 'next'
 import { PILLARS } from '@/data/acos/agents'
 import { EmailSignup } from '@/components/email-signup'
-import { ArrowRight, Github, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, Github } from 'lucide-react'
+import { AgentConnect, type AgentAnswer } from '@/components/agents/AgentConnect'
 import { InstallCommand } from '@/components/agents/install-command'
+import { MCP_ENDPOINT } from '@/lib/mcp-server-card'
+import { openOffers, recommend } from '@/lib/proposal/recommend'
+
+// Offers close by date, so the example answers are rebuilt once a day.
+export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Agents · Explore the catalog and ACOS source',
-  description: 'Explore the ACOS catalog and set up the public source installer. Standalone pillar packs are not available yet.',
+  title: 'Agents and skills for Claude Code',
+  description: 'Set up the agents, skills and commands I publish in Claude Code with one command, or connect your own agent to this site over MCP.',
   alternates: { canonical: `${siteConfig.url}/agents` },
   openGraph: {
     images: defaultOpenGraphImages,
-    title: 'Agents · ACOS catalog and public source',
-    description: 'Public ACOS source is available; standalone packs are pre-launch.',
+    title: 'Agents and skills for Claude Code',
+    description: 'Public source, one setup command, and an MCP server your own agent can ask.',
     url: `${siteConfig.url}/agents`,
     siteName: 'FrankX',
     type: 'website',
   },
 }
 
-const ACCENT_GRADIENTS: Record<string, string> = {
-  emerald: 'from-emerald-500/20 via-transparent to-transparent',
-  cyan: 'from-cyan-500/20 via-transparent to-transparent',
-  violet: 'from-violet-500/20 via-transparent to-transparent',
-  amber: 'from-amber-500/20 via-transparent to-transparent',
-  rose: 'from-rose-500/20 via-transparent to-transparent',
-  sky: 'from-sky-500/20 via-transparent to-transparent',
-  teal: 'from-teal-500/20 via-transparent to-transparent',
-  fuchsia: 'from-fuchsia-500/20 via-transparent to-transparent',
-  indigo: 'from-indigo-500/20 via-transparent to-transparent',
-  lime: 'from-lime-500/20 via-transparent to-transparent',
-  orange: 'from-orange-500/20 via-transparent to-transparent',
-}
+const FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]'
+const WRAP = 'mx-auto max-w-[1320px] px-5 sm:px-8'
+const H2 = 'font-display text-3xl font-semibold tracking-[-0.03em] text-white [text-wrap:balance] sm:text-[2.75rem] sm:leading-[1.08]'
+const TEXT_LINK = `inline-flex min-h-11 items-center gap-2 rounded font-medium text-emerald-300 underline-offset-4 hover:underline ${FOCUS}`
 
-const ACCENT_BORDERS: Record<string, string> = {
-  emerald: 'hover:border-emerald-400/40',
-  cyan: 'hover:border-cyan-400/40',
-  violet: 'hover:border-violet-400/40',
-  amber: 'hover:border-amber-400/40',
-  rose: 'hover:border-rose-400/40',
-  sky: 'hover:border-sky-400/40',
-  teal: 'hover:border-teal-400/40',
-  fuchsia: 'hover:border-fuchsia-400/40',
-  indigo: 'hover:border-indigo-400/40',
-  lime: 'hover:border-lime-400/40',
-  orange: 'hover:border-orange-400/40',
-}
+/** The infrastructure pack is planned as a free one. No pack can be downloaded yet. */
+const FREE_PACK = 'meta'
 
-// Tier per pack. The free Foundation pack is the substrate every other pack
-// composes; premium packs are curated bundles, currently pre-launch and
-// collecting a waitlist (no pricing shown yet).
-const PACK_TIERS: Record<string, 'free' | 'premium'> = {
-  content: 'premium',
-  music: 'premium',
-  visuals: 'premium',
-  books: 'premium',
-  workshops: 'premium',
-  research: 'premium',
-  products: 'premium',
-  business: 'premium',
-  personal: 'premium',
-  community: 'premium',
-  meta: 'free',
+const BEFORE = [
+  ['It copies into your Claude profile', 'Agents, skills, commands and hooks. A file of yours with the same name can be replaced, so back up your profile first.'],
+  ['Other tools get less', 'For Cursor, Antigravity and Grok it writes project files that explain the setup. It does not install the agents there.'],
+  ['You run it', 'Nothing runs on my side. You use your own AI account and pay your provider.'],
+  ['You can read it first', 'The source, its tests and the brand rules are public on GitHub.'],
+] as const
+
+/** Built from the same data and rules the MCP tools use, so the page cannot show an answer the tools would not give. */
+function exampleAnswers(): AgentAnswer[] {
+  const team = recommend('new')
+  return [
+    {
+      ask: 'My team wants to build an assistant for our documents. What would Frank suggest?',
+      tool: 'frankx_recommend_offer',
+      heading: team.title,
+      lines: [team.because, `${team.offer.name}, ${team.offer.price.charAt(0).toLowerCase()}${team.offer.price.slice(1)}`, team.offer.gets],
+    },
+    {
+      ask: 'What does it cost to work with Frank, and what is free?',
+      tool: 'frankx_list_offers',
+      heading: `${openOffers().length} offers, each with its price`,
+      lines: openOffers().map((offer) => `${offer.name}: ${offer.price}`),
+    },
+    {
+      ask: 'Write to Frank about this for me.',
+      tool: 'frankx_prepare_enquiry',
+      heading: 'A message for you to read and send',
+      lines: ['The page to open, with the right engagement chosen.', 'The text to paste, in your words.', 'Your agent cannot send it, book it or pay. You do that.'],
+    },
+  ]
 }
 
 export default function AgentsPage() {
@@ -73,8 +75,8 @@ export default function AgentsPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${siteConfig.url}/agents#page`,
-        name: 'Agents · ACOS catalog and public source',
-        description: 'The ACOS catalog and the public source installer. Standalone packs are pre-launch.',
+        name: 'Agents and skills for Claude Code',
+        description: 'The public ACOS source with its installer, the role catalog and an MCP server. Standalone packs are pre-launch.',
         url: `${siteConfig.url}/agents`,
         isPartOf: { '@type': 'WebSite', name: 'FrankX', url: siteConfig.url },
         hasPart: PILLARS.map((p) => ({
@@ -95,201 +97,101 @@ export default function AgentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-slate-100">
+    <div className="min-h-screen bg-[#0a0a0b] text-white">
       <Script id="agents-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      {/* Hero — honest framing */}
-      <section className="relative overflow-hidden pt-28 pb-16">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-950/40 via-[#02030b] to-cyan-950/30" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(161,72,221,0.18),transparent_55%)]" />
-        <div className="relative mx-auto max-w-5xl px-6 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-emerald-200">
-            ACOS · Public source
+      <section className="border-b border-white/[0.08] bg-[radial-gradient(70%_60%_at_80%_0%,rgba(16,185,129,0.12),transparent_70%)]">
+        <div className={`${WRAP} grid items-center gap-14 pb-20 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-36`}>
+          <div>
+            <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.045em] [text-wrap:balance] sm:text-6xl xl:text-[4.25rem]">
+              Put my agents and skills to work in Claude Code
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
+              One command sets up the agents, skills and commands I publish. They cover writing, research, images and music. The
+              source is public and free.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <a href="https://github.com/frankxai/agentic-creator-os" target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                <Github className="h-4 w-4" aria-hidden="true" />
+                Read the source
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a href="#connect" className={TEXT_LINK}>
+                Connect your own agent instead
+              </a>
+            </div>
           </div>
-          <h1 className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-            <span className="bg-gradient-to-r from-white via-emerald-100 to-cyan-100 bg-clip-text text-transparent">
-              Explore the ACOS catalog.
-            </span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300 sm:text-xl">
-            This isn&rsquo;t a SaaS. There&rsquo;s no &ldquo;Orchestrator&rdquo; routing your requests to a hosted runtime.
-            This catalog maps the roles behind Frank&rsquo;s creator workflows. The public ACOS repository has a source
-            installer for Claude Code and project context generators for other runtimes. Standalone pillar packs are
-            still being packaged. The command below sets up the public ACOS source system.
-          </p>
-
-          <div className="mt-10">
+          <div className="min-w-0">
             <InstallCommand />
           </div>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/agents/packs/meta"
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-100 transition-colors duration-150 ease-out hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-            >
-              See the Foundation pack
-            </Link>
-            <Link
-              href="/acos/agents"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              See every agent <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href="https://github.com/frankxai/agentic-creator-os"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Github className="h-4 w-4" /> Clone on GitHub
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* What you actually get */}
-      <section className="border-t border-white/5 bg-[#06060a] py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-3 text-center text-3xl font-bold text-white sm:text-4xl">What&rsquo;s in the public source</h2>
-          <p className="mx-auto mb-12 max-w-2xl text-center text-slate-400">
-            The installer has different effects by runtime. Review the generated command and the source before running it.
-          </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: 'Agent definitions',
-                detail: 'Claude Code setup copies agent definitions to your Claude profile. Other runtime options generate project-level context or scaffolds with different capabilities.',
-              },
-              {
-                title: 'Skills + commands',
-                detail: 'Claude Code setup copies the available skills and commands. Existing files with matching names can be overwritten; back up your profile first.',
-              },
-              {
-                title: 'Smoke fixtures + brand-gate',
-                detail: 'The source repository includes tests and brand rules, but the installer does not make every catalog role dispatchable in every runtime.',
-              },
-            ].map((f) => (
-              <div key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 ring-1 ring-emerald-400/30">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-300" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">{f.title}</h3>
-                <p className="mt-2 text-sm text-slate-400">{f.detail}</p>
+      <section className="border-b border-white/[0.08] py-20 lg:py-28" aria-labelledby="before-title">
+        <div className={`${WRAP} grid gap-10 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-16`}>
+          <h2 id="before-title" className={H2}>Before you run it</h2>
+          <dl className="divide-y divide-white/10 border-y border-white/10">
+            {BEFORE.map(([term, text]) => (
+              <div key={term} className="grid gap-x-10 gap-y-2 py-6 sm:grid-cols-[15rem_1fr]">
+                <dt className="text-lg font-semibold text-white">{term}</dt>
+                <dd className="text-base leading-7 text-white/75">{text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* The packs — 11 pillars */}
-      <section className="border-t border-white/5 py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mb-12 text-center">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">The 11 packs</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-slate-400">
-              One planned pack per pillar. Standalone packs, including the free Foundation pack, are pre-launch; the
-              public ACOS source installer above is available now.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLARS.map((p) => {
-              const tier = PACK_TIERS[p.id]
-              return (
-                <Link
-                  key={p.id}
-                  href={`/agents/packs/${p.id}`}
-                  className={`group relative flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br ${ACCENT_GRADIENTS[p.accent]} p-6 transition ${ACCENT_BORDERS[p.accent]} hover:bg-white/[0.04]`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                        Pillar {String(p.number).padStart(2, '0')}
-                      </div>
-                      <h3 className="mt-1 text-xl font-bold text-white">{p.title}</h3>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                        tier === 'free'
-                          ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-white/10 bg-white/5 text-white'
-                      }`}
-                    >
-                      {tier === 'free' ? 'Free' : 'Premium'}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm text-slate-400">{p.tagline}</p>
-
-                  <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white transition group-hover:gap-3">
-                    {tier === 'free' ? 'See free pack plan' : 'See pack & join waitlist'}
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* The honest disclaimer */}
-      <section className="border-t border-white/5 bg-[#06060a] py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-center text-2xl font-bold text-white sm:text-3xl">What this is — and what it isn&rsquo;t</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.04] p-6">
-              <div className="text-xs font-semibold uppercase tracking-widest text-emerald-300">What it is</div>
-              <ul className="mt-3 space-y-2 text-sm text-slate-300">
-                <li>&middot; Public ACOS source you can inspect and run locally</li>
-                <li>&middot; Claude Code skill and agent copy; project context options for other runtimes</li>
-                <li>&middot; A mapped catalog of creator workflow roles</li>
-                <li>&middot; Free Foundation and premium pillar pack plans, all pre-launch</li>
-                <li>&middot; Source updates live in <code className="font-mono text-emerald-200">frankxai/agentic-creator-os</code></li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-rose-400/20 bg-rose-500/[0.04] p-6">
-              <div className="text-xs font-semibold uppercase tracking-widest text-rose-300">What it isn&rsquo;t</div>
-              <ul className="mt-3 space-y-2 text-sm text-slate-300">
-                <li>&middot; Not a hosted SaaS — no managed runtime</li>
-                <li>&middot; Not an &ldquo;Orchestrator&rdquo; that runs your work for you</li>
-                <li>&middot; Not free credits — you pay your own AI provider</li>
-                <li>&middot; Not vendor-locked — clone the spec, fork freely</li>
-                <li>&middot; Not enterprise CoE consulting — creator tooling and a public source installer, not managed advisory work</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-white/5 py-20">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Explore the Foundation plan</h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-400">
-            The Foundation plan covers the infrastructure pillar. The standalone pack is not published yet; the public
-            ACOS source installer above is the available setup path, and installs more than this one group.
+      <section id="connect" className="scroll-mt-20 border-b border-white/[0.08] py-20 lg:py-28" aria-labelledby="connect-title">
+        <div className={WRAP}>
+          <h2 id="connect-title" className={H2}>Let your agent ask this site</h2>
+          <p className="mb-12 mt-4 max-w-2xl text-lg leading-8 text-white/75">
+            The site answers over MCP. Your agent can search it, read an article, get a proposal with a price, and prepare a message for
+            you to send.
           </p>
-          <div className="mt-8 flex justify-center">
-            <Link
-              href="/agents/packs/meta"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-emerald-950 transition-transform duration-150 ease-out hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#02030b] active:scale-[0.97] motion-reduce:active:scale-100"
-            >
-              See the Foundation plan
+          <AgentConnect command={`claude mcp add --transport http frankx ${MCP_ENDPOINT}`} endpoint={MCP_ENDPOINT} answers={exampleAnswers()} />
+        </div>
+      </section>
+
+      <section className="border-b border-white/[0.08] py-20 lg:py-28" aria-labelledby="packs-title">
+        <div className={WRAP}>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div>
+              <h2 id="packs-title" className={H2}>Eleven packs are planned</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-8 text-white/75">
+                Each one is a smaller set for one kind of work. None can be downloaded yet. The setup command above is what works today.
+              </p>
+            </div>
+            <Link href="/acos/agents" className={TEXT_LINK}>
+              See every role in the catalog
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+          <ul className="mt-12 grid border-t border-white/10 lg:grid-cols-2 lg:gap-x-16">
+            {PILLARS.map((p) => (
+              <li key={p.id} className="border-b border-white/10">
+                <Link href={`/agents/packs/${p.id}`} className={`group flex min-h-20 items-center justify-between gap-6 rounded py-5 ${FOCUS}`}>
+                  <span>
+                    <span className="text-lg font-semibold text-white group-hover:text-emerald-200">{p.title}</span>
+                    {p.id === FREE_PACK ? <span className="ml-3 text-base text-emerald-300">Will be free</span> : null}
+                    <span className="mt-1 block text-base leading-7 text-white/70">{p.tagline}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-transform group-hover:translate-x-1 group-hover:text-emerald-300 motion-reduce:transform-none" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <div className="mx-auto mt-14 max-w-md rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-            <h3 className="text-lg font-semibold text-white">Want the premium pillar packs?</h3>
-            <p className="mt-2 text-sm text-white/70">
-              Join the waitlist for a release update and build notes when a pack is ready.
+      <section className="py-20 lg:py-28" aria-labelledby="wait-title">
+        <div className={`${WRAP} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
+          <div>
+            <h2 id="wait-title" className={H2}>Hear when a pack is ready</h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-white/75">
+              You get an email when one is released, and build notes along the way.
             </p>
-            <EmailSignup
-              listType="premium-packs"
-              compact
-              placeholder="you@example.com"
-              buttonText="Join the waitlist"
-              className="mt-4"
-            />
           </div>
+          <EmailSignup listType="premium-packs" compact placeholder="you@example.com" buttonText="Join the waitlist" className="self-center" />
         </div>
       </section>
     </div>
