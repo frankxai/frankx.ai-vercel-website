@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, FileSearch, FlaskConical } from 'lucide-react'
+import { ExploreWithAI } from '@/components/ai-article-kit/ExploreWithAI'
+import { siteConfig } from '@/lib/seo'
 import { researchDomains, getDomainBySlug, getRelatedDomains } from '@/lib/research/domains'
+
+const canonicalUrl = (slug: string) => `${siteConfig.url}/research/${slug}`
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -20,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${domain.title} — Research review`,
     description: `The ${domain.title} brief is being reviewed against individual sources and methods.`,
-    alternates: { canonical: `https://www.frankx.ai/research/${slug}` },
+    alternates: { canonical: canonicalUrl(slug) },
     robots: { index: false, follow: true },
   }
 }
@@ -69,6 +73,15 @@ export default async function ResearchDomainRoute({ params }: PageProps) {
               <li>Independent editorial review</li>
             </ul>
           </aside>
+        </div>
+
+        <div className="mt-16">
+          <ExploreWithAI
+            title={domain.title}
+            url={canonicalUrl(slug)}
+            siteName={siteConfig.shortName}
+            theme="dark"
+          />
         </div>
 
         {related.length > 0 && (

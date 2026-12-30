@@ -24,6 +24,7 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import HeroImage from '@/components/ui/HeroImage'
 import RelatedQualities from '@/components/qualities/RelatedQualities'
 import { ArticleStewardship } from '@/components/blog/ArticleStewardship'
+import { ExploreWithAI } from '@/components/ai-article-kit/ExploreWithAI'
 
 // Static generation - content is read at build time
 export const dynamicParams = false
@@ -340,6 +341,15 @@ export default async function BlogPostPage({
                   />
                 </div>
               )}
+
+              <div className="mt-16">
+                <ExploreWithAI
+                  title={post.title}
+                  url={post.canonical || canonicalUrl}
+                  siteName={siteConfig.shortName}
+                  theme="dark"
+                />
+              </div>
 
               {/* Value-driven CTA cards with SparkBorder */}
               <div className="mt-16">

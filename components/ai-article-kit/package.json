@@ -1,0 +1,10 @@
+{
+  "name": "ai-article-kit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Explore with AI links and structured-data helpers for articles.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
