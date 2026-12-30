@@ -72,3 +72,6 @@
 /repo_sync_report.md
 /notes.md
 /task_plan.md
+
+# Separate Cloudflare Worker experiment. Never part of the Vercel build.
+/experiments/

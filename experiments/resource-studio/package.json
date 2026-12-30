@@ -1,0 +1,24 @@
+{
+  "name": "@frankx/resource-studio-experiment",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare host for the resource studio while it is private. The pages, tools and offers live in ../../lib/resource-studio and ../../components/resource-studio.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "graphics": "node --experimental-strip-types scripts/compile-graphics.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node --experimental-strip-types tests/browser.mjs",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "deploy:private": "npm run build && npm test && wrangler deploy"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@fontsource/poppins": "5.2.7",
+    "esbuild": "0.28.2",
+    "wrangler": "4.177.0"
+  }
+}

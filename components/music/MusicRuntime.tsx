@@ -102,13 +102,13 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const onBooks = pathname === '/books' || pathname.startsWith('/books/')
   const onBlueprints = pathname === '/blueprints'
   const onOrchestratorLab = pathname === '/orchestrator-lab'
-  const onStudio = ['/mentorship', '/advisory', '/resources/career-navigator', '/resources/architecture-review'].includes(pathname)
+  const onStudio = ['/resources', '/mentorship', '/advisory', '/resources/career-navigator', '/resources/architecture-review', '/resources/commitment-check', '/resources/where-to-run', '/advisory/experience'].includes(pathname)
   // Reading surfaces keep the corner chip until the reader opens the player.
   // A wide bar covers the last shelf row at 375 and 1440.
   // /blueprints uses the same chip so the dock cannot cover a card price.
   // /orchestrator-lab has its own play control and a timeline in the same corner.
   const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab || onStudio) && !expanded
-  // On the paid session pages the chip stays away until something is playing, so it never covers the form.
+  // On the two selling pages the idle chip would cover text and the form. It returns when something plays.
   const hideIdleChip = (pathname === '/mentorship' || pathname === '/advisory') && collapsedChip && !active
   const dockRef = useRef<HTMLElement>(null)
   const playable = catalog.filter(track => safeMediaUrl(track.streamUrl))

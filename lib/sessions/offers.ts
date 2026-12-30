@@ -50,15 +50,29 @@ export function formatSessionPrice(offer: SessionOffer): string {
 }
 
 /**
- * Prices, terms and capacity need Frank's approval, which is separate from
- * merging this code. Production stays closed until SESSION_OFFERS_OPEN=true is
- * set on the project; previews and local builds are open so the pages can be
- * reviewed.
+ * What Frank has approved, and where he said it. Opening the sessions is a reviewed edit of this
+ * record, never only an environment change (the rule in lib/checkout-gate.ts). Record only what he
+ * said: a yes to the prices is not a yes to the promises or the photo.
+ */
+export type Approval = { by: string; on: string; record: string }
+export type SessionApprovals = Record<'prices' | 'promises' | 'photo', Approval | null>
+export const SESSION_APPROVALS: SessionApprovals = {
+  prices: { by: 'Frank Riemer', on: '2026-12-29', record: 'Claude Code session for pull request 1575: "approve €300 and €200"' },
+  /** Reply and pack within two working days, the weekly hours, the exercise I have run, and the one written reply afterwards. */
+  promises: null,
+  /** Permission to publish the 2025 workshop photo. */
+  photo: null,
+}
+
+/**
+ * Production needs every approval above and SESSION_OFFERS_OPEN=true. Previews and local
+ * builds are open so the pages can be reviewed.
  */
 export function sessionOffersOpen(
   env: Record<string, string | undefined> = process.env,
+  approvals: SessionApprovals = SESSION_APPROVALS,
 ): boolean {
-  if (env.SESSION_OFFERS_OPEN === 'true') return true
-  if (env.VERCEL_ENV) return env.VERCEL_ENV !== 'production'
-  return env.NODE_ENV !== 'production'
+  const production = env.VERCEL_ENV ? env.VERCEL_ENV === 'production' : env.NODE_ENV === 'production'
+  if (!production) return true
+  return env.SESSION_OFFERS_OPEN === 'true' && Object.values(approvals).every((a) => Boolean(a?.by && a.on && a.record))
 }

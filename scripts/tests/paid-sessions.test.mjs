@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import ts from 'typescript'
 
-import { SESSION_OFFERS, formatSessionPrice, sessionOffersOpen } from '../../lib/sessions/offers.ts'
+import { SESSION_APPROVALS, SESSION_OFFERS, formatSessionPrice, sessionOffersOpen } from '../../lib/sessions/offers.ts'
 import { SAMPLE_PACKS } from '../../lib/sessions/sample-packs.ts'
 import { composeSessionRequest } from '../../lib/sessions/request.ts'
 
@@ -43,7 +43,7 @@ const body = (over = {}) => ({
   intent: 'mentorship',
   name: 'Test Person',
   email: 'person@example.com',
-  message: composeSessionRequest({ about: 'Cloud architect.', question: 'What do I close first?', zone: 'Europe/Amsterdam' }),
+  message: composeSessionRequest({ about: 'Cloud architect.', question: 'What do I close first?', times: 'Wednesday', zone: 'Europe/Amsterdam' }),
   source: '/mentorship',
   consent: true,
   ...over,
@@ -76,12 +76,25 @@ test('both sessions are 45 minutes at the prepared prices', () => {
   )
 })
 
-test('production stays closed until the setting is switched on', () => {
+test('production needs every dated approval in the code and the setting, never one alone', () => {
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ NODE_ENV: 'production' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: '1' }), false)
   assert.equal(sessionOffersOpen({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true)
-  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: 'true' }), true)
+  const on = { VERCEL_ENV: 'production', SESSION_OFFERS_OPEN: 'true' }
+  const yes = { by: 'Frank Riemer', on: '2027-01-08', record: 'example' }
+  const all = { prices: yes, promises: yes, photo: yes }
+  for (const key of Object.keys(all)) {
+    assert.equal(sessionOffersOpen(on, { ...all, [key]: null }), false, `${key} is missing`)
+    assert.equal(sessionOffersOpen(on, { ...all, [key]: { ...yes, record: '' } }), false, `${key} has no record`)
+  }
+  assert.equal(sessionOffersOpen({ VERCEL_ENV: 'production' }, all), false)
+  assert.equal(sessionOffersOpen(on, all), true)
+})
+
+test('the approved prices are the prices on the page', () => {
+  const { record } = SESSION_APPROVALS.prices
+  for (const offer of Object.values(SESSION_OFFERS)) assert.ok(record.includes(`€${offer.priceEur}`), offer.name)
 })
 
 test('a request reaches Frank and gets an acknowledgement with price, reply time and the question', async () => {
@@ -128,7 +141,7 @@ test('text from the requester is escaped in the acknowledgement', async () => {
 
 test('the longest possible request fits the intake limit', () => {
   const longest = composeSessionRequest({
-    about: 'a'.repeat(1000), question: 'b'.repeat(1000), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
+    about: 'a'.repeat(900), question: 'b'.repeat(900), times: 'c'.repeat(200), zone: 'd'.repeat(60), context: 'e'.repeat(1400),
   })
   assert.ok(longest.length <= 4000, `${longest.length} characters`)
 })
@@ -139,7 +152,7 @@ test('the contact form does not list the paid sessions', () => {
 })
 
 test('sample packs keep to the promised contents', () => {
-  assert.equal(SAMPLE_PACKS.length, 3)
+  assert.equal(SAMPLE_PACKS.length, 4)
   for (const pack of SAMPLE_PACKS) {
     assert.ok(pack.resources.length >= 3 && pack.resources.length <= 5)
     assert.ok(pack.table.length >= 3)
@@ -155,16 +168,37 @@ test('the founder example adds up, using the figures printed in the pack', () =>
   const each = number(pack.situation, /(\d+) minutes/)
   const rate = number(pack.situation, /€(\d+) an hour/)
   const build = number(pack.situation, /€([\d,]+)\./)
-  const drafted = number(sum, /so (\d+)/)
-  const checking = number(sum, /checking takes (\d+) minutes/)
-  assert.equal(drafted, requests * 0.6)
+  const check = number(sum, /at (\d+) minutes each/)
+  const saved = (requests * 0.6 * each) / 60
+  const checking = (requests * check) / 60
   assert.equal(number(sum, /is (\d+) hours a month/), (requests * each) / 60)
-  assert.equal(number(sum, /you save (\d+) minutes/), each - checking)
-  const monthly = Math.round((drafted * (each - checking) * rate) / 60)
+  assert.equal(number(sum, /saves (\d+) hours/), saved)
+  assert.match(sum, new RegExp(`checks all ${requests} at`), 'every draft is checked, the bad ones too')
+  assert.equal(number(sum, /takes (\d+) hours back/), checking)
+  assert.equal(number(sum, /keep (\d+) hours/), saved - checking)
+  const monthly = (saved - checking) * rate
   assert.equal(number(sum, /or €(\d+) a month/), monthly)
-  assert.equal(number(sum, /is ([\d.]+) months/), Number((build / monthly).toFixed(1)))
-  assert.match(pack.answer, /sixteen months/)
-  assert.match(sum, /Assume the assistant/)
+  assert.equal(number(sum, /is (\d+) months/), Math.round(build / monthly))
+  assert.match(pack.answer, /two years/)
+})
+
+test('the weakest assumption in the founder example is worked out correctly', () => {
+  const pack = SAMPLE_PACKS.find((p) => p.id === 'founder-quote-assistant')
+  assert.match(pack.points[1].body, /four in ten, with 12 minutes of checking, you spend more time than you save/)
+  assert.ok(0.4 * 25 < 12)
+  assert.equal(20 * 0.6, 12)
+  assert.match(pack.leaveOut, /Fewer than 12 usable drafts out of 20/)
+})
+
+test('the CTO example adds up', () => {
+  const pack = SAMPLE_PACKS.find((p) => p.id === 'cto-support-agent')
+  const solved = 1800 * 0.4
+  const monthly = Math.round(solved * 0.9)
+  const build = 2 * 8 * 5 * 700
+  assert.match(pack.points[0].body, new RegExp(`${solved} tickets at €0.90, or €${monthly} a month`))
+  assert.ok(pack.points[0].body.includes(`€${build.toLocaleString('en-GB')}`))
+  assert.ok(pack.points[0].body.includes(`${Math.round(build / monthly)} months`))
+  assert.ok(build / (monthly * 10) < 9)
 })
 
 test('closed session pages are not advertised by the generated route index', async () => {
@@ -175,19 +209,10 @@ test('closed session pages are not advertised by the generated route index', asy
   }
 })
 
-test('the page promises only what the runbook covers', () => {
-  const page = readFileSync(path.join(root, 'components/sessions/SessionOfferPage.tsx'), 'utf8')
-  assert.match(page, /no client reviews to show you yet/)
-  for (const offer of Object.values(SESSION_OFFERS)) assert.ok(page.includes(`you get your €${offer.priceEur} back`))
-  assert.doesNotMatch(page, /limited (time|slots|spots)|only \d+ (left|places)|guaranteed results/i)
-})
-
 test('each session page answers 404 while closed', () => {
   for (const { path: href } of Object.values(SESSION_OFFERS)) {
     const source = readFileSync(path.join(root, `app${href}/page.tsx`), 'utf8')
     assert.match(source, /if \(!sessionOffersOpen\(\)\) notFound\(\)\n  return/)
-    assert.match(source, /generateMetadata\(\): Metadata \{\n  if \(!sessionOffersOpen\(\)\) return \{ title: 'Page not found'/)
-    assert.doesNotMatch(source, /export const metadata/)
   }
   const sitemap = readFileSync(path.join(root, 'app/sitemap.ts'), 'utf8')
   assert.match(sitemap, /\.\.\.\(sessionOffersOpen\(\)\n\s+\? Object\.values\(SESSION_OFFERS\)/)

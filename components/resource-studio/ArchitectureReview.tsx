@@ -198,7 +198,7 @@ export function ArchitectureReview({ sessionsOpen }: { sessionsOpen: boolean }) 
                             ? 'border-white bg-white text-[#171915]'
                             : status === 'open'
                               ? 'border-white/20 text-white/75 hover:border-white/45'
-                              : 'border-[#e9d8b4]/70 text-[#e9d8b4] hover:border-[#e9d8b4]'
+                              : 'border-[#34d399]/70 text-[#34d399] hover:border-[#34d399]'
                         }`}
                       >
                         {i + 1}
@@ -214,7 +214,7 @@ export function ArchitectureReview({ sessionsOpen }: { sessionsOpen: boolean }) 
                 id="area"
                 ref={areaHeading}
                 tabIndex={-1}
-                className="scroll-mt-32 font-display text-2xl font-semibold tracking-[-0.02em] text-white rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9d8b4]"
+                className="scroll-mt-32 font-display text-2xl font-semibold tracking-[-0.02em] text-white rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#34d399]"
               >
                 {area.label}
               </h2>

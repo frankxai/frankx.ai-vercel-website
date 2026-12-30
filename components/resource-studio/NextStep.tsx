@@ -1,22 +1,23 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 import { trackEvent } from '@/lib/analytics'
 import { SESSION_OFFERS, formatSessionPrice, type SessionKey } from '@/lib/sessions/offers'
 import { saveSessionContext } from '@/lib/sessions/context'
+import { ADDS, WORKBOOKS, type WorkbookId } from '@/lib/resource-studio/offers'
 
 const COPY: Record<SessionKey, { title: string; body: string; action: string }> = {
   mentorship: {
-    title: 'Go through this plan with Frank',
-    body: 'He reads your background first, then you spend 45 minutes on the one decision that matters most. You get a written 30-day plan and one exercise he has run himself.',
-    action: 'See what you receive',
+    title: 'Get this plan checked against your real situation',
+    body: 'I read your background first. Then we spend 45 minutes on the gap that matters most, and you get the plan in writing.',
+    action: 'See a finished example',
   },
   strategy: {
-    title: 'Work through the hardest gap with Frank',
-    body: 'Bring one decision from this review. You leave with a recommended direction, the options you turned down and the next steps in writing.',
-    action: 'See what you receive',
+    title: 'Settle the hardest gap in 45 minutes',
+    body: 'Send me one decision from this review. I read it before we talk, and you get my answer in writing.',
+    action: 'See a finished example',
   },
 }
 
@@ -30,24 +31,35 @@ export function NextStep({
   open,
   context,
 }: {
-  resource: string
+  resource: 'architecture-review' | 'career-navigator'
   session: SessionKey
   open: boolean
   context: () => string
 }) {
   const offer = SESSION_OFFERS[session]
   const copy = COPY[session]
+  const book: WorkbookId = session === 'strategy' ? 'decision' : 'career'
   return (
     <section className="rounded-3xl bg-[#e8e1d2] p-5 sm:p-6 print:hidden">
       <h3 className="text-sm font-semibold text-[#4e5149]">One next step</h3>
       <p className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.01em]">
-        {open ? copy.title : 'Show Frank what you found'}
+        {open ? copy.title : 'Show me what you found'}
       </p>
       <p className="mt-2 max-w-[60ch] text-base leading-7 text-[#3b3f37]">
-        {open ? copy.body : 'Tell him what you are working on and what you want to do next.'}
+        {open ? copy.body : 'Tell me what you are working on and what you want to do next.'}
       </p>
       {open ? (
-        <p className="mt-2 text-base font-medium">
+        <ul className="mt-4 space-y-2 text-base leading-7">
+          {ADDS[resource].map((a) => (
+            <li key={a} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-2">
+              <Check className="mt-1.5 h-4 w-4 text-[#0b6b4d]" aria-hidden />
+              {a}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {open ? (
+        <p className="mt-4 text-base font-medium">
           {offer.minutes} minutes, {formatSessionPrice(offer)}
         </p>
       ) : null}
@@ -59,9 +71,22 @@ export function NextStep({
         }}
         className={LOOK}
       >
-        {open ? copy.action : 'Contact Frank'}
+        {open ? copy.action : 'Contact me'}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+      <p className="mt-5 border-t border-[#171915]/15 pt-4 text-base leading-7 text-[#3b3f37]">
+        Rather do it yourself?{' '}
+        <a
+          href={WORKBOOKS[book].file}
+          download
+          onClick={() => trackEvent('workbook_downloaded', { workbook: book, from: resource })}
+          className="font-medium underline decoration-2 underline-offset-4"
+        >
+          Download the {WORKBOOKS[book].name}
+          <span className="sr-only"> (Excel file)</span>
+        </a>
+        . Free, no email.
+      </p>
     </section>
   )
 }
