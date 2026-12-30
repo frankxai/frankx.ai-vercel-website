@@ -52,9 +52,9 @@ export default function GoldAndPlatinumPage(): ReactElement {
   const quarter = euro(price / 4)
 
   const questions: [string, ReactNode][] = [
-    ['What happens after I apply?', 'I read it myself and write back within two working days. If it looks right we talk for 30 minutes, and then you decide. You pay by invoice after that call: all at once, or half then and half on 1 April. Applying costs nothing and commits you to nothing.'],
+    ['What happens after I apply?', 'I read it myself and write back within two working days. If it looks right we talk for 30 minutes, and then you decide. You pay by invoice after that call. Gold is paid all at once, or half then and half on 1 April. Platinum is paid in three parts: 40, 30 and 30 percent, as each stage is accepted. Applying costs nothing and commits you to nothing.'],
     ['Who has done this before me?', <>You would be among the first, so I have no Gold or Platinum client to quote. Judge the work itself: the <Link href="/orchestrator-lab" className={LINK}>agent system I teach</Link>, with its test results to download, and my <a href="https://github.com/frankxai" className={LINK}>code on GitHub</a>.</>],
-    ['What if it is the wrong fit?', `Tell me after our first call and you get all your money back. After that you can stop at the end of any quarter, and I refund the quarters that have not started, ${quarter} each for Gold. Platinum is paid in three parts, 40, 30 and 30 percent, as each stage is accepted.`],
+    ['What if it is the wrong fit?', `Tell me after our first call and you get all your money back. After that you can stop at the end of any quarter, and I refund the quarters that have not started, ${quarter} each for Gold. For Platinum, the parts for stages that have not started are not invoiced.`],
     ['Do I need developers?', 'For Gold, no. You need someone who knows the job well, and a paid ChatGPT or Claude plan. For Platinum we agree in the first weeks who on your side will run the system.'],
     ['Can I give a Gold year to someone else?', 'Yes. Apply with your own details and say who it is for. I speak with them before anything is paid.'],
     ['What about confidential work?', 'We agree confidentiality terms, with an NDA if you need one, before you share anything sensitive. I check for conflicts of interest first and say no where there is one.'],
