@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
+import { allowsAnalyticsMeasurement } from '@/lib/analytics-policy'
 import { getInboundUtm } from '@/lib/utm'
 
 const FIELD =
@@ -12,8 +13,13 @@ const FIELD =
 /** Hidden from people and meant for bots. Not called "website", because browsers fill that in for real visitors. */
 const TRAP = 'leave_blank'
 
-/** Adds the campaign that brought the reader, so the enquiry email says which ad or post worked. */
+/**
+ * Adds the campaign that brought the reader, so the enquiry email says which ad or post worked.
+ * Left out when the browser asks not to be measured, as in PrivacySafeAnalytics.
+ */
 function withCampaign(path: string): string {
+  const { doNotTrack, globalPrivacyControl } = navigator as Navigator & { globalPrivacyControl?: boolean }
+  if (!allowsAnalyticsMeasurement(doNotTrack, globalPrivacyControl)) return path
   const query = new URLSearchParams({ ...getInboundUtm() }).toString()
   return query ? `${path}?${query}` : path
 }
