@@ -1,0 +1,120 @@
+{
+  "schema": "frankx.crew-figures.v1",
+  "builtBy": "scripts/build-crew-figures.py",
+  "rights": "First-party FrankX characters, cut from pictures already public on frankx.ai. No new generation.",
+  "use": "Illustration. Never beside a claim as proof, and never in place of a photo of Frank.",
+  "figures": {
+    "frank-listens.webp": {
+      "identity_id": "host.frank",
+      "shows": "Mini Frank listens with a notebook",
+      "width": 414,
+      "height": 327,
+      "bytes": 12630,
+      "sha256": "4387fd68fb633ae203adce7f72c6d04544082977d0bbff9017d650f490af72f9",
+      "source": "/images/partnerships/uva-rec-impact/original-crew.jpg",
+      "source_sha256": "64275bdeb3229a3bc05252054b6155514a4a38728642f79566566f56eb0a23ed",
+      "box": [
+        4,
+        2,
+        142,
+        111
+      ]
+    },
+    "frank-writes.webp": {
+      "identity_id": "host.frank",
+      "shows": "Mini Frank writes on a sheet of paper",
+      "width": 438,
+      "height": 327,
+      "bytes": 12656,
+      "sha256": "64ef6297c74a89b5a4532c6e2bf94d22b3c5df171826fe0c694075f74b396973",
+      "source": "/images/partnerships/uva-rec-impact/original-crew.jpg",
+      "source_sha256": "64275bdeb3229a3bc05252054b6155514a4a38728642f79566566f56eb0a23ed",
+      "box": [
+        164,
+        2,
+        310,
+        111
+      ]
+    },
+    "frank-decides.webp": {
+      "identity_id": "host.frank",
+      "shows": "Mini Frank with both hands on the finished page",
+      "width": 426,
+      "height": 327,
+      "bytes": 12280,
+      "sha256": "b2bb12cae04cfb8833996bfb8765df556fa144b394b50f8baa01f7f40aac4f63",
+      "source": "/images/partnerships/uva-rec-impact/original-crew.jpg",
+      "source_sha256": "64275bdeb3229a3bc05252054b6155514a4a38728642f79566566f56eb0a23ed",
+      "box": [
+        492,
+        2,
+        634,
+        111
+      ]
+    },
+    "brio-walks.webp": {
+      "identity_id": "custom.brio",
+      "shows": "Brio, a copper robot with a backpack, seen from the side",
+      "width": 162,
+      "height": 338,
+      "bytes": 11850,
+      "sha256": "ee4c810d234225194b5ea755d8ac92e3a60d3dcf957e1952284f3ce98c1154dc",
+      "source": "/images/flagship-preview/core-cast-sheet.png",
+      "source_sha256": "09bb733175c5f1f2f37f88698f8e56e48ca16ad8536d70eafc1408cd82b99fb5",
+      "box": [
+        546,
+        356,
+        708,
+        694
+      ]
+    },
+    "brio-reads.webp": {
+      "identity_id": "custom.brio",
+      "shows": "Brio reads a notebook",
+      "width": 222,
+      "height": 338,
+      "bytes": 15146,
+      "sha256": "74e50b51825921f8932b3b73cc61cdd89c7535b790c424ad52b77af467a982ad",
+      "source": "/images/flagship-preview/core-cast-sheet.png",
+      "source_sha256": "09bb733175c5f1f2f37f88698f8e56e48ca16ad8536d70eafc1408cd82b99fb5",
+      "box": [
+        304,
+        356,
+        526,
+        694
+      ]
+    },
+    "nilo-checks.webp": {
+      "identity_id": "custom.nilo",
+      "shows": "Nilo, a white robot, holds a camera",
+      "width": 216,
+      "height": 334,
+      "bytes": 14120,
+      "sha256": "4c33c9cddbf9a38ff3708d89569bda06beb99a56c3e96f03486fbfb8e2d8e497",
+      "source": "/images/flagship-preview/core-cast-sheet.png",
+      "source_sha256": "09bb733175c5f1f2f37f88698f8e56e48ca16ad8536d70eafc1408cd82b99fb5",
+      "box": [
+        308,
+        8,
+        524,
+        342
+      ]
+    },
+    "riff-stops.webp": {
+      "identity_id": "custom.riff",
+      "shows": "Riff, a red lobster, raises one claw",
+      "width": 236,
+      "height": 264,
+      "bytes": 11262,
+      "sha256": "82d3699bbd20a89e895a848acc87d9a8e7f88a55e90973d604a916ba8e707a5f",
+      "source": "/images/flagship-preview/core-cast-sheet.png",
+      "source_sha256": "09bb733175c5f1f2f37f88698f8e56e48ca16ad8536d70eafc1408cd82b99fb5",
+      "box": [
+        286,
+        704,
+        522,
+        968
+      ]
+    }
+  }
+}
