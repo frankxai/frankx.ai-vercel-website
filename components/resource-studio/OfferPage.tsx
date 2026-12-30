@@ -7,7 +7,6 @@ import { ADVISORY_NAME, MONEY_BACK, OFFERS, packsFor, priceOf, STEPS, type Sessi
 import { CANONICAL_ORIGIN } from '../../lib/resource-studio/routes.ts'
 import { Icon, PageLink, useHost, WorkbookLink } from './parts.tsx'
 import { Request } from './Request.tsx'
-import { Threads, type Thread } from './Threads.tsx'
 
 const PHOTO = {
   src: '/images/resource-studio/frank-workshop-2025.webp',
@@ -15,43 +14,36 @@ const PHOTO = {
   height: 1125,
 }
 
-/** The finished example in one glance: each fact the client brought, joined to what it became. */
-function ExchangeSheet({ session }: { session: SessionKey }) {
-  const offer = OFFERS[session]
-  const pack = packsFor(session)[0]
-  const threads: Thread[] = offer.exchange.map((e, i) => ({
-    from: `b${i}`,
-    to: `r${i}`,
-    tone: 'good',
-  }))
+/** A client's message at reading size, marked and answered line by line: the service itself, before anyone pays for it. */
+function MarkedLetter({ session }: { session: SessionKey }) {
+  const { letter } = OFFERS[session]
   return (
-    <figure className="rs-paper rs-exchange" aria-label="A finished example">
-      <figcaption>Finished example. The client is invented.</figcaption>
-      <p className="rs-question">“{pack.question}”</p>
-      <div className="rs-pairs">
-        <p className="rs-label rs-pair-head" aria-hidden="true">
-          You bring
-        </p>
-        <p className="rs-label rs-pair-head" aria-hidden="true">
-          You get back
-        </p>
-        <ul>
-          {offer.exchange.map((e, i) => (
-            <li key={e.bring}>
-              <p data-thread-column="">
-                <span className="rs-sr">You bring: </span>
-                <span data-thread-from={`b${i}`}>{e.bring}</span>
+    <figure className="rs-letter">
+      <figcaption>A message as it might reach me, with my notes in green. The client is invented.</figcaption>
+      <ol>
+        {letter.map(({ say, mark, ring, note }) => {
+          const at = mark ? say.indexOf(mark) : -1
+          return (
+            <li key={say}>
+              <p>
+                {mark && at >= 0 ? (
+                  <>
+                    {say.slice(0, at)}
+                    <mark className={ring ? 'rs-ring' : undefined}>{mark}</mark>
+                    {say.slice(at + mark.length)}
+                  </>
+                ) : (
+                  say
+                )}
               </p>
-              <p data-thread-to={`r${i}`}>
-                <span className="rs-sr">You get back: </span>
-                {e.back}
+              <p className="rs-pen">
+                <span className="rs-sr">My note: </span>
+                {note}
               </p>
             </li>
-          ))}
-        </ul>
-        <Threads threads={threads} />
-      </div>
-      <p className="rs-answer">{pack.answer}</p>
+          )
+        })}
+      </ol>
     </figure>
   )
 }
@@ -76,8 +68,7 @@ function FullPack({ session }: { session: SessionKey }) {
       <article className="rs-paper rs-pack" aria-label={`Example: ${pack.tab}`}>
         <p className="rs-situation">{pack.situation}</p>
         <p className="rs-question">“{pack.question}”</p>
-        {/* The first pack's answer already stands at the top of the page. */}
-        {pack !== packs[0] && <p className="rs-answer">{pack.answer}</p>}
+        <p className="rs-answer">{pack.answer}</p>
         <div className="rs-points">
           {pack.points.map((p) => (
             <div key={p.title}>
@@ -199,7 +190,7 @@ export function OfferPage({ session }: { session: SessionKey }) {
             </div>
           </div>
         </header>
-        <ExchangeSheet session={session} />
+        <MarkedLetter session={session} />
       </div>
 
       <section aria-labelledby="pack-title" className="rs-packs">

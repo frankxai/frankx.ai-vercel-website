@@ -13,8 +13,8 @@ export const ADVISORY_NAME = 'FrankX Advisory'
 export const CONTACT_EMAIL = 'frank@frankx.ai'
 const DAYS = ['zero', 'one', 'two', 'three', 'four', 'five'][REPLY_WORKING_DAYS] ?? String(REPLY_WORKING_DAYS)
 
-/** One fact the client brings and what it turns into. */
-export type Exchange = { bring: string; back: string }
+/** One line of a client's message and what I write beside it. `mark` is the part of the line I mark. */
+export type LetterLine = { say: string; mark?: string; ring?: boolean; note: string }
 
 export type OfferCopy = {
   key: SessionKey
@@ -24,7 +24,8 @@ export type OfferCopy = {
   headline: string
   intro: string
   action: string
-  exchange: readonly Exchange[]
+  /** The invented client's message with my notes. The last line is the question and my answer. */
+  letter: readonly LetterLine[]
   /** Three things the buyer has afterwards, for cards. */
   leaveWith: readonly string[]
   includes: ReadonlyArray<{ when: string; items: readonly string[] }>
@@ -60,13 +61,14 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     key: 'strategy',
     name: 'Private AI Strategy',
     promise: 'Get a written recommendation on one AI decision.',
-    headline: 'Build, buy or stop: get the answer in writing',
+    headline: 'Send me the AI decision before you pay for it',
     intro: `For founders and technology leads: build or buy, one agent or several, continue or stop. I read what you have, we talk for ${SESSION_OFFERS.strategy.minutes} minutes, and ${DAYS} working days later you have a recommendation you can forward, with your own numbers worked out.`,
     action: 'Describe your decision',
-    exchange: [
-      { bring: '120 quote requests a month, 25 minutes each', back: '14 hours a month saved, if six in ten drafts are usable' },
-      { bring: 'A developer’s offer to build it for €15,000', back: 'Two years to pay back on that guess, before running costs' },
-      { bring: 'An ERP system that already holds stock and prices', back: 'Test its quoting add-on first, on your last 20 requests' },
+    letter: [
+      { say: 'We answer about 120 quote requests a month. Each one takes 25 minutes.', mark: '120 quote requests a month', note: 'That is 50 hours a month. Worth fixing.' },
+      { say: 'A developer wants €15,000 to build us an AI quoting assistant.', mark: '€15,000', ring: true, note: 'It takes two years to earn that back if six drafts in ten are usable. Six is a guess. Nobody has counted.' },
+      { say: 'Our ERP system already holds stock and prices.', mark: 'already holds stock and prices', note: 'Its vendor sells a quoting add-on. Start there, before you pay to connect something new.' },
+      { say: 'Do we say yes to the build?', note: 'Not yet. Run your last 20 requests through the add-on first. Fewer than 12 usable drafts: stop.' },
     ],
     leaveWith: ['The answer in writing, with the options I ruled out', 'Your numbers worked out in the workbook', 'One written reply after you run the test'],
     ladder: [
@@ -85,7 +87,7 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     ],
     limits: ['Building, configuring or testing your system', 'Research beyond the one decision you bring', 'Legal, security-certification or compliance sign-off', 'A guaranteed saving or return'],
     request: {
-      title: 'Describe your decision',
+      title: 'Now write me yours',
       label: 'The decision, and what you know so far',
       hint: 'A few sentences and rough numbers. Describe a quote or contract in general terms for now. If there is a deadline, say when.',
       send: 'Send it to me',
@@ -104,10 +106,11 @@ export const OFFERS: Record<SessionKey, OfferCopy> = {
     headline: 'Get a 30-day plan that ends in a project you can show',
     intro: `For cloud architects, solution engineers, consultants and developers moving into applied AI. I read your background, we talk for ${SESSION_OFFERS.mentorship.minutes} minutes, and ${DAYS} working days later you have one project to finish and a goal for each week.`,
     action: 'Send me your question',
-    exchange: [
-      { bring: 'Two chat demos that nobody uses', back: 'Stop building demos. Measure the better one' },
-      { bring: 'Hundreds of migration questionnaires, already read', back: 'Write 20 fictional ones with answers. That is your test set' },
-      { bring: 'Six hours a week', back: 'A four-week plan with a finish line each week' },
+    letter: [
+      { say: 'I have built two chat demos. Nobody uses them.', mark: 'Nobody uses them.', note: 'A third demo says the same thing again. Take the better one and measure it.' },
+      { say: 'At work I have read hundreds of migration questionnaires.', mark: 'hundreds of migration questionnaires', note: 'That is your advantage. Write 20 fictional ones with the answers you would accept, and you have a test set.' },
+      { say: 'I can spend six hours a week on this.', mark: 'six hours a week', ring: true, note: 'Enough for one project in four weeks, with a finish line in each.' },
+      { say: 'Which gap do I close first?', note: 'Evaluation. You are missing one thing you built, with test results you can show.' },
     ],
     leaveWith: ['A 30-day plan written from your background', 'One project to finish, chosen for your case', 'One written reply on what you finished'],
     ladder: [

@@ -173,7 +173,7 @@ try {
   await check('The deliverable, the price and the button are on the first screen', async () => {
     for (const [path, viewport] of [['/advisory', { width: 1440, height: 900 }], ['/mentorship', { width: 1440, height: 900 }], ['/advisory', { width: 375, height: 812 }], ['/mentorship', { width: 375, height: 812 }]]) {
       const { page, context } = await open(path, { viewport })
-      const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-pairs li:last-child' : '.rs-exchange figcaption']
+      const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-letter li:last-child' : '.rs-letter figcaption']
       const at = await page.evaluate((all) => Object.fromEntries(all.map((s) => [s, document.querySelector(s).getBoundingClientRect().bottom])), wanted)
       for (const s of wanted)
         assert.ok(at[s] <= viewport.height, `${path} at ${viewport.width}: ${s} ends at ${Math.round(at[s])}`)

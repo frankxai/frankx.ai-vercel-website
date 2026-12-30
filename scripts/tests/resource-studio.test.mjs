@@ -281,7 +281,7 @@ test('price, length and address have one source, and no studio file repeats a pr
 test('every figure at the top of an offer page comes from the finished example below it', () => {
   for (const o of OFFER_LIST) {
     const pack = JSON.stringify(packsFor(o.key)[0]).replace(/two years/g, 'Two years').replace(/twenty/gi, '20').replace(/\bsix\b/gi, 'six')
-    const figures = JSON.stringify(o.exchange).match(/\d[\d,]*/g) ?? []
+    const figures = JSON.stringify(o.letter).match(/\d[\d,]*/g) ?? []
     assert.ok(figures.length)
     for (const f of figures) assert.ok(pack.includes(f), `${o.key}: ${f}`)
   }
@@ -292,6 +292,7 @@ test('offer headlines say what the reader gets, and stay out of banned territory
     assert.doesNotMatch(o.headline, /[?!]/)
     assert.ok(o.headline.length <= 60)
     assert.ok(o.limits.length >= 3 && o.questions.length >= 2)
+    for (const l of o.letter) assert.ok(!l.mark || l.say.includes(l.mark), `the marked words stand in the line: ${l.mark}`)
     assert.doesNotMatch(JSON.stringify(o), /unlock|elevate|transform|seamless|guarantee[sd]? (?!saving)|limited (time|spots)|only \d+ (left|spots)/i)
   }
 })
