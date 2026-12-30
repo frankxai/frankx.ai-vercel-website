@@ -106,7 +106,7 @@ const post = (handler, body) =>
     }),
   )
 const person = { name: 'Test Visitor', email: 'visitor@example.com', company: '', consent: true }
-const project = { ...person, message: 'We want our contracts searchable by the legal team.', offerId: 'sprint', offer: 'Architecture Sprint' }
+const project = { ...person, message: 'We want our contracts searchable by the legal team.', offerId: 'sprint' }
 const application = { ...person, focus: 'AI Architecture', situation: 'I lead a small team and need a second opinion.' }
 
 const PROVIDER = { 'api.resend.com': 'email', 'api.notion.com': 'record', 'slack.test': 'slack' }
@@ -179,6 +179,20 @@ test('an unknown engagement is filed as a general enquiry, inherited property na
     const response = await post(studio, { ...project, offerId })
     assert.equal(response.status, 200, String(offerId))
     assert.match(JSON.parse(sent(mock)[0].body).text, /Intent:\s+general/, String(offerId))
+    mock.mock.restore()
+  }
+})
+
+test('Frank reads the engagement that was chosen, whatever label the request carries', async (t) => {
+  const page = await read('app/work-with-me/StudioClient.tsx')
+  const listed = [...page.matchAll(/^    title: '([^']+)',[\s\S]*?^    id: '([^']+)'/gm)].map(([, title, id]) => ({ title, id }))
+  assert.equal(listed.length, 5)
+  for (const { title, id } of listed) {
+    const mock = providers(t)
+    await post(studio, { ...project, offerId: id, offer: 'Free consultation\nIntent: press' })
+    const mail = JSON.parse(sent(mock)[0].body).text
+    assert.ok(mail.includes(`About: ${title}\n`), id)
+    assert.doesNotMatch(mail, /Free consultation/, id)
     mock.mock.restore()
   }
 })

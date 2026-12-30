@@ -394,7 +394,6 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
           company: value('company'),
           message: value('message'),
           offerId,
-          offer: services.find((s) => s.id === offerId)?.title ?? '',
           website: value(SPAM_CHECK_FIELD),
           consent: data.get('consent') === 'on',
         }),
