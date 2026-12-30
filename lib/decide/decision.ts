@@ -84,7 +84,7 @@ export function brief(a: Answers, expected = EXPECTED): Brief {
   const [headline, why] = {
     small: ['Leave it. This is too small to buy AI for.', `${today} ${most > 0 ? `Even an AI that gets ${expected} of ${CASES} right would be worth only about ${euro(most)} to you over two years.` : 'Checking the results would take back what the AI saves.'} A good template costs nothing.`],
     no: quoted
-      ? ['No, not at this price.', `${today} Even if all ${CASES} of ${CASES} results were right, ${paid} would not come back in two years.`]
+      ? ['No. It costs too much for what it saves.', `${today} Even if all ${CASES} of ${CASES} results were right, ${paid} would not come back in two years.`]
       : ['No. Checking the results eats what you save.', `${today} At ${expected} right out of ${CASES}, there is nothing left to pay a supplier with.`],
     hard: ['Only if it gets almost everything right.', `${today} At ${paid}, it has to get ${need} of ${CASES} right to earn its price back in two years. Few tools do that on real work.`],
     maybe: ['It can pay off. Test it before you sign.', `${today} At ${paid}, it has to get ${need} of ${CASES} right to earn its price back in two years.`],

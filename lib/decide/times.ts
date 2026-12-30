@@ -1,6 +1,6 @@
 /**
- * Times a visitor can ask for. These are the hours Frank takes sessions, not a live calendar:
- * nothing is booked until he confirms by email.
+ * Times a visitor can ask for: the hours in which Frank takes sessions. They do not know his calendar,
+ * so nothing is booked until he confirms by email.
  */
 import { SESSION_OFFERS } from '../sessions/offers.ts'
 
