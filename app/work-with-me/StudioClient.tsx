@@ -1,53 +1,21 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
 import { socialLinks } from '@/lib/social-links'
-import {
-  ArrowRight,
-  Brain,
-  Building2,
-  Car,
-  CheckCircle2,
-  Clock,
-  Loader2,
-  Factory,
-  Flame,
-  Globe,
-  Heart,
-  Landmark,
-  Layers,
-  Lightbulb,
-  Mail,
-  MapPin,
-  Microscope,
-  Radio,
-  Rocket,
-  Send,
-  Shield,
-  ShoppingCart,
-  Sparkles,
-  Target,
-  Users,
-  Zap,
-} from 'lucide-react'
-import { GlowCard } from '@/components/ui/glow-card'
-import PremiumButton from '@/components/ui/PremiumButton'
+import { ArrowRight, CheckCircle2, Mail, MapPin, Users } from 'lucide-react'
+import { LAB_OFFER } from '@/data/offers'
+import { LAB } from '@/data/orchestrator-lab'
+import { trackEvent } from '@/lib/analytics'
+import { clearSpamCheck, SPAM_CHECK_FIELD } from '@/lib/intake-spam-check'
+import { clearBrief, readBrief } from '@/lib/proposal/handoff'
 
 /* ─── Ambient background ─── */
 function StudioBackground() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0" style={{ backgroundColor: '#0a0a0b' }} />
-      <div
-        className="absolute -left-60 top-20 h-[600px] w-[600px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(171,71,199,0.06) 0%, transparent 70%)',
-          filter: 'blur(128px)',
-        }}
-      />
       <div
         className="absolute -right-40 top-1/3 h-[500px] w-[500px] rounded-full"
         style={{
@@ -66,262 +34,216 @@ function StudioBackground() {
   )
 }
 
-/* ─── Animation variants ─── */
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  }),
-}
-
-const staggerContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
 /* ─── Data ─── */
 const services = [
   {
     title: 'AI Architecture Assessment',
-    duration: '1 — 2 days',
     price: 'From EUR 3,000',
-    icon: Target,
-    color: 'violet' as const,
     description:
-      'Comprehensive review of your current AI landscape, infrastructure readiness, and strategic alignment. Delivered with a prioritized roadmap.',
+      'I review the AI you run today, the infrastructure under it and the goals it serves. You get the gaps and the order to fix them in.',
     deliverables: ['Current-state analysis', 'Gap assessment', 'Prioritized roadmap', 'Executive summary'],
+    id: 'assessment',
   },
   {
     title: 'Architecture Sprint',
     duration: '1 — 2 weeks',
     price: 'From EUR 8,000',
-    icon: Layers,
-    color: 'cyan' as const,
     description:
-      'End-to-end solution architecture for a specific AI use case. Includes technology selection, cost modeling, and production-ready design.',
+      'I design the whole solution for one use case: the architecture, the technology choices, what it costs to run and how to build it.',
     deliverables: ['Solution architecture', 'Technology selection', 'Cost model', 'Implementation plan'],
+    id: 'sprint',
   },
   {
     title: 'AI Practice Builder',
     duration: '4 — 8 weeks',
     price: 'From EUR 25,000',
-    icon: Building2,
-    color: 'emerald' as const,
     description:
-      'Build your internal AI Center of Excellence. Governance frameworks, reusable patterns, team enablement, and toolchain configuration.',
+      'We set up your own AI Center of Excellence: who approves what, patterns your teams reuse, training and the tools.',
     deliverables: ['Governance framework', 'Pattern library', 'Team training', 'Toolchain setup'],
+    id: 'practice',
   },
   {
     title: 'Architecture Partner',
     duration: 'Monthly',
     price: 'From EUR 3,000/mo',
-    icon: Shield,
-    color: 'amber' as const,
     description:
-      'Ongoing AI architecture partnership. Architecture reviews, design sessions, team coaching, and strategic guidance — like having a fractional AI Architect on your team.',
+      'Architecture reviews, design sessions and coaching every month, for a team without its own AI Architect.',
     deliverables: ['Architecture reviews', 'Design sessions', 'Team coaching', 'Strategic guidance'],
+    id: 'partner',
   },
   {
     title: 'AI Strategy Session',
     duration: '1 day',
     price: 'From EUR 5,000',
-    icon: Lightbulb,
-    color: 'rose' as const,
     description:
-      'Hands-on workshop for leadership teams. Demystify AI, identify high-value use cases, and align on an actionable AI strategy.',
+      'Hands-on workshop for a leadership team. You choose which uses of AI to fund first, and leave with an agreed plan.',
     deliverables: ['AI landscape briefing', 'Use case identification', 'Strategy alignment', 'Action plan'],
+    id: 'session',
   },
 ]
 
 const industries = [
-  { name: 'Healthcare', icon: Heart, color: 'text-rose-400' },
-  { name: 'Automotive', icon: Car, color: 'text-cyan-400' },
-  { name: 'Financial Services', icon: Landmark, color: 'text-amber-400' },
-  { name: 'Chemical / IP', icon: Microscope, color: 'text-emerald-400' },
-  { name: 'Telecom', icon: Radio, color: 'text-violet-400' },
-  { name: 'Energy', icon: Flame, color: 'text-orange-400' },
-  { name: 'Retail', icon: ShoppingCart, color: 'text-teal-400' },
-  { name: 'Public Sector', icon: Globe, color: 'text-blue-400' },
+  'Healthcare',
+  'Automotive',
+  'Financial Services',
+  'Chemical / IP',
+  'Telecom',
+  'Energy',
+  'Retail',
+  'Public Sector',
 ]
 
 const methodology = [
-  { step: '01', label: 'Discover', icon: Microscope, description: 'Understand the landscape, stakeholders, and constraints' },
-  { step: '02', label: 'Architect', icon: Layers, description: 'Design the solution with validated patterns and pricing' },
-  { step: '03', label: 'Visualize', icon: Sparkles, description: 'Communicate through architecture diagrams and prototypes' },
-  { step: '04', label: 'Prototype', icon: Rocket, description: 'Build working proof-of-concepts that demonstrate value' },
-  { step: '05', label: 'Deliver', icon: CheckCircle2, description: 'Hand over production-ready designs and documentation' },
+  { label: 'Discover', description: 'I learn who decides, what exists today and what cannot change.' },
+  { label: 'Architect', description: 'I design the solution from patterns that have been tested, and price it.' },
+  { label: 'Visualize', description: 'Diagrams everyone in the room can read and argue with.' },
+  { label: 'Prototype', description: 'A small working version of the part most likely to fail.' },
+  { label: 'Deliver', description: 'You get the final design and the documents to build from.' },
 ]
 
-const proofPoints = [
-  { value: '110+', label: 'Solution Designs' },
-  { value: '11', label: 'Industry Frameworks' },
-  { value: '76', label: 'AI Architect Tools' },
-  { value: '23', label: 'Books Published' },
-  { value: '6', label: 'Research Portals' },
+const evidence = [
+  {
+    title: 'A system tested with parts taken out',
+    text: 'I ran an invoice system 18 times with everything in place and got 18 right answers. Without its memory it got 9. The data is there to download.',
+    action: 'Open the benchmark',
+    href: '/orchestrator-lab',
+  },
+  {
+    title: 'Skills with their failures published',
+    text: 'I tested seven of my own Claude Code skills. None has passed yet, and the page says so, next to the scores.',
+    action: 'Read the test scores',
+    href: '/skills',
+  },
+  {
+    title: 'Research you can check',
+    text: 'The architecture research behind this work, with its sources.',
+    action: 'Browse the research',
+    href: '/research',
+  },
 ]
+
+const FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0a0b]'
+const BUTTON = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-base font-semibold text-[#07120d] transition-colors hover:bg-emerald-300 disabled:opacity-60 ${FOCUS}`
+const TEXT_LINK = `inline-flex min-h-11 items-center gap-2 rounded text-base font-medium text-emerald-300 transition-colors hover:text-emerald-200 ${FOCUS}`
+const H2 = 'font-display text-3xl font-semibold tracking-[-0.03em] text-white [text-wrap:balance] sm:text-4xl'
+const WRAP = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
 
 /* ─── Sections ─── */
 
 function HeroSection() {
-  const shouldReduceMotion = useReducedMotion()
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl"
-        >
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-sm text-slate-400">Open to build together</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
-            <span className="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-              AI Architecture
-            </span>
-            <br />
-            <span className="bg-gradient-to-r from-[#AB47C7] via-blue-400 to-[#43BFE3] bg-clip-text text-transparent">
-              Studio
-            </span>
+    <section className="pb-16 pt-28 md:pb-20 md:pt-36">
+      <div className={`${WRAP} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center`}>
+        <div className="max-w-3xl">
+          <p className="text-base font-medium text-emerald-300">AI Architecture Studio</p>
+          <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.04] tracking-[-0.04em] text-white [text-wrap:balance] sm:text-6xl">
+            Get an AI architecture your team can build from
           </h1>
-
-          <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed">
-            I architect AI systems, coach builders, and create what doesn&apos;t exist yet.
-            <br className="hidden sm:block" />
-            GenAI, RAG, Agentic AI, and Cloud-Native architectures.
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">
+            I am Frank Riemer, an AI Architect. I review the system you have, or design the one you need, with the
+            technology choices, a cost model and a plan to build it.
           </p>
-
-          <div className="flex flex-wrap gap-4">
-            <PremiumButton href="#contact" variant="primary" size="lg" glow>
-              Let&apos;s Build Something
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </PremiumButton>
-            <PremiumButton href="/research" variant="ghost" size="lg">
-              View Research
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </PremiumButton>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="#contact" className={BUTTON}>
+              Describe your project
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="#engagements" className={TEXT_LINK}>
+              See engagements and prices
+            </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.figure
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block"
-        >
-          <div className="relative overflow-hidden rounded-2xl border border-white/10">
-            <Image
-              src="/images/portraits/frank-presenting-oracle-2025.jpg"
-              alt="Frank Riemer on stage presenting the shift from static AI models to autonomous, AI-driven actions at an enterprise AI event"
-              width={1920}
-              height={1440}
-              priority
-              sizes="(max-width: 1023px) 0px, 45vw"
-              className="w-full h-auto object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b]/40 to-transparent" />
-          </div>
-          <figcaption className="mt-3 text-xs text-slate-500">
+        <figure>
+          <Image
+            src="/images/portraits/frank-presenting-oracle-2025.jpg"
+            alt="Frank Riemer on stage presenting the shift from static AI models to autonomous, AI-driven actions at an enterprise AI event"
+            width={1920}
+            height={1440}
+            priority
+            sizes="(max-width: 1023px) 100vw, 45vw"
+            className="h-auto w-full rounded-2xl border border-white/10 object-cover"
+          />
+          <figcaption className="mt-3 text-base text-white/65">
             Presenting the shift from static AI models to autonomous agents, 2025.
           </figcaption>
-        </motion.figure>
+        </figure>
       </div>
     </section>
   )
 }
 
-function ServicesSection() {
-  const shouldReduceMotion = useReducedMotion()
+function ServicesSection({ onAsk }: { onAsk: (id: string) => void }) {
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">How I Work</h2>
-          <p className="text-slate-400 text-lg max-w-2xl">
-            Focused engagements designed to move your AI ambitions from vision to production.
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={shouldReduceMotion ? {} : staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {services.map((s, i) => (
-            <motion.div key={s.title} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
-              <GlowCard color={s.color} className="h-full">
-                <div className="p-6 sm:p-8 flex flex-col h-full">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                      <s.icon className="h-6 w-6 text-white/80" />
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                      <Clock className="h-3.5 w-3.5" />
-                      {s.duration}
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-5 flex-1">{s.description}</p>
-
-                  <ul className="space-y-2 mb-6">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="flex items-center gap-2 text-sm text-slate-300">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="pt-4 border-t border-white/5">
-                    <span className="text-lg font-semibold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
-                      {s.price}
-                    </span>
-                  </div>
-                </div>
-              </GlowCard>
-            </motion.div>
+    <section id="engagements" className="scroll-mt-20 border-t border-white/[0.08] py-20 md:py-24">
+      <div className={WRAP}>
+        <h2 className={H2}>Five engagements, each with a starting price</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-white/70">
+          Not sure which one fits? Leave that open in the form and I will suggest one.
+        </p>
+        <ul className="mt-10 divide-y divide-white/[0.1] border-y border-white/[0.1]">
+          {services.map((s) => (
+            <li key={s.id} className="grid gap-x-12 gap-y-5 py-9 lg:grid-cols-[1fr_1.35fr_13rem]">
+              <div>
+                <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-white">{s.title}</h3>
+                {s.duration && <p className="mt-2 text-base text-white/65">{s.duration}</p>}
+              </div>
+              <div>
+                <p className="text-base leading-7 text-white/75">{s.description}</p>
+                <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                  {s.deliverables.map((d) => (
+                    <li key={d} className="flex items-start gap-2 text-base text-white/75">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xl font-semibold text-white">{s.price}</p>
+                <a
+                  href="#contact"
+                  onClick={() => onAsk(s.id)}
+                  className={TEXT_LINK}
+                >
+                  Ask about this<span className="sr-only">: {s.title}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   )
 }
 
-function FoundrySection() {
+function OtherWaysSection({ labOpen }: { labOpen: boolean }) {
   return (
-    <section className="border-t border-white/5 py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-[11px] tracking-[0.25em] uppercase text-emerald-400/60 font-medium mb-3">
-            Beyond Advisory
+    <section className="border-t border-white/[0.08] py-20 md:py-24">
+      <div className={`${WRAP} grid gap-12 ${labOpen ? 'lg:grid-cols-2' : ''}`}>
+        {labOpen ? (
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white">Rather build it yourself?</h2>
+            <p className="mt-3 text-base leading-7 text-white/75">
+              In the {LAB_OFFER.name} you build a system for one real job of your own, in six live weeks with me. It runs from{' '}
+              {LAB.dates}, with ten seats at {LAB_OFFER.price}.
+            </p>
+            <Link href={LAB_OFFER.href} className={`mt-2 ${TEXT_LINK}`}>
+              See the six weeks <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        ) : null}
+        <div className="max-w-xl">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white">Want the whole business set up?</h2>
+          <p className="mt-3 text-base leading-7 text-white/75">
+            The Foundry installs your site, the written rules your AI works by, a check on every claim before it is
+            published, and a record of decisions. It is made for your brand and you own it. You apply first, and I take a
+            small number each quarter.
           </p>
-          <h2 className="text-3xl font-bold text-white tracking-tight mb-3">
-            Some businesses need an operating system, not a session.
-          </h2>
-          <p className="text-white/60 text-base mb-6">
-            The FrankX Foundry installs the full architecture — site, agent harness, quality
-            gates, compounding business memory — derived for your brand and owned by you.
-            Application-only, a small number of installs per quarter.
-          </p>
-          <Link
-            href="/foundry"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
-          >
-            Explore the Foundry <ArrowRight className="h-4 w-4" />
+          <Link href="/foundry" className={`mt-2 ${TEXT_LINK}`}>
+            Read the criteria <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -330,329 +252,253 @@ function FoundrySection() {
 }
 
 function IndustriesSection() {
-  const shouldReduceMotion = useReducedMotion()
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Industry Expertise</h2>
-          <p className="text-slate-400 text-lg max-w-2xl">
-            Deep domain knowledge across regulated and high-complexity industries.
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={shouldReduceMotion ? {} : staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
-        >
-          {industries.map((ind, i) => (
-            <motion.div key={ind.name} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
-              <div className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.14] hover:bg-white/[0.05] transition-all duration-300">
-                <ind.icon className={`h-8 w-8 ${ind.color} transition-transform duration-300 group-hover:scale-110`} />
-                <span className="text-sm font-medium text-slate-300">{ind.name}</span>
-              </div>
-            </motion.div>
+    <section className="border-t border-white/[0.08] py-16 md:py-20">
+      <div className={`${WRAP} grid gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:items-baseline`}>
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white">Industry expertise</h2>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          {industries.map((industry) => (
+            <li key={industry} className="text-base text-white/75">
+              {industry}
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   )
 }
 
 function MethodologySection() {
-  const shouldReduceMotion = useReducedMotion()
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Methodology</h2>
-          <p className="text-slate-400 text-lg max-w-2xl">
-            A five-phase approach drawn from the enterprise solution designs I contributed to.
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={shouldReduceMotion ? {} : staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="relative"
-        >
-          {/* Connecting line */}
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-y-1/2" />
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {methodology.map((m, i) => (
-              <motion.div key={m.step} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
-                <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.14] hover:bg-white/[0.05] transition-all duration-300 group">
-                  <span className="text-xs font-mono text-slate-500 mb-3">{m.step}</span>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 mb-4 group-hover:border-white/20 transition-colors">
-                    <m.icon className="h-6 w-6 text-white/70 group-hover:text-white/90 transition-colors" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white mb-2">{m.label}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{m.description}</p>
-
-                  {/* Arrow connector for large screens */}
-                  {i < methodology.length - 1 && (
-                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10">
-                      <ArrowRight className="h-4 w-4 text-slate-600" />
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+    <section className="border-t border-white/[0.08] py-20 md:py-24">
+      <div className={WRAP}>
+        <h2 className={H2}>How an engagement runs</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-white/70">
+          Five steps, drawn from the enterprise solution designs I contributed to.
+        </p>
+        <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+          {methodology.map((m, i) => (
+            <li key={m.label} className="border-t border-white/[0.16] pt-4">
+              <h3 className="text-xl font-semibold text-white">
+                {i + 1}. {m.label}
+              </h3>
+              <p className="mt-2 text-base leading-7 text-white/75">{m.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
 }
 
 function ProofPointsSection() {
-  const shouldReduceMotion = useReducedMotion()
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={shouldReduceMotion ? {} : staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
-        >
-          {proofPoints.map((p, i) => (
-            <motion.div key={p.label} variants={shouldReduceMotion ? {} : fadeUp} custom={i}>
-              <div className="text-center p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-[#AB47C7] to-[#43BFE3] bg-clip-text text-transparent mb-2">
-                  {p.value}
-                </div>
-                <div className="text-sm text-slate-400">{p.label}</div>
-              </div>
-            </motion.div>
+    <section className="border-t border-white/[0.08] py-20 md:py-24">
+      <div className={WRAP}>
+        <h2 className={H2}>Work you can check before you write to me</h2>
+        <ul className="mt-10 grid gap-10 md:grid-cols-3">
+          {evidence.map((item) => (
+            <li key={item.href} className="border-t border-white/[0.16] pt-5">
+              <h3 className="text-xl font-semibold leading-snug text-white">{item.title}</h3>
+              <p className="mt-3 text-base leading-7 text-white/75">{item.text}</p>
+              <Link href={item.href} className={`mt-2 ${TEXT_LINK}`}>
+                {item.action}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   )
 }
 
-function ContactSection() {
-  const shouldReduceMotion = useReducedMotion()
+function ContactSection({ offerId, setOfferId }: { offerId: string; setOfferId: (id: string) => void }) {
   return (
-    <section id="contact" className="py-20 md:py-28 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* Left column — info */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Let&apos;s Build Something Great
-            </h2>
-            <p className="text-slate-400 text-lg mb-8 leading-relaxed">
-              Every engagement starts with a conversation. Share your challenge, and
-              I&apos;ll outline how we can solve it together.
-            </p>
-
-            <div className="space-y-4 mb-8">
-              <a
-                href="mailto:frank@frankx.ai"
-                className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group"
-              >
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-white/20 transition-colors">
-                  <Mail className="h-5 w-5" />
-                </div>
+    <section id="contact" className="scroll-mt-20 border-t border-white/[0.08] py-20 md:py-24">
+      <div className={`${WRAP} grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
+        <div>
+          <h2 className={H2}>Tell me what you are working on</h2>
+          <ol className="mt-6 space-y-4 text-lg leading-8 text-white/75">
+            <li>1. You describe the project in a few sentences.</li>
+            <li>2. I reply within a few business days with questions, a time to talk, or a better route.</li>
+            <li>3. If it fits, we agree the scope and the price before any work starts.</li>
+          </ol>
+          <ul className="mt-8 space-y-1 border-t border-white/[0.1] pt-6">
+            <li>
+              <a href="mailto:frank@frankx.ai" className={TEXT_LINK}>
+                <Mail className="h-5 w-5" aria-hidden="true" />
                 frank@frankx.ai
               </a>
-              <a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group"
-              >
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-white/20 transition-colors">
-                  <Users className="h-5 w-5" />
-                </div>
+            </li>
+            <li>
+              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                <Users className="h-5 w-5" aria-hidden="true" />
                 LinkedIn
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
-              <div className="flex items-center gap-3 text-slate-300">
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                Europe &middot; Remote-first
-              </div>
-            </div>
-
-            <PremiumButton href="mailto:frank@frankx.ai" variant="primary" size="lg" glow>
-              Start a Conversation
-              <Mail className="ml-2 h-5 w-5" />
-            </PremiumButton>
-          </motion.div>
-
-          {/* Right column — form */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <GlowCard color="violet" className="h-full">
-              <InquiryForm />
-            </GlowCard>
-          </motion.div>
+            </li>
+            <li className="flex min-h-11 items-center gap-2 text-base text-white/75">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+              Europe, remote first
+            </li>
+          </ul>
         </div>
+        <InquiryForm offerId={offerId} setOfferId={setOfferId} />
       </div>
     </section>
   )
 }
 
-function InquiryForm() {
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
-  const [errorMessage, setErrorMessage] = useState('')
-  const [formData, setFormData] = useState({ name: '', email: '', company: '', message: '' })
+const FIELD =
+  'mt-2 block w-full rounded-xl border border-white/20 bg-[#111413] px-4 py-3 text-base text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-300/50'
+const LABEL = 'block text-base font-medium text-white'
 
-  async function handleSubmit(e: React.FormEvent) {
+function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id: string) => void }) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [error, setError] = useState('')
+  const [ackSent, setAckSent] = useState(false)
+  const [hasPlan, setHasPlan] = useState(false)
+  const doneRef = useRef<HTMLHeadingElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+
+  // A visitor who comes from their plan finds the engagement chosen and the plan in the box.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const asked = new URLSearchParams(window.location.search).get('offer')
+      if (asked && services.some((s) => s.id === asked)) setOfferId(asked)
+      // Only a link from a proposal names an engagement. Other visits start with an empty box.
+      const brief = asked ? readBrief() : ''
+      if (brief && messageRef.current && !messageRef.current.value) {
+        messageRef.current.value = brief
+        setHasPlan(true)
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [setOfferId])
+
+  async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setFormState('submitting')
-    setErrorMessage('')
-
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const value = (key: string) => String(data.get(key) ?? '').trim()
+    setStatus('sending')
+    setError('')
     try {
       const res = await fetch('/api/studio-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: value('name'),
+          email: value('email'),
+          company: value('company'),
+          message: value('message'),
+          offerId,
+          offer: services.find((s) => s.id === offerId)?.title ?? '',
+          website: value(SPAM_CHECK_FIELD),
+          consent: data.get('consent') === 'on',
+        }),
       })
-      const data = await res.json()
+      const json = (await res.json().catch(() => ({}))) as { ackSent?: boolean; error?: string; code?: string }
       if (!res.ok) {
-        setErrorMessage(data.error || 'Something went wrong. Please try again.')
-        setFormState('error')
+        clearSpamCheck(form, json.code)
+        setError(json.error || 'That did not go through. Please try again or email frank@frankx.ai.')
+        setStatus('idle')
         return
       }
-      setFormState('success')
+      setAckSent(Boolean(json.ackSent))
+      clearBrief()
+      setStatus('done')
+      trackEvent('studio_inquiry_sent', { offer: offerId || 'unsure' })
+      requestAnimationFrame(() => doneRef.current?.focus())
     } catch {
-      setErrorMessage('Network error. Please check your connection and try again.')
-      setFormState('error')
+      setError('The connection dropped. Your text is still here, so please try again.')
+      setStatus('idle')
     }
   }
 
-  if (formState === 'success') {
+  if (status === 'done') {
     return (
-      <div className="p-6 sm:p-8 flex h-full flex-col items-center justify-center text-center">
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
-        </div>
-        <h3 className="mb-2 text-xl font-bold text-white">Message received</h3>
-        <p className="max-w-sm text-slate-400">
-          Frank reads every inquiry personally and replies within a few business days.
+      <div className="rounded-[1.75rem] border border-emerald-300/25 bg-emerald-300/[0.05] p-6 sm:p-9">
+        <h3 ref={doneRef} tabIndex={-1} className="font-display text-2xl font-semibold text-white focus:outline-none">
+          Your message is with me
+        </h3>
+        <p className="mt-3 text-base leading-7 text-white/75">
+          {ackSent ? 'A copy is on its way to your inbox. ' : ''}I read every one myself and reply within a few business days.
         </p>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-1.5">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#AB47C7]/40 focus:border-transparent transition-all"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-1.5">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#AB47C7]/40 focus:border-transparent transition-all"
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-slate-300 mb-1.5">
-                    Company
-                  </label>
-                  <input
-                    id="company"
-                    name="company"
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#AB47C7]/40 focus:border-transparent transition-all"
-                    placeholder="Company name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-1.5">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    required
-                    minLength={20}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#AB47C7]/40 focus:border-transparent transition-all resize-none"
-                    placeholder="Describe your AI challenge or project..."
-                  />
-                </div>
-                {formState === 'error' && (
-                  <p className="text-sm text-rose-400" role="alert">
-                    {errorMessage}
-                  </p>
-                )}
-                <PremiumButton
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  disabled={formState === 'submitting'}
-                >
-                  {formState === 'submitting' ? (
-                    <>
-                      Sending
-                      <Loader2 className="ml-2 h-5 w-5 animate-spin" />
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <Send className="ml-2 h-5 w-5" />
-                    </>
-                  )}
-                </PremiumButton>
+    <form onSubmit={send} className="space-y-6">
+      <label className={LABEL}>
+        What is it about?
+        <select value={offerId} onChange={(e) => setOfferId(e.target.value)} className={`${FIELD} min-h-12`}>
+          <option value="">I am not sure yet</option>
+          {services.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.title}, {s.price.replace('From', 'from')}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className={LABEL}>
+        Your project
+        <textarea
+          ref={messageRef}
+          name="message"
+          rows={hasPlan ? 12 : 5}
+          aria-describedby={hasPlan ? 'plan-note' : undefined}
+          required
+          minLength={20}
+          maxLength={3500}
+          placeholder="What it should do, what you have today, where it is stuck…"
+          className={FIELD}
+        />
+      </label>
+      {hasPlan ? (
+        <p id="plan-note" className="text-base leading-7 text-white/70">
+          This is the plan you just made. Change anything, or add what I should know. Nothing is sent until you press send.
+        </p>
+      ) : null}
+      <div className="grid gap-6 sm:grid-cols-2">
+        <label className={LABEL}>
+          Name
+          <input name="name" type="text" required maxLength={200} autoComplete="name" className={FIELD} />
+        </label>
+        <label className={LABEL}>
+          Email
+          <input name="email" type="email" required maxLength={200} autoComplete="email" spellCheck={false} className={FIELD} />
+        </label>
+      </div>
+      <label className={LABEL}>
+        Company (optional)
+        <input name="company" type="text" maxLength={200} autoComplete="organization" className={FIELD} />
+      </label>
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input name={SPAM_CHECK_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-white/75">
+        <input name="consent" type="checkbox" required className="h-5 w-5 shrink-0 accent-emerald-400" />
+        <span>
+          Frank may store this to reply to me.{' '}
+          <Link href="/privacy" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
+            Privacy
+          </Link>
+        </span>
+      </label>
+      {error ? (
+        <p role="alert" className="text-base text-rose-300">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" disabled={status === 'sending'} className={`${BUTTON} w-full sm:w-auto`}>
+        {status === 'sending' ? 'Sending…' : 'Send to Frank'}
+      </button>
     </form>
   )
 }
@@ -673,7 +519,7 @@ function FooterLinksSection() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm text-slate-500 hover:text-white transition-colors duration-200 flex items-center gap-1.5"
+              className="flex min-h-11 items-center gap-1.5 rounded text-base text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             >
               {l.label}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -686,18 +532,19 @@ function FooterLinksSection() {
 }
 
 /* ─── Main ─── */
-export default function StudioClient() {
+export default function StudioClient({ labOpen }: { labOpen: boolean }) {
+  const [offerId, setOfferId] = useState('')
   return (
     <>
       <StudioBackground />
       <main className="relative">
         <HeroSection />
-        <ServicesSection />
-        <FoundrySection />
+        <ServicesSection onAsk={setOfferId} />
+        <ProofPointsSection />
+        <OtherWaysSection labOpen={labOpen} />
         <IndustriesSection />
         <MethodologySection />
-        <ProofPointsSection />
-        <ContactSection />
+        <ContactSection offerId={offerId} setOfferId={setOfferId} />
         <FooterLinksSection />
       </main>
     </>

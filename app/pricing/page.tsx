@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
@@ -13,7 +14,7 @@ export const metadata = createMetadata({
 const OPEN_FOUNDATIONS = [
   {
     name: 'Agentic Creator OS (ACOS)',
-    detail: '176 skills, 85 commands, and 81 agent configs on MIT license.',
+    detail: `${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands under the ${ACOS_SURFACE.license} license.`,
     href: '/acos',
     cta: 'Inspect ACOS',
   },
@@ -133,7 +134,7 @@ export default function PricingPage() {
             Pay only when curated systems, live instruction, or direct judgment earn the price.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The core open-source substrates remain MIT-licensed. Paid layers fund deeper engineering, live cohorts, and direct studio work.
+            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The open-source projects stay free under their own licenses. Paid layers fund deeper engineering, live cohorts, and direct studio work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a

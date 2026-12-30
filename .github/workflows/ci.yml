@@ -149,6 +149,7 @@ jobs:
       - name: Template contracts
         run: |
           pnpm --dir templates/agent-payments-guard test
+          pnpm --dir templates/guided-funnel test
           pnpm --dir templates/mcp-server-kit build
           pnpm --dir templates/swarm-governance-starter test
 
