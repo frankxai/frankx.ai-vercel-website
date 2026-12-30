@@ -25,6 +25,10 @@ faq:
     answer: "A temporal knowledge graph stores nodes (entities) and edges (relations) with explicit valid_from and valid_to timestamps. This enables agents to query state at specific points in time and systematically invalidate deprecated facts."
   - question: "How does the 4-tier memory hierarchy function in production?"
     answer: "The hierarchy routes state across: 1) Working Memory (in-context buffer), 2) Episodic Memory (vectorized execution traces), 3) Semantic Knowledge Graph (structured entity relations), and 4) Archival Storage (immutable cold logs)."
+lane: "archive"
+noindex: true
+unlisted: true
+featured: false
 ---
 
 In production agentic architectures, **memory is not a storage bucket; it is an active state machine**. 
@@ -33,7 +37,7 @@ Early generative AI deployments relied on naive Retrieval-Augmented Generation (
 
 To achieve persistent autonomy, modern systems employ **Autonomous Temporal Knowledge Graphs and Hierarchical Memory Tiers**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   4-TIER AGENTIC MEMORY STATE HIERARCHY                     │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -52,7 +56,7 @@ To achieve persistent autonomy, modern systems employ **Autonomous Temporal Know
 
 Flat vector retrieval evaluates semantic similarity in embedding space:
 
-```
+```text
 Score(q, d) = (q · d) / (||q|| * ||d||)
 ```
 
@@ -70,11 +74,11 @@ To explore the benchmark evidence on memory degradation, review the research in 
 
 Temporal Knowledge Graphs (such as Graphiti and Zep engines) model information as dynamic relational tuples augmented with temporal intervals:
 
-```
+```text
 Tuple = (Subject, Predicate, Object, [T_valid_start, T_valid_end], Confidence)
 ```
 
-```
+```text
 [Agent Session t0] ─── (Database, uses_version, "Postgres 15", [2026-01-01, 2026-06-01]) ───► [Active]
                                                                         │
 [Agent Session t1] ─── (Database, uses_version, "Postgres 16", [2026-06-01, ∞]) ──────────► [Active]
@@ -104,7 +108,7 @@ When the agent queries current state, the retrieval engine applies a determinist
 
 In modern architectures like [Mem0](https://github.com/mem0ai/mem0) and Starlight Memory, knowledge graph ingestion is executed asynchronously:
 
-```
+```text
 [Agent Trajectory Output]
            │
            ▼

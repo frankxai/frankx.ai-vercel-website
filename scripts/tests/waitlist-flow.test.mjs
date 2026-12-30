@@ -464,3 +464,71 @@ test('the form keeps the edit token in component state only and sends it with th
   assert.match(src, /refinePayload\(\{[^}]*editToken/)
   assert.doesNotMatch(src, /localStorage|sessionStorage|document\.cookie/)
 })
+
+test('a signup from arcanea.academy is stored under the registry id', async () => {
+  const { WAITLIST_ALIASES } = await import('../../lib/demand-capture/products.ts')
+  const s = fakeServices()
+  const { POST, GET } = createWaitlistRoute({
+    products: WAITLIST_PRODUCTS,
+    aliases: WAITLIST_ALIASES,
+    limit: async () => ({ success: true }),
+  })
+  // The exact body that arcanea-academy/lib/waitlist.ts sends.
+  const body = {
+    productId: 'arcanea-academy-founding-lab',
+    email: 'writer@example.com',
+    source: 'arcanea.academy/world-proof-check',
+    consent: true,
+    name: 'The Glass Coast',
+    pain: 'World: The Glass Coast | Structure signals: 3/5',
+  }
+  const joined = await POST(
+    new Request(URL_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  )
+  assert.equal(joined.status, 200)
+  assert.equal((await joined.json()).productId, 'arcanea-academy-world-proof-lab')
+  const stored = JSON.parse(s.hashes.get('waitlist:arcanea-academy-world-proof-lab:signals').get(body.email))
+  assert.equal(stored.productId, 'arcanea-academy-world-proof-lab')
+  assert.equal(stored.pain, body.pain)
+  assert.equal(s.hashes.has('waitlist:arcanea-academy-founding-lab:signals'), false)
+  // Nothing is mailed and no contact list is touched until this product has its own audience.
+  assert.equal(s.resend.length, 0)
+
+  for (const id of ['arcanea-academy-founding-lab', 'arcanea-academy-world-proof-lab']) {
+    assert.equal((await GET(new Request(`${URL_BASE}?productId=${id}`))).status, 200, id)
+  }
+  for (const id of ['constructor', '__proto__', 'gencreator-community-unknown']) {
+    assert.equal((await GET(new Request(`${URL_BASE}?productId=${id}`))).status, 404, id)
+  }
+})
+
+test('a signup from gencreator.community is stored under the registry id', async () => {
+  const { WAITLIST_ALIASES } = await import('../../lib/demand-capture/products.ts')
+  const s = fakeServices()
+  const { POST, GET } = createWaitlistRoute({
+    products: WAITLIST_PRODUCTS,
+    aliases: WAITLIST_ALIASES,
+    limit: async () => ({ success: true }),
+  })
+  // The exact body that gencreator-community/lib/waitlist.ts sends.
+  const body = {
+    productId: 'gencreator-community-proof-sprint',
+    email: 'creator@example.com',
+    source: 'gencreator.community/proof-builder',
+    consent: true,
+    name: 'My first film',
+    pain: 'Artifact: My first film | Does the opening hold attention?',
+  }
+  const joined = await POST(
+    new Request(URL_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  )
+  assert.equal(joined.status, 200)
+  assert.equal((await joined.json()).productId, 'gencreator-community-cohort')
+  const stored = JSON.parse(s.hashes.get('waitlist:gencreator-community-cohort:signals').get(body.email))
+  assert.equal(stored.pain, body.pain)
+  assert.equal(s.hashes.has('waitlist:gencreator-community-proof-sprint:signals'), false)
+  assert.equal(s.resend.length, 0)
+  for (const id of ['gencreator-community-proof-sprint', 'gencreator-community-cohort']) {
+    assert.equal((await GET(new Request(`${URL_BASE}?productId=${id}`))).status, 200, id)
+  }
+})

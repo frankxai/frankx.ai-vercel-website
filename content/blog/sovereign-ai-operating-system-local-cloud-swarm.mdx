@@ -24,6 +24,10 @@ faq:
     answer: "High-frequency, low-latency tasks (NER, syntax checking, routing, local tool execution, PII redaction) run on local 8B–70B parameter models (e.g. Qwen, Llama). High-complexity mathematical reasoning, multimodal generation, and architectural synthesis burst to frontier cloud models via authenticated gateways."
   - question: "How does decentralized MCP function in a hybrid mesh?"
     answer: "Model Context Protocol (MCP) servers run as local system daemons over standard I/O (stdio) or internal TLS sockets, allowing local agents to interact with filesystems, databases, and terminal environments without opening public network endpoints."
+lane: "archive"
+noindex: true
+unlisted: true
+featured: false
 ---
 
 Sovereignty in artificial intelligence is not ideological; **it is an engineering necessity**.
@@ -35,7 +39,7 @@ Organizations and elite creators who rely entirely on centralized proprietary AP
 
 The solution is the **Sovereign AI Operating System**: a hybrid mesh architecture combining local on-premise execution with cryptographic cloud bursting.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   SOVEREIGN LOCAL-CLOUD MESH TOPOLOGY                       │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -65,7 +69,7 @@ The local core runs directly on workstation silicon (Apple M-series unified memo
 - **Fast Deterministic Routing**: A local 8B model acts as a triage gatekeeper, evaluating user intent in under 15ms.
 - **Local Tool Bus**: Executes command-line tools, file edits, and git commits over standard IPC pipes without external network calls.
 
-```
+```text
 User Query ──► [Local Triage Model (8B)]
                        │
          ┌─────────────┴─────────────┐

@@ -16,6 +16,10 @@ architectNote: "Treat LLMs as semantic decoders, not execution engines. Enforce 
 publishedAt: "2026-08-18"
 lastUpdated: "2026-08-18"
 author: "Frank Riemer"
+lane: "archive"
+noindex: true
+unlisted: true
+featured: false
 ---
 
 For three years, the industry operated under the premise that crafting magical English sentences ("prompt engineering") was the core interface for artificial intelligence. In production software, however, raw prompt engineering failed: minor punctuation changes caused schema breaks, model updates degraded output formats, and hallucinations corrupted downstream databases.
@@ -23,7 +27,7 @@ For three years, the industry operated under the premise that crafting magical E
 Production systems have transitioned from manual prompts to **Intent Compilers**.
 
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    THE INTENT COMPILER RUNTIME PIPELINE                     │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -83,7 +87,7 @@ export interface CompiledIntentAST {
 
 In high-stakes enterprise workflows, relying on a single model is an unacceptable single point of failure. Modern intent compilation uses **Speculative Consensus Swarms**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 SPECULATIVE CONSENSUS SWARM                 │
 ├─────────────────────────────────────────────────────────────┤

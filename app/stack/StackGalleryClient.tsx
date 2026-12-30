@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -492,7 +492,7 @@ function StackCard({ item }: { item: StackItem }) {
 
 /* ── Main Client ── */
 
-export default function StackGalleryClient() {
+export default function StackGalleryClient({ children }: { children?: ReactNode }) {
   const [activeFilter, setActiveFilter] = useState<'all' | CategoryId>('all')
 
   const visibleCategories = useMemo(() => {
@@ -528,7 +528,7 @@ export default function StackGalleryClient() {
               Tools I actually use and recommend.
             </p>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70">
-              Affiliate links help keep this site free {'\u2014'} they never affect what makes the list.
+              I mark affiliate links so you can see where I may earn a commission.
             </p>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/70">
               Looking for the instruments built here {'\u2014'} calculators, canvases, decision atlases?{' '}
@@ -567,6 +567,8 @@ export default function StackGalleryClient() {
             })}
           </motion.div>
         </section>
+
+        {(activeFilter === 'all' || activeFilter === 'agents') && children}
 
         <section aria-labelledby="workstation-lab-heading" className="mx-auto max-w-6xl px-6 pb-2">
           <div className="flex flex-col gap-6 border-t border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between">

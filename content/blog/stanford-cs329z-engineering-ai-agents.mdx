@@ -37,15 +37,12 @@ series:
   title: "Graph Engineering Field Guide"
   part: 3
   total: 9
+lane: "editorial"
 ---
 
 Stanford has published one of the clearest academic statements of what agent engineering now requires. The official [CS329Z: Engineering AI Agents](https://cs329z.stanford.edu/) page does not reduce the work to prompting, framework selection or a large collection of cooperating bots. It starts with a more durable premise: modern AI products are compound systems made from models, retrieval, tools, optimizers, data and evaluation.
 
 That framing matters to an AI Architect. The hard part is no longer getting a model to call a function once. The hard part is deciding what should be probabilistic, what should be deterministic, what evidence must cross each boundary, how failure is measured and when a system has earned more autonomy.
-
-## TL;DR
-
-CS329Z offers a strong public learning sequence: foundations, retrieval, tools, agent loops, orchestration, memory, multi-agent coordination, optimization, traces, evaluation, safety and production. Use that sequence as an engineering maturity model. Do not present it as a certification or as Stanford’s definition of graph engineering.
 
 ## The status facts, before the architecture
 
@@ -166,6 +163,8 @@ Treat this as a capability program with gated pilots, not as a mandate for every
 A customer-support pilot might begin with evidence retrieval and draft generation, while a human retains send authority. A finance pilot might reconcile records with deterministic checks and route exceptions to an analyst. A software pilot might let an agent propose a patch but require tests, review and protected-branch policy before merge.
 
 The common architecture is not “use many agents.” It is “make every consequential transition inspectable.” The [multi-agent orchestration patterns guide](/blog/multi-agent-orchestration-patterns-2026) can help after the single-agent baseline establishes a genuine coordination need. For coding workflows, the [Claude Code graph engineering guide](/blog/graph-engineering-claude-code) shows how local instructions, skills, subagents and hooks fit into that broader contract system.
+
+If you want to do this with one job from your own company, I teach it live in [Orchestrator Lab](/orchestrator-lab): six weeks from 1 February 2027, ten seats, €1,490 plus VAT. It is my own paid course and has no connection to Stanford. The [sixteen talks I sorted for it](/orchestrator-lab/talks) are free to study first.
 
 ## A decision rubric for leaders
 

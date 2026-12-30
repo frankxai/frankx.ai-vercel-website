@@ -11,6 +11,9 @@ featured: false
 readingGoal: "You will know which prompting techniques still matter in 2026, which ones the models outgrew, and how to get maximum quality from any frontier model."
 tldr: "Most prompt engineering advice from 2024 is obsolete. Models got better at following instructions — so tricks that compensated for weak instruction-following are now unnecessary. What still works: structured output schemas, role-specific system prompts, few-shot examples for novel formats, and explicit constraint lists. What died: blanket 'think step by step' (frontier models reason by default, and reasoning models do it internally), 'you are an expert' (models already are), and elaborate persona backstories. This is what actually moves the needle in 2026."
 keywords: ["intelligence dispatches", "prompt engineering", "ai models", "claude", "gpt", "techniques"]
+lane: "archive"
+noindex: true
+unlisted: true
 ---
 **TL;DR:** Most prompt engineering advice from 2024 is obsolete. Models got better at following instructions, so tricks that compensated for weak instruction-following are now noise. What still works: structured output schemas, role-specific system prompts, few-shot examples for novel formats, and explicit constraint lists. What died: blanket "think step by step" (frontier models reason by default, and reasoning models like Claude Opus 4.8 and GPT-5.5 do it internally), "you are an expert" (models already are), and elaborate persona backstories. This is what actually moves the needle in 2026.
 
@@ -88,7 +91,7 @@ Yes — it's the most consistently high-value technique across every model I've 
 
 Instead of asking for output in prose and hoping the model structures it correctly, define the exact structure before the content. For JSON:
 
-```
+```text
 Return a JSON object with exactly these fields:
 {
   "title": "string, max 60 characters",
@@ -116,7 +119,7 @@ Weak: "You are an expert content strategist."
 
 Strong:
 
-```
+```text
 You are a content strategist reviewing blog posts for publication on frankx.ai.
 
 Your job:
@@ -153,7 +156,7 @@ Three problems: "too long" is undefined, "too technical" is subjective, and "if 
 
 Explicit constraint list:
 
-```
+```text
 CONSTRAINTS (non-negotiable):
 - Title: ≤60 characters (count each character, including spaces)
 - Technical terms: define on first use

@@ -1,4 +1,5 @@
 import { siteConfig } from '@/lib/seo'
+import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 import Link from 'next/link'
 import Image from 'next/image'
 import Script from 'next/script'
@@ -36,9 +37,9 @@ const CHECKOUT = {
 }
 
 const stats = [
-  { label: 'Skills', value: '35+', icon: Sparkles, color: 'from-cyan-500 to-blue-500' },
-  { label: 'Agents', value: '99', icon: Users, color: 'from-purple-500 to-violet-500' },
-  { label: 'Commands', value: '117+', icon: Command, color: 'from-amber-500 to-orange-500' },
+  { label: 'Skills', value: String(ACOS_SURFACE.skills), icon: Sparkles, color: 'from-cyan-500 to-blue-500' },
+  { label: 'Hooks', value: String(ACOS_SURFACE.hooks), icon: Zap, color: 'from-purple-500 to-violet-500' },
+  { label: 'Commands', value: String(ACOS_SURFACE.commands), icon: Command, color: 'from-amber-500 to-orange-500' },
   { label: 'Pillars', value: '11', icon: Layers, color: 'from-emerald-500 to-teal-500' },
 ]
 
@@ -47,12 +48,12 @@ const tiers = [
   {
     name: 'Open Source',
     price: 'Free',
-    priceNote: 'MIT License',
+    priceNote: `${ACOS_SURFACE.license} license`,
     description: 'The full ACOS system. Clone it, use it, modify it.',
     features: [
-      '35+ creator commands',
-      '75+ auto-activating skills',
-      '38 specialized agents',
+      `${ACOS_SURFACE.commands} commands`,
+      `${ACOS_SURFACE.skills} skills`,
+      'Agent profiles you can edit',
       '8 orchestrated workflows',
       'MCP server integrations',
       'Self-learning trajectory system',
@@ -104,11 +105,11 @@ const tiers = [
 const faq = [
   {
     q: 'What exactly is ACOS?',
-    a: 'ACOS (Agentic Creator Operating System) is a configuration layer for Claude Code that turns it into a full creative production environment. It adds 35+ commands, 75+ skills, and 38 agents that auto-activate based on what you\'re working on. Think of it as an operating system that sits on top of Claude Code.',
+    a: `ACOS (Agentic Creator Operating System) is a configuration layer for Claude Code that turns it into a full creative production environment. It adds ${ACOS_SURFACE.commands} commands, ${ACOS_SURFACE.skills} skills and a set of agents that auto-activate based on what you're working on. Think of it as an operating system that sits on top of Claude Code.`,
   },
   {
     q: 'Is the open-source version the full product?',
-    a: 'Yes. The MIT-licensed version on GitHub contains the complete ACOS system — every command, skill, agent, and workflow. The paid tiers add premium templates, video guides, direct support, and custom configuration help. The code itself is 100% free.',
+    a: `Yes. The ${ACOS_SURFACE.license} version on GitHub contains the complete ACOS system — every command, skill, agent, and workflow. The paid tiers add premium templates, video guides, direct support, and custom configuration help. The code itself is 100% free.`,
   },
   {
     q: 'Do I need Claude Code to use ACOS?',
@@ -134,7 +135,7 @@ const structuredData = {
   name: 'Agentic Creator OS (ACOS)',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Cross-platform (Claude Code)',
-  description: 'The Operating System for Generative Creators. 75+ skills, 38 agents, 35+ commands for Claude Code.',
+  description: `The Operating System for Generative Creators. ${ACOS_SURFACE.skills} skills, ${ACOS_SURFACE.commands} commands and agent profiles for Claude Code.`,
   // Only the free tier is available today. The paid tiers are marked PreOrder
   // because both CTAs are a waitlist — without it this markup tells search
   // engines a $47 and a $197 product are in stock and buyable, and neither is.
@@ -202,7 +203,7 @@ export default function ACOSPage() {
           <p className="mt-6 text-lg text-white/60 sm:text-xl md:text-2xl">
             The operating system for generative creators.
             <br className="hidden sm:block" />
-            99 agents. 35+ skills. 117+ commands. 11 pillars. One entry point.
+            {ACOS_SURFACE.skills} skills and {ACOS_SURFACE.commands} commands. One entry point.
           </p>
 
           <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-200">
@@ -225,9 +226,6 @@ export default function ACOSPage() {
               <p><span className="text-emerald-400">$</span> cd agentic-creator-os && ./install.sh</p>
               <p><span className="text-emerald-400">$</span> claude</p>
               <p className="text-purple-400">/acos</p>
-              <p className="mt-2 text-cyan-300">
-                ACOS v10.2 loaded. 75 skills active. 38 agents ready.
-              </p>
               <p className="text-white/40">
                 Agentic Creator OS loaded. What would you like to create today?
               </p>
@@ -303,10 +301,10 @@ export default function ACOSPage() {
               </p>
               <div className="mt-8 space-y-4">
                 {[
-                  { icon: Sparkles, label: 'Skills (75+)', desc: 'Domain knowledge modules — SEO, TypeScript, music production, architecture — loaded by context detection.', color: 'text-cyan-400', border: 'border-cyan-500/20' },
-                  { icon: Command, label: 'Commands (35+)', desc: 'Slash workflows that chain multi-step operations. One trigger, full pipeline.', color: 'text-purple-400', border: 'border-purple-500/20' },
-                  { icon: Users, label: 'Agents (38)', desc: 'Specialized AI personas — editors, producers, architects — each with distinct expertise.', color: 'text-emerald-400', border: 'border-emerald-500/20' },
-                  { icon: Layers, label: 'Safety Hooks (5)', desc: 'Circuit breaker, audit trail, IAM, self-modify gate, quality gate — autonomous protection.', color: 'text-amber-400', border: 'border-amber-500/20' },
+                  { icon: Sparkles, label: `Skills (${ACOS_SURFACE.skills})`, desc: 'Domain knowledge modules — SEO, TypeScript, music production, architecture — loaded by context detection.', color: 'text-cyan-400', border: 'border-cyan-500/20' },
+                  { icon: Command, label: `Commands (${ACOS_SURFACE.commands})`, desc: 'Slash workflows that chain multi-step operations. One trigger, full pipeline.', color: 'text-purple-400', border: 'border-purple-500/20' },
+                  { icon: Users, label: 'Agents', desc: 'Specialized AI personas — editors, producers, architects — each with distinct expertise.', color: 'text-emerald-400', border: 'border-emerald-500/20' },
+                  { icon: Layers, label: `Hooks (${ACOS_SURFACE.hooks})`, desc: 'Shell scripts, including a circuit breaker, an audit trail, a pre-commit check and a gate on self-modification.', color: 'text-amber-400', border: 'border-amber-500/20' },
                 ].map((layer) => (
                   <div key={layer.label} className={`flex items-start gap-4 rounded-xl border ${layer.border} bg-white/[0.02] p-4`}>
                     <layer.icon className={`mt-0.5 h-5 w-5 shrink-0 ${layer.color}`} />
@@ -410,7 +408,7 @@ export default function ACOSPage() {
       <section className="border-y border-white/[0.08] bg-white/[0.02] py-20">
         <div className="mx-auto max-w-5xl px-6">
           <h2 className="text-center text-3xl font-bold text-white sm:text-4xl">
-            35+ Commands Across Every Domain
+            Commands for each part of the work
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-white/50">
             Each command is a reusable workflow. One trigger, full pipeline.

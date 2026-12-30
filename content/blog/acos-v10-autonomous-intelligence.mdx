@@ -22,7 +22,7 @@ keywords:
   - circuit breaker
   - self-improving ai
 category: Product Updates
-featured: true
+featured: false
 image: /images/acos/acos-v10-architecture.png
 readingGoal: >-
   Understand the 5 new systems in ACOS v10 and how autonomous intelligence works
@@ -52,17 +52,9 @@ faq:
       taste/brand contract audits.
   - question: Where can I find the ACOS v10 source repository?
     answer: The source is hosted openly on GitHub under the frankxai organization.
+lane: "editorial"
 ---
-
-# ACOS v10: Autonomous Intelligence
-
 _The system that gets smarter every session — with guardrails that prevent it from breaking itself._
-
----
-
-## TL;DR
-
-ACOS v10 ships five new systems that make the Agentic Creator OS self-improving while keeping it safe. Intelligence score jumped from 72 to 93 out of 100. The key additions: Experience Replay (learning from past successes), Agent IAM (least-privilege access control), Immutable Audit Trail (every action logged), Confidence Circuit Breaker (stops cascading failures), and Conservative Self-Modify Gate (auto-reverts bad config changes). 22 curated skills, 8 specialist agents, 6 IAM-scoped profiles. Hooks optimized from 15 down to 7 for performance. [Free on GitHub](https://github.com/frankxai/agentic-creator-os).
 
 ---
 
@@ -90,7 +82,7 @@ Every ACOS session generates a trajectory — a record of what tools were used, 
 
 Experience Replay does something simple but powerful: when you start a new task, it finds the top 2 most similar past trajectories that succeeded and injects them as context. The system doesn't just know _what_ patterns exist — it remembers _how it solved similar problems before_.
 
-```
+```text
 New task: "Deploy blog post to production"
     → Finds: deployment_traj_1771028043282 (86% success)
     → Finds: deployment_traj_1771038376009 (89% success)
@@ -131,7 +123,7 @@ The audit trail is the foundation for the next two systems.
 
 If an agent fails on a specific file 3 times, it gets a warning. At 5 failures, it gets restricted. At 8 failures, the circuit breaks — no more operations on that file until the session resets or a success occurs.
 
-```
+```yaml
 File: components/Navigation.tsx
   Attempt 1: Edit failed (syntax error) → tracked
   Attempt 2: Edit failed (wrong context) → tracked
@@ -174,7 +166,7 @@ The hook reduction from 15 to 7 is a performance story. We removed informational
 
 ACOS v10 ships with a new real-time status line that shows system state at a glance:
 
-```
+```text
 ▊ ACOS v10  FrankX  │  ⎇ main
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ⬡ Skills 22  │  ◆ Agents 8  │  ◈ Profiles 6  │  ⚡ Hooks 7

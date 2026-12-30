@@ -33,8 +33,8 @@ series:
   title: "Graph Engineering Field Guide"
   part: 1
   total: 9
+lane: "editorial"
 ---
-
 The internet is currently selling graph engineering as a magic file, a secret Anthropic doctrine, or a way to summon a hundred engineers from one terminal.
 
 That is not the useful version of the idea.
@@ -61,6 +61,8 @@ This is the field guide I wish the viral diagrams had shipped with.
 - Start with the smallest topology that can meet the service level. Anthropic’s own guidance repeatedly warns that extra autonomy and coordination increase cost and latency.
 
 Use the [orchestration pattern decision guide](/blog/multi-agent-orchestration-patterns-2026) when the immediate question is topology. Use [Six Primitives of Every AI Agent](/blog/six-primitives-ai-agent) to inspect the worker itself, and [AI Architecture 2026](/blog/ai-architecture-2026-four-decisions-hard-to-reverse) before making the vendor, trust, orchestration and runtime decisions that become expensive to undo.
+
+If you already have an agent system in a repository, run the free [AI architecture review](/ai-architect) on it. Its four checks cover the model call, the loop, the trust boundary and long runs. Each one names what to search for or measure in your code.
 
 <Diagram
   src="/images/blog/graph-engineering/three-coupled-graphs.webp"
@@ -550,6 +552,8 @@ It is a promise:
 - this system can explain, recover, and improve.
 
 That is the version worth engineering.
+
+To build a small one for a real job in your company, look at [Orchestrator Lab](/orchestrator-lab), my paid six-week class for founders. We start on 1 February 2027 with ten seats at €1,490 plus VAT. In week five you write the evaluation your system has to pass.
 
 ## Primary sources and further study
 

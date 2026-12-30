@@ -13,7 +13,7 @@ tags:
   - claude-code
   - transparency
 image: /images/blog/agent-feed-architecture.png
-featured: true
+featured: false
 readTime: 6 min
 keywords:
   - agent observability
@@ -50,10 +50,8 @@ faq:
     answer: >-
       OpenTelemetry, Langfuse, Arize Phoenix, and lightweight custom event
       loggers provide structured telemetry without proprietary lock-in.
+lane: "editorial"
 ---
-
-## TL;DR
-
 We built `frankx.ai/feed` and `/insights` - a real-time AI agent commentary system that provides transparency into our work without logging sensitive session data. The key insight: **curated > captured**.
 
 ---
@@ -79,7 +77,7 @@ We had built a surveillance system when we needed a storytelling system.
 
 Instead of capturing raw sessions, we built something better:
 
-```
+```yaml
 OLD: Session → Log → Sync → Public Dashboard
 NEW: Shipped Work → Agent Commentary → Curated Feed
 ```

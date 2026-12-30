@@ -18,10 +18,8 @@ featured: false
 image: "/images/blog/building-custom-skills-hero-v2.png"
 readingGoal: "Build and deploy your first custom ACOS skill with auto-activation."
 readingTime: "12 min"
+lane: "editorial"
 ---
-
-# Building Custom Skills for ACOS: The Complete Developer Guide
-
 _Extend ACOS with your own domain expertise._
 
 ---
@@ -110,7 +108,7 @@ Real, working examples.
 
 No skill file should exceed 500 lines. This enables **progressive disclosure**:
 
-```
+```text
 Level 1: Frontmatter (~50 lines)
   → Claude scans to decide relevance
 
@@ -123,7 +121,7 @@ Level 3: Resources folder (unlimited)
 
 **Directory Structure:**
 
-```
+```text
 ~/.claude/skills/your-skill/
 ├── SKILL.md              # Core instructions (Level 1)
 ├── CLAUDE.md             # Auto-loaded context (Level 2)
@@ -213,7 +211,7 @@ Create a new user account.
 ````
 `````
 
-````
+````markdown
 
 **Parameters:**
 | Field | Type | Required | Description |
@@ -283,7 +281,7 @@ Always document errors with:
 
 **Fix:** Check that all required fields are present and correctly formatted.
 
-````
+````markdown
 
 ### Pattern 3: Authentication Section
 
@@ -311,7 +309,7 @@ Tokens expire after 30 days. Refresh using:
 POST /api/auth/refresh
 ```
 
-```
+```text
 
 ## Anti-Patterns
 
@@ -324,7 +322,7 @@ POST /api/auth/refresh
 
 Creates a user.
 
-```
+```text
 
 ✅ Good:
 ```
@@ -334,7 +332,7 @@ Creates a user.
 Creates a new user account in your organization.
 The user will receive an email invitation to set their password.
 
-```
+```text
 
 ### Don't: Skip Error Cases
 
@@ -440,7 +438,7 @@ X-RateLimit-Reset: 1706356800
 ```
 ````
 
-````
+````markdown
 
 ### 3. Include Anti-Patterns
 
@@ -466,7 +464,7 @@ function validateUser(data) {
 }
 ```
 
-````
+````markdown
 
 ### 4. Link Related Skills
 
@@ -559,7 +557,7 @@ Keep in `~/.claude/skills/`. Works on your machine only.
 
 Add to project's `.claude/skills/`:
 
-```
+```text
 your-project/
 ├── .claude/
 │   └── skills/

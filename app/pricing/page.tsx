@@ -1,19 +1,20 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   title: 'Pricing — Open foundations, founding kits, cohorts, and studio',
   description:
-    'Honest pricing across four layers: free open-source substrates, founding digital kits, December 2026 and 2027 cohorts, and AI Architecture Studio advisory.',
+    'Honest pricing across four layers: free open-source substrates, founding digital kits, the 2027 AI Architect Academy cohort, and AI Architecture Studio advisory.',
   path: '/pricing',
 })
 
 const OPEN_FOUNDATIONS = [
   {
     name: 'Agentic Creator OS (ACOS)',
-    detail: '176 skills, 85 commands, and 81 agent configs on MIT license.',
+    detail: `${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands under the ${ACOS_SURFACE.license} license.`,
     href: '/acos',
     cta: 'Inspect ACOS',
   },
@@ -36,7 +37,7 @@ const FOUNDING_KITS = [
   {
     name: 'Income Architecture Blueprint',
     price: '$67',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Four markdown operating kits (service, product, system, README) for solo builders.',
     href: 'https://www.agenticincome.ai',
     external: true,
@@ -44,7 +45,7 @@ const FOUNDING_KITS = [
   {
     name: 'Stream Pack 01 — Affiliate Publication',
     price: '$47',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Source-verified comparison template, disclosure schema, and 10-20 hr/mo operating plan.',
     href: 'https://www.agenticpassiveincome.com',
     external: true,
@@ -74,21 +75,14 @@ const FOUNDING_KITS = [
 
 const COHORTS = [
   {
-    name: 'FrankX Builder Pro Membership',
-    price: '€149 / year',
-    note: 'Founding price lock while active (100 seats max; €19/mo or €180/yr standard)',
-    detail: 'Private implementation notes, working repository diffs, MCP tooling, and monthly studio teardowns once activated.',
-    href: '/cohorts',
+    name: 'The Orchestrator Lab',
+    price: '€1,490 plus VAT',
+    note: 'Ten people · 1 February to 12 March 2027',
+    detail: 'Six live weeks with Frank. You design, direct, evaluate and run an intelligence system of your own, and keep the repository.',
+    href: '/orchestrator-lab',
   },
   {
-    name: '1-Day Solo Founder Agent OS Immersion',
-    price: '€997',
-    note: 'December 2026 live run · 12 seats max',
-    detail: 'Eight-hour live build session configuring local memory vaults, multi-CLI routing, and clean verification loops.',
-    href: '/cohorts',
-  },
-  {
-    name: 'AI Architect Academy — Q1 2027 Founding Cohort',
+    name: 'AI Architect Academy — 2027 Founding Cohort',
     price: '€1,450',
     note: 'Founding pre-sell (25 seats max; €2,250 standard) · Includes lifetime cohort re-join rights',
     detail: 'Six-week live systems curriculum covering trust boundaries, eval admission gates, and production agent governance.',
@@ -140,7 +134,7 @@ export default function PricingPage() {
             Pay only when curated systems, live instruction, or direct judgment earn the price.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The core open-source substrates remain MIT-licensed. Paid layers fund deeper engineering, live cohorts, and direct studio work.
+            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The open-source projects stay free under their own licenses. Paid layers fund deeper engineering, live cohorts, and direct studio work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -154,7 +148,7 @@ export default function PricingPage() {
               href="/cohorts"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              View Dec 2026 & 2027 cohorts
+              View the 2027 cohort
             </Link>
           </div>
         </div>
@@ -220,7 +214,7 @@ export default function PricingPage() {
             Curated toolkits and editions
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Self-serve Merchant-of-Record checkout (Polar.sh) is currently in final staging. Joining the founding wave below reserves launch priority—no card is charged today.
+            These kits are not on sale yet. Join the founding wave below and I will email you when one is ready. If you want to work with me now, the studio and advisory offers further down are open and paid by invoice.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {FOUNDING_KITS.map((kit) => (
@@ -269,12 +263,12 @@ export default function PricingPage() {
       <section className="border-b border-white/[0.06] py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400">
-            Layer 2 · December 2026 & 2027 Cohorts
+            Layer 2 · 2027 cohort
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Live immersions, academy cohorts, and founding memberships
+            AI Architect Academy founding cohort
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid max-w-2xl gap-4">
             {COHORTS.map((item) => (
               <div
                 key={item.name}
@@ -358,7 +352,11 @@ export default function PricingPage() {
                 <li className="flex gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" aria-hidden="true" />
                   <span>
-                    30-day refund window on digital kits and cohorts starting on delivery date or cohort kickoff—never on pre-sell checkout day. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
+                    30-day refund window on digital kits and cohorts starting on delivery date or cohort kickoff, never on pre-sell checkout day. See the{' '}
+                    <Link href="/legal/refund" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
+                      Refund Policy
+                    </Link>{' '}
+                    for details. One line by email is enough, and you keep the files. Cohort members who joined every weekly session and submitted the work, but whose agreed build is not passing its checks by the last session, can ask within 14 days for another month at no extra cost, once per seat. Advisory &amp; Founder&apos;s Circle engagements carry a first-call fit guarantee, then pro-rate against calls used.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
@@ -391,7 +389,7 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Receive direct notice when Polar.sh self-serve checkout opens for December kits and Q1 2027 cohorts. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Get an email when the founding kits and the AI Architect Academy cohort go on sale. You pay nothing today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup

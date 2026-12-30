@@ -34,6 +34,9 @@ faq:
     answer: "Yes. The same architecture scales down: simpler scoring criteria, fewer data sources, and weekly instead of daily digests. A solo angel investor can monitor 10-20 RSS feeds and score 50+ deals per month with minimal oversight."
   - question: "What data sources feed into deal flow pipelines?"
     answer: "Common sources include Crunchbase funding alerts, PitchBook API, TechCrunch RSS, AngelList activity, SEC EDGAR filings, ProductHunt launches, and Y Combinator batch announcements. Each source gets different trust weights in the scoring system."
+lane: "archive"
+noindex: true
+unlisted: true
 ---
 
 Venture capital firms see thousands of deals per year. Angels and solo investors see hundreds. The bottleneck isn't finding opportunities — it's systematically evaluating them without burning all your time on screening.
@@ -44,7 +47,7 @@ Here's the architecture.
 
 ## Pipeline Architecture
 
-```
+```text
 Data Sources → Ingestion → Screening → Scoring → Pipeline → Digest
                                                       ↓
                                                Human Review
@@ -150,7 +153,7 @@ Deals that pass screening get scored across 7 weighted dimensions:
 
 The Claude agent researches each dimension and produces a score card:
 
-```
+```yaml
 Score: 73/100 — RECOMMEND FIRST LOOK
 Market Size: 8/10 (15%) = 1.2 — $15B TAM, growing
 Growth Rate: 7/10 (15%) = 1.05 — ~35% YoY
@@ -171,7 +174,7 @@ Fit: 8/10 (10%) = 0.8 — Core thesis alignment
 
 Scored deals enter a pipeline with stage tracking:
 
-```
+```text
 Sourced → Screened → First Look → Full Due Diligence → IC Review → Term Sheet → Closed
 ```
 

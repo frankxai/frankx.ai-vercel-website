@@ -11,16 +11,9 @@ featured: false
 readingGoal: "Understand the 5-layer visual quality system, the site integrity audit framework, and the prompt optimizer pattern shipping in ACOS v11."
 tldr: "How 8 broken AI-generated images led to a 5-layer quality enforcement system, a 302-page site integrity audit, and a better way to create at scale."
 keywords: ["creator systems", "acos", "visual intelligence", "quality gates", "site integrity", "ai"]
+lane: "editorial"
 ---
-# ACOS v11: Visual Intelligence and Site Integrity
-
 _What changed, what broke first, and the systems that make sure it stays fixed._
-
----
-
-## TL;DR
-
-ACOS v11 ships two major systems born from real failures: a **5-layer Visual Quality System** (after 8 out of 21 batch-generated hero images shipped with critical defects) and a **Site Integrity Audit** that checked 302 pages, 816 links, 16 products, and 118 blog articles — finding 13 broken links, 97 orphan pages, and 17 articles with missing frontmatter. Also new: a two-model **Prompt Optimizer** that raises image prompt scores from ~49 to 95/100, and a **VIS Registry Dedup Check** across 408 indexed images. Everything runs automatically through hooks in Claude Code. [Free on GitHub](https://github.com/frankxai/agentic-creator-os).
 
 ---
 
@@ -195,7 +188,7 @@ This is a revenue problem masquerading as a technical problem. Every product pag
 
 All audit data flows into seven JSON files and renders in the private `/admin/site-health` dashboard:
 
-```
+```text
 data/
 ├── audit-broken-links.json      # 13 broken links with source pages
 ├── audit-orphan-pages.json       # 97 orphan pages with traffic data
@@ -239,7 +232,7 @@ The text model (Claude, in this case) receives the raw prompt plus the brand vis
 
 The enhanced prompt scores **95/100** on the same rubric. The difference is not the image model — it is the input quality.
 
-```
+```text
 Raw prompt:    "AI agent orchestration hero image"
                 → Score: 49/100
                 → Result: Generic, off-brand, random composition

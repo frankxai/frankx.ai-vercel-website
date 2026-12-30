@@ -4,6 +4,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { wantsMarkdown } from '../../lib/accept-markdown.ts'
 import { homepageMarkdown, homepageMarkdownResponse } from '../../lib/homepage-markdown.ts'
+import { HEADLINE } from './helpers/studio-homepage-rules.mjs'
 
 const root = path.resolve(import.meta.dirname, '../..')
 
@@ -42,18 +43,20 @@ test('homepage markdown follows the page copy', async () => {
   const faqStart = page.indexOf('const homepageFAQs')
   const faqEnd = page.indexOf('export default function Page')
   const faqs = page.slice(faqStart, faqEnd)
+  const body = homepageMarkdown()
+  // The Markdown follows whichever homepage app/page.tsx renders.
+  const studio = /<HomeStudio\b/.test(page)
   const home = fs.readFileSync(path.join(root, 'components/home/HomePageElite.tsx'), 'utf8')
   const productStart = home.indexOf('const products = [')
   const productEnd = home.indexOf('function ProductsTools')
-  const products = home.slice(productStart, productEnd)
-  const body = homepageMarkdown()
+  const products = studio ? '' : home.slice(productStart, productEnd)
 
   assert.ok(body.length >= 20)
   assert.equal(body.includes('<!DOCTYPE'), false)
   assert.equal(body.includes('<html'), false)
   const summary = page.match(/description:\s*"([^"]+)"/)[1]
-  const headline = home.match(/<h1\b[^>]*aria-label="([^"]+)"/s)[1]
-  const outcome = home.match(/const heroOutcome = '([^']+)'/)[1]
+  const headline = studio ? HEADLINE : home.match(/<h1\b[^>]*aria-label="([^"]+)"/s)[1]
+  const outcome = studio ? 'Build your AI OS' : home.match(/const heroOutcome = '([^']+)'/)[1]
   for (const line of [summary, headline, outcome]) {
     assert.ok(body.includes(line), line)
   }
@@ -63,6 +66,10 @@ test('homepage markdown follows the page copy', async () => {
   }
   for (const answer of quotedValues(faqs, 'answer')) {
     assert.ok(body.includes(answer), answer)
+  }
+  // Both ways in from the studio page's first screen have to be in the text version too.
+  for (const href of studio ? ['/architect', '/founder-stack', '/acos'] : []) {
+    assert.ok(body.includes(`https://www.frankx.ai${href})`), href)
   }
   for (const title of quotedValues(products, 'title')) {
     assert.ok(body.includes(title), title)

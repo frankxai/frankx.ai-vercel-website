@@ -279,14 +279,36 @@ export const publicOpenApi = {
     },
     '/api/mcp': {
       get: {
-        operationId: 'openMcpSession',
+        operationId: 'readMcpCatalog',
         tags: ['mcp'],
-        summary: 'Not supported: the MCP server is stateless',
+        summary: 'Read the public MCP catalog, or 405 for event-stream clients',
         description:
-          'This endpoint is stateless and has no event stream. Every GET and DELETE returns 405 with Allow: POST and a JSON-RPC error. Send tool calls to POST.',
+          'The server is stateless. A GET without Accept: text/event-stream returns a readable JSON catalog of the endpoint, protocol, transport and discovery manifest. A GET or DELETE that asks for text/event-stream gets 405 with Allow: POST and a JSON-RPC error; send tool calls to POST.',
         responses: {
+          '200': {
+            description: 'Readable MCP endpoint catalog for probes, link previews and humans.',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['endpoint', 'name', 'transport', 'method', 'protocol', 'stateless', 'tools', 'usage', 'manifest'],
+                  properties: {
+                    endpoint: { type: 'string', format: 'uri' },
+                    name: { type: 'string' },
+                    transport: { type: 'string' },
+                    method: { type: 'string' },
+                    protocol: { type: 'string' },
+                    stateless: { type: 'boolean' },
+                    tools: { type: 'string' },
+                    usage: { type: 'string' },
+                    manifest: { type: 'string', format: 'uri' },
+                  },
+                },
+              },
+            },
+          },
           '405': {
-            description: 'Method not allowed. Use POST.',
+            description: 'Method not allowed for event-stream requests. Use POST.',
             headers: {
               Allow: { description: 'Always POST.', schema: { type: 'string', const: 'POST' } },
             },
@@ -303,7 +325,7 @@ export const publicOpenApi = {
         tags: ['mcp'],
         summary: 'Send one MCP JSON-RPC message',
         description:
-          'Post a JSON-RPC 2.0 message with Accept: application/json, text/event-stream. Read-only tools are frankx_search_site (query, optional limit 1-25), frankx_get_article (slug, optional maxChars and offset), and frankx_list_products (optional limit 1-100). initialize and tools/list follow the MCP protocol. Anonymous POST is limited to 30 requests per minute per address. A 429 includes Retry-After: 60.',
+          'Post a JSON-RPC 2.0 message with Accept: application/json, text/event-stream. Read-only tools are frankx_search_site (query, optional limit 1-25), frankx_get_article (slug, optional maxChars and offset), frankx_list_offers (optional limit 1-20 and freeOnly), frankx_recommend_offer (answer), frankx_prepare_enquiry (offer, job, optional question; it prepares text and sends nothing), and frankx_list_products (optional limit 1-100). initialize and tools/list follow the MCP protocol. Anonymous POST is limited to 30 requests per minute per address. A 429 includes Retry-After: 60.',
         parameters: [
           {
             name: 'Accept',

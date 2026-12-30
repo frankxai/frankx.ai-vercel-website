@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Starlight Kernel capability cards</title>
+<meta name="description" content="Three working capabilities of the Starlight Kernel, presented as living motion cards with FLIP expansion and instant reduced-motion parity.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Starlight Kernel capability cards",
+  "description": "Three working capabilities of the Starlight Kernel, presented as living motion cards. Expand a card to inspect the details, tab between cards, or press Escape to close."
+}
+</script>
+<style>
+:root{
+  --canvas:#09090b;
+  --surface:#111114;
+  --surface-2:#17171b;
+  --hairline:rgba(255,255,255,.08);
+  --ink:#f4f4f5;
+  --ink-2:#a1a1aa;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font:400 17px/1.62 var(--sans);
+  min-height:100dvh;
+}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.page-head{padding:72px 24px 48px;position:relative}
+.page-head::before{content:"";position:absolute;top:0;left:20%;right:20%;height:340px;background:radial-gradient(46% 52% at 50% 0%,rgba(16,185,129,.08),transparent 72%);pointer-events:none}
+.eyebrow{margin:0 0 14px;font-family:var(--mono);font-size:16px;color:var(--emerald);position:relative}
+.page-head h1{font-family:var(--serif);font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:0 0 18px;letter-spacing:-.015em;position:relative}
+.lead{max-width:640px;margin:0;font-size:clamp(17px,2vw,19px);color:var(--ink-2);position:relative}
+.head-tools{margin-top:28px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;position:relative}
+.motion-toggle{
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:48px;padding:0 20px;
+  border:1px solid var(--hairline);border-radius:999px;
+  background:var(--surface);color:var(--ink);
+  font:600 16px var(--sans);cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
+}
+.motion-toggle .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);transition:background-color 140ms ease;flex:none}
+.motion-toggle[aria-pressed="true"]{border-color:rgba(245,158,11,.5);color:var(--amber)}
+.motion-toggle[aria-pressed="true"] .dot{background:var(--amber)}
+.kbd-hint{font-size:16px;color:var(--ink-2);margin:0}
+.kbd-hint kbd{font-family:var(--mono);font-size:15px;border:1px solid var(--hairline);border-radius:5px;padding:1px 7px;background:var(--surface)}
+
+/* Cards */
+.cards{list-style:none;margin:0;padding:0 24px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;max-width:1060px;margin-left:auto;margin-right:auto}
+.card{
+  position:relative;
+  border:1px solid var(--hairline);
+  border-radius:16px;
+  background:var(--surface);
+  padding:26px 24px 22px;
+  min-height:264px;
+  display:flex;flex-direction:column;gap:12px;
+  overflow:hidden;
+  transition:opacity 220ms ease,transform 220ms ease,border-color 160ms ease;
+}
+.card .kicker{margin:0;font-family:var(--mono);font-size:16px;color:var(--emerald)}
+.card h2{font-size:21px;line-height:1.25;margin:0}
+.card .summary{margin:0;font-size:16px;color:var(--ink-2);line-height:1.6;flex:1}
+.card .hint{margin:8px 0 0;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card .hint .arrow{display:inline-block;transition:transform 160ms ease}
+.card-btn{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  margin:0;padding:0;border:none;border-radius:16px;
+  background:transparent;cursor:pointer;
+  font-size:0;color:transparent;
+}
+.card-btn:focus-visible{outline:2px solid var(--emerald);outline-offset:-5px}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(16,185,129,.13),transparent 72%);
+  transition:opacity 200ms ease;
+}
+body.card-open .cards .card{opacity:.32}
+body.card-open .cards .card.target{opacity:1;border-color:rgba(16,185,129,.4)}
+
+/* Backdrop */
+.backdrop{
+  position:fixed;inset:0;z-index:40;
+  background:rgba(9,9,11,.74);
+  opacity:0;visibility:hidden;
+  transition:opacity 260ms ease,visibility 260ms ease;
+}
+.backdrop.open{opacity:1;visibility:visible}
+
+/* Inspect panel (FLIP target) */
+.panel{
+  position:fixed;left:0;right:0;top:0;bottom:0;
+  width:min(640px,calc(100% - 40px));height:fit-content;max-height:calc(100dvh - 48px);
+  margin:auto;
+  z-index:50;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  background:linear-gradient(180deg,#141418 0%,#0d0d10 100%);
+  padding:32px 30px 28px;
+  overflow-y:auto;
+  visibility:hidden;opacity:0;
+  will-change:transform,opacity;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.panel.open{visibility:visible;opacity:1}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.panel .kicker{margin:0 0 10px;font-family:var(--mono);font-size:16px;color:var(--emerald)}
+.panel h3{font-family:var(--serif);font-size:30px;line-height:1.12;margin:0 0 12px}
+.panel .desc{margin:0 0 20px;font-size:17px;color:var(--ink-2);line-height:1.6}
+.panel h4{font-size:16px;text-transform:none;letter-spacing:.02em;color:var(--ink);margin:22px 0 10px;font-weight:600}
+.panel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.panel li{font-size:16px;color:var(--ink-2);line-height:1.55}
+.panel .receipt{
+  margin:10px 0 0;padding:12px 14px;border:1px solid var(--hairline);border-radius:10px;
+  background:var(--surface);font-family:var(--mono);font-size:16px;color:var(--emerald);
+}
+.panel-body{opacity:0;transition:opacity 200ms ease 90ms}
+.panel.in .panel-body{opacity:1}
+.close-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;
+  border:1px solid var(--hairline);border-radius:10px;
+  background:var(--surface-2);color:var(--ink);cursor:pointer;
+  font:600 16px var(--sans);
+  transition:background-color 140ms ease;
+}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--hairline)}
+.foot-row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding:26px 24px calc(26px + env(safe-area-inset-bottom));font-size:16px;color:var(--ink-2)}
+.live-status{position:absolute;left:-9999px}
+@media (max-width:560px){
+  .page-head{padding-top:52px}
+  .panel{padding:26px 22px 24px}
+  .card{min-height:236px}
+}
+
+/* Hover guards — fine pointers only */
+@media (hover:hover) and (pointer:fine){
+  .card:hover{border-color:rgba(16,185,129,.35)}
+  .card:hover::after{opacity:1}
+  .card:hover .hint .arrow{transform:translateX(4px)}
+  .motion-toggle:hover{background:var(--surface-2)}
+  .close-btn:hover{background:#212127}
+}
+
+/* Reduced motion: OS setting or the preview toggle */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important}
+  .card::after{display:none}
+}
+html.preview-reduced *,html.preview-reduced *::before,html.preview-reduced *::after{transition-duration:1ms !important;animation-duration:1ms !important}
+html.preview-reduced .card::after{display:none}
+</style>
+</head>
+<body>
+
+<main>
+  <header class="page-head">
+    <p class="eyebrow">Starlight Kernel</p>
+    <h1>Starlight Kernel capability cards</h1>
+    <p class="lead">Three working capabilities of the Starlight Kernel, presented as living motion cards. Expand a card to inspect the details, tab between cards, or press Escape to close.</p>
+    <div class="head-tools">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="motion-toggle-label">Preview reduced motion</span>
+      </button>
+      <p class="kbd-hint">Toggle with <kbd>Enter</kbd>, close with <kbd>Esc</kbd>.</p>
+    </div>
+  </header>
+
+  <ul class="cards" id="cards">
+    <li>
+      <article class="card" data-cap="ledger">
+        <p class="kicker">Capability 01</p>
+        <h2>Context ledger</h2>
+        <p class="summary">Every decision a lane makes lands in an append-only ledger any harness can read. New sessions inherit the trail instead of a blank slate.</p>
+        <p class="hint">Inspect <span class="arrow" aria-hidden="true">&#8594;</span></p>
+        <button class="card-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Inspect: Context ledger"></button>
+      </article>
+    </li>
+    <li>
+      <article class="card" data-cap="gate">
+        <p class="kicker">Capability 02</p>
+        <h2>Cross-provider PR gate</h2>
+        <p class="summary">A pull request merges only after a reviewer from a different provider than the author signs the gate. The sign-off is bound to the commit it read.</p>
+        <p class="hint">Inspect <span class="arrow" aria-hidden="true">&#8594;</span></p>
+        <button class="card-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Inspect: Cross-provider PR gate"></button>
+      </article>
+    </li>
+    <li>
+      <article class="card" data-cap="contract">
+        <p class="kicker">Capability 03</p>
+        <h2>Living design contract</h2>
+        <p class="summary">Design tokens and copy rules live in the repository and are checked like code. Drift fails the build before it reaches a reader.</p>
+        <p class="hint">Inspect <span class="arrow" aria-hidden="true">&#8594;</span></p>
+        <button class="card-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Inspect: Living design contract"></button>
+      </article>
+    </li>
+  </ul>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+
+<section class="panel" id="panel" role="region" aria-label="Capability inspection panel" hidden>
+  <div class="panel-head">
+    <p class="kicker" id="panel-kicker"></p>
+    <button class="close-btn" id="close-btn" type="button" aria-label="Close the inspection panel and return to the card">Esc</button>
+  </div>
+  <div class="panel-body">
+    <h3 id="panel-title"></h3>
+    <p class="desc" id="panel-desc"></p>
+    <h4>What it does</h4>
+    <ul id="panel-points"></ul>
+    <h4>Receipt</h4>
+    <p class="receipt" id="panel-receipt"></p>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p style="margin:0">Starlight Kernel — governance for multi-agent repositories.</p>
+    <p style="margin:0">Motion runs on the compositor only: transform and opacity.</p>
+  </div>
+</footer>
+
+<p class="live-status" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  "use strict";
+
+  var CAPS = {
+    ledger: {
+      kicker: "Capability 01",
+      title: "Context ledger",
+      desc: "Every decision a lane makes lands in an append-only ledger any harness can read. New sessions inherit the trail instead of a blank slate.",
+      points: [
+        "Appends one row per decision, each row linking to its evidence file.",
+        "Readable by Claude, Codex, Grok, and any future runtime with a file reader.",
+        "A crashed session leaves its trail behind, so the next one resumes instead of restarting."
+      ],
+      receipt: "format: json lines · append-only · one row per decision"
+    },
+    gate: {
+      kicker: "Capability 02",
+      title: "Cross-provider PR gate",
+      desc: "A pull request merges only after a reviewer from a different provider than the author signs the gate. The sign-off is bound to the commit it read.",
+      points: [
+        "Detects the author harness from the branch prefix, so every push uses the same account.",
+        "A sign-off carries the head SHA it read; one pushed commit later, it no longer counts.",
+        "The gate refuses to merge without a valid cross-provider sign-off and says why."
+      ],
+      receipt: "verify · signoff --harness <reviewer> · merge — refuses without a signoff"
+    },
+    contract: {
+      kicker: "Capability 03",
+      title: "Living design contract",
+      desc: "Design tokens and copy rules live in the repository and are checked like code. Drift fails the build before it reaches a reader.",
+      points: [
+        "Tokens are schema-validated, so a broken value never ships.",
+        "Copy rules run in CI, and a page that drifts from them fails its check.",
+        "Every change to the contract lands as a pull request, reviewed like any other code."
+      ],
+      receipt: "tokens: schema-validated · checks: CI, fail on drift · changes: PR only"
+    }
+  };
+
+  var live = document.getElementById("live");
+  function say(msg){ live.textContent = msg; }
+
+  var reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hoverFineMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var previewReduced = false;
+  function motionOK(){ return !reducedMedia.matches && !previewReduced; }
+
+  /* Reduced-motion preview toggle */
+  var toggle = document.getElementById("motion-toggle");
+  var toggleLabel = document.getElementById("motion-toggle-label");
+  toggle.addEventListener("click", function(){
+    previewReduced = !previewReduced;
+    toggle.setAttribute("aria-pressed", previewReduced ? "true" : "false");
+    toggleLabel.textContent = previewReduced ? "Live motion is paused" : "Preview reduced motion";
+    document.documentElement.classList.toggle("preview-reduced", previewReduced);
+    if (previewReduced) {
+      say("Reduced motion preview is on. Every animation is replaced with an instant state change.");
+    } else {
+      say("Live motion restored. Cards animate again.");
+    }
+  });
+
+  /* Pointer sheen — fine pointers only, and never under reduced motion */
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      if (!hoverFineMedia.matches || !motionOK()) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* FLIP expansion: compositor-only transform + opacity */
+  var panel = document.getElementById("panel");
+  var backdrop = document.getElementById("backdrop");
+  var closeBtn = document.getElementById("close-btn");
+  var openTrigger = null;
+  var busy = false;
+
+  function fill(capKey){
+    var cap = CAPS[capKey];
+    document.getElementById("panel-kicker").textContent = cap.kicker;
+    document.getElementById("panel-title").textContent = cap.title;
+    document.getElementById("panel-desc").textContent = cap.desc;
+    var list = document.getElementById("panel-points");
+    list.innerHTML = "";
+    cap.points.forEach(function(p){
+      var li = document.createElement("li");
+      li.textContent = p;
+      list.appendChild(li);
+    });
+    document.getElementById("panel-receipt").textContent = cap.receipt;
+  }
+
+  function expand(card){
+    if (busy || document.body.classList.contains("card-open")) return;
+    busy = true;
+    openTrigger = card.querySelector(".card-btn");
+    openTrigger.setAttribute("aria-expanded", "true");
+    fill(card.getAttribute("data-cap"));
+
+    document.querySelectorAll(".cards .card").forEach(function(c){ c.classList.remove("target"); });
+    card.classList.add("target");
+    document.body.classList.add("card-open");
+    document.documentElement.style.overflow = "hidden";
+
+    var first = card.getBoundingClientRect();
+    panel.hidden = false;
+    panel.classList.add("open");
+    backdrop.classList.add("open");
+
+    var last = panel.getBoundingClientRect();
+    var sx = first.width / last.width;
+    var sy = first.height / last.height;
+    var dx = first.left - last.left;
+    var dy = first.top - last.top;
+
+    panel.style.transformOrigin = "top left";
+    if (motionOK()) {
+      panel.style.transition = "none";
+      panel.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
+      void panel.offsetWidth;
+      panel.style.transition = "transform 320ms cubic-bezier(.2,.8,.2,1), opacity 200ms ease";
+      panel.style.transform = "translate(0,0) scale(1,1)";
+      setTimeout(function(){ panel.classList.add("in"); busy = false; }, 220);
+    } else {
+      panel.style.transition = "none";
+      panel.style.transform = "none";
+      panel.classList.add("in");
+      busy = false;
+    }
+    say("Inspection panel open: " + CAPS[card.getAttribute("data-cap")].title + ". Press Escape to close.");
+    closeBtn.focus();
+  }
+
+  function collapse(){
+    if (busy) return;
+    busy = true;
+    var card = document.querySelector(".cards .card.target");
+    panel.classList.remove("in");
+    backdrop.classList.remove("open");
+
+    function finish(){
+      panel.classList.remove("open");
+      panel.hidden = true;
+      panel.style.transform = "";
+      panel.style.transition = "";
+      document.body.classList.remove("card-open");
+      document.documentElement.style.overflow = "";
+      if (openTrigger) {
+        openTrigger.setAttribute("aria-expanded", "false");
+        openTrigger.focus();
+        openTrigger = null;
+      }
+      if (card) card.classList.remove("target");
+      busy = false;
+      say("Inspection panel closed. Focus returned to the card.");
+    }
+
+    if (motionOK() && card) {
+      var first = card.getBoundingClientRect();
+      var last = panel.getBoundingClientRect();
+      var sx = first.width / last.width;
+      var sy = first.height / last.height;
+      var dx = first.left - last.left;
+      var dy = first.top - last.top;
+      panel.style.transition = "transform 280ms cubic-bezier(.4,.1,.3,1), opacity 200ms ease";
+      panel.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
+      panel.style.opacity = "0";
+      var done = false;
+      function onEnd(e){
+        if (e.target !== panel || done) return;
+        done = true;
+        panel.removeEventListener("transitionend", onEnd);
+        finish();
+      }
+      panel.addEventListener("transitionend", onEnd);
+      setTimeout(function(){ if (!done) { done = true; finish(); } }, 380);
+    } else {
+      finish();
+    }
+  }
+
+  document.querySelectorAll(".card-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      expand(btn.closest(".card"));
+    });
+  });
+  closeBtn.addEventListener("click", collapse);
+  backdrop.addEventListener("click", collapse);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && panel.classList.contains("open")) {
+      e.preventDefault();
+      collapse();
+    }
+  });
+})();
+</script>
+</body>
+</html>

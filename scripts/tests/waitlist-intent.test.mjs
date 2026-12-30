@@ -60,6 +60,7 @@ async function submitWaitlist(intent, source) {
     '@/lib/track': { trackWaitlistJoin() {} },
     '@/lib/utils': { cn: (...values) => values.filter(Boolean).join(' ') },
     '@/lib/diagnostic/demand': loadModule('lib/diagnostic/demand.ts'),
+    '@/lib/intake-spam-check': loadModule('lib/intake-spam-check.ts'),
   }, async (url, options) => {
     requests.push({ url, method: options.method, body: JSON.parse(options.body) })
     return { ok: true, json: async () => ({ success: true }) }
@@ -108,11 +109,19 @@ for (const [intent, label] of [['bv-kit', 'Creator BV Kit'], ['prompt-vault', 'P
 }
 
 test('legacy waitlist entry points preserve their current list routing', async () => {
-  for (const intent of ['course-creator-business-systems', 'creative-ai-toolkit']) {
+  for (const intent of ['course-creator-business-systems']) {
     const { body } = await submitWaitlist(intent)
     assert.equal(body.intent, intent)
     assert.equal(body.listType, 'courses-waitlist')
   }
+})
+
+test('creative-ai-toolkit launch-list CTA files the signup under its own list, not the generic waitlist', async () => {
+  const { props, body } = await submitWaitlist('creative-ai-toolkit')
+  assert.equal(props.intentLabel, 'Creative AI Toolkit')
+  assert.equal(body.intent, 'creative-ai-toolkit')
+  assert.equal(body.listType, 'premium-packs')
+  assert.equal(body.source, '/waitlist')
 })
 
 for (const intent of ['creative-ai-toolkit', 'creation-chronicles']) {

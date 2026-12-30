@@ -27,6 +27,7 @@ export default function PrivacyPage() {
         <h3 className="text-base font-medium text-zinc-300 mt-4">Data you provide directly</h3>
         <ul className="text-zinc-400 text-sm space-y-1">
           <li>Email address and name (newsletter signup, purchases)</li>
+          <li>Email address and your four answers, when you ask for the architecture review result by email</li>
           <li>Payment information (processed by Stripe/Paddle — we do not store card details)</li>
           <li>Messages you send us via contact forms</li>
         </ul>

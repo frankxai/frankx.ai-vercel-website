@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { startNextServer, stopManagedProcess } from './helpers/managed-next-process.mjs'
+import { renderedProblems } from './helpers/studio-homepage-rules.mjs'
 
 // #1369: the homepage server HTML is the first thing every visitor downloads.
 // This byte budget is a ratchet on what production ships, not on a plain `next start` build.
@@ -77,6 +79,11 @@ test('homepage server HTML stays inside its byte budget', async () => {
     const bytes = productionBytes(html)
     console.log('homepage HTML: ' + local + ' B local, ' + bytes + ' B production-equivalent (budget ' + HOMEPAGE_HTML_BUDGET_BYTES + ' B)')
     assert.ok(bytes <= HOMEPAGE_HTML_BUDGET_BYTES, 'homepage HTML is ' + bytes + ' B production-equivalent (' + local + ' B local), over the ' + HOMEPAGE_HTML_BUDGET_BYTES + ' B budget (#1369)')
+    if (/<HomeStudio\b/.test(readFileSync('app/page.tsx', 'utf8'))) {
+      const release = readFileSync('data/homepage-featured-release.ts', 'utf8').match(/\btitle: (['"`])(.+?)\1/)[2]
+      assert.deepEqual(renderedProblems(html, { release }), [])
+      return
+    }
     // The Mind Palace rooms render once for every breakpoint, not once per breakpoint.
     const rooms = html.match(/data-palace-room=""/g)?.length ?? html.match(/data-palace-room/g)?.length ?? 0
     assert.equal(rooms, 9, 'expected 9 Mind Palace room cards in the HTML, found ' + rooms)

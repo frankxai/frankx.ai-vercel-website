@@ -231,7 +231,7 @@ function ResearchReleaseStatus({
         </p>
         <p>
           <span>Independent validation pending</span>
-          No firsthand product trial, customer interview, load test, or export drill is claimed.
+          Starlight uses Circle. For the other platforms, check the dated sources and run your own trial.
         </p>
       </div>
 
@@ -276,7 +276,7 @@ function FullRegistry({ platforms }: { platforms: CommunityPlatform[] }) {
           <h2 id="registry-title">All {platforms.length} researched products</h2>
           <p>
             Primary sources and qualified current reporting, pricing, AI path, app model and
-            FrankX verdict. Last verified 28 July 2026.
+            FrankX verdict. July 2026 comparison with Circle updated on 25 December.
           </p>
         </div>
         <TrackedLink
@@ -300,7 +300,7 @@ function FullRegistry({ platforms }: { platforms: CommunityPlatform[] }) {
         <div className={styles.registryTableWrap}>
           <table className={styles.registryTable}>
             <caption className="sr-only">
-              Community platform comparison last verified 28 July 2026
+              July 2026 community platform comparison, Circle updated on 25 December 2026
             </caption>
             <thead>
               <tr>
@@ -385,16 +385,24 @@ export default function CommunityPlatformGuidePage({
         <section className={styles.hero} aria-labelledby="community-guide-title">
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>
-              FrankX decision system · {platforms.length} platforms · July 2026
+              {platforms.length} platforms · Circle updated 25 December
+            </p>
+            <p className="mb-4 text-base leading-6 text-white/85">
+              <strong>Affiliate disclosure.</strong> Circle pays me a commission when you buy
+              a plan through my marked link.{' '}
+              <a className="text-emerald-300 underline underline-offset-4" href="#circle-plan-cost">Compare plan costs</a>
             </p>
             <h1 id="community-guide-title">{guide.title}</h1>
             <p className={styles.heroDescription}>{guide.description}</p>
             <div className={styles.heroRecommendation}>
-              <span>Production recommendation</span>
+              <span>First 90 days</span>
               <p>
-                <strong>Circle Business for the 90-day pilot.</strong> Run a Whop technical
-                spike and a Mighty Scale discovery test before committing. Build custom only
-                when a repeated member behavior—not visual ambition—proves the moat.
+                <strong>Start on Professional for a hosted course.</strong> Choose Circle Business
+                to test workflows or a custom front end. Compare Whop for commerce and Mighty
+                for member discovery.{' '}
+                <Link className="text-emerald-300 underline underline-offset-4" href="/guides/circle-community-onboarding">
+                  Follow the Starlight onboarding tutorial
+                </Link>
               </p>
             </div>
             <div className={styles.heroActions}>
@@ -478,10 +486,10 @@ export default function CommunityPlatformGuidePage({
 
       <div className={styles.decisionStrip} aria-label="Executive decision">
         <p>
-          <span>Winner now</span>
+          <span>Workflow pilot</span>
           <strong>Circle Business</strong>
-          Best balance of premium community, courses, workflows, API, headless option and
-          official MCP.
+          Test automated onboarding, admin Bots or the Headless API. MCP alone is available
+          on Professional.
         </p>
         <ArrowRight aria-hidden="true" />
         <p>
@@ -522,7 +530,7 @@ export default function CommunityPlatformGuidePage({
             <h2 id="analysis-title">The decision, the exceptions and the production path</h2>
           </div>
           <p>
-            {guide.readingTime} · Written by {guide.author} · Last verified{' '}
+            {guide.readingTime} · Written by {guide.author} · Updated{' '}
             {new Date(guide.updated || guide.date).toLocaleDateString('en-GB', {
               day: 'numeric',
               month: 'long',
@@ -578,8 +586,8 @@ export default function CommunityPlatformGuidePage({
 
       <footer className={styles.guideFooter}>
         <p>
-          Research date: 28 July 2026 · {platforms.length} unique products · 20 evidence fields ·
-          no undisclosed commercial ranking.
+          July 2026 comparison · {platforms.length} products · Circle updated 25 December 2026.
+          I earn a commission on qualifying purchases through the marked Circle link.
         </p>
         <Link href="/guides">
           More FrankX guides

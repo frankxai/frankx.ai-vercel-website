@@ -7,10 +7,13 @@ author: "FrankX"
 category: "Creator Systems"
 tags: ["iacos", "claude-code", "investment-research", "acos", "mcp-servers"]
 image: "/images/blog/iacos-research-os.png"
-featured: true
+featured: false
 readingGoal: "You'll learn actionable architectural frameworks, core implementation steps, and production strategies for iacos how to configure claude code as your investment research os."
 tldr: "IACOS (Investor Adaptive Creator OS) turns Claude Code into a multi-tool investment research platform with 10 specialized skills, 6 agent profiles, MCP server orchestration, and AI-generated visual intelligence. Here's how to set it up and use it."
 keywords: ["creator systems", "iacos", "claude-code", "investment-research", "acos", "mcp-servers"]
+lane: "archive"
+noindex: true
+unlisted: true
 ---
 I built ACOS (Adaptive Creator OS) to configure Claude Code as an intelligent creative development environment. After shipping it across 500+ sessions, I realized the same architecture could transform investment research.
 
@@ -22,7 +25,7 @@ Here's how it works and how to set it up.
 
 IACOS is a folder of configuration files that plug into Claude Code:
 
-```
+```text
 iacos/
 ├── CLAUDE.md                    # The brain — instructions, methodology, quality gates
 ├── skills/                      # 10 specialized research skills
@@ -83,20 +86,20 @@ Each skill is a markdown file that defines a specific research methodology. Skil
 
 **Full Due Diligence Pipeline:**
 
-```
+```text
 market-research → competitive-landscape → financial-analysis
     → thesis-builder → memo-writer → visual-intelligence
 ```
 
 **Earnings Season Workflow:**
 
-```
+```text
 earnings-analysis → financial-analysis → thesis-builder (update)
 ```
 
 **Deal Screening:**
 
-```
+```text
 deal-flow-automation → source-validator → due-diligence (if scored ≥65)
 ```
 
@@ -164,7 +167,7 @@ Every claim gets tagged with a trust level:
 
 When the source validator runs a deep check on a document, it produces a validation report:
 
-```
+```yaml
 Validation Score: 82% — Strong
 Claims Verified: 14 of 17
 Issues:

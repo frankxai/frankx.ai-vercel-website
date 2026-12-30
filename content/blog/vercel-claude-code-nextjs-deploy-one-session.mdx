@@ -11,11 +11,8 @@ featured: false
 readingGoal: "You will know how to wire Claude Code to Vercel via MCP for a production deployment pipeline that ships with one command."
 tldr: "I deploy frankx.ai — a 170+ page Next.js site — using Claude Code with a Vercel MCP server. The workflow: Claude Code writes code, runs TypeScript checks, commits to the production repo, and Vercel auto-deploys. The Vercel MCP server lets me check build logs, deployment status, and environment variables without leaving the terminal. One slash command — /frankx-ai-deploy — handles the full pipeline. This is the exact setup."
 keywords: ["creator systems", "vercel", "claude code", "next.js", "deployment", "mcp"]
+lane: "editorial"
 ---
-**TL;DR:** I deploy frankx.ai — a 170+ page Next.js site — using Claude Code with a Vercel MCP server. The workflow: Claude Code writes code, runs TypeScript checks, commits to the production repo, and Vercel auto-deploys. The Vercel MCP server lets me check build logs, deployment status, and environment variables without leaving the terminal. One slash command — `/frankx-ai-deploy` — handles the full pipeline. This is the exact setup.
-
----
-
 ## Why This Setup Changed How I Ship
 
 Before wiring up this pipeline, shipping to production meant switching between editor, terminal, GitHub, and the Vercel dashboard. Context-switching is the enemy of velocity. Every tab switch breaks flow.
@@ -144,7 +141,7 @@ Vercel detects the push immediately and queues a build.
 
 Claude Code waits approximately 30 seconds — enough time for Vercel to initialize the build — then queries the Vercel MCP server:
 
-```
+```text
 Check the latest deployment status for the frankx.ai-vercel-website project
 ```
 

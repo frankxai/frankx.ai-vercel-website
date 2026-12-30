@@ -1,0 +1,40 @@
+{
+  "week": "2026-W52",
+  "generatedAt": "2026-12-21T07:15:00Z",
+  "projectId": "prj_NHVIKZtglNidOE1FJiq6eYx5QjIL",
+  "windowDays": 7,
+  "windowStart": "2026-12-14T07:08:20Z",
+  "windowEnd": "2026-12-21T07:08:20Z",
+  "pagesFetched": 1,
+  "paginationNote": "list_deployments with since=1797232100000 and limit=100 returned 89 items with no pagination.next - complete result set.",
+  "metrics": {
+    "count_total": 89,
+    "count_production": 17,
+    "count_preview": 72,
+    "count_skipped": 38,
+    "count_error": 0,
+    "count_ready": 51,
+    "duration_p50_seconds": 125,
+    "duration_p95_seconds": 242,
+    "duration_max_seconds": 257,
+    "total_build_minutes": 127,
+    "total_build_minutes_basis": "READY deploys only (51 of 89); sampled mean 149.4s x 51 / 60 = 127 min.",
+    "duration_method": "readyAt_minus_buildingAt_sampled",
+    "ready_deploys_sampled": 8,
+    "ready_deploys_total": 51,
+    "duration_note": "8/51 READY deploys sampled via get_deployment (ready - buildingAt). Sorted durations (s): 107.4, 108.4, 112.1, 119.3, 130.8, 147.1, 212.5, 257.4. p50=125.05 (mean of 4th+5th). p95=241.7 by linear interpolation at idx 6.65. The sample is small, so p95 and total_build_minutes are estimates."
+  },
+  "deltas_vs_prior_week": {
+    "prior_week": "2026-W50",
+    "prior_week_note": "Prior ISO week W51 has no snapshot; compared against W50, the latest available (two weeks back).",
+    "duration_p50_seconds": "-60",
+    "count_total": "-147",
+    "total_build_minutes": "-271"
+  },
+  "verdict": "GREEN",
+  "alerts": [
+    "Deploy volume fell from 236 (W50) to 89, in the normal range (<=200).",
+    "No failed builds. 38 of 89 deploys were CANCELED (ignoreCommand), 43%.",
+    "W51 snapshot missing; deltas are two-week deltas against W50."
+  ]
+}

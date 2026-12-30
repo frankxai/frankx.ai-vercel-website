@@ -22,7 +22,7 @@ keywords:
   - creator os
   - acos v6
 category: Creator Systems
-featured: true
+featured: false
 image: /images/blog/agentic-creator-os-complete-guide-hero.png
 readingGoal: >-
   Understand what ACOS is, how it works, and how to start using it to transform
@@ -57,17 +57,9 @@ faq:
     answer: >-
       Clone the repository, configure your local CLAUDE.md and environment
       tokens, and run the 30-minute quick-start setup.
+lane: "editorial"
 ---
-
-# The Complete Guide to Agentic Creator OS v6: Your AI Operating System
-
 _The system behind my AI music, this website, and enterprise AI projects._
-
----
-
-## TL;DR
-
-Agentic Creator OS (ACOS) transforms Claude Code from a chat tool into a full operating system for creators. Version 6 introduces a smart router (`/acos`), auto-activating skills, and a hooks system for quality enforcement. You get 25 commands, 80+ skills, 40+ agents, and 8 orchestrated workflows—all without writing code. Install in 5 minutes. Start with `/acos`. [Free on GitHub](https://github.com/frankxai/agentic-creator-os).
 
 ---
 
@@ -154,7 +146,7 @@ That's it. The smart router:
 
 Examples:
 
-```
+```text
 /acos "write a blog post about AI agents"
   → Routes to /article-creator
   → Auto-loads content-strategy skill
@@ -233,7 +225,7 @@ Skills are organized by category:
 
 Each skill follows the **500-Line Rule**:
 
-```
+```text
 SKILL.md: <500 lines (core instructions)
 resources/patterns.md: <500 lines (detailed patterns)
 resources/examples.md: <500 lines (real examples)
@@ -260,7 +252,7 @@ Key agents include:
 
 Agents can work individually or as a **weighted synthesis**:
 
-```
+```text
 Visionary (30%) + Creation Engine (25%) + Technical Translator (25%) + Frequency Alchemist (20%)
 = Coordinated response blending all perspectives
 ```

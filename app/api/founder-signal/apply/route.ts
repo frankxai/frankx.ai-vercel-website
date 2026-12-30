@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
+import { FORM_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 import { emailRatelimit, getClientIdentifier } from '@/lib/ratelimit'
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
@@ -36,8 +37,8 @@ const ApplicationSchema = z.object({
     .max(2000),
   scanPercent: z.number().int().min(0).max(100).optional(),
   scanBand: z.string().trim().max(40).optional(),
-  // Honeypot — real browsers leave this empty. Bots that fill every field get a
-  // neutral success without touching Resend or rate-limit capacity.
+  // Honeypot. A filled value is refused without touching Resend or rate-limit
+  // capacity.
   website: z.string().max(200).optional().or(z.literal('')),
 })
 
@@ -88,7 +89,10 @@ export async function POST(request: NextRequest) {
 
   // Honeypot first — do not burn rate-limit budget on obvious bots.
   if (typeof website === 'string' && website.trim() !== '') {
-    return NextResponse.json({ success: true })
+    return NextResponse.json(
+      { error: FORM_SPAM_CHECK_MESSAGE, code: SPAM_CHECK_CODE },
+      { status: 422 },
+    )
   }
 
   // Public email surface: fail closed if KV cannot decide.

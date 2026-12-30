@@ -29,6 +29,15 @@ import {
 
 const freeTemplates = [
   {
+    title: 'Guided funnel',
+    description: 'Two questions, one proposal with its price, and an MCP server that gives agents the same answer. One file holds your offers.',
+    href: 'https://github.com/frankxai/frankx.ai-vercel-website/tree/main/templates/guided-funnel',
+    icon: Workflow,
+    meta: 'Free source code, MIT',
+    color: 'text-emerald-400',
+    gradient: 'from-emerald-500/20 to-emerald-500/5',
+  },
+  {
     title: 'COE Checklist',
     description: 'Capture -> Orchestrate -> Evaluate implementation checklist.',
     href: '/templates/coe-checklist.html',

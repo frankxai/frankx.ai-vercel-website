@@ -16,7 +16,7 @@ tags:
   - Architecture
   - Enterprise AI
 image: /images/blog/production-agent-patterns-7-pillars-hero.png
-featured: true
+featured: false
 tldr: >-
   Enterprise AI agents require seven core pillars: orchestration, persistent
   memory, safety guardrails, deep observability, security isolation, cost
@@ -43,6 +43,9 @@ faq:
     answer: >-
       Through least-privilege IAM credentials, sandboxed runtime environments,
       and input/output sanitization guardrails.
+lane: "archive"
+noindex: true
+unlisted: true
 ---
 
 **TL;DR**: Production AI agents require 7 architectural pillars: orchestration, memory, guardrails, observability, security, cost management, and lifecycle management (AgentOps). Major cloud providers and API companies have converged on similar patterns while differentiating on ecosystem integration. Model Context Protocol (MCP) has emerged as the unifying standard for agent-tool integration, now under Linux Foundation governance. This framework helps you evaluate any agent platform or design your own production systems.
@@ -103,7 +106,7 @@ Let's break down each pillar.
 
 **Sequential Pipeline**
 
-```
+```text
 Input → Agent 1 → Agent 2 → Agent 3 → Output
 ```
 
@@ -160,7 +163,7 @@ Input → Agent 1 → Agent 2 → Agent 3 → Output
 
 **Golden Rule (from AWS)**: Business logic should reside OUTSIDE the model.
 
-```
+```text
 LLM plans → JSON action plan → Action Router validates → Execute
 ```
 
