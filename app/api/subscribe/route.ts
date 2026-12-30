@@ -10,7 +10,7 @@ import { deliverReview } from '@/lib/ai-architect/review-emails'
 import { FIELD_GUIDE } from '@/lib/field-guide'
 import { sanitizeIntent } from '@/lib/diagnostic/waitlist-intents'
 import { SIGNUP_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
-import { emailRatelimit, getClientIdentifier } from '@/lib/ratelimit'
+import { emailRatelimit, getClientIdentifier, reviewResultRatelimit } from '@/lib/ratelimit'
 import { siteConfig } from '@/lib/seo'
 
 export const runtime = 'nodejs'
@@ -311,6 +311,7 @@ function sendReview(email: string, answers: ReviewAnswers | null, withFollowUps:
     secret: RESEND_API_KEY ?? '',
     paid: FIELD_GUIDE,
     send: (message) => sendEmail({ ...message }),
+    // Resend documents POST for this: https://resend.com/docs/api-reference/emails/cancel-email
     cancel: async (id) => {
       const response = await fetch(`https://api.resend.com/emails/${id}/cancel`, {
         method: 'POST',
@@ -593,6 +594,14 @@ export async function POST(request: NextRequest) {
 
     if (resendResponse.status === 409) {
       if (listType === 'architecture-review') {
+        const addressDigest = createHash('sha256').update(email).digest('hex')
+        const { success: allowed } = await reviewResultRatelimit.limit(addressDigest)
+        if (!allowed) {
+          return NextResponse.json(
+            { error: 'Three results already went to this address today. Check your inbox and the spam folder.' },
+            { status: 429 },
+          )
+        }
         // They asked for this result, so send it. Nothing else about their emails changes.
         try {
           await sendReview(email, readAnswers(raw.review), false)

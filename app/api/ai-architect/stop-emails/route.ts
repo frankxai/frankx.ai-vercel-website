@@ -40,6 +40,7 @@ export async function GET(request: NextRequest) {
 
 async function stopOne(id: string) {
   const headers = { Authorization: `Bearer ${KEY}` }
+  // Resend documents POST for this: https://resend.com/docs/api-reference/emails/cancel-email
   const cancelled = await fetch(`https://api.resend.com/emails/${id}/cancel`, { method: 'POST', headers })
   if (cancelled.ok) return true
   // An email that already went out cannot be cancelled, and that is fine.

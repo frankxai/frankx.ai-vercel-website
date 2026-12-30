@@ -20,7 +20,7 @@ const NEXT = {
 }
 
 // Runs the real route file. Only the framework, unrelated templates and the network are replaced.
-function load(path, fetchStub, extra = {}) {
+function load(path, fetchStub, { reviewAllowed = true } = {}) {
   const source = readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: 'ES2022' } })
   const imports = {
@@ -35,9 +35,12 @@ function load(path, fetchStub, extra = {}) {
     '@/lib/email-templates-inner-circle': {},
     '@/lib/email-templates-mvu': {},
     '@/lib/diagnostic/waitlist-intents': { sanitizeIntent: () => undefined },
-    '@/lib/ratelimit': { emailRatelimit: { limit: async () => ({ success: true }) }, getClientIdentifier: () => 'c' },
+    '@/lib/ratelimit': {
+      emailRatelimit: { limit: async () => ({ success: true }) },
+      reviewResultRatelimit: { limit: async () => ({ success: reviewAllowed }) },
+      getClientIdentifier: () => 'c',
+    },
     '@/lib/seo': { siteConfig: { url: 'https://www.frankx.ai' } },
-    ...extra,
   }
   const module = { exports: {} }
   const previous = process.env.RESEND_API_KEY
@@ -52,7 +55,7 @@ function load(path, fetchStub, extra = {}) {
   return module.exports
 }
 
-async function signup({ contactStatus = 201, failEmail = () => false, failCancel = () => false, body = {} } = {}) {
+async function signup({ contactStatus = 201, failEmail = () => false, failCancel = () => false, reviewAllowed = true, body = {} } = {}) {
   const calls = []
   let n = 0
   const route = load('app/api/subscribe/route.ts', async (url, options = {}) => {
@@ -67,7 +70,7 @@ async function signup({ contactStatus = 201, failEmail = () => false, failCancel
     }
     if (call.url.endsWith('/cancel')) return reply(failCancel(call.url.split('/').at(-2)) ? 500 : 200, {})
     return reply(200, {})
-  })
+  }, { reviewAllowed })
   const response = await route.POST({
     url: 'https://www.frankx.ai/api/subscribe',
     headers: new Headers(),
@@ -123,6 +126,12 @@ test('somebody already on file gets the result only, and no topic changes', asyn
   assert.equal(sent.length, 1)
   assert.doesNotMatch(sent[0].text, /Three more emails/)
   assert.ok(!calls.some((c) => c.method === 'PATCH'))
+})
+
+test('an address on file that already got its daily results gets no more email', async () => {
+  const { response, sent } = await signup({ contactStatus: 409, reviewAllowed: false })
+  assert.equal(response.status, 429)
+  assert.equal(sent.length, 0)
 })
 
 test('when scheduling fails, the series is cancelled and the result still goes out', async () => {
