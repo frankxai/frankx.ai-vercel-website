@@ -1,44 +1,17 @@
 #!/usr/bin/env bash
-# .claude/hooks/session-start-excellence.sh — SessionStart bootstrap
+# .claude/hooks/session-start-excellence.sh — SessionStart note
 #
-# Prints the FrankX excellence ruleset on every Claude Code session boot,
-# so the rules are visible to the agent before it touches anything.
-# Especially load-bearing on mobile, where mid-stream course-correction is hard.
+# The contract is AGENTS.md. This prints only what a commit hook will reject,
+# so a session does not find out at commit time.
 
 cat <<'MSG'
-═══════════════════════════════════════════════════════════════════════════
-  FRANKX EXCELLENCE MODE — REPO: frankx.ai-vercel-website
-  Read this before writing anything user-facing.
-═══════════════════════════════════════════════════════════════════════════
+frankx.ai: production site, contract in AGENTS.md.
 
-VOICE — banned vocabulary (auto-checked by scripts/voice-audit.sh on commit):
-  soul-aligned, awakening, consciousness, transformation ritual, journey,
-  unleash, supercharge, elevate your, harness the power, seamless, cutting-edge,
-  game-changing, revolutionary, next level, delve, dive deep, embark on,
-  tapestry, testament to, look no further, in the realm of, skyrocket,
-  effortless, paradigm shift, world-class, level up, dive into
+A commit that touches content/blog/**.mdx is checked by blog-commit-gate.sh:
+title up to 60 characters, description up to 155, headings that follow the
+argument, and a clean scripts/voice-audit.sh. Flagship posts also need tldr,
+lastModified and a section with the best counter-argument.
 
-VOICE — use instead:
-  ship, compound, sovereignty, architecture, practice, governance,
-  infrastructure, criteria. Show don't tell.
-
-ANY content/blog/**.mdx commit MUST pass the blog-commit-gate:
-  • title ≤ 60 chars  • description ≤ 155 chars
-  • headings follow the argument; FAQ only for unresolved reader questions
-  • voice-audit clean (no banned vocabulary)
-  • flagship-only: tldr + lastModified frontmatter; counter-argument section
-
-PIPELINE — for blog posts, prefer these over raw write+commit:
-  /flagship             — evidence-led long-form pipeline (Flagship category)
-  /publish-content      — standard publish with integrity-guard gate
-  /frankx-ai-blog       — full draft → polish → publish workflow
-  /seo-check            — weekly SEO audit
-
-DECISION HYGIENE (from CLAUDE.md):
-  Before any structural change, ask: what problem? simplest fix? reversible?
-  Never rename working URLs. Never delete pages with traffic.
-
-PRODUCTION URL: https://frankx.ai (deploys from main).
-
-═══════════════════════════════════════════════════════════════════════════
+Pipelines: /flagship for long-form with evidence, /publish-content for a
+standard post, /seo-check for search.
 MSG
