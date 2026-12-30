@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { minutesOf, priceOf } from '../../lib/resource-studio/offers.ts'
+import { minutesOf } from '../../lib/resource-studio/offers.ts'
 import { complete, monthsLabel, payback, PAYBACK_EXAMPLE, paybackSummary, verdict, weaker, type PaybackField, type PaybackInput } from '../../lib/resource-studio/payback.ts'
 import { NumberField } from './NumberField.tsx'
 import { OfferLink, useHost, WorkbookLink } from './parts.tsx'
@@ -105,7 +105,7 @@ export function Payback() {
         )}
         <p>
           {offersOpen
-            ? `The workbook is free and needs no email. Asking me is free too. A session is ${minutesOf('strategy')} minutes and ${priceOf('strategy')}, with my answer in writing.`
+            ? `The workbook is free and needs no email. Asking me is free too. A session is ${minutesOf('strategy')} minutes, with my answer in writing.`
             : 'Free, no email. It holds this sum and a sheet for your 20 cases.'}
         </p>
       </div>

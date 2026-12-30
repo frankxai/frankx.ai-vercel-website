@@ -126,7 +126,7 @@ export function Request({ session, letter, way, onWay }: { session: SessionKey; 
               </div>
               <div>
                 <dt>Price</dt>
-                <dd>{choosing && way === 'unsure' ? `${priceOf('strategy').split(' ')[0]} for a session, ${sprintPrice()} for a sprint` : priceOf(session)}</dd>
+                <dd>{choosing && way === 'unsure' ? `${priceOf('strategy')} for a session, ${sprintPrice()} ${SPRINT.priceNote} for a sprint` : priceOf(session)}</dd>
               </div>
               <div>
                 <dt>Payment</dt>

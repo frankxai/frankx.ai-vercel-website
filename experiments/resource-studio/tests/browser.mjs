@@ -170,13 +170,22 @@ try {
     await context.close()
   })
 
-  await check('The deliverable, the price and the button are on the first screen', async () => {
+  await check('The free tool is on the first screen, and the price comes after it and before the request', async () => {
     for (const [path, viewport] of [['/advisory', { width: 1440, height: 900 }], ['/mentorship', { width: 1440, height: 900 }], ['/advisory', { width: 375, height: 812 }], ['/mentorship', { width: 375, height: 812 }]]) {
       const { page, context } = await open(path, { viewport })
       const wanted = ['.rs-sell .rs-button', '.rs-buy strong', '.rs-byline', viewport.width > 700 ? '.rs-letter li:last-child' : '.rs-letter h2']
       const at = await page.evaluate((all) => Object.fromEntries(all.map((s) => [s, document.querySelector(s).getBoundingClientRect().bottom])), wanted)
       for (const s of wanted)
         assert.ok(at[s] <= viewport.height, `${path} at ${viewport.width}: ${s} ends at ${Math.round(at[s])}`)
+      const price = path === '/advisory' ? '€300' : '€200'
+      assert.ok(!(await page.locator('.rs-header').innerText()).includes(price), `${path}: no price in the first header`)
+      assert.ok((await page.locator('#request').innerText()).includes(price), `${path}: the request states the price`)
+      const seen = page.locator(path === '/advisory' ? '.rs-ways' : '.rs-ladder')
+      assert.ok((await seen.innerText()).includes(price), `${path}: the price stands beside what it buys`)
+      const [letterY, seenY, requestY] = await page.evaluate((c) => ['.rs-letter', c, '#request'].map((q) => document.querySelector(q).getBoundingClientRect().top), path === '/advisory' ? '.rs-ways' : '.rs-ladder')
+      assert.ok(letterY < seenY && seenY < requestY, `${path}: free first, then the price, then the request`)
+      await page.locator('.rs-buy .rs-text-link').first().click()
+      assert.match(page.url(), path === '/advisory' ? /#ways-title$/ : /#ladder-title$/)
       await context.close()
     }
   })
