@@ -1,6 +1,6 @@
 import { EXAMPLE_MONTHS, monthsAt, yearsLabel } from '../../lib/twenty-cases/test.ts'
 import { LINES, OPTIONS, REPORT, REQUESTS, sumFor } from '../../lib/twenty-cases/sprint.ts'
-import { Bridge, Ruler } from './Bridge'
+import { Ruler, Street } from './Street'
 
 const MARK = { usable: 'Usable', rewrite: 'Rewrite', damage: 'Harmful' } as const
 const VERDICT: Record<string, string> = { pass: 'It earns its price', close: 'It passes, but not by enough', damage: 'Do not switch it on', stop: 'It falls short' }
@@ -30,7 +30,7 @@ export function SprintReport() {
               {VERDICT[score.verdict]}
             </p>
           </div>
-          <Bridge cases={option.cases} score={score} plain />
+          <Street score={score} />
           <div className="sr-facts">
             <dl>
               <div>

@@ -1,16 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { trackEvent } from '@/lib/analytics'
+import { MONTHS as BRIEF_MONTHS } from '@/lib/decide/config'
+import { brief, fromHash } from '@/lib/decide/decision'
 import { minutesOf, priceOf } from '@/lib/resource-studio/offers'
 import { saveSessionContext } from '@/lib/sessions/context'
 import { CASES, CAUSES, EXAMPLE_CASES, EXAMPLE_MONTHS, EXAMPLE_WORK, MONTHS, monthsAt, read, score, summary, yearsLabel, type Case, type Cause, type Result, type Work } from '@/lib/twenty-cases/test'
 
 import { NumberField } from '../resource-studio/NumberField'
 import { TakeAway } from '../resource-studio/parts'
-import { Bridge, Ruler } from './Bridge'
+import { Ruler, Street } from './Street'
 
 type Draft = Record<keyof Work, number | null>
 const KEY = 'fx-20-case-test'
@@ -29,6 +32,15 @@ const RESULT: Record<Result, { button: string; short: string }> = {
 }
 const filled = (d: Draft): d is Work => Object.values(d).every((v) => v !== null) && [d.tasks, d.minutes, d.hourly, d.price].every((v) => v !== null && v > 0)
 
+/** The numbers of a decision brief, opened with a link from /decide. Without a quote, the most the brief says to pay is the price. */
+function fromBrief(hash: string): Work | null {
+  const a = fromHash(hash)
+  if (!a) return null
+  const b = brief(a)
+  const work = { tasks: a.tasks, minutes: a.minutes, hourly: a.hourly, price: a.price ?? b.most, running: a.running, check: b.check }
+  return filled(work) ? work : null
+}
+
 export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
   const [draft, setDraft] = useState<Draft>(EXAMPLE_WORK)
   const [months, setMonths] = useState<number>(EXAMPLE_MONTHS)
@@ -36,22 +48,38 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
   const [own, setOwn] = useState(false)
   const [picked, setPicked] = useState<number | null>(null)
   const [playing, setPlaying] = useState(false)
+  /** Numbers from a brief that wait, because a test is already running here. */
+  const [waiting, setWaiting] = useState<Work | null>(null)
   const first = useRef<HTMLButtonElement>(null)
+
+  const begin = (w: Work) => {
+    setDraft(w)
+    setMonths(BRIEF_MONTHS)
+    setCases([])
+    setPicked(null)
+    setOwn(true)
+  }
 
   // The test takes days, so an own test stays in this browser until the reader clears it.
   useEffect(() => {
     trackEvent('resource_viewed', { resource: 'twenty-cases' })
+    const given = fromBrief(window.location.hash)
+    let running = false
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
       if (saved && filled(saved.work) && MONTHS.includes(saved.months) && Array.isArray(saved.cases)) {
         setDraft(saved.work)
         setMonths(saved.months)
-        setCases(saved.cases.filter((c: Case) => c && c.result in RESULT).slice(0, CASES))
+        const kept = saved.cases.filter((c: Case) => c && c.result in RESULT).slice(0, CASES)
+        setCases(kept)
         setOwn(true)
+        running = kept.length > 0
       }
     } catch {
       /* Storage can be blocked or old. The example is a fine start. */
     }
+    if (given && running) setWaiting(given)
+    else if (given) begin(given)
   }, [])
   useEffect(() => {
     if (!own || !filled(draft)) return
@@ -77,6 +105,11 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
   const last = own ? (picked !== null ? cases[picked] : cases[cases.length - 1]) : undefined
   const lastAt = picked ?? cases.length - 1
 
+  const useBrief = (w: Work) => {
+    begin(w)
+    setWaiting(null)
+    requestAnimationFrame(() => first.current?.focus())
+  }
   const start = () => {
     setPlaying(false)
     setOwn(true)
@@ -109,7 +142,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
     </span>
   )
 
-  // Once a test runs, the buttons sit right under the bridge, so each plank lands in view.
+  // Once a test runs, the buttons sit right under the street, so each window lights in view.
   const testing = own && cases.length > 0
   const numbers = (
     <div className="tc-sum">
@@ -138,6 +171,21 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
       </header>
 
       <section className="rs-paper tc-desk" aria-label="The test">
+        {waiting && (
+          <div className="tc-start">
+            <p>
+              <strong>You already have a test with {cases.length} {cases.length === 1 ? 'case' : 'cases'} here.</strong> Starting with the numbers from your brief deletes it.
+            </p>
+            <div>
+              <button type="button" className="rs-button" onClick={() => setWaiting(null)}>
+                Keep my test
+              </button>
+              <button type="button" className="rs-quiet" onClick={() => useBrief(waiting)}>
+                Start with my brief
+              </button>
+            </div>
+          </div>
+        )}
         {!own && (
         <div className="tc-start">
           <p>
@@ -167,7 +215,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
           <p>{ready ? answer.why : 'Every box needs a value. Use a guess if you do not know it yet.'}</p>
         </div>
 
-        <Bridge cases={cases} score={s} />
+        <Street score={s} />
 
         {!testing && numbers}
         <div className="tc-record rs-needs-js">
@@ -307,25 +355,27 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
       )}
 
       <section className="tc-how" aria-labelledby="how-title">
-        <h2 id="how-title">Three rules keep the test fair</h2>
-        <ol>
-          <li>
-            <img src="/images/crew/brio-reads.webp" width={222} height={338} alt="" loading="lazy" />
-            <h3>Take your last 20, in order</h3>
-            <p>Hand-picked cases are easier than real ones. Take them as they came in, and remove names.</p>
-          </li>
-          <li>
-            <img src="/images/crew/frank-writes.webp" width={438} height={327} alt="" loading="lazy" />
-            <h3>Write your own answer first</h3>
-            <p>Note what you would accept before you look at the result. A fluent answer is easy to forgive.</p>
-          </li>
-          <li>
-            <img src="/images/crew/riff-stops.webp" width={236} height={264} alt="" loading="lazy" />
-            <h3>Count harm on its own</h3>
-            <p>A wrong price that reaches a customer is worse than ten clumsy sentences. It gets its own button.</p>
-          </li>
-        </ol>
-        <p className="rs-note">Mini Frank, Brio and Riff are my illustrated crew.</p>
+        <div className="tc-how-picture">
+          <Image src="/images/books/reading-room-nilo-brio-v1.webp" alt="" fill sizes="(max-width: 900px) 100vw, 60vw" />
+        </div>
+        <div>
+          <h2 id="how-title">Three rules keep the test fair</h2>
+          <ol>
+            <li>
+              <h3>Take your last 20, in order</h3>
+              <p>Hand-picked cases are easier than real ones. Take them as they came in, and remove names.</p>
+            </li>
+            <li>
+              <h3>Write your own answer first</h3>
+              <p>Note what you would accept before you look at the result. A fluent answer is easy to forgive.</p>
+            </li>
+            <li>
+              <h3>Count harm on its own</h3>
+              <p>A wrong price that reaches a customer is worse than ten clumsy sentences. It gets its own button.</p>
+            </li>
+          </ol>
+          <p className="rs-note">Nilo and Brio are part of my illustrated crew.</p>
+        </div>
       </section>
 
       {offersOpen && (

@@ -225,7 +225,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? Object.values(SESSION_OFFERS).map((offer) => ({ url: offer.path, priority: 0.8, changeFrequency: 'monthly' as const }))
       : []),
     ...(studioOpen()
-      ? ['/resources/commitment-check', '/resources/where-to-run', '/resources/twenty-cases'].map((url) => ({ url, priority: 0.8, changeFrequency: 'monthly' as const }))
+      ? ['/decide', '/resources/commitment-check', '/resources/where-to-run', '/resources/twenty-cases'].map((url) => ({ url, priority: 0.8, changeFrequency: 'monthly' as const }))
       : []),
     ...(studioOpen() || sessionOffersOpen() ? [{ url: '/advisory/experience', priority: 0.6, changeFrequency: 'monthly' as const }] : []),
     { url: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },

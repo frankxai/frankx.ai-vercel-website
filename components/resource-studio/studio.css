@@ -183,17 +183,16 @@ body:has(.rs-shell[data-host='frankx']), #main:has(.rs-shell) { overflow-x: clip
 .rs-timeline > div:first-child { padding-top: 4px; }
 .rs-timeline dt { color: var(--rs-text); font-weight: 500; }
 
-/* A document on paper. Everything inside reads the paper values of the same colour roles. */
-.rs-paper {
-  --rs-void: var(--rs-paper-void); --rs-space: var(--rs-paper-space); --rs-elevated: var(--rs-paper-elevated); --rs-subtle: var(--rs-paper-subtle);
-  --rs-accent: var(--rs-paper-accent); --rs-accent-strong: var(--rs-paper-accent-strong); --rs-warn: var(--rs-paper-warn);
-  --rs-text: var(--rs-paper-text); --rs-text-soft: var(--rs-paper-text-soft); --rs-text-quiet: var(--rs-paper-text-quiet);
-  --rs-line: var(--rs-paper-line); --rs-line-strong: var(--rs-paper-line-strong); --rs-on-accent: var(--rs-paper-on-accent);
-  color-scheme: light;
-  padding: clamp(22px, 3.4vw, 48px);
-  border-radius: 24px;
-  background: var(--rs-void);
-  color: var(--rs-text-soft);
+/* A document. On screen it is a sheet one step lighter than the page; in print it is paper. */
+.rs-paper { padding: clamp(22px, 3.4vw, 48px); border: 1px solid var(--rs-line); border-radius: 20px; background: var(--rs-space); color: var(--rs-text-soft); }
+@media print {
+  .rs-paper {
+    --rs-void: var(--rs-paper-void); --rs-space: var(--rs-paper-void); --rs-elevated: var(--rs-paper-elevated); --rs-subtle: var(--rs-paper-subtle);
+    --rs-accent: var(--rs-paper-accent); --rs-accent-strong: var(--rs-paper-accent-strong); --rs-warn: var(--rs-paper-warn);
+    --rs-text: var(--rs-paper-text); --rs-text-soft: var(--rs-paper-text-soft); --rs-text-quiet: var(--rs-paper-text-quiet);
+    --rs-line: var(--rs-paper-line); --rs-line-strong: var(--rs-paper-line-strong); --rs-on-accent: var(--rs-paper-on-accent);
+    color-scheme: light; border: 0;
+  }
 }
 .rs-paper h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: var(--rs-text); }
 .rs-paper h3 + p, .rs-paper h3 + ul { margin-top: 6px; }
@@ -250,8 +249,7 @@ body:has(.rs-shell[data-host='frankx']), #main:has(.rs-shell) { overflow-x: clip
 .rs-way-end .rs-button { margin-top: 16px; }
 .rs-way-end .rs-text-link { display: inline-block; padding: 9px 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .rs-ways li:not([data-suggested]) .rs-button { background: none; border-color: var(--rs-line-strong); color: var(--rs-text); }
-.rs-ways li[data-suggested] { margin-inline: calc(clamp(18px, 2.2vw, 32px) * -1); padding-inline: clamp(18px, 2.2vw, 32px); border-color: transparent; border-radius: 22px; background: var(--rs-paper-void); color: var(--rs-paper-text-soft);
-  --rs-text: var(--rs-paper-text); --rs-text-soft: var(--rs-paper-text-soft); --rs-text-quiet: var(--rs-paper-text-quiet); --rs-accent: var(--rs-paper-accent); --rs-accent-strong: var(--rs-paper-accent-strong); --rs-on-accent: var(--rs-paper-on-accent); --rs-line-strong: var(--rs-paper-line-strong); }
+.rs-ways li[data-suggested] { margin-inline: calc(clamp(18px, 2.2vw, 32px) * -1); padding-inline: clamp(18px, 2.2vw, 32px); border-color: transparent; border-radius: 18px; background: var(--rs-elevated); box-shadow: inset 0 0 0 1px var(--rs-line-strong); }
 .rs-ways li[data-suggested] + li { border-color: transparent; }
 .rs-suggest { margin-bottom: 14px !important; font-weight: 600; color: var(--rs-accent); }
 
@@ -407,13 +405,12 @@ body:has(.rs-shell[data-host='frankx']), #main:has(.rs-shell) { overflow-x: clip
 .rs-rung { display: grid; grid-template-columns: var(--col); }
 .rs-rung > * { padding: 16px clamp(16px, 2vw, 28px) 16px 0; border-top: 1px solid var(--rs-line); }
 .rs-rung h3 { font-size: 1rem; font-weight: 600; color: var(--rs-text); }
-.rs-rung > :last-child { padding-left: clamp(16px, 2vw, 28px); border-color: var(--rs-paper-line); background: var(--rs-paper-void); color: var(--rs-paper-text); font-weight: 500; }
+.rs-rung > :last-child { padding-left: clamp(16px, 2vw, 28px); background: var(--rs-elevated); color: var(--rs-text); font-weight: 500; }
 .rs-rung-head > * { border-top: 0; font-weight: 600; color: var(--rs-text); }
 .rs-rung-head > :last-child { border-radius: 20px 20px 0 0; }
 .rs-rung-head strong { color: inherit; }
 .rs-rung-end > :last-child { padding-block: 22px 26px; border-radius: 0 0 20px 20px; }
 .rs-rung-end .rs-text-link { display: block; width: fit-content; padding: 6px 0; }
-.rs-rung-end .rs-button { border-color: var(--rs-paper-accent); background: var(--rs-paper-accent); color: var(--rs-paper-on-accent); }
 
 /* Experience */
 .rs-claims { display: block; }

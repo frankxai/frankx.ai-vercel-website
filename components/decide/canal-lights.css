@@ -1,0 +1,16 @@
+/* The street of lit windows. Loaded with the component, so it looks the same on every page. */
+.cl { display: block; width: 100%; height: auto; overflow: visible; }
+.cl-house { fill: #141419; stroke: #34343f; stroke-width: 1.2; }
+.cl-attic, .cl-door { fill: #0c0c0f; stroke: #2a2a33; }
+.cl-quay { stroke: #4a4a56; stroke-width: 1.5; }
+.cl-glass { fill: #0c0c10; stroke: #3b3b47; stroke-width: 1.2; transition: fill 320ms ease, stroke 320ms ease; transition-delay: inherit; }
+.cl-bars { stroke: #2d2d37; stroke-width: 1.4; fill: none; transition: stroke 320ms ease; transition-delay: inherit; }
+.cl-glow { opacity: 0; transition: opacity 420ms ease; transition-delay: inherit; }
+[data-pane='lit'] .cl-glass { fill: #ffcf70; stroke: #ffe2a3; }
+[data-pane='lit'] .cl-bars { stroke: #a66a1c; }
+[data-pane='lit'] .cl-glow { opacity: 1; }
+[data-pane='wanted'] .cl-glass { stroke: #ffcf70; stroke-dasharray: 4 4; }
+[data-pane='harm'] .cl-glass { fill: #d8432b; stroke: #ff9c88; }
+[data-pane='harm'] .cl-bars { stroke: #6d1709; }
+@media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
+@media print { .cl { display: none; } }
