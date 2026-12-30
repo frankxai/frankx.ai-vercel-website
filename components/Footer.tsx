@@ -97,6 +97,7 @@ const NAV_COLUMNS = [
       { label: 'Founder Signal', href: '/founder-signal' },
       { label: 'Foundry', href: '/foundry' },
       { label: "Founder's Circle", href: '/founders-circle' },
+      { label: 'Gold and Platinum', href: '/gold-and-platinum' },
       { label: 'Human Layer', href: '/human-layer' },
       { label: 'Connect', href: '/connect', accent: 'emerald' },
       { label: 'Partnerships', href: '/partnerships' },
