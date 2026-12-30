@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { socialLinks } from '@/lib/social-links'
@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2, Mail, MapPin, Users } from 'lucide-react'
 import { LAB_OFFER } from '@/data/offers'
 import { LAB } from '@/data/orchestrator-lab'
 import { trackEvent } from '@/lib/analytics'
+import { takeBrief } from '@/lib/proposal/handoff'
 
 /* ─── Ambient background ─── */
 function StudioBackground() {
@@ -359,7 +360,23 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [error, setError] = useState('')
   const [ackSent, setAckSent] = useState(false)
+  const [hasPlan, setHasPlan] = useState(false)
   const doneRef = useRef<HTMLHeadingElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+
+  // A visitor who comes from their plan finds the engagement chosen and the plan in the box.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const asked = new URLSearchParams(window.location.search).get('offer')
+      if (asked && services.some((s) => s.id === asked)) setOfferId(asked)
+      const brief = takeBrief()
+      if (brief && messageRef.current && !messageRef.current.value) {
+        messageRef.current.value = brief
+        setHasPlan(true)
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [setOfferId])
 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -430,8 +447,10 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
       <label className={LABEL}>
         Your project
         <textarea
+          ref={messageRef}
           name="message"
-          rows={5}
+          rows={hasPlan ? 12 : 5}
+          aria-describedby={hasPlan ? 'plan-note' : undefined}
           required
           minLength={20}
           maxLength={3500}
@@ -439,6 +458,11 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
           className={FIELD}
         />
       </label>
+      {hasPlan ? (
+        <p id="plan-note" className="text-base leading-7 text-white/70">
+          This is the plan you just made. Change anything, or add what I should know. Nothing is sent until you press send.
+        </p>
+      ) : null}
       <div className="grid gap-6 sm:grid-cols-2">
         <label className={LABEL}>
           Name

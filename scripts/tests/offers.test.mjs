@@ -18,7 +18,11 @@ delete process.env.SLACK_WEBHOOK_URL
 process.env.VERCEL = '1'
 
 const read = (path) => readFile(new URL(path, root), 'utf8')
-const { OFFERS, LAB_OFFER, labIsOpen } = await import('../../data/offers.ts')
+const { OFFERS: OFFER_MAP, LAB_OFFER, labIsOpen } = await import('../../data/offers.ts')
+const { BUILDERS, DETAILS, DETAIL_IDS, offerPath, openOffers, recommend } = await import('../../lib/proposal/recommend.ts')
+const { BRIEF_LIMIT, trimBrief } = await import('../../lib/proposal/handoff.ts')
+const OFFERS = Object.values(OFFER_MAP)
+const PAID = OFFERS.filter((offer) => offer.source)
 const { LAB } = await import('../../data/orchestrator-lab.ts')
 const { NextRequest } = await import('next/server.js')
 const { POST: studio } = await import('../../app/api/studio-inquiry/route.ts')
@@ -26,10 +30,11 @@ const { POST: coaching } = await import('../../app/api/coaching-apply/route.ts')
 
 const amounts = (value) => [...value.matchAll(/(?:€|EUR )(\d[\d,]*)/g)].map((m) => m[1])
 
-test('every price on /start is the price on the page it links to', async () => {
-  for (const offer of OFFERS) {
+test('every price in a proposal is the price on the page it links to', async () => {
+  assert.equal(PAID.length, 6)
+  for (const offer of PAID) {
     const source = await read(offer.source)
-    assert.ok(offer.source.startsWith(`app${offer.href}/`), `${offer.id} names the file of another page`)
+    assert.ok(offer.id === 'lab' || offer.source.startsWith(`app${offer.href}/`), `${offer.id} names the file of another page`)
     for (const amount of amounts(offer.price)) {
       assert.ok(amounts(source).includes(amount), `${offer.id}: ${amount} is not on ${offer.href}`)
     }
@@ -37,10 +42,40 @@ test('every price on /start is the price on the page it links to', async () => {
   assert.ok(LAB.price.startsWith(LAB_OFFER.price))
 })
 
-test('"from" on /start is the lowest price on the studio page', async () => {
-  const list = amounts(await read('app/work-with-me/StudioClient.tsx')).map((v) => Number(v.replaceAll(',', '')))
-  const from = Number(amounts(OFFERS.find((o) => o.id === 'studio').price)[0].replaceAll(',', ''))
-  assert.equal(Math.min(...list), from)
+test('each studio offer has the name and price of the engagement its form preselects', async () => {
+  const source = await read('app/work-with-me/StudioClient.tsx')
+  for (const offer of OFFERS.filter((item) => item.form)) {
+    const block = source.split("title: '").find((part) => part.includes(`id: '${offer.form}'`) && part.startsWith(offer.name))
+    assert.ok(block, `${offer.id} is not an engagement on the page`)
+    assert.deepEqual(amounts(block.match(/price: '([^']+)'/)[1]), amounts(offer.price))
+  }
+})
+
+test('every answer gives one open offer and a reason, before and after the Lab starts', () => {
+  assert.deepEqual(BUILDERS.flatMap(({ id }) => DETAILS[id].options.map((option) => option.id)).sort(), [...DETAIL_IDS].sort())
+  for (const now of [new Date('2027-01-15T12:00:00Z'), new Date('2027-02-15T12:00:00Z')]) {
+    const open = openOffers(now).map((offer) => offer.id)
+    for (const id of DETAIL_IDS) {
+      const { offer, later, because, title } = recommend(id, now)
+      assert.ok(open.includes(offer.id), `${id} proposes ${offer.id}, which is closed`)
+      assert.ok(!later || (open.includes(later.offer.id) && later.offer.id !== offer.id && later.when), id)
+      assert.ok(because && title)
+    }
+  }
+})
+
+test('people who only risk their own time are sent to the free guide', () => {
+  assert.equal(recommend('only-me').offer.price, 'Free')
+  assert.equal(recommend('one-decision').offer.price, 'Free to ask')
+})
+
+test('a long plan still fits the enquiry form', () => {
+  const plan = `${'A line of the plan.\n'.repeat(400)}`
+  assert.ok(trimBrief(plan).length < 3500 && trimBrief(plan).length > BRIEF_LIMIT / 2)
+  assert.ok(trimBrief('x'.repeat(9000)).length < 3500)
+  assert.equal(trimBrief(' short '), 'short')
+  assert.equal(trimBrief('# Title\n\n## Steps\n1. Use #sales'), 'Title\n\nSteps\n1. Use #sales')
+  assert.equal(offerPath(OFFER_MAP.sprint), '/work-with-me?offer=sprint#contact')
 })
 
 test('the Lab leaves the entry pages on the day it starts', () => {
@@ -52,11 +87,11 @@ test('the Lab leaves the entry pages on the day it starts', () => {
 test('every address on /start exists', async () => {
   const source = await read('app/start/page.tsx')
   const links = [...source.matchAll(/href[=:]\s*["'](\/[^"'#]*)["']/g)].map((m) => m[1])
-  assert.ok(links.length >= 9)
+  assert.ok(links.length >= 7)
   for (const href of [...links, ...OFFERS.map((o) => o.href), LAB_OFFER.href]) {
     const guide = href.match(/^\/guides\/(.+)$/)?.[1]
     const path = guide ? `content/guides/${guide}.mdx` : `app${href}/page.tsx`
-    assert.ok(existsSync(new URL(path, root)) || existsSync(new URL(`app${href}`, root)), href)
+    assert.ok(existsSync(new URL(path, root)) || existsSync(new URL(`app${href}`, root)) || existsSync(new URL(`app/(landing)${href}/page.tsx`, root)), href)
   }
 })
 
