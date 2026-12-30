@@ -49,3 +49,7 @@ Both URLs, every destination `/start` linked to, the five engagements with their
 ## Motion
 
 None beyond colour changes on hover and focus. The fade-ins on `/work-with-me` were the cause of the hidden engagements.
+
+## Superseded
+
+The `/start` layout above was replaced on 30 December 2026 by [the guided funnel](../guided-funnel/design-lock.md), with its own captures. The `/work-with-me` decisions still apply.
