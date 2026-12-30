@@ -5,6 +5,9 @@ import { welcomeEmail1 } from '@/lib/email-templates-welcome'
 import { ikigaiBrandingEmail } from '@/lib/email-templates-ikigai'
 import { innerCircleWaitlistEmail } from '@/lib/email-templates-inner-circle'
 import { mvuRsvpConfirmation, mvuRsvpAlert } from '@/lib/email-templates-mvu'
+import { readAnswers, type ReviewAnswers } from '@/lib/ai-architect/decisions'
+import { deliverReview } from '@/lib/ai-architect/review-emails'
+import { FIELD_GUIDE } from '@/lib/field-guide'
 import { sanitizeIntent } from '@/lib/diagnostic/waitlist-intents'
 import { SIGNUP_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 import { emailRatelimit, getClientIdentifier } from '@/lib/ratelimit'
@@ -54,6 +57,8 @@ const LIST_CONFIG: Record<string, { topics: string[] }> = {
   // reviewed by hand and tagged separately from the newsletter, so an unknown
   // list type must not fold them into it (it did, until this key existed).
   'reality-architect-vault-waitlist': { topics: [] },
+  // The free review on /ai-architect. The form promises four emails and no newsletter.
+  'architecture-review': { topics: [] },
   all: { topics: [TOPICS.newsletter, TOPICS['music-suno'], TOPICS['product-updates']] },
 }
 
@@ -61,6 +66,12 @@ const LIST_CONFIG: Record<string, { topics: string[] }> = {
 // one. They are stored and segmented like any other signup but receive no
 // welcome email, so the generic newsletter welcome can never reach them.
 const NO_AUTO_REPLY_LISTS = new Set(['reality-architect-vault-waitlist'])
+
+// Growth Core accepts a fixed set of programs. A list it does not know is stored under the closest
+// program, and `metadata.list_type` keeps the exact list.
+const GROWTH_PROGRAM: Record<string, string> = {
+  'architecture-review': 'frankx-ai-architect',
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_EMAIL_LEN = 320
@@ -111,7 +122,7 @@ async function captureGrowthLead(request: NextRequest, input: GrowthCaptureInput
       body: JSON.stringify({
         email: input.email,
         name: input.name || undefined,
-        program: 'frankx-' + input.listType,
+        program: GROWTH_PROGRAM[input.listType] ?? 'frankx-' + input.listType,
         source: input.source || input.listType,
         intention: input.intention || undefined,
         referrer: request.headers.get('referer') ?? undefined,
@@ -288,7 +299,29 @@ async function sendEmail(payload: Record<string, unknown>) {
     body: JSON.stringify({ from: FROM_EMAIL, ...payload }),
   })
   if (!response.ok) throw new Error(`Email delivery failed with status ${response.status}`)
+  const sent = (await response.json().catch(() => null)) as { id?: string } | null
+  return sent?.id ?? null
 }
+
+function sendReview(email: string, answers: ReviewAnswers | null, withFollowUps: boolean) {
+  return deliverReview({
+    email,
+    answers,
+    withFollowUps,
+    secret: RESEND_API_KEY ?? '',
+    paid: FIELD_GUIDE,
+    send: (message) => sendEmail({ ...message }),
+    cancel: async (id) => {
+      const response = await fetch(`https://api.resend.com/emails/${id}/cancel`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+      })
+      if (!response.ok) throw new Error(`Cancel failed with status ${response.status}`)
+    },
+  })
+}
+
+const REVIEW_NOT_SENT = 'The email could not be sent. Please try again in a few minutes.'
 
 async function sendWelcomeEmail(
   email: string,
@@ -559,6 +592,23 @@ export async function POST(request: NextRequest) {
     }
 
     if (resendResponse.status === 409) {
+      if (listType === 'architecture-review') {
+        // They asked for this result, so send it. Nothing else about their emails changes.
+        try {
+          await sendReview(email, readAnswers(raw.review), false)
+        } catch (error) {
+          console.error('Review email error:', error)
+          return NextResponse.json({ error: REVIEW_NOT_SENT }, { status: 502 })
+        }
+        return NextResponse.json({
+          success: true,
+          duplicate: true,
+          updated: false,
+          welcomeSent: true,
+          followUps: false,
+          message: 'Your result is on its way.',
+        })
+      }
       return NextResponse.json({
         success: true,
         duplicate: true,
@@ -594,6 +644,23 @@ export async function POST(request: NextRequest) {
         { error: 'The subscription was created, but its topics could not be saved.' },
         { status: 502 },
       )
+    }
+
+    if (listType === 'architecture-review') {
+      try {
+        const { followUps } = await sendReview(email, readAnswers(raw.review), true)
+        return NextResponse.json({
+          success: true,
+          message: 'Your result is on its way.',
+          subscriber: data.id,
+          updated: false,
+          welcomeSent: true,
+          followUps,
+        })
+      } catch (error) {
+        console.error('Review email error:', error)
+        return NextResponse.json({ error: REVIEW_NOT_SENT }, { status: 502 })
+      }
     }
 
     let welcomeSent = false

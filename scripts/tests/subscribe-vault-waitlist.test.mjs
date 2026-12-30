@@ -33,6 +33,9 @@ function loadSubscribeRoute(fetchStub) {
       mvuRsvpConfirmation: () => ({ subject: 'mvu', plainText: 'mvu' }),
       mvuRsvpAlert: () => ({ subject: 'mvu alert', plainText: 'mvu alert' }),
     },
+    '@/lib/ai-architect/decisions': { readAnswers: () => null },
+    '@/lib/ai-architect/review-emails': { deliverReview: async () => ({ followUps: false }) },
+    '@/lib/field-guide': { FIELD_GUIDE: { checkoutUrl: null } },
     '@/lib/diagnostic/waitlist-intents': { sanitizeIntent: () => undefined },
     '@/lib/ratelimit': {
       emailRatelimit: { limit: async () => ({ success: true }) },

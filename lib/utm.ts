@@ -27,6 +27,7 @@ export interface InboundUtm {
   utm_source?: string
   utm_medium?: string
   utm_campaign?: string
+  utm_content?: string
 }
 
 const SAFE_VALUE = /[^a-z0-9_-]+/g
@@ -67,11 +68,11 @@ export function withUtm(url: string, params: UtmParams): string {
     : parsed.toString()
 }
 
-/** Reads utm_source/medium/campaign from a query string. Empty object when none. */
+/** Reads utm_source/medium/campaign/content from a query string. Empty object when none. */
 export function readInboundUtm(search: string): InboundUtm {
   const query = new URLSearchParams(search)
   const out: InboundUtm = {}
-  for (const key of ['utm_source', 'utm_medium', 'utm_campaign'] as const) {
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const) {
     const value = query.get(key)
     const cleaned = value ? clean(value).slice(0, 60) : ''
     if (cleaned) out[key] = cleaned
