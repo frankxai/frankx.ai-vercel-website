@@ -74,7 +74,7 @@ export function registerDecisionTools(server: McpServer, env: Record<string, str
       return result({
         headline: b.headline, why: b.why, needOf20: b.need, mostToPay: b.most, expectedOf20: b.expected, checkMinutes: b.check,
         steps: b.steps, askSupplier: b.ask, stopRule: b.stop, markdown: toMarkdown(a, b), url: link(a),
-        nextStep: { name: o.name, what: o.line, price: o.id === 'test' ? o.price : `${o.price} ${o.note}`, why: s.because },
+        nextStep: { name: o.name, what: o.line, price: o.id === 'test' || o.id === 'none' ? o.price : `${o.price} ${o.note}`, why: s.because },
       })
     },
   )
@@ -147,7 +147,7 @@ export function registerDecisionTools(server: McpServer, env: Record<string, str
     async ({ offer, at, ...given }) => {
       const a = toAnswers(given)
       const o = OFFERS[offer]
-      const talk = offer !== 'opinion'
+      const talk = offer === 'session'
       const free = talk ? times().flatMap((d) => d.starts) : []
       const unknown = at.filter((t) => !free.includes(t))
       if (unknown.length) return refuse(`Not a time that can be asked for: ${unknown.join(', ')}. ${talk ? 'Copy times exactly from freeTimes; call this tool without `at` to get them.' : 'This offer needs no call, so leave `at` empty.'}`)

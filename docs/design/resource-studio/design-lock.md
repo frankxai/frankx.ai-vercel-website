@@ -102,3 +102,7 @@ a form.
 
 **Pictures.** `brass-wireframe-studio`, `book-bridge` (brought down to dusk in CSS), `rooftop-telescope` and
 `reading-room-nilo-brio-v1`. All were public already. None was generated for this page, and none is used as proof.
+
+Screens: `/decide` opening [375](screens/decide-open-375.webp) [768](screens/decide-open-768.webp) [1440](screens/decide-open-1440.webp), a question [375](screens/decide-question-375.webp) [768](screens/decide-question-768.webp) [1440](screens/decide-question-1440.webp), the brief [375](screens/decide-brief-375.webp) [768](screens/decide-brief-768.webp) [1440](screens/decide-brief-1440.webp).
+
+A cold reader walked it as three buyers. Changed because of that: the slider moves the monthly fee of a subscription, a "leave it" ends without an offer, help is suggested only when it costs about a tenth of what is at stake or less (now also on `/advisory`), and the page says from which score a test of 20 is more than luck. Still open: a real, named test result. Every example is invented and says so.

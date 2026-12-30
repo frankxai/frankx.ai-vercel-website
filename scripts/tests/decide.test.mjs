@@ -48,7 +48,11 @@ test('every combination gives a whole brief: no broken number, no question in a 
     assert.ok(toSummary(a, b).length <= 1400)
     assert.ok(b.need === null || (b.need >= 1 && b.need <= CASES))
     const s = suggest(a, b, ALL)
-    if (b.kind === 'no' || b.kind === 'small') assert.equal(s.offer, 'test', 'never sell help on a purchase the brief advises against')
+    // Never sell help on a purchase the brief advises against.
+    if (b.kind === 'small') assert.equal(s.offer, 'none')
+    if (b.kind === 'no') assert.equal(s.offer, 'test')
+    if (b.kind === 'no' || b.kind === 'small') assert.deepEqual(others(s.offer, ALL, b.kind), [])
+    if (b.need !== null && b.clear !== null) assert.ok(b.clear >= b.need)
   }
   assert.deepEqual([...seen].sort(), ['budget', 'hard', 'likely', 'maybe', 'no', 'small'])
 })
@@ -67,12 +71,12 @@ test('checking never takes longer than the guess for the risk, and rises with it
 })
 
 test('the suggestion climbs with the money at stake and never names a closed offer', () => {
-  const at = (price, open = ALL) => { const a = { ...PARTS, tasks: 600, price }; return suggest(a, brief(a), open).offer }
-  assert.deepEqual([500, 2000, 5000, 15000].map((p) => at(p)), ['test', 'opinion', 'session', 'sprint'])
-  assert.equal(at(15000, { ...ALL, sprint: false }), 'session')
-  assert.equal(at(15000, CLOSED), 'test')
-  assert.deepEqual(others('test', CLOSED), [])
-  assert.deepEqual(others('session', ALL).map((o) => o.id), ['test', 'opinion', 'sprint'])
+  const at = (price, open = ALL) => { const a = { ...PARTS, tasks: 1200, price }; return suggest(a, brief(a), open).offer }
+  assert.deepEqual([500, 2000, 15000, 30000].map((p) => at(p)), ['test', 'opinion', 'session', 'sprint'])
+  assert.equal(at(30000, { ...ALL, sprint: false }), 'session')
+  assert.equal(at(30000, CLOSED), 'test')
+  assert.deepEqual(others('test', CLOSED, 'maybe'), [])
+  assert.deepEqual(others('session', ALL, 'maybe').map((o) => o.id), ['test', 'opinion', 'sprint'])
 })
 
 test('in production the second opinion stays shut until Frank has approved its price and its terms', () => {
@@ -118,7 +122,7 @@ test('agents see nothing of a closed page and never the name or price of a close
     const text = JSON.stringify((await c.listTools()).tools)
     assert.match(text, /€300/)
     assert.doesNotMatch(text, /2,900|sprint|€79|opinion/i)
-    const r = await c.callTool({ name: 'frankx_decide_ai_purchase', arguments: { ...PARTS, price: 20000 } })
+    const r = await c.callTool({ name: 'frankx_decide_ai_purchase', arguments: { ...PARTS, tasks: 1200, price: 40000 } })
     assert.doesNotMatch(JSON.stringify(r), /2,900|€79/)
   })
 })

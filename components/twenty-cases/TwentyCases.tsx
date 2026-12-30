@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { trackEvent } from '@/lib/analytics'
 import { MONTHS as BRIEF_MONTHS } from '@/lib/decide/config'
 import { brief, fromHash } from '@/lib/decide/decision'
-import { minutesOf } from '@/lib/resource-studio/offers'
+import { minutesOf, priceOf } from '@/lib/resource-studio/offers'
 import { saveSessionContext } from '@/lib/sessions/context'
 import { CASES, CAUSES, EXAMPLE_CASES, EXAMPLE_MONTHS, EXAMPLE_WORK, MONTHS, monthsAt, read, score, summary, yearsLabel, type Case, type Cause, type Result, type Work } from '@/lib/twenty-cases/test'
 
@@ -396,7 +396,7 @@ export function TwentyCases({ offersOpen }: { offersOpen: boolean }) {
               {own && s.tested > 0 ? 'Send me this result' : 'See what you receive'}
             </Link>
             <p>
-              {minutesOf('strategy')} minutes with me and a written answer. Asking is free.
+              {minutesOf('strategy')} minutes with me and a written answer, {priceOf('strategy')}. Asking is free.
             </p>
           </div>
         </section>

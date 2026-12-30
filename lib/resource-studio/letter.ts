@@ -50,9 +50,9 @@ export type LetterReading = {
   because: string
 }
 
-/** A session is worth it from ten times its price, a sprint from four times. My rule, stated on the page. */
+/** Help should cost at most a tenth of what is at stake. My rule, stated on the page and shared with /decide. */
 export const SESSION_FROM = SESSION_OFFERS.strategy.priceEur * 10
-export const SPRINT_FROM = SPRINT.priceEur * 4
+export const SPRINT_FROM = SPRINT.priceEur * 10
 
 export function readLetter(l: DecisionLetter, sprint = true): LetterReading {
   const hours = (l.tasks * l.minutes) / 60

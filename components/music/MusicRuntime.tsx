@@ -108,8 +108,8 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   // /blueprints uses the same chip so the dock cannot cover a card price.
   // /orchestrator-lab has its own play control and a timeline in the same corner.
   const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab || onStudio) && !expanded
-  // On the two selling pages the idle chip would cover text and the form. It returns when something plays.
-  const hideIdleChip = (pathname === '/mentorship' || pathname === '/advisory') && collapsedChip && !active
+  // On the pages with a request form the idle chip would cover text and the form. It returns when something plays.
+  const hideIdleChip = (pathname === '/mentorship' || pathname === '/advisory' || pathname === '/decide') && collapsedChip && !active
   const dockRef = useRef<HTMLElement>(null)
   const playable = catalog.filter(track => safeMediaUrl(track.streamUrl))
   const results = searched ? suggestTracks(searchCatalog ?? catalog, request) : browseAll ? playable : playable.slice(0, 6)

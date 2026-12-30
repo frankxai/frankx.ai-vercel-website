@@ -74,19 +74,19 @@ export type Harm = {
 }
 
 export const HARM: readonly Harm[] = [
-  { id: 'minor', label: 'Someone fixes it in a minute', check: 0.15, rule: 'Let it run for two weeks, then check ten results at random.', would: 'annoyed your team for a day' },
-  { id: 'customer', label: 'A customer notices', check: 0.25, rule: 'For the first month, a person reads every result before it goes out.', would: 'gone wrong in front of a customer' },
+  { id: 'minor', label: 'Someone fixes it in a minute', check: 0.15, rule: 'Read every result for the first two weeks. After that, ten a week at random are enough.', would: 'annoyed your team for a day' },
+  { id: 'customer', label: 'A customer notices', check: 0.25, rule: 'A person reads every result before it goes out. Read fewer only when a full month gives you a reason to.', would: 'gone wrong in front of a customer' },
   { id: 'money', label: 'It costs real money', check: 0.33, rule: 'A person approves every result with an amount in it. That does not end after the trial.', would: 'cost real money' },
   { id: 'law', label: 'It breaks a contract or a rule', check: 0.5, rule: 'A person signs off every result, always. The AI drafts and never decides.', would: 'broken a contract or a rule' },
 ]
 
-export type Speaker = { name: string; does: string }
-export const STEPS: ReadonlyArray<{ id: StepId; speaker: Speaker; question: string; short: string }> = [
-  { id: 'work', speaker: { name: 'Brio', does: 'learns the job first' }, question: 'What should the AI do for you?', short: 'The work' },
-  { id: 'volume', speaker: { name: 'Nilo', does: 'writes down what is true' }, question: 'How many do you do in a month?', short: 'How many' },
-  { id: 'time', speaker: { name: 'Nilo', does: 'writes down what is true' }, question: 'How long does one take today?', short: 'The time' },
-  { id: 'cost', speaker: { name: 'Frank', does: 'does the sum' }, question: 'What would the AI cost?', short: 'The price' },
-  { id: 'harm', speaker: { name: 'Riff', does: 'looks for what breaks' }, question: 'What happens when it gets one wrong?', short: 'The risk' },
+/** `why` tells the reader what the answer is for. */
+export const STEPS: ReadonlyArray<{ id: StepId; why: string; question: string }> = [
+  { id: 'work', why: 'Every kind of work fails in its own way.', question: 'What should the AI do for you?' },
+  { id: 'volume', why: 'This is how much there is to win.', question: 'How many do you do in a month?' },
+  { id: 'time', why: 'This is what the work costs you today.', question: 'How long does one take today?' },
+  { id: 'cost', why: 'This is what it has to earn back.', question: 'What would the AI cost?' },
+  { id: 'harm', why: 'This is how much checking it needs.', question: 'What happens when it gets one wrong?' },
 ]
 
 /** The build has to earn its price back within this time. */

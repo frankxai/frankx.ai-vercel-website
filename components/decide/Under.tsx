@@ -20,7 +20,7 @@ export function Under() {
           <h2 id="example-title">You get an answer you can act on</h2>
           <p>
             An invented company writes {tasks} quotes a month. A developer offers an AI assistant for {euro(EXAMPLE.price!)}. The answer: “{b.headline}” It has to get {b.need} of {CASES} quotes right, and{' '}
-            {euro(b.most)} is the most it should cost.
+            {euro(b.most)} is the most it should cost if it gets {b.expected} right.
           </p>
           <p>Below that come three first steps, the questions for the developer and the moment to stop.</p>
           {/* A full page load, so the brief opens from the numbers in the link. */}

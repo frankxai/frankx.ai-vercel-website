@@ -6,8 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 
 import { NumberField } from '@/components/resource-studio/NumberField'
 import { trackEvent } from '@/lib/analytics'
-import { EXPECTED, HARM, STEPS, WORK, type WorkId } from '@/lib/decide/config'
-import { askFromHash, brief, CASES, euro, fromHash, guessCheck, insight, mostAt, needAt, toHash, toMarkdown, toPrompt, toSummary, workOf, type Answers } from '@/lib/decide/decision'
+import { EXPECTED, HARM, MONTHS, STEPS, WORK, type WorkId } from '@/lib/decide/config'
+import { askFromHash, brief, CASES, euro, fromHash, insight, mostAt, needAt, toHash, toMarkdown, toPrompt, toSummary, workOf, type Answers } from '@/lib/decide/decision'
 import { OFFERS, others, suggest, type Offer, type OfferId, type Open } from '@/lib/decide/offers'
 import { MINUTES, times, type Day } from '@/lib/decide/times'
 import { REPLY_WORKING_DAYS } from '@/lib/sessions/offers'
@@ -153,7 +153,7 @@ export function Decide({ open, children }: { open: Open; /** What stands under t
             ))}
           </ol>
           <p className="dc-speaker">
-            <strong>{q.speaker.name}</strong> {q.speaker.does}
+            {q.why}
           </p>
           <h1 ref={heading} tabIndex={-1}>
             {q.id === 'volume' ? `How many ${workOf(a.work).noun} do you handle in a month?` : q.question}
@@ -268,15 +268,19 @@ function Result({ a, set, open, prepared, heading, again, change }: { prepared: 
   const [expected, setExpected] = useState(EXPECTED)
   const quoted = a.price !== null
   /** The price the reader tries out. It never changes the brief itself. */
-  const [trial, setTrial] = useState(a.price ?? 0)
-  useEffect(() => setTrial(a.price ?? 0), [a.price])
+  /** A subscription moves by its monthly fee, a build by its price. */
+  const rented = a.running * MONTHS > (a.price ?? 0)
+  const own = rented ? a.running : (a.price ?? 0)
+  const [trial, setTrial] = useState(own)
+  useEffect(() => setTrial(own), [own])
   const b = useMemo(() => brief(a, expected), [a, expected])
   const s = useMemo(() => suggest(a, b, open), [a, b, open])
   const [picked, setPicked] = useState<OfferId | null>(prepared?.offer ?? null)
   useEffect(() => trackEvent('decide_result', { kind: b.kind, suggested: s.offer }), [b.kind, s.offer])
-  const need = quoted ? needAt(a, trial) : null
-  const same = trial === a.price
-  const max = Math.max((a.price ?? 0) * 2, 2000)
+  const need = quoted ? needAt(rented ? { ...a, running: trial } : a, rented ? a.price! : trial) : null
+  const same = trial === own
+  const min = rented ? 10 : 100
+  const max = Math.max(own * 2, min * 20)
 
   return (
     <div className="dc dc-done">
@@ -306,13 +310,14 @@ function Result({ a, set, open, prepared, heading, again, change }: { prepared: 
             {quoted ? (
               <>
                 <h2 id="lights-title">{need === null ? `Not even ${CASES} of ${CASES} would be enough` : `${need} of ${CASES} have to be right`}</h2>
-                <p>Every window is one result. The lit ones are what the AI has to get right to earn its price back in two years. Move the price and watch what a discount buys you.</p>
+                <p>Every window is one result. The lit ones are what the AI has to get right to earn its price back in two years. Move the price to see what a discount changes.</p>
+                {b.clear !== null && need !== null && same && b.clear > need && <p>Aim higher in the test. With only {CASES} cases, {need} can be luck. From {b.clear} you can be fairly sure.</p>}
                 <p className="dc-readout">
-                  <strong>{euro(trial)}</strong> <span>once{a.running > 0 ? `, plus ${euro(a.running)} a month` : ''}</span>
+                  <strong>{euro(trial)}</strong> <span>{rented ? `a month${a.price ? `, plus ${euro(a.price)} once` : ''}` : `once${a.running > 0 ? `, plus ${euro(a.running)} a month` : ''}`}</span>
                 </p>
-                <Slider value={Math.max(trial, 100)} onValue={setTrial} min={100} max={max} label="Try another price" text={euro} />
-                <button type="button" className="dc-link" onClick={() => setTrial(a.price ?? 0)} disabled={same}>
-                  Back to my price, {euro(a.price ?? 0)}
+                <Slider value={Math.max(trial, min)} onValue={setTrial} min={min} max={max} label={rented ? 'Try another monthly price' : 'Try another price'} text={euro} />
+                <button type="button" className="dc-link" onClick={() => setTrial(own)} disabled={same}>
+                  Back to my price, {euro(own)}
                 </button>
               </>
             ) : (
@@ -324,7 +329,7 @@ function Result({ a, set, open, prepared, heading, again, change }: { prepared: 
             <p className="dc-readout dc-most">
               {quoted && (
                 <>
-                  The most you should pay is <strong>{euro(mostAt(a, expected))}</strong> if
+                  The most you should pay{a.running > 0 ? `, on top of ${euro(a.running)} a month,` : ''} is <strong>{euro(mostAt(a, expected))}</strong>{a.running > 0 ? ' once' : ''} if
                 </>
               )}
               <span className="dc-stepper">
@@ -337,6 +342,13 @@ function Result({ a, set, open, prepared, heading, again, change }: { prepared: 
                 </button>
               </span>
               of {CASES} are right{quoted ? '.' : ''}
+            </p>
+            <p className="dc-assume">
+              I assumed{' '}
+              <span className="dc-inline">
+                <NumberField value={b.check} onValue={(v) => set({ check: v === null ? null : Math.min(v, a.minutes) })} max={10000} room={1} label="Minutes to check one result" />
+              </span>{' '}
+              minutes to check each result, for the full two years. It changes the answer a lot, so measure it.
             </p>
           </div>
           <CanalLights panes={lit(quoted ? (need ?? 20) : expected)} label={quoted ? (need === null ? `All ${CASES} windows lit, and still not enough` : `${need} of ${CASES} windows lit`) : `${expected} of ${CASES} windows lit`} className={quoted && need === null ? 'cl-over' : ''} />
@@ -365,20 +377,11 @@ function Result({ a, set, open, prepared, heading, again, change }: { prepared: 
         <p className="dc-stop">
           <strong>When to stop.</strong> {b.stop}
         </p>
-        {b.kind !== 'small' && (
-          <p className="dc-assume">
-            I assumed{' '}
-            <span className="dc-inline">
-              <NumberField value={b.check} onValue={(v) => set({ check: v === null ? null : Math.min(v, a.minutes) })} max={10000} room={1} label="Minutes to check one result" />
-            </span>{' '}
-            minutes to check one result{a.check != null && a.check !== guessCheck(a.minutes, a.harm) ? ', your number' : ''}. It changes the answer a lot, so measure it.
-          </p>
-        )}
       </section>
 
       <Keep a={a} expected={expected} />
 
-      <Next suggested={OFFERS[s.offer]} because={s.because} more={others(s.offer, open)} picked={picked} pick={setPicked} at={prepared?.at} a={a} expected={expected} />
+      <Next suggested={OFFERS[s.offer]} because={s.because} more={others(s.offer, open, b.kind)} picked={picked} pick={setPicked} at={prepared?.at} a={a} expected={expected} />
     </div>
   )
 }
@@ -445,25 +448,29 @@ function Next({ suggested, because, more, picked, pick, at, a, expected }: { at?
   return (
     <section className="dc-offer" aria-labelledby="offer-title">
       <div className="dc-close" aria-hidden="true">
-        <Image src={suggested.id === 'test' ? READING : ROOFTOP} alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        <Image src={suggested.id === 'test' || suggested.id === 'none' ? READING : ROOFTOP} alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
       </div>
       <div className="dc-suggest">
         <p className="dc-because">{because}</p>
         <h2 id="offer-title">{suggested.name}</h2>
         <p className="dc-lead">{suggested.line}</p>
-        <ul>
-          {suggested.gets.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
-        <div className="dc-act">
-          {act(suggested, 'dc-button')}
-          <p>
-            <strong>{suggested.price}</strong> {suggested.note}
-          </p>
-        </div>
+        {suggested.id !== 'none' && (
+          <>
+            <ul>
+              {suggested.gets.map((g) => (
+                <li key={g}>{g}</li>
+              ))}
+            </ul>
+            <div className="dc-act">
+              {act(suggested, 'dc-button')}
+              <p>
+                <strong>{suggested.price}</strong> {suggested.note}
+              </p>
+            </div>
+          </>
+        )}
       </div>
-      {more.length > 0 && (
+      {more.length > 0 && !picked && (
         <details className="dc-more">
           <summary>Other ways to go on</summary>
           <ul>
@@ -491,7 +498,7 @@ const NONE: string[] = []
 
 /** One request, with the brief attached. It asks for times only when we would talk. */
 function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: string[]; a: Answers; expected: number; close: () => void }) {
-  const talk = offer.id !== 'opinion'
+  const talk = offer.id === 'session'
   const [days, setDays] = useState<Day[]>([])
   const [zone, setZone] = useState('')
   const [chosen, setChosen] = useState<string[]>([])
@@ -514,7 +521,7 @@ function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: stri
 
   const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
   const day = (d: Day) => new Date(d.starts[0]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
-  const toggle = (iso: string) => setChosen((c) => (c.includes(iso) ? c.filter((x) => x !== iso) : [...c, iso].slice(-3)))
+  const toggle = (iso: string) => setChosen((c) => (c.includes(iso) ? c.filter((x) => x !== iso) : c.length < 3 ? [...c, iso] : c))
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -562,7 +569,7 @@ function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: stri
           I have it. You hear from me within {REPLY_WORKING_DAYS} working days.
         </h2>
         <p>
-          {talk ? 'No time is booked yet and nothing has been charged. I confirm one of your times by email, with the invoice.' : 'Nothing has been charged. I reply with the invoice and ask for the quote.'}{' '}
+          {talk ? 'No time is booked yet and nothing has been charged. I confirm one of your times by email, with the invoice.' : offer.id === 'sprint' ? 'Nothing has been charged. I write back with the scope.' : 'Nothing has been charged. I reply with the invoice and ask for the quote.'}{' '}
           {confirmed ? 'A confirmation is in your inbox.' : 'The confirmation email could not be sent, but your message arrived.'}
         </p>
       </div>
@@ -570,18 +577,20 @@ function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: stri
   return (
     <form className="dc-ask" onSubmit={submit} noValidate={false}>
       <h2 ref={title} tabIndex={-1}>
-        {talk ? `Which times suit you for ${MINUTES} minutes?` : 'Where should the answer go?'}
+        {talk ? `Which times suit you for ${MINUTES} minutes?` : offer.id === 'sprint' ? 'Where can I reach you?' : 'Where should my answer go?'}
       </h2>
+      <p className="dc-because">{offer.name}</p>
+      {!talk && <p className="dc-help">{offer.id === 'sprint' ? 'I read your brief and write back with the scope. You decide after that.' : 'Do not send the quote yet. I ask for it when I confirm.'}</p>}
       {talk && (
         <>
-          <p className="dc-help">Choose up to three. Times are shown in {zone.replace(/_/g, ' ')}. Nothing is booked until I confirm one by email.</p>
+          <p className="dc-help">Choose up to three. Times are shown in {zone.replace(/_/g, ' ')}. Nothing is booked until I confirm one by email.{chosen.length === 3 && ' You have three. Take one away to choose another.'}</p>
           <div className="dc-days">
             {days.map((d) => (
               <fieldset key={d.date}>
                 <legend>{day(d)}</legend>
                 {d.starts.map((t) => (
                   <label key={t}>
-                    <input type="checkbox" checked={chosen.includes(t)} onChange={() => toggle(t)} />
+                    <input type="checkbox" checked={chosen.includes(t)} disabled={chosen.length === 3 && !chosen.includes(t)} onChange={() => toggle(t)} />
                     <span>{clock(t)}</span>
                   </label>
                 ))}
@@ -620,7 +629,7 @@ function Ask({ offer, at = NONE, a, expected, close }: { offer: Offer; at?: stri
           {state === 'sending' ? 'Sending' : 'Send it to me'}
         </button>
         <p>
-          <strong>{offer.price}</strong> {offer.note}. You pay by invoice, after {talk ? 'we agree a time' : 'I confirm'}.
+          <strong>{offer.price}</strong> {offer.note}.{offer.id === 'sprint' ? '' : ` You pay by invoice, after ${talk ? 'we agree a time' : 'I confirm'}.`}
         </p>
         <button type="button" className="dc-link" onClick={close}>
           Not now

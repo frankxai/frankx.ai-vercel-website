@@ -27,6 +27,8 @@ export type Brief = {
   why: string
   /** Usable results needed out of 20. Null when 20 are not enough, or when there is no quote. */
   need: number | null
+  /** The score from which chance is no longer a good explanation. Null when 20 cases cannot settle it. */
+  clear: number | null
   /** The most to pay once, at `expected` usable results. */
   most: number
   expected: number
@@ -69,23 +71,25 @@ export function brief(a: Answers, expected = EXPECTED): Brief {
   const harm = harmOf(a.harm)
   const hours = (a.tasks * a.minutes) / 60
   const value = hours * a.hourly
-  const need = a.price === null ? null : needAt(a, a.price)
+  const mark20 = a.price === null ? null : passMark(toWork(a, a.price), MONTHS)
+  const need = mark20?.need ?? null
   const most = mostAt(a, expected)
   const quoted = a.price !== null
   const tiny = value < SMALL && (!quoted || need === null || need > 10)
   const kind: Kind = tiny ? 'small' : !quoted ? (most > 0 ? 'budget' : 'no') : need === null ? 'no' : need >= 17 ? 'hard' : need >= 8 ? 'maybe' : 'likely'
   const paid = !quoted ? '' : a.price! > 0 && a.running > 0 ? `${euro(a.price!)} and ${euro(a.running)} a month` : a.price! > 0 ? euro(a.price!) : `${euro(a.running)} a month`
+  const rented = a.running * MONTHS > (a.price ?? 0)
   const today = `This work costs you ${euro(value)} of time a month.`
 
   const [headline, why] = {
-    small: ['Leave it. This is too small to buy AI for.', `${today} A good template will save most of it, and it costs nothing.`],
+    small: ['Leave it. This is too small to buy AI for.', `${today} ${most > 0 ? `Even an AI that gets ${expected} of ${CASES} right would be worth only about ${euro(most)} to you over two years.` : 'Checking the results would take back what the AI saves.'} A good template costs nothing.`],
     no: quoted
       ? ['No, not at this price.', `${today} Even if all ${CASES} of ${CASES} results were right, ${paid} would not come back in two years.`]
       : ['No. Checking the results eats what you save.', `${today} At ${expected} right out of ${CASES}, there is nothing left to pay a supplier with.`],
     hard: ['Only if it gets almost everything right.', `${today} At ${paid}, it has to get ${need} of ${CASES} right to earn its price back in two years. Few tools do that on real work.`],
     maybe: ['It can pay off. Test it before you sign.', `${today} At ${paid}, it has to get ${need} of ${CASES} right to earn its price back in two years.`],
     likely: ['Good odds. Test it, then start small.', `${today} At ${paid}, ${need} right out of ${CASES} ${need === 1 ? 'is' : 'are'} enough to earn its price back in two years.`],
-    budget: [`Worth it, up to about ${euro(most)}.`, `${today} If the AI gets ${expected} of ${CASES} right, that is the most you can pay once and still have it back in two years.`],
+    budget: [`Worth it, up to about ${euro(most)}.`, `${today} If the AI gets ${expected} of ${CASES} right, you can pay that much once and still have it back in two years.`],
   }[kind]
 
   const mark = need ?? expected
@@ -97,11 +101,11 @@ export function brief(a: Answers, expected = EXPECTED): Brief {
     `Will you run our last ${CASES} ${work.noun} before we sign, and let us do the counting?`,
     work.ask,
     'What does it do when it is not sure? Show us a real example.',
-    ...(need !== null ? [`Can the last payment wait until ${need} of ${CASES} new cases are usable?`] : []),
+    ...(need === null ? [] : [rented ? `Can we leave after the first month when fewer than ${need} of ${CASES} cases are usable?` : `Can the last payment wait until ${need} of ${CASES} new cases are usable?`]),
   ]
   return {
-    kind, headline, why, need, most, expected, hours, value, check: checkOf(a), steps, ask,
-    stop: kind === 'small' ? 'Stop when making the template takes longer than the work.' : `Stop below ${mark} of ${CASES}, or after one result that would have ${harm.would}.`,
+    kind, headline, why, need, clear: mark20?.clear ?? null, most, expected, hours, value, check: checkOf(a), steps, ask,
+    stop: kind === 'small' ? 'Stop when making the template takes longer than the work.' : `Stop below ${mark} of ${CASES}. A result that needs a rewrite is only a miss. One that would have ${harm.would} without anyone noticing ends the test at once.`,
   }
 }
 
@@ -169,9 +173,9 @@ export function toMarkdown(a: Answers, b: Brief = brief(a)): string {
   return [
     `# ${b.headline}`, '', b.why, '',
     '## The numbers', ...given(a),
-    ...(b.need !== null ? [`- It has to get ${b.need} of ${CASES} right to pay for itself in two years`] : []),
-    ...(b.kind !== 'small' ? [`- The most to pay once: ${euro(b.most)}, if ${b.expected} of ${CASES} are right`] : []),
-    `- Assumed: ${num(b.check)} minutes to check one result`, '',
+    ...(b.need !== null ? [`- It has to get ${b.need} of ${CASES} right to pay for itself in two years${b.clear && b.clear > b.need ? `. From ${b.clear} you can be fairly sure` : ''}`] : []),
+    ...(b.kind !== 'small' ? [`- The most to pay once${a.running > 0 ? `, on top of ${euro(a.running)} a month` : ''}: ${euro(b.most)}, if ${b.expected} of ${CASES} are right`] : []),
+    `- Assumed: ${num(b.check)} minutes to check each result, for the full two years`, '',
     '## Do this first', ...b.steps.map((s, i) => `${i + 1}. ${s}`), '',
     ...(b.kind === 'small' ? [] : ['## Ask the supplier', ...b.ask.map((q) => `- ${q}`), '']),
     '## When to stop', b.stop, '',

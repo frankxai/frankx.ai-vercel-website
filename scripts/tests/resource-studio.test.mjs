@@ -310,8 +310,9 @@ test('the pass mark is the first score that pays the price back in time, for eve
 
 test('the letter advises against paying me whenever the numbers do', () => {
   const at = (patch, sprint) => readLetter({ ...LETTERS[0].letter, ...patch }, sprint)
-  assert.equal(at({}).suggests, 'sprint')
-  assert.equal(at({}, false).suggests, 'session', 'no sprint is suggested while it is closed')
+  assert.equal(at({}).suggests, 'session', 'at €15,000 a sprint would add 19 percent')
+  assert.equal(at({ price: 30000, tasks: 300 }).suggests, 'sprint')
+  assert.equal(at({ price: 30000, tasks: 300 }, false).suggests, 'session', 'no sprint is suggested while it is closed')
   assert.equal(at({ price: 5000 }).suggests, 'session')
   assert.equal(at({ price: 1000 }).suggests, 'free')
   assert.equal(at({ price: 60000 }).suggests, 'free')
