@@ -6,6 +6,11 @@ import { useId, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
 
 import { trackEvent } from "@/lib/analytics";
+import {
+  SPAM_CHECK_CODE,
+  SPAM_CHECK_FIELD,
+  SPAM_CHECK_LABEL,
+} from "@/lib/intake-spam-check";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -32,7 +37,8 @@ export function ConnectNewsletterForm() {
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.message ?? "Subscription failed");
+        if (data.code === SPAM_CHECK_CODE) setWebsite("");
+        throw new Error(data.error ?? "Subscription failed");
       }
 
       trackWaitlistJoin(
@@ -66,7 +72,8 @@ export function ConnectNewsletterForm() {
             id={honeypotId}
             aria-hidden="true"
             type="text"
-            name="website"
+            name={SPAM_CHECK_FIELD}
+            aria-label={SPAM_CHECK_LABEL}
             autoComplete="off"
             tabIndex={-1}
             value={website}
