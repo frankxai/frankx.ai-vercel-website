@@ -84,7 +84,7 @@ export function InstallCommand({ id = 'install' }: { id?: string }) {
         </div>
       </div>
       <pre className="whitespace-pre-wrap break-all px-4 py-4 font-mono text-sm leading-relaxed text-emerald-200">
-        <code>{command}</code>
+        <code translate="no">{command}</code>
       </pre>
       <div className="flex flex-col items-start gap-4 border-t border-white/5 px-4 py-4">
         <p className="text-base leading-7 text-white/70">

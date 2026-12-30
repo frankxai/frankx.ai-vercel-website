@@ -22,12 +22,19 @@ export function saveBrief(plan: string) {
   }
 }
 
-export function takeBrief(): string {
+/** Stays until the enquiry is sent, so a refresh does not lose it. */
+export function readBrief(): string {
   try {
-    const brief = window.sessionStorage.getItem(KEY) ?? ''
-    window.sessionStorage.removeItem(KEY)
-    return brief
+    return window.sessionStorage.getItem(KEY) ?? ''
   } catch {
     return ''
+  }
+}
+
+export function clearBrief() {
+  try {
+    window.sessionStorage.removeItem(KEY)
+  } catch {
+    /* Nothing was stored. */
   }
 }

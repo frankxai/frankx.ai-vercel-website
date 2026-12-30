@@ -8,7 +8,7 @@ import { ArrowRight, CheckCircle2, Mail, MapPin, Users } from 'lucide-react'
 import { LAB_OFFER } from '@/data/offers'
 import { LAB } from '@/data/orchestrator-lab'
 import { trackEvent } from '@/lib/analytics'
-import { takeBrief } from '@/lib/proposal/handoff'
+import { clearBrief, readBrief } from '@/lib/proposal/handoff'
 
 /* ─── Ambient background ─── */
 function StudioBackground() {
@@ -369,7 +369,8 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
     const frame = requestAnimationFrame(() => {
       const asked = new URLSearchParams(window.location.search).get('offer')
       if (asked && services.some((s) => s.id === asked)) setOfferId(asked)
-      const brief = takeBrief()
+      // Only a link from a proposal names an engagement. Other visits start with an empty box.
+      const brief = asked ? readBrief() : ''
       if (brief && messageRef.current && !messageRef.current.value) {
         messageRef.current.value = brief
         setHasPlan(true)
@@ -409,6 +410,7 @@ function InquiryForm({ offerId, setOfferId }: { offerId: string; setOfferId: (id
         return
       }
       setAckSent(Boolean(json.ackSent))
+      clearBrief()
       setStatus('done')
       trackEvent('studio_inquiry_sent', { offer: offerId || 'unsure' })
       requestAnimationFrame(() => doneRef.current?.focus())

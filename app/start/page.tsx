@@ -52,20 +52,23 @@ const MORE = [
   { label: 'See every price on one page', href: '/pricing' },
 ] as const
 
-const itemListSchema = {
-  '@type': 'ItemList',
-  '@id': `${siteConfig.url}/start#routes`,
-  name: 'Where to start on FrankX',
-  itemListElement: [
-    { name: 'AI Architect: a free one-page plan', href: '/architect' },
-    ...FREE.map((item) => ({ name: item.need, href: item.href })),
-    ...openOffers().filter((offer) => offer.source).map((offer) => ({ name: offer.name, href: offer.href })),
-  ].map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.name,
-    url: `${siteConfig.url}${item.href}`,
-  })),
+// Built on each render: a warm server would otherwise keep listing the Lab after it closes.
+function itemListSchema() {
+  return {
+    '@type': 'ItemList',
+    '@id': `${siteConfig.url}/start#routes`,
+    name: 'Where to start on FrankX',
+    itemListElement: [
+      { name: 'AI Architect: a free one-page plan', href: '/architect' },
+      ...FREE.map((item) => ({ name: item.need, href: item.href })),
+      ...openOffers().filter((offer) => offer.source).map((offer) => ({ name: offer.name, href: offer.href })),
+    ].map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: `${siteConfig.url}${item.href}`,
+    })),
+  }
 }
 
 const FOCUS =
@@ -159,7 +162,7 @@ export default function StartPage() {
         </div>
       </nav>
 
-      <JsonLd type="ItemList" data={itemListSchema} />
+      <JsonLd type="ItemList" data={itemListSchema()} />
     </main>
   )
 }
