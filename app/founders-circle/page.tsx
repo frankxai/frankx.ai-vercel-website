@@ -4,6 +4,7 @@ import { createMetadata } from '@/lib/seo'
 import { getProductBySlug } from '@/data/products'
 import { OutcomeList } from '@/components/funnel/OutcomeList'
 import { NotForBlock } from '@/components/funnel/NotForBlock'
+import { CIRCLE_QUARTER_EUR, PLATINUM_FROM_EUR, formatEur } from '@/data/founders-circle-tiers'
 
 export const metadata = createMetadata({
   title: 'Founder\'s Circle — Frank\'s Quarterly Strategic AI Retainer',
@@ -112,6 +113,42 @@ export default function FoundersCirclePage() {
             intelligence reports. The artifacts are still part of the value — they just stop
             being the point.
           </p>
+        </div>
+      </section>
+
+      {/* Levels — Gold is this page's quarter; Platinum adds the sprint */}
+      <section className="pb-20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-semibold text-white mb-8 tracking-tight">
+            Two levels
+          </h2>
+          <dl className="divide-y divide-white/10 border-y border-white/10">
+            <div className="py-6">
+              <dt className="flex flex-wrap justify-between gap-x-6 text-lg font-semibold text-white">
+                <span>Gold</span>
+                <span>{formatEur(CIRCLE_QUARTER_EUR)} per quarter</span>
+              </dt>
+              <dd className="mt-2 text-base leading-7 text-zinc-400">
+                The quarter described above: four hours of calls, follow-up and the written brief.
+              </dd>
+            </div>
+            <div className="py-6">
+              <dt className="flex flex-wrap justify-between gap-x-6 text-lg font-semibold text-white">
+                <span>Platinum</span>
+                <span>from {formatEur(PLATINUM_FROM_EUR)}</span>
+              </dt>
+              <dd className="mt-2 text-base leading-7 text-zinc-400">
+                Frank first designs the architecture for one AI system in a one to two week sprint.
+                The Gold quarter follows while your team builds it.{' '}
+                <Link
+                  href="/founders-circle/platinum"
+                  className="text-rose-300 underline underline-offset-4 hover:text-rose-200"
+                >
+                  See what Platinum includes
+                </Link>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 

@@ -19,6 +19,7 @@ const VALID_RELATIONSHIPS = new Set([
   'other',
 ])
 const VALID_TIMINGS = new Set(['next-quarter', 'later', 'exploring'])
+const VALID_TIERS = new Set(['gold', 'platinum'])
 const FIELD_LIMITS = {
   name: 200,
   email: 200,
@@ -30,6 +31,7 @@ const FIELD_LIMITS = {
   firstCall: 900,
   oracleRelationship: 50,
   timing: 50,
+  tier: 50,
 } as const
 
 export const runtime = 'nodejs'
@@ -76,6 +78,8 @@ export async function POST(request: NextRequest) {
       firstCall: String(body.firstCall ?? ''),
       oracleRelationship: String(body.oracleRelationship ?? ''),
       timing: String(body.timing ?? ''),
+      // Pages opened before levels existed send no tier; they applied for the quarter.
+      tier: String(body.tier ?? 'gold'),
     }
     const oversizedField = Object.entries(FIELD_LIMITS).find(
       ([key, limit]) =>
@@ -123,7 +127,8 @@ export async function POST(request: NextRequest) {
     if (
       !VALID_CONTEXTS.has(application.founderContext) ||
       !VALID_RELATIONSHIPS.has(application.oracleRelationship) ||
-      !VALID_TIMINGS.has(application.timing)
+      !VALID_TIMINGS.has(application.timing) ||
+      !VALID_TIERS.has(application.tier)
     ) {
       return NextResponse.json(
         { error: 'Please complete every required selection.' },
@@ -133,6 +138,7 @@ export async function POST(request: NextRequest) {
 
     const message = [
       'FOUNDER’S CIRCLE APPLICATION',
+      `Level: ${application.tier}`,
       `Founder context: ${application.founderContext}`,
       `Timing: ${application.timing}`,
       `Oracle relationship: ${application.oracleRelationship}`,

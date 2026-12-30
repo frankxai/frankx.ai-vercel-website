@@ -201,6 +201,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/canva', priority: 0.95, changeFrequency: 'weekly' as const },
     { url: '/founder-signal', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/founders-circle', priority: 0.85, changeFrequency: 'monthly' as const },
+    { url: '/founders-circle/platinum', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/human-layer', priority: 0.85, changeFrequency: 'monthly' as const },
     { url: '/agentic-creator', priority: 0.85, changeFrequency: 'monthly' as const },
     // investor excluded: legal read of investor copy pending
