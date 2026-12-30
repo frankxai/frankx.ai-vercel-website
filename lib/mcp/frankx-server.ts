@@ -4,7 +4,10 @@ import { getBlogPost } from '@/lib/blog'
 import { blogPostToMarkdown } from '@/lib/blog-markdown'
 import { frankxMcpServerInfo } from './server-identity.ts'
 import { products } from '@/lib/products'
+import { trimBrief } from '@/lib/proposal/handoff'
+import { DETAIL_IDS, DETAILS, BUILDERS, offerPath, openOffers, recommend } from '@/lib/proposal/recommend'
 import { searchSiteItems } from '@/lib/site-search'
+import { OFFERS, type Offer, type OfferId } from '@/data/offers'
 
 const SITE = 'https://frankx.ai'
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const
@@ -33,6 +36,23 @@ export function pageMarkdown(markdown: string, offset: number, maxChars: number)
   return { markdown: markdown.slice(start, end), offset: start, nextOffset: end, truncated: true }
 }
 
+const offerShape = z.object({
+  id: z.string(),
+  name: z.string(),
+  price: z.string().describe('Price as shown on the page, or "Free"'),
+  gets: z.string().describe('What the person does or receives, in the words of Frank Riemer'),
+  includes: z.array(z.string()),
+  url: z.string().describe('Page that owns the terms; it wins if anything differs'),
+})
+
+const offerResult = ({ id, name, price, gets, includes, href }: Offer) => ({
+  id, name, price, gets, includes: [...includes], url: `${SITE}${href}`,
+})
+
+/** Each answer in words, so an agent can pick one from what its user already said. */
+const ANSWER_GUIDE = BUILDERS.map(({ id, label }) =>
+  `${label}: ${DETAILS[id].options.map((option) => `${option.id} (${option.label})`).join(' or ')}`).join('. ')
+
 function errorResult(message: string) {
   return { content: [{ type: 'text' as const, text: message }], isError: true }
 }
@@ -40,7 +60,9 @@ function errorResult(message: string) {
 /**
  * Read-only MCP surface over content the site already publishes.
  * It makes no model calls and stores nothing. Products expose only name, headline and link:
- * prices and testimonials stay on the pages, where they pass the site's own claim review.
+ * their prices and testimonials stay on the pages, where they pass the site's own claim review.
+ * Work with Frank has prices here, from data/offers.ts, which a test compares with each page.
+ * No tool sends, books or pays. A person does that on the page.
  */
 export function createFrankxMcpServer(): McpServer {
   const server = new McpServer({
@@ -124,6 +146,84 @@ export function createFrankxMcpServer(): McpServer {
         ...pageMarkdown(full, offset, maxChars),
         totalChars: full.length,
       })
+    },
+  )
+
+  server.registerTool(
+    'frankx_list_offers',
+    {
+      title: 'List ways to work with Frank',
+      description:
+        'List what Frank Riemer offers today, from the free guide to architecture work, each with its price, what is ' +
+        'included and the page URL. Use it for questions about price or scope. To choose one for a person, use ' +
+        'frankx_recommend_offer instead. Returns up to `limit` open offers (default 20, about 8 today, 3 KB); ones that have closed are left out.',
+      inputSchema: {
+        limit: z.number().int().min(1).max(20).default(20).describe('Maximum number of offers to return (1-20, default 20)'),
+        freeOnly: z.boolean().default(false).describe('Set true to return only offers that cost nothing (default false)'),
+      },
+      outputSchema: { offers: z.array(offerShape) },
+      annotations: READ_ONLY,
+    },
+    async ({ freeOnly, limit }) =>
+      structuredResult({
+        offers: openOffers().filter((offer) => !freeOnly || offer.price.startsWith('Free')).slice(0, limit).map(offerResult),
+      }),
+  )
+
+  server.registerTool(
+    'frankx_recommend_offer',
+    {
+      title: 'Recommend one next step',
+      description:
+        'Return the one offer Frank would propose for a situation, with the reason and what could come later. It follows ' +
+        'the same fixed rules as https://frankx.ai/start, and it answers with something free when that is enough. Pick the answer ' +
+        'that matches what the person told you, and ask them when it is unclear. Returns one offer, about 1 KB.',
+      inputSchema: { answer: z.enum(DETAIL_IDS).describe(ANSWER_GUIDE) },
+      outputSchema: {
+        title: z.string(),
+        because: z.string().describe('Why this fits the answer'),
+        offer: offerShape,
+        later: z.object({ when: z.string(), offer: offerShape }).nullable()
+          .describe('A possible step after this one, or null'),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ answer }) => {
+      const { title, because, offer, later } = recommend(answer)
+      return structuredResult({
+        title,
+        because,
+        offer: offerResult(offer),
+        later: later && { when: later.when, offer: offerResult(later.offer) },
+      })
+    },
+  )
+
+  server.registerTool(
+    'frankx_prepare_enquiry',
+    {
+      title: 'Prepare an enquiry to Frank',
+      description:
+        'Prepare a message to Frank Riemer for a person to send. Returns the page to open, with the engagement already ' +
+        'chosen where the form allows it, and the text to paste there. It sends nothing, books nothing and stores ' +
+        'nothing: show the person the text first, then let them send it. Offer ids come from frankx_list_offers.',
+      inputSchema: {
+        offer: z.enum(Object.keys(OFFERS) as [OfferId, ...OfferId[]]).describe('Offer id, e.g. "sprint"'),
+        job: z.string().min(20).max(2500).describe('What the system should do and what exists today, in the words of the person'),
+        question: z.string().max(400).optional().describe('One thing the person wants answered, e.g. "Can this start in March?"'),
+      },
+      outputSchema: {
+        url: z.string().describe('Page the person opens to send the message'),
+        message: z.string().describe('Text to paste into the page after the person has read it'),
+        sent: z.literal(false).describe('Always false: the person sends it'),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ offer, job, question }) => {
+      const chosen = openOffers().find((item) => item.id === offer)
+      if (!chosen) return errorResult(`"${offer}" is closed. Use frankx_list_offers to see what is open.`)
+      const message = trimBrief([`About: ${chosen.name}`, job.trim(), question?.trim()].filter(Boolean).join('\n\n'))
+      return structuredResult({ url: `${SITE}${offerPath(chosen)}`, message, sent: false as const })
     },
   )
 

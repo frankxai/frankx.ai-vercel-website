@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
+import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
@@ -13,7 +14,7 @@ export const metadata = createMetadata({
 const OPEN_FOUNDATIONS = [
   {
     name: 'Agentic Creator OS (ACOS)',
-    detail: '176 skills, 85 commands, and 81 agent configs on MIT license.',
+    detail: `${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands under the ${ACOS_SURFACE.license} license.`,
     href: '/acos',
     cta: 'Inspect ACOS',
   },
@@ -36,7 +37,7 @@ const FOUNDING_KITS = [
   {
     name: 'Income Architecture Blueprint',
     price: '$67',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Four markdown operating kits (service, product, system, README) for solo builders.',
     href: 'https://www.agenticincome.ai',
     external: true,
@@ -44,7 +45,7 @@ const FOUNDING_KITS = [
   {
     name: 'Stream Pack 01 — Affiliate Publication',
     price: '$47',
-    cadence: 'One-time · Pre-stage / Polar rollout',
+    cadence: 'One-time · Not on sale yet',
     detail: 'Source-verified comparison template, disclosure schema, and 10-20 hr/mo operating plan.',
     href: 'https://www.agenticpassiveincome.com',
     external: true,
@@ -133,7 +134,7 @@ export default function PricingPage() {
             Pay only when curated systems, live instruction, or direct judgment earn the price.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The core open-source substrates remain MIT-licensed. Paid layers fund deeper engineering, live cohorts, and direct studio work.
+            No fake countdown timers, no inflated anchor prices, and no hidden lock-in. The open-source projects stay free under their own licenses. Paid layers fund deeper engineering, live cohorts, and direct studio work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -213,7 +214,7 @@ export default function PricingPage() {
             Curated toolkits and editions
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Self-serve Merchant-of-Record checkout (Polar.sh) is currently in final staging. Joining the founding wave below reserves launch priority—no card is charged today.
+            These kits are not on sale yet. Join the founding wave below and I will email you when one is ready. If you want to work with me now, the studio and advisory offers further down are open and paid by invoice.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {FOUNDING_KITS.map((kit) => (
@@ -388,7 +389,7 @@ export default function PricingPage() {
                 Reserve Founding Wave access
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Receive direct notice when Polar.sh self-serve checkout opens for the founding kits and the AI Architect Academy cohort. No card charged today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
+                Get an email when the founding kits and the AI Architect Academy cohort go on sale. You pay nothing today, and you can also see our <Link href="/build" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Six Primitives overview</Link>.
               </p>
               <div className="mt-6">
                 <EmailSignup

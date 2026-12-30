@@ -29,7 +29,7 @@ function NextStep({ offer, why }: { offer: ResolvedOffer; why: string }) {
   const look = 'mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#171915] px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e1d2] motion-reduce:transition-none print:hidden'
   return (
     <section className={`rounded-3xl bg-[#e8e1d2] p-5 sm:p-6 ${APPEAR}`}>
-      <h3 className="text-sm font-semibold text-[#4e5149]">One next step</h3>
+      <h3 className="text-sm font-semibold text-[#4e5149]">Also useful for this plan</h3>
       <p className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.01em]">{offer.title}</p>
       <p className="mt-2 text-[0.95rem] leading-7 text-[#3b3f37]">{why}</p>
       {why === offer.detail ? null : <p className="mt-1 text-[0.95rem] leading-7 text-[#3b3f37]">{offer.detail}</p>}

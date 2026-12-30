@@ -224,6 +224,68 @@ export default async function LlmHubPage() {
                 These are candidates from current provider releases. The October receipt below covers Argon on its own test set.
               </p>
             </div>
+            <section aria-labelledby="wave-1-playbooks" className="mt-8 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.05] p-6">
+              <p className="mb-2 font-mono text-xs tracking-wide text-emerald-300">December 2026 · Wave 1 prompting playbooks</p>
+              <h2 id="wave-1-playbooks" className="text-xl font-semibold text-white">Model playbooks, prompt sheets, and planned arena slots</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/75">
+                Verified official specifications paired with copyable configuration templates and cheat cards. Each model currently lists planned Model Arena receipt slots; no first-party measured run exists yet.
+              </p>
+              <div className="mt-5 grid gap-3 md:grid-cols-3">
+                {[
+                  {
+                    name: 'Claude Opus 5.6',
+                    detail: 'Effort calibration, streaming 128K output, and 1-hour caching',
+                    hubHref: '/llm-hub/claude-opus-5-6',
+                    guideHref: '/guides/claude-opus-5-6-prompting-guide',
+                  },
+                  {
+                    name: 'Kimi K3.2 Flash',
+                    detail: 'Pinned reasoning effort, schema caps, and AGENTS.md boundaries',
+                    hubHref: '/llm-hub/kimi-k3-2-flash',
+                    guideHref: '/guides/kimi-k3-2-flash-prompting-guide',
+                  },
+                  {
+                    name: 'GLM-5.4',
+                    detail: 'Loop Transformer sampling, preserved thinking, and Generalized Coding',
+                    hubHref: '/llm-hub/glm-5-4',
+                    guideHref: '/guides/glm-5-4-prompting-guide',
+                  },
+                ].map((item) => (
+                  <div key={item.hubHref} className="rounded-xl border border-white/10 bg-black/30 p-4">
+                    <h3 className="text-sm font-semibold text-white">{item.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-white/70">{item.detail}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Link
+                        href={item.guideHref}
+                        className="inline-flex min-h-11 items-center rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 text-xs font-medium text-emerald-200 transition-colors hover:border-emerald-300/60 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      >
+                        Playbook
+                      </Link>
+                      <Link
+                        href={item.hubHref}
+                        className="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white/[0.04] px-3 text-xs font-medium text-white/85 transition-colors hover:border-white/35 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      >
+                        Model specs
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link
+                  href="/research/model-arena#wave-1-authority-heading"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/20 px-4 text-sm text-white/85 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                >
+                  Planned receipt slots <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/x"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/20 px-4 text-sm text-white/85 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                >
+                  Free prompt sheets (/x) <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
             <section aria-labelledby="argon-update" className="mt-10 rounded-3xl border border-cyan-500/30 bg-cyan-500/[0.06] p-6 md:p-8">
               <p className="mb-3 text-xs text-cyan-300 font-mono uppercase tracking-wider">October release · First-party Round 6 receipt verified 14 October 2026</p>
               <h2 id="argon-update" className="text-2xl font-semibold">Gemini 4 Argon: 5/5 Proving Ground pass at $2 / $10 ($0.10 cached input)</h2>

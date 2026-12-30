@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { AlertCircle, ArrowRight, Check, Loader2 } from 'lucide-react'
 
 import { readStoredScan } from '@/lib/founder-signal'
+import { clearSpamCheck, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 type Status = 'idle' | 'submitting' | 'sent'
 
@@ -34,14 +35,15 @@ export function ApplyForm() {
           bodyOfWork: String(data.get('bodyOfWork') ?? ''),
           campaign: String(data.get('campaign') ?? ''),
           drift: String(data.get('drift') ?? ''),
-          website: String(data.get('website') ?? ''),
+          website: String(data.get(SPAM_CHECK_FIELD) ?? ''),
           ...(scan ? { scanPercent: scan.percent, scanBand: scan.band } : {}),
         }),
       })
 
-      const payload = (await response.json()) as { error?: string }
+      const payload = (await response.json()) as { error?: string; code?: string }
 
       if (!response.ok) {
+        clearSpamCheck(form, payload.code)
         setError(payload.error ?? 'Something went wrong. Please try again.')
         setStatus('idle')
         return
@@ -156,10 +158,10 @@ export function ApplyForm() {
 
       {/* Honeypot — hidden from humans, filled by many bots */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-        <label htmlFor="fs-website">Website</label>
+        <label htmlFor="fs-leave-blank">{SPAM_CHECK_LABEL}</label>
         <input
-          id="fs-website"
-          name="website"
+          id="fs-leave-blank"
+          name={SPAM_CHECK_FIELD}
           type="text"
           tabIndex={-1}
           autoComplete="off"

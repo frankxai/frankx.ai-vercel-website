@@ -150,7 +150,8 @@ if (!blueprintIndex.includes('/ai-architecture/${blueprint.slug}') || !legacyShe
 // agent reads. Nothing structural ties them together, so this pins them:
 // punctuation-insensitive matching, because curly and straight apostrophes
 // differ between the two files on purpose.
-const runner = await readFile(new URL('app/ai-architect/ReviewRunner.tsx', root), 'utf8')
+// The questions live beside the component, because the result email repeats them.
+const runner = await readFile(new URL('lib/ai-architect/decisions.ts', root), 'utf8')
 const skill = await readFile(new URL('public/skills/ai-architect-review/SKILL.md', root), 'utf8')
 const canon = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '')
 const runnerCanon = canon(runner)

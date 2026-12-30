@@ -325,7 +325,7 @@ export const publicOpenApi = {
         tags: ['mcp'],
         summary: 'Send one MCP JSON-RPC message',
         description:
-          'Post a JSON-RPC 2.0 message with Accept: application/json, text/event-stream. Read-only tools are frankx_search_site (query, optional limit 1-25), frankx_get_article (slug, optional maxChars and offset), and frankx_list_products (optional limit 1-100). initialize and tools/list follow the MCP protocol. Anonymous POST is limited to 30 requests per minute per address. A 429 includes Retry-After: 60.',
+          'Post a JSON-RPC 2.0 message with Accept: application/json, text/event-stream. Read-only tools are frankx_search_site (query, optional limit 1-25), frankx_get_article (slug, optional maxChars and offset), frankx_list_offers (optional limit 1-20 and freeOnly), frankx_recommend_offer (answer), frankx_prepare_enquiry (offer, job, optional question; it prepares text and sends nothing), and frankx_list_products (optional limit 1-100). initialize and tools/list follow the MCP protocol. Anonymous POST is limited to 30 requests per minute per address. A 429 includes Retry-After: 60.',
         parameters: [
           {
             name: 'Accept',

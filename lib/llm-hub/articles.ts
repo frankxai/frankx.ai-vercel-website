@@ -35,3 +35,28 @@ export const MODEL_ARTICLES: Record<string, string> = {
 export function articleForModel(key?: string): string | undefined {
   return key ? MODEL_ARTICLES[key] : undefined
 }
+
+export interface ModelPlaybookLinks {
+  guideSlug: string
+  dropSlug: string
+}
+
+export const MODEL_PLAYBOOKS: Record<string, ModelPlaybookLinks> = {
+  'claude-opus-5-6': {
+    guideSlug: 'claude-opus-5-6-prompting-guide',
+    dropSlug: 'claude-opus-5-6-prompt-sheet',
+  },
+  'kimi-k3-2-flash': {
+    guideSlug: 'kimi-k3-2-flash-prompting-guide',
+    dropSlug: 'kimi-k3-2-flash-prompt-sheet',
+  },
+  'glm-5-4': {
+    guideSlug: 'glm-5-4-prompting-guide',
+    dropSlug: 'glm-5-4-prompt-sheet',
+  },
+}
+
+/** Returns the canonical prompting guide and /x prompt-sheet drop slugs for a model key. */
+export function playbookForModel(key?: string): ModelPlaybookLinks | undefined {
+  return key ? MODEL_PLAYBOOKS[key] : undefined
+}

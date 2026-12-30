@@ -7,6 +7,7 @@ import {
   getLogPath,
   type IntakeLogEntry,
 } from '@/lib/contact-intake'
+import { SPAM_CHECK_CODE, SPAM_CHECK_MESSAGE } from '@/lib/intake-spam-check'
 import { clientKey, rateLimited } from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
@@ -54,9 +55,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Honeypot tripped — pretend success, drop silently.
+    // Honeypot tripped: do not process it, and say so. Autofill and browsing
+    // agents fill this field for real visitors, so a fake success would lose a
+    // real enquiry without telling anyone.
     if (parsed.data.website) {
-      return NextResponse.json({ ok: true, message: 'Thanks.' }, { status: 200 })
+      return NextResponse.json(
+        { ok: false, code: SPAM_CHECK_CODE, error: SPAM_CHECK_MESSAGE },
+        { status: 422 },
+      )
     }
 
     const result = await processIntake(parsed.data, {

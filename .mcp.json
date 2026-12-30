@@ -1,13 +1,11 @@
 {
   "mcpServers": {
     "google-analytics": {
-      "command": "npx",
+      "command": "uvx",
       "args": [
-        "-y",
-        "@googleanalytics/google-analytics-mcp"
+        "analytics-mcp==1.1.1"
       ],
       "env": {
-        "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/your/credentials.json",
         "GA4_PROPERTY_ID": "13609240621"
       }
     },
@@ -21,9 +19,9 @@
     "sis": {
       "command": "node",
       "args": [
-        "C:/Users/frank/Starlight-Intelligence-System/dist/mcp-server.js",
+        "${SIS_MCP_SERVER:-C:/Users/frank/Starlight-Intelligence-System/dist/mcp-server.js}",
         "--vault-dir",
-        "C:/Users/frank/.starlight/vaults"
+        "${SIS_VAULT_DIR:-C:/Users/frank/.starlight/vaults}"
       ]
     },
     "filesystem": {
@@ -51,7 +49,7 @@
       }
     },
     "headroom": {
-      "command": "C:/Users/frank/AppData/Roaming/Python/Python313/Scripts/headroom.exe",
+      "command": "${HEADROOM_BIN:-C:/Users/frank/AppData/Roaming/Python/Python313/Scripts/headroom.exe}",
       "args": [
         "mcp",
         "serve"

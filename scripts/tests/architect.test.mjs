@@ -8,7 +8,7 @@ import { MockLanguageModelV4 } from 'ai/test'
 import { blueprintText } from '../../lib/architect/blueprint-text.ts'
 import { admitRetry, admitTurn, HOURLY_PER_VISITOR, isSameOrigin } from '../../lib/architect/guard.ts'
 import { architectInstructions } from '../../lib/architect/instructions.ts'
-import { intakeText } from '../../lib/architect/intake.ts'
+import { intakeStarts, intakeText } from '../../lib/architect/intake.ts'
 import { OFFERS, openOfferIds, resolveOffer } from '../../lib/architect/offers.ts'
 import { blueprintSchema, MAX_REVISIONS, requestSchema } from '../../lib/architect/schema.ts'
 import { runTurn } from '../../lib/architect/turn.ts'
@@ -268,6 +268,11 @@ test('the Markdown copy carries the disclosure and an absolute link', () => {
 test('an intake from another page fills the box and tolerates junk', () => {
   assert.equal(intakeText(JSON.stringify({ run: ' A studio ', week: 'Email' })), 'What I run: A studio\nWhat eats my week: Email')
   assert.equal(intakeText('{'), '')
+  assert.equal(intakeText(JSON.stringify({ job: ' Weekly report ', start: true })), 'Weekly report')
+  assert.equal(intakeStarts(JSON.stringify({ job: 'Weekly report', start: true })), true)
+  assert.equal(intakeStarts(JSON.stringify({ job: ' ', start: true })), false)
+  assert.equal(intakeStarts(JSON.stringify({ job: 'Weekly report' })), false)
+  assert.equal(intakeStarts('{'), false)
   assert.equal(intakeText(null), '')
   assert.equal(intakeText('null'), '')
 })

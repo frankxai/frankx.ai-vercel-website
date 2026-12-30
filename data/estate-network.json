@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-26",
+  "policy": "Editorial cross-citations only. Max 3 contextual links per article. Every target URL must be verified live and topically relevant. No footer link wheels.",
+  "properties": {
+    "starlight": {
+      "name": "Starlight Intelligence",
+      "url": "https://starlightintelligence.ai",
+      "focus": "Multi-agent operations, cross-vendor verification, enterprise orchestration, governance.",
+      "defaultCta": "Multi-agent ops method and run receipts"
+    },
+    "academy": {
+      "name": "AI Architect Academy",
+      "url": "https://aiarchitectacademy.com",
+      "focus": "Structured AI architecture curriculum, workshops, eval labs, and cohort builds.",
+      "defaultCta": "Structured AI architecture labs"
+    },
+    "gencreator": {
+      "name": "GenCreator",
+      "url": "https://gencreator.ai",
+      "focus": "Repeatable creative AI workflows across video, voice, image systems, and music production.",
+      "defaultCta": "Creative production workflows and templates"
+    },
+    "agenticincome": {
+      "name": "Agentic Income",
+      "url": "https://agenticincome.ai",
+      "focus": "Unit economics, commercial AI stacks, digital product delivery, and partner benchmarks.",
+      "defaultCta": "Commercial AI stack economics and offers"
+    }
+  },
+  "topicRules": [
+    {
+      "id": "agents-ops-evals",
+      "match": ["agent", "orchestrat", "swarm", "eval", "maker", "checker", "verification", "receipt", "governance", "mcp", "gateway", "observability", "llm-gateway"],
+      "links": [
+        {
+          "site": "Starlight Intelligence",
+          "label": "Multi-agent ops and cross-vendor review",
+          "url": "https://starlightintelligence.ai",
+          "reason": "Production method, verification costs, and operating limits."
+        },
+        {
+          "site": "AI Architect Academy",
+          "label": "AI architecture labs and patterns",
+          "url": "https://aiarchitectacademy.com",
+          "reason": "Hands-on tracks covering context engineering, tools, and evals."
+        }
+      ]
+    },
+    {
+      "id": "creative-media-music",
+      "match": ["suno", "music", "video", "image", "headshot", "elevenlabs", "higgsfield", "voice", "audio", "studio", "visual", "canva", "capcut", "heygen", "descript", "opus"],
+      "links": [
+        {
+          "site": "GenCreator",
+          "label": "Creative AI production systems",
+          "url": "https://gencreator.ai",
+          "reason": "Structured templates for image, video, audio, and Suno workflows."
+        },
+        {
+          "site": "FrankX Deals",
+          "label": "Verified AI stack pricing and comparisons",
+          "url": "/deals",
+          "reason": "Current partner notes, annual math, and disclosure."
+        }
+      ]
+    },
+    {
+      "id": "economics-commercial-tools",
+      "match": ["cost", "budget", "credits", "pricing", "black-friday", "cyber-monday", "best-", "vs-", "deals", "headshot", "affiliate", "founder", "startup", "monetiz", "software"],
+      "links": [
+        {
+          "site": "Agentic Income",
+          "label": "Commercial AI stack economics",
+          "url": "https://agenticincome.ai",
+          "reason": "Offers, pricing tests, and delivery systems for solo builders."
+        },
+        {
+          "site": "FrankX Deals",
+          "label": "Verified partner terms and comparisons",
+          "url": "/deals",
+          "reason": "Weekly checked partner status, official docs, and disclosures."
+        }
+      ]
+    }
+  ]
+}

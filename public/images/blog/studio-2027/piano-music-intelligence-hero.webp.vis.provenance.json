@@ -1,0 +1,23 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/piano-music-intelligence-hero.webp",
+  "source_file": "FrankX-Archive-14.png",
+  "source_sha256": "06fa1c98c5bd0a90401b6f10d3eeefefbf979a7a72e8190e4805a0b57983d576",
+  "rendition_sha256": "e424ba213d1dd32982a01fb5d2934ff462caf4a885151e4cc2ee77cc88da0d39",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 126.7,
+  "transform": "softExtend_16x9_y0.36",
+  "characters": [
+    "mini-frank",
+    "copper-scout",
+    "coral-lobster"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2026_12_26",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 \u2014 Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/FrankX-Archive-14.png",
+  "created_at": "2026-12-26",
+  "tool": "ffmpeg-8.1.1-libwebp"
+}
