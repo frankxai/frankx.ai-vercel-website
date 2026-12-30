@@ -10,7 +10,7 @@ tags:
   - "inference-economics"
   - "real-time-ai"
 image: "/images/blog/generated/lpu-wafer-scale-inference-economics-2026.jpg"
-featured: true
+featured: false
 flagship: true
 flagshipOrder: 10
 readingGoal: "Master the silicon architecture, compiler scheduling, and economic mechanics of on-chip SRAM systems compared to traditional HBM3e GPU clusters."
@@ -24,8 +24,8 @@ series:
   title: "Frontier AI Infrastructure & Compute Economics"
   part: 3
   total: 5
+lane: "editorial"
 ---
-
 In high-throughput deep learning training, GPUs are kings: matrix multiplications ($GEMM$) scale across thousands of Tensor Cores fed by massive external High Bandwidth Memory (HBM).
 
 In interactive autoregressive inference, however, standard GPUs hit the **Memory Wall**. Generating a single token requires transferring gigabytes of weights across memory buses for minimal arithmetic operations (an arithmetic intensity below $1.0$).

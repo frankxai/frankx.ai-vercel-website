@@ -1,0 +1,14 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/conservatory-ai-video-hero.webp",
+  "source_file": "hf_20261118_234921_c2f30d0f-2a3f-461f-84f6-fdeb0ea4133d.mp4",
+  "source_sha256": "057df854807bb67339bbc64f636bff9173bb500ef7dffc71255c32d26da18ccf",
+  "rendition_sha256": "b4cb1e8a03650764c00180bcdb4e6cc29b0c5e8520b1b5dab2bfd2fab3a158d7",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 103.3,
+  "license": "frankx-owned",
+  "created_at": "2026-12-26",
+  "tool": "ffmpeg-8.1.1-frame-extract"
+}

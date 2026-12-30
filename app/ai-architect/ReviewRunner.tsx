@@ -4,93 +4,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Copy } from 'lucide-react'
 
 import { trackEvent } from '@/lib/analytics'
+import { DECISIONS, FIX_PRIORITY, type Decision, type ReviewAnswers } from '@/lib/ai-architect/decisions'
 import { copyReviewReport, createCopyAttemptGuard, withReportProvenance } from '@/lib/ai-architect/report-export'
+
+import ReviewEmailForm from './ReviewEmailForm'
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-void'
-
-type Verdict = 'made' | 'open'
-
-type Option = {
-  label: string
-  verdict: Verdict
-  /** The evidence line that goes into the report, stated as what was found. */
-  evidence: string
-}
-
-type Decision = {
-  id: 'model' | 'loop' | 'trust' | 'run'
-  index: string
-  /** Fixed-width name used in the report block, matching the skill's output. */
-  reportName: string
-  title: string
-  question: string
-  /** One actionable line shown when the decision comes back open. */
-  fix: string
-  options: [Option, Option, Option]
-}
-
-const DECISIONS: Decision[] = [
-  {
-    id: 'model',
-    index: '01',
-    reportName: 'Model call seam     ',
-    title: 'Where does the model call go?',
-    question: 'How many modules import a model provider’s SDK?',
-    fix: 'Route every call through one seam before the call-site count grows further.',
-    options: [
-      { label: 'Exactly one', verdict: 'made', evidence: 'one importing module' },
-      { label: 'More than one', verdict: 'open', evidence: 'provider SDK imported in more than one module' },
-      { label: 'I have not counted', verdict: 'open', evidence: 'importing modules not counted' },
-    ],
-  },
-  {
-    id: 'loop',
-    index: '02',
-    reportName: 'Orchestration shape ',
-    title: 'What shape is the loop?',
-    question: 'Where does the loop’s exit condition live?',
-    fix: 'Move the exit condition into code — a counter, a budget, or a state machine.',
-    options: [
-      { label: 'In code — counter, budget, or state machine', verdict: 'made', evidence: 'exit condition bounded in code' },
-      { label: 'In the prompt', verdict: 'open', evidence: 'exit condition lives in the prompt' },
-      { label: 'I have not located it', verdict: 'open', evidence: 'exit condition not located' },
-    ],
-  },
-  {
-    id: 'trust',
-    index: '03',
-    reportName: 'Trust boundary      ',
-    title: 'Where does the trust boundary sit?',
-    question: 'Can you point to the line where retrieved text becomes labelled data?',
-    fix: 'Fence retrieved text into the data position and gate side effects behind approval.',
-    options: [
-      { label: 'Yes — fenced, and side effects are gated', verdict: 'made', evidence: 'retrieved text fenced as data; side effects gated' },
-      { label: 'No — it reaches the window as plain text', verdict: 'open', evidence: 'no line where retrieved text becomes labelled data' },
-      { label: 'I have not traced it', verdict: 'open', evidence: 'boundary not traced' },
-    ],
-  },
-  {
-    id: 'run',
-    index: '04',
-    reportName: 'Long-run home       ',
-    title: 'Where does a long run live?',
-    question: 'Do you know your longest production run, and your platform’s ceiling?',
-    fix: 'Measure the longest real run — not the median — then pick the primitive that outlives it.',
-    options: [
-      { label: 'Both numbers — and the ceiling is higher', verdict: 'made', evidence: 'longest run and platform ceiling both known; ceiling higher' },
-      { label: 'Both numbers — and the ceiling is close or lower', verdict: 'open', evidence: 'longest run crowds or exceeds the platform ceiling' },
-      { label: 'I do not know one or both', verdict: 'open', evidence: 'longest run or platform ceiling unknown' },
-    ],
-  },
-]
-
-/**
- * Which open decision to fix first. Trust rises in cost fastest (it scales with
- * tools already shipped), then the runtime home, then the loop, then the seam —
- * the seam is the cheapest to defer, so it goes last.
- */
-const FIX_PRIORITY: Decision['id'][] = ['trust', 'run', 'loop', 'model']
 
 type Answers = Record<Decision['id'], number | null>
 
@@ -296,6 +216,7 @@ export default function ReviewRunner() {
           </div>
         )}
       </div>
+      <ReviewEmailForm answers={complete ? (answers as ReviewAnswers) : null} />
     </div>
   )
 }

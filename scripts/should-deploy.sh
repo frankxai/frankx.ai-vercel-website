@@ -20,9 +20,63 @@ set +e  # Don't auto-abort on non-zero — we control exit codes explicitly.
 CURRENT_SHA="${VERCEL_GIT_COMMIT_SHA:-$(git rev-parse HEAD 2>/dev/null)}"
 PREVIOUS_SHA="${VERCEL_GIT_PREVIOUS_SHA:-}"
 
-# 0. Production is never skipped. This must run before preview-only guards.
+# A relevant path is anything that can change rendered output.
+# If any of these changed → build. Otherwise → skip.
+RELEVANT_PATHS=(
+  app
+  components
+  lib
+  content
+  data
+  public
+  scripts
+  styles
+  # Vendored upstream data; lib/prompt-hub imports vendor/prompt-hub.
+  vendor
+  # Exports runtime constants (CATEGORY_META, AI_PROVIDER_META, ...), not only
+  # type declarations, and is imported by checkout and product routes. Omitting
+  # it made a types-only commit skip the production build.
+  types
+  package.json
+  pnpm-lock.yaml
+  # Dependency overrides and lifecycle approvals affect every install.
+  pnpm-workspace.yaml
+  next.config.mjs
+  vercel.json
+  tailwind.config.js
+  tsconfig.json
+  proxy.ts
+  middleware.ts
+  middleware.js
+  .vercelignore
+  .npmrc
+  postcss.config.js
+  postcss.config.mjs
+  eslint.config.js
+  eslint.config.mjs
+  .eslintrc.json
+  instrumentation.ts
+)
+
+# 0. Production: skip only when nothing that can change rendered output changed
+#    since the previous production deployment. Vercel sets VERCEL_GIT_PREVIOUS_SHA
+#    on production only; it can equal the current SHA (manual redeploy after an
+#    env-var change) or be unavailable in shallow clones. Any doubt — missing,
+#    equal or unreachable previous SHA, or a git error — BUILDS, never skips.
 if [ "${VERCEL_ENV:-}" = "production" ]; then
-  echo "[should-deploy] Production deployment — PROCEEDING."
+  if [ -n "$PREVIOUS_SHA" ] && [ "$CURRENT_SHA" != "$PREVIOUS_SHA" ] \
+     && git cat-file -e "${PREVIOUS_SHA}^{commit}" 2>/dev/null; then
+    git diff --quiet "$PREVIOUS_SHA" HEAD -- "${RELEVANT_PATHS[@]}" 2>/dev/null
+    PROD_RC=$?
+    if [ "$PROD_RC" -eq 0 ]; then
+      echo "[should-deploy] Production: no relevant paths changed since $PREVIOUS_SHA — SKIPPING build."
+      git diff --name-only "$PREVIOUS_SHA" HEAD 2>/dev/null | sed 's/^/  - /' || true
+      exit 0
+    fi
+    echo "[should-deploy] Production: relevant changes since $PREVIOUS_SHA — PROCEEDING."
+  else
+    echo "[should-deploy] Production deployment — PROCEEDING."
+  fi
   exit 1
 fi
 
@@ -155,44 +209,6 @@ else
   echo "[should-deploy] No base commit available — PROCEEDING (first build or shallow clone)."
   exit 1
 fi
-
-# A relevant path is anything that can change rendered output.
-# If any of these changed → build. Otherwise → skip.
-RELEVANT_PATHS=(
-  app
-  components
-  lib
-  content
-  data
-  public
-  scripts
-  styles
-  # Vendored upstream data; lib/prompt-hub imports vendor/prompt-hub.
-  vendor
-  # Exports runtime constants (CATEGORY_META, AI_PROVIDER_META, ...), not only
-  # type declarations, and is imported by checkout and product routes. Omitting
-  # it made a types-only commit skip the production build.
-  types
-  package.json
-  pnpm-lock.yaml
-  # Dependency overrides and lifecycle approvals affect every install.
-  pnpm-workspace.yaml
-  next.config.mjs
-  vercel.json
-  tailwind.config.js
-  tsconfig.json
-  proxy.ts
-  middleware.ts
-  middleware.js
-  .vercelignore
-  .npmrc
-  postcss.config.js
-  postcss.config.mjs
-  eslint.config.js
-  eslint.config.mjs
-  .eslintrc.json
-  instrumentation.ts
-)
 
 # 1b. Preview whose branch differs from main in no way that changes rendered
 #     output. Measured 2026-09-01: with six harnesses working, "Merge branch

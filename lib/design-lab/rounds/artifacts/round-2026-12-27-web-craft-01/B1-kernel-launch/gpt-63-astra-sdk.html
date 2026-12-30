@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Starlight Kernel · Open source</title>
+<meta name="description" content="Set rules for what AI agents can change in your repo and keep a receipt for each decision.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Starlight Kernel","description":"Set rules for what AI agents can change in your repo and keep a receipt for each decision."}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:rgba(255,255,255,0.08);--accent:#10b981;--dim:#a1a1aa;--mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+body{margin:0;background:#09090b;color:#f4f4f5;font:16px/1.6 system-ui,sans-serif;min-height: 100dvh;padding:env(safe-area-inset-top) max(5vw,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+header,main{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:86px;gap:12px}
+strong{font-size:20px;letter-spacing:-.04em}strong:before{content:'✳';color:var(--accent);margin-right:10px;font:26px Georgia;vertical-align:-2px}
+small,.meta{font:14px/1.5 var(--mono);color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:clamp(42px,6vw,86px);letter-spacing:-.064em;line-height:1.04;font-weight:550;text-wrap:balance}
+p{color:#babac2;max-width:53ch}
+button,input,select{font:inherit;font-size:16px;min-height:46px;color:inherit;background:#111114;border:1px solid #39393e;border-radius:8px;padding:10px 16px;min-width:0}
+button,select{cursor:pointer}button{font-weight:550;transition:transform 140ms,opacity 140ms}
+button:active{transform:scale(.975)}
+:focus-visible{outline: 2px solid var(--accent);outline-offset: 3px}
+@media (hover: hover) and (pointer: fine){button:hover,select:hover{border-color:var(--accent)}}
+@media(max-width:600px){header{min-height:68px}header small{font-size:12px}}
+
+main{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:6%;padding:clamp(48px,9dvh,120px) 0}
+h1{font-size:clamp(40px,5.45vw,78px)}
+.lead{font:clamp(24px,2.2vw,34px)/1.28 Georgia,serif;color:#e3e3df;letter-spacing:-.02em;margin:24px 0 16px;max-width:31ch}
+section,aside{min-width:0}
+form{margin-top:38px}label{display:block;font-weight:600;margin-bottom:10px}
+.row{display:flex;gap:8px}input{flex:1}
+form button{background:var(--accent);border-color:transparent;color:#031910}
+[role=status]{font-size:14px;color:#b1b1b9;margin-top:8px;min-height:24px}
+.command{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+code{font:clamp(14px,1.22vw,17px)/1.6 var(--mono);color:#89efcc;overflow-wrap:anywhere;user-select:all}
+.command .row{align-items:center;justify-content:space-between}
+aside{background:#111114;border:1px solid #2b2c2d;border-radius:16px;overflow:hidden}
+h2,dl{padding:20px 7%;margin:0}h2{font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+svg{display:block;width:100%;background:radial-gradient(#303536 .85px,transparent 1px) 0 0/14px 14px;border-block:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;padding:9px 0;gap:12px}dt{color:var(--dim)}dd{margin:0;font:15px/1.6 var(--mono);text-align:right}dl div:last-child dd{color:#69e9be}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:28px;max-width:610px}aside{width:100%}}
+@media(max-width:500px){form .row{flex-direction:column}main{padding-top:36px}form{margin-top:24px}.lead{margin:18px 0 12px}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important}}
+</style></head>
+<body><header><strong>Starlight</strong><small>Open source</small></header>
+<main>
+<section><h1>Starlight Kernel</h1>
+<p class="lead">Set rules for what AI agents can change in your repo and keep a receipt for each decision.</p>
+<p>For AI engineers and founders running several agents in one repo. Your own agent runs the open-source kernel.</p>
+<form id="waitlist" novalidate>
+<label for="email">Launch waitlist · Email address</label>
+<div class="row"><input type="email" required autocomplete="email" id="email" placeholder="you@company.com" aria-describedby="result"><button>Save waitlist request</button></div>
+<p role="status" aria-live="polite" id="result">Offline preview. Requests stay on this page until you reload.</p>
+</form>
+<div class="command"><div class="row"><code id="cmd">npx @starlightintelligence/kernel init</code><button id="copy" aria-label="Copy install command">Copy</button></div>
+<p id="feedback" role="status">Run in your repo to initialize the kernel.</p></div></section>
+<aside aria-label="Example policy decision"><h2>Example receipt <small>Policy check</small></h2>
+<svg viewBox="0 0 440 303" aria-hidden="true">
+<defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#104c40"/><stop offset="1" stop-color="#081b18"/></linearGradient>
+<g id="sheet"><path d="M66 92 218 16 374 92 220 170Z" fill="url(#glass)" stroke="#77ffda"/><path d="M66 92v7l154 78 154-78v-7l-154 78Z" fill="#198869" stroke="#52d9b2"/>
+<path d="m105 92 113-56 116 52M125 101l93-46 98 47" fill="none" stroke="#48a68d"/></g></defs>
+<use href="#sheet" y="106" opacity=".52"/><use href="#sheet" y="56" opacity=".76"/><use href="#sheet" y="6"/>
+<g stroke="#91ffdb" fill="none"><path stroke-dasharray="3 4" d="M66 98v105m308-105v105M220 176v105"/>
+<path stroke-width="6" d="m173 100 33 17 64-33"/></g></svg>
+<dl><div><dt>Agent</dt><dd>Docs editor</dd></div><div><dt>Write</dt><dd>docs/start.md</dd></div><div><dt>Allowed path</dt><dd>docs/**</dd></div><div><dt>Decision</dt><dd>✓ Allowed</dd></div></dl></aside>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+const requests=new Set(),email=$('email');
+$('waitlist').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!email.validity.valid||!email.value.split('@').pop().includes('.')){
+ email.setAttribute('aria-invalid','true');$('result').textContent='Enter a valid email address, such as you@example.com.';email.focus();return}
+ const key=email.value.trim();
+ $('result').textContent=(requests.has(key)?'Already saved':'Request saved')+' for this page only. No email was sent and you have not joined a live list.';
+ requests.add(key);email.removeAttribute('aria-invalid');email.value='';
+});
+email.oninput=()=>{email.removeAttribute('aria-invalid');$('result').textContent='Offline preview. Nothing leaves this page.'};
+$('copy').onclick=async()=>{
+ const node=$('cmd'),feedback=$('feedback');
+ try{await navigator.clipboard.writeText(node.textContent);feedback.textContent='Install command copied.'}
+ catch{
+ const range=document.createRange(),selection=getSelection();range.selectNodeContents(node);selection.removeAllRanges();selection.addRange(range);
+ let copied=false;try{copied=document.execCommand('copy')}catch{}
+ feedback.textContent=copied?'Install command copied.':'Command selected. Use your device’s Copy action.';
+ }
+};
+</script></body></html>

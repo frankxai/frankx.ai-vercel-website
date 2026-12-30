@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Arcanea gate: a procedural harmonic ring field</title>
+<meta name="description" content="An interactive gate drawn entirely in code, with WebGL2, Canvas2D and still-frame tiers.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"The Arcanea gate","description":"An interactive gate drawn entirely in code, with WebGL2, Canvas2D and still-frame tiers."}
+</script>
+<style>
+:root{--bg:#06070f;--text:#f0eefb;--muted:#aaa6c8;--line:#2c2b4a;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);-webkit-tap-highlight-color:transparent}
+main{min-height:100dvh;max-width:1180px;margin:0 auto;display:grid;gap:28px;align-content:center;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+@media (min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:52px;align-items:center}}
+#stage{position:relative;width:100%;aspect-ratio:1;max-width:min(680px,calc(100dvh - 48px));justify-self:center;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#1c1740 0,#0b0b1c 45%,#06070f 70%)}
+@media (max-width:899px){#stage{max-width:min(560px,100%)}main{grid-template-rows:auto auto}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+h1{font:400 clamp(2.4rem,5.4vw,4rem)/1.05 var(--serif);margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 16px;color:var(--muted);max-width:46ch}
+fieldset{border:0;padding:0;margin:22px 0 16px}
+legend{font-weight:600;color:var(--text);margin-bottom:8px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:600 16px var(--sans);min-height:46px;padding:0 17px;border-radius:9px;border:1px solid #55528a;background:transparent;color:var(--text);cursor:pointer;touch-action:manipulation}
+select{background:#0d0e1d}
+button[aria-pressed="true"]{background:var(--text);color:#111024;border-color:var(--text)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7fd8ff;outline-offset:3px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+#status{border-top:1px solid var(--line);padding-top:14px;margin:20px 0 0;min-height:4.9em;font-size:16px}
+@media (hover:hover) and (pointer:fine){button:not(:disabled):not([aria-pressed="true"]):hover{background:#1b1a36}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div id="stage" tabindex="0" role="group" aria-label="A gate of nested polygon rings around a point of light. With live motion, arrow keys tilt it.">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="flat" aria-hidden="true" hidden></canvas>
+  </div>
+  <div>
+    <h1>The Arcanea gate</h1>
+    <p>Rings of light folded into a doorway, drawn from a few equations. Choose a harmonic and the geometry changes with it.</p>
+    <p>Move a mouse over the gate, or focus it and use the arrow keys, to tilt it.</p>
+    <fieldset>
+      <legend>Harmonic frequency</legend>
+      <div class="row">
+        <button type="button" data-p="0" aria-pressed="true">Root, 6 sides</button>
+        <button type="button" data-p="1" aria-pressed="false">Fifth, 9 sides</button>
+        <button type="button" data-p="2" aria-pressed="false">Octave, 12 sides</button>
+      </div>
+    </fieldset>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+    <label for="quality">Rendering tier</label>
+    <select id="quality"><option value="auto">Automatic</option><option value="lite">Lite</option><option value="static">Static</option></select>
+    <p id="status" role="status"></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var stage=$('stage'),glc=$('gl'),flat=$('flat'),ctx=flat.getContext('2d'),status=$('status'),pauseBtn=$('pause'),quality=$('quality');
+  var mqReduce=matchMedia('(prefers-reduced-motion: reduce)'),mqFine=matchMedia('(hover: hover) and (pointer: fine)');
+  var presets=[
+    {name:'Root',sides:6,rings:7,freq:1,a:[.45,.55,1],b:[1,.72,.42]},
+    {name:'Fifth',sides:9,rings:9,freq:1.5,a:[.25,.9,.82],b:[.82,.46,1]},
+    {name:'Octave',sides:12,rings:11,freq:2,a:[1,.45,.62],b:[.55,.85,1]}
+  ];
+  var preset=presets[0],tilt={x:0,y:0},goal={x:0,y:0};
+  var paused=false,onscreen=true,raf=0,t=2.4,last=0,slow=0,lastPaint=0;
+  var degraded=(navigator.connection&&navigator.connection.saveData)?'data saver is on':'';
+
+  /* WebGL2 layer */
+  var gl=null,prog=null,U={};
+  var VS='#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
+  var FS=['#version 300 es','precision highp float;',
+  'uniform vec2 res,tilt;uniform float time,sides,rings,freq;uniform vec3 ca,cb;out vec4 o;',
+  'float poly(vec2 p,float n){float s=6.28318/n;float a=atan(p.x,p.y);return cos(floor(.5+a/s)*s-a)*length(p);}',
+  'float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}',
+  'void main(){',
+  ' vec2 uv=(gl_FragCoord.xy*2.-res)/min(res.x,res.y);',
+  ' vec3 col=vec3(.022,.024,.058);float px=2./min(res.x,res.y);',
+  ' for(float i=0.;i<11.;i++){',
+  '  if(i>=rings)break;',
+  '  float k=i/(rings-1.);',
+  '  float depth=1.-k;',
+  '  vec2 p=uv-tilt*depth*.32;',
+  '  p/=1.+dot(p,tilt)*.22;',
+  '  float a=time*.11*freq*(mod(i,2.)<.5?1.:-1.)+i*.2618*freq;',
+  '  p=mat2(cos(a),-sin(a),sin(a),cos(a))*p;',
+  '  float rad=mix(.17,.88,k)+.009*sin(time*freq*1.7-i*.9);',
+  '  float d=abs(poly(p,sides)-rad);',
+  '  vec3 c=mix(cb,ca,k);',
+  '  float wave=.6+.4*sin(time*freq*1.4-i*1.1);',
+  '  col+=c*(smoothstep(px*1.6,0.,d)*.75+.0022/(d+.012))*wave;',
+  '  float n=atan(p.x,p.y)/6.28318*sides;',
+  '  col+=c*smoothstep(.022,.008,length(vec2((fract(n)-.5)*rad*6.28318/sides,length(p)-rad/cos(3.14159/sides))))*.8;',
+  ' }',
+  ' float r=length(uv-tilt*.34);',
+  ' col+=cb*(.028/(r*r+.035))*(.85+.15*sin(time*freq*2.));',
+  ' float rays=pow(abs(cos(atan(uv.x,uv.y)*sides*.5+time*.07)),40.);',
+  ' col+=ca*rays*smoothstep(.95,.2,r)*smoothstep(.05,.25,r)*.14;',
+  ' vec2 g=floor(uv*70.);col+=vec3(step(.9965,hash(g)))*.45*smoothstep(.35,.05,length(fract(uv*70.)-.5))*smoothstep(.8,1.05,r);',
+  ' col=1.-exp(-col*1.25);',
+  ' col*=1.-smoothstep(.93,1.,length(uv))*.85;',
+  ' o=vec4(col+(hash(gl_FragCoord.xy)-.5)/255.,1);',
+  '}'].join('\n');
+
+  function initGL(){
+    try{
+      gl=glc.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});
+      if(!gl)return false;
+      prog=gl.createProgram();
+      [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(function(s){
+        var sh=gl.createShader(s[0]);gl.shaderSource(sh,s[1]);gl.compileShader(sh);gl.attachShader(prog,sh);
+      });
+      gl.linkProgram(prog);
+      if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;
+      gl.useProgram(prog);
+      ['res','tilt','time','sides','rings','freq','ca','cb'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+      return true;
+    }catch(e){return false}
+  }
+  var hasGL=initGL();
+
+  function tier(){
+    if(mqReduce.matches||quality.value==='static')return 'static';
+    if(quality.value==='lite'||degraded||!hasGL)return 'lite';
+    return 'full';
+  }
+
+  function size(c,cap){
+    var d=Math.min(devicePixelRatio||1,cap),w=Math.max(1,Math.round(stage.clientWidth*d));
+    if(c.width!==w||c.height!==w){c.width=c.height=w}
+    return w;
+  }
+
+  function drawGL(){
+    var w=size(glc,1.5);
+    gl.viewport(0,0,w,w);
+    gl.uniform2f(U.res,w,w);gl.uniform2f(U.tilt,tilt.x,tilt.y);
+    gl.uniform1f(U.time,t);gl.uniform1f(U.sides,preset.sides);gl.uniform1f(U.rings,preset.rings);gl.uniform1f(U.freq,preset.freq);
+    gl.uniform3fv(U.ca,preset.a);gl.uniform3fv(U.cb,preset.b);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+
+  function rgb(a,b,k,al){return 'rgba('+[0,1,2].map(function(j){return Math.round(255*(b[j]+(a[j]-b[j])*k))}).join(',')+','+al+')'}
+  function draw2D(){
+    var w=size(flat,1),h=w/2,P=preset;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.fillStyle='#08091a';ctx.fillRect(0,0,w,w);
+    var glow=ctx.createRadialGradient(h+tilt.x*h*.34,h-tilt.y*h*.34,0,h,h,h*.62);
+    glow.addColorStop(0,rgb(P.a,P.b,0,.95));glow.addColorStop(.16,rgb(P.a,P.b,0,.3));glow.addColorStop(1,rgb(P.a,P.b,1,0));
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,w);
+    for(var i=0;i<P.rings;i++){
+      var k=i/(P.rings-1),rad=h*(.17+.71*k),a=t*.11*P.freq*(i%2?-1:1)+i*.2618*P.freq;
+      var cx=h+tilt.x*(1-k)*.32*h,cy=h-tilt.y*(1-k)*.32*h;
+      var al=(.65+.3*Math.sin(t*P.freq*1.4-i*1.1)).toFixed(2);
+      ctx.beginPath();
+      var pts=[];
+      for(var s=0;s<P.sides;s++){
+        var q=a+(s+.5)*2*Math.PI/P.sides,R=rad/Math.cos(Math.PI/P.sides);
+        pts.push([cx+Math.sin(q)*R,cy-Math.cos(q)*R]);
+        ctx[s?'lineTo':'moveTo'](pts[s][0],pts[s][1]);
+      }
+      ctx.closePath();
+      ctx.strokeStyle=rgb(P.a,P.b,k,al*.22);ctx.lineWidth=w*.014;ctx.stroke();
+      ctx.strokeStyle=rgb(P.a,P.b,k,al);ctx.lineWidth=Math.max(1,w*.0024);ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;
+      pts.forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],w*.0042,0,7);ctx.fill()});
+    }
+  }
+
+  function render(){
+    var useGL=tier()==='full';
+    glc.hidden=!useGL;flat.hidden=useGL;
+    if(!stage.clientWidth)return;
+    if(useGL)drawGL();else draw2D();
+  }
+
+  function running(){return tier()!=='static'&&!paused&&onscreen&&!document.hidden}
+
+  function frame(now){
+    raf=0;
+    if(!running())return;
+    var dt=last?now-last:16.7;last=now;
+    t+=Math.min(dt,50)/1000;
+    var e=Math.min(1,dt/140);tilt.x+=(goal.x-tilt.x)*e;tilt.y+=(goal.y-tilt.y)*e;
+    if(tier()==='full'){
+      /* about one second of consistently slow frames drops to lite; a single hitch does not */
+      slow=dt>24?slow+1:Math.max(0,slow-2);
+      if(slow>40){degraded='frames stayed above 24 ms';announce()}
+      render();
+    }else if(now-lastPaint>=50){lastPaint=now;render()}
+    raf=requestAnimationFrame(frame);
+  }
+
+  function schedule(){
+    if(running()){if(!raf){last=0;slow=0;raf=requestAnimationFrame(frame)}}
+    else if(raf){cancelAnimationFrame(raf);raf=0}
+  }
+
+  function announce(){
+    var k=tier(),msg;
+    if(k==='full')msg='Tier: full. WebGL2 shader, animated.';
+    else if(k==='lite')msg='Tier: lite. Canvas2D at a reduced frame rate'+(quality.value==='lite'?', chosen by you':degraded?', because '+degraded:', because WebGL2 is unavailable')+'.';
+    else msg='Tier: static. One still frame, no animation loop'+(mqReduce.matches?', because your system asks for reduced motion':', chosen by you')+'.';
+    msg+=' Harmonic: '+preset.name+'.';
+    if(paused&&k!=='static')msg+=' Paused.';
+    status.textContent=msg;
+  }
+
+  function update(){
+    var s=tier()==='static';
+    if(s){tilt.x=tilt.y=goal.x=goal.y=0}
+    pauseBtn.disabled=s;
+    render();announce();schedule();
+  }
+
+  function steer(x,y){
+    if(tier()==='static'||paused)return;
+    goal.x=Math.max(-1,Math.min(1,x));goal.y=Math.max(-1,Math.min(1,y));
+  }
+  stage.addEventListener('pointermove',function(e){
+    if(!mqFine.matches||e.pointerType==='touch')return;
+    var r=stage.getBoundingClientRect();
+    steer((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
+  });
+  stage.addEventListener('pointerleave',function(){goal.x=goal.y=0});
+  stage.addEventListener('keydown',function(e){
+    var m={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.25],ArrowDown:[0,-.25]}[e.key];
+    if(!m||tier()==='static'||paused)return;
+    e.preventDefault();steer(goal.x+m[0],goal.y+m[1]);
+  });
+
+  var keys=[].slice.call(document.querySelectorAll('[data-p]'));
+  keys.forEach(function(b){b.addEventListener('click',function(){
+    preset=presets[b.dataset.p];
+    keys.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    render();announce();
+  })});
+  pauseBtn.addEventListener('click',function(){
+    paused=!paused;
+    pauseBtn.setAttribute('aria-pressed',String(paused));
+    pauseBtn.textContent=paused?'Resume':'Pause';
+    update();
+  });
+  quality.addEventListener('change',function(){
+    if(quality.value==='auto'&&degraded==='frames stayed above 24 ms')degraded='';
+    update();
+  });
+  mqReduce.addEventListener('change',update);
+  document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){onscreen=es[es.length-1].isIntersecting;schedule()}).observe(stage);
+  if('ResizeObserver' in window)new ResizeObserver(render).observe(stage);else addEventListener('resize',render);
+  glc.addEventListener('webglcontextlost',function(e){e.preventDefault();hasGL=false;update()});
+  glc.addEventListener('webglcontextrestored',function(){hasGL=initGL();update()});
+  update();
+})();
+</script>
+</body>
+</html>

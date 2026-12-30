@@ -1,0 +1,46 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:b43d7e18084c7052",
+    "version_id": "v2-coastal-crew-16x9",
+    "media_type": "image",
+    "sha256": "b43d7e18084c70529ac959b14a18909dac9bffa1f37f889ef2a2ae7868bddc02",
+    "local_path": "C:\\Users\\frank\\.t3\\worktrees\\frankx.ai-vercel-website\\b0f1c72c-672d27e200e9a1a1\\public\\images\\blog\\early-is-a-head-start-hero.webp",
+    "relative_path": "public/images/blog/early-is-a-head-start-hero.webp"
+  },
+  "generation": {
+    "provider": "gemini-image-generator + ffmpeg",
+    "model": "Native 16:9 widescreen expansion from Frank-supplied 'Futuristic Coastal Innovation Promenade-4.png'",
+    "prompt": "Ultra-crisp, hopeful, cinematic 16:9 widescreen hero illustration extending C:\\Users\\frank\\Downloads\\Futuristic Coastal Innovation Promenade-4.png: Frank (curly brown hair, trimmed beard, sunglasses, charcoal jacket, messenger bag) walking forward with two fellow human builders and four robot teammates (speckled white robot reaching toward orange butterfly, orange camera robot, starry deep-blue hooded robot reading map, blocky terracotta pixel robot) along a sunlit coastal innovation promenade. Curved glass labs, botanical biodome, sunny laptop terrace, solar arrays, wind turbines, rocky coastline, ocean, and distant stainless-steel orbital rocket launchpad at golden sunrise. Zero text, zero watermarks, zero logos. Exported via ffmpeg libwebp -quality 82 -compression_level 6.",
+    "negative_prompt": "text, watermarks, UI overlays, logos, dark purple cyberpunk neon, extra limbs, distorted hands or faces",
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "source_reference": "C:\\Users\\frank\\Downloads\\Futuristic Coastal Innovation Promenade-4.png",
+      "aspect_ratio": "16:9",
+      "native_dimensions": "1344x756",
+      "export_format": "webp",
+      "export_encoder": "ffmpeg -vf format=yuv420p -c:v libwebp -quality 82 -compression_level 6"
+    },
+    "output_paths": [
+      "public/images/blog/early-is-a-head-start-hero.webp"
+    ],
+    "created_at": "2026-12-27T03:29:46Z"
+  },
+  "agent": {
+    "coding_agent": "Antigravity (T3 Code) – Gemini Helium",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "summary": "Replaced cramped studio-crop hero with native 16:9 golden-hour coastal innovation promenade hero featuring Frank, two peers, and four robot teammates for content/blog/early-is-a-head-start-what-i-see-for-2027.mdx."
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Visually inspected at full 1344x756 resolution. Warm golden sunrise, clean proportions, all characters unobstructed, no text or watermarks, strong scroll-stop appeal."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1132,
+    "total": 1156,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 462,
+      "section": 466,
       "community": 17,
-      "tool": 79,
+      "tool": 91,
       "static": 15,
-      "blog": 306,
+      "blog": 309,
       "research": 23,
-      "guide": 52,
+      "guide": 57,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -1875,7 +1875,7 @@
     {
       "href": "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
       "title": "Higgsfield and ElevenLabs Black Friday 2026 deals",
-      "description": "Higgsfield Black Friday 2026: up to 75% off annual plans and ElevenLabs Creator at $99 for the first year. Prices, cost per output, and other AI deals.",
+      "description": "Archived November 2026 Black Friday breakdown for Higgsfield and ElevenLabs (promos ended Nov 28 and Dec 1). Includes ongoing cost-per-output math, calculator, and renewal checklist.",
       "tags": [
         "Black Friday",
         "Higgsfield",
@@ -2254,6 +2254,20 @@
       "type": "blog"
     },
     {
+      "href": "/blog/cost-per-verified-outcome-multi-model-routing-2027",
+      "title": "Cost per verified outcome: multi-model routing for 2027",
+      "description": "Stop pricing AI agents per token. Route across Tier 0 flash, Tier 1 build, and Tier 2 frontier models with real retry, caching, and verifier math.",
+      "tags": [
+        "ai-architecture",
+        "model-routing",
+        "unit-economics",
+        "evals",
+        "agents",
+        "2027"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/creator-intelligence-systems-2026",
       "title": "Why Every Creator Needs an Intelligence System in 2026",
       "description": "The creators who thrive in 2026 won't be those with the best tools—they'll be those with the best systems. Here's why personal AI intelligence systems are the new competitive advantage.",
@@ -2366,6 +2380,19 @@
         "rtx-5090",
         "creator-systems",
         "ai-hardware"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/early-is-a-head-start-what-i-see-for-2027",
+      "title": "Early is a head start: what I see for 2027",
+      "description": "Why family doubt is normal when you build with AI, why enterprise adoption lags the feed, five paid AI jobs for 2027, and a five-step Monday plan.",
+      "tags": [
+        "founder-journey",
+        "ai-agents",
+        "2027",
+        "building-in-public",
+        "ai-architecture"
       ],
       "type": "blog"
     },
@@ -3148,6 +3175,20 @@
         "Arcanea",
         "Starlight Intelligence",
         "Sovereignty"
+      ],
+      "type": "blog"
+    },
+    {
+      "href": "/blog/maker-checker-cross-vendor-agent-verification-2027",
+      "title": "Maker != Checker: cross-vendor agent verification",
+      "description": "Self-reviewing coding agents pass broken diffs. Bind exact-SHA verification to an independent model family, worktree isolation, and fail-closed gates.",
+      "tags": [
+        "ai-architecture",
+        "multi-agent",
+        "verification",
+        "evals",
+        "agent-safety",
+        "2027"
       ],
       "type": "blog"
     },
@@ -5348,6 +5389,14 @@
       "type": "section"
     },
     {
+      "href": "/deals",
+      "title": "Deals",
+      "tags": [
+        "deals"
+      ],
+      "type": "section"
+    },
+    {
       "href": "/design",
       "title": "Design",
       "type": "section"
@@ -6500,6 +6549,30 @@
       "type": "guide"
     },
     {
+      "href": "/guides/circle-community-onboarding",
+      "title": "Circle community onboarding for coaches and teachers",
+      "description": "Build a first week in Circle that takes a member from a welcome post to a revised lesson. Adapt Starlight’s four paths, review prompt and worked example.",
+      "tags": [
+        "Circle",
+        "Community",
+        "Coaching",
+        "Teaching"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/circle-mcp-ai-coach",
+      "title": "Set up Circle MCP and test an AI community coach",
+      "description": "Connect Circle MCP in read-only mode. Choose between an admin Bot and a member Avatar, test six coaching requests and hand sensitive work to a person.",
+      "tags": [
+        "Circle MCP",
+        "AI agents",
+        "Community",
+        "Coaching"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/claude-anthropic-guide",
       "title": "Claude AI Guide for Creators",
       "description": "Use Claude for writing, coding, and research synthesis with practical prompts, project workflows, and links to current Anthropic feature and plan guidance.",
@@ -6550,6 +6623,19 @@
         "skills",
         "devops",
         "agent-engineering"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/claude-opus-5-6-prompting-guide",
+      "title": "Claude Opus 5.6 prompting guide across API, Claude Code, and agent harnesses",
+      "description": "Configure Claude Opus 5.6 with calibrated effort, 128K streaming output, 1-hour caching, prefix-safe prompts, and separate rules for Claude Code vs the direct API.",
+      "tags": [
+        "Claude Opus 5.6",
+        "Prompt Engineering",
+        "Claude Code",
+        "Agent Harnesses",
+        "Anthropic"
       ],
       "type": "guide"
     },
@@ -6645,6 +6731,19 @@
         "agentic-systems",
         "skillforge",
         "operating-knowledge"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/glm-5-4-prompting-guide",
+      "title": "GLM-5.4 prompting guide for Loop Transformer reasoning and Generalized Coding",
+      "description": "Configure GLM-5.4 (754B Loop Transformer, 1M context, 128K output, vision/video) with temperature 1, top_p 0.95, clear_thinking false, tool_stream, and effort caps.",
+      "tags": [
+        "GLM-5.4",
+        "Z.ai",
+        "Loop Transformer",
+        "Generalized Coding",
+        "3D Codegen"
       ],
       "type": "guide"
     },
@@ -6770,6 +6869,19 @@
         "Personal Development",
         "Self-Leadership",
         "Decision Hygiene"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/kimi-k3-2-flash-prompting-guide",
+      "title": "Kimi K3.2 Flash prompting guide for 98% cache savings and safe agent loops",
+      "description": "Configure Kimi K3.2 Flash (1M context, text/image/video, $0.30/$1.20 MTok, $0.006 cached) by fixing default max effort, verbosity, and AGENTS.md scope overreach.",
+      "tags": [
+        "Kimi K3.2 Flash",
+        "Moonshot AI",
+        "Context Caching",
+        "AGENTS.md",
+        "OpenCode"
       ],
       "type": "guide"
     },
@@ -8256,6 +8368,15 @@
       "type": "tool"
     },
     {
+      "href": "/llm-hub/claude-fable-5-2",
+      "title": "Claude Fable 5.2 — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
       "href": "/llm-hub/claude-haiku-4-5",
       "title": "Claude Haiku 4.5 — Model Hub",
       "tags": [
@@ -8328,6 +8449,15 @@
       "type": "tool"
     },
     {
+      "href": "/llm-hub/claude-opus-5-6",
+      "title": "Claude Opus 5.6 — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
       "href": "/llm-hub/claude-sonnet-4-5",
       "title": "Claude Sonnet 4.5 — Model Hub",
       "tags": [
@@ -8357,6 +8487,15 @@
     {
       "href": "/llm-hub/claude-sonnet-5-5",
       "title": "Claude Sonnet 5.5 — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/claude-sonnet-5-6",
+      "title": "Claude Sonnet 5.6 — Model Hub",
       "tags": [
         "llm-hub",
         "model"
@@ -8562,6 +8701,15 @@
       "type": "tool"
     },
     {
+      "href": "/llm-hub/deepseek-v4-1-flash",
+      "title": "DeepSeek V4.1 Flash — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
       "href": "/llm-hub/deepseek-v4-pro-0813",
       "title": "DeepSeek V4 Pro 0813 — Model Hub",
       "tags": [
@@ -8625,6 +8773,33 @@
       "type": "tool"
     },
     {
+      "href": "/llm-hub/gemini-4-carbon",
+      "title": "Gemini 4 Carbon — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/gemini-4-hydrogen",
+      "title": "Gemini 4 Hydrogen — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/gemini-4-neon",
+      "title": "Gemini 4 Neon — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
       "href": "/llm-hub/gemini-omni-flash",
       "title": "Gemini Omni Flash — Model Hub",
       "tags": [
@@ -8636,6 +8811,15 @@
     {
       "href": "/llm-hub/gemma-4",
       "title": "Gemma 4 — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/glm-5-4",
+      "title": "GLM-5.4 — Model Hub",
       "tags": [
         "llm-hub",
         "model"
@@ -8663,6 +8847,24 @@
     {
       "href": "/llm-hub/gpt-6-1-sol",
       "title": "GPT-6.1 Sol — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/gpt-6-2-astra",
+      "title": "GPT-6.2 Astra — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/gpt-6-2-sol",
+      "title": "GPT-6.2 Sol — Model Hub",
       "tags": [
         "llm-hub",
         "model"
@@ -8769,6 +8971,15 @@
       "type": "tool"
     },
     {
+      "href": "/llm-hub/kimi-k3-2-flash",
+      "title": "Kimi K3.2 Flash — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
       "href": "/llm-hub/llama-4-maverick",
       "title": "Llama 4 Maverick — Model Hub",
       "tags": [
@@ -8834,6 +9045,15 @@
     {
       "href": "/llm-hub/qwen3-8-27b",
       "title": "Qwen3.8-27B — Model Hub",
+      "tags": [
+        "llm-hub",
+        "model"
+      ],
+      "type": "tool"
+    },
+    {
+      "href": "/llm-hub/qwen3-8-max",
+      "title": "Qwen 3.8 Max — Model Hub",
       "tags": [
         "llm-hub",
         "model"
@@ -9404,6 +9624,25 @@
     {
       "href": "/opus-pro",
       "title": "Opus Pro",
+      "type": "section"
+    },
+    {
+      "href": "/orchestrator-lab",
+      "title": "Orchestrator Lab",
+      "tags": [
+        "orchestrator",
+        "lab"
+      ],
+      "type": "section"
+    },
+    {
+      "href": "/orchestrator-lab/talks",
+      "title": "Talks",
+      "tags": [
+        "orchestrator",
+        "lab",
+        "talks"
+      ],
       "type": "section"
     },
     {
@@ -11491,6 +11730,12 @@
       "tags": [
         "workspace"
       ],
+      "type": "section"
+    },
+    {
+      "href": "/x",
+      "title": "X",
+      "tags": [],
       "type": "section"
     },
     {

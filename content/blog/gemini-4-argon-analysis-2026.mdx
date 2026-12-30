@@ -24,7 +24,7 @@ keywords:
   - gemini 4 argon benchmarks
   - starlight model arena round 6
 image: "/images/arena/r6-argon-model-arena-overview.svg"
-featured: true
+featured: false
 schema: ["Article", "FAQPage"]
 architectNote:
   recommendation: "Route 1M-context multimodal ingestion (whole repositories paired with video, audio, PDFs, or UI screenshots) and high-frequency TypeScript/UI builds to Gemini 4 Argon at $2.00/$10.00 per million tokens ($0.10/M cached input through 30 November 2026). Set thinking=high whenever policy pushback or specification auditing is required. Keep Claude Opus 5 and Claude Fable 5.1 on adversarial Crown Gate review and long-form editorial voice."
@@ -38,10 +38,8 @@ architectNote:
       pick: "Claude Opus 5 or Claude Fable 5.1 (or Argon with thinking=high)"
     - persona: "Long-form books & brand-critical prose"
       pick: "Claude Opus 5"
+lane: "editorial"
 ---
-
-# Gemini 4 Argon: 1M Multimodal Economics and Round 6 Arena Receipts
-
 **TL;DR.** Google DeepMind released **Gemini 4 Argon (`gemini-4-argon`)** in October 2026 as the flagship of the Gemini 4 line. It pairs a **1,048,576-token** native multimodal input window (text, vision, audio, video, and PDF) with a **65,536-token** default output limit (expandable to **1,000,000 tokens** via long decode continuation) at an introductory API rate of **$2.00 input / $10.00 output** per million tokens and a **95% cached-input discount ($0.10 per 1M)** through 30 November 2026. Unlike models that remain unmeasured in our catalog, we ran Gemini 4 Argon through **Starlight Model Arena Round 6** on 14 October 2026 ([view the JSON receipt](/research/arena-receipts/2026-10-14-r6-gemini-4-argon-proving-ground.json)). Argon passed **5/5 tasks** across Next.js 16 TypeScript row normalization, WCAG AA dark-mode UI synthesis, a 7-rule editorial constraint stack, provenance-boundary pushback, and Langfuse Cloud EU telemetry wiring.
 
 ---

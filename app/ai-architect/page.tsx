@@ -143,9 +143,16 @@ export default function AIArchitectPage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <a
+                href="#run"
+                className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-100 ${FOCUS_RING}`}
+              >
+                Run the free review
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
                 href={SKILL_PATH}
                 download
-                className={`inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-100 ${FOCUS_RING}`}
+                className={`inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50 ${FOCUS_RING}`}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Get the skill (MIT)
@@ -157,6 +164,10 @@ export default function AIArchitectPage() {
                 Read the field guide
               </Link>
             </div>
+            <p className="mt-5 text-sm leading-6 text-slate-400">
+              The review and the skill are free, and neither asks for your email. You can have the
+              result sent to you.
+            </p>
           </div>
 
           {/* Built from CHECKS so the index and the section below cannot disagree. */}
@@ -240,9 +251,9 @@ export default function AIArchitectPage() {
             Four answers in, one verdict out.
           </h2>
           <p className="mt-5 max-w-2xl leading-7 text-slate-400">
-            The same rubric the installable skill runs — deterministic, in your browser, and nothing
-            you enter leaves the page. Each option names the evidence it stands on, because a review
-            with no evidence is an opinion.
+            The same rubric the installable skill runs, worked out in your browser. Your
+            answers leave the page only when you ask for the result by email. Each option names the
+            evidence it stands on, because a review with no evidence is an opinion.
           </p>
           <div className="mt-12">
             <ReviewRunner />
@@ -318,7 +329,7 @@ curl -sSL https://www.frankx.ai${SKILL_PATH} \\
                 <div>
                   <dt className="font-mono text-xs text-emerald-300">Free, permanently</dt>
                   <dd className="mt-2 text-slate-400">
-                    The rubric, the skill file, the field guide, the diagrams. A rubric is only worth
+                    The rubric, the skill file, the field guide on this site, the diagrams. A rubric is only worth
                     something if it travels, and a paywall stops it travelling.
                   </dd>
                 </div>
@@ -327,6 +338,12 @@ curl -sSL https://www.frankx.ai${SKILL_PATH} \\
                   <dd className="mt-2 text-slate-400">
                     Applying it to a system with real constraints, real history, and a real team.
                     That is judgement rather than an artifact, and it does not compress into a file.
+                    <Link
+                      href="/work-with-me"
+                      className={`mt-3 block w-fit rounded-sm text-emerald-300 underline decoration-emerald-300/30 underline-offset-4 transition-colors hover:decoration-emerald-300 ${FOCUS_RING}`}
+                    >
+                      Ask for an architecture assessment, from €3,000
+                    </Link>
                   </dd>
                 </div>
               </dl>

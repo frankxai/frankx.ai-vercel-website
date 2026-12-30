@@ -261,7 +261,14 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
-          <p>&copy; {new Date().getFullYear()} Frank Riemer. All rights reserved.</p>
+          <div className="text-center sm:text-left">
+            <p>&copy; {new Date().getFullYear()} Frank Riemer. All rights reserved.</p>
+            <p className="mt-1">
+              <span className="whitespace-nowrap">Eenmanszaak, Amsterdam</span> ·{' '}
+              <span className="whitespace-nowrap">KvK 42186809</span> ·{' '}
+              <span className="whitespace-nowrap">BTW NL005565287B89</span>
+            </p>
+          </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" aria-label="Legal">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <span className="text-white/20" aria-hidden>·</span>

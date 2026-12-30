@@ -3,26 +3,26 @@ import type { Metadata } from 'next'
 import { designExperiments } from '@/lib/design-lab/experiments'
 
 const experimentCount = designExperiments.length
-const completedCount = designExperiments.filter(e => e.status === 'complete').length
 const totalEntries = designExperiments.reduce((sum, e) => sum + e.entries.length, 0)
 
 export const metadata: Metadata = {
-  title: 'Design Lab',
-  description: `${experimentCount} experiments where AI coding agents compete at design challenges. Side-by-side comparisons with ratings across design, code quality, accessibility, performance, and creativity. The best outputs become products.`,
+  title: 'Design Lab — Web Craft Arena & Living UI SDK',
+  description:
+    'Public benchmarks measuring raw one-shot models against SDK-assisted coding harnesses on real conversion, motion, and procedural 3D briefs, paired with an MIT and GSAP No-Charge shadcn component registry.',
   keywords: [
-    'AI design competition',
+    'AI web design benchmark',
+    'Web Craft Arena',
     'AI coding agents',
-    'design challenge',
-    'Claude Code design',
-    'v0 design',
-    'Cursor design',
-    'AI UI comparison',
-    'agent design benchmark',
+    'skill lift eval',
+    'GSAP UI components',
+    'shadcn registry',
+    'WebMCP',
     'FrankX design lab',
   ],
   openGraph: {
     title: 'Design Lab | FrankX.AI',
-    description: `${experimentCount} experiments. ${totalEntries} agent entries. AI coding agents compete at real design challenges.`,
+    description:
+      'Blind A/B web craft benchmarks with SHA-256 receipts and reduced-motion verified UI primitives.',
     type: 'website',
     url: `${siteConfig.url}/design-lab`,
     images: [
@@ -37,12 +37,14 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Design Lab | FrankX.AI',
-    description: `${experimentCount} experiments. ${completedCount} complete. AI agents compete at design.`,
+    description:
+      'Raw one-shot vs SDK-assisted web benchmarks with opaque-origin live sandboxes.',
     images: ['/images/brand/og-template.png'],
   },
   alternates: {
     canonical: './',
   },
+  // Kept noindex in this PR until sitemap-exclusions.mjs splits out the 13 legacy scratch subdirs.
   robots: { index: false, follow: false },
 }
 

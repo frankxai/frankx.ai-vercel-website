@@ -1,0 +1,159 @@
+---
+title: "GLM-5.4 prompting guide for Loop Transformer reasoning and Generalized Coding"
+description: "Configure GLM-5.4 (754B Loop Transformer, 1M context, 128K output, vision/video) with temperature 1, top_p 0.95, clear_thinking false, tool_stream, and effort caps."
+date: "2026-12-27"
+updated: "2026-12-27"
+author: "Frank Riemer"
+category: "AI Architecture"
+tags: ["GLM-5.4", "Z.ai", "Loop Transformer", "Generalized Coding", "3D Codegen"]
+keywords: ["glm-5.4 prompting guide", "glm-5.4 clear_thinking false", "glm-5.4 tool_stream", "loop transformer 754b", "generalized coding glm"]
+image: "/images/guides/model-playbooks/glm-5-4-cheat-card.png"
+decisions:
+  - audience: "Interactive 3D, shader, CAD, and video-as-code builders"
+    call: "adopt"
+    because: "GLM-5.4 pairs a 754B-class Loop Transformer (28 shared layers x 2 passes) with native video/image/file inputs and Generalized Coding strengths at $1.40/$4.40 per MTok."
+    source: "https://docs.z.ai/guides/llm/glm-5.4"
+  - audience: "Open-ended chat wrappers without token caps"
+    call: "wait"
+    because: "Z.ai documents overly long 'marathon thinking' loops on GLM-5.4 when reasoning_effort is left unpinned at max, delaying final output and increasing billed reasoning tokens."
+    source: "https://docs.z.ai/guides/llm/glm-5.4"
+  - audience: "Self-hosted open-weights engineering teams"
+    call: "adopt"
+    because: "Z.ai published open weights on Hugging Face (zai-org/GLM-5.4, -FP8, and -BF16), letting teams run private evaluations alongside hosted API endpoints."
+    source: "https://huggingface.co/zai-org/GLM-5.4"
+faqs:
+  - question: "What are the official recommended API settings for GLM-5.4?"
+    answer: "Per docs.z.ai verified December 27, 2026: temperature: 1, top_p: 0.95, thinking: { type: 'enabled', clear_thinking: false }, stream: true, and tool_stream: true. Pin reasoning_effort explicitly (low, high, or max) rather than letting open-ended prompts default to max."
+  - question: "Can you disable thinking mode on GLM-5.4?"
+    answer: "No. Z.ai's documentation states thinking.type only supports enabled on GLM-5.4 (forced thinking). Sending disabled causes an API error because the Loop Transformer architecture relies on active thinking."
+  - question: "Why must clients preserve reasoning_content across turns?"
+    answer: "With Preserved Thinking enabled by default on GLM-5.4 (clear_thinking: false), the model expects consecutive reasoning_content blocks returned verbatim and in original order together with tool results. Dropping or reordering them degrades both reasoning continuity and KV cache hit rates."
+  - question: "How does the GLM-5.4 Loop Transformer work?"
+    answer: "GLM-5.4 adapts a 750B-class GLM-5 base by running 28 weight-shared middle layers across two iterations with independent per-token gates (gated progressive updates), a hybrid KV cache (cross-loop sparse sharing plus a local sliding window), and sparse attention index reuse."
+  - question: "What does Z.ai mean by Generalized Coding on GLM-5.4?"
+    answer: "Using code as the substrate beyond traditional software engineering: generating and editing video programmatically, building complete interactive games, writing custom GLSL/WebGL 3D scenes, and authoring engineering CAD models such as FreeCAD scripts."
+  - question: "What is GLM-5.4 API pricing and throughput?"
+    answer: "Z.ai international API pricing verified via models.dev is $1.40 per MTok input, $4.40 per MTok output, and $0.26 per MTok cached input read, with 1M context and 128K (131,072) max output. Z.ai reports up to 200 tokens/s off-peak and 70 to 80 tokens/s at peak load."
+---
+
+GLM-5.4 (`glm-5.4`, released November 23, 2026) is Z.ai's 754B-class Loop Transformer with a 1M-token context window, 128K max output, native video/image/text/file inputs, and `$1.40 / $4.40` per MTok pricing (`$0.26` cached read). Because thinking is forced on and open-ended prompts can trigger "marathon thinking" loops, sharp configuration beats long prompt essays every time.
+
+Grab the copyable prompt sheet, Z.ai API payload, and Generalized Coding brief template at [frankx.ai/x/glm-5-4-prompt-sheet](/x/glm-5-4-prompt-sheet).
+
+![GLM-5.4 one-page dark editorial cheat card showing Loop Transformer specs, Z.ai API config, traps, and harness matrix](/images/guides/model-playbooks/glm-5-4-cheat-card.png)
+
+## TL;DR config and traps table
+
+| Spec or parameter | Verified value (Dec 2026) | Production trap | Exact fix | Official source |
+| --- | --- | --- | --- | --- |
+| Model ID / weights | `glm-5.4` · `zai-org/GLM-5.4` (`-FP8`, `-BF16`) | Treating GLM-5.4 like a non-thinking chat model | Configure reasoning and streaming fields explicitly | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
+| Sampling | `temperature: 1`, `top_p: 0.95` | Over-clamping temperature to `0.0` fighting recommended Loop sampling | Keep Z.ai defaults (`1` / `0.95`) unless an eval proves otherwise | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
+| Thinking mode | `thinking: { type: "enabled", clear_thinking: false }` | Sending `thinking.type: "disabled"` errors; stripping `reasoning_content` breaks cache | Always keep `enabled` and return unmodified `reasoning_content` verbatim | [Thinking Mode docs](https://docs.z.ai/guides/capabilities/thinking-mode) |
+| Streaming | `stream: true` and `tool_stream: true` | Enabling only `stream: true` stalls real-time tool argument accumulation | Enable both flags on every agentic streaming request | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
+| Reasoning effort | `low` / `high` / `max` (unpinned defaults to `max`) | Open-ended prompts can enter overly long "marathon thinking" loops that delay final output and increase billed reasoning tokens | Pin `reasoning_effort`, bound `max_tokens`, and define a concrete finish artifact | [Z.ai GLM-5.4 docs](https://docs.z.ai/guides/llm/glm-5.4) |
+| Pricing / speed | `$1.40` in · `$4.40` out · `$0.26` cached · 200 tok/s off-peak (70–80 peak) | Leaving long-chain loops unbounded on peak queues | Split large builds into artifact-per-turn checkpoints | [models.dev catalog](https://models.dev/api.json) |
+
+## How the Loop Transformer changes prompting
+
+Instead of stacking more unique parameter layers, GLM-5.4 takes a 750B-class GLM-5 base and executes **28 weight-shared middle layers across two iterations**. Three engineering choices keep cost manageable at 1M context:
+
+- **Gated progressive updates:** independent per-token gates control how much each pass writes back into the residual stream. Pass 1 gathers global context conservatively; Pass 2 opens the gate to refine predictions.
+- **Hybrid KV cache:** Pass 2 reuses the sparse KV cache selected during Pass 1 and keeps only a local sliding window for the second pass, avoiding doubled full-context KV memory.
+- **Sparse attention index reuse:** Pass 2 reuses Pass 1's sparse attention indices with zero extra indexing overhead.
+
+In Z.ai's controlled 30B iso-parameter ablation, looping shifted reasoning inward—cutting explicit chain-of-thought output length by 10 to 14 percent on several math and scientific benchmarks while raising long-chain accuracy. In production on the 754B flagship, Z.ai still flags one major limitation: **marathon thinking loops** on ambiguous tasks.
+
+## Exact Z.ai API configuration
+
+```json
+{
+  "model": "glm-5.4",
+  "temperature": 1,
+  "top_p": 0.95,
+  "reasoning_effort": "high",
+  "max_tokens": 32768,
+  "stream": true,
+  "tool_stream": true,
+  "thinking": {
+    "type": "enabled",
+    "clear_thinking": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "<artifact spec + stop check>"
+    }
+  ]
+}
+```
+
+### Preserved Thinking rule (do not break this in your client)
+
+GLM-5.4 turns on **Preserved Thinking** by default across all endpoints (`clear_thinking: false`). Whenever your agent loop receives tool results and calls the next turn:
+
+1. Return every consecutive `reasoning_content` block generated by the model verbatim and in the exact original sequence.
+2. Never trim, summarize, reorder, or rewrite prior `reasoning_content` blocks—doing so degrades both reasoning continuity and KV cache hit rates.
+3. For OpenAI-compatible streaming parsers, accumulate `tool_call` argument fragments by tool-call index while `tool_stream: true` is active.
+
+### Stop marathon thinking before it stalls output
+
+Open-ended requests ("design an awesome 3D experience and make it better") invite GLM-5.4's loop into what Z.ai describes as overly long "marathon thinking" loops—delaying final output and increasing billed reasoning tokens before emitting runnable code. Constrain every turn with three anchors:
+
+- **Explicit effort + cap:** set `reasoning_effort: "high"` (or `"low"` for routine edits) and cap `max_tokens` (for example `16384` or `32768` per milestone; reserve `131072` only for monolithic final builds).
+- **Single runnable artifact:** name the exact output file, library, and runtime (`"One self-contained HTML file using Three.js WebGL2 with orbit controls and FPS overlay"`).
+- **Concrete stop condition:** tell it to stop once the artifact builds and passes the named check—do not ask for endless aesthetic reflection in the same turn.
+
+## Generalized Coding in practice
+
+Z.ai positions GLM-5.4 around **Generalized Coding**: treating executable code as the universal substrate for digital and physical artifacts. The official launch examples highlight three lanes where this shines:
+
+1. **Interactive 3D and custom GLSL shaders:** procedural geometry, mathematical environments, lighting rigs, and real-time browser canvases without hunting for external asset packs.
+2. **Engineering CAD and mechanical scripts:** parametric FreeCAD modeling, dimensional assemblies, and reproducible geometry scripts.
+3. **Programmatic video and motion artifacts:** code-driven timelines, React/Remotion compositions, SVG choreography, and automated render scripts paired with native video/image input checks.
+
+Pair Generalized Coding with an inspection step: generate the code with GLM-5.4, render a frame or run the build in headless Chromium / FreeCAD / Remotion, and feed the captured screenshot back in using `image_url` blocks (`messages[].content[]`) for one bounded refinement pass.
+
+## Harness matrix
+
+| Harness | Primary job for GLM-5.4 | Config surface (`AGENTS.md` / `SKILL.md` / API) | Exact configuration rule |
+| --- | --- | --- | --- |
+| Direct API | Interactive visual/3D/GLSL/CAD artifacts, multimodal codegen | Raw JSON request + bounded stop condition | `temperature: 1`, `top_p: 0.95`, `thinking.type: "enabled"`, `clear_thinking: false`, `stream: true`, `tool_stream: true` |
+| OpenCode / OmO / Ruflo | Long-chain refactors and visual prototype loops | `AGENTS.md` + client-side `reasoning_content` preservation | Verify your OpenAI-compatible client preserves unmodified `reasoning_content` across tool calls |
+| GLM Coding Plan | Daily interactive coding (Z.ai grants 1.5x GLM-5.3 weekly quota) | Repo rules + milestone-per-turn workflow | Break ambitious builds into file-by-file checkpoints to avoid runaway turns |
+| Antigravity | Visual/shader builder paired with rendered PNG inspection | `SKILL.md` visual & motion rubric | Render outputs via headless browser and inspect frames before accepting |
+| Claude Code / Codex | Independent review and architecture gate over GLM artifacts | Review brief + exact SHA + build output | Pair GLM-5.4 artifact building with [Claude Opus 5.6](/guides/claude-opus-5-6-prompting-guide) or Codex verification |
+
+## Starlight Kernel overlay
+
+Keep this overlay crisp so the Loop Transformer spends its depth on engineering correctness instead of narration:
+
+```text
+EXECUTION CONTRACT — GLM-5.4
+1. Bounded thinking: pin effort to decisions that change the runnable artifact. Stop reflecting once constraints, interfaces, and failure modes are settled.
+2. Preserved continuity: assume prior reasoning_content remains intact; build forward without repeating completed analysis.
+3. Generalized Coding output: prefer one runnable, deterministic artifact (HTML/WebGL/GLSL, Python CAD, TypeScript, Remotion) over conceptual prose.
+4. Verification gate: name the exact build/render check required, handle image/video inputs via concrete observations, and emit zero fabricated benchmarks or placeholder stubs.
+```
+
+## Founder and AI Architect workflow
+
+Where GLM-5.4 earns its seat inside a multi-model stack:
+
+1. **Architecture and constraints:** define the schema, visual rubric, and stop condition with [Claude Opus 5.6](/guides/claude-opus-5-6-prompting-guide).
+2. **Artifact creation:** pass that tight spec to **GLM-5.4** (`temperature: 1`, `top_p: 0.95`, `clear_thinking: false`, `reasoning_effort: "high"`, bounded `max_tokens`) to build the interactive 3D/WebGL/CAD/video artifact in one pass.
+3. **Bulk indexing and tests:** hand parallel repository search, metadata tagging, and fixture generation to [Kimi K3.2 Flash](/guides/kimi-k3-2-flash-prompting-guide) (`$0.006` cached read).
+4. **Independent sign-off:** inspect the rendered frames and run cross-harness checks; track pending benchmark receipt slots in the [Starlight Model Arena](/research/model-arena).
+
+**GenCreator note for multimodal creative workflows:** Generalized Coding bridges engineering and visual media cleanly—GLM-5.4 turns a brief into parametric SVG motion, custom GLSL scenes, interactive launch demos, or Remotion video pipelines, while native video/image inputs let it inspect rendered output in the loop. Keep typography exact in code overlays rather than relying on raster text generation.
+
+## Build the full workflow in the Inner Circle
+
+Want ready-to-run Generalized Coding briefs, multi-model routing matrices, and weekly engineering teardowns? Join the [FrankX Inner Circle](/inner-circle).
+
+## Verified sources (checked 2026-12-27)
+
+- [GLM-5.4 Overview & API Guide — Z.ai Docs](https://docs.z.ai/guides/llm/glm-5.4)
+- [Thinking Mode & Preserved Thinking — Z.ai Docs](https://docs.z.ai/guides/capabilities/thinking-mode)
+- [GLM-5.4 Launch Blog — Z.ai](https://z.ai/blog/glm-5.4)
+- [zai-org/GLM-5.4 Open Weights — Hugging Face](https://huggingface.co/zai-org/GLM-5.4)
+- [models.dev public catalog](https://models.dev/api.json)

@@ -1,0 +1,24 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/amsterdam-rooftop-horizon-hero.webp",
+  "source_file": "FrankX-Archive-15.png",
+  "source_sha256": "cbd5de3c19b43e9b9618f0a3b8ff4ae5f20f0ca08b5bb6b024fac37a18938a1d",
+  "rendition_sha256": "c3d4b8682aeb4e81cb1bc991947441fc5780111aebd8b01d87fca7dd01846ea0",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 123.8,
+  "transform": "softExtend_16x9_y0.34",
+  "characters": [
+    "mini-frank",
+    "ceramic-cam",
+    "copper-scout",
+    "coral-lobster"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2026_12_26",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 \u2014 Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/FrankX-Archive-15.png",
+  "created_at": "2026-12-26",
+  "tool": "ffmpeg-8.1.1-libwebp"
+}

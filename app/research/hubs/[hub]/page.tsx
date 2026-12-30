@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react";
 import { researchHubs, domainsForHub } from "@/lib/research/hubs";
+import { getBlogSlugsForHub } from "@/lib/research/blog-domain-map";
+import { getBlogPost } from "@/lib/blog";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import ResearchModelWatch from "../../research-model-watch";
 
@@ -34,6 +36,11 @@ export default async function ResearchTopicHub({ params }: Props) {
   const entry = researchHubs.find((h) => h.slug === hub);
   if (!entry) notFound();
   const domains = domainsForHub(entry.category);
+  const relatedArticles = getBlogSlugsForHub(hub)
+    .map((slug) => getBlogPost(slug))
+    .filter((post): post is NonNullable<ReturnType<typeof getBlogPost>> =>
+      Boolean(post && post.draft !== true && post.noindex !== true)
+    );
   return (
     <main className="min-h-screen bg-[#0a0a0b] pb-20 pt-28 text-white md:pt-36">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -115,6 +122,44 @@ export default async function ResearchTopicHub({ params }: Props) {
         </section>
       </div>
       {hub === "frontier-ai" && <ResearchModelWatch />}
+      {relatedArticles.length > 0 && (
+        <section
+          aria-labelledby="hub-articles-title"
+          className="mx-auto mt-16 max-w-7xl border-t border-white/10 px-4 pt-12 sm:px-6 lg:px-8"
+        >
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-300">
+            Field guides &amp; benchmarks
+          </p>
+          <h2 id="hub-articles-title" className="mt-2 text-2xl font-semibold text-white">
+            Applied architecture articles
+          </h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {relatedArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/blog/${article.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 transition-colors hover:border-emerald-300/35 hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-emerald-300"
+              >
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300/85">
+                    {article.category} · {article.readingTime}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold leading-snug text-white group-hover:text-emerald-300">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/60">
+                    {article.description}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+                  Read field guide
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <nav
         aria-label="Related research hubs"
         className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8"
