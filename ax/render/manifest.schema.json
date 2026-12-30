@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlight.dev/schemas/ax-manifest.v1.json",
+  "title": "AX site manifest",
+  "description": "One file per public estate surface. Every agent-facing artifact (robots.txt, llms.txt, ai-catalog.json, JSON-LD, answer block, MCP card) is rendered from this, so a fact is written once and cannot drift between surfaces.",
+  "type": "object",
+  "required": ["id", "canonical", "name", "oneLiner", "audience", "status", "pricing", "answer"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "canonical": { "type": "string", "format": "uri" },
+    "name": { "type": "string", "minLength": 2 },
+    "oneLiner": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 220,
+      "description": "One sentence an agent can quote. No slogans."
+    },
+    "audience": { "type": "string", "minLength": 10 },
+    "category": { "type": "string" },
+    "status": {
+      "enum": ["live", "waitlist", "coming-soon", "parked", "retired"]
+    },
+    "brand": { "type": "string" },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legalName": { "type": "string" },
+        "founder": { "type": "string" },
+        "location": { "type": "string" },
+        "email": { "type": "string" },
+        "sameAs": { "type": "array", "items": { "type": "string", "format": "uri" } }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["model"],
+      "additionalProperties": false,
+      "description": "AR-READ-11. 'quote' is legal but flagged: agents hedge or punt when no number exists.",
+      "properties": {
+        "model": { "enum": ["free", "paid", "freemium", "quote", "none"] },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "freeTier": { "type": "boolean" },
+        "fromPrice": { "type": ["number", "null"] },
+        "period": { "enum": ["month", "year", "once", "seat", "day"] },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": ["number", "null"] },
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "period": { "enum": ["month", "year", "once", "seat", "day"] },
+              "limits": { "type": "string" },
+              "includes": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": ["what", "who", "start"],
+      "additionalProperties": false,
+      "description": "AR-READ-04. The facts an agent must be able to state without guessing.",
+      "properties": {
+        "what": { "type": "string", "minLength": 40 },
+        "who": { "type": "string", "minLength": 20 },
+        "notFor": { "type": "string" },
+        "start": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "limits": { "type": "array", "items": { "type": "string" } },
+        "setupTime": { "type": "string" },
+        "requirements": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "docs": { "type": "string" },
+        "pricing": { "type": "string" },
+        "blog": { "type": "string" },
+        "changelog": { "type": "string" },
+        "status": { "type": "string" },
+        "contact": { "type": "string" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "AR-ACT-10. Without one of these an agent can read the site but cannot finish a task.",
+      "properties": {
+        "mcp": { "type": ["string", "null"] },
+        "cli": { "type": ["string", "null"] },
+        "openapi": { "type": ["string", "null"] },
+        "serverCard": { "type": ["string", "null"] },
+        "auth": { "enum": ["none", "byok", "oauth", "account", "unsupported"] },
+        "actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["href", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "href": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "additionalProperties": false,
+        "properties": {
+          "q": { "type": "string" },
+          "a": { "type": "string" }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privatePaths": { "type": "array", "items": { "type": "string" } },
+        "training": {
+          "enum": ["allow", "search-only"],
+          "description": "search-only blocks GPTBot/Google-Extended/CCBot (training crawlers) while keeping OAI-SearchBot, Claude-SearchBot, Claude-User, ChatGPT-User and the wildcard search path open."
+        },
+        "publicApiPaths": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ on:
       - 'lib/**'
       - 'content/**'
       - 'data/**'
+      - 'ax/**'
       - 'public/**'
       - 'scripts/**'
       - 'styles/**'

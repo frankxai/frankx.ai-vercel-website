@@ -107,7 +107,7 @@ const sharedHeaders = {
   'X-Content-Type-Options': 'nosniff',
 }
 
-function taggedResponse(method: 'GET' | 'HEAD', body: string, contentType: string, ifNoneMatch: string | null): Response {
+export function taggedResponse(method: 'GET' | 'HEAD', body: string, contentType: string, ifNoneMatch: string | null): Response {
   const etag = entityTag(body)
   const headers = { ...sharedHeaders, 'Content-Type': contentType, ETag: etag }
   if (matchesTag(ifNoneMatch, etag)) {
