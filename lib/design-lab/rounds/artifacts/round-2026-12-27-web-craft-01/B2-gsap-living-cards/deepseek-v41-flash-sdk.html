@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Living motion card system — Starlight</title>
+<meta name="description" content="Three Starlight capabilities as motion cards. Open one with a click or the keyboard to inspect how it works in the repo.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<script>
+  document.documentElement.dataset.reduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'true' : 'false';
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Living motion card system",
+  "description": "Three Starlight capabilities as motion cards. Open one with a click or the keyboard to inspect how it works in the repo.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Context ledger" },
+      { "@type": "ListItem", "position": 2, "name": "Cross-provider PR gate" },
+      { "@type": "ListItem", "position": 3, "name": "Living design contract" }
+    ]
+  }
+}
+</script>
+<style>
+:root{
+  --canvas:#09090b;
+  --surface:#111114;
+  --surface-2:#0c0c10;
+  --ink:#f4f4f5;
+  --muted:#a1a1aa;
+  --soft:#d4d4d8;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --emerald:#10b981;
+  --emerald-bright:#34d399;
+  --amber:#f59e0b;
+  --focus:#34d399;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(820px 480px at 12% -8%,rgba(16,185,129,0.11),transparent 62%),
+    radial-gradient(720px 440px at 96% 6%,rgba(245,158,11,0.06),transparent 60%),
+    var(--canvas);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.backdrop{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 12%,transparent 76%);
+  mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 12%,transparent 76%);
+}
+.page{position:relative;z-index:1}
+.wrap{
+  width:100%;max-width:1120px;margin-inline:auto;
+  padding-left:max(clamp(20px,4.5vw,40px),env(safe-area-inset-left));
+  padding-right:max(clamp(20px,4.5vw,40px),env(safe-area-inset-right));
+}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(9,9,11,0.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;color:var(--ink)}
+.brand .mark{color:var(--emerald-bright);flex:none}
+.bar__meta{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* intro */
+.intro{padding-top:clamp(44px,7vw,80px);padding-bottom:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,0.03);font-family:var(--mono);font-size:13px;color:var(--soft)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 0 3px rgba(52,211,153,0.16);flex:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.04;letter-spacing:-0.02em;margin:0 0 16px}
+.lede{font-size:clamp(1.0625rem,1.4vw,1.2rem);line-height:1.58;color:var(--soft);max-width:58ch;margin:0}
+.toggle-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.toggle{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;
+  border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,0.03);
+  color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;
+  transition:border-color 140ms ease,background-color 140ms ease;
+}
+.toggle__dot{width:9px;height:9px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 0 3px rgba(52,211,153,0.18);flex:none;transition:background-color 160ms ease,box-shadow 160ms ease}
+[data-reduced="true"] .toggle__dot{background:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,0.18)}
+.toggle-hint{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+/* cards grid */
+.cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin-top:34px;margin-bottom:clamp(48px,8vw,96px);
+}
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr}
+}
+
+.card{
+  --accent:var(--emerald);--accent-soft:rgba(16,185,129,0.5);--accent-rgb:16,185,129;
+  position:relative;
+  display:flex;
+  min-height:310px;
+  padding:22px;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0)),var(--surface);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform 180ms cubic-bezier(0.22,1,0.36,1),border-color 160ms ease;
+}
+.card--contract{
+  --accent:#f59e0b;--accent-soft:rgba(245,158,11,0.5);--accent-rgb:245,158,11;
+}
+.card.is-open{border-color:var(--accent-soft)}
+.card__sheen{
+  position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),0.16),transparent 62%);
+  opacity:0;transition:opacity 180ms ease;
+}
+.card__inner{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:12px;
+  width:100%;min-width:0;
+}
+.card__meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.card__kind{color:var(--accent)}
+.card__title{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2vw,1.7rem);line-height:1.15;letter-spacing:-0.01em;margin:0}
+.card__summary{margin:0;color:#b9b9c2;font-size:16px;line-height:1.6;max-width:34ch}
+.card__motif{
+  margin-top:auto;padding-top:10px;height:104px;color:var(--accent);
+  transform:translate3d(calc(var(--px,0) * 6px),calc(var(--py,0) * 6px),0);
+}
+.card__motif svg{display:block;width:100%;height:100%}
+.card__trigger{
+  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+  min-height:44px;padding:0;margin-top:2px;
+  border:0;background:none;color:var(--accent);
+  font-family:var(--sans);font-size:16px;font-weight:600;line-height:1;cursor:pointer;
+}
+.card__trigger::after{content:"";position:absolute;inset:0;border-radius:18px}
+.chev-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--accent-soft);
+  transition:transform 220ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease;
+}
+.chev-wrap svg{width:14px;height:14px;display:block}
+.card.is-open .chev-wrap{transform:rotate(180deg);background:rgba(var(--accent-rgb),0.14)}
+.card:has(.card__trigger:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.card:has(.card__trigger:focus-visible) .card__trigger:focus-visible{outline:none}
+
+/* detail panel */
+.detail{
+  grid-column:1 / -1;
+  position:relative;
+  min-width:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0)),var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+}
+.detail[hidden]{display:none}
+.detail::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--accent,var(--emerald)),transparent 72%);
+  opacity:0.85;
+}
+.detail--contract{--accent:#f59e0b}
+.detail__inner{
+  padding:clamp(22px,4vw,36px);
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:clamp(24px,4vw,44px);
+}
+@media (max-width:820px){.detail__inner{grid-template-columns:1fr}}
+.detail__top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.detail__kicker{margin:0;font-family:var(--mono);font-size:13px;color:var(--accent,var(--emerald-bright))}
+.detail__close{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 16px;border-radius:10px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,0.03);
+  color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.detail h3{
+  font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.01em;
+  color:var(--muted);margin:22px 0 8px;
+}
+.detail h3:first-of-type{margin-top:14px}
+.detail__main p{margin:0;color:var(--soft);font-size:16px;line-height:1.65;max-width:60ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:step}
+.flow li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;color:var(--soft);font-size:16px;line-height:1.55}
+.flow li::before{
+  counter-increment:step;content:counter(step);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:8px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,0.02);
+  font-family:var(--mono);font-size:12.5px;color:var(--accent,var(--emerald-bright));
+}
+.code{
+  margin:0 0 14px;padding:14px 16px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7;color:#d7f5e9;
+  white-space:pre;
+}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{
+  font-family:var(--mono);font-size:13px;color:var(--soft);
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,0.02);
+}
+
+/* footer */
+.site-footer{
+  border-top:1px solid var(--line);
+  padding-top:26px;padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  color:var(--muted);font-size:14px;
+}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+
+/* hover — fine pointers only */
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .card.is-open:hover{border-color:var(--accent-soft)}
+  .card:hover .card__sheen{opacity:1}
+  .toggle:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.3)}
+  .detail__close:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.3)}
+  .brand:hover{color:#fff}
+}
+
+/* reduced motion preview and OS reduced motion */
+@media (hover:hover) and (pointer:fine){
+  [data-reduced="true"] .card:hover{transform:none}
+}
+[data-reduced="true"] .card__sheen{opacity:0 !important}
+[data-reduced="true"] .card__motif{transform:none !important}
+[data-reduced="true"] *,
+[data-reduced="true"] *::before,
+[data-reduced="true"] *::after{
+  transition-duration:0.001ms !important;
+  animation-duration:0.001ms !important;
+  animation-iteration-count:1 !important;
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.toggle,.chev-wrap,.card__sheen,.toggle__dot{transition:none !important}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="page">
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+        Starlight · Living design
+      </a>
+      <span class="bar__meta">Motion system</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Three-card showcase</p>
+      <h1 id="page-title">Living motion card system</h1>
+      <p class="lede">Three Starlight capabilities as motion cards. Open one with a click or the keyboard to inspect how it works in the repo.</p>
+      <div class="toggle-row">
+        <button class="toggle" type="button" id="rm-toggle" aria-pressed="false">
+          <span class="toggle__dot" aria-hidden="true"></span>
+          <span id="rm-text">Reduced motion preview: off</span>
+        </button>
+        <p class="toggle-hint">Compare live motion with the static reduced-motion state. Escape closes an open card and returns focus.</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Capability cards">
+      <div class="cards" id="card-grid">
+
+        <article class="card card--ledger" data-card="ledger">
+          <div class="card__sheen" aria-hidden="true"></div>
+          <div class="card__inner">
+            <div class="card__meta"><span class="card__idx">01</span><span class="card__kind">ledger</span></div>
+            <h2 class="card__title" id="t-ledger">Context ledger</h2>
+            <p class="card__summary">Every agent run appends one JSONL receipt: lane, repo, files touched, and the reviewer who signed it.</p>
+            <div class="card__motif" aria-hidden="true">
+              <svg viewBox="0 0 260 84" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="1" y="4" width="258" height="17" rx="5" opacity="0.9"/>
+                  <rect x="1" y="26" width="258" height="17" rx="5" opacity="0.34"/>
+                  <rect x="1" y="48" width="258" height="17" rx="5" opacity="0.34"/>
+                  <rect x="1" y="70" width="258" height="11" rx="5" opacity="0.16"/>
+                </g>
+                <g fill="currentColor">
+                  <circle cx="15" cy="12.5" r="3" opacity="0.95"/>
+                  <rect x="27" y="10" width="46" height="5" rx="2.5" opacity="0.8"/>
+                  <rect x="85" y="10" width="70" height="5" rx="2.5" opacity="0.38"/>
+                  <rect x="165" y="10" width="34" height="5" rx="2.5" opacity="0.6"/>
+                  <circle cx="15" cy="34.5" r="3" opacity="0.4"/>
+                  <rect x="27" y="32" width="58" height="5" rx="2.5" opacity="0.36"/>
+                  <rect x="97" y="32" width="44" height="5" rx="2.5" opacity="0.22"/>
+                  <circle cx="15" cy="56.5" r="3" opacity="0.4"/>
+                  <rect x="27" y="54" width="38" height="5" rx="2.5" opacity="0.36"/>
+                  <rect x="77" y="54" width="82" height="5" rx="2.5" opacity="0.22"/>
+                </g>
+              </svg>
+            </div>
+            <button class="card__trigger" id="b-ledger" data-card="ledger" type="button" aria-expanded="false" aria-controls="p-ledger">
+              <span class="card__verb">Inspect</span><span class="sr-only"> Context ledger</span>
+              <span class="chev-wrap" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="card card--gate" data-card="gate">
+          <div class="card__sheen" aria-hidden="true"></div>
+          <div class="card__inner">
+            <div class="card__meta"><span class="card__idx">02</span><span class="card__kind">gate</span></div>
+            <h2 class="card__title" id="t-gate">Cross-provider PR gate</h2>
+            <p class="card__summary">The harness that wrote a pull request cannot sign it off. A different provider reads the head commit first.</p>
+            <div class="card__motif" aria-hidden="true">
+              <svg viewBox="0 0 260 84" focusable="false">
+                <line x1="62" y1="42" x2="110" y2="42" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.55"/>
+                <line x1="150" y1="42" x2="198" y2="42" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.55"/>
+                <circle cx="40" cy="42" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M32 42l6 6 11-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="130" cy="42" r="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7"/>
+                <circle cx="130" cy="42" r="4" fill="currentColor" opacity="0.8"/>
+                <circle cx="220" cy="42" r="20" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+                <path d="M212 42l6 6 11-13" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <button class="card__trigger" id="b-gate" data-card="gate" type="button" aria-expanded="false" aria-controls="p-gate">
+              <span class="card__verb">Inspect</span><span class="sr-only"> Cross-provider PR gate</span>
+              <span class="chev-wrap" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="card card--contract" data-card="contract">
+          <div class="card__sheen" aria-hidden="true"></div>
+          <div class="card__inner">
+            <div class="card__meta"><span class="card__idx">03</span><span class="card__kind">contract</span></div>
+            <h2 class="card__title" id="t-contract">Living design contract</h2>
+            <p class="card__summary">One written contract per surface: tokens, motion durations, mobile rules, and the checks that enforce them.</p>
+            <div class="card__motif" aria-hidden="true">
+              <svg viewBox="0 0 260 84" focusable="false">
+                <text x="4" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="currentColor" opacity="0.92">Aa</text>
+                <g fill="currentColor">
+                  <rect x="128" y="12" width="124" height="8" rx="4" opacity="0.78"/>
+                  <rect x="128" y="30" width="86" height="8" rx="4" opacity="0.45"/>
+                  <rect x="128" y="48" width="106" height="8" rx="4" opacity="0.3"/>
+                  <rect x="128" y="66" width="58" height="8" rx="4" opacity="0.2"/>
+                </g>
+                <line x1="4" y1="70" x2="254" y2="70" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+              </svg>
+            </div>
+            <button class="card__trigger" id="b-contract" data-card="contract" type="button" aria-expanded="false" aria-controls="p-contract">
+              <span class="card__verb">Inspect</span><span class="sr-only"> Living design contract</span>
+              <span class="chev-wrap" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </div>
+        </article>
+
+        <section class="detail detail--ledger" id="p-ledger" role="region" aria-labelledby="t-ledger" hidden>
+          <div class="detail__inner">
+            <div class="detail__main">
+              <div class="detail__top">
+                <p class="detail__kicker">01 · ledger</p>
+                <button class="detail__close" type="button">Close<span class="sr-only"> Context ledger panel</span></button>
+              </div>
+              <h3>What it does</h3>
+              <p>Every agent run appends one JSONL row to a shared ledger: lane, repo, files touched, the check result, and the reviewer who signed it. Any agent or person can grep the ledger to see what happened without reading a chat log.</p>
+              <h3>How it runs</h3>
+              <ol class="flow">
+                <li>Claim a lane with a scope, repo, path globs, and a time limit.</li>
+                <li>Write while the lane is live; ownership is checked before each write.</li>
+                <li>Append a receipt when the slice closes, with the result path attached.</li>
+              </ol>
+            </div>
+            <aside class="detail__side" aria-label="Example receipt and signals">
+              <h3>Example ledger row</h3>
+              <pre class="code"><code>{
+  "lane": "agent/claude/ledger-retry",
+  "files": ["tools/lane.mjs"],
+  "verdict": "pass",
+  "reviewer": "codex"
+}</code></pre>
+              <ul class="chips" aria-label="Signals">
+                <li>Append-only</li>
+                <li>JSONL</li>
+                <li>Lane ownership</li>
+                <li>Stable exit codes</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="detail detail--gate" id="p-gate" role="region" aria-labelledby="t-gate" hidden>
+          <div class="detail__inner">
+            <div class="detail__main">
+              <div class="detail__top">
+                <p class="detail__kicker">02 · gate</p>
+                <button class="detail__close" type="button">Close<span class="sr-only"> Cross-provider PR gate panel</span></button>
+              </div>
+              <h3>What it does</h3>
+              <p>The harness that wrote a pull request cannot sign it off. A second provider reads the head commit, records pass or block, and the merge step refuses without a sign-off bound to that exact commit.</p>
+              <h3>How it runs</h3>
+              <ol class="flow">
+                <li>Inspect the pull request and identify the author harness from its branch.</li>
+                <li>A different provider reviews the head commit and records a verdict.</li>
+                <li>Merge runs only while the sign-off still matches the current head SHA.</li>
+              </ol>
+            </div>
+            <aside class="detail__side" aria-label="Example transcript and signals">
+              <h3>Example gate transcript</h3>
+              <pre class="code"><code>$ pr-gate verify --pr 412
+author:   agent/claude/ledger-retry
+reviewer: codex
+verdict:  pass
+head:     9f3c2a1
+
+$ pr-gate merge --pr 412
+sign-off matches head. merged.</code></pre>
+              <ul class="chips" aria-label="Signals">
+                <li>Maker differs from checker</li>
+                <li>Head-bound sign-off</li>
+                <li>Two providers</li>
+                <li>Block on drift</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="detail detail--contract" id="p-contract" role="region" aria-labelledby="t-contract" hidden>
+          <div class="detail__inner">
+            <div class="detail__main">
+              <div class="detail__top">
+                <p class="detail__kicker">03 · contract</p>
+                <button class="detail__close" type="button">Close<span class="sr-only"> Living design contract panel</span></button>
+              </div>
+              <h3>What it does</h3>
+              <p>One written contract per surface: tokens, motion durations, mobile rules, tier rules, and the checks that enforce them. New work inherits it, and a diff that drops focus rings or hard-codes viewport height fails review.</p>
+              <h3>How it runs</h3>
+              <ol class="flow">
+                <li>Tokens live in one file: obsidian surfaces, one accent hue, serif display, system body.</li>
+                <li>Components animate transform and opacity only, inside 80 to 380 ms.</li>
+                <li>Every surface ships full, lite, and static tiers plus a reduced-motion path.</li>
+              </ol>
+            </div>
+            <aside class="detail__side" aria-label="Example tokens and signals">
+              <h3>Example tokens</h3>
+              <pre class="code"><code>--canvas: #09090b
+--surface: #111114
+--accent: #10b981
+--radius: 18px
+--panel-duration: 320ms</code></pre>
+              <ul class="chips" aria-label="Signals">
+                <li>Sentence case</li>
+                <li>Compositor only</li>
+                <li>Safe-area padding</li>
+                <li>Reduced motion path</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Spring easing, FLIP expansion, and pointer sheen are written natively in this file. No animation library is loaded.</span>
+      <span>Starlight · Living design</span>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var rootEl = document.documentElement;
+  var grid = document.getElementById('card-grid');
+  var toggleBtn = document.getElementById('rm-toggle');
+  var toggleText = document.getElementById('rm-text');
+  var live = document.getElementById('live');
+  var fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var osReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var TITLES = {
+    ledger: 'Context ledger',
+    gate: 'Cross-provider PR gate',
+    contract: 'Living design contract'
+  };
+
+  var reduced = osReduce.matches;
+  var openId = null;
+  var closing = null;
+  var activeTween = null;
+  var announceTimer = 0;
+
+  /* ---------- helpers ---------- */
+  function announce(message) {
+    window.clearTimeout(announceTimer);
+    live.textContent = '';
+    announceTimer = window.setTimeout(function () { live.textContent = message; }, 30);
+  }
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+
+  /* Deterministic lightly underdamped spring, closed form, t in 0..1. */
+  var SPRING_Z = 0.78;
+  var SPRING_W = 14;
+  var SPRING_WD = SPRING_W * Math.sqrt(1 - SPRING_Z * SPRING_Z);
+  function springEase(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - Math.exp(-SPRING_Z * SPRING_W * t) * (Math.cos(SPRING_WD * t) + (SPRING_Z * SPRING_W / SPRING_WD) * Math.sin(SPRING_WD * t));
+  }
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  /* rAF tween on compositor-only transform and opacity values. Returns a cancel function. */
+  function tween(duration, ease, onUpdate, onDone) {
+    var start = now();
+    var raf = 0;
+    var cancelled = false;
+    function step() {
+      raf = 0;
+      if (cancelled) return;
+      var raw = Math.min(1, (now() - start) / duration);
+      onUpdate(ease(raw), raw);
+      if (raw < 1) {
+        raf = window.requestAnimationFrame(step);
+      } else if (onDone) {
+        onDone();
+      }
+    }
+    raf = window.requestAnimationFrame(step);
+    return function cancel() {
+      cancelled = true;
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      if (activeTween === cancel) activeTween = null;
+    };
+  }
+
+  /* ---------- reducer-motion preview ---------- */
+  function applyReduced() {
+    rootEl.dataset.reduced = reduced ? 'true' : 'false';
+    toggleBtn.setAttribute('aria-pressed', reduced ? 'true' : 'false');
+    toggleText.textContent = 'Reduced motion preview: ' + (reduced ? 'on' : 'off');
+    if (reduced) {
+      var cards = document.querySelectorAll('.card');
+      Array.prototype.forEach.call(cards, function (card) {
+        card.style.setProperty('--px', '0');
+        card.style.setProperty('--py', '0');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
+      });
+    }
+  }
+
+  toggleBtn.addEventListener('click', function () {
+    reduced = !reduced;
+    if (reduced) {
+      if (closing) finishClose();
+      if (activeTween) { activeTween(); activeTween = null; }
+      if (openId) {
+        var panel = document.getElementById('p-' + openId);
+        panel.style.transform = '';
+        panel.style.transformOrigin = '';
+        panel.style.willChange = '';
+        var inner = panel.querySelector('.detail__inner');
+        if (inner) inner.style.opacity = '';
+      }
+      finishAllClosings();
+    }
+    applyReduced();
+    announce(reduced
+      ? 'Reduced motion preview on. Expansions and pointer effects are now static.'
+      : 'Reduced motion preview off. Live spring motion and pointer sheen are back.');
+  });
+
+  /* ---------- FLIP expand / collapse ---------- */
+  function setExpanded(id, on) {
+    var trigger = document.getElementById('b-' + id);
+    if (!trigger) return;
+    trigger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var card = trigger.closest('.card');
+    if (card) card.classList.toggle('is-open', on);
+  }
+
+  function finishClose() {
+    if (!closing) return;
+    var c = closing;
+    closing = null;
+    if (c.cancel) c.cancel();
+    c.panel.hidden = true;
+    c.panel.style.transform = '';
+    c.panel.style.transformOrigin = '';
+    c.panel.style.willChange = '';
+    c.inner.style.opacity = '';
+  }
+
+  function finishAllClosings() {
+    if (closing) finishClose();
+  }
+
+  function openCard(id) {
+    if (openId === id) {
+      closeCard(false, true);
+      return;
+    }
+    finishClose();
+    if (activeTween) { activeTween(); activeTween = null; }
+    if (openId) closeCard(true, false);
+
+    var panel = document.getElementById('p-' + id);
+    var trigger = document.getElementById('b-' + id);
+    var card = trigger.closest('.card');
+    var inner = panel.querySelector('.detail__inner');
+
+    openId = id;
+    setExpanded(id, true);
+    panel.hidden = false;
+    if (typeof panel.scrollIntoView === 'function') {
+      panel.scrollIntoView({ block: 'nearest' });
+    }
+
+    var panelRect = panel.getBoundingClientRect();
+    var cardRect = card.getBoundingClientRect();
+
+    if (reduced || !panelRect.width || !panelRect.height) {
+      announce('Expanded ' + TITLES[id] + '. Press Escape to close.');
+      return;
+    }
+
+    /* FLIP: first state is the trigger card's box, last state is the panel's own box. */
+    var dx = cardRect.left - panelRect.left;
+    var dy = cardRect.top - panelRect.top;
+    var sx = Math.min(1, Math.max(0.3, cardRect.width / panelRect.width));
+    var sy = Math.min(1, Math.max(0.3, cardRect.height / panelRect.height));
+
+    panel.style.transformOrigin = '0 0';
+    panel.style.willChange = 'transform';
+    inner.style.opacity = '0';
+    panel.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + sx + ',' + sy + ')';
+    void panel.offsetWidth;
+
+    activeTween = tween(360, springEase, function (e) {
+      var tx = dx * (1 - e);
+      var ty = dy * (1 - e);
+      var scx = Math.min(1, sx + (1 - sx) * e);
+      var scy = Math.min(1, sy + (1 - sy) * e);
+      panel.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scx.toFixed(4) + ',' + scy.toFixed(4) + ')';
+      inner.style.opacity = String(Math.min(1, Math.max(0, (e - 0.12) / 0.5)));
+    }, function () {
+      activeTween = null;
+      panel.style.transform = '';
+      panel.style.willChange = '';
+      inner.style.opacity = '';
+    });
+
+    announce('Expanded ' + TITLES[id] + '. Press Escape to close.');
+  }
+
+  function closeCard(instant, restoreFocus) {
+    if (!openId) return;
+    var id = openId;
+    var panel = document.getElementById('p-' + id);
+    var trigger = document.getElementById('b-' + id);
+    var card = trigger.closest('.card');
+    var inner = panel.querySelector('.detail__inner');
+
+    openId = null;
+    if (activeTween) { activeTween(); activeTween = null; }
+    setExpanded(id, false);
+
+    if (instant || reduced) {
+      panel.hidden = true;
+      panel.style.transform = '';
+      panel.style.transformOrigin = '';
+      panel.style.willChange = '';
+      inner.style.opacity = '';
+      if (restoreFocus) trigger.focus();
+      announce('Collapsed ' + TITLES[id] + '.');
+      return;
+    }
+
+    var panelRect = panel.getBoundingClientRect();
+    var cardRect = card.getBoundingClientRect();
+    var dx = cardRect.left - panelRect.left;
+    var dy = cardRect.top - panelRect.top;
+    var sx = Math.min(1, Math.max(0.3, cardRect.width / panelRect.width));
+    var sy = Math.min(1, Math.max(0.3, cardRect.height / panelRect.height));
+
+    panel.style.transformOrigin = '0 0';
+    panel.style.willChange = 'transform';
+
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      closing = null;
+      panel.hidden = true;
+      panel.style.transform = '';
+      panel.style.transformOrigin = '';
+      panel.style.willChange = '';
+      inner.style.opacity = '';
+    };
+    var cancel = tween(230, easeOutCubic, function (e) {
+      panel.style.transform = 'translate3d(' + (dx * e).toFixed(2) + 'px,' + (dy * e).toFixed(2) + 'px,0) scale(' + (1 + (sx - 1) * e).toFixed(4) + ',' + (1 + (sy - 1) * e).toFixed(4) + ')';
+      inner.style.opacity = String(Math.max(0, 1 - e * 1.8));
+    }, finish);
+    closing = {
+      panel: panel,
+      inner: inner,
+      cancel: function () { cancel(); },
+      finish: finish
+    };
+
+    if (restoreFocus) trigger.focus();
+    announce('Collapsed ' + TITLES[id] + '. Focus returned to the card.');
+  }
+
+  /* ---------- events ---------- */
+  var triggers = document.querySelectorAll('.card__trigger');
+  Array.prototype.forEach.call(triggers, function (btn) {
+    btn.addEventListener('click', function () {
+      openCard(btn.dataset.card);
+    });
+  });
+
+  grid.addEventListener('click', function (ev) {
+    if (ev.target.closest('.card__trigger')) return;
+    var card = ev.target.closest('.card');
+    if (!card) return;
+    openCard(card.dataset.card);
+  });
+
+  var closeButtons = document.querySelectorAll('.detail__close');
+  Array.prototype.forEach.call(closeButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      closeCard(false, true);
+    });
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && openId) {
+      ev.preventDefault();
+      closeCard(false, true);
+    }
+  });
+
+  /* ---------- pointer sheen and parallax: fine pointers only, off in reduced preview ---------- */
+  var cards = document.querySelectorAll('.card');
+  Array.prototype.forEach.call(cards, function (card) {
+    var mx = 50, my = 50, px = 0, py = 0, queued = false;
+    function commit() {
+      queued = false;
+      card.style.setProperty('--mx', mx.toFixed(1) + '%');
+      card.style.setProperty('--my', my.toFixed(1) + '%');
+      card.style.setProperty('--px', px.toFixed(3));
+      card.style.setProperty('--py', py.toFixed(3));
+    }
+    card.addEventListener('pointermove', function (ev) {
+      if (reduced || !fineMQ.matches || ev.pointerType === 'touch') return;
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      var ny = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+      mx = nx * 100;
+      my = ny * 100;
+      px = (nx - 0.5) * 2;
+      py = (ny - 0.5) * 2;
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(commit);
+      }
+    });
+    card.addEventListener('pointerleave', function () {
+      if (reduced) return;
+      mx = 50; my = 50; px = 0; py = 0;
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(commit);
+      }
+    });
+  });
+
+  if (osReduce.addEventListener) {
+    osReduce.addEventListener('change', function (ev) {
+      reduced = ev.matches;
+      applyReduced();
+      announce(reduced ? 'System reduced motion is on. The showcase is static.' : 'System reduced motion is off. Live motion is available.');
+    });
+  }
+
+  applyReduced();
+})();
+</script>
+</body>
+</html>

@@ -81,6 +81,101 @@
           "target": "components/agentic/templates/AutonomousOrgWorkbench.tsx"
         }
       ]
+    },
+    {
+      "name": "gsap-choreography-card",
+      "type": "registry:component",
+      "title": "GSAP Choreography Card",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Compositor-only GSAP card with interrupt-safe useGSAP cleanup, fine-pointer sheen guard, keyboard expansion, and prefers-reduced-motion parity. License: MIT wrapper over GSAP No-Charge Standard License.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/living-ui/GsapChoreographyCard.tsx",
+          "type": "registry:component",
+          "target": "components/living-ui/GsapChoreographyCard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-stage",
+      "type": "registry:component",
+      "title": "Liquid Glass Adaptive Stage",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Adaptive frosted glass surface with full/lite/static tier degradation, 24ms frame-budget governor, IntersectionObserver pause, and reduced-motion static frame. License: MIT.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/living-ui/LiquidGlassStage.tsx",
+          "type": "registry:component",
+          "target": "components/living-ui/LiquidGlassStage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "procedural-orbital-hero",
+      "type": "registry:component",
+      "title": "Procedural Orbital Hero",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Zero-asset harmonic orbital canvas with 3 frequency presets, automatic full/lite/static tiering, offscreen pause, and zero layout shift. License: MIT.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/living-ui/ProceduralOrbitalHero.tsx",
+          "type": "registry:component",
+          "target": "components/living-ui/ProceduralOrbitalHero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-readable-offer-card",
+      "type": "registry:component",
+      "title": "Agent-Readable Offer Card",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Waitlist-first offer card wired to createAgent state container with synchronized JSON-LD, labeled 16px input, and role=status feedback. License: MIT.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://www.frankx.ai/r/agent-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "components/living-ui/AgentReadableOfferCard.tsx",
+          "type": "registry:component",
+          "target": "components/living-ui/AgentReadableOfferCard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "arena-split-comparator",
+      "type": "registry:component",
+      "title": "Arena Split Comparator",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "Blind A/B live sandbox comparator with Desktop, Mobile 375px, and Reduced motion toggles plus strict opaque-origin iframe sandboxing. License: MIT.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/living-ui/ArenaSplitComparator.tsx",
+          "type": "registry:component",
+          "target": "components/living-ui/ArenaSplitComparator.tsx"
+        }
+      ]
     }
   ]
 }

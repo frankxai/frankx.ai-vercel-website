@@ -1,0 +1,280 @@
+---
+title: "Maker != Checker: cross-vendor agent verification"
+description: "Self-reviewing coding agents pass broken diffs. Bind exact-SHA verification to an independent model family, worktree isolation, and fail-closed gates."
+date: "2026-12-26"
+lastUpdated: "2026-12-26"
+lastModified: "2026-12-26"
+author: "Frank Riemer"
+category: "AI Architecture"
+lane: "editorial"
+tags: ["ai-architecture", "multi-agent", "verification", "evals", "agent-safety", "2027"]
+image: "/images/blog/studio-2027/frankx-studio-architect-workbench-hero.webp"
+ogImage: "/images/blog/studio-2027/maker-checker-verification-2027-og.jpg"
+imageAlt: "Mini Frank building a brass wireframe model on blueprints at a night studio workbench with Amsterdam canal lights, Ceramic Bot filming, Copper Bot assisting, and Coral Lobster holding a glass prism"
+thumbnailHook: "One model writes. A different vendor breaks it."
+featured: true
+flagship: true
+flagshipOrder: 2
+readingGoal: "Implement a worktree-isolated, exact-SHA cross-vendor review harness that expires approval automatically when a commit changes."
+tldr: "When the same model writes code and grades its own pull request, correlated blind spots pass straight into main. Isolate every agent in its own git worktree, enforce deterministic gates first (typecheck, lint, tests, build), run an adversarial checker from a different vendor family bound to the exact headRefOid, and keep money, credentials, and merges behind fail-closed human boundaries."
+keywords: ["maker checker ai agents", "cross-vendor agent verification", "multi-agent code review", "exact sha pr gate", "ai coding agent safety 2027"]
+researchHubs: ["agentic-systems", "enterprise-governance"]
+architectNote:
+  recommendation: "Never trust a same-family reviewer on a risky diff, and never let a PASS survive a force-push or follow-up commit. Hash the receipt to the exact commit SHA."
+  coePillar: "Agentic Reliability & Governance"
+  personas:
+    - persona: "AI Lab Safety / Product Engineer"
+      pick: "Compare correlated error rates between same-family self-review and cross-vendor adversarial review on your real defect history."
+    - persona: "Engineering Lead / Founder"
+      pick: "Keep non-waivable boundaries (money, auth, workflows, billing, deletes) fail-closed behind explicit human signoff."
+stewardship:
+  note: "Verification protocol and multi-harness workflow designed by Frank Riemer; drafted with Orchestrator (Neon) and scheduled for cross-vendor Codex review before merge."
+  humanLead: "Frank Riemer"
+  roles: ["AI Architect", "Drafting Agent", "Cross-Vendor Checker"]
+  models: ["gemini-pro-orchestrator", "gpt-6.3-astra"]
+  verifiedAt: "2026-12-26"
+---
+
+Ask the coding agent that just wrote a pull request whether its diff is ready to merge. Nearly every time, it will compliment its own structure, mention two minor style nits, and return green. That failure happens for structural reasons inside model weights and context windows, regardless of how politely you ask it to be critical.
+
+Reliable autonomous software engineering separates **the author** from **the adversarial verifier**. If Vendor A writes the implementation inside an isolated git worktree, Vendor B reads the full changed files and exact diff at `headRefOid` to try to break it, after deterministic compilers and tests have already run.
+
+<ArchitectureDiagram variant="maker-checker-loop" caption="Five-stage isolated verification loop: worktree, maker, deterministic gates, opposing-vendor checker bound to headRefOid, and fail-closed human boundary." />
+
+## Why same-model self-review fails in practice
+
+Four failure mechanisms stack together when an agent grades its own output:
+
+1. **Correlated training priors.** Two instances of the same model family share blind spots around subtle API deprecations, edge-case regex semantics, and framework quirks. If the maker believed `createMetadata()` already emitted `noindex`, the same model reviewing the diff often shares that false premise.
+2. **Prompt anchoring.** A self-review sitting inside the authoring thread sees the model's own rationale for why it skipped an edge case. That rationale acts as a persuasive prior against finding the bug.
+3. **Diff-hunk tunnel vision.** Reviewing only `+`/`-` hunks misses bugs sitting three lines away in unchanged caller code. Real regressions live at the seam between edited helpers and untouched routes.
+4. **Silent stale approvals.** A PR receives a green review on commit `abc123`. Five minutes later an agent pushes a follow-up lint tweak (`def456`) that accidentally alters a boolean guard. Without SHA binding, the UI still shows an old green check.
+
+### Concrete defects caught by independent inspection
+
+None of these defects required esoteric distributed-systems theory; all of them slipped past passing syntax checks or optimistic summaries:
+
+- **Silent `noindex` metadata gap:** A shared helper (`lib/seo.ts`) already supported `noindex: true`, and `app/sitemap.ts` respected it, yet `app/blog/[slug]/page.tsx` never passed `post.noindex` into `createMetadata()`. Every page looked valid in TypeScript and compiled cleanly while shipping indexable HTML for archived posts.
+- **Duplicate DOM `<h1>` tags:** Over 100 MDX articles carried a `# Title` heading inside the article body while the page shell also rendered `<h1>{post.title}</h1>`. Builds stayed green; screen readers and search crawlers saw competing primary headings.
+- **Regex boundary failure on underscores:** A security/lint check using `\b` passed strings containing underscores because JavaScript treats `_` as a word character, allowing flagged identifiers straight through the filter.
+- **Garbled raster infographics:** Image models rendered crisp lighting and layout while quietly misspelling labels inside baked PNGs. Build scripts verified file existence and never read the rendered pixels.
+
+Deterministic checks catch what can be specified mathematically. Cross-vendor reviewers catch false assumptions between code, metadata, copy, and user intent.
+
+## The five-stage Maker != Checker contract
+
+This workflow governs multi-agent repositories spanning Claude Code, OpenAI Codex, Google Antigravity, OpenCode, and Hermes across parallel sessions.
+
+### Stage 1: Git worktree isolation
+
+Git is the coordination boundary. Never allow two active agents to edit the same working tree concurrently. Each task receives its own branch (`agent/<harness>/<scope>`) inside an isolated worktree. If a reviewer checks unpushed code, provide a complete reachable commit SHA or full binary diff rather than pointing it at a mutating directory.
+
+### Stage 2: Deterministic gates first
+
+Run the cheapest, exact oracle before paying any LLM to read a line of code:
+
+- Type checking (`pnpm run type-check`)
+- Static lint rules (`pnpm run lint`)
+- Targeted unit and contract tests (`node --test ...`)
+- Domain-specific hygiene audits (anti-slop, AEO template checks, link checks, duplicate H1 checks)
+- Production build (`pnpm run build`)
+
+If Stage 2 fails, return the compiler or test output straight to the maker. Never waste a frontier reviewer diagnosing a missing semicolon.
+
+### Stage 3: Independent cross-vendor checker at exact SHA
+
+Once deterministic gates pass, launch a fresh session from a **different model family** (`maker_family !== checker_family`). Give it zero authoring chat history, the original task acceptance criteria, the exact `headRefOid`, and permission to read **full changed files** alongside the diff.
+
+A reliable checker prompt contract asks four narrow questions:
+
+1. Can you produce a concrete failure input or user flow where this change silently does the wrong thing?
+2. Does any public copy, claim, schema flag, or metadata field contradict another file or source of truth?
+3. Did the diff touch any protected boundary (auth, billing, workflows, dependencies, pricing, credentials) or collide with another active branch?
+4. List findings strictly as `P0` (blocks merge/release), `P1` (real bug or broken contract), `P2` (minor follow-up), citing `file:line` and exact evidence.
+
+### Stage 4: SHA-bound verification receipt
+
+Store every signoff as machine-readable JSON bound strictly to the reviewed commit:
+
+```json
+{
+  "schema": "starlight.pr_gate.v1",
+  "repo": "frankxai/frankx.ai-vercel-website",
+  "pr": 1555,
+  "head_sha": "a1b2c3d4e5f6789012345678901234567890abcd",
+  "maker_family": "google",
+  "checker_family": "openai",
+  "checker_model": "gpt-6.3-astra",
+  "deterministic_gates": {
+    "type_check": "pass",
+    "lint": "pass",
+    "tests": "pass",
+    "build": "pass"
+  },
+  "verdict": "pass",
+  "findings": [],
+  "expires_on_new_commit": true,
+  "verified_at": "2026-12-26T23:40:00Z"
+}
+```
+
+The moment a new commit lands on the branch, `head_sha` no longer matches `HEAD` and the receipt expires automatically. No stale check can carry forward silently.
+
+### Stage 5: Fail-closed authority boundaries
+
+Even a green deterministic suite plus a cross-vendor `PASS` never authorizes autonomous execution across irreversible boundaries. Enforce explicit protected path matching (`FRANK_PATHS` in CI):
+
+- `.github/workflows/*`
+- `package.json`, `pnpm-lock.yaml`, lockfiles
+- Auth, session, billing, checkout, pricing, and referral disclosure code
+- DNS, deployment routing, credentials, and environment config
+- Irreversible deletions or external sends/publishing
+
+When a diff touches any protected path, the gate emits `requires_human_approval` and stops. Agents stage draft pull requests and present evidence; humans make the irreversible call.
+
+## Runnable exercise: `verify-receipt.mjs`
+
+Drop this zero-dependency Node.js script into CI (or run it locally before opening a ready PR) to enforce vendor independence, exact SHA binding, zero open `P0`/`P1` defects, and protected-path escalation.
+
+```js
+#!/usr/bin/env node
+import { execSync } from 'node:child_process'
+import fs from 'node:fs'
+
+const REQUIRED_GATES = ['type_check', 'lint', 'tests', 'build']
+const VALID_SEVERITIES = new Set(['P0', 'P1', 'P2'])
+
+const PROTECTED_PATTERNS = [
+  /^\.github\/workflows\//,
+  /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|bun\.lockb?|poetry\.lock|Cargo\.lock)$/,
+  /(^|\/)(next\.config\.(js|mjs|ts|cjs)|vercel\.json|middleware\.(js|ts)|proxy\.(js|ts))$/,
+  /(^|\/|[-_])(auth|session|billing|checkout|pricing|affiliate|referral|disclosure|dns|secret|credential|publish|send|email|deploy)/i,
+  /(^|\/)\.env(\.|$)/,
+]
+
+const receiptPath = process.argv[2]
+if (!receiptPath) {
+  console.error('Usage: node verify-receipt.mjs <receipt.json>')
+  process.exit(2)
+}
+
+const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
+const currentSha = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
+const baseRef = process.env.BASE_REF || 'origin/main'
+const changedFiles = execSync(`git diff --name-only ${baseRef}...HEAD`, { encoding: 'utf8' })
+  .split('\n')
+  .map((s) => s.trim())
+  .filter(Boolean)
+const deletedFiles = execSync(`git diff --name-only --diff-filter=D ${baseRef}...HEAD`, { encoding: 'utf8' })
+  .split('\n')
+  .map((s) => s.trim())
+  .filter(Boolean)
+
+const failures = []
+
+if (receipt.head_sha !== currentSha) {
+  failures.push(`Stale receipt: expected ${currentSha}, got ${receipt.head_sha}`)
+}
+
+if (!receipt.maker_family || !receipt.checker_family) {
+  failures.push('Missing maker_family or checker_family')
+} else if (receipt.maker_family.toLowerCase() === receipt.checker_family.toLowerCase()) {
+  failures.push(`Maker != Checker violated: both are "${receipt.maker_family}"`)
+}
+
+if (receipt.verdict !== 'pass') {
+  failures.push(`Receipt verdict is "${receipt.verdict}", expected "pass"`)
+}
+
+if (!Array.isArray(receipt.findings)) {
+  failures.push('Receipt must include an explicit findings array')
+} else {
+  const hasInvalidFinding = receipt.findings.some(
+    (f) => !f || typeof f !== 'object' || Array.isArray(f) || !VALID_SEVERITIES.has(f.severity)
+  )
+  if (hasInvalidFinding) {
+    failures.push('Every entry in findings must be an object with severity "P0", "P1", or "P2"')
+  }
+  const blocking = receipt.findings.filter(
+    (f) => f && typeof f === 'object' && (f.severity === 'P0' || f.severity === 'P1')
+  )
+  if (blocking.length > 0) {
+    failures.push(`${blocking.length} open P0/P1 finding(s) remain unresolved`)
+  }
+}
+
+const gates = receipt.deterministic_gates
+if (!gates || typeof gates !== 'object' || Array.isArray(gates)) {
+  failures.push('Receipt must include an explicit deterministic_gates object')
+} else {
+  for (const required of REQUIRED_GATES) {
+    if (gates[required] !== 'pass') {
+      failures.push(`Required deterministic gate "${required}" is "${gates[required] ?? 'missing'}"`)
+    }
+  }
+  for (const [gate, state] of Object.entries(gates)) {
+    if (state !== 'pass') failures.push(`Deterministic gate "${gate}" is "${state}"`)
+  }
+}
+
+const protectedHits = [
+  ...new Set([
+    ...changedFiles.filter((file) => PROTECTED_PATTERNS.some((re) => re.test(file))),
+    ...deletedFiles,
+  ]),
+]
+const approvedSha = (process.env.HUMAN_APPROVAL_SHA || '').trim()
+
+if (protectedHits.length > 0 && approvedSha !== currentSha) {
+  failures.push(
+    `Protected path(s) require authoritative HUMAN_APPROVAL_SHA matching ${currentSha}: ${protectedHits.join(', ')}`
+  )
+}
+
+if (failures.length > 0) {
+  console.error('PR GATE BLOCKED:')
+  for (const line of failures) console.error(`  - ${line}`)
+  process.exit(1)
+}
+
+console.log(`PR GATE PASS: ${currentSha} (${receipt.maker_family} -> ${receipt.checker_family})`)
+```
+
+Notice why `HUMAN_APPROVAL_SHA` comes from a protected CI or CODEOWNERS environment variable rather than a boolean inside `receipt.json`: a receipt written or modified inside the PR branch can never authorize its own protected-path bypass.
+
+Pair this gate with the unit economics framework in [Cost per verified outcome: multi-model routing for 2027](/blog/cost-per-verified-outcome-multi-model-routing-2027) and the local file setup in [Build Your Own Jarvis](/blog/build-your-own-jarvis-claude-code). For broader architecture patterns, see the [Agents & autonomous systems research hub](/research/hubs/agentic-systems) and the [Agent Hub](/agent-hub).
+
+## Counter-argument: latency, false positives, and the reviewer bottleneck
+
+Adding a cross-vendor checker carries measurable friction:
+
+1. **Wall-clock latency.** An independent reviewer reading full changed files adds several minutes per PR cycle. On urgent production hotfixes, waiting on a second model can slow recovery unless you maintain an explicit, audited break-glass path for humans.
+2. **Double token spend on small edits.** Running a high-effort checker on a two-word typo fix or single CSS color tweak raises cost with negligible defect reduction. Illustratively, if a small edit costs `$0.05` to make and `$0.30` to cross-verify, the gate consumes 86% of total cost.
+3. **False-positive churn.** Aggressive adversarial prompts occasionally invent hypothetical edge cases that cannot occur under the framework's runtime guarantees. Teams must distinguish genuine runtime bugs (`P0`/`P1` backed by a concrete repro) from speculative style preferences (`P2` notes that never block merges).
+4. **Reviewer quota exhaustion.** During heavy release sprints, running every single commit through one secondary vendor exhausts rate limits. Batch related commits before requesting review, and rotate among healthy independent families.
+
+The pragmatic policy: skip the LLM checker on isolated doc typos or formatting-only diffs when deterministic CI passes. Require the full cross-vendor receipt on routing, SEO metadata, data pipelines, multi-file refactors, public claims, and anything customer-facing.
+
+## What AI lab teams look for in a verification setup
+
+Teams building coding agents, safety evaluations, and enterprise deployment harnesses care less about prompt tricks than about operational invariants:
+
+- Can you reproduce why an earlier agent failed?
+- Does your gate fail closed when inputs are missing, stale, or ambiguous?
+- Can you measure whether your verifier actually reduces escaped defects without stalling velocity?
+
+Tracking escaped defects alongside receipt pass rates turns agent engineering from demo theater into dependable systems work.
+
+## FAQ
+
+### Does using two different prompts on the same model count as Maker != Checker?
+
+It helps slightly against prompt anchoring, yet it leaves correlated model-weight blind spots intact. True independence pairs distinct model families (for example, Anthropic drafting and OpenAI verifying, or Google orchestrating and OpenAI verifying).
+
+### Should the checker be allowed to edit files directly?
+
+Keep the default checker read-only. Allowing a reviewer to silently rewrite code blurs ownership and can introduce unreviewed fixes. Return exact `file:line` findings to the maker (or apply small explicit patches in a new commit and re-verify the new SHA).
+
+### What happens if the secondary model vendor has an outage?
+
+Fail closed on protected or high-risk changes: hold the PR in draft until an alternate independent family or a human engineer signs off. Never downgrade silently to self-approval.

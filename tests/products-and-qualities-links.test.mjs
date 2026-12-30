@@ -10,7 +10,9 @@ test('Creation Chronicles and waitlist-tiered products do not route /products pr
   assert.match(cc.offer.ctaPrimary, /waitlist/i)
 
   const indexPage = fs.readFileSync('app/products/(index)/page.tsx', 'utf8')
-  assert.ok(indexPage.includes('allTiersWaitlist'), 'app/products/(index)/page.tsx must check allTiersWaitlist')
+  assert.ok(indexPage.includes('sortShelf(rawProducts'), 'app/products/(index)/page.tsx must sort the catalog with sortShelf')
+  const shelf = fs.readFileSync('lib/products/shelf.ts', 'utf8')
+  assert.ok(shelf.includes('allTiersWaitlist'), 'lib/products/shelf.ts must check allTiersWaitlist')
 })
 
 test('lib/qualities.ts does not link to non-existent /research/meaning-os route', () => {

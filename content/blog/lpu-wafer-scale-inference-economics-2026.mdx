@@ -10,7 +10,7 @@ tags:
   - "inference-economics"
   - "real-time-ai"
 image: "/images/blog/generated/lpu-wafer-scale-inference-economics-2026.jpg"
-featured: true
+featured: false
 flagship: true
 flagshipOrder: 10
 readingGoal: "Master the silicon architecture, compiler scheduling, and economic mechanics of on-chip SRAM systems compared to traditional HBM3e GPU clusters."
@@ -24,8 +24,8 @@ series:
   title: "Frontier AI Infrastructure & Compute Economics"
   part: 3
   total: 5
+lane: "editorial"
 ---
-
 In high-throughput deep learning training, GPUs are kings: matrix multiplications ($GEMM$) scale across thousands of Tensor Cores fed by massive external High Bandwidth Memory (HBM).
 
 In interactive autoregressive inference, however, standard GPUs hit the **Memory Wall**. Generating a single token requires transferring gigabytes of weights across memory buses for minimal arithmetic operations (an arithmetic intensity below $1.0$).
@@ -105,6 +105,8 @@ Total Turns = 5 agents × 3 calls = 15 sequential inference calls
 
 - **On Traditional GPU Clusters**: 15 calls × 3.5s = 52.5 seconds (User experiences unacceptable sluggishness).
 - **On LPU/Wafer-Scale Fabrics**: 15 calls × 0.25s = 3.75 seconds (Real-time fluid interaction).
+
+Those are latency figures. The financial version of the same argument is [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi). Feed this latency gap into that equation and the cheaper hourly GPU rate stops being the cheaper rate per delivered result.
 
 ---
 

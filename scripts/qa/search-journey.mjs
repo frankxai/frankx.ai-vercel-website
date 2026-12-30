@@ -112,9 +112,17 @@ try {
       throw new Error(`Missing button: ${label}`)
     }
     await clickButton('Download brief')
+    // Chrome creates the download file before its bytes are flushed. A file that
+    // exists but is still empty is "not written yet", not a mismatched brief -
+    // reading it on the first pass made this step flake (CI run 52769829439 on
+    // 8a4ce26f read '' and failed strictEqual). Wait for non-empty content.
     let downloaded
-    for (let retry = 0; retry < 30; retry++) {
-      try { downloaded = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8'); break } catch { await pause(100) }
+    for (let retry = 0; retry < 50; retry++) {
+      try {
+        const content = await readFile(resolve(downloadPath, 'website-improvement-brief.md'), 'utf8')
+        if (content.length > 0) { downloaded = content; break }
+      } catch { /* file not created yet */ }
+      await pause(100)
     }
     assert.equal(downloaded, brief, 'Generated file matches reviewed brief')
     await clickButton('Copy brief')

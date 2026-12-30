@@ -11,7 +11,7 @@ tags:
   - "coreweave"
   - "sovereign-ai"
 image: "/images/blog/generated/hyperscaler-ai-cloud-matrix-2026.jpg"
-featured: true
+featured: false
 flagship: true
 flagshipOrder: 9
 readingGoal: "Master the architectural, networking, pricing, and sovereignty tradeoffs across public hyperscalers, GPU-native clouds, and on-premise private clusters."
@@ -25,8 +25,8 @@ series:
   title: "Frontier AI Infrastructure & Compute Economics"
   part: 2
   total: 5
+lane: "editorial"
 ---
-
 The enterprise cloud procurement strategy of the 2010s was simple: pick one hyperscaler (AWS, GCP, or Azure) and migrate all virtual machines into their managed Kubernetes service.
 
 In the AI era, this single-vendor strategy collapses. AI workloads require extreme silicon specialization: training a 500B frontier model has completely different hardware and networking demands than serving real-time voice agents or running on-premise financial compliance models.
@@ -65,6 +65,8 @@ In the AI era, this single-vendor strategy collapses. AI workloads require extre
 | **Microsoft Azure** | Maia 100 / NDv5 (GB200) | Quantum-2 InfiniBand 3.2 Tbps | 32,768 GPUs | OpenAI workload execution & Copilot |
 | **CoreWeave** | NVIDIA GB200 NVL72 / H200 | NVIDIA Quantum-X800 InfiniBand | 64,000 GPUs | Frontier AI lab training & low-latency inference |
 | **Sovereign Private Mesh** | NVIDIA B200 / Groq LPU / AMD MI300X | Local RoCEv2 800GbE / NVLink | 512–4,096 Chips | Total privacy, regulated data & IP protection |
+
+Cluster size and fabric width are half of the procurement decision. The other half is what a verified answer costs on each fabric, which is [the Cost-Per-Verified-Outcome framework, which prices latency and first-pass verification into the same number](/blog/cost-per-verified-outcome-infrastructure-roi), applied to whichever of these providers you actually sign with.
 
 ---
 

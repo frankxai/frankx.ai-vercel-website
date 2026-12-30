@@ -15,6 +15,7 @@ import {
   Network,
   Sparkles,
 } from 'lucide-react'
+import { SPAM_CHECK_CODE, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 type EngineKey = 'expert' | 'audience' | 'authority' | 'product' | 'funnel'
 type Answers = Record<EngineKey, number>
@@ -310,7 +311,10 @@ export default function ExpertAuthorityExperience() {
         }),
       })
       const payload = await response.json()
-      if (!response.ok) throw new Error(payload.error || 'Unable to save your result.')
+      if (!response.ok) {
+        if (payload.code === SPAM_CHECK_CODE) setWebsite('')
+        throw new Error(payload.error || 'Unable to save your result.')
+      }
       setLeadStatus('success')
       setLeadMessage('Your result and resource links are on their way.')
     } catch (error) {
@@ -533,9 +537,9 @@ export default function ExpertAuthorityExperience() {
                   aria-hidden="true"
                   className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
                 >
-                  Website
+                  {SPAM_CHECK_LABEL}
                   <input
-                    name="website"
+                    name={SPAM_CHECK_FIELD}
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"

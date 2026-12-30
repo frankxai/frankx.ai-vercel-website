@@ -1,0 +1,548 @@
+{
+  "schema": "frankx/model-release-radar@1",
+  "updatedAt": "2026-12-27",
+  "watchProviders": [
+    "anthropic",
+    "openai",
+    "google",
+    "xai",
+    "deepseek",
+    "alibaba",
+    "moonshotai",
+    "zhipuai",
+    "zai",
+    "mistral"
+  ],
+  "providerOwnedFamilyPrefixes": {
+    "anthropic": ["claude-"],
+    "openai": ["gpt-", "o3", "o4", "o5"],
+    "google": ["gemini-", "gemma-"],
+    "xai": ["grok-"],
+    "deepseek": ["deepseek-"],
+    "alibaba": ["qwen"],
+    "moonshotai": ["kimi-"],
+    "zhipuai": ["glm-"],
+    "zai": ["glm-"],
+    "mistral": ["mistral-", "magistral-", "devstral-", "codestral-"]
+  },
+  "openrouterPrefixes": [
+    "anthropic/",
+    "openai/",
+    "google/",
+    "x-ai/",
+    "deepseek/",
+    "qwen/",
+    "moonshotai/",
+    "z-ai/",
+    "mistralai/"
+  ],
+  "huggingfaceOrgs": [
+    "zai-org",
+    "moonshotai",
+    "deepseek-ai",
+    "Qwen",
+    "mistralai"
+  ],
+  "ignorePatterns": [
+    "-fp8$",
+    "-bf16$",
+    "-fp4$",
+    "-nvfp4$",
+    "-int4$",
+    "-int8$",
+    "-gguf",
+    "-awq",
+    "-exl2",
+    "-mlx",
+    "-healthcare$",
+    "-legal$",
+    "-highspeed$",
+    "-prime$",
+    "-latest$",
+    "-lite$",
+    "-nano$",
+    "-oss$",
+    "-(?:exp|experimental|preview)(?:-|$)",
+    ":(free|beta|extended|thinking|nitro|floor|online|tee|batch|exacto)$",
+    "(?:embed|embedding|rerank|tts|whisper|transcribe|moderation|audio-preview|realtime|image-gen|image|flux|veo|sora|imagine|voxtral|macaron|ocr|vl-guard|safety|guard)"
+  ],
+  "flagshipAllowPatterns": [
+    "^claude-(?:opus|sonnet|fable|haiku)-\\d",
+    "^gpt-\\d",
+    "^o[345](?:-|$)",
+    "^gemini-(?:\\d|[a-z]+$)",
+    "^grok-\\d",
+    "^kimi-k\\d",
+    "^glm-\\d",
+    "^deepseek-(?:v\\d|r\\d|flash$)",
+    "^qwen\\d",
+    "^mistral-(?:large|medium|\\d)"
+  ],
+  "tracked": [
+    {
+      "canonicalId": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "status": "published",
+      "guideSlug": "claude-opus-5-6-prompting-guide",
+      "aliases": ["anthropic/claude-opus-5.6", "claude-opus-5.6"]
+    },
+    {
+      "canonicalId": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "moonshotai",
+      "status": "published",
+      "guideSlug": "kimi-k3-2-flash-prompting-guide",
+      "aliases": ["moonshotai/kimi-k3.2-flash", "kimi-k3.2-flash"]
+    },
+    {
+      "canonicalId": "glm-5-4",
+      "name": "GLM-5.4",
+      "provider": "zai",
+      "status": "published",
+      "guideSlug": "glm-5-4-prompting-guide",
+      "aliases": ["z-ai/glm-5.4", "zai-org/GLM-5.4", "zai-glm-5-4", "glm-5.4"]
+    },
+    {
+      "canonicalId": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-fable-5.2", "claude-fable-5.2"]
+    },
+    {
+      "canonicalId": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-sonnet-5.6", "claude-sonnet-5.6"]
+    },
+    {
+      "canonicalId": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-5.5"]
+    },
+    {
+      "canonicalId": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-sonnet-5.5"]
+    },
+    {
+      "canonicalId": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-haiku-5.5"]
+    },
+    {
+      "canonicalId": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-fable-5.1"]
+    },
+    {
+      "canonicalId": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-sonnet-5"]
+    },
+    {
+      "canonicalId": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-5"]
+    },
+    {
+      "canonicalId": "claude-fable-5",
+      "name": "Claude Fable 5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-fable-5"]
+    },
+    {
+      "canonicalId": "claude-opus-4-8",
+      "name": "Claude Opus 4.8",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-4.8"]
+    },
+    {
+      "canonicalId": "claude-opus-4-7",
+      "name": "Claude Opus 4.7",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-4.7"]
+    },
+    {
+      "canonicalId": "claude-opus-4-6",
+      "name": "Claude Opus 4.6",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-4.6"]
+    },
+    {
+      "canonicalId": "claude-opus-4-5",
+      "name": "Claude Opus 4.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-opus-4.5", "claude-opus-4-5-20251101"]
+    },
+    {
+      "canonicalId": "claude-opus-4-1",
+      "name": "Claude Opus 4.1",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["claude-opus-4-1-20250805"]
+    },
+    {
+      "canonicalId": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-sonnet-4.6"]
+    },
+    {
+      "canonicalId": "claude-sonnet-4-5",
+      "name": "Claude Sonnet 4.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-sonnet-4.5", "claude-sonnet-4-5-20250929"]
+    },
+    {
+      "canonicalId": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["anthropic/claude-haiku-4.5", "claude-haiku-4-5-20251001"]
+    },
+    {
+      "canonicalId": "claude-opus-4",
+      "name": "Claude Opus 4",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["claude-opus-4-20250514"]
+    },
+    {
+      "canonicalId": "claude-sonnet-4",
+      "name": "Claude Sonnet 4",
+      "provider": "anthropic",
+      "status": "tracked",
+      "aliases": ["claude-sonnet-4-20250514"]
+    },
+    {
+      "canonicalId": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6.2-astra", "gpt-6.2-astra"]
+    },
+    {
+      "canonicalId": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6.2-sol", "gpt-6.2-sol"]
+    },
+    {
+      "canonicalId": "gpt-6-1-sol",
+      "name": "GPT-6.1 Sol",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6.1-sol", "gpt-6.1-sol"]
+    },
+    {
+      "canonicalId": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6.1-terra", "gpt-6.1-terra"]
+    },
+    {
+      "canonicalId": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6-sol"]
+    },
+    {
+      "canonicalId": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-6-astra"]
+    },
+    {
+      "canonicalId": "gpt-5-6-luna",
+      "name": "GPT-5.6 Luna",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-5.6-luna", "gpt-5.6-luna"]
+    },
+    {
+      "canonicalId": "gpt-5-5",
+      "name": "GPT-5.5",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-5.5"]
+    },
+    {
+      "canonicalId": "gpt-5-4-pro",
+      "name": "GPT-5.4 Pro",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-5.4-pro", "gpt-5.4-pro"]
+    },
+    {
+      "canonicalId": "gpt-5-2-pro",
+      "name": "GPT-5.2 Pro",
+      "provider": "openai",
+      "status": "tracked",
+      "aliases": ["openai/gpt-5.2-pro", "gpt-5.2-pro"]
+    },
+    {
+      "canonicalId": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-4-carbon"]
+    },
+    {
+      "canonicalId": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-4-neon"]
+    },
+    {
+      "canonicalId": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-4-hydrogen"]
+    },
+    {
+      "canonicalId": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-4-argon"]
+    },
+    {
+      "canonicalId": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3.8-flash", "gemini-3.8-flash"]
+    },
+    {
+      "canonicalId": "gemini-3-7-flash",
+      "name": "Gemini 3.7 Flash",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3.7-flash", "gemini-3.7-flash"]
+    },
+    {
+      "canonicalId": "gemini-3-6-flash",
+      "name": "Gemini 3.6 Flash",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3.6-flash", "gemini-3.6-flash"]
+    },
+    {
+      "canonicalId": "gemini-3-5-pro",
+      "name": "Gemini 3.5 Pro",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3.5-pro", "gemini-3.5-pro"]
+    },
+    {
+      "canonicalId": "gemini-3-5-flash",
+      "name": "Gemini 3.5 Flash",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3.5-flash", "gemini-3.5-flash"]
+    },
+    {
+      "canonicalId": "gemini-3-pro",
+      "name": "Gemini 3 Pro",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemini-3-pro"]
+    },
+    {
+      "canonicalId": "gemma-4",
+      "name": "Gemma 4",
+      "provider": "google",
+      "status": "tracked",
+      "aliases": ["google/gemma-4"]
+    },
+    {
+      "canonicalId": "grok-4-7",
+      "name": "Grok 4.7",
+      "provider": "xai",
+      "status": "tracked",
+      "aliases": ["x-ai/grok-4.7", "grok-4.7"]
+    },
+    {
+      "canonicalId": "grok-4-6",
+      "name": "Grok 4.6",
+      "provider": "xai",
+      "status": "tracked",
+      "aliases": ["x-ai/grok-4.6", "grok-4.6"]
+    },
+    {
+      "canonicalId": "grok-4-5",
+      "name": "Grok 4.5",
+      "provider": "xai",
+      "status": "tracked",
+      "aliases": ["x-ai/grok-4.5", "grok-4.5"]
+    },
+    {
+      "canonicalId": "grok-4-3",
+      "name": "Grok 4.3",
+      "provider": "xai",
+      "status": "tracked",
+      "aliases": ["x-ai/grok-4.3", "grok-4.3"]
+    },
+    {
+      "canonicalId": "grok-4-1",
+      "name": "Grok 4.1",
+      "provider": "xai",
+      "status": "tracked",
+      "aliases": ["x-ai/grok-4.1", "grok-4.1"]
+    },
+    {
+      "canonicalId": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "status": "tracked",
+      "aliases": ["deepseek-flash", "deepseek-v4-flash", "deepseek-v4.1-flash-1214", "deepseek-v4-1-flash-1017", "deepseek/deepseek-v4.1-flash"]
+    },
+    {
+      "canonicalId": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "provider": "deepseek",
+      "status": "tracked",
+      "aliases": ["deepseek-v4-pro-0813", "deepseek/deepseek-v4-pro"]
+    },
+    {
+      "canonicalId": "deepseek-v4",
+      "name": "DeepSeek V4",
+      "provider": "deepseek",
+      "status": "tracked",
+      "aliases": ["deepseek/deepseek-v4"]
+    },
+    {
+      "canonicalId": "qwen3-8-max",
+      "name": "Qwen 3.8 Max",
+      "provider": "alibaba",
+      "status": "tracked",
+      "aliases": ["qwen/qwen3.8-max", "qwen3.8-max"]
+    },
+    {
+      "canonicalId": "qwen3-8-27b",
+      "name": "Qwen 3.8 27B",
+      "provider": "alibaba",
+      "status": "tracked",
+      "aliases": ["qwen/qwen3.8-27b", "qwen3.8-27b"]
+    },
+    {
+      "canonicalId": "qwen3-7-max",
+      "name": "Qwen 3.7 Max",
+      "provider": "alibaba",
+      "status": "tracked",
+      "aliases": ["qwen/qwen3.7-max", "qwen3.7-max"]
+    },
+    {
+      "canonicalId": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "provider": "moonshotai",
+      "status": "tracked",
+      "aliases": ["moonshotai/kimi-k3.1-pro", "moonshotai/Kimi-K3.1-Pro", "kimi-k3.1-pro"]
+    },
+    {
+      "canonicalId": "kimi-k3",
+      "name": "Kimi K3",
+      "provider": "moonshotai",
+      "status": "tracked",
+      "aliases": ["moonshotai/kimi-k3", "moonshotai/Kimi-K3"]
+    },
+    {
+      "canonicalId": "kimi-k2-7-code",
+      "name": "Kimi K2.7 Code",
+      "provider": "moonshotai",
+      "status": "tracked",
+      "aliases": ["moonshotai/kimi-k2.7-code", "moonshotai/Kimi-K2.7-Code", "kimi-k2.7-code"]
+    },
+    {
+      "canonicalId": "kimi-k2-6",
+      "name": "Kimi K2.6",
+      "provider": "moonshotai",
+      "status": "tracked",
+      "aliases": ["moonshotai/kimi-k2.6", "moonshotai/Kimi-K2.6", "kimi-k2.6"]
+    },
+    {
+      "canonicalId": "glm-5-3",
+      "name": "GLM-5.3",
+      "provider": "zai",
+      "status": "tracked",
+      "aliases": ["z-ai/glm-5.3", "zai-org/GLM-5.3", "zai-glm-5-3", "glm-5.3"]
+    },
+    {
+      "canonicalId": "glm-5-2",
+      "name": "GLM-5.2",
+      "provider": "zai",
+      "status": "tracked",
+      "aliases": ["z-ai/glm-5.2", "zai-org/GLM-5.2", "glm-5.2"]
+    },
+    {
+      "canonicalId": "glm-5-1",
+      "name": "GLM-5.1",
+      "provider": "zai",
+      "status": "tracked",
+      "aliases": ["z-ai/glm-5.1", "glm-5.1"]
+    },
+    {
+      "canonicalId": "glm-5",
+      "name": "GLM-5",
+      "provider": "zai",
+      "status": "tracked",
+      "aliases": ["z-ai/glm-5"]
+    },
+    {
+      "canonicalId": "glm-4-7",
+      "name": "GLM-4.7",
+      "provider": "zai",
+      "status": "tracked",
+      "aliases": ["z-ai/glm-4.7", "glm-4.7"]
+    },
+    {
+      "canonicalId": "mistral-large-4",
+      "name": "Mistral Large 4",
+      "provider": "mistral",
+      "status": "tracked",
+      "aliases": ["mistralai/mistral-large-4"]
+    },
+    {
+      "canonicalId": "mistral-large-3",
+      "name": "Mistral Large 3",
+      "provider": "mistral",
+      "status": "tracked",
+      "aliases": ["mistral-large-2512", "mistralai/mistral-large-2512"]
+    },
+    {
+      "canonicalId": "mistral-medium-3-5",
+      "name": "Mistral Medium 3.5",
+      "provider": "mistral",
+      "status": "tracked",
+      "aliases": ["mistral-medium-2604", "mistralai/mistral-medium-3.5"]
+    }
+  ]
+}

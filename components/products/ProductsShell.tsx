@@ -25,6 +25,7 @@ import { trackEvent } from '@/lib/analytics'
 import { EmailSignup } from '@/components/email-signup'
 import { GlowCard, type GlowColor } from '@/components/ui/glow-card'
 import { productsFaq } from '@/components/products/products-data'
+import { listTypeForIntent } from '@/lib/diagnostic/waitlist-intents'
 
 // Product characters removed: mascot-first strategy (Feb 21)
 
@@ -129,7 +130,7 @@ const products = [
     description:
       'A digital kit with prompts, templates, and rollout rituals for consistent output.',
     status: 'early-access',
-    href: '/newsletter?ref=creative-ai-toolkit-early-access',
+    href: '/products/creative-ai-toolkit',
     color: 'amber',
     highlights: [
       'Curated prompts across storytelling, marketing, and operations',
@@ -145,7 +146,7 @@ const products = [
     description:
       'Story frameworks, editorial calendars, and prompt stacks to build authority.',
     status: 'early-access',
-    href: '/newsletter?ref=creation-chronicles-early-access',
+    href: '/products/creation-chronicles',
     color: 'cyan',
     highlights: [
       'Strategic story architecture and messaging frameworks',
@@ -304,7 +305,9 @@ function EarlyAccessModal({
           <EmailSignup
             compact
             buttonText="Join launch list"
-            listType="courses-waitlist"
+            intent={product.id}
+            source="/products"
+            listType={listTypeForIntent(product.id)}
           />
         </div>
       </motion.div>

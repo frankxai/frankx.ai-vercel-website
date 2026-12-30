@@ -2,7 +2,8 @@
 
 **Status:** Active production change control  
 **Protected surfaces:** `app/page.tsx`, `components/home/**`  
-**Current experience:** `HomePageElite`
+**Current experience:** `HomePageElite`  
+**Approved replacement, once merged:** `HomeStudio`, see [the studio homepage contract](HOMEPAGE-STUDIO-CONTRACT.md)
 
 ## Why this contract exists
 

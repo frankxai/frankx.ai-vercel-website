@@ -1,3 +1,4 @@
+import PartnerWorkflows from '@/components/affiliates/PartnerWorkflows'
 import type { Metadata } from 'next'
 import StackGalleryClient from './StackGalleryClient'
 
@@ -36,5 +37,5 @@ export const metadata: Metadata = {
 }
 
 export default function StackPage() {
-  return <StackGalleryClient />
+  return <StackGalleryClient><PartnerWorkflows /></StackGalleryClient>
 }

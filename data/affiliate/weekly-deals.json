@@ -1,0 +1,124 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-27",
+  "cadence": "Verify live pricing pages every Monday before promoting any time-limited deal. Never publish unverified coupon codes.",
+  "disclosure": "Some links on this page may resolve to affiliate links when canonical verification in data/affiliate/programs.json is within the 45-day check window. When verification expires, links automatically fall back to plain editorial vendor destinations with no affiliate attribution.",
+  "partners": [
+    {
+      "id": "higgsfield",
+      "partner": "Higgsfield",
+      "category": "Video & Image Studio",
+      "headline": "Multi-model video and consistent-character suite with MCP connector",
+      "officialPitch": "Run Seedance 2.5, Kling 4.0, Wan 3.0, Nano Banana Pro, and GPT Image workflows in one account with shot-level controls.",
+      "verifiedPricingNote": "Black Friday 75%-off phase ended Nov 28, 2026. Check live annual vs monthly pricing on higgsfield.ai before subscribing.",
+      "currentOfferStatus": "editorial-reverify",
+      "lastVerified": "2026-12-26",
+      "hopUrl": "/go/higgsfield",
+      "officialUrl": "https://higgsfield.ai",
+      "officialDocsUrl": "https://higgsfield.ai/pricing",
+      "officialMediaNote": "Use official product UI captures or FrankX studio renders with attribution; never republish uncredited third-party clips.",
+      "affiliateDisclosure": "Affiliate link (/go/higgsfield): FirstPromoter referral relationship. FrankX may earn a commission at no extra cost to you. Check current rates and renewal terms at checkout.",
+      "relatedArticles": [
+        "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
+        "/blog/ai-video-generation-2026-sora-runway-kling-veo",
+        "/blog/ultimate-higgsfield-workflow-2026"
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "partner": "ElevenLabs",
+      "category": "Voice, Audio & Dubbing",
+      "headline": "Voice cloning, low-latency Flash v2.5 agents, narration, and sound effects",
+      "officialPitch": "Shared credit pool across text-to-speech, voice agents, music, SFX, and dubbing with 2-month paid rollover.",
+      "verifiedPricingNote": "Black Friday 55%-off annual promo ended Dec 1, 2026. Standard plans remain active; verify Starter/Creator/Pro pricing live at elevenlabs.io/pricing.",
+      "currentOfferStatus": "editorial-reverify",
+      "lastVerified": "2026-12-26",
+      "hopUrl": "/go/elevenlabs",
+      "officialUrl": "https://elevenlabs.io",
+      "officialDocsUrl": "https://elevenlabs.io/docs",
+      "officialMediaNote": "Approved partner kit assets available inside PartnerStack dashboard.",
+      "affiliateDisclosure": "Affiliate link (/go/elevenlabs): PartnerStack referral (22% on Starter/Creator/Pro/Scale for 12 months; 11% Business; Enterprise excluded) at no extra cost to you.",
+      "relatedArticles": [
+        "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
+        "/blog/grok-voice-vs-openai-realtime-vs-elevenlabs",
+        "/blog/ultimate-elevenlabs-workflow-2026"
+      ]
+    },
+    {
+      "id": "apify",
+      "partner": "Apify",
+      "category": "Data Extraction & MCP",
+      "headline": "Scheduled scrapers, structured datasets, and MCP tools for research agents",
+      "officialPitch": "Run verified Actor pipelines to collect changelogs, docs, and structured web data for agents without brittle DIY scripts.",
+      "verifiedPricingNote": "Free tier available; check live compute unit rates at apify.com/pricing. Paid search ads prohibited by program terms.",
+      "currentOfferStatus": "active",
+      "lastVerified": "2026-12-26",
+      "hopUrl": "/go/apify",
+      "officialUrl": "https://apify.com",
+      "officialDocsUrl": "https://docs.apify.com",
+      "officialMediaNote": "Official Apify logos and Actor docs snapshots permitted with attribution.",
+      "affiliateDisclosure": "Affiliate link (/go/apify): FrankX may earn a commission when you purchase through this link at no extra cost to you.",
+      "relatedArticles": [
+        "/blog/apify-mcp-vs-actor-api",
+        "/blog/apify-actor-api-first-run",
+        "/blog/apify-scheduled-changelog-monitor"
+      ]
+    },
+    {
+      "id": "wispr",
+      "partner": "Wispr Flow",
+      "category": "Voice Dictation & Writing",
+      "headline": "Voice-to-clean-text dictation across coding agents, docs, and email",
+      "officialPitch": "Dictate architecture specs and agent prompts naturally with automatic punctuation and technical vocabulary.",
+      "verifiedPricingNote": "Verify current plan tiers on wisprflow.ai/pricing before subscribing.",
+      "currentOfferStatus": "editorial-reverify",
+      "lastVerified": "2026-12-26",
+      "hopUrl": "/go/wispr",
+      "officialUrl": "https://wisprflow.ai",
+      "officialDocsUrl": "https://wisprflow.ai/pricing",
+      "officialMediaNote": "Link to official demo clips directly rather than mirroring copyrighted videos.",
+      "affiliateDisclosure": "Affiliate link (/go/wispr): Owner-issued referral URL. FrankX may earn a commission when you subscribe through this link.",
+      "relatedArticles": [
+        "/blog/voice-prompting-for-ai-architects",
+        "/blog/best-ai-tools-for-creators-2026"
+      ]
+    },
+    {
+      "id": "circle",
+      "partner": "Circle",
+      "category": "Community & Courses",
+      "headline": "Community spaces, courses, events, and Circle MCP automation",
+      "officialPitch": "Host paid cohorts, discussion spaces, and member onboarding flows with API and MCP access.",
+      "verifiedPricingNote": "Standard and Plus annual/monthly billing live at circle.so/pricing. Terms verified 2026-12-25.",
+      "currentOfferStatus": "active",
+      "lastVerified": "2026-12-25",
+      "hopUrl": "/go/circle",
+      "officialUrl": "https://circle.so",
+      "officialDocsUrl": "https://api.circle.so/mcp",
+      "officialMediaNote": "Use official Circle brand assets under PartnerStack guidelines.",
+      "affiliateDisclosure": "Affiliate link (/go/circle): Circle pays me a commission when you buy a plan through my affiliate link (up to 30% standard, up to 10% Plus under rolling 12-month terms).",
+      "relatedArticles": [
+        "/guides/community-platform-for-creators"
+      ]
+    },
+    {
+      "id": "riverside",
+      "partner": "Riverside",
+      "category": "Studio Recording",
+      "headline": "Local 4K video and uncompressed audio recording for interviews and podcasts",
+      "officialPitch": "Record each participant locally with browser backup so bad Wi-Fi never ruins a founder interview.",
+      "verifiedPricingNote": "Check live annual discount on riverside.fm/pricing.",
+      "currentOfferStatus": "active",
+      "lastVerified": "2026-12-26",
+      "hopUrl": "/go/riverside",
+      "officialUrl": "https://riverside.com",
+      "officialDocsUrl": "https://riverside.com/pricing",
+      "officialMediaNote": "Use official partner media kit inside affiliate portal.",
+      "affiliateDisclosure": "Affiliate link (/go/riverside): FrankX may earn a commission when you purchase through this link at no extra cost to you.",
+      "relatedArticles": [
+        "/blog/best-ai-video-editor-2026",
+        "/blog/ultimate-descript-workflow-2026"
+      ]
+    }
+  ]
+}

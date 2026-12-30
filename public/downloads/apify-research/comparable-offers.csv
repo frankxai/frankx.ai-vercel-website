@@ -1,0 +1,6 @@
+observation,plan,seats,currency,tax_basis,billing_period,commitment,displayed_monthly_price,amount_due_at_start,expected_action,comparable_observation,monthly_delta
+A,Studio,1,EUR,exclusive,monthly,monthly,29,29,baseline,,
+B,Studio,1,EUR,exclusive,annual,annual,24,288,separate_annual_offer,,
+C,Studio,1,EUR,exclusive,monthly,monthly,27,27,report_change,A,-2
+D,Studio,1,EUR,exclusive,monthly,monthly,,,hold_missing_price,,
+E,Studio,1,EUR,exclusive,monthly,monthly,27,27,no_change,C,0

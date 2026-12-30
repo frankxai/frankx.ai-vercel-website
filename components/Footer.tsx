@@ -254,14 +254,21 @@ export default function Footer() {
               <p className="mt-0.5 text-xs text-white/60">Research, builds, field notes, and decisions worth carrying forward.</p>
             </div>
             <div className="w-full sm:w-auto sm:min-w-[300px]">
-              <EmailSignup listType="newsletter" placeholder="your@email.com" buttonText="Subscribe" compact />
+              <EmailSignup listType="newsletter" source="/footer" placeholder="your@email.com" buttonText="Subscribe" compact />
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
-          <p>&copy; {new Date().getFullYear()} Frank Riemer. All rights reserved.</p>
+          <div className="text-center sm:text-left">
+            <p>&copy; {new Date().getFullYear()} Frank Riemer. All rights reserved.</p>
+            <p className="mt-1">
+              <span className="whitespace-nowrap">Eenmanszaak, Amsterdam</span> ·{' '}
+              <span className="whitespace-nowrap">KvK 42186809</span> ·{' '}
+              <span className="whitespace-nowrap">BTW NL005565287B89</span>
+            </p>
+          </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" aria-label="Legal">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <span className="text-white/20" aria-hidden>·</span>

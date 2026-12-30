@@ -3,11 +3,11 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 
-const LD_APPROVAL_EMAIL = `Subject: L&D Training Request: AI Architect Academy (Q1 2027 Founding Cohort — €1,450)
+const LD_APPROVAL_EMAIL = `Subject: L&D Training Request: AI Architect Academy (2027 Founding Cohort — €1,450)
 
 Hi [Manager Name],
 
-I would like to allocate €1,450 from our engineering L&D / software training budget to reserve a seat in the AI Architect Academy Q1 2027 Founding Cohort (6 weeks, Feb–Mar 2027, founding rate vs. €2,250 standard).
+I would like to allocate €1,450 from our engineering L&D / software training budget to reserve a seat in the AI Architect Academy 2027 Founding Cohort (6 weeks, dates to be announced, founding rate vs. €2,250 standard).
 
 Why this directly applies to our stack:
 - Trust-boundary architecture & secret/claims admission gates
@@ -16,9 +16,9 @@ Why this directly applies to our stack:
 - Lifetime re-join rights to future cohort updates so the training does not go stale
 
 Open curriculum & labs to inspect upfront: https://aiarchitectacademy.com
-Commercial terms: VAT-compliant EU Eenmanszaak invoice included (see https://www.frankx.ai/legal/imprint) + 30-day refund guarantee starting Day 1 of cohort kickoff.
+Commercial terms: VAT-compliant EU Eenmanszaak invoice included (see https://www.frankx.ai/legal/imprint) + 30-day refund guarantee starting Day 1 of cohort kickoff. If the build agreed in week one is not working after the last session, a further month of weekly group reviews is included for participants who completed the weekly work.
 
-Let me know if I can reserve a Founding Wave seat under our Q4/Q1 training allowance.
+Let me know if I can reserve a Founding Wave seat under our training allowance.
 
 Thanks,
 [Your Name]`

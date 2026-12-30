@@ -3,6 +3,7 @@
 import { useRef, useState, FormEvent } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
+import { SPAM_CHECK_CODE, SPAM_CHECK_FIELD, SPAM_CHECK_LABEL } from '@/lib/intake-spam-check'
 
 const STAGES = [
   { value: 'idea', label: 'Idea — validating' },
@@ -45,7 +46,10 @@ export function FoundryApplicationForm() {
         body: JSON.stringify(form),
       })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Something went wrong')
+      if (!res.ok) {
+        if (data.code === SPAM_CHECK_CODE) setForm((f) => ({ ...f, website: '' }))
+        throw new Error(data.error || 'Something went wrong')
+      }
       setStatus('success')
       trackEvent('foundry_apply_success', { surface: 'foundry_application' })
     } catch (err) {
@@ -87,10 +91,10 @@ export function FoundryApplicationForm() {
     >
       {/* Honeypot — visually hidden and excluded from the tab order */}
       <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor="foundry-website">Website</label>
+        <label htmlFor="foundry-leave-blank">{SPAM_CHECK_LABEL}</label>
         <input
-          id="foundry-website"
-          name="website"
+          id="foundry-leave-blank"
+          name={SPAM_CHECK_FIELD}
           type="text"
           tabIndex={-1}
           autoComplete="off"

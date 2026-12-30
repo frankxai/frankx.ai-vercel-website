@@ -1,0 +1,24 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "piano-conductor",
+  "generator": "openai-image",
+  "role": "Mini Frank conducting musical notes on a piano, for the cast section",
+  "source": {
+    "tool": "OpenAI",
+    "model": "gpt-image 2.0",
+    "prompt": null,
+    "note": "Tool, model and date come from the Content Credentials (C2PA) inside the PNG. The record was read, its signature was not checked. The prompt was not kept when the picture was added in pull request 1382 on 7 December 2026."
+  },
+  "rights_status": "first-party-generated-unverified-lineage",
+  "approval": "Shown in homepage study A, which Frank chose on 22 December 2026.",
+  "claim_boundary": "Illustration. It does not show a real event or a working product.",
+  "exports": {
+    "png": {
+      "path": "/images/flagship-preview/piano-conductor.png",
+      "mime_type": "image/png",
+      "bytes": 2091300,
+      "sha256": "06fa1c98c5bd0a90401b6f10d3eeefefbf979a7a72e8190e4805a0b57983d576"
+    }
+  },
+  "generated_on": "2026-09-11"
+}

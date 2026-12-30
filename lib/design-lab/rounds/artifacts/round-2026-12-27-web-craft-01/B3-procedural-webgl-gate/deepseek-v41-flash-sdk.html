@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Procedural Arcanea gate hero — Starlight Liquid</title>
+<meta name="description" content="A gate drawn entirely by a fragment shader: concentric harmonic rings, a gate arch, and a star field that tilt with the pointer, then step down to a Canvas2D frame or one resting still when a device needs less.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Procedural Arcanea gate hero",
+  "description": "A gate drawn entirely by a fragment shader: concentric harmonic rings, a gate arch, and a star field that tilt with the pointer, then step down to a Canvas2D frame or one resting still when a device needs less.",
+  "about": {
+    "@type": "Thing",
+    "name": "Procedural WebGL2 shader hero with full, lite, and static tiers"
+  }
+}
+</script>
+<style>
+:root{
+  --canvas:#09090b;
+  --surface:#111114;
+  --surface-2:#0c0c10;
+  --ink:#f4f4f5;
+  --muted:#a1a1aa;
+  --soft:#d4d4d8;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --emerald:#10b981;
+  --emerald-bright:#34d399;
+  --amber:#f59e0b;
+  --focus:#34d399;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(900px 480px at 50% -10%,rgba(16,185,129,0.10),transparent 62%),
+    var(--canvas);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap{
+  width:100%;max-width:1120px;margin-inline:auto;
+  padding-left:max(clamp(20px,4.5vw,40px),env(safe-area-inset-left));
+  padding-right:max(clamp(20px,4.5vw,40px),env(safe-area-inset-right));
+}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(9,9,11,0.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-0.01em;color:var(--ink)}
+.brand .mark{color:var(--emerald-bright);flex:none}
+.bar__meta{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* intro */
+.intro{padding-top:clamp(40px,6.5vw,76px);max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,0.03);font-family:var(--mono);font-size:13px;color:var(--soft)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 0 3px rgba(52,211,153,0.16);flex:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.05;letter-spacing:-0.02em;margin:0 0 14px}
+.lede{font-size:clamp(1.0625rem,1.4vw,1.18rem);line-height:1.58;color:var(--soft);margin:0}
+
+/* stage frame — fixed geometry reserved before JS runs */
+.frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 10;
+  max-height:74dvh;
+  margin-top:28px;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 50% 48%,#0d1513 0%,#09090b 70%);
+  isolation:isolate;
+}
+@supports not (aspect-ratio:1 / 1){
+  .frame{height:min(62vw,560px)}
+}
+@media (max-width:640px){
+  .frame{aspect-ratio:1 / 1;max-height:80dvh}
+}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame__top{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:14px 14px 0;
+  pointer-events:none;
+}
+.badge{
+  font-family:var(--mono);font-size:13px;line-height:1;color:var(--ink);
+  padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(9,9,11,0.62);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:color 160ms ease,border-color 160ms ease;
+}
+.badge[data-tier="full"]{color:#6ee7b7;border-color:rgba(16,185,129,0.45)}
+.badge[data-tier="lite"]{color:#fcd34d;border-color:rgba(245,158,11,0.4)}
+.badge[data-tier="static"]{color:var(--soft)}
+.frame__hint{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:2;
+  margin:0;width:fit-content;max-width:calc(100% - 28px);
+  font-size:14px;line-height:1.4;color:var(--soft);
+  padding:8px 12px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(9,9,11,0.6);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  pointer-events:none;
+}
+
+/* controls panel */
+.panel{
+  margin-top:22px;
+  padding:clamp(18px,3vw,28px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  display:grid;gap:18px;
+}
+.panel h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.15;letter-spacing:-0.01em;margin:0}
+.panel__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.seg{border:0;margin:0;padding:0;min-width:0}
+.seg legend{font-size:14px;color:var(--muted);padding:0 0 8px}
+.seg__group{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:68px;padding:0 18px;
+  border-radius:12px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,0.02);color:var(--muted);
+  font-size:16px;font-weight:600;line-height:1;cursor:pointer;
+  transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease;
+}
+.seg input:checked + label{
+  background:rgba(16,185,129,0.14);
+  border-color:rgba(16,185,129,0.6);
+  color:#eafff7;
+}
+.seg input:focus-visible + label{outline:2px solid var(--focus);outline-offset:3px}
+.pause-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 22px;border-radius:12px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,0.03);
+  color:var(--ink);font-size:16px;font-weight:600;line-height:1;cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease,opacity 140ms ease;
+}
+.pause-btn:disabled{opacity:0.55;cursor:not-allowed}
+.status{
+  margin:0;padding:12px 14px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  font-family:var(--mono);font-size:13.5px;line-height:1.5;color:#cfe9df;
+  min-height:44px;
+}
+
+/* tiers */
+.section{padding-block:clamp(36px,5.5vw,64px)}
+.section h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em;margin:0 0 20px}
+.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.tiers{grid-template-columns:1fr}}
+.tier{
+  padding:20px;border-radius:16px;border:1px solid var(--line);
+  background:var(--surface);
+  transition:border-color 180ms ease,background-color 180ms ease;
+}
+.tier__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.tier h3{font-size:17px;font-weight:600;letter-spacing:-0.01em;margin:0;line-height:1.3}
+.tier__state{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tier p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.tier.is-active{
+  border-color:rgba(16,185,129,0.5);
+  background:linear-gradient(180deg,rgba(16,185,129,0.08),rgba(255,255,255,0)),var(--surface);
+}
+.tier.is-active .tier__state{color:#6ee7b7;border-color:rgba(16,185,129,0.4)}
+
+/* footer */
+.site-footer{
+  border-top:1px solid var(--line);
+  padding-top:26px;padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  color:var(--muted);font-size:14px;
+}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+
+@media (hover:hover) and (pointer:fine){
+  .seg input:not(:checked) + label:hover{border-color:rgba(255,255,255,0.32);color:var(--ink)}
+  .pause-btn:not(:disabled):hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.3)}
+  .brand:hover{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0.01ms !important;animation-duration:0.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <span class="brand">
+      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      Starlight · Liquid
+    </span>
+    <span class="bar__meta">Shader study</span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro" aria-labelledby="page-title">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Procedural WebGL2</p>
+    <h1 id="page-title">Procedural Arcanea gate hero</h1>
+    <p class="lede" id="gl-desc">A gate drawn entirely by a fragment shader: concentric harmonic rings, a gate arch, and a star field that tilt with the pointer, then step down to a Canvas2D frame or one resting still when a device needs less.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="frame" id="frame">
+      <canvas id="stage" role="img" aria-label="A dark obsidian scene with concentric emerald and amber rings forming a gate arch around a glowing core."></canvas>
+      <div class="frame__top">
+        <span class="badge" id="tierBadge" data-tier="full">Tier: full</span>
+        <span class="badge" id="harmBadge">Harmonic 5-fold</span>
+      </div>
+      <p class="frame__hint" id="hint">Move the pointer over the frame to tilt the field.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">Frame controls</h2>
+      <div class="panel__row">
+        <fieldset class="seg">
+          <legend>Harmonic frequency</legend>
+          <div class="seg__group">
+            <input class="sr-only" type="radio" name="harmonic" id="harm-3" value="3">
+            <label for="harm-3">3-fold</label>
+            <input class="sr-only" type="radio" name="harmonic" id="harm-5" value="5" checked>
+            <label for="harm-5">5-fold</label>
+            <input class="sr-only" type="radio" name="harmonic" id="harm-8" value="8">
+            <label for="harm-8">8-fold</label>
+          </div>
+        </fieldset>
+        <button class="pause-btn" id="pauseBtn" type="button">Pause motion</button>
+      </div>
+      <p class="status" id="tierStatus" role="status" aria-live="polite">Tier: full (WebGL2 shader), running.</p>
+    </section>
+  </div>
+
+  <section class="section wrap" aria-labelledby="tiers-title">
+    <h2 id="tiers-title">How the tiers behave</h2>
+    <ol class="tiers">
+      <li class="tier" data-tier-item="full">
+        <div class="tier__head"><h3>Full</h3><span class="tier__state">Inactive</span></div>
+        <p>WebGL2 fragment shader at up to 2x device pixels. Harmonic rings, a gate arch, spokes, a core glow, and a star field tilt with the pointer.</p>
+      </li>
+      <li class="tier" data-tier-item="lite">
+        <div class="tier__head"><h3>Lite</h3><span class="tier__state">Inactive</span></div>
+        <p>Canvas2D rings capped near 30 fps at 1x pixels. Used when WebGL2 is missing, save-data is on, hardware reports two cores or 2 GB of memory or less, or frame time stays above 24 ms.</p>
+      </li>
+      <li class="tier" data-tier-item="static">
+        <div class="tier__head"><h3>Static</h3><span class="tier__state">Inactive</span></div>
+        <p>One resting frame with no animation loop. Selected when prefers-reduced-motion is on; presets still redraw the still.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Rendered locally with WebGL2 and Canvas2D. No textures, models, or network requests.</span>
+    <span>Starlight · Liquid</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var frame = document.getElementById('frame');
+  var tierStatus = document.getElementById('tierStatus');
+  var tierBadge = document.getElementById('tierBadge');
+  var harmBadge = document.getElementById('harmBadge');
+  var hint = document.getElementById('hint');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var harmInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="harmonic"]'));
+  var tierItems = Array.prototype.slice.call(document.querySelectorAll('[data-tier-item]'));
+  var ARIA_LABEL = 'A dark obsidian scene with concentric emerald and amber rings forming a gate arch around a glowing core.';
+  var TAU = Math.PI * 2;
+
+  var canvas = document.getElementById('stage');
+  var gl = null, prog = null, uni = null, vao = null, ctx = null, backend = null;
+
+  var tier = 'full';
+  var harmonic = 5;
+  var paused = false;
+  var visible = true;
+
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var conn = navigator.connection || {};
+  var lowHw = (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2) ||
+             (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2);
+
+  var rafId = 0, lastT = 0, time = 0, liteAcc = 0, warmup = 0, slowMs = 0;
+  var tiltX = 0, tiltY = 0, targetX = 0, targetY = 0;
+  var stars2d = null;
+
+  /* ---------- shaders ---------- */
+  var VERT = [
+    '#version 300 es',
+    'void main(){',
+    '  vec2 v = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));',
+    '  gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FRAG = [
+    '#version 300 es',
+    'precision highp float;',
+    'uniform vec2 uRes;',
+    'uniform float uTime;',
+    'uniform float uHarm;',
+    'uniform vec2 uTilt;',
+    'out vec4 outColor;',
+    '',
+    'float hash21(vec2 p){',
+    '  p = fract(p * vec2(123.34, 456.21));',
+    '  p += dot(p, p + 45.32);',
+    '  return fract(p.x * p.y);',
+    '}',
+    'float lineBand(float d, float w){',
+    '  return 1.0 - smoothstep(0.0, w, d);',
+    '}',
+    'void main(){',
+    '  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);',
+    '  vec2 p = uv - uTilt * 0.09;',
+    '  float r = length(p);',
+    '  float a = atan(p.y, p.x);',
+    '  float t = uTime;',
+    '  vec3 col = vec3(0.035, 0.035, 0.043);',
+    '  col += vec3(0.02, 0.07, 0.06) * (1.0 - smoothstep(0.0, 0.85, r));',
+    '',
+    '  for (int i = 0; i < 5; i++){',
+    '    float fi = float(i);',
+    '    float radius = 0.155 + fi * 0.082;',
+    '    float wobble = 0.005 * sin(a * uHarm + t * (0.55 + fi * 0.21) + fi * 1.3);',
+    '    float d = abs(r - radius + wobble);',
+    '    float line = lineBand(d, 0.0055);',
+    '    float dash = 0.5 + 0.5 * sin(a * uHarm + t * (0.4 + fi * 0.17) + fi * 1.9);',
+    '    float gate = smoothstep(0.18, 0.52, dash);',
+    '    float fade = 0.92 - fi * 0.11;',
+    '    vec3 ringCol = mix(vec3(0.063, 0.725, 0.506), vec3(0.96, 0.62, 0.04), smoothstep(3.0, 4.0, fi));',
+    '    col += ringCol * line * (0.28 + 0.72 * gate) * fade;',
+    '    col += ringCol * (1.0 - smoothstep(0.0, 0.05, d)) * 0.05;',
+    '  }',
+    '',
+    '  float spokeMask = smoothstep(0.17, 0.23, r) * (1.0 - smoothstep(0.46, 0.56, r));',
+    '  float spoke = pow(max(0.0, cos(a * uHarm + t * 0.22)), 40.0);',
+    '  col += vec3(0.063, 0.725, 0.506) * spoke * spokeMask * 0.35;',
+    '',
+    '  float archR = 0.37;',
+    '  vec2 gp = p;',
+    '  float pillar = lineBand(abs(abs(gp.x) - archR), 0.006) * smoothstep(-0.52, -0.50, gp.y) * (1.0 - smoothstep(0.08, 0.10, gp.y));',
+    '  float archD = abs(length(gp - vec2(0.0, 0.10)) - archR);',
+    '  float arch = lineBand(archD, 0.006) * smoothstep(0.10, 0.11, gp.y);',
+    '  float apex = 1.0 - smoothstep(0.0, 0.30, length(gp - vec2(0.0, 0.47)));',
+    '  col += vec3(0.96, 0.62, 0.04) * (pillar + arch) * 0.55;',
+    '  col += vec3(0.96, 0.62, 0.04) * apex * 0.06;',
+    '',
+    '  float coreR = 0.115;',
+    '  float core = 1.0 - smoothstep(0.0, coreR, r);',
+    '  float pulse = 0.72 + 0.28 * sin(t * 1.1);',
+    '  col += vec3(0.06, 0.42, 0.33) * core * core * pulse * 0.9;',
+    '  col += vec3(0.86, 0.98, 0.93) * lineBand(abs(r - coreR - 0.004 * sin(a * uHarm - t * 0.8)), 0.006) * 0.85;',
+    '  float sigil = pow(max(0.0, cos(a * uHarm + r * 42.0 - t * 0.6)), 12.0) * (1.0 - smoothstep(0.02, coreR * 0.85, r));',
+    '  col += vec3(0.063, 0.725, 0.506) * sigil * 0.35;',
+    '',
+    '  vec2 sp = p * 46.0;',
+    '  vec2 cell = floor(sp);',
+    '  float h = hash21(cell);',
+    '  vec2 f = fract(sp) - 0.5;',
+    '  float star = step(0.985, h) * (1.0 - smoothstep(0.02, 0.10, length(f)));',
+    '  float tw = 0.55 + 0.45 * sin(t * 1.4 + h * 50.0);',
+    '  col += vec3(0.80, 0.86, 0.90) * star * tw * (1.0 - smoothstep(0.45, 1.05, r)) * 0.9;',
+    '',
+    '  float vig = 1.0 - smoothstep(0.35, 1.05, r);',
+    '  col *= mix(0.55, 1.0, vig);',
+    '  col += (hash21(gl_FragCoord.xy) - 0.5) * 0.012;',
+    '  outColor = vec4(max(col, vec3(0.0)), 1.0);',
+    '}'
+  ].join('\n');
+
+  /* ---------- canvas / backend ---------- */
+  function replaceCanvas() {
+    var next = document.createElement('canvas');
+    next.id = 'stage';
+    next.setAttribute('role', 'img');
+    next.setAttribute('aria-label', ARIA_LABEL);
+    canvas.replaceWith(next);
+    canvas = next;
+    gl = null; prog = null; uni = null; vao = null; ctx = null;
+  }
+
+  function compile(context, type, src) {
+    var shader = context.createShader(type);
+    context.shaderSource(shader, src);
+    context.compileShader(shader);
+    if (!context.getShaderParameter(shader, context.COMPILE_STATUS)) {
+      context.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  function makeGL() {
+    replaceCanvas();
+    var context = null;
+    try {
+      context = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'default' });
+    } catch (err) {
+      context = null;
+    }
+    if (!context) return false;
+    var vs = compile(context, context.VERTEX_SHADER, VERT);
+    var fs = compile(context, context.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return false;
+    var program = context.createProgram();
+    context.attachShader(program, vs);
+    context.attachShader(program, fs);
+    context.linkProgram(program);
+    if (!context.getProgramParameter(program, context.LINK_STATUS)) return false;
+    gl = context;
+    prog = program;
+    uni = {
+      res: gl.getUniformLocation(program, 'uRes'),
+      time: gl.getUniformLocation(program, 'uTime'),
+      harm: gl.getUniformLocation(program, 'uHarm'),
+      tilt: gl.getUniformLocation(program, 'uTilt')
+    };
+    vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.clearColor(0.035, 0.035, 0.043, 1);
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
+    return true;
+  }
+
+  function make2D() {
+    replaceCanvas();
+    try {
+      ctx = canvas.getContext('2d', { alpha: false });
+    } catch (err) {
+      ctx = null;
+    }
+    return !!ctx;
+  }
+
+  function resizeCanvas() {
+    var w = frame.clientWidth;
+    var h = frame.clientHeight;
+    if (!w || !h) return;
+    var dpr = window.devicePixelRatio || 1;
+    var scale = 1;
+    if (backend === 'gl') scale = Math.min(dpr, 2);
+    else if (tier === 'static') scale = Math.min(dpr, 1.5);
+    var pw = Math.max(1, Math.round(w * scale));
+    var ph = Math.max(1, Math.round(h * scale));
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+  }
+
+  /* ---------- renderers ---------- */
+  function renderGL(t) {
+    if (!gl || gl.isContextLost()) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(prog);
+    gl.uniform2f(uni.res, canvas.width, canvas.height);
+    gl.uniform1f(uni.time, t);
+    gl.uniform1f(uni.harm, harmonic);
+    gl.uniform2f(uni.tilt, tiltX, tiltY);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function makeStars() {
+    var out = [];
+    var seed = 20261227;
+    function rnd() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    for (var i = 0; i < 70; i++) {
+      out.push({ x: (rnd() - 0.5) * 2.2, y: (rnd() - 0.5) * 2.2, p: rnd() * TAU, s: 0.4 + rnd() * 0.9 });
+    }
+    return out;
+  }
+
+  function render2D(t) {
+    if (!ctx) return;
+    var w = canvas.width, h = canvas.height;
+    if (!w || !h) return;
+    var u = Math.min(w, h);
+    var cx = w / 2 + tiltX * 0.09 * u;
+    var cy = h / 2 - tiltY * 0.09 * u;
+
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0, 0, w, h);
+
+    var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, u * 0.9);
+    glow.addColorStop(0, 'rgba(16,185,129,0.20)');
+    glow.addColorStop(0.45, 'rgba(16,185,129,0.06)');
+    glow.addColorStop(1, 'rgba(9,9,11,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    if (!stars2d) stars2d = makeStars();
+    for (var i = 0; i < stars2d.length; i++) {
+      var st = stars2d[i];
+      var sx = cx + st.x * u * 0.5;
+      var sy = cy - st.y * u * 0.5;
+      var tw = 0.55 + 0.45 * Math.sin(t * 1.4 + st.p);
+      var rr = Math.max(0.6, st.s * u * 0.0016);
+      ctx.fillStyle = 'rgba(204,219,230,' + (0.55 * tw).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(sx, sy, rr, 0, TAU);
+      ctx.fill();
+    }
+
+    ctx.lineCap = 'round';
+    for (var k = 0; k < 5; k++) {
+      var radius = (0.155 + k * 0.082) * u;
+      var rgb = k === 4 ? '245,158,11' : '16,185,129';
+      var fade = 0.92 - k * 0.11;
+      ctx.lineWidth = Math.max(1, u * 0.0045);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.75 * fade).toFixed(3) + ')';
+      var seg = TAU / harmonic;
+      var spin = t * (0.25 + k * 0.09) + k * 0.7;
+      for (var j = 0; j < harmonic; j++) {
+        var a0 = spin + j * seg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, a0, a0 + seg * 0.62);
+        ctx.stroke();
+      }
+    }
+
+    ctx.lineWidth = Math.max(1, u * 0.002);
+    ctx.strokeStyle = 'rgba(16,185,129,0.28)';
+    var spinS = t * 0.22;
+    for (var s = 0; s < harmonic; s++) {
+      var ang = spinS + s * (TAU / harmonic);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * 0.17 * u, cy + Math.sin(ang) * 0.17 * u);
+      ctx.lineTo(cx + Math.cos(ang) * 0.52 * u, cy + Math.sin(ang) * 0.52 * u);
+      ctx.stroke();
+    }
+
+    var archCx = cx, archCy = cy - 0.10 * u, archR = 0.37 * u;
+    ctx.strokeStyle = 'rgba(245,158,11,0.6)';
+    ctx.lineWidth = Math.max(1, u * 0.005);
+    ctx.beginPath();
+    ctx.arc(archCx, archCy, archR, Math.PI, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(archCx - archR, archCy);
+    ctx.lineTo(archCx - archR, cy + 0.52 * u);
+    ctx.moveTo(archCx + archR, archCy);
+    ctx.lineTo(archCx + archR, cy + 0.52 * u);
+    ctx.stroke();
+
+    var pulse = 0.72 + 0.28 * Math.sin(t * 1.1);
+    var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, 0.2 * u);
+    core.addColorStop(0, 'rgba(120,240,214,' + (0.85 * pulse).toFixed(3) + ')');
+    core.addColorStop(0.35, 'rgba(16,185,129,' + (0.35 * pulse).toFixed(3) + ')');
+    core.addColorStop(1, 'rgba(9,9,11,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 0.2 * u, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(226,250,242,0.9)';
+    ctx.lineWidth = Math.max(1, u * 0.005);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 0.115 * u, 0, TAU);
+    ctx.stroke();
+  }
+
+  function renderFrame(t) {
+    if (backend === 'gl') renderGL(t);
+    else render2D(t);
+  }
+
+  function renderOnce(t) {
+    resizeCanvas();
+    renderFrame(t);
+  }
+
+  /* ---------- loop, governor, tiers ---------- */
+  function isRunning() {
+    return tier !== 'static' && !paused && visible && !document.hidden;
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastT = 0;
+  }
+
+  function schedule() {
+    if (rafId || !isRunning()) return;
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function tick(ts) {
+    rafId = 0;
+    if (!isRunning()) return;
+    if (!lastT) lastT = ts;
+    var dt = ts - lastT;
+    lastT = ts;
+    if (dt > 140) {
+      schedule();
+      return;
+    }
+    var step = Math.min(dt, 50) / 1000;
+    time += step;
+    tiltX += (targetX - tiltX) * 0.08;
+    tiltY += (targetY - tiltY) * 0.08;
+
+    if (tier === 'full') {
+      renderGL(time);
+      if (warmup > 0) {
+        warmup -= 1;
+      } else {
+        if (dt > 24) slowMs += dt;
+        else slowMs = Math.max(0, slowMs - 12);
+        if (slowMs > 900) stepDown();
+      }
+    } else {
+      liteAcc += dt;
+      if (liteAcc >= 30) {
+        liteAcc = 0;
+        render2D(time);
+      }
+    }
+    schedule();
+  }
+
+  function stepDown() {
+    if (tier !== 'full') return;
+    tier = 'lite';
+    backend = '2d';
+    slowMs = 0;
+    liteAcc = 0;
+    warmup = 0;
+    stars2d = null;
+    make2D();
+    resizeCanvas();
+    render2D(time);
+    updateUI();
+    updateStatus('Frame time stayed above 24 ms, so the renderer stepped down from full to lite.');
+  }
+
+  function onContextLost(ev) {
+    ev.preventDefault();
+    if (tier === 'full') {
+      tier = 'lite';
+      backend = '2d';
+      slowMs = 0;
+      liteAcc = 0;
+      warmup = 0;
+      make2D();
+      resizeCanvas();
+      render2D(time);
+      updateUI();
+      updateStatus('The WebGL context was lost, so the renderer switched to lite.');
+    } else if (tier === 'static') {
+      backend = '2d';
+      make2D();
+      resizeCanvas();
+      render2D(0);
+      updateUI();
+      updateStatus('The WebGL context was lost. The resting frame is drawn with Canvas2D.');
+    }
+  }
+
+  function resolveBackend() {
+    var prefersLite = !!conn.saveData || lowHw;
+    if (!prefersLite && makeGL()) {
+      backend = 'gl';
+      tier = 'full';
+      return;
+    }
+    make2D();
+    backend = '2d';
+    tier = 'lite';
+  }
+
+  /* ---------- status + UI ---------- */
+  function updateStatus(extra) {
+    var label = backend === 'gl' ? 'WebGL2 shader' : 'Canvas2D rings';
+    var state = 'running';
+    if (tier === 'static') state = 'static, one resting frame';
+    else if (paused) state = 'paused on the current frame';
+    else if (!visible || document.hidden) state = 'paused while offscreen';
+    tierStatus.textContent = 'Tier: ' + tier + ' (' + label + '), ' + state + '.' + (extra ? ' ' + extra : '');
+  }
+
+  function updateUI() {
+    tierBadge.textContent = 'Tier: ' + tier;
+    tierBadge.setAttribute('data-tier', tier);
+    tierItems.forEach(function (item) {
+      var on = item.getAttribute('data-tier-item') === tier;
+      item.classList.toggle('is-active', on);
+      var stateEl = item.querySelector('.tier__state');
+      if (stateEl) stateEl.textContent = on ? 'Active' : 'Inactive';
+    });
+    if (tier === 'static') {
+      pauseBtn.disabled = true;
+      pauseBtn.textContent = 'Static frame';
+      hint.textContent = 'Static tier shows one resting frame. Presets redraw the still.';
+    } else {
+      pauseBtn.disabled = false;
+      pauseBtn.textContent = paused ? 'Resume motion' : 'Pause motion';
+      hint.textContent = fineMQ.matches
+        ? 'Move the pointer over the frame to tilt the field.'
+        : 'Pointer tilt runs on desktop pointers; the presets and pause button work on touch.';
+    }
+  }
+
+  /* ---------- events ---------- */
+  function onPointerMove(ev) {
+    if (ev.pointerType === 'touch') return;
+    if (!fineMQ.matches) return;
+    if (tier === 'static' || paused || reduceMQ.matches) return;
+    var r = frame.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    targetX = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+    targetY = -(((ev.clientY - r.top) / r.height - 0.5) * 2);
+  }
+
+  function onPointerLeave() {
+    targetX = 0;
+    targetY = 0;
+  }
+
+  function onPauseClick() {
+    if (tier === 'static') return;
+    paused = !paused;
+    if (paused) {
+      stopLoop();
+    } else {
+      lastT = 0;
+      liteAcc = 0;
+      warmup = 12;
+      schedule();
+    }
+    updateUI();
+    updateStatus('');
+  }
+
+  function onHarmonicChange(ev) {
+    var input = ev.currentTarget;
+    if (!input.checked) return;
+    harmonic = Number(input.value) || 5;
+    harmBadge.textContent = 'Harmonic ' + harmonic + '-fold';
+    if (tier === 'static') renderOnce(0);
+    else if (paused || !isRunning()) renderOnce(time);
+    updateStatus('Harmonic set to ' + harmonic + '-fold.');
+  }
+
+  function reconfigure() {
+    stopLoop();
+    if (reduceMQ.matches) {
+      tier = 'static';
+      paused = false;
+      time = 0;
+      targetX = 0; targetY = 0; tiltX = 0; tiltY = 0;
+      if (makeGL()) {
+        backend = 'gl';
+      } else {
+        make2D();
+        backend = '2d';
+      }
+      resizeCanvas();
+      updateUI();
+      renderOnce(0);
+      updateStatus('Reduced motion turned on. Static tier shows one resting frame with no animation loop.');
+    } else {
+      resolveBackend();
+      paused = false;
+      time = 0;
+      liteAcc = 0;
+      slowMs = 0;
+      warmup = 18;
+      resizeCanvas();
+      updateUI();
+      lastT = 0;
+      schedule();
+      updateStatus('Reduced motion turned off. ' + (tier === 'full' ? 'Full tier is running again.' : 'Lite tier is running.'));
+    }
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    if (reduceMQ.matches) {
+      tier = 'static';
+      if (makeGL()) {
+        backend = 'gl';
+      } else {
+        make2D();
+        backend = '2d';
+      }
+    } else {
+      resolveBackend();
+    }
+    resizeCanvas();
+    updateUI();
+
+    if (tier === 'static') {
+      renderOnce(0);
+      updateStatus('Reduced motion is on, so the static tier shows one resting frame with no animation loop.');
+    } else {
+      warmup = 24;
+      schedule();
+      updateStatus('');
+    }
+
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () {
+        resizeCanvas();
+        if (tier === 'static') renderOnce(0);
+        else if (paused || !isRunning()) renderOnce(time);
+      });
+      ro.observe(frame);
+    } else {
+      window.addEventListener('resize', function () {
+        resizeCanvas();
+        if (tier === 'static') renderOnce(0);
+        else if (paused || !isRunning()) renderOnce(time);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) {
+          lastT = 0;
+          if (tier === 'static') renderOnce(0);
+          else schedule();
+        } else {
+          stopLoop();
+        }
+      }, { threshold: 0.05 });
+      io.observe(frame);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        lastT = 0;
+        schedule();
+      }
+    });
+
+    if (reduceMQ.addEventListener) {
+      reduceMQ.addEventListener('change', reconfigure);
+    }
+
+    pauseBtn.addEventListener('click', onPauseClick);
+    harmInputs.forEach(function (input) {
+      input.addEventListener('change', onHarmonicChange);
+    });
+
+    frame.addEventListener('pointermove', onPointerMove);
+    frame.addEventListener('pointerleave', onPointerLeave);
+    frame.addEventListener('pointercancel', onPointerLeave);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

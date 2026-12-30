@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Search, Star, Shield, Zap, Brain, Code, Palette, BarChart3, ArrowRight } from 'lucide-react'
+import { Search, Zap, Brain, Code, Palette, BarChart3, ArrowRight } from 'lucide-react'
 
 import { StaggerContainer, StaggerItem } from '@/components/ui/AdvancedAnimations'
 import GlassmorphicCard from '@/components/ui/GlassmorphicCard'
@@ -39,7 +39,7 @@ const resourceCategories = [
   }
 ]
 
-// Curated resources with expert validation
+// Additional direct links
 const intelligenceArsenal = [
   {
     id: 'claude',
@@ -47,10 +47,7 @@ const intelligenceArsenal = [
     category: 'ai-intelligence',
     description: 'Constitutional AI system for strategic thinking and complex reasoning workflows.',
     url: 'https://claude.ai',
-    expertNote: 'I use Claude Code as my daily build harness.',
-    rating: 5,
-    verified: true,
-    hasAffiliate: false
+    expertNote: 'I use Claude Code as my daily build harness.'
   },
   {
     id: 'railway',
@@ -58,10 +55,7 @@ const intelligenceArsenal = [
     category: 'development',
     description: 'Zero-config infrastructure platform for rapid deployment and scaling.',
     url: 'https://railway.app',
-    expertNote: 'Hosting platform. This link is an affiliate link.',
-    rating: 5,
-    verified: true,
-    hasAffiliate: true
+    expertNote: 'Use a small service to check deploy logs and rollback before moving a larger app.'
   },
   {
     id: 'vercel',
@@ -69,10 +63,7 @@ const intelligenceArsenal = [
     category: 'development',
     description: 'Frontend platform optimized for Next.js and edge computing.',
     url: 'https://vercel.com',
-    expertNote: 'Every frankx.ai surface ships on Vercel.',
-    rating: 5,
-    verified: true,
-    hasAffiliate: false
+    expertNote: 'Check a preview deployment on mobile before promoting it.'
   },
   {
     id: 'figma',
@@ -80,10 +71,7 @@ const intelligenceArsenal = [
     category: 'design-creative',
     description: 'Collaborative design platform with AI-powered features.',
     url: 'https://figma.com',
-    expertNote: 'Design and prototyping tool.',
-    rating: 5,
-    verified: true,
-    hasAffiliate: false
+    expertNote: 'Design and prototyping tool.'
   },
   {
     id: 'plausible',
@@ -91,10 +79,7 @@ const intelligenceArsenal = [
     category: 'analytics',
     description: 'Privacy-first analytics without compromising intelligence insights.',
     url: 'https://plausible.io',
-    expertNote: 'Privacy-focused web analytics.',
-    rating: 5,
-    verified: true,
-    hasAffiliate: false
+    expertNote: 'Privacy-focused web analytics.'
   }
 ]
 
@@ -110,27 +95,10 @@ export default function IntelligenceArsenal() {
   })
 
   return (
-    <div className="min-h-screen bg-slate-950 pb-16 pt-24 text-slate-100">
+    <div className="min-h-screen bg-slate-950 pb-16 pt-4 text-slate-100">
       <div className="mx-auto max-w-7xl px-4">
         <StaggerContainer>
-          {/* Premium Header */}
-          <StaggerItem>
-            <div className="mb-16 text-center">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 px-4 py-2 text-sm font-semibold text-purple-200 border border-purple-500/30">
-                <Shield className="h-4 w-4" />
-                Tools I use and affiliate links
-              </div>
-              <h1 className="mb-6 text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
-                Tools I use,
-                <span className="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent"> and which links pay me</span>
-              </h1>
-              <p className="mx-auto mb-12 max-w-4xl text-xl text-slate-300">
-                Each entry says what the tool is for.
-                <br className="hidden sm:block" />
-                Links marked as affiliate earn me a commission.
-              </p>
-            </div>
-          </StaggerItem>
+          <h2 className="mb-8 text-center text-2xl font-semibold text-white">More tools with direct links</h2>
 
           {/* Category Filters */}
           <StaggerItem>
@@ -172,7 +140,8 @@ export default function IntelligenceArsenal() {
                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Search intelligence tools..."
+                  aria-label="Search more tools"
+                  placeholder="Search more tools"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   className="w-full rounded-xl border border-slate-700/50 bg-slate-800/50 py-3 pl-11 pr-4 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
@@ -183,6 +152,7 @@ export default function IntelligenceArsenal() {
 
           {/* Resource Grid */}
           <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
+            {filteredResources.length === 0 && <p role="status">No matches. Try a different name or category.</p>}
             {filteredResources.map((resource, index) => {
               const category = resourceCategories.find(cat => cat.id === resource.category)
               const IconComponent = category?.icon || Zap
@@ -204,23 +174,7 @@ export default function IntelligenceArsenal() {
                             </div>
                             <div>
                               <h3 className="text-lg font-semibold text-white">{resource.name}</h3>
-                              <div className="flex items-center gap-2">
-                                {resource.verified && (
-                                  <div className="inline-flex items-center gap-1 text-xs text-emerald-400">
-                                    <Shield className="h-3 w-3" />
-                                    Listed
-                                  </div>
-                                )}
-                              </div>
                             </div>
-                          </div>
-                          <div className="flex">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`h-4 w-4 ${i < resource.rating ? 'fill-yellow-400 text-yellow-400' : 'text-slate-600'}`}
-                              />
-                            ))}
                           </div>
                         </div>
 
@@ -229,8 +183,7 @@ export default function IntelligenceArsenal() {
 
                         {/* Expert Note */}
                         <div className="mb-6 rounded-lg bg-slate-800/50 p-3 border-l-2 border-purple-500/50">
-                          <p className="text-xs text-purple-200 font-medium">Note:</p>
-                          <p className="text-sm text-slate-300 italic">"{resource.expertNote}"</p>
+                          <p className="text-sm text-slate-300">{resource.expertNote}</p>
                         </div>
 
                         {/* CTA */}
@@ -252,14 +205,6 @@ export default function IntelligenceArsenal() {
           </div>
         </StaggerContainer>
 
-        {/* Embedded Legal Disclosure */}
-        <div className="mt-16 mx-auto max-w-4xl">
-          <GlassmorphicCard variant="default" className="p-6">
-            <p className="text-xs text-slate-400 leading-relaxed">
-              <strong className="text-slate-300">Transparency Note:</strong> This page lists tools I use or recommend. Some entries may include affiliate partnerships that support the work. Those are marked, and they do not change which tools I recommend.
-            </p>
-          </GlassmorphicCard>
-        </div>
       </div>
     </div>
   )

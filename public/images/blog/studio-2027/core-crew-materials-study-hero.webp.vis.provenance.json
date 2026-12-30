@@ -1,0 +1,13 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/core-crew-materials-study-hero.webp",
+  "source_file": "study-core-2026-10-09-v1.png",
+  "source_sha256": "3d612b64a0e0f0cc5a56206f8a2898646ec8476f51a8e635a6a61d7b7eb29d1b",
+  "rendition_sha256": "ecfc5b94590a8ed9eb98a776e8132c629099b82144bf730cebc9b561fa8dbbd1",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 66.3,
+  "license": "frankx-owned",
+  "created_at": "2026-12-26"
+}
