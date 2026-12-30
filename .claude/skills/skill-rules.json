@@ -110,12 +110,21 @@
     "description": "Loaded every session. frankx-brand ensures voice consistency. acos provides routing intelligence."
   },
   "skills": {
+    "web-release-gate": {
+      "type": "guardrail",
+      "priority": "critical",
+      "description": "Website work starts here. These keywords add to the generated stack-kits rule of the same name.",
+      "triggers": {
+        "keywords": ["funnel", "webdesign", "web design", "offer page", "selling page", "high converting"],
+        "files": []
+      }
+    },
     "frankx-brand": {
       "type": "domain",
       "priority": "critical",
-      "description": "Official FrankX brand standards — voice, visual, positioning",
+      "description": "Where FrankX voice, buyer, offers and visual rules live, in reading order",
       "triggers": {
-        "keywords": ["frankx", "brand", "article", "blog post", "content", "publish"],
+        "keywords": ["frankx", "brand", "article", "blog post", "content", "publish", "offer", "offers", "offering", "funnel", "positioning", "selling page"],
         "files": ["content/**/*.mdx"]
       }
     },
@@ -187,7 +196,7 @@
       "priority": "medium",
       "description": "AI music creation with Suno",
       "triggers": {
-        "keywords": ["suno", "music", "song", "prompt", "genre"],
+        "keywords": ["suno", "song", "lyrics", "music production"],
         "files": []
       }
     },

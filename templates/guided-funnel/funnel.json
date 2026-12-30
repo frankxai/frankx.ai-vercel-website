@@ -1,0 +1,100 @@
+{
+  "business": {
+    "name": "Example Studio",
+    "url": "https://example.com",
+    "email": "hello@example.com",
+    "language": "en"
+  },
+  "page": {
+    "title": "Get your bookkeeping done in one hour a week",
+    "intro": "Start with the free checklist. Two answers then show what I would do for you and what it costs.",
+    "color": "#0f766e"
+  },
+  "free": {
+    "name": "The one-hour checklist",
+    "gets": "The nine steps I follow every week, in the order that takes the least time.",
+    "action": "Open the checklist",
+    "url": "https://example.com/checklist"
+  },
+  "question": "Who does the bookkeeping now?",
+  "paths": [
+    {
+      "id": "myself",
+      "label": "I do it myself",
+      "question": "How far behind are you?",
+      "answers": [
+        {
+          "id": "up-to-date",
+          "label": "I am up to date",
+          "offer": "checklist",
+          "title": "Keep doing it yourself",
+          "because": "You are up to date, so all you need is a faster order for the same steps.",
+          "later": { "offer": "monthly", "when": "When it takes more than an hour a week" }
+        },
+        {
+          "id": "months-behind",
+          "label": "A month or more",
+          "offer": "catch-up",
+          "title": "Catch up once, then keep it easy",
+          "because": "A checklist does not clear a backlog. Someone has to work through it first.",
+          "later": { "offer": "monthly", "when": "When you never want to fall behind again" }
+        }
+      ]
+    },
+    {
+      "id": "someone-else",
+      "label": "Someone does it for me",
+      "question": "What is missing?",
+      "answers": [
+        {
+          "id": "too-slow",
+          "label": "I get the numbers too late",
+          "offer": "monthly",
+          "title": "Get your numbers by the fifth of each month",
+          "because": "You already pay for the work. What you need is a fixed date.",
+          "later": null
+        },
+        {
+          "id": "unsure",
+          "label": "I am not sure they are right",
+          "offer": "catch-up",
+          "title": "Have one quarter checked",
+          "because": "One checked quarter shows whether there is a problem, before you change anything.",
+          "later": { "offer": "monthly", "when": "When you want someone else to take over" }
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "checklist",
+      "name": "The one-hour checklist",
+      "price": "Free",
+      "gets": "The nine weekly steps in the right order.",
+      "includes": ["No email needed"],
+      "action": "Open the checklist",
+      "url": "https://example.com/checklist",
+      "enquiry": false
+    },
+    {
+      "id": "catch-up",
+      "name": "Catch-up",
+      "price": "€450 per quarter",
+      "gets": "I work through one quarter and send you a list of what I changed.",
+      "includes": ["Every transaction matched", "A list of open questions", "A one-page summary"],
+      "action": "Ask for a catch-up",
+      "url": "https://example.com/catch-up",
+      "enquiry": true
+    },
+    {
+      "id": "monthly",
+      "name": "Monthly bookkeeping",
+      "price": "€180 a month",
+      "gets": "Your numbers are finished by the fifth of each month.",
+      "includes": ["One call each quarter", "Stop at the end of any month"],
+      "action": "Ask about a start date",
+      "url": "https://example.com/monthly",
+      "enquiry": true
+    }
+  ]
+}

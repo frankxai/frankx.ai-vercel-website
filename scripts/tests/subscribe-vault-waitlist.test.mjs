@@ -33,6 +33,9 @@ function loadSubscribeRoute(fetchStub) {
       mvuRsvpConfirmation: () => ({ subject: 'mvu', plainText: 'mvu' }),
       mvuRsvpAlert: () => ({ subject: 'mvu alert', plainText: 'mvu alert' }),
     },
+    '@/lib/ai-architect/decisions': { readAnswers: () => null },
+    '@/lib/ai-architect/review-emails': { deliverReview: async () => ({ followUps: false }) },
+    '@/lib/field-guide': { FIELD_GUIDE: { checkoutUrl: null } },
     '@/lib/diagnostic/waitlist-intents': { sanitizeIntent: () => undefined },
     '@/lib/ratelimit': {
       emailRatelimit: { limit: async () => ({ success: true }) },
@@ -56,12 +59,23 @@ function loadSubscribeRoute(fetchStub) {
   return module.exports
 }
 
-async function subscribe(body) {
+const ACCEPTED = { ok: true, status: 200, json: async () => ({ accepted: true }) }
+// What the deployed growth-capture function answers for a program missing from its allow-list.
+const PROGRAM_NOT_ALLOWED = {
+  ok: false, status: 400, json: async () => ({ accepted: false, error: 'program_not_allowed' }),
+}
+
+async function subscribe(body, { growth = ACCEPTED, createStatus = 200, emailStatus = 200 } = {}) {
   const calls = []
   const route = loadSubscribeRoute(async (url, options = {}) => {
     calls.push({ url: String(url), method: options.method, body: options.body ? JSON.parse(options.body) : undefined })
-    if (String(url).includes('growth-capture')) return { ok: true, status: 200, json: async () => ({ accepted: true }) }
-    if (String(url).endsWith('/contacts')) return { ok: true, status: 200, json: async () => ({ id: 'contact-1' }) }
+    if (String(url).includes('growth-capture')) return growth
+    if (String(url).endsWith('/contacts')) {
+      return { ok: createStatus < 400, status: createStatus, json: async () => ({ id: 'contact-1' }) }
+    }
+    if (String(url).endsWith('/emails')) {
+      return { ok: emailStatus < 400, status: emailStatus, json: async () => ({}) }
+    }
     return { ok: true, status: 200, json: async () => ({}) }
   })
   const response = await route.POST({
@@ -118,4 +132,63 @@ test('an unregistered list type still falls back to the newsletter, so every for
 
   assert.deepEqual(topicsOptedIn(calls), [RESEND_TOPICS.newsletter])
   assert.equal(emailsSent(calls).length, 1)
+})
+
+const APPLICATION = {
+  email: 'applicant@example.invalid',
+  listType: 'reality-architect-vault-waitlist',
+  source: 'realityarchitect.ai/apply',
+  intention: 'Aim: ship the vault | Priority: health',
+}
+
+test('an application is still kept when Growth Core does not know the Vault program', async () => {
+  const { response, calls } = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED })
+
+  assert.equal(response.status, 200)
+  assert.equal(response.body.success, true)
+  const contact = calls.find((call) => call.url.endsWith('/contacts'))
+  assert.equal(contact.body.properties.source, 'reality-architect-vault-waitlist')
+  assert.equal(contact.body.properties.intention, APPLICATION.intention)
+  assert.deepEqual(topicsOptedIn(calls), [])
+  assert.deepEqual(emailsSent(calls), [])
+})
+
+test('an existing contact who applies is sent to the operator and nothing stored is overwritten', async () => {
+  const { response, calls } = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 409 })
+
+  assert.equal(response.status, 200)
+  assert.equal(calls.some((call) => call.method === 'PATCH'), false)
+  const emails = emailsSent(calls)
+  assert.equal(emails.length, 1)
+  const [message] = emails.map((call) => call.body ?? call)
+  assert.notEqual(message.to, APPLICATION.email)
+  assert.equal(message.reply_to, APPLICATION.email)
+  assert.ok(message.text.includes(APPLICATION.intention))
+})
+
+test('only the Vault list may skip Growth Core', async () => {
+  const { response, calls } = await subscribe(
+    { email: 'reader@example.invalid', listType: 'newsletter' },
+    { growth: PROGRAM_NOT_ALLOWED },
+  )
+
+  assert.equal(response.status, 503)
+  assert.equal(calls.some((call) => call.url.includes('resend.com')), false)
+})
+
+test('an application that no store kept is reported as failed, never as success', async () => {
+  const unlabelled = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 422 })
+  assert.equal(unlabelled.response.status, 503)
+  assert.equal(unlabelled.calls.filter((call) => call.url.endsWith('/contacts')).length, 1)
+
+  const undelivered = await subscribe(APPLICATION, { growth: PROGRAM_NOT_ALLOWED, createStatus: 409, emailStatus: 500 })
+  assert.equal(undelivered.response.status, 503)
+})
+
+test('any other Growth Core failure still stops the signup before a contact is created', async () => {
+  const outage = { ok: false, status: 503, json: async () => ({ accepted: false, error: 'storage_unavailable' }) }
+  const { response, calls } = await subscribe(APPLICATION, { growth: outage })
+
+  assert.equal(response.status, 503)
+  assert.equal(calls.some((call) => call.url.includes('resend.com')), false)
 })

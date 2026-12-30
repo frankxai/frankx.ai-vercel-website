@@ -27,7 +27,10 @@ function structured(result) {
 
 test('lists three contract-clean tools', () => withClient(async (client) => {
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((tool) => tool.name).sort(), ['frankx_get_article', 'frankx_list_products', 'frankx_search_site'])
+  assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+    'frankx_get_article', 'frankx_list_offers', 'frankx_list_products',
+    'frankx_prepare_enquiry', 'frankx_recommend_offer', 'frankx_search_site',
+  ])
   for (const tool of tools) {
     assert.match(tool.name, /^frankx_[a-z0-9_]{1,56}$/)
     assert.ok(tool.description.length >= 80)
