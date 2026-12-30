@@ -13,7 +13,7 @@
 - Amber is the only accent. It marks Gold, the timeline and the main action. Platinum stays white.
 - Poppins for headings, Inter for text, page `#0a0a0b`, panels `#111113`. Body text is 18px.
 - One main action, "Apply for Gold". The form has five fields and a consent box.
-- The deadline is written as a date. There is no countdown and no struck-through price. The price changes in `data/annual-tiers.ts` at the deadline, and a test checks it.
+- The deadline is written as a date. There is no countdown and no struck-through price. The price changes in `data/annual-tiers.ts` at the deadline, and a test checks it. The page renders on every visit, because a cached copy would show the old price to the first visitor after midnight.
 - The page says that there are no Gold or Platinum clients to quote yet.
 - No scroll or text animation. Buttons change colour and press slightly; the question marker does not animate with reduced motion.
 
