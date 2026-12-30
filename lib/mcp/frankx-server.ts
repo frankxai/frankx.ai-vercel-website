@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { getBlogPost } from '@/lib/blog'
 import { blogPostToMarkdown } from '@/lib/blog-markdown'
+import { registerDecisionTools } from './decision-tools.ts'
 import { frankxMcpServerInfo } from './server-identity.ts'
 import { products } from '@/lib/products'
 import { searchSiteItems } from '@/lib/site-search'
@@ -40,7 +41,8 @@ function errorResult(message: string) {
 /**
  * Read-only MCP surface over content the site already publishes.
  * It makes no model calls and stores nothing. Products expose only name, headline and link:
- * prices and testimonials stay on the pages, where they pass the site's own claim review.
+ * prices and testimonials stay on the pages, where they pass the site's own claim review. The decision tools
+ * are the one exception: they name a price from its own record, and only while that offer is open.
  */
 export function createFrankxMcpServer(): McpServer {
   const server = new McpServer({
@@ -158,6 +160,8 @@ export function createFrankxMcpServer(): McpServer {
         total: products.length,
       }),
   )
+
+  registerDecisionTools(server)
 
   return server
 }

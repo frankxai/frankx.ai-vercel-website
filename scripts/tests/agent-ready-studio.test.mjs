@@ -770,9 +770,11 @@ test('shadcn Registry v2 manifests, SKILL.md, 2026 guide, and Guardrail 8.5 copy
     'obsidian-funnel-stage',
     'sovereign-ops-workbench',
   ]
+  // The other blocks in the list. guided-decision ships an MCP server, so it needs the SDK; its own test covers it.
+  const otherNames = ['gsap-choreography-card', 'liquid-glass-stage', 'procedural-orbital-hero', 'agent-readable-offer-card', 'arena-split-comparator', 'guided-decision']
   assert.deepEqual(
     registry.items.map((item) => item.name),
-    expectedNames,
+    [...expectedNames, ...otherNames],
   )
 
   for (const name of expectedNames) {

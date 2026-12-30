@@ -102,11 +102,14 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
   const onBooks = pathname === '/books' || pathname.startsWith('/books/')
   const onBlueprints = pathname === '/blueprints'
   const onOrchestratorLab = pathname === '/orchestrator-lab'
+  const onStudio = ['/resources', '/mentorship', '/advisory', '/resources/career-navigator', '/resources/architecture-review', '/decide', '/resources/twenty-cases', '/advisory/sprint-example', '/resources/commitment-check', '/resources/where-to-run', '/advisory/experience'].includes(pathname)
   // Reading surfaces keep the corner chip until the reader opens the player.
   // A wide bar covers the last shelf row at 375 and 1440.
   // /blueprints uses the same chip so the dock cannot cover a card price.
   // /orchestrator-lab has its own play control and a timeline in the same corner.
-  const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab) && !expanded
+  const collapsedChip = (isHome || onLibrary || onBooks || onBlueprints || onOrchestratorLab || onStudio) && !expanded
+  // On the pages with a request form the idle chip would cover text and the form. It returns when something plays.
+  const hideIdleChip = (pathname === '/mentorship' || pathname === '/advisory' || pathname === '/decide') && collapsedChip && !active
   const dockRef = useRef<HTMLElement>(null)
   const playable = catalog.filter(track => safeMediaUrl(track.streamUrl))
   const results = searched ? suggestTracks(searchCatalog ?? catalog, request) : browseAll ? playable : playable.slice(0, 6)
@@ -354,7 +357,9 @@ export function MusicRuntime({ children, catalog }: { children: ReactNode; catal
         aria-label="Music player"
         onKeyDown={event => { if (event.key === 'Escape' && expanded) { event.preventDefault(); event.stopPropagation(); minimize() } }}
         className={
-          collapsedChip
+          hideIdleChip
+            ? 'hidden'
+            : collapsedChip
             ? 'fixed bottom-3 right-3 z-50 flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white'
             : 'fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] text-white sm:inset-x-auto sm:right-5 sm:w-[min(34rem,calc(100vw-2.5rem))]'
         }

@@ -176,6 +176,51 @@
           "target": "components/living-ui/ArenaSplitComparator.tsx"
         }
       ]
+    },
+    {
+      "name": "guided-decision",
+      "type": "registry:block",
+      "title": "Guided decision (questions, a free answer, one matching offer, MCP)",
+      "author": "Frank Riemer <https://www.frankx.ai>",
+      "description": "A guided page for your own offer: one question at a time, a free answer to keep, then one matching next step. AI assistants get the same questions over MCP. You edit one config file.",
+      "dependencies": [
+        "@modelcontextprotocol/sdk",
+        "zod"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/guided-decision/config.ts",
+          "type": "registry:lib",
+          "target": "lib/guided-decision/config.ts"
+        },
+        {
+          "path": "lib/guided-decision/engine.ts",
+          "type": "registry:lib",
+          "target": "lib/guided-decision/engine.ts"
+        },
+        {
+          "path": "components/guided-decision/GuidedDecision.tsx",
+          "type": "registry:component",
+          "target": "components/guided-decision/GuidedDecision.tsx"
+        },
+        {
+          "path": "components/guided-decision/guided-decision.css",
+          "type": "registry:file",
+          "target": "components/guided-decision/guided-decision.css"
+        },
+        {
+          "path": "app/api/guided-decision/mcp/route.ts",
+          "type": "registry:file",
+          "target": "app/api/guided-decision/mcp/route.ts"
+        },
+        {
+          "path": "components/guided-decision/README.md",
+          "type": "registry:file",
+          "target": "components/guided-decision/README.md"
+        }
+      ]
     }
   ]
 }

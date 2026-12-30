@@ -38,6 +38,8 @@ const INTENT_COLOR: Record<Intent, string> = {
   press: 'text-violet-300 bg-violet-500/10 border-violet-500/20',
   advisory: 'text-sky-300 bg-sky-500/10 border-sky-500/20',
   general: 'text-slate-300 bg-white/5 border-white/15',
+  mentorship: 'text-amber-200 bg-amber-300/10 border-amber-300/20',
+  strategy: 'text-amber-200 bg-amber-300/10 border-amber-300/20',
 }
 
 // Path resolution lives in lib/contact-intake.ts → resolvePrivatePath, kept

@@ -21,7 +21,11 @@ test('the library uses the corner music chip until the player is opened', () => 
   )
   assert.match(
     source,
-    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints \|\| onOrchestratorLab\) && !expanded/,
+    /const onStudio = \['\/resources', '\/mentorship', '\/advisory', '\/resources\/career-navigator', '\/resources\/architecture-review', '\/decide', '\/resources\/twenty-cases', '\/advisory\/sprint-example', '\/resources\/commitment-check', '\/resources\/where-to-run', '\/advisory\/experience'\]\.includes\(pathname\)/,
+  )
+  assert.match(
+    source,
+    /const collapsedChip = \(isHome \|\| onLibrary \|\| onBooks \|\| onBlueprints \|\| onOrchestratorLab \|\| onStudio\) && !expanded/,
   )
   assert.match(
     source,

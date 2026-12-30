@@ -20,6 +20,8 @@ import { isCanonicalBlogSlug } from '@/lib/blog-redirects.mjs'
 import { askQuestions } from '@/data/ask-questions'
 import { publishedSignals } from '@/lib/dream100'
 import { agenticRoles } from '@/lib/agentic-roles'
+import { studioOpen } from '@/lib/resource-studio/release'
+import { SESSION_OFFERS, sessionOffersOpen } from '@/lib/sessions/offers'
 import { booksRegistry } from '@/app/books/lib/books-registry'
 import { featuredPrompts } from '@/lib/prompt-hub/featured'
 import { getSnapshotPatternIds } from '@/lib/prompt-hub/fetch-library'
@@ -217,6 +219,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...featuredPrompts.map(({ id }) => ({ url: `/prompt-library/${id}`, priority: 0.75, changeFrequency: 'monthly' as const })),
     { url: '/alchemy', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/resources', priority: 0.8, changeFrequency: 'weekly' as const },
+    { url: '/resources/career-navigator', priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: '/resources/architecture-review', priority: 0.8, changeFrequency: 'monthly' as const },
+    ...(sessionOffersOpen()
+      ? Object.values(SESSION_OFFERS).map((offer) => ({ url: offer.path, priority: 0.8, changeFrequency: 'monthly' as const }))
+      : []),
+    ...(studioOpen()
+      ? ['/decide', '/resources/commitment-check', '/resources/where-to-run', '/resources/twenty-cases'].map((url) => ({ url, priority: 0.8, changeFrequency: 'monthly' as const }))
+      : []),
+    ...(studioOpen() || sessionOffersOpen() ? [{ url: '/advisory/experience', priority: 0.6, changeFrequency: 'monthly' as const }] : []),
     { url: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/creators', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/students', priority: 0.8, changeFrequency: 'monthly' as const },

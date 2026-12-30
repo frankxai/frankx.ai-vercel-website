@@ -14,6 +14,8 @@ const server = read('lib/mcp/frankx-server.ts')
 const route = read('app/api/mcp/route.ts')
 const mdRoute = read('app/api/md/route.ts')
 const TOOLS = ['frankx_get_article', 'frankx_list_products', 'frankx_search_site']
+/** Open on previews and in tests. In production they follow the pages; scripts/tests/decide.test.mjs checks that. */
+const DECISION_TOOLS = ['frankx_decide_ai_purchase', 'frankx_prepare_booking', 'frankx_score_ai_test']
 
 async function withClient(fn) {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
@@ -37,9 +39,9 @@ function structured(result) {
   return result.structuredContent
 }
 
-test('the MCP endpoint serves exactly three read-only, frankx_-prefixed tools', () => withClient(async (client) => {
+test('the MCP endpoint serves only the listed read-only, frankx_-prefixed tools', () => withClient(async (client) => {
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((tool) => tool.name).sort(), TOOLS)
+  assert.deepEqual(tools.map((tool) => tool.name).sort(), [...TOOLS, ...DECISION_TOOLS].sort())
   for (const tool of tools) {
     assert.equal(tool.annotations?.readOnlyHint, true, tool.name)
     assert.equal(tool.annotations?.openWorldHint, false, tool.name)
@@ -221,7 +223,7 @@ test('llms.txt advertises the endpoint and its tools to agents', () => {
   const llms = read('app/llms.txt/route.ts')
   assert.match(llms, /## Agent access/)
   assert.match(llms, /\/api\/mcp/)
-  for (const tool of TOOLS) assert.match(llms, new RegExp(tool))
+  for (const tool of [...TOOLS, ...DECISION_TOOLS]) assert.match(llms, new RegExp(tool))
 })
 
 test('the route is stateless and the markdown format is shared with /api/md', () => {

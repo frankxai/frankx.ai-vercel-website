@@ -19,6 +19,7 @@ type JsonLdType =
   | 'CollectionPage'
   | 'QAPage'
   | 'ImageObject'
+  | 'WebApplication'
 
 type JsonLdProps = {
   type?: JsonLdType

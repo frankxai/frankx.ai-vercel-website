@@ -1,0 +1,4 @@
+packages:
+  - '.'
+# Same supply-chain cooldown as the repository root.
+minimumReleaseAge: 4320
