@@ -4,12 +4,19 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
+import { getInboundUtm } from '@/lib/utm'
 
 const FIELD =
   'mt-2 w-full rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-base text-white outline-none placeholder:text-white/45 focus-visible:border-white focus-visible:ring-1 focus-visible:ring-white'
 
 /** Hidden from people and meant for bots. Not called "website", because browsers fill that in for real visitors. */
 const TRAP = 'leave_blank'
+
+/** Adds the campaign that brought the reader, so the enquiry email says which ad or post worked. */
+function withCampaign(path: string): string {
+  const query = new URLSearchParams({ ...getInboundUtm() }).toString()
+  return query ? `${path}?${query}` : path
+}
 
 /** Sends a call request through the site's existing contact endpoint. */
 export function CallForm(): ReactElement {
@@ -53,7 +60,7 @@ export function CallForm(): ReactElement {
           company: text('company'),
           message: `Orchestrator Lab, request for a 20-minute call.\n\nThe job: ${text('job')}`,
           website: text(TRAP),
-          source: '/orchestrator-lab',
+          source: withCampaign('/orchestrator-lab'),
           consent: data.get('consent') === 'on',
         }),
       })
