@@ -1,6 +1,6 @@
 /**
  * Everything a different owner would change: who asks, what they ask, the starting numbers and the offers' words.
- * The sums live in decision.ts and the page in components/decide. See templates/guided-offer/README.md.
+ * The sums live in decision.ts and the page in components/decide. See templates/guided-decision/README.md.
  */
 export type HarmId = 'minor' | 'customer' | 'money' | 'law'
 export type WorkId = 'emails' | 'quotes' | 'documents' | 'reports' | 'other'

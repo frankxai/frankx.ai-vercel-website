@@ -172,6 +172,8 @@
   .dc[data-step='1'], .dc[data-step='2'], .dc[data-step='3'], .dc[data-step='4'] { --scene: 34svh; }
   .dc-scene { inset: 64px 0 auto 0; height: var(--scene); min-height: 0; -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 52%); mask-image: linear-gradient(0deg, transparent 0, #000 52%); -webkit-mask-composite: source-over; mask-composite: add; }
   .dc-scene img { object-position: 46% 50%; }
+  /* On a phone this line stands on the picture. */
+  .dc-speaker { color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / 0.95), 0 0 2px rgb(0 0 0 / 0.9); }
   .dc-scene[data-scene] { --tx: 0%; --ty: 0%; }
   .dc-scene[data-scene='nilo'] { --fx: 62%; --fy: 36%; --zoom: 1.3; }
   .dc-scene[data-scene='nilo'] img { object-position: 82% 40%; }

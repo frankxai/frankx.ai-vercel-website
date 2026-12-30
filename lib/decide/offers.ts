@@ -37,7 +37,7 @@ export const OFFERS: Record<OfferId, Offer> = {
   opinion: {
     id: 'opinion',
     name: OPINION.name,
-    line: 'You send me the quote and this brief. I read both and answer on one page: sign, change it or walk away.',
+    line: `You send me the quote and this brief. I read both and answer on one page: sign, change it or walk away. If you book a session on the same decision, the €${OPINION.priceEur} comes off.`,
     gets: ['The weakest line in the quote', 'What I would change before signing', 'My answer in writing, to forward'],
     price: `€${OPINION.priceEur}`,
     note: `${OPINION.priceNote}, within ${OPINION.workingDays} working days`,
