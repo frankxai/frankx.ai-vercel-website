@@ -1,7 +1,7 @@
 {
   "schema": "frankx/external-intelligence@1",
   "_description": "External model intelligence from policy-approved public sources. Every ingested figure carries source, licence and retrieval time. Link-only sources are normalised once at the top level and never ingested.",
-  "generated_at": "2026-12-21T06:07:37.263Z",
+  "generated_at": "2026-12-28T06:07:43.210Z",
   "sources": [
     {
       "id": "models-dev",
@@ -22,7 +22,7 @@
         }
       ],
       "attribution": "models.dev (SST)",
-      "retrieved_at": "2026-12-21T06:07:37.263Z",
+      "retrieved_at": "2026-12-28T06:07:43.210Z",
       "status": "ok"
     },
     {
@@ -85,7 +85,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -106,7 +106,28 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "org": "anthropic",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Claude Fable 5.2"
+      },
+      "pricing": {
+        "in_usd_per_m": 8,
+        "out_usd_per_m": 40,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -138,7 +159,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -159,7 +180,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -180,7 +201,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -201,7 +222,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -222,7 +243,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -243,7 +264,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -264,7 +285,28 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "org": "anthropic",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Claude Opus 5.6"
+      },
+      "pricing": {
+        "in_usd_per_m": 4,
+        "out_usd_per_m": 20,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -296,7 +338,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -317,7 +359,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -338,7 +380,28 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "org": "anthropic",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Claude Sonnet 5.6"
+      },
+      "pricing": {
+        "in_usd_per_m": 2,
+        "out_usd_per_m": 10,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -348,6 +411,17 @@
     {
       "id": "deepseek-v4",
       "name": "DeepSeek V4",
+      "org": "deepseek",
+      "in_registry": true,
+      "names": {},
+      "pricing": null,
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
       "org": "deepseek",
       "in_registry": true,
       "names": {},
@@ -377,11 +451,11 @@
       },
       "pricing": {
         "in_usd_per_m": 1.5,
-        "out_usd_per_m": 9,
+        "out_usd_per_m": 7.5,
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -413,7 +487,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -434,7 +508,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -466,11 +540,74 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
       "context_tokens": 1048576,
+      "benchmarks": []
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "org": "google",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Gemini 4 Carbon"
+      },
+      "pricing": {
+        "in_usd_per_m": 4,
+        "out_usd_per_m": 20,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "org": "google",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Gemini 4 Hydrogen"
+      },
+      "pricing": {
+        "in_usd_per_m": 1.5,
+        "out_usd_per_m": 7.5,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "org": "google",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Gemini 4 Neon"
+      },
+      "pricing": {
+        "in_usd_per_m": 3,
+        "out_usd_per_m": 15,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
       "benchmarks": []
     },
     {
@@ -496,6 +633,17 @@
       "benchmarks": []
     },
     {
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "org": "zai",
+      "in_registry": true,
+      "names": {},
+      "pricing": null,
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
       "id": "gpt-5-2-pro",
       "name": "GPT-5.2 Pro",
       "org": "openai",
@@ -509,7 +657,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -530,7 +678,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -551,11 +699,53 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
       "context_tokens": 1050000,
+      "benchmarks": []
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "org": "openai",
+      "in_registry": true,
+      "names": {
+        "models-dev": "GPT-6.2 Astra"
+      },
+      "pricing": {
+        "in_usd_per_m": 8,
+        "out_usd_per_m": 40,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
+      "benchmarks": []
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "org": "openai",
+      "in_registry": true,
+      "names": {
+        "models-dev": "GPT-6.2 Sol"
+      },
+      "pricing": {
+        "in_usd_per_m": 2,
+        "out_usd_per_m": 10,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
       "benchmarks": []
     },
     {
@@ -572,7 +762,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -593,7 +783,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -669,7 +859,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -690,7 +880,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -711,7 +901,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -732,11 +922,22 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
       "context_tokens": 262144,
+      "benchmarks": []
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "org": "moonshot",
+      "in_registry": true,
+      "names": {},
+      "pricing": null,
+      "adoption": null,
+      "context_tokens": 1048576,
       "benchmarks": []
     },
     {
@@ -797,7 +998,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -818,7 +1019,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -839,7 +1040,7 @@
         "source": "models-dev",
         "source_url": "https://models.dev/api.json",
         "license": "MIT",
-        "retrieved_at": "2026-12-21T06:07:37.263Z",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
         "modified": true
       },
       "adoption": null,
@@ -855,6 +1056,27 @@
       "pricing": null,
       "adoption": null,
       "context_tokens": 262144,
+      "benchmarks": []
+    },
+    {
+      "id": "qwen3-8-max",
+      "name": "Qwen 3.8 Max",
+      "org": "alibaba",
+      "in_registry": true,
+      "names": {
+        "models-dev": "Qwen3.8 Max"
+      },
+      "pricing": {
+        "in_usd_per_m": 2,
+        "out_usd_per_m": 6,
+        "source": "models-dev",
+        "source_url": "https://models.dev/api.json",
+        "license": "MIT",
+        "retrieved_at": "2026-12-28T06:07:43.210Z",
+        "modified": true
+      },
+      "adoption": null,
+      "context_tokens": 1000000,
       "benchmarks": []
     }
   ]
