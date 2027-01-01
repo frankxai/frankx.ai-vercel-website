@@ -18,7 +18,7 @@ import {
   BackgroundVariant,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { withFlowHandles } from '@/components/ai-architecture/edge-handles'
+import { withFlowHandles, withoutLoops } from '@/components/ai-architecture/edge-handles'
 import { cn } from '@/lib/utils'
 import {
   Database,
@@ -285,7 +285,7 @@ function calculateNodePositions(components: BlueprintComponent[], flows: Bluepri
     outgoing[c.id] = []
   })
 
-  flows.forEach(f => {
+  withoutLoops(flows).forEach(f => {
     if (outgoing[f.from]) outgoing[f.from].push(f.to)
     if (incoming[f.to]) incoming[f.to].push(f.from)
   })
