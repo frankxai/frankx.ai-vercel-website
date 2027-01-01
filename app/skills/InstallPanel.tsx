@@ -10,7 +10,6 @@ import {
   installCommand,
   installCommandParts,
   installFolder,
-  LIBRARY_SKILL_COUNT,
   LIBRARY_URL,
   skillSourceUrl,
   starterSkills,
@@ -151,7 +150,7 @@ export function InstallPanel() {
           ))}
         </div>
         <p className="mt-5 text-sm leading-relaxed text-white/65">
-          Six of the {LIBRARY_SKILL_COUNT} skills in the library.{' '}
+          Six starter skills from the public library.{' '}
           <a href={`${LIBRARY_URL}/blob/main/docs/CATALOG.md`} target="_blank" rel="noopener noreferrer" className={textLink}>
             See the full list
           </a>{' '}
