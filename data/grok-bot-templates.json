@@ -11,7 +11,7 @@
         "Grok CLI research pass"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page (grok.com/product/bot/<id> listing data), not an imported copy. 5 memories shown; no routines; no integrations; no Getting started skill.",
+      "skillsNote": "From the public marketplace detail page (grok.com/product/bot/<id> listing data). An imported copy has not been inspected. 5 memories shown; no routines; no integrations; no Getting started skill.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -48,7 +48,7 @@
         "pist-method-codifier"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page, not an imported copy. 12 memories shown (several cut at about 500 characters); no routines; no integrations; no Getting started skill, but an 'Opening interaction' memory defines the first message.",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 12 memories shown (several cut at about 500 characters); no routines; no integrations; no Getting started skill, but an 'Opening interaction' memory defines the first message.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -81,7 +81,7 @@
       "description": "SEO + content + speed + a11y + CRO + schema audit. Scored, P0/P1/P2, evidence URLs. Monthly diff. No invented metrics.",
       "skills": [],
       "skillsSource": "listing-only",
-      "skillsNote": "Public marketplace detail page lists 0 playbooks, 1 memory and 2 routines (Monthly site re-audit, Weekly audit self-improve). Not an imported copy, so skills may still ship.",
+      "skillsNote": "Public marketplace detail page lists 0 playbooks, 1 memory and 2 routines (Monthly site re-audit, Weekly audit self-improve). An imported copy has not been inspected, so skills may still ship.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -123,7 +123,7 @@
         "Draft the fix"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page, not an imported copy. 5 memories, 2 routines (Weekly visibility brief, Top prompt spot check; off until the owner agrees), optional apps: Slack, Notion, Linear, Hex, Profound, Google Sheets.",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 5 memories, 2 routines (Weekly visibility brief, Top prompt spot check; off until the owner agrees), optional apps: Slack, Notion, Linear, Hex, Profound, Google Sheets.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -164,7 +164,7 @@
         "Learn from what shipped"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page, not an imported copy. 4 memories, 1 routine (Weekly shipped check; off until turned on), optional apps: Notion, Slack, Figma, Linear, Gmail.",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 4 memories, 1 routine (Weekly shipped check; off until turned on), optional apps: Notion, Slack, Figma, Linear, Gmail.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -205,7 +205,7 @@
         "Extra recurring checks"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page, not an imported copy. 4 memories, 3 routines (Content ideas digest, Weekly search report, Topic watch; off until turned on), optional apps: Notion, Slack, Linear, Hex, Profound, Google Sheets.",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 4 memories, 3 routines (Content ideas digest, Weekly search report, Topic watch; off until turned on), optional apps: Notion, Slack, Linear, Hex, Profound, Google Sheets.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"
@@ -346,7 +346,7 @@
         "Sharpen what is working"
       ],
       "skillsSource": "listing-only",
-      "skillsNote": "From the public marketplace detail page, not an imported copy. 5 memories, 3 routines (Weekday draft batch, Friday prospecting recap, Monday list top-up; off until turned on), optional apps: Slack, Notion, Linear, Gmail, Google Sheets, X, Salesforce.",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 5 memories, 3 routines (Weekday draft batch, Friday prospecting recap, Monday list top-up; off until turned on), optional apps: Slack, Notion, Linear, Gmail, Google Sheets, X, Salesforce.",
       "created": {
         "date": "2027-01-01",
         "label": "first seen"

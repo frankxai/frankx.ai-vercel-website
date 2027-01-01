@@ -35,7 +35,7 @@ Scores are editorial judgment. No install or usage data is public (the marketpla
 
 ## Source rule
 
-Skills and dates must come from an imported copy, not the listing or preview, because a preview can show skills that do not ship. Until a template has been imported and inspected, its skills are marked `skillsSource: "listing-only"` and its score is marked **PROVISIONAL (listing-based)**.
+Skills and dates must come from an imported copy. A listing or preview can show skills that do not ship. Until a template has been imported and inspected, its skills are marked `skillsSource: "listing-only"` and its score is marked **PROVISIONAL (listing-based)**.
 
 ## How entries are checked
 
