@@ -15,8 +15,8 @@
     "highlights": [
       "Introduced Frank on the homepage through his music, books and imagined worlds, and published FrankX Founder Systems, Edition II and the illustrated series Systems you can own.",
       "Opened frankx.ai/x as a free drops hub, later redesigned to be open-first with per-drop preview cards.",
-      "Added the February Orchestrator Lab page and the AI Architect agent at /architect, and rebuilt the /content-studio workbench and /command-center desk.",
-      "Shipped the model hub, arena and radar update and the Web Craft Arena design lab, and published the essay \"Early is a head start: what I see for 2027\".",
+      "Added the February Orchestrator Lab page and the AI Architect agent at /architect.",
+      "Shipped the model hub and arena update and the Web Craft Arena design lab, and published the essay \"Early is a head start: what I see for 2027\".",
       "Added a guided funnel with a free plan, offer pages and /skills; removed offers nobody can buy; set one 30-day refund; and showed the KvK and BTW numbers in the footer."
     ],
     "tags": [
@@ -56,7 +56,7 @@
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1522"
       },
       {
-        "label": "Model hub, arena and radar",
+        "label": "Model hub and arena",
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1566"
       },
       {
@@ -64,8 +64,16 @@
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1569"
       },
       {
+        "label": "Essay: Early is a head start",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1554"
+      },
+      {
         "label": "Guided funnel and offer pages",
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1576"
+      },
+      {
+        "label": "Removed offers nobody can buy",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1516"
       },
       {
         "label": "Refund promise",
@@ -87,7 +95,7 @@
     "category": "Product and content",
     "audience": "Founders, learners, and prospective customers",
     "highlights": [
-      "Added the /pricing and /cohorts hub for the Founding Wave, and the FrankX Workstation Lab entry point.",
+      "Added the /pricing and /cohorts hub for the Founding Wave.",
       "Published the founder guide to AI agent swarms, Alchemy in motion across guides, resources and research, and three Apify field guides with video walkthroughs.",
       "Added a founder story and miniature studio chapter to the homepage.",
       "Turned the blog into an editorial magazine and added an AI agent playbooks hub."
@@ -102,10 +110,6 @@
       {
         "label": "Pricing and cohorts hub",
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1351"
-      },
-      {
-        "label": "Workstation Lab entry point",
-        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1296"
       },
       {
         "label": "Founder guide to AI agent swarms",
@@ -139,7 +143,7 @@
     "category": "Learning and product",
     "audience": "Learners, developers, music listeners, and founders",
     "highlights": [
-      "Published the Agentic Creator founder page with a role map and role pages, and elevated the products catalog with its checkout routes.",
+      "Published the Agentic Creator founder page with a role map and role pages, and elevated the products catalog.",
       "Added the Vercel track hub and AI SDK guide, the Wispr Flow voice-typing guide and learn portal, and the official OpenAI plugins guide.",
       "Served the FrankX docs at /docs.",
       "Gave the site player continuous play, transport controls and real titles, and added Joei's visual story studio."
@@ -156,7 +160,7 @@
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/906"
       },
       {
-        "label": "Products catalog and checkout routes",
+        "label": "Products catalog",
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/960"
       },
       {
@@ -232,7 +236,7 @@
   {
     "slug": "august-2026-release-ledger-agent-hub-books",
     "title": "August 2026: the release ledger, Agent Hub, and new books and games",
-    "summary": "Late August launched this changelog, the Agent Hub decision layer, a bilingual family storybook library, and new browser games.",
+    "summary": "In August, this changelog, the Agent Hub decision layer, a bilingual family storybook library, and new browser games launched.",
     "releasedAt": "2026-08-28",
     "publishedAt": "2027-01-01",
     "modifiedAt": "2027-01-01",
