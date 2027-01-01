@@ -241,7 +241,7 @@
     "highlights": [
       "Launched this verified release ledger at /changelog.",
       "Opened the Agent Hub as a decision layer for the agent landscape, and turned the AI architecture hub into a source-anchored field guide.",
-      "Launched the bilingual family storybook library, and published the Graph Engineering Field Guide and the Social Tool Decision Atlas.",
+      "Launched the bilingual family storybook library, and published the Graph Engineering Field Guide and the Social Tool Decision Atlas guide.",
       "Added browser games, including the Quest OS hub and Rhythm Duel, and a university workshop booking path."
     ],
     "tags": [
@@ -272,7 +272,7 @@
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/565"
       },
       {
-        "label": "Social Tool Decision Atlas",
+        "label": "Social Tool decision guide",
         "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/592"
       },
       {
