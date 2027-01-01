@@ -14,6 +14,7 @@ import {
   Position,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { withFlowHandles } from '@/components/ai-architecture/edge-handles'
 import { cn } from '@/lib/utils'
 import { Database, Server, Shield, Cpu, Cloud, Layers, Network, Zap, Box, Workflow } from 'lucide-react'
 
@@ -110,11 +111,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
     >
       <Handle
         type="target"
+        id="top"
         position={Position.Top}
         className="!bg-white/30 !border-white/50 !w-3 !h-3"
       />
       <Handle
         type="target"
+        id="left"
         position={Position.Left}
         className="!bg-white/30 !border-white/50 !w-3 !h-3"
       />
@@ -139,11 +142,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
 
       <Handle
         type="source"
+        id="bottom"
         position={Position.Bottom}
         className="!bg-white/30 !border-white/50 !w-3 !h-3"
       />
       <Handle
         type="source"
+        id="right"
         position={Position.Right}
         className="!bg-white/30 !border-white/50 !w-3 !h-3"
       />
@@ -266,7 +271,7 @@ export function BlueprintDiagram({ components, flows, title, className }: Bluepr
       labelBgBorderRadius: 4,
     }))
 
-    return { nodes, edges }
+    return { nodes, edges: withFlowHandles(edges, nodes) }
   }, [components, flows])
 
   if (nodes.length === 0) {

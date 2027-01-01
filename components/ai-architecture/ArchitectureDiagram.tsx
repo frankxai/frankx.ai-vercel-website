@@ -18,6 +18,7 @@ import {
   Position,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { withFlowHandles } from '@/components/ai-architecture/edge-handles'
 import { cn } from '@/lib/utils'
 import { Database, Server, Shield, Cpu, Cloud, Layers, Network, Zap } from 'lucide-react'
 
@@ -77,11 +78,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
     >
       <Handle
         type="target"
+        id="top"
         position={Position.Top}
         className="!bg-white/20 !border-white/40 !w-3 !h-3"
       />
       <Handle
         type="target"
+        id="left"
         position={Position.Left}
         className="!bg-white/20 !border-white/40 !w-3 !h-3"
       />
@@ -106,11 +109,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
 
       <Handle
         type="source"
+        id="bottom"
         position={Position.Bottom}
         className="!bg-white/20 !border-white/40 !w-3 !h-3"
       />
       <Handle
         type="source"
+        id="right"
         position={Position.Right}
         className="!bg-white/20 !border-white/40 !w-3 !h-3"
       />
@@ -333,14 +338,14 @@ export function ArchitectureDiagram({
 
   const defaultEdges = useMemo(() => {
     const source = initialEdges || presetData?.edges || []
-    return source.map((edge) => ({
+    return withFlowHandles(source, defaultNodes).map((edge) => ({
       ...edge,
       markerEnd: { type: MarkerType.ArrowClosed, color: '#64748b' },
       style: { stroke: '#64748b', strokeWidth: 2 },
       labelStyle: { fill: '#94a3b8', fontSize: 10 },
       labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
     }))
-  }, [initialEdges, presetData])
+  }, [initialEdges, presetData, defaultNodes])
 
   const [nodes, setNodes, onNodesChange] = useNodesState(defaultNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState(defaultEdges)
