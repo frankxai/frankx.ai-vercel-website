@@ -1,8 +1,294 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-08-10",
+  "updatedAt": "2027-01-01",
   "sourceRepository": "https://github.com/frankxai/frankx.ai-vercel-website",
   "updates": [
+  {
+    "slug": "december-2026-studio-homepage-x-hub-orchestrator-lab",
+    "title": "December 2026: studio homepage, frankx.ai/x and the Orchestrator Lab",
+    "summary": "December introduced Frank through his music, books and imagined worlds, opened the free drops hub from X, and added the Orchestrator Lab, the AI Architect agent and a guided funnel.",
+    "releasedAt": "2026-12-30",
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "category": "Product and content",
+    "audience": "Creators, founders, readers, and visitors arriving from X",
+    "highlights": [
+      "Introduced Frank on the homepage through his music, books and imagined worlds, and published FrankX Founder Systems, Edition II and the illustrated series Systems you can own.",
+      "Opened frankx.ai/x as a free drops hub, later redesigned to be open-first with per-drop preview cards.",
+      "Added the February Orchestrator Lab page and the AI Architect agent at /architect, and rebuilt the /content-studio workbench and /command-center desk.",
+      "Shipped the model hub, arena and radar update and the Web Craft Arena design lab, and published the essay \"Early is a head start: what I see for 2027\".",
+      "Added a guided funnel with a free plan, offer pages and /skills; removed offers nobody can buy; set one 30-day refund; and showed the KvK and BTW numbers in the footer."
+    ],
+    "tags": [
+      "Homepage",
+      "frankx.ai/x",
+      "Orchestrator Lab",
+      "AI Architect",
+      "Guides"
+    ],
+    "proof": [
+      {
+        "label": "Homepage introduction",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1433"
+      },
+      {
+        "label": "FrankX Founder Systems, Edition II",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1422"
+      },
+      {
+        "label": "Systems you can own",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1423"
+      },
+      {
+        "label": "frankx.ai/x drops hub",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1560"
+      },
+      {
+        "label": "frankx.ai/x open-first redesign",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1565"
+      },
+      {
+        "label": "Orchestrator Lab page",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1518"
+      },
+      {
+        "label": "AI Architect agent",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1522"
+      },
+      {
+        "label": "Model hub, arena and radar",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1566"
+      },
+      {
+        "label": "Web Craft Arena design lab",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1569"
+      },
+      {
+        "label": "Guided funnel and offer pages",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1576"
+      },
+      {
+        "label": "Refund promise",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1526"
+      },
+      {
+        "label": "KvK and BTW in the footer",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1579"
+      }
+    ]
+  },
+  {
+    "slug": "november-2026-guides-pricing-founder-story",
+    "title": "November 2026: guides, pricing and cohorts, and the founder story",
+    "summary": "November added the pricing and cohorts hub, a set of founder guides, and a founder story chapter on the homepage.",
+    "releasedAt": "2026-11-30",
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "category": "Product and content",
+    "audience": "Founders, learners, and prospective customers",
+    "highlights": [
+      "Added the /pricing and /cohorts hub for the Founding Wave, and the FrankX Workstation Lab entry point.",
+      "Published the founder guide to AI agent swarms, Alchemy in motion across guides, resources and research, and three Apify field guides with video walkthroughs.",
+      "Added a founder story and miniature studio chapter to the homepage.",
+      "Turned the blog into an editorial magazine and added an AI agent playbooks hub."
+    ],
+    "tags": [
+      "Pricing",
+      "Cohorts",
+      "Guides",
+      "Homepage"
+    ],
+    "proof": [
+      {
+        "label": "Pricing and cohorts hub",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1351"
+      },
+      {
+        "label": "Workstation Lab entry point",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1296"
+      },
+      {
+        "label": "Founder guide to AI agent swarms",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1300"
+      },
+      {
+        "label": "Alchemy in motion",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1290"
+      },
+      {
+        "label": "Apify field guides",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1235"
+      },
+      {
+        "label": "Founder story chapter",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1064"
+      },
+      {
+        "label": "Editorial magazine and playbooks hub",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1184"
+      }
+    ]
+  },
+  {
+    "slug": "october-2026-guides-docs-music-player",
+    "title": "October 2026: guide tracks, docs, and a better music player",
+    "summary": "October added guide tracks and role pages, served the docs at /docs, and gave the site music player continuous play and real titles.",
+    "releasedAt": "2026-10-24",
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "category": "Learning and product",
+    "audience": "Learners, developers, music listeners, and founders",
+    "highlights": [
+      "Published the Agentic Creator founder page with a role map and role pages, and elevated the products catalog with its checkout routes.",
+      "Added the Vercel track hub and AI SDK guide, the Wispr Flow voice-typing guide and learn portal, and the official OpenAI plugins guide.",
+      "Served the FrankX docs at /docs.",
+      "Gave the site player continuous play, transport controls and real titles, and added Joei's visual story studio."
+    ],
+    "tags": [
+      "Guides",
+      "Docs",
+      "Music player",
+      "Products"
+    ],
+    "proof": [
+      {
+        "label": "Agentic Creator founder and role pages",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/906"
+      },
+      {
+        "label": "Products catalog and checkout routes",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/960"
+      },
+      {
+        "label": "Vercel track hub and AI SDK guide",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1069"
+      },
+      {
+        "label": "Wispr Flow guide and learn portal",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1077"
+      },
+      {
+        "label": "OpenAI plugins guide",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1020"
+      },
+      {
+        "label": "Docs at /docs",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1090"
+      },
+      {
+        "label": "Music player controls",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1061"
+      },
+      {
+        "label": "Visual story studio",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/1012"
+      }
+    ]
+  },
+  {
+    "slug": "september-2026-library-guides-memorial",
+    "title": "September 2026: a searchable Library, new guides, and the Witali memorial",
+    "summary": "September made the Library searchable, added founder and creator guides, and launched the Witali memorial essays.",
+    "releasedAt": "2026-09-29",
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "category": "Publishing and learning",
+    "audience": "Readers, founders, creators, and family",
+    "highlights": [
+      "Made the Library searchable and curated, with sourced spiritual reading guides.",
+      "Added founder, creator and architecture guides, and the Mini Me storyboard guide with a prompt vault.",
+      "Launched the Witali memorial, Father Code, and bilingual flagship essays.",
+      "Added an interactive route selector to the homepage."
+    ],
+    "tags": [
+      "Library",
+      "Guides",
+      "Memorial",
+      "Homepage"
+    ],
+    "proof": [
+      {
+        "label": "Searchable Library",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/656"
+      },
+      {
+        "label": "Founder, creator and architecture guides",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/655"
+      },
+      {
+        "label": "Mini Me storyboard guide",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/832"
+      },
+      {
+        "label": "Witali memorial and essays",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/662"
+      },
+      {
+        "label": "Homepage route selector",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/726"
+      }
+    ]
+  },
+  {
+    "slug": "august-2026-release-ledger-agent-hub-books",
+    "title": "August 2026: the release ledger, Agent Hub, and new books and games",
+    "summary": "Late August launched this changelog, the Agent Hub decision layer, a bilingual family storybook library, and new browser games.",
+    "releasedAt": "2026-08-28",
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "category": "Publishing and tools",
+    "audience": "Readers, founders, families, and players",
+    "highlights": [
+      "Launched this verified release ledger at /changelog.",
+      "Opened the Agent Hub as a decision layer for the agent landscape, and turned the AI architecture hub into a source-anchored field guide.",
+      "Launched the bilingual family storybook library, and published the Graph Engineering Field Guide and the Social Tool Decision Atlas.",
+      "Added browser games, including the Quest OS hub and Rhythm Duel, and a university workshop booking path."
+    ],
+    "tags": [
+      "Changelog",
+      "Agent Hub",
+      "Books",
+      "Games"
+    ],
+    "proof": [
+      {
+        "label": "Release ledger launch",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/457"
+      },
+      {
+        "label": "Agent Hub",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/507"
+      },
+      {
+        "label": "AI architecture field guide",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/508"
+      },
+      {
+        "label": "Bilingual family storybook library",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/487"
+      },
+      {
+        "label": "Graph Engineering Field Guide",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/565"
+      },
+      {
+        "label": "Social Tool Decision Atlas",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/592"
+      },
+      {
+        "label": "Quest OS game hub",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/464"
+      },
+      {
+        "label": "Rhythm Duel",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/468"
+      },
+      {
+        "label": "University workshop booking path",
+        "url": "https://github.com/frankxai/frankx.ai-vercel-website/pull/542"
+      }
+    ]
+  },
     {
       "slug": "trust-founder-signal-open-architecture",
       "title": "Trust controls, Founder Signal, and open architecture",
