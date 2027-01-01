@@ -3,7 +3,8 @@ name: waitlist-scoreboard
 # Calls GET /api/waitlist/scoreboard on the deployed site with the dedicated
 # WAITLIST_SCOREBOARD_TOKEN repository secret. The Upstash database token stays
 # in the app's Vercel environment and is never copied into GitHub.
-# No addresses are printed: only counts by day, source, campaign, price band and urgency.
+# No addresses are printed. Below the product's publicCountThreshold the route
+# withholds counts and breakdowns, so a public run log never exposes a small count.
 on:
   schedule:
     - cron: '15 7 * * *'

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Daily waitlist scoreboard, read straight from KV with a read-only token.
+// Operator-only waitlist scoreboard, read straight from KV with a read-only token.
 //   KV_REST_API_URL=... KV_REST_API_READ_ONLY_TOKEN=... node scripts/waitlist/scoreboard.mjs [productId] [--json]
 // The daily workflow no longer runs this script: it calls /api/waitlist/scoreboard,
-// so the database token stays in the app environment and never becomes a repo secret.
+// which withholds detail below the product's public count threshold. This script is
+// for local operator runs and writes to $GITHUB_STEP_SUMMARY only when run that way.
 import { appendFileSync } from 'node:fs'
-import { parseSignals, tally, toMarkdown } from './scoreboard-core.mjs'
+import { readStoreResponse, ScoreboardStoreError, tally, toMarkdown } from './scoreboard-core.mjs'
 
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 // Read-only token only: a writable one is never used, so this script cannot change the list.
@@ -18,20 +19,21 @@ if (!url || !token) {
   process.exit(2)
 }
 
-const res = await fetch(url, {
-  method: 'POST',
-  headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify(['hgetall', `waitlist:${productId}:signals`]),
-  signal: AbortSignal.timeout(10_000),
-})
-const body = await res.json().catch(() => ({}))
-if (!res.ok || body.error) {
-  console.error(`scoreboard: KV refused the read (${res.status} ${body.error ?? ''}). No numbers reported.`)
+let read
+try {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(['hgetall', `waitlist:${productId}:signals`]),
+    signal: AbortSignal.timeout(10_000),
+  })
+  read = await readStoreResponse(res)
+} catch (error) {
+  const detail = error instanceof ScoreboardStoreError ? error.message : error instanceof Error ? error.name : 'unknown'
+  console.error(`scoreboard: ${detail}. No numbers reported.`)
   process.exit(1)
 }
-const raw = body.result ?? []
-const values = Array.isArray(raw) ? raw.filter((_, i) => i % 2 === 1) : Object.values(raw)
-const { signals, skipped } = parseSignals(values)
+const { signals, skipped } = read
 if (skipped) console.error(`scoreboard: skipped ${skipped} malformed stored row(s).`)
 const t = tally(signals)
 

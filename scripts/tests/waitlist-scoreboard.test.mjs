@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { tally, toMarkdown } from '../waitlist/scoreboard-core.mjs'
+import { label, readStoreReply, ScoreboardStoreError, tally, toMarkdown } from '../waitlist/scoreboard-core.mjs'
 
 const now = new Date('2026-11-10T12:00:00Z')
 const sig = (o) => ({ productId: 'p', consent: true, position: 1, createdAt: '2026-11-09T10:00:00Z', ...o })
@@ -52,6 +52,13 @@ test('a malformed stored signal is skipped and counted, never crashes the scoreb
 })
 
 const PRODUCTS = [
+  {
+    id: 'starlight-academy-operator-lab',
+    stage: 'concept',
+    waitlist: { enabled: true, publicCountThreshold: 0, foundingCohort: 25 },
+  },
+]
+const THRESHOLDED = [
   {
     id: 'starlight-academy-operator-lab',
     stage: 'concept',
@@ -156,26 +163,167 @@ test('the daily workflow calls the token-guarded route, not the database, and ho
 
 test('visitor-controlled source and UTM text is escaped, redacted and never starts a workflow command line', () => {
   const hostileSource = 'x\n::warning::injected\n![i](https://evil.test/p.png)'
-  const md = toMarkdown(
-    'starlight-academy-operator-lab',
-    tally(
-      [sig({ email: 'buyer@acme.io', source: hostileSource, utm: { utm_source: 'jane@acme.io', utm_campaign: '<img src=x onerror=1>|pipe`tick' }, priceBand: '<b>300-999</b>' })],
-      { now },
-    ),
-    { skipped: 2 },
+  const t = tally(
+    [
+      sig({
+        email: 'buyer@acme.io',
+        source: hostileSource,
+        utm: { utm_source: 'jane@acme.io', utm_campaign: '<img src=x onerror=1>|pipe`tick' },
+        priceBand: '<b>300-999</b>',
+        urgency: 'https://evil.test/click',
+      }),
+    ],
+    { now },
   )
+  const md = toMarkdown('starlight-academy-operator-lab', t, { skipped: 2 })
   assert.doesNotMatch(md, /^::/m, 'no rendered line may begin with a workflow command')
-  assert.doesNotMatch(md, /jane@acme\.io/, 'email shapes in campaign values are redacted')
-  assert.match(md, /&#91;redacted&#93;/)
-  assert.doesNotMatch(md, /!\[i\]/, 'markdown image syntax is escaped')
-  assert.doesNotMatch(md, /<img|<b>/, 'HTML tags are escaped')
+  assert.doesNotMatch(md, /jane@acme\.io/, 'email shapes never render')
+  assert.doesNotMatch(md, /!\[i\]/, 'markdown image syntax never renders')
+  assert.doesNotMatch(md, /<img|<b>/, 'HTML tags never render')
   assert.doesNotMatch(md, /`/)
+  assert.doesNotMatch(md, /evil\.test|https?:\/\//, 'visitor URLs never render as links')
+  assert.deepEqual(t.source, [['other', 1]])
+  assert.deepEqual(t.campaign, [['other', 1]])
+  assert.deepEqual(t.priceBand, [['other', 1]])
+  assert.deepEqual(t.urgency, [['other', 1]])
   assert.match(md, /\| Skipped malformed rows \| 2 \|/)
   // Escape bars inside cells leave the table structure intact: each row has 2 columns.
   const rows = md.split('\n').filter((line) => line.startsWith('|') && !line.startsWith('| ---'))
   for (const row of rows) {
     assert.equal(row.replace(/\\\|/g, '').split('|').length, 4, `row keeps two cells: ${row}`)
   }
+})
+
+test('label() allows only plain labels and groups every other visitor value as other', async () => {
+  const { cell } = await import('../waitlist/scoreboard-core.mjs')
+  for (const ok of ['linkedin/launch', '300-999', 'not answered', '2026-11-09', 'frankx.ai/community', 'academy']) {
+    assert.equal(label(ok), ok)
+  }
+  const hostile = [
+    'https://evil.test/p',
+    'www.evil.test',
+    '//evil.test',
+    'javascript:alert(1)',
+    'evil.test:8443',
+    '[click](https://evil.test)',
+    '**bold**',
+    '_em_',
+    '~~strike~~',
+    'name[at]evil.test',
+    'jane＠acme.io',
+    'jane%40acme.io',
+    '"jane@acme.io"',
+    '<b>x</b>',
+    'x|y',
+    '`tick`',
+    'a@b.co',
+    '',
+  ]
+  for (const value of hostile) {
+    const out = label(value)
+    assert.ok(out === 'other' || out === 'unknown', `expected safe grouping for ${JSON.stringify(value)}, got ${out}`)
+  }
+  // cell() is the second layer for text that does not go through label().
+  const escaped = cell('x\n::warning::injected https://evil.test ![i](x) **b** _e_ ~s~ `t` a@b.co')
+  assert.doesNotMatch(escaped, /https?:\/\//)
+  assert.doesNotMatch(escaped, /\*\*|_|~~|`|!\[/)
+  assert.doesNotMatch(escaped, /a@b\.co/)
+})
+
+test('readStoreReply refuses odd-length arrays and rows that are not real signups', () => {
+  assert.throws(() => readStoreReply({ result: ['k1'] }), ScoreboardStoreError)
+  assert.throws(() => readStoreReply({ result: ['k1', '[]', 'k2', '{}'] }), ScoreboardStoreError)
+  assert.throws(() => readStoreReply({ result: ['k1', JSON.stringify({ email: 'a@acme.io', source: 7 })] }), ScoreboardStoreError)
+  const ok = readStoreReply({ result: ['k1', JSON.stringify({ email: 'a@acme.io' }), 'k2', '{oops'] })
+  assert.equal(ok.signals.length, 1)
+  assert.equal(ok.skipped, 1)
+})
+
+test('the local CLI exits non-zero on a store outage instead of reporting zero signups', async () => {
+  const { spawn } = await import('node:child_process')
+  const { createServer } = await import('node:http')
+  const bodies = ['{}', 'not json', JSON.stringify({ result: 7 }), JSON.stringify({ result: ['k1'] }), JSON.stringify({ error: 'WRONGPASS' })]
+  let current = '{}'
+  const server = createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(current)
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  try {
+    const { port } = server.address()
+    for (const expected of bodies) {
+      current = expected
+      const run = await new Promise((resolve) => {
+        const child = spawn(process.execPath, ['scripts/waitlist/scoreboard.mjs'], {
+          env: { ...process.env, KV_REST_API_URL: `http://127.0.0.1:${port}`, KV_REST_API_READ_ONLY_TOKEN: 'ro-token' },
+        })
+        let stdout = ''
+        let stderr = ''
+        child.stdout.on('data', (d) => (stdout += d))
+        child.stderr.on('data', (d) => (stderr += d))
+        child.on('close', (status) => resolve({ status, stdout, stderr }))
+      })
+      assert.equal(run.status, 1, `outage ${expected} must exit non-zero`)
+      assert.doesNotMatch(run.stdout, /Total signups/, 'no zero count may be printed')
+      assert.match(run.stderr, /No numbers reported/)
+      assert.doesNotMatch(run.stderr, /ro-token/, 'the read token is never echoed')
+    }
+  } finally {
+    server.close()
+  }
+})
+
+test('below the publicCountThreshold the route withholds counts and bands, like /api/waitlist', async () => {
+  const { createScoreboardRoute } = await import('../../lib/demand-capture/scoreboard-route.ts')
+  const url = 'https://www.frankx.ai/api/waitlist/scoreboard?productId=starlight-academy-operator-lab'
+  const build = (count) => {
+    const rows = []
+    for (let i = 0; i < count; i++) {
+      rows.push(`waitlist:starlight-academy-operator-lab:${i}`)
+      rows.push(JSON.stringify(sig({ email: `buyer${i}@acme.io`, source: '/community', priceBand: '300-999', urgency: 'now' })))
+    }
+    return createScoreboardRoute({
+      products: THRESHOLDED,
+      token: TOKEN,
+      kvConfig: () => ({ url: 'https://kv.invalid', token: 'read-token' }),
+      fetchImpl: upstash({ result: rows }),
+    })
+  }
+  const below = await ask(build(3), url)
+  assert.equal(below.status, 200)
+  const belowMd = await below.text()
+  assert.match(belowMd, /withheld until this product reaches its public count threshold of 50/)
+  assert.doesNotMatch(belowMd, /Total signups|buyer\d+@acme\.io|300-999|Source|Urgency/)
+  assert.equal(below.headers.get('cache-control'), 'no-store')
+
+  const at = await ask(build(50), url)
+  assert.equal(at.status, 200)
+  const atMd = await at.text()
+  assert.match(atMd, /\| Total signups \| 50 \|/)
+})
+
+test('a fetch error message that echoes the store token is not logged', async () => {
+  const { createScoreboardRoute } = await import('../../lib/demand-capture/scoreboard-route.ts')
+  const url = 'https://www.frankx.ai/api/waitlist/scoreboard'
+  const route = createScoreboardRoute({
+    products: PRODUCTS,
+    token: TOKEN,
+    kvConfig: () => ({ url: 'https://kv.invalid', token: 'super-secret-kv-token' }),
+    fetchImpl: async () => {
+      throw new Error('invalid header: Bearer super-secret-kv-token')
+    },
+  })
+  const errors = []
+  const original = console.error
+  console.error = (...args) => errors.push(args.join(' '))
+  try {
+    const res = await ask(route, url)
+    assert.equal(res.status, 502)
+  } finally {
+    console.error = original
+  }
+  assert.ok(errors.some((line) => line.includes('Error')))
+  for (const line of errors) assert.doesNotMatch(line, /super-secret-kv-token/)
 })
 
 test('the scoreboard route treats a malformed, missing-result or non-2xx store reply as 502, never zero', async () => {
@@ -189,9 +337,12 @@ test('the scoreboard route treats a malformed, missing-result or non-2xx store r
     ['empty object', upstash({})],
     ['scalar result', upstash({ result: 42 })],
     ['string result', upstash({ result: 'nope' })],
+    ['odd-length array result', upstash({ result: ['k1'] })],
     ['non-2xx with a valid body', upstash({ result: [] }, 500)],
     ['error envelope on 200', upstash({ error: 'WRONGPASS' }, 200)],
     ['all rows malformed', upstash({ result: ['k1', '{oops', 'k2', 7] })],
+    ['empty arrays and objects are not signups', upstash({ result: ['k1', '[]', 'k2', '{}', 'k3', '{"email":"","source":"/x"}'] })],
+    ['non-string source is not a signup', upstash({ result: ['k1', JSON.stringify({ email: 'a@acme.io', source: { href: '/x' } })] })],
   ]
   const errors = []
   const original = console.error

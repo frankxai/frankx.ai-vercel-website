@@ -1,12 +1,44 @@
 // Pure tallies for the waitlist scoreboard. No I/O, so it is tested without Redis.
 //
 // Signup visitors control `source` and `utm_*`, and the report is published to a
-// public repo's Actions log and run summary. Every rendered value therefore goes
-// through `cell()`: control characters and newlines collapse (so a value can never
-// spoof a workflow command on its own line), email shapes are redacted, markdown
-// and HTML syntax are escaped, and length is capped.
+// public repo's Actions log and run summary. Visitor-controlled labels therefore
+// go through `label()` first: only short plain labels (letters, digits, spaces,
+// dots, slashes, colons, hashes, plus and hyphen) are kept, URLs and markdown
+// syntax are rejected, and anything else is grouped as `other`. `cell()` is the
+// render-time escape for the remaining text: control characters and newlines
+// collapse, email shapes are redacted, and HTML, markdown and URL syntax are
+// broken so nothing renders as a live link or formatting.
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g
 const CONTROL_RE = /[\u0000-\u001f\u007f\u2028\u2029]+/g
+const SAFE_LABEL_RE = /^[A-Za-z0-9][A-Za-z0-9 .#+/-]{0,63}$/
+
+/** Fixed-message error for untrusted store replies; never embeds store data. */
+export class ScoreboardStoreError extends Error {
+  constructor(message) {
+    super(message)
+    this.name = 'ScoreboardStoreError'
+  }
+}
+
+/** Groups any visitor-controlled value outside the plain-label allowlist as `other`. */
+export function label(value) {
+  const s = String(value ?? '')
+    .replace(CONTROL_RE, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 64)
+  if (!s) return 'unknown'
+  if (
+    s.includes('//') ||
+    s.includes('@') ||
+    s.includes('::') ||
+    /(?:^|[^A-Za-z0-9])www\./i.test(s) ||
+    !SAFE_LABEL_RE.test(s)
+  ) {
+    return 'other'
+  }
+  return s
+}
 
 export function cell(value, max = 120) {
   const text = String(value ?? '')
@@ -19,18 +51,26 @@ export function cell(value, max = 120) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/\|/g, '\\|')
-    .replace(/`/g, '&#96;')
     .replace(/\[/g, '&#91;')
     .replace(/\]/g, '&#93;')
     .replace(/!/g, '&#33;')
+    .replace(/`/g, '&#96;')
+    .replace(/\*/g, '&#42;')
+    .replace(/_/g, '&#95;')
+    .replace(/~/g, '&#126;')
+    .replace(/@/g, '&#64;&#8203;')
+    .replace(/:\/\//g, ':&#8203;//')
+    .replace(/www\./gi, 'www&#8203;.')
+    .replace(/\|/g, '\\|')
 }
 
-const SOURCE_LABEL = (s) => {
+const SOURCE_LABEL = (value) => {
+  const s = typeof value === 'string' ? value.trim() : ''
   if (!s) return 'unknown'
-  if (s.startsWith('starlightintelligence.academy')) return 'academy'
-  if (s.startsWith('/community')) return 'frankx.ai/community'
-  return s.startsWith('/') ? 'frankx.ai' + s : s
+  if (s === 'starlightintelligence.academy' || s.startsWith('starlightintelligence.academy/')) return 'academy'
+  if (s === '/community' || s.startsWith('/community/') || s.startsWith('/community?')) return 'frankx.ai/community'
+  const clean = s.split(/[?#]/)[0]
+  return clean.startsWith('/') ? 'frankx.ai' + clean : clean
 }
 
 const bump = (map, k) => map.set(k, (map.get(k) ?? 0) + 1)
@@ -48,11 +88,11 @@ export function tally(signals, { now = new Date() } = {}) {
   }
   const by = { day: new Map(), source: new Map(), campaign: new Map(), priceBand: new Map(), urgency: new Map() }
   for (const s of real) {
-    bump(by.day, String(s.createdAt ?? '').slice(0, 10) || 'unknown')
-    bump(by.source, SOURCE_LABEL(s.source))
-    bump(by.campaign, s.utm?.utm_source ? `${s.utm.utm_source}/${s.utm.utm_campaign ?? '-'}` : 'none')
-    bump(by.priceBand, s.priceBand ?? 'not answered')
-    bump(by.urgency, s.urgency ?? 'not answered')
+    bump(by.day, label(String(s.createdAt ?? '').slice(0, 10) || 'unknown'))
+    bump(by.source, label(SOURCE_LABEL(s.source)))
+    bump(by.campaign, label(s.utm?.utm_source ? `${s.utm.utm_source}/${s.utm.utm_campaign ?? '-'}` : 'none'))
+    bump(by.priceBand, label(s.priceBand ?? 'not answered'))
+    bump(by.urgency, label(s.urgency ?? 'not answered'))
   }
   const cutoff = new Date(now.getTime() - 7 * 864e5).toISOString()
   const sorted = (m) => [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))
@@ -91,6 +131,23 @@ export function toMarkdown(productId, t, { skipped = 0 } = {}) {
   ].join('\n')
 }
 
+/** Public summary below the product's public count threshold: no counts or bands. */
+export function withheldMarkdown(productId, threshold) {
+  return [
+    `## Waitlist scoreboard: ${cell(productId, 64)}`,
+    '',
+    `Detailed counts are withheld until this product reaches its public count threshold of ${Number(threshold) || 0} signups.`,
+  ].join('\n')
+}
+
+const isSignal = (s) =>
+  s !== null &&
+  typeof s === 'object' &&
+  !Array.isArray(s) &&
+  typeof s.email === 'string' &&
+  s.email.trim().length > 0 &&
+  (s.source === undefined || s.source === null || typeof s.source === 'string')
+
 /** Parses stored rows; a malformed one is skipped and counted so one bad row cannot stop the report. */
 export function parseSignals(values) {
   const signals = []
@@ -98,11 +155,59 @@ export function parseSignals(values) {
   for (const v of values) {
     try {
       const s = typeof v === 'string' ? JSON.parse(v) : null
-      if (s && typeof s === 'object') signals.push(s)
+      if (isSignal(s)) signals.push(s)
       else skipped++
     } catch {
       skipped++
     }
   }
   return { signals, skipped }
+}
+
+/**
+ * Extracts stored values from an Upstash hgetall envelope. Throws a fixed-message
+ * ScoreboardStoreError on any reply that cannot be trusted, so neither the route
+ * nor the CLI can mistake an outage for zero signups.
+ */
+export function extractStoredValues(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new ScoreboardStoreError('store replied with an unexpected envelope')
+  }
+  if ('error' in body && body.error) {
+    throw new ScoreboardStoreError('store refused the read')
+  }
+  if (!('result' in body)) {
+    throw new ScoreboardStoreError('store reply had no result')
+  }
+  const raw = body.result
+  if (raw === null || raw === undefined) return []
+  if (Array.isArray(raw)) {
+    if (raw.length % 2 !== 0) throw new ScoreboardStoreError('store result had an odd-length array')
+    return raw.filter((_, index) => index % 2 === 1)
+  }
+  if (typeof raw === 'object') return Object.values(raw)
+  throw new ScoreboardStoreError('store result had an unexpected shape')
+}
+
+export function readStoreReply(body) {
+  const values = extractStoredValues(body)
+  const { signals, skipped } = parseSignals(values)
+  if (values.length > 0 && signals.length === 0) {
+    throw new ScoreboardStoreError('every stored row was malformed')
+  }
+  return { values, signals, skipped }
+}
+
+export async function readStoreResponse(res) {
+  if (!res || typeof res.ok !== 'boolean' || !res.ok) {
+    const status = res && Number.isInteger(res.status) ? res.status : 'unknown'
+    throw new ScoreboardStoreError(`store answered HTTP ${status}`)
+  }
+  let body
+  try {
+    body = await res.json()
+  } catch {
+    throw new ScoreboardStoreError('store replied with non-JSON')
+  }
+  return readStoreReply(body)
 }
