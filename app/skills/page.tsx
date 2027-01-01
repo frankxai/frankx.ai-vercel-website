@@ -67,7 +67,7 @@ const guideCards = [
   },
   {
     title: '10 Claude Code skills worth installing first',
-    description: 'Field notes from six months of daily Next.js, TypeScript, SEO, and accessibility shipping.',
+    description: 'Field notes from Next.js, TypeScript, SEO, and accessibility builds.',
     href: '/blog/claude-code-skills-2026-the-10-you-need',
   },
   {

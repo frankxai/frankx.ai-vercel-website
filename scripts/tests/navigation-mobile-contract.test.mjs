@@ -131,3 +131,14 @@ test('the workspace door still reaches the routes #409 orphaned', async () => {
     assert.ok(navigation.includes(`href: '${href}'`), `navigation must link ${href}`)
   }
 })
+
+test('switching mobile menu panels focuses the destination without scrolling the sliding viewport', async () => {
+  const overlay = await readRepoFile('components/MobileNavOverlay.tsx')
+  const effect = overlay.match(/useEffect\(\(\) => \{\s*if \(!isOpen\) return\s*const focusFrame[\s\S]*?\}, \[activeSection, isOpen\]\)/)
+  assert.ok(effect, 'panel focus effect exists')
+  assert.match(effect[0], /focusTarget\?\.focus\(\{ preventScroll: true \}\)/)
+  assert.match(
+    overlay,
+    /className="relative flex-1 overflow-hidden"\s*onScroll=\{\(event\) => \{[\s\S]*?event\.currentTarget\.scrollLeft = 0/,
+  )
+})

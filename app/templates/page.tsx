@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { v0Studies } from '@/content/v0/foundry'
 import { motion } from 'framer-motion'
 import {
   Gift,
@@ -364,7 +365,7 @@ export default function TemplatesPage() {
                   <div className="max-w-2xl">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/25 text-cyan-200 text-xs font-medium mb-4">
                       <Boxes className="w-3.5 h-3.5" />
-                      <span>New · Next.js 16 + W3C WebMCP + shadcn Registry v2</span>
+                      <span>New · Next.js 16 + WebMCP (W3C CG draft) + shadcn Registry v2</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                       Install agent-ready web boilerplates from /r/
@@ -454,7 +455,7 @@ export default function TemplatesPage() {
                   </p>
                   <div className="flex items-center gap-4 text-xs text-zinc-400">
                     <span className="flex items-center gap-1 text-emerald-400">
-                      <CheckSquare className="w-3.5 h-3.5" /> 19 live studies
+                      <CheckSquare className="w-3.5 h-3.5" /> {v0Studies.length} live studies
                     </span>
                     <span className="flex items-center gap-1 text-cyan-400">
                       <CheckSquare className="w-3.5 h-3.5" /> Next.js 16 Native

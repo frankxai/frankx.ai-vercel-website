@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Layers, Shield, Sparkles } from 'lucide-react'
 import { EmailSignup } from '@/components/email-signup'
-import { ACOS_SURFACE } from '@/lib/acos/public-surface'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
@@ -14,12 +13,12 @@ export const metadata = createMetadata({
 const OPEN_FOUNDATIONS = [
   {
     name: 'Agentic Creator OS (ACOS)',
-    detail: `${ACOS_SURFACE.skills} skills and ${ACOS_SURFACE.commands} commands under the ${ACOS_SURFACE.license} license.`,
+    detail: 'Open-source skills, commands, and hooks for Claude Code under the Apache-2.0 license.',
     href: '/acos',
     cta: 'Inspect ACOS',
   },
   {
-    name: 'Six Published Books & 54 Reviews',
+    name: 'Published Books & Reading Notes',
     detail: 'Full web reading editions, PDFs, and structured reading notes.',
     href: '/books',
     cta: 'Read books',
@@ -58,7 +57,7 @@ const FOUNDING_KITS = [
     href: '/downloads',
   },
   {
-    name: 'Complete 6-Book + Playbook Edition',
+    name: 'Selected 6-Book + Playbook Edition',
     price: '€39',
     cadence: 'Founding Wave reservation',
     detail: 'Compiled PDF and forthcoming EPUB archive across 49 chapters plus companion notes.',
@@ -68,7 +67,7 @@ const FOUNDING_KITS = [
     name: 'Suno Creator Kit + Prompt Matrix Pro',
     price: '€39',
     cadence: 'Founding Wave reservation',
-    detail: 'Structured prompts across 919 cataloged studio sessions plus 98 evaluated pattern folders.',
+    detail: 'Structured Suno prompt packs and evaluated pattern templates.',
     href: '/music',
   },
 ]

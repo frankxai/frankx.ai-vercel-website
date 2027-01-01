@@ -1,15 +1,12 @@
 // Facts for the /skills install panel and test results.
 //
 // Source: github.com/frankxai/claude-skills-library at f9b6a25 (27 December 2026).
-// - Library size: `.claude-plugin/marketplace.json`, first plugin.
 // - Eval rows: packs/skills-with-evals/results/2026-10-06/table.md, verdict rows only.
 // - Kit output: `skills-eval.mjs free-skills`, run on 29 December 2026.
 // Re-measure before changing any number.
 
 export const LIBRARY_REPO = 'frankxai/claude-skills-library'
 export const LIBRARY_URL = `https://github.com/${LIBRARY_REPO}`
-export const LIBRARY_SKILL_COUNT = 151
-
 export const agents = [
   { id: 'claude-code', label: 'Claude Code', folder: '.claude/skills' },
   { id: 'codex', label: 'Codex', folder: '.agents/skills' },
@@ -88,7 +85,7 @@ export const evalResultsUrl = `${LIBRARY_URL}/blob/main/packs/skills-with-evals/
 export const evalKitCommand = `git clone --depth 1 ${LIBRARY_URL}.git
 node claude-skills-library/packs/skills-eval-kit/bin/skills-eval.mjs ~/.claude/skills`
 
-export const evalKitOutput = `skills-eval-kit 0.1.0: 151 skill(s) in free-skills
+export const evalKitOutput = `skills-eval-kit 0.1.0: free-skills
 
 CHECK    SKILLS  TITLE
 TRG005   3       Description overlaps another skill

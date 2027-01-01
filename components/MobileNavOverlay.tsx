@@ -419,7 +419,9 @@ export function MobileNavOverlay({ isOpen, onClose }: MobileNavOverlayProps) {
             '[data-mobile-nav-section-autofocus]',
           )
         : sectionTriggerRef.current
-      focusTarget?.focus()
+      // The destination panel is still sliding in. Focusing without scrolling keeps
+      // the browser from adding a horizontal offset on top of the panel transform.
+      focusTarget?.focus({ preventScroll: true })
     })
     return () => window.cancelAnimationFrame(focusFrame)
   }, [activeSection, isOpen])
@@ -522,7 +524,13 @@ export function MobileNavOverlay({ isOpen, onClose }: MobileNavOverlayProps) {
           </div>
 
           {/* Sliding views container */}
-          <div className="relative flex-1 overflow-hidden">
+          <div
+            className="relative flex-1 overflow-hidden"
+            onScroll={(event) => {
+              // Horizontal movement belongs to the sliding track's transform.
+              if (event.currentTarget.scrollLeft !== 0) event.currentTarget.scrollLeft = 0
+            }}
+          >
             <motion.div
               className="flex h-full w-[200%]"
               animate={{ x: activeSection ? '-50%' : '0%' }}

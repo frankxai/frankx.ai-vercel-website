@@ -444,9 +444,9 @@ export default function CoachingPage() {
               className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500"
               variants={itemVariants}
             >
-              <span>AI Architect & Creator</span>
+              <span>AI Architect & Founder, FrankX</span>
               <span className="text-white/20">|</span>
-              <span>99-Agent ACOS Catalog</span>
+              <span>Maintainer of Agentic Creator OS (ACOS)</span>
             </motion.div>
             <p className="mt-3 text-xs text-slate-600">
               Independent project. Not affiliated with, endorsed by, or sponsored by Oracle.
