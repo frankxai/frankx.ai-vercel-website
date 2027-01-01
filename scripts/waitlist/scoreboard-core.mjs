@@ -2,15 +2,16 @@
 //
 // Signup visitors control `source` and `utm_*`, and the report is published to a
 // public repo's Actions log and run summary. Visitor-controlled labels therefore
-// go through `label()` first: only short plain labels (letters, digits, spaces,
-// dots, slashes, colons, hashes, plus and hyphen) are kept, URLs and markdown
-// syntax are rejected, and anything else is grouped as `other`. `cell()` is the
-// render-time escape for the remaining text: control characters and newlines
-// collapse, email shapes are redacted, and HTML, markdown and URL syntax are
-// broken so nothing renders as a live link or formatting.
+// go through `label()` first: this filters characters rather than matching known
+// values, so only short plain labels (letters, digits, spaces, underscores, dots,
+// slashes, hashes, plus and hyphen, starting with a letter or digit) are kept;
+// URLs, email shapes and markdown syntax are rejected, and anything else is
+// grouped as `other`. `cell()` is the render-time escape for the remaining text:
+// control characters and newlines collapse, email shapes are redacted, and HTML,
+// markdown and URL syntax are broken so nothing renders as a live link or formatting.
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g
 const CONTROL_RE = /[\u0000-\u001f\u007f\u2028\u2029]+/g
-const SAFE_LABEL_RE = /^[A-Za-z0-9][A-Za-z0-9 .#+/-]{0,63}$/
+const SAFE_LABEL_RE = /^[A-Za-z0-9][A-Za-z0-9 _.#+/-]{0,63}$/
 
 /** Fixed-message error for untrusted store replies; never embeds store data. */
 export class ScoreboardStoreError extends Error {
@@ -133,12 +134,21 @@ export function toMarkdown(productId, t, { skipped = 0 } = {}) {
 
 /** Public summary below the product's public count threshold: no counts or bands. */
 export function withheldMarkdown(productId, threshold) {
+  const limit = Number(threshold)
+  const of = Number.isFinite(limit) && limit > 0 ? ` of ${limit} signups` : ''
   return [
     `## Waitlist scoreboard: ${cell(productId, 64)}`,
     '',
-    `Detailed counts are withheld until this product reaches its public count threshold of ${Number(threshold) || 0} signups.`,
+    `Detailed counts are withheld until this product reaches its public count threshold${of}.`,
   ].join('\n')
 }
+
+const optionalString = (v) => v === undefined || v === null || typeof v === 'string'
+
+const isStringMap = (v) =>
+  v === undefined ||
+  v === null ||
+  (typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((x) => typeof x === 'string'))
 
 const isSignal = (s) =>
   s !== null &&
@@ -146,7 +156,11 @@ const isSignal = (s) =>
   !Array.isArray(s) &&
   typeof s.email === 'string' &&
   s.email.trim().length > 0 &&
-  (s.source === undefined || s.source === null || typeof s.source === 'string')
+  optionalString(s.source) &&
+  optionalString(s.createdAt) &&
+  optionalString(s.priceBand) &&
+  optionalString(s.urgency) &&
+  isStringMap(s.utm)
 
 /** Parses stored rows; a malformed one is skipped and counted so one bad row cannot stop the report. */
 export function parseSignals(values) {

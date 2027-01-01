@@ -46,9 +46,21 @@ test('the scoreboard refuses a writable token: it reads only with the read-only 
 
 test('a malformed stored signal is skipped and counted, never crashes the scoreboard', async () => {
   const { parseSignals } = await import('../waitlist/scoreboard-core.mjs')
-  const { signals, skipped } = parseSignals(['{"email":"a@example.com","consent":true}', '{oops', 42])
+  const badFields = [
+    { email: 'a@example.com', priceBand: { toString: 1 } },
+    { email: 'a@example.com', urgency: 7 },
+    { email: 'a@example.com', createdAt: ['x'] },
+    { email: 'a@example.com', utm: { utm_source: { nested: true } } },
+    { email: 'a@example.com', utm: ['utm_source', 'x'] },
+  ].map((row) => JSON.stringify(row))
+  const { signals, skipped } = parseSignals([
+    '{"email":"a@example.com","consent":true}',
+    '{oops',
+    42,
+    ...badFields,
+  ])
   assert.equal(signals.length, 1)
-  assert.equal(skipped, 2)
+  assert.equal(skipped, 2 + badFields.length)
 })
 
 const PRODUCTS = [
@@ -196,7 +208,7 @@ test('visitor-controlled source and UTM text is escaped, redacted and never star
 
 test('label() allows only plain labels and groups every other visitor value as other', async () => {
   const { cell } = await import('../waitlist/scoreboard-core.mjs')
-  for (const ok of ['linkedin/launch', '300-999', 'not answered', '2026-11-09', 'frankx.ai/community', 'academy']) {
+  for (const ok of ['linkedin/launch', 'linkedin/spring_launch', 'r1_bridge', '300-999', 'not answered', '2026-11-09', 'frankx.ai/community', 'academy']) {
     assert.equal(label(ok), ok)
   }
   const hostile = [
@@ -300,6 +312,31 @@ test('below the publicCountThreshold the route withholds counts and bands, like 
   assert.equal(at.status, 200)
   const atMd = await at.text()
   assert.match(atMd, /\| Total signups \| 50 \|/)
+
+  // A missing or invalid threshold withholds, matching publicState().
+  for (const bad of [undefined, null, Number.NaN, 'fifty', -1]) {
+    const rows = [
+      'waitlist:starlight-academy-operator-lab:0',
+      JSON.stringify(sig({ email: 'buyer@acme.io', source: '/community', priceBand: '300-999', urgency: 'now' })),
+    ]
+    const route = createScoreboardRoute({
+      products: [
+        {
+          id: 'starlight-academy-operator-lab',
+          stage: 'concept',
+          waitlist: { enabled: true, publicCountThreshold: bad, foundingCohort: 25 },
+        },
+      ],
+      token: TOKEN,
+      kvConfig: () => ({ url: 'https://kv.invalid', token: 'read-token' }),
+      fetchImpl: upstash({ result: rows }),
+    })
+    const res = await ask(route, url)
+    assert.equal(res.status, 200)
+    const md = await res.text()
+    assert.match(md, /Detailed counts are withheld/, `threshold ${String(bad)} must withhold`)
+    assert.doesNotMatch(md, /Total signups|300-999/)
+  }
 })
 
 test('a fetch error message that echoes the store token is not logged', async () => {

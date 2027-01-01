@@ -84,14 +84,18 @@ export function createScoreboardRoute({
       if (skipped) console.error(`[waitlist/scoreboard] skipped ${skipped} malformed stored row(s)`)
 
       const t = tally(signals)
-      const configured = Number(product.waitlist?.publicCountThreshold ?? 0)
-      const threshold = Number.isFinite(configured) && configured > 0 ? configured : 0
+      // Match publicState() in handler.ts: a missing or non-numeric threshold
+      // withholds rather than publishing. Only an explicit finite number of 0 or
+      // more is a valid configured threshold.
+      const configured = product.waitlist?.publicCountThreshold
+      const threshold =
+        typeof configured === 'number' && Number.isFinite(configured) && configured >= 0 ? configured : null
       // The workflow publishes this markdown to a public run summary. Below the
       // product's public count threshold, withhold counts and bands like /api/waitlist.
-      const body =
-        threshold > 0 && t.total < threshold
-          ? withheldMarkdown(product.id, threshold)
-          : toMarkdown(product.id, t, { skipped })
+      const publish = threshold !== null && t.total >= threshold
+      const body = publish
+        ? toMarkdown(product.id, t, { skipped })
+        : withheldMarkdown(product.id, threshold ?? undefined)
       return new Response(body, {
         status: 200,
         headers: { ...NO_STORE, 'Content-Type': 'text/markdown; charset=utf-8' },

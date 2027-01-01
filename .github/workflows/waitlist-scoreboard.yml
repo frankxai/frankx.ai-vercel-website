@@ -58,6 +58,7 @@ jobs:
           stop_token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
           echo "::stop-commands::$stop_token"
           cat "$body_file"
+          echo
           echo "::$stop_token::"
           {
             echo
