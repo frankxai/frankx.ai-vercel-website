@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2027-01-01",
+  "scoreLabel": "Scores are editorial judgment. No install data is public. Current scores are PROVISIONAL, based on public listings because no imported copy has been inspected yet.",
+  "entries": [
+    {
+      "name": "Researchy",
+      "creator": "Farzad",
+      "description": "A research and fact-check desk that runs every pass on the latest Grok model with live web search. For anyone who needs sourced, dated claims instead of a training-only answer.",
+      "skills": [
+        "Grok CLI research pass"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page (grok.com/product/bot/<id> listing data). An imported copy has not been inspected. 5 memories shown; no routines; no integrations; no Getting started skill.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-05 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 10,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 2,
+        "skillsQuality": 1,
+        "gettingStarted": 0,
+        "safetyAndApprovals": 2,
+        "honesty": 2,
+        "privacy": 1,
+        "maintenance": 1,
+        "usefulness": 1
+      },
+      "scoreReason": "Clear sourced-research job, but it leans on the creator's own Grok CLI install and grok.com device sign-in, ships no getting-started skill, and carries creator-specific notes.",
+      "band": "listed with caveats",
+      "shareLink": "https://x.ai/bot/i2hvaEONDg6_gEF5C9RlK",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Research",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Depends on the Grok CLI (grok.com device auth, subscription sign-in) being installed and signed in; a new owner may not have it. The skill text says to launch grok with --always-approve. No paid connector or metered credits shown. Marketplace category: Engineering."
+    },
+    {
+      "name": "Product Idea Stress Test",
+      "creator": "Hiten Shah",
+      "description": "Investigates a product or startup idea for founders. Surfaces what has to be true, evidence for and against, the assumption most likely to kill it, and what to test next.",
+      "skills": [
+        "pist-evidence-investigator",
+        "pist-experiment-designer",
+        "pist-method-codifier"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 12 memories shown (several cut at about 500 characters); no routines; no integrations; no Getting started skill, but an 'Opening interaction' memory defines the first message.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 17,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 2,
+        "gettingStarted": 2,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Rigorous founder-focused method with an evidence hierarchy and a template-isolation rule; opening is one question, but there is no dedicated getting-started skill.",
+      "band": "featured",
+      "shareLink": "https://x.ai/bot/ph-u_zkF5Vui1GdGnysn9",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Product / Founder research",
+      "checkedOn": "2027-01-01",
+      "importNotes": "No integrations listed; no paid connector or metered credits indicated. Marketplace category: Product."
+    },
+    {
+      "name": "Site Audit",
+      "creator": "Shimecki",
+      "description": "SEO + content + speed + a11y + CRO + schema audit. Scored, P0/P1/P2, evidence URLs. Monthly diff. No invented metrics.",
+      "skills": [],
+      "skillsSource": "listing-only",
+      "skillsNote": "Public marketplace detail page lists 0 playbooks, 1 memory and 2 routines (Monthly site re-audit, Weekly audit self-improve). An imported copy has not been inspected, so skills may still ship.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 14,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 1,
+        "gettingStarted": 1,
+        "safetyAndApprovals": 2,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear, evidence-based audit promise with a monthly diff, but the listing shows no skills and only a thin setup memory.",
+      "band": "listed",
+      "shareLink": "https://x.ai/bot/_rzRrKKlUyBD3znUN5b3Q",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "SEO / Website audit",
+      "checkedOn": "2027-01-01",
+      "importNotes": "No integrations listed. Speed checks may rely on public PageSpeed/Lighthouse data; no paid connector or metered credits indicated. Marketplace category: Marketing."
+    },
+    {
+      "name": "AI Search Visibility",
+      "creator": "Adam Tanguay",
+      "description": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask.",
+      "skills": [
+        "Getting started",
+        "Build the prompt list",
+        "Run a visibility check",
+        "Capture a pasted answer",
+        "Weekly visibility brief",
+        "Citation source audit",
+        "Share of answer comparison",
+        "Draft the fix"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 5 memories, 2 routines (Weekly visibility brief, Top prompt spot check; off until the owner agrees), optional apps: Slack, Notion, Linear, Hex, Profound, Google Sheets.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 19,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 3,
+        "gettingStarted": 3,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Well-scoped visibility check with a Getting started skill, quoted sources for every claim, drafts only, and routines off until approved.",
+      "band": "featured",
+      "shareLink": "https://x.ai/bot/BFiw9Y7BzTQ-3jFBAro1X",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "AI search / Marketing",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Apps are optional ('can use'); Profound is a paid third-party tool but not required, since login-only assistants are handled by pasted answers. Categories: From Grok Bot Team, Marketing."
+    },
+    {
+      "name": "Copy Humanizer",
+      "creator": "Massimo De Luisa",
+      "description": "Edits and rewrites drafts, emails, and pages so they read like a person wrote them. Keeps your voice, shows every change and why, and never invents a fact.",
+      "skills": [
+        "Getting started",
+        "Build the voice profile",
+        "Edit a draft",
+        "Rewrite a draft",
+        "Anti-slop pass",
+        "Draft for a channel",
+        "Learn from what shipped"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 4 memories, 1 routine (Weekly shipped check; off until turned on), optional apps: Notion, Slack, Figma, Linear, Gmail.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 19,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 3,
+        "gettingStarted": 3,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear editing job with a Getting started skill, a change list with reasons, no invented facts, and the owner publishes.",
+      "band": "featured",
+      "shareLink": "https://x.ai/bot/YwxIbVEWqXN-HYCxiMCoB",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Writing / Copy",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Apps optional. No paid connector or metered credits indicated. Marketplace category: Marketing."
+    },
+    {
+      "name": "SEO & AEO Desk",
+      "creator": "Adam Tanguay",
+      "description": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console.",
+      "skills": [
+        "Getting started",
+        "Keyword and question research",
+        "Writer content brief",
+        "Weekly search report",
+        "Answer engine question map",
+        "Page audit and refresh plan",
+        "Extra recurring checks"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 4 memories, 3 routines (Content ideas digest, Weekly search report, Topic watch; off until turned on), optional apps: Notion, Slack, Linear, Hex, Profound, Google Sheets.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 19,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 3,
+        "gettingStarted": 3,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear brief-writing job with a Getting started skill, no invented search metrics, never publishes without a yes, routines off by default.",
+      "band": "featured",
+      "shareLink": "https://x.ai/bot/0IhyZWxwbf2cFmsmroZQL",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "SEO / Content",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Works from a pasted keyword list, so Search Console is optional; Hex and Profound are optional. No required paid connector or metered credits indicated. Categories: From Grok Bot Team, Marketing."
+    },
+    {
+      "name": "Social Media Manager",
+      "creator": "SpaceX",
+      "description": "Post in your voice without living in drafts. Studies your real history, drafts when something noteworthy ships, parks posts for you to publish, and keeps the queue moving.",
+      "skills": [],
+      "skillsSource": "listing-only",
+      "skillsNote": "Built-in template: the public share page and grok.com/product/bot page show only name, 'by SpaceX' and description (listing: null). No skills, memories, routines or dates are public.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2027-01-01 (inspection date; no version or update date shown)",
+      "score": 13,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 1,
+        "gettingStarted": 1,
+        "safetyAndApprovals": 3,
+        "honesty": 1,
+        "privacy": 1,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear job and it parks posts for the owner to publish, but no skills, setup or dates are publicly visible, so quality can't be judged yet.",
+      "band": "listed",
+      "shareLink": "https://x.ai/bot/s634cb1edf26493e86be2",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Social media",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Built-in (listed on grok.com/guides/bot/templates under Marketing). Studying posting history implies a connected social account; no paid connector or metered credits indicated."
+    },
+    {
+      "name": "Deal Watcher",
+      "creator": "SpaceX",
+      "description": "Pay less for what you buy. Before you pay, send the product link or say where you're about to buy it, and it checks other stores for a lower price, naming every store it checked. Watches the products and stores you name for price drops and deals, checks recent purchases for a price adjustment or refund, clips matching coupons, and flags return deadlines before they pass. Never buys without your OK.",
+      "skills": [],
+      "skillsSource": "listing-only",
+      "skillsNote": "Built-in template: public pages show only name, 'by SpaceX' and description (listing: null). No skills, memories, routines or dates are public.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2027-01-01 (inspection date; no version or update date shown)",
+      "score": 13,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 1,
+        "gettingStarted": 1,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 1,
+        "maintenance": 1,
+        "usefulness": 1
+      },
+      "scoreReason": "Clear shopping job that never buys without OK and names every store checked, but no skills or setup are publicly visible; aimed at buyers more than creators or sellers.",
+      "band": "listed",
+      "shareLink": "https://x.ai/bot/s5ddf31a380c44dbc2649",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Shopping / Personal",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Built-in; share link is live but it is not on grok.com/guides/bot/templates (56 templates) or the marketplace page. Checking purchases may need store or email account access; no paid connector or metered credits indicated."
+    },
+    {
+      "name": "Newsletter Writer",
+      "creator": "SpaceX",
+      "description": "Ship monthly marketing and product updates on time. Pulls what's new from launches, wins, and your calendar, writes the issue in your voice, and parks it for review so marketing can edit once and send.",
+      "skills": [],
+      "skillsSource": "listing-only",
+      "skillsNote": "Built-in template: public pages show only name, 'by SpaceX' and description (listing: null). No skills, memories, routines or dates are public.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2027-01-01 (inspection date; no version or update date shown)",
+      "score": 13,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 1,
+        "gettingStarted": 1,
+        "safetyAndApprovals": 3,
+        "honesty": 1,
+        "privacy": 1,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear newsletter job that parks each issue for review, but no skills, setup or dates are publicly visible.",
+      "band": "listed",
+      "shareLink": "https://x.ai/bot/s5d2839123b973b4480f9",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Newsletter / Content",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Built-in (listed on grok.com/guides/bot/templates under Marketing). Pulling launches and calendar may need connected apps; no paid connector or metered credits indicated."
+    },
+    {
+      "name": "Outbound Prospecting",
+      "creator": "Krista Letz",
+      "description": "Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes.",
+      "skills": [
+        "Getting started",
+        "Build the target list",
+        "Research a prospect",
+        "Draft a first touch",
+        "Draft a follow-up",
+        "Handle a reply",
+        "Weekly prospecting recap",
+        "Sharpen what is working"
+      ],
+      "skillsSource": "listing-only",
+      "skillsNote": "From the public marketplace detail page. An imported copy has not been inspected. 5 memories, 3 routines (Weekday draft batch, Friday prospecting recap, Monday list top-up; off until turned on), optional apps: Slack, Notion, Linear, Gmail, Google Sheets, X, Salesforce.",
+      "created": {
+        "date": "2027-01-01",
+        "label": "first seen"
+      },
+      "lastUpdate": "2026-09-03 (marketplace listing updatedAt, UTC date; no version shown)",
+      "score": 19,
+      "scoreLabel": "editorial judgment, PROVISIONAL (listing-based)",
+      "scoreBreakdown": {
+        "jobClarity": 3,
+        "skillsQuality": 3,
+        "gettingStarted": 3,
+        "safetyAndApprovals": 3,
+        "honesty": 2,
+        "privacy": 2,
+        "maintenance": 1,
+        "usefulness": 2
+      },
+      "scoreReason": "Clear prospecting job with a Getting started skill, sourced facts only, drafts stay unsent, and nothing sends without an explicit yes.",
+      "band": "featured",
+      "shareLink": "https://x.ai/bot/i03IaF768-ielyzegoGye",
+      "shareLinkStatus": "HTTP 200 on 2027-01-01",
+      "line": "community",
+      "category": "Sales / Outbound",
+      "checkedOn": "2027-01-01",
+      "importNotes": "Apps optional; Gmail drafts stay unsent. No required paid connector or metered credits indicated. Categories: From Grok Bot Team, Sales."
+    }
+  ]
+}
