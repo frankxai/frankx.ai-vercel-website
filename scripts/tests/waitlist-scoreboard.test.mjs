@@ -151,4 +151,114 @@ test('the daily workflow calls the token-guarded route, not the database, and ho
   assert.match(workflow, /https:\/\/www\.frankx\.ai\/api\/waitlist\/scoreboard/)
   assert.doesNotMatch(workflow, /KV_REST_API|UPSTASH_REDIS_REST/)
   assert.doesNotMatch(workflow, /scripts\/waitlist\/scoreboard\.mjs/)
+  assert.match(workflow, /::stop-commands::/)
+})
+
+test('visitor-controlled source and UTM text is escaped, redacted and never starts a workflow command line', () => {
+  const hostileSource = 'x\n::warning::injected\n![i](https://evil.test/p.png)'
+  const md = toMarkdown(
+    'starlight-academy-operator-lab',
+    tally(
+      [sig({ email: 'buyer@acme.io', source: hostileSource, utm: { utm_source: 'jane@acme.io', utm_campaign: '<img src=x onerror=1>|pipe`tick' }, priceBand: '<b>300-999</b>' })],
+      { now },
+    ),
+    { skipped: 2 },
+  )
+  assert.doesNotMatch(md, /^::/m, 'no rendered line may begin with a workflow command')
+  assert.doesNotMatch(md, /jane@acme\.io/, 'email shapes in campaign values are redacted')
+  assert.match(md, /&#91;redacted&#93;/)
+  assert.doesNotMatch(md, /!\[i\]/, 'markdown image syntax is escaped')
+  assert.doesNotMatch(md, /<img|<b>/, 'HTML tags are escaped')
+  assert.doesNotMatch(md, /`/)
+  assert.match(md, /\| Skipped malformed rows \| 2 \|/)
+  // Escape bars inside cells leave the table structure intact: each row has 2 columns.
+  const rows = md.split('\n').filter((line) => line.startsWith('|') && !line.startsWith('| ---'))
+  for (const row of rows) {
+    assert.equal(row.replace(/\\\|/g, '').split('|').length, 4, `row keeps two cells: ${row}`)
+  }
+})
+
+test('the scoreboard route treats a malformed, missing-result or non-2xx store reply as 502, never zero', async () => {
+  const { createScoreboardRoute } = await import('../../lib/demand-capture/scoreboard-route.ts')
+  const url = 'https://www.frankx.ai/api/waitlist/scoreboard?productId=starlight-academy-operator-lab'
+  const build = (fetchImpl) =>
+    createScoreboardRoute({ products: PRODUCTS, token: TOKEN, kvConfig: () => ({ url: 'https://kv.invalid', token: 'read-token' }), fetchImpl })
+
+  const cases = [
+    ['non-JSON 200', async () => new Response('<html>oops</html>', { status: 200 })],
+    ['empty object', upstash({})],
+    ['scalar result', upstash({ result: 42 })],
+    ['string result', upstash({ result: 'nope' })],
+    ['non-2xx with a valid body', upstash({ result: [] }, 500)],
+    ['error envelope on 200', upstash({ error: 'WRONGPASS' }, 200)],
+    ['all rows malformed', upstash({ result: ['k1', '{oops', 'k2', 7] })],
+  ]
+  const errors = []
+  const original = console.error
+  console.error = (...args) => errors.push(args.join(' '))
+  try {
+    for (const [label, fetchImpl] of cases) {
+      const res = await ask(build(fetchImpl), url)
+      assert.equal(res.status, 502, label)
+      const text = await res.text()
+      assert.doesNotMatch(text, new RegExp(`${TOKEN}|read-token`), `${label}: body must not leak a token`)
+      assert.equal(res.headers.get('cache-control'), 'no-store', label)
+    }
+  } finally {
+    console.error = original
+  }
+  assert.ok(errors.length >= cases.length)
+  for (const line of errors) assert.doesNotMatch(line, new RegExp(`${TOKEN}|read-token`), 'logs must not leak a token')
+
+  const emptyHash = await ask(build(upstash({ result: null })), url)
+  assert.equal(emptyHash.status, 200)
+  assert.match(await emptyHash.text(), /\| Total signups \| 0 \|/)
+
+  const partial = await ask(build(upstash({ result: ['k1', '{oops', 'k2', JSON.stringify(sig({ email: 'a@acme.io', source: '/community' }))] })), url)
+  assert.equal(partial.status, 200)
+  const partialMd = await partial.text()
+  assert.match(partialMd, /\| Total signups \| 1 \|/)
+  assert.match(partialMd, /\| Skipped malformed rows \| 1 \|/)
+})
+
+test('the scoreboard route rejects non-bearer auth, honours the env token, prefers a read-only KV token, and bounds the store call', async () => {
+  const { createScoreboardRoute } = await import('../../lib/demand-capture/scoreboard-route.ts')
+  const url = 'https://www.frankx.ai/api/waitlist/scoreboard'
+  const route = createScoreboardRoute({ products: PRODUCTS, token: TOKEN, kvConfig: () => ({ url: 'https://kv.invalid', token: 'read-token' }), fetchImpl: upstash({ result: [] }) })
+  for (const header of [`Basic ${TOKEN}`, 'Bearer', `Bearer ${TOKEN} extra`, TOKEN]) {
+    const res = await route.GET(new Request(url, { headers: { Authorization: header } }))
+    assert.equal(res.status, 401, header)
+  }
+
+  const saved = { ...process.env }
+  try {
+    process.env.WAITLIST_SCOREBOARD_TOKEN = TOKEN
+    process.env.KV_REST_API_URL = 'https://kv.invalid'
+    process.env.KV_REST_API_TOKEN = 'rw-token'
+    process.env.UPSTASH_REDIS_REST_URL = 'https://kv.invalid'
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'rw-token'
+    delete process.env.KV_REST_API_READ_ONLY_TOKEN
+    delete process.env.UPSTASH_REDIS_REST_READ_ONLY_TOKEN
+    let seen
+    const envRoute = createScoreboardRoute({
+      products: PRODUCTS,
+      fetchImpl: async (input, init) => {
+        seen = init
+        return new Response(JSON.stringify({ result: [] }), { status: 200 })
+      },
+    })
+    assert.equal((await ask(envRoute, url)).status, 200)
+    assert.equal(seen.headers.Authorization, 'Bearer rw-token')
+    assert.ok(seen.signal instanceof AbortSignal, 'store call carries an abort signal')
+
+    process.env.UPSTASH_REDIS_REST_READ_ONLY_TOKEN = 'ro-token'
+    assert.equal((await ask(envRoute, url)).status, 200)
+    assert.equal(seen.headers.Authorization, 'Bearer ro-token', 'read-only token preferred when present')
+
+    delete process.env.WAITLIST_SCOREBOARD_TOKEN
+    assert.equal((await ask(envRoute, url)).status, 503, 'default env token path fails closed when unset')
+  } finally {
+    for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key]
+    Object.assign(process.env, saved)
+  }
 })

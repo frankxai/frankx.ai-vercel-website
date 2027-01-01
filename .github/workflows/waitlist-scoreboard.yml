@@ -42,14 +42,22 @@ jobs:
             "https://www.frankx.ai/api/waitlist/scoreboard?productId=$PRODUCT_ID")
           if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
             echo "waitlist-scoreboard: route answered HTTP $status. No numbers reported." >&2
-            head -c 500 "$body_file" >&2 || true
+            printf 'waitlist-scoreboard: response: ' >&2
+            head -c 200 "$body_file" | tr '\r\n' '  ' >&2 || true
+            echo >&2
             exit 1
           fi
           if ! grep -q '^## Waitlist scoreboard: ' "$body_file"; then
             echo "waitlist-scoreboard: response did not look like a scoreboard. No numbers reported." >&2
             exit 1
           fi
+          # The route escapes visitor-controlled source and UTM text; stopping workflow
+          # command parsing around the print is a second layer so nothing in the body
+          # can be read as a runner annotation or log command.
+          stop_token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$stop_token"
           cat "$body_file"
+          echo "::$stop_token::"
           {
             echo
             cat "$body_file"

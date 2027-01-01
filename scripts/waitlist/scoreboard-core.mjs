@@ -1,4 +1,31 @@
 // Pure tallies for the waitlist scoreboard. No I/O, so it is tested without Redis.
+//
+// Signup visitors control `source` and `utm_*`, and the report is published to a
+// public repo's Actions log and run summary. Every rendered value therefore goes
+// through `cell()`: control characters and newlines collapse (so a value can never
+// spoof a workflow command on its own line), email shapes are redacted, markdown
+// and HTML syntax are escaped, and length is capped.
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g
+const CONTROL_RE = /[\u0000-\u001f\u007f\u2028\u2029]+/g
+
+export function cell(value, max = 120) {
+  const text = String(value ?? '')
+    .replace(CONTROL_RE, ' ')
+    .replace(EMAIL_RE, '[redacted]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\|/g, '\\|')
+    .replace(/`/g, '&#96;')
+    .replace(/\[/g, '&#91;')
+    .replace(/\]/g, '&#93;')
+    .replace(/!/g, '&#33;')
+}
+
 const SOURCE_LABEL = (s) => {
   if (!s) return 'unknown'
   if (s.startsWith('starlightintelligence.academy')) return 'academy'
@@ -44,15 +71,17 @@ export function tally(signals, { now = new Date() } = {}) {
   }
 }
 
-export function toMarkdown(productId, t) {
+export function toMarkdown(productId, t, { skipped = 0 } = {}) {
   const table = (title, rows) =>
-    `### ${title}\n\n| ${title} | Signups |\n| --- | ---: |\n` + rows.map(([k, v]) => `| ${k} | ${v} |`).join('\n') + '\n'
+    `### ${title}\n\n| ${title} | Signups |\n| --- | ---: |\n` +
+    rows.map(([k, v]) => `| ${cell(k)} | ${Number(v) || 0} |`).join('\n') +
+    '\n'
   return [
-    `## Waitlist scoreboard: ${productId}`,
+    `## Waitlist scoreboard: ${cell(productId, 64)}`,
     '',
-    `Read from KV at ${t.generatedAt}. Real signups only; ${t.testSignalsExcluded} test signal(s) excluded.`,
+    `Read from KV at ${cell(t.generatedAt, 40)}. Real signups only; ${Number(t.testSignalsExcluded) || 0} test signal(s) excluded.`,
     '',
-    `| Metric | Value |\n| --- | ---: |\n| Total signups | ${t.total} |\n| Last 7 days | ${t.last7Days} |\n| Price band EUR 100 or more, or company pays | ${t.paidIntent} |\n| Would start now | ${t.startNow} |`,
+    `| Metric | Value |\n| --- | ---: |\n| Total signups | ${Number(t.total) || 0} |\n| Last 7 days | ${Number(t.last7Days) || 0} |\n| Price band EUR 100 or more, or company pays | ${Number(t.paidIntent) || 0} |\n| Would start now | ${Number(t.startNow) || 0} |\n| Skipped malformed rows | ${Number(skipped) || 0} |`,
     '',
     table('Source', t.source),
     table('Campaign (utm_source/utm_campaign)', t.campaign),

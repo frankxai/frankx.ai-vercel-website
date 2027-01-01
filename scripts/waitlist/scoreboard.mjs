@@ -22,6 +22,7 @@ const res = await fetch(url, {
   method: 'POST',
   headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   body: JSON.stringify(['hgetall', `waitlist:${productId}:signals`]),
+  signal: AbortSignal.timeout(10_000),
 })
 const body = await res.json().catch(() => ({}))
 if (!res.ok || body.error) {
@@ -34,6 +35,7 @@ const { signals, skipped } = parseSignals(values)
 if (skipped) console.error(`scoreboard: skipped ${skipped} malformed stored row(s).`)
 const t = tally(signals)
 
+const md = toMarkdown(productId, t, { skipped })
 if (process.argv.includes('--json')) console.log(JSON.stringify(t, null, 2))
-else console.log(toMarkdown(productId, t))
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, toMarkdown(productId, t) + '\n')
+else console.log(md)
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n')
