@@ -559,7 +559,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         referral: {
           kind: 'hop',
           route: '/go/elevenlabs',
-          note: 'Tracked referral route. The /go/ hop stays live while partner verification is fresher than 45 days; after that it falls back to the official homepage and tracks nothing.',
+          note: 'Tracked referral route. The /go/ hop stays live while partner verification is fresher than 45 days; after that it falls back to the official homepage without affiliate attribution or commission (outbound click logs still respect DNT and GPC).',
         },
       },
       {

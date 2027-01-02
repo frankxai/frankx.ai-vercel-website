@@ -367,7 +367,7 @@ function LayerToolCard({ tool, layer }: { tool: FrontierTool; layer: FrontierLay
 
   return (
     <article
-      id={tool.id}
+      id={`stack-layer-${tool.id}`}
       className="group relative flex h-full scroll-mt-32 flex-col gap-5 rounded-2xl border border-white/[0.07] bg-[#0d1218]/80 p-6 transition-[border-color] duration-300 hover:border-white/[0.16] [box-shadow:inset_0_1px_0_rgba(255,255,255,0.05)]"
     >
       <div className="flex items-start justify-between gap-3">
@@ -442,6 +442,7 @@ export default function StackGalleryClient({
 }) {
   const [activeLayer, setActiveLayer] = useState<'all' | FrontierLayerId>('all')
   const reduceMotion = useReducedMotion() ?? false
+  const registerIds = useMemo(() => new Set(register.map((entry) => entry.id)), [register])
 
   const visibleLayers = useMemo(
     () =>
@@ -672,7 +673,11 @@ export default function StackGalleryClient({
                   </h3>
                   <ul>
                     {categoryItems.map((item) => (
-                      <li key={item.id} id={item.id} className="scroll-mt-32 py-4">
+                      <li
+                        key={item.id}
+                        id={registerIds.has(item.id) ? `bench-${item.id}` : item.id}
+                        className="scroll-mt-32 py-4"
+                      >
                         <a
                           href={item.url}
                           target="_blank"

@@ -2,7 +2,6 @@
 import Link from 'next/link'
 import { ArrowUpRight, BadgeCheck, ClipboardCheck, ShieldCheck } from 'lucide-react'
 
-import PartnerWorkflows from '@/components/affiliates/PartnerWorkflows'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
@@ -23,7 +22,7 @@ const disclosureRules = [
   {
     icon: ClipboardCheck,
     title: 'Verification expires after 45 days',
-    body: 'Every referral routes through a /go/ short link that re-checks the partner record at click time. When a partner\u2019s verification date is older than 45 days, the /go/ link falls back to the vendor\u2019s official homepage and tracks nothing.',
+    body: 'Every referral routes through a /go/ short link that re-checks the partner record at click time. When a partner\u2019s verification date is older than 45 days, the /go/ link falls back to the vendor\u2019s official homepage without affiliate attribution or commission. Standard outbound click logs still respect DNT and GPC.',
   },
   {
     icon: ShieldCheck,
@@ -98,9 +97,9 @@ export default function AffiliatesPage() {
           <p className="text-sm font-medium text-emerald-300/90">
             Affiliate disclosure and partner verification
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Affiliate links, verified and disclosed
-          </h1>
+          </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Every referral on this site routes through a tracked <code className="rounded bg-white/10 px-1.5 py-0.5 text-sm text-emerald-200">/go/</code> hop and is
             re-checked at click time. If a partner&rsquo;s verification lapses, the link quietly
@@ -160,11 +159,6 @@ export default function AffiliatesPage() {
           data file cannot show.
         </p>
       </section>
-
-      {/* ── Partner workflows ── */}
-      <div className="border-t border-white/[0.06]">
-        <PartnerWorkflows />
-      </div>
 
       {/* ── Direct editorial links ── */}
       <section
