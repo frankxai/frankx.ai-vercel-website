@@ -19,7 +19,7 @@ const read = path => readFileSync(new URL(path, root), 'utf8')
 const programs = JSON.parse(read('data/affiliate/programs.json')).programs
 const records = recordsFromPrograms(programs)
 const outbound = slug => (findRecord(records, slug) ? `https://${slug}.example` : undefined)
-const now = new Date('2026-12-22T12:00:00Z')
+const now = new Date('2027-01-02T12:00:00Z')
 
 const blueprint = {
   title: 'Enquiry desk',
