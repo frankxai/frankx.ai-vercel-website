@@ -1,0 +1,67 @@
+---
+title: "Replit Agent: a first app with a separate live database"
+description: "Build on a test database, publish to a separate live one, keep the bill predictable, and learn what a rollback leaves untouched."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["replit", "vibe-coding", "app-builder", "databases"]
+keywords: ["Replit Agent guide", "Replit pricing 2027", "Replit production database", "Replit rollback"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-replit-agent.png"
+faqs:
+  - question: "How much does Replit Agent cost in 2027?"
+    answer: "Core is $20 a month, or $18 billed yearly, and includes $20 of credits. Pro is $100 a month, or $90 billed yearly, with $100 of credits. Agent work is charged by effort, so a larger task uses more credit. Prices were read on replit.com on 2 January 2027."
+  - question: "Can Replit Agent delete my production data?"
+    answer: "Replit documents that the agent has read-only access to the production database. Structure changes go live when you publish, after you review them. Keep your own backup all the same."
+  - question: "Does a Replit rollback restore my live data?"
+    answer: "No. Rolling back to a checkpoint restores files and chat context. If the checkpoint has a restore point, it restores the development database too. The production database is separate and uses point-in-time recovery."
+---
+
+Replit keeps two databases. The agent works on the development copy. Publishing creates a separate production one, which the agent can only read.
+
+That one design choice is my reason to pick it for anything that will hold records you cannot lose.
+
+<ToolFacts id="replit" />
+
+## Plan, build one piece, publish early
+
+**Start with `/plan`.** It gives you a plan to correct before the agent starts on files.
+
+```text
+/plan
+A stock list for a small ceramics studio.
+Two people use it: one adds pieces, one marks them as sold.
+Show me the tables and the two screens.
+Tell me which part you expect to be hardest, and build that part first.
+```
+
+**Build one piece, then look for the checkpoint.** Replit saves one as the agent works. It holds your files and the chat, and it can hold a restore point for the development database.
+
+**Publish early, with nothing important in it.** When you publish, Replit compares the two databases and shows the structure changes it is about to make. Read that list the first time, while it is short. Later it is your last chance to catch a deleted column before customers do.
+
+<YouTubeEmbed id="IPQxZ42omZY" title="Your first app on Replit, full walkthrough, by Matt Palmer (15 minutes, July 2025)" structuredData={false} className="my-10" />
+
+_The walkthrough is from July 2025, so some buttons have moved. The order of work is the same._
+
+## Keep the bill predictable
+
+Replit charges by effort at each checkpoint. A clear, small request costs little. "Make it better" invites the agent to go looking.
+
+Name the file or screen. Say what must stay as it is. Say what done looks like. Then check usage after the first day, before you have a habit.
+
+## What a rollback does not undo
+
+| You roll back | What happens |
+|---|---|
+| Files | Restored |
+| Chat context | Restored |
+| Development database | Restored too, if the checkpoint has a restore point. Later changes to it are lost. |
+| Production database | Untouched. Use point-in-time recovery. |
+
+Replit documents this on its [checkpoint page](https://docs.replit.com/core-concepts/agent/checkpoints-and-rollbacks). Try it once on purpose: add a row to the live database, roll back, and see that the row is still there. You want to learn that on a quiet day.
+
+## Bring in GitHub and a second agent
+
+Connect GitHub when a second person joins, or when you want another agent to read the code. Replit can import a repository and push to one. From there, [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) can write the tests that Replit Agent did not.
+
+Run the two-account test from the [Supabase guide](/guides/supabase) before you invite anyone. It works on any app with sign-in.

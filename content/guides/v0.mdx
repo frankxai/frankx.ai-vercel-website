@@ -1,0 +1,60 @@
+---
+title: "v0: prompt an interface and ship it as a pull request"
+description: "Turn a prompt into commits and a pull request you can review, and avoid the variable that works in preview and fails in production."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["v0", "vercel", "nextjs", "vibe-coding"]
+keywords: ["v0 guide", "v0 pricing 2027", "v0 GitHub", "v0 pull request", "v0 by Vercel"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-v0.png"
+faqs:
+  - question: "How much does v0 cost in 2027?"
+    answer: "Plus is $30 per user a month, with $30 of monthly credits and $2 more on each day you log in. Business is $100 per user a month. The free plan has $5 of one-time credits and 7 messages a day. Prices were read on v0.app on 2 January 2027."
+  - question: "Do I need Vercel Pro to use v0?"
+    answer: "No. A v0 account is a Vercel account, and v0 works without the Vercel Pro plan. Hosting limits still depend on your Vercel plan."
+  - question: "Does v0 push to my main branch?"
+    answer: "No. v0 creates a working branch, commits each change there, and opens or merges a pull request when you publish."
+---
+
+v0 is the app builder for people who already work with a repository. It makes a branch, commits every change, and never pushes straight to main. You can hand its work to a colleague and they will know how to read it.
+
+If pull requests are new to you, [Lovable](/guides/lovable) asks less on day one.
+
+<ToolFacts id="v0" />
+
+## Import a repository and ask for one screen
+
+**Import a repository you know.** Starting from an existing Next.js project lets v0 use the components you have.
+
+**Ask for one screen and name its states.** Interfaces look finished long before they are:
+
+```text
+Build the invoice list for this app.
+Use the components already in the repository. Add no new library.
+Show me four states: loading, empty, an error, and 200 invoices.
+Each row opens the invoice. Keyboard users can do everything a mouse can.
+Use sample data for now and put it in one file, so I can swap it out.
+```
+
+Keep all four states in the prompt. Otherwise a customer may be the first to see the empty or broken screen.
+
+**Open the branch menu.** It shows the preview, the changed lines, the pull request and the checks. Read the changed lines once, even if half of it is unfamiliar. Look for files you did not expect.
+
+<YouTubeEmbed id="bS0PFANyBlM" title="How to use GitHub with v0, by Vercel (8 minutes)" structuredData={false} className="my-10" />
+
+## The variable that works in preview only
+
+v0 previews read only the variables you set for Development, and cannot read ones marked sensitive. Production has its own set. So a feature can work in the preview and fail on the live site because a key was never added there.
+
+Before the first publish, open the project settings on Vercel and compare the two lists. Use a different key for each, especially for a database or payments.
+
+## What you still have to bring
+
+v0 writes the screen and the code behind it. You connect the database and the sign-in. [Supabase](/guides/supabase) covers both, and the [Stripe guide](/guides/stripe-vibe-coded-app) covers payments.
+
+On the free and Plus plans, check the setting for training on your content. Business is the plan that opts out by default.
+
+## Hand the work behind the screen to an agent
+
+Keep v0 for screens. Bring in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when the work moves behind them, to tests, background jobs and data. Both can work on the same repository, on their own branches. Vercel's [Hobby plan page](https://vercel.com/docs/plans/hobby) lists what free hosting includes.

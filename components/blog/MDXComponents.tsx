@@ -6,7 +6,8 @@ import { ArticleFigure } from './ArticleFigure'
 import { ArticleRecommendation } from './ArticleRecommendation'
 import Link from 'next/link'
 import { TrackedLink } from '@/components/analytics/TrackedLink'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { isValidElement, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import CopyButton from '@/components/x/copy-button'
 import type { MDXComponents } from 'mdx/types'
 import AffiliateLink from '@/components/affiliates/AffiliateLink'
 import { editorialLinkRel } from '@/lib/affiliates/link-builder'
@@ -25,6 +26,10 @@ import PlatformMarkGrid from '@/components/blog/PlatformMarkGrid'
 import HiggsfieldWorkbench from '@/components/guides/HiggsfieldWorkbench'
 import ElevenLabsAudioBriefingWorkbench from '@/components/guides/ElevenLabsAudioBriefingWorkbench'
 import CreatorStackCostCalculator from '@/components/blog/CreatorStackCostCalculator'
+import StackLadder from '@/components/vibe-stack/StackLadder'
+import StackCostCalculator from '@/components/vibe-stack/StackCostCalculator'
+import ReviewCostChart from '@/components/vibe-stack/ReviewCostChart'
+import ToolFacts from '@/components/vibe-stack/ToolFacts'
 import { GuideSkill, GuideSkillMap } from '@/components/guides/GuideSkillMap'
 import {
   VoiceArchitectureChoice,
@@ -247,17 +252,27 @@ export const mdxComponents: MDXComponents = {
   ),
 
   // ── Code blocks ───────────────────────────────────────────────────────
-  pre: ({ children, ...props }: ComponentPropsWithoutRef<'pre'>) => (
-    <div className="my-8 overflow-hidden rounded-xl border border-white/[0.08]">
-      <div className="h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
-      <pre
-        className="overflow-x-auto bg-[#0d1117] p-5 text-sm leading-relaxed text-white/80 font-mono"
-        {...props}
-      >
-        {children}
-      </pre>
-    </div>
-  ),
+  // `text` blocks are prompts to paste, so they wrap and carry a copy button.
+  pre: ({ children, ...props }: ComponentPropsWithoutRef<'pre'>) => {
+    const isPrompt = isValidElement<{ className?: string }>(children) && /\blanguage-text\b/.test(children.props.className ?? '')
+    return (
+      <div className="my-8 overflow-hidden rounded-xl border border-white/[0.08]">
+        <div className="h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
+        <pre
+          tabIndex={0}
+          className={`overflow-x-auto bg-[#0d1117] p-5 text-sm leading-relaxed text-white/80 font-mono focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-300 ${isPrompt ? 'whitespace-pre-wrap break-words' : ''}`}
+          {...props}
+        >
+          {children}
+        </pre>
+        {isPrompt ? (
+          <div className="flex justify-end border-t border-white/[0.08] bg-[#0d1117] px-3 py-2">
+            <CopyButton text={collectText(children).trim()} label="Copy text" />
+          </div>
+        ) : null}
+      </div>
+    )
+  },
 
   // ── Blockquote ────────────────────────────────────────────────────────
   blockquote: ({ children, ...props }: ComponentPropsWithoutRef<'blockquote'>) => (
@@ -361,6 +376,10 @@ export const mdxComponents: MDXComponents = {
   ApifyResearchWorkbench,
   ApifyResearchArchitecture,
   CreatorStackCostCalculator,
+  StackLadder,
+  StackCostCalculator,
+  ReviewCostChart,
+  ToolFacts,
   LivingArchitectureEmbed,
   N8nWorkflowEmbed,
   GuideSkillMap,

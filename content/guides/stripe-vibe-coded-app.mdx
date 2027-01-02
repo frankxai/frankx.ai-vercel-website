@@ -1,0 +1,95 @@
+---
+title: "Stripe: take payments in an app you built with AI"
+description: "Take payments without granting access twice: sandbox keys, signed webhooks, a duplicate check and seven tests to run first."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["stripe", "payments", "vibe-coding", "webhooks"]
+keywords: ["Stripe vibe coding", "Stripe webhook duplicate events", "Stripe AI agent", "Stripe fees 2027", "add payments to Lovable app"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-stripe-vibe-coded-app.png"
+faqs:
+  - question: "What does Stripe cost in 2027?"
+    answer: "In the US, 2.9% plus $0.30 for each successful domestic card payment. Stripe Billing adds 0.7% for subscriptions. Managed Payments, where Stripe is the seller of record and handles sales tax, adds 3.5% on top, so a US domestic card payment costs 6.4% plus $0.30. Other countries have their own prices."
+  - question: "Why did my app grant access twice?"
+    answer: "Stripe can deliver the same event more than once. Save the id of each event in a table that refuses duplicates, and skip any id you have already handled. Also make the grant itself safe to repeat, because Stripe can send two different events for the same payment."
+  - question: "Can I let an AI agent add Stripe?"
+    answer: "Yes, in a sandbox, with test keys and the test list on this page. Put the live key into your host yourself, with only the permissions the app needs."
+---
+
+A coding agent can add a Stripe checkout in minutes, and the first test payment will work. What goes wrong comes later: the same event arrives twice, a card fails on renewal, someone asks for a refund and keeps their access.
+
+This page has the prompt, the one table you need, and the tests to run before you charge anyone.
+
+<ToolFacts id="stripe" />
+
+## Decide where the truth lives
+
+Stripe knows who paid. Your database knows who may use what. A webhook, which is a message Stripe sends to your app after something happens, connects the two.
+
+The page a customer sees after paying proves nothing. They can close the tab before it loads, or open its address without paying. Grant access when the webhook arrives.
+
+## The prompt
+
+Create a test environment first. `stripe sandbox create` gives you keys without signing up, and `stripe agent setup` prepares your coding agent.
+
+```text
+Add Stripe Checkout for one monthly plan, in the sandbox only.
+Rules:
+- Grant and remove access only from the webhook. Never from the success page.
+- Verify the signature using the raw request body.
+- Save each event id in `stripe_events`, with the id as primary key. If it is already there, return 200 and stop.
+- Insert the id and change the access in one database transaction. In Supabase, use a Postgres function. If either fails, both roll back. Return an error so that Stripe retries.
+- Make the grant safe to repeat. Stripe can send two different events for one object.
+- Do not assume events arrive in order. Ask Stripe for the current subscription.
+- Read keys from environment variables. Print none of them.
+Write the tests first. Include the same event sent twice.
+```
+
+## The table that stops a double grant
+
+```sql
+create table public.stripe_events (
+  id text primary key,
+  type text not null,
+  received_at timestamptz not null default now()
+);
+alter table public.stripe_events enable row level security;
+revoke all on public.stripe_events from anon, authenticated;
+grant select, insert on public.stripe_events to service_role;
+```
+
+```sql
+insert into public.stripe_events (id, type)
+values ($1, $2)
+on conflict (id) do nothing
+returning id;
+```
+
+If the second statement returns a row, the event is new and you handle it. If it returns nothing, you have seen it, so answer 200 and stop. Run it in the same transaction as the access change. If your server crashes halfway, neither is saved, and Stripe's retry starts clean.
+
+The lines after the table keep visitors out of it, as in the [Supabase guide](/guides/supabase), and let your server write to it. Stripe recommends recording the events you have processed in its [webhook documentation](https://docs.stripe.com/webhooks). The same page explains when two separate events describe one object.
+
+<YouTubeEmbed id="47sSju0UhPk" title="Webhook handling for Stripe integrations, by Stripe Developers (6 minutes)" structuredData={false} className="my-10" />
+
+## Test these before you go live
+
+| Do this in the sandbox | You should see |
+|---|---|
+| Send the same event twice | One grant, and 200 both times |
+| Make the access change fail on purpose, then send the event again | An error first, then one grant |
+| Change one character of the body | Rejected |
+| Pay, then close the tab at once | Access still arrives |
+| Use a test card that is declined | No access, and a message a person can follow |
+| Cancel the subscription | Access ends when you decided it should |
+| Refund a payment | The result you wrote down in advance |
+
+Ask someone else to do the last three. Stripe's [go-live list](https://docs.stripe.com/get-started/checklist/go-live) recommends a tester who did not build it.
+
+## Keys
+
+A publishable key starts with `pk_` and may appear in the browser. A secret key starts with `sk_` or `rk_` and may not. The `rk_` kind carries only the permissions you pick, so use that one for the live app. Put it into your host's settings by hand. Keep it out of the chat with your agent.
+
+## Ask a second model to break it
+
+Payments are the point where I would add a second reader. Have one agent write the integration and a model from another company try to break it. The [Codex guide](/guides/codex) has a review prompt for that. Add [Sentry](https://docs.sentry.io/platforms/javascript/guides/nextjs/) too, so a failing webhook reaches you before a customer does. To see what fees do to your monthly total, open "Add card payments" in the [cost calculator](/resources/vibe-coding#cost).

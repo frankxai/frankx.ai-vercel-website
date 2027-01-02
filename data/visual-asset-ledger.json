@@ -4642,6 +4642,20 @@
         2472,
         1510
       ]
+    },
+    {
+      "slug": "vibe-coding-stack-2027",
+      "title": "The vibe coding stack for 2027, with real prices",
+      "contentType": "blog-post",
+      "qualityScore": null,
+      "qualityTier": "flagship",
+      "reviewStatus": "pending-independent-review",
+      "deploymentStatus": "draft",
+      "postUrl": "https://www.frankx.ai/blog/vibe-coding-stack-2027",
+      "localPath": "public/images/blog/vibe-coding-stack-2027/hero.webp",
+      "assetType": "hero",
+      "prompt": "None. Drawn in code: lines settle through four named stages into five channels.",
+      "provenance": "docs/design/vibe-coding-stack-2027/render-visuals.cjs; original FrankX work, no generated imagery, no logos"
     }
   ]
 }

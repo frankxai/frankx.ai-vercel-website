@@ -1,0 +1,212 @@
+{
+  "checkedOn": "2027-01-02",
+  "currency": "USD, before tax",
+  "hub": "/resources/vibe-coding",
+  "post": "/blog/vibe-coding-stack-2027",
+  "rungs": [
+    {
+      "id": "prompt",
+      "name": "Prompt",
+      "summary": "You describe an app and a builder makes it.",
+      "tools": ["lovable", "replit", "v0", "bolt"],
+      "proof": "It runs on your screen and does the one thing you asked for.",
+      "moveWhen": "Someone else's data goes in.",
+      "example": "Lovable Pro",
+      "preset": { "builder": "lovable-pro", "agent": "none", "second": "none", "database": "included", "hosting": "included", "monitoring": "none", "reviewHours": 2, "changes": 5 }
+    },
+    {
+      "id": "own",
+      "name": "Own",
+      "summary": "The code sits in your repository and the data in your database.",
+      "tools": ["supabase", "github"],
+      "proof": "A second test account cannot read the first account's records.",
+      "moveWhen": "You hesitate before changing it, or money is involved.",
+      "example": "Lovable Pro, Supabase Pro, GitHub Free",
+      "preset": { "builder": "lovable-pro", "agent": "none", "second": "none", "database": "supabase-pro", "hosting": "included", "monitoring": "none", "reviewHours": 4, "changes": 8 }
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "summary": "A coding agent works in the repository, and tests decide what gets through.",
+      "tools": ["claude-code", "codex", "grok-build", "vercel", "stripe", "sentry"],
+      "proof": "A check fails when you break the app on purpose.",
+      "moveWhen": "Review is slower than building.",
+      "example": "Claude Pro, Supabase Pro, Vercel Pro, Sentry Developer",
+      "preset": { "builder": "none", "agent": "claude-pro", "second": "none", "database": "supabase-pro", "hosting": "vercel-pro", "monitoring": "sentry-developer", "reviewHours": 8, "changes": 20 }
+    },
+    {
+      "id": "orchestrate",
+      "name": "Orchestrate",
+      "summary": "Several agents work at once, and a different one checks the result.",
+      "tools": ["gstack", "claude-code", "codex"],
+      "proof": "You know what one accepted change costs, and you can stop every run.",
+      "moveWhen": null,
+      "example": "Claude Max, ChatGPT Plus as second reviewer, Supabase Pro, Vercel Pro, Sentry Team",
+      "preset": { "builder": "none", "agent": "claude-max", "second": "chatgpt-plus", "database": "supabase-pro", "hosting": "vercel-pro", "monitoring": "sentry-team", "reviewHours": 20, "changes": 60 }
+    }
+  ],
+  "tools": [
+    {
+      "id": "lovable", "name": "Lovable", "maker": "Lovable", "rung": "prompt", "guide": "/guides/lovable", "url": "https://lovable.dev",
+      "job": "Web apps from a description, with the backend built in",
+      "price": "$25 a month", "free": "5 credits a day, up to 30 a month",
+      "code": "In Lovable, with two-way GitHub sync on every plan",
+      "data": "Built-in backend on Supabase's open-source foundation",
+      "hosting": "Published by Lovable",
+      "breaksFirst": "Access rules. The app works for you, and nobody has checked what a second user can read.",
+      "sources": ["https://lovable.dev/pricing", "https://docs.lovable.dev/integrations/github", "https://docs.lovable.dev/features/security"]
+    },
+    {
+      "id": "replit", "name": "Replit Agent", "maker": "Replit", "rung": "prompt", "guide": "/guides/replit-agent", "url": "https://replit.com",
+      "job": "Apps with a real development and production database",
+      "price": "$20 a month", "free": "Starter, one published app for 30 days",
+      "code": "In Replit, with GitHub import and export",
+      "data": "Separate development and production databases",
+      "hosting": "Published by Replit",
+      "breaksFirst": "The bill. Pricing follows the effort of each task, so a vague request can cost more than a clear one.",
+      "sources": ["https://replit.com/pricing", "https://docs.replit.com/features/data-and-storage/development-and-production", "https://docs.replit.com/core-concepts/agent/checkpoints-and-rollbacks"]
+    },
+    {
+      "id": "v0", "name": "v0", "maker": "Vercel", "rung": "prompt", "guide": "/guides/v0", "url": "https://v0.app",
+      "job": "Interfaces and Next.js apps that arrive as pull requests",
+      "price": "$30 per user a month", "free": "$5 of one-time credits, 7 messages a day",
+      "code": "A working branch on GitHub, one commit per change",
+      "data": "You connect it through environment variables",
+      "hosting": "Vercel",
+      "breaksFirst": "Previews read only development variables, so a feature can work in preview and fail in production.",
+      "sources": ["https://v0.app/pricing", "https://v0.app/docs/github", "https://vercel.com/docs/v0/faqs"]
+    },
+    {
+      "id": "bolt", "name": "Bolt", "maker": "StackBlitz", "rung": "prompt", "guide": "/guides/bolt", "url": "https://bolt.new",
+      "job": "Full-stack prototypes with a database on every plan",
+      "price": "$25 a month", "free": "300,000 tokens a day, 1 million a month",
+      "code": "In Bolt, with GitHub sync on every change",
+      "data": "Bolt Database, which you can move to your own Supabase on a paid plan",
+      "hosting": "Bolt or Netlify",
+      "breaksFirst": "Tokens. Bolt reads the project before it changes it, so a bigger project costs more per prompt.",
+      "sources": ["https://bolt.new/pricing", "https://support.bolt.new/bolt-cloud/database", "https://support.bolt.new/prompting/maximizing-token-efficiency"]
+    },
+    {
+      "id": "supabase", "name": "Supabase", "maker": "Supabase", "rung": "own", "guide": "/guides/supabase", "url": "https://supabase.com",
+      "job": "Postgres, sign-in and file storage in an account you control",
+      "price": "From $25 a month", "free": "2 active projects, paused after a week without use",
+      "code": "Migrations live in your repository",
+      "data": "Your own Supabase project",
+      "hosting": "The database and its API. Your site runs elsewhere.",
+      "breaksFirst": "Row level security. A table without it can be open to anyone who has your public key.",
+      "sources": ["https://supabase.com/pricing", "https://supabase.com/docs/guides/database/postgres/row-level-security", "https://supabase.com/docs/guides/deployment/going-into-prod"]
+    },
+    {
+      "id": "github", "name": "GitHub", "maker": "GitHub", "rung": "own", "guide": null, "url": "https://github.com",
+      "job": "History, pull requests and checks",
+      "price": "$0, or $4 per user for Team", "free": "Unlimited private repositories, 2,000 CI minutes a month",
+      "code": "Your repository", "data": "None", "hosting": "None",
+      "breaksFirst": "Required reviews are listed from the Team plan up, so a private repository on Free relies on your own discipline.",
+      "sources": ["https://github.com/pricing"]
+    },
+    {
+      "id": "claude-code", "name": "Claude Code", "maker": "Anthropic", "rung": "engineer", "guide": "/guides/claude-code-getting-started", "url": "https://claude.com/product/claude-code",
+      "job": "An agent that reads, edits and tests your repository",
+      "price": "$20 a month with Claude Pro", "free": "None. The free Claude plan leaves it out.",
+      "code": "Your repository", "data": "Whatever your project connects to", "hosting": "Wherever you deploy",
+      "breaksFirst": "Work without a check. Give it a test to run, or you become the test.",
+      "sources": ["https://claude.com/pricing", "https://code.claude.com/docs/en/quickstart", "https://code.claude.com/docs/en/costs"]
+    },
+    {
+      "id": "codex", "name": "Codex", "maker": "OpenAI", "rung": "engineer", "guide": "/guides/codex", "url": "https://openai.com/codex",
+      "job": "A coding agent in the terminal, the editor, the cloud and pull requests",
+      "price": "$20 a month with ChatGPT Plus", "free": "A smaller model in the desktop app",
+      "code": "Your repository", "data": "Whatever your project connects to", "hosting": "Wherever you deploy",
+      "breaksFirst": "Network access. It is off by default, so an install step fails until you allow it.",
+      "sources": ["https://developers.openai.com/codex/pricing", "https://developers.openai.com/codex/agent-approvals-security"]
+    },
+    {
+      "id": "grok-build", "name": "Grok Build", "maker": "SpaceX, which bought Cursor's maker in August 2026", "rung": "engineer", "guide": "/guides/grok-build-cursor", "url": "https://cursor.com",
+      "job": "The editor formerly called Cursor, plus a terminal agent",
+      "price": "$30 a month for Premium", "free": "Limited use",
+      "code": "Your repository", "data": "Whatever your project connects to", "hosting": "Wherever you deploy",
+      "breaksFirst": "Plan limits. The $8 plan runs only the company's own models and leaves out cloud agents.",
+      "sources": ["https://grok.com/news/cursor-is-now-grok-build", "https://cursor.com/docs/account/pricing"]
+    },
+    {
+      "id": "vercel", "name": "Vercel", "maker": "Vercel", "rung": "engineer", "guide": "/guides/vercel", "url": "https://vercel.com",
+      "job": "Hosting with a preview link for every pull request",
+      "price": "$25 a month for Pro", "free": "Hobby, for personal or non-commercial use only",
+      "code": "Connects to your repository", "data": "Whatever your project connects to", "hosting": "Vercel",
+      "breaksFirst": "The free plan. Hobby is for non-commercial use, and going over a limit can pause your whole team.",
+      "sources": ["https://vercel.com/pricing", "https://vercel.com/docs/plans/hobby"]
+    },
+    {
+      "id": "stripe", "name": "Stripe", "maker": "Stripe", "rung": "engineer", "guide": "/guides/stripe-vibe-coded-app", "url": "https://stripe.com",
+      "job": "Card payments and subscriptions",
+      "price": "2.9% + $0.30 per US card payment", "free": "Test mode costs nothing",
+      "code": "Your webhook handler", "data": "Payments at Stripe, access rights in your database", "hosting": "None",
+      "breaksFirst": "Webhooks. Stripe can send the same event twice, and a naive handler grants access twice.",
+      "sources": ["https://stripe.com/pricing", "https://docs.stripe.com/webhooks"]
+    },
+    {
+      "id": "sentry", "name": "Sentry", "maker": "Sentry", "rung": "engineer", "guide": null, "url": "https://sentry.io",
+      "job": "Tells you about an error before a user does",
+      "price": "$29 a month for Team", "free": "1 user, 5,000 errors",
+      "code": "A small library in your app", "data": "Error reports at Sentry", "hosting": "None",
+      "breaksFirst": "Noise. An alert for every error teaches you to ignore all of them.",
+      "sources": ["https://sentry.io/pricing/"]
+    },
+    {
+      "id": "gstack", "name": "gstack", "maker": "Garry Tan", "rung": "orchestrate", "guide": "/guides/gstack", "url": "https://github.com/garrytan/gstack",
+      "job": "Open-source skills that give Claude Code or Codex a review and release routine",
+      "price": "$0, MIT license", "free": "All of it. You pay for the tokens it uses.",
+      "code": "Skill files on your machine", "data": "None", "hosting": "None",
+      "breaksFirst": "Paying twice for the same review. In its own test one gstack run found 35 serious problems and four plain reviews found 44.",
+      "sources": ["https://github.com/garrytan/gstack"]
+    }
+  ],
+  "calculator": {
+    "builder": [
+      { "id": "none", "label": "None", "usd": 0 },
+      { "id": "replit-core", "label": "Replit Core", "usd": 20 },
+      { "id": "lovable-pro", "label": "Lovable Pro", "usd": 25 },
+      { "id": "bolt-pro", "label": "Bolt Pro", "usd": 25 },
+      { "id": "v0-plus", "label": "v0 Plus", "usd": 30 }
+    ],
+    "agent": [
+      { "id": "none", "label": "None", "usd": 0 },
+      { "id": "claude-pro", "label": "Claude Pro", "usd": 20 },
+      { "id": "chatgpt-plus", "label": "ChatGPT Plus", "usd": 20 },
+      { "id": "grok-premium", "label": "Grok Build Premium", "usd": 30 },
+      { "id": "claude-max", "label": "Claude Max", "usd": 100 }
+    ],
+    "second": [
+      { "id": "none", "label": "None", "usd": 0 },
+      { "id": "claude-pro", "label": "Claude Pro", "usd": 20 },
+      { "id": "chatgpt-plus", "label": "ChatGPT Plus", "usd": 20 },
+      { "id": "grok-premium", "label": "Grok Build Premium", "usd": 30 }
+    ],
+    "database": [
+      { "id": "included", "label": "Included or free", "usd": 0 },
+      { "id": "supabase-pro", "label": "Supabase Pro", "usd": 25 }
+    ],
+    "hosting": [
+      { "id": "included", "label": "Included or free", "usd": 0 },
+      { "id": "vercel-pro", "label": "Vercel Pro", "usd": 25 }
+    ],
+    "monitoring": [
+      { "id": "none", "label": "None", "usd": 0 },
+      { "id": "sentry-developer", "label": "Sentry Developer", "usd": 0 },
+      { "id": "sentry-team", "label": "Sentry Team", "usd": 29 }
+    ],
+    "stripe": { "percent": 2.9, "fixedUsd": 0.3, "billingPercent": 0.7 },
+    "defaultHourlyUsd": 80
+  },
+  "reviewTest": {
+    "source": "https://github.com/garrytan/gstack",
+    "readOn": "2027-01-01",
+    "version": "v1.116.2.0",
+    "pullRequests": 19,
+    "rows": [
+      { "id": "plain-1", "label": "One plain review", "found": 25, "usdPerPr": 0.46 },
+      { "id": "gstack", "label": "gstack /review", "found": 35, "usdPerPr": 1.33 },
+      { "id": "plain-4", "label": "Four plain reviews", "found": 44, "usdPerPr": 1.84 }
+    ]
+  }
+}

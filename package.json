@@ -58,7 +58,7 @@
     "test:owned-canon": "node --experimental-strip-types --test scripts/tests/owned-canon-contract.test.mjs",
     "test:owned-canon:rendered": "node --test scripts/tests/owned-canon-rendered.test.mjs",
     "test:blog-discoverability": "node --experimental-strip-types --test scripts/tests/blog-discoverability-contract.test.mjs scripts/tests/blog-faq-schema-contract.test.mjs scripts/tests/blog-recommendation-payload-contract.test.mjs",
-    "test:ship-guides": "node --experimental-strip-types --test scripts/tests/vercel-ship-guides-contract.test.mjs",
+    "test:ship-guides": "node --experimental-strip-types --test scripts/tests/vercel-ship-guides-contract.test.mjs scripts/tests/vibe-coding-stack-contract.test.mjs",
     "test:social-identity": "node --experimental-strip-types --test scripts/tests/social-identity-contract.test.mjs scripts/tests/frank-person-discoverability.test.mjs",
     "test:seo-title": "node --experimental-strip-types --test scripts/tests/seo-title-brand-suffix-contract.test.mjs",
     "test:core-qualities": "node --test scripts/tests/core-qualities-contract.test.mjs",

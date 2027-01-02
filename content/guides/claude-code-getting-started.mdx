@@ -1,356 +1,132 @@
 ---
-title: "Getting Started with Claude Code"
-description: "A practical introduction to Anthropic's CLI tool for AI-assisted development"
+title: "Claude Code: install it and make a change you can trust"
+description: "Install Claude Code, give it a test to run, add one hook that runs every time, and keep the monthly cost in view."
 date: "2025-01-02"
-author: "Frank"
-category: "Development"
-tags: ["Claude", "Claude Code", "Development", "AI Coding"]
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["claude-code", "claude", "coding-agents", "agentic-engineering"]
+keywords: ["Claude Code guide", "Claude Code install", "Claude Code pricing 2027", "Claude Code hooks", "CLAUDE.md"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-claude-code.png"
+faqs:
+  - question: "How much does Claude Code cost in 2027?"
+    answer: "It is included in Claude Pro at $20 a month, or $17 billed yearly. Max is $100 and Ultra is $200 a month with higher limits. The free plan leaves it out. Prices were read on claude.com on 2 January 2027."
+  - question: "Do I need an API key for Claude Code?"
+    answer: "No. Sign in with a Pro, Max, Ultra, Team or Enterprise account. An API key is the other option, billed by use."
+  - question: "What is the difference between CLAUDE.md and a hook?"
+    answer: "CLAUDE.md is advice the model reads. A hook is your command, run by Claude Code every time an event happens. Use a hook for anything that must happen without exception."
 ---
 
-# Getting Started with Claude Code
+Claude Code reads your project, edits files, runs commands and checks its own work. It runs in the terminal, in VS Code and JetBrains, on the desktop and in the browser. This guide gets you to a first change you can trust, in about an hour.
 
-Claude Code is Anthropic's command-line interface for AI-assisted software development. This guide walks you through setup, essential commands, and workflows that make it genuinely useful.
+<ToolFacts id="claude-code" />
 
----
-
-## What Claude Code Does
-
-Claude Code brings AI directly into your terminal. Unlike web-based chat interfaces:
-
-- **Context-aware** - It understands your entire codebase
-- **Action-oriented** - It can read, write, and execute
-- **Persistent** - Sessions maintain context across tasks
-- **Integrated** - Works with your existing dev tools
-
----
-
-## Part 1: Installation
-
-### Prerequisites
-
-- Node.js 18+ installed
-- An Anthropic API key
-- Terminal access (macOS, Linux, or WSL on Windows)
-
-### Install via npm
+## Install and sign in
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+# macOS, Linux, WSL
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
 ```
 
-### Authenticate
+Then open a project:
 
 ```bash
-claude-code auth
+cd your-project
+claude
 ```
 
-This opens a browser window for authentication. Once complete, you're ready.
+It asks you to sign in the first time. You can also use `winget install Anthropic.ClaudeCode` or Homebrew. The `claude-code` cask runs about a week behind, and `claude-code@latest` follows each release.
 
-### Verify Installation
+## Your first change
 
-```bash
-claude-code --version
+**Ask before you edit.** Press Shift+Tab until you reach plan mode. Claude reads and proposes, and its file edits are blocked until you approve the plan. Shell commands can still run, so read what it asks for.
+
+```text
+Explain how sign-in works in this project. Name the files.
+Then tell me the riskiest part and why.
 ```
 
----
+**Give it a job it can check.** Anthropic's [best practices](https://code.claude.com/docs/en/best-practices) put this first, and it makes the largest difference:
 
-## Part 2: Essential Commands
-
-### Start a Session
-
-```bash
-claude-code
+```text
+Search returns archived items. It should not.
+Write a test that fails because of this, and show me the failure.
+Fix it. Run the whole test suite. Show me the result.
 ```
 
-This launches an interactive session in your current directory.
+**Read the difference, then commit.** If you do not understand a part, ask about that part.
 
-### One-Shot Commands
+<YouTubeEmbed id="tuY2ChJIx48" title="Beyond the basics with Claude Code, by Anthropic (47 minutes)" structuredData={false} className="my-10" />
 
-```bash
-claude-code "explain what this project does"
-claude-code "find all TODO comments in the codebase"
-claude-code "add error handling to src/api.ts"
-```
+## Write a short CLAUDE.md
 
-### Common Flags
-
-| Flag | Purpose |
-|------|---------|
-| `--model` | Select model (opus, sonnet, haiku) |
-| `--print` | Output response and exit |
-| `--dangerously-skip-permissions` | Skip permission prompts |
-
----
-
-## Part 3: Effective Prompting
-
-### Be Specific About Files
-
-```
-Read src/components/Button.tsx and explain the props interface
-```
-
-vs.
-
-```
-Explain the Button component
-```
-
-The first is faster because Claude doesn't need to search.
-
-### Describe the "Why"
-
-```
-Refactor the authentication flow to use JWTs instead of sessions.
-We need this because the app will be deployed to multiple regions.
-```
-
-Context about purpose leads to better decisions.
-
-### Break Down Complex Tasks
-
-Instead of:
-```
-Build a complete user authentication system
-```
-
-Try:
-```
-Let's build auth step by step:
-1. First, create the user model in prisma/schema.prisma
-2. Then we'll add the auth routes
-3. Finally, we'll add middleware
-```
-
----
-
-## Part 4: Reading and Understanding Code
-
-### Explore a New Codebase
-
-```
-Give me an overview of this project's architecture.
-Focus on:
-1. Entry points
-2. Key abstractions
-3. Data flow
-```
-
-### Find Patterns
-
-```
-Find all places where we make API calls.
-Show me the pattern we use for error handling.
-```
-
-### Trace Execution
-
-```
-Trace what happens when a user submits the contact form.
-Start from the form component and follow through to the database.
-```
-
----
-
-## Part 5: Writing Code
-
-### Create New Features
-
-```
-Add a dark mode toggle to the settings page.
-Use the existing useTheme hook in lib/hooks.
-Match the design system in components/ui.
-```
-
-### Fix Bugs
-
-```
-There's a bug where the cart total doesn't update after removing items.
-The issue is in components/Cart.tsx.
-Find and fix it.
-```
-
-### Refactor Safely
-
-```
-Refactor the user service to use the repository pattern.
-Keep all existing tests passing.
-Don't change the public API.
-```
-
----
-
-## Part 6: Working with Tests
-
-### Generate Tests
-
-```
-Write unit tests for src/utils/validation.ts.
-Cover edge cases for:
-- Empty input
-- Invalid email formats
-- Special characters
-```
-
-### Debug Failing Tests
-
-```
-This test is failing:
-[paste test output]
-
-Find the bug and fix it.
-```
-
-### Run and Verify
-
-```bash
-claude-code "run the test suite and summarize any failures"
-```
-
----
-
-## Part 7: Git Integration
-
-### Commit Workflow
-
-```
-Review my staged changes and suggest a commit message.
-Follow conventional commit format.
-```
-
-### Pull Request Prep
-
-```
-Summarize all changes since main branch.
-Write a PR description covering:
-- What changed
-- Why
-- How to test
-```
-
-### Code Review
-
-```
-Review the diff for potential issues:
-- Security vulnerabilities
-- Performance problems
-- Style inconsistencies
-```
-
----
-
-## Part 8: Project-Specific Context
-
-### CLAUDE.md Files
-
-Create a `CLAUDE.md` file in your project root:
+Claude reads this file at the start of each session. Put in what the code does not show:
 
 ```markdown
-# Project Context
-
-## Architecture
-This is a Next.js 14 app with App Router.
-Database is PostgreSQL via Prisma.
-
-## Conventions
-- Use server components by default
-- Keep client components in /components/client
-- All API routes go in /app/api
-
-## Important Files
-- lib/db.ts - Database client
-- lib/auth.ts - Authentication helpers
-- types/index.ts - Shared types
+Run `npm test` and `npm run type-check` before you say a task is done.
+Work on a branch. Open a pull request. Never push to main.
+Dates are stored in UTC and shown in the customer's time zone.
+Ask before you change `supabase/migrations`.
 ```
 
-Claude Code reads this file automatically.
+Cut any line that Claude would follow without being told. A long file gets less attention.
 
----
+## Add one hook
 
-## Part 9: Slash Commands
+A line in `CLAUDE.md` is a request. A hook is your command, and Claude Code runs it every time. This one formats each file after an edit. Save it in `.claude/settings.json`:
 
-### Built-in Commands
-
-| Command | Action |
-|---------|--------|
-| `/help` | Show available commands |
-| `/clear` | Clear conversation |
-| `/compact` | Toggle compact output |
-| `/model` | Switch AI model |
-
-### Custom Commands
-
-Create `.claude/commands/` directory for custom commands:
-
-```markdown
-# .claude/commands/review.md
-
-Review the current file for:
-1. Security issues
-2. Performance optimizations
-3. Code style improvements
-
-Suggest fixes with code examples.
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-Then use: `/project:review`
+It needs `jq` and Prettier. The [hooks guide](https://code.claude.com/docs/en/hooks-guide) has more, including one that refuses to let Claude finish until the tests pass.
 
----
+## Choose how much it may do
 
-## Part 10: Workflows That Work
+| Mode | Behaviour | Use it for |
+|---|---|---|
+| Manual (`default` in the settings) | Asks before most edits and commands | Your first week |
+| Accept edits | Edits freely, asks before most commands | Work you are watching |
+| Plan | Reads and proposes | Starting anything large |
+| Auto | A second model checks each action and blocks risky ones | Longer tasks |
+| Bypass permissions | Asks nothing | An isolated container, and nowhere else |
 
-### Morning Standup
+New sessions [start in Auto](https://code.claude.com/docs/en/permission-modes). Press Shift+Tab until the status bar shows manual mode.
 
-```
-What files have I modified since yesterday?
-Summarize the changes for a standup update.
-```
+## Keep the cost in view
 
-### End of Day
+Type `/usage` to see where you stand. Anthropic reports that enterprise developers average about [$13 per active day](https://code.claude.com/docs/en/costs), or $150 to $250 a month, when billed by use. On Pro and Max you hit a limit instead of a bill, unless you turn on usage credits.
 
-```
-Review today's changes.
-Are there any incomplete features or potential issues?
-What should I tackle first tomorrow?
-```
+Start a fresh session for each task, because a long conversation is sent again with every message. For runs without you, set both limits:
 
-### Before Deploying
-
-```
-Run a pre-deployment check:
-1. Are there any console.logs left in?
-2. Any TODO comments that need addressing?
-3. Are all env variables documented?
+```bash
+claude -p "Update the changelog from merged pull requests" \
+  --max-turns 15 --max-budget-usd 2
 ```
 
----
+## Where to go next
 
-## Quick Reference
+- [Plugins and skills](/guides/claude-code-plugins-vs-skills), and when you need either.
+- [MCP servers](/guides/mcp-servers-claude-code-business), to connect other tools.
+- [A starter template](/guides/claude-code-templates-starter-kit) for a new project.
+- [Codex](/guides/codex) as a second reader for risky changes.
+- [gstack](/guides/gstack), if you want a fixed routine from idea to pull request.
 
-### Model Selection
-
-| Model | Best For |
-|-------|----------|
-| Opus | Complex architecture, difficult bugs |
-| Sonnet | Daily development (default) |
-| Haiku | Quick questions, simple tasks |
-
-### Performance Tips
-
-1. **Start specific** - Give file paths when you know them
-2. **Stay focused** - One task per conversation for complex work
-3. **Use context** - Create CLAUDE.md for project conventions
-4. **Verify outputs** - Review generated code before committing
-
----
-
-## Next Steps
-
-1. Install Claude Code in your most active project
-2. Create a `CLAUDE.md` with project context
-3. Try the morning standup workflow for a week
-4. Build custom commands for your repetitive tasks
-
----
-
-*This guide reflects daily use of Claude Code across multiple production projects. The patterns here are what consistently improve development velocity.*
+The [vibe coding hub](/resources/vibe-coding) shows where Claude Code fits beside app builders, databases and payments.

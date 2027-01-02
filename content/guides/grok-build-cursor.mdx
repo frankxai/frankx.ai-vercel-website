@@ -1,0 +1,86 @@
+---
+title: "Grok Build: what changed when Cursor was renamed"
+description: "Cursor became Grok Build on 30 November 2026. See what moved, which plan you need, and how to carry your rules over."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["grok-build", "cursor", "coding-agents", "agentic-engineering"]
+keywords: ["Grok Build guide", "Cursor renamed Grok Build", "Grok Build pricing", "Cursor 2027", "Cursor rules"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-grok-build-cursor.png"
+faqs:
+  - question: "Is Cursor the same as Grok Build?"
+    answer: "Yes. Cursor became the Grok Build desktop app on 30 November 2026. The terminal version, started with the grok command, runs the same agent underneath."
+  - question: "Do I need a new plan if I paid for Cursor?"
+    answer: "No. The pricing page says the older Pro, Pro+, Ultra and Teams plans keep working. New subscribers choose between Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month."
+  - question: "Do my Cursor rules still work?"
+    answer: "In the desktop app, .mdc files in .cursor/rules work as before. The terminal version also reads that folder, along with .grok/rules and .claude/rules. AGENTS.md works in both."
+---
+
+If a tool list recommends Cursor, look for Grok Build. It is the same product under a new name. On 30 November 2026 [Cursor became Grok Build](https://grok.com/news/cursor-is-now-grok-build), after SpaceX bought its maker, Anysphere, in August.
+
+Here is what changed for someone with a project open.
+
+<ToolFacts id="grok-build" />
+
+## What moved
+
+| Before | Now |
+|---|---|
+| The Cursor editor | The Grok Build desktop app |
+| The Cursor terminal agent | `grok`, running the same agent |
+| `@Cursor` in Slack or GitHub | `@Build`, since 7 December 2026 |
+| Pro, Pro+, Ultra and Teams | Still valid for people who have them |
+| `.cursor/rules` | Still read |
+
+Two commands help if you use more than one agent. `/resume-claude` and `/resume-codex` pick up a session you started in Claude Code or Codex.
+
+## Choose the plan by the models you need
+
+Plus costs $8 a month and runs only the company's own models. It leaves out cloud agents, automations, the Bugbot reviewer and your own API keys. Premium costs $30, adds cloud agents, automations and Bugbot, and opens models from other labs at their list price, paid from prepaid credit.
+
+So the question is whether you want Claude or GPT models inside the editor. If you do, the real price is $30 plus what they use. Super at $100 and Ultra at $200 raise the limits.
+
+## Set up the terminal version and your rules
+
+**Install the terminal version beside the editor.**
+
+```bash
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
+cd your-project
+grok
+```
+
+**Begin with a question.** `Explain this repo.` changes nothing, and it shows whether the agent has understood your project.
+
+**Move your rules to one file.** The desktop app and the terminal read rule files a little differently. An `AGENTS.md` at the top of the repository works in both, and in Codex. Keep the `.mdc` files for rules that should apply to certain folders only.
+
+**Then give it a job with a test.**
+
+```text
+Read AGENTS.md and the tests in `tests/orders`.
+Customers can set a quantity of zero. Write a failing test for that.
+Fix it, run the tests, and list every file you changed.
+```
+
+Shift+Tab moves between modes. In Plan mode the agent edits only Markdown until you approve.
+
+<YouTubeEmbed id="BbYSGxtsMic" title="How Cursor built cloud agents, on the Claude channel (15 minutes, May 2026)" structuredData={false} className="my-10" />
+
+_Recorded under the old name. It explains why each cloud agent gets its own computer._
+
+## Check the sandbox
+
+In the desktop app, Auto-review is the default. It sandboxes commands when it can and blocks network access until your settings open it. In the terminal, the sandbox is a separate setting, and its default is off. Turn it on for one session:
+
+```bash
+grok --sandbox workspace
+```
+
+To keep it on, set the profile under `[sandbox]` in your own `config.toml`. The [settings reference](https://docs.grok.com/build/settings/reference) has the format.
+
+The `.cursorignore` file hides files from the agent. The documentation says it is not a security boundary, so keep real secrets out of the folder.
+
+## Stay, or try the same task elsewhere
+
+If you loved Cursor for the editor, stay. If you now do most of your work by handing over whole tasks, try the same task in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex), which start at $20, and compare the pull requests.

@@ -302,6 +302,12 @@ const arcaneaItems = [
 
 const learningItems = [
   {
+    name: 'Vibe coding stack 2027',
+    description: 'Thirteen tools in four stages, with prices, a cost calculator and guides.',
+    href: '/resources/vibe-coding',
+    icon: Sparkles,
+  },
+  {
     name: 'Agent Collective OS',
     description: 'Operating system for orchestrating multi-agent collaboration.',
     href: '/guides/agent-collective-operating-system',
