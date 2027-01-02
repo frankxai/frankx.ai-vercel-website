@@ -1,5 +1,5 @@
 ---
-title: "Frontier Model Convergence: Test-Time Compute and the Reasoning Wave"
+title: "Frontier model convergence and test-time compute"
 description: "Architectural breakdown of inference-time search scaling, Process Reward Models, RLVR, and model routing across Claude 3.7, o3, Gemini 2.5, and DeepSeek R1."
 date: "2026-08-18"
 category: "AI Architecture"
@@ -12,6 +12,7 @@ tags:
   - "deepseek-r1"
   - "model-routing"
 image: "/images/blog/generated/frontier-model-convergence.jpg"
+thumbnailHook: "Test-time compute reshapes frontier models"
 readingGoal: "Master the mechanics of inference-time scaling laws, RLVR verification, and production model routing."
 tldr: "Pre-training scaling laws face data wall boundaries, shifting frontier model gains to test-time compute. Spending inference compute on Monte Carlo search, Process Reward Models, and self-correction yields superlinear gains on verified reasoning tasks."
 architectNote: "Do not deploy high-temperature autoregressive models where deterministic verification exists. Use hybrid routing: System 1 fast-pass for structured lookups, System 2 test-time search for formal constraint satisfaction."

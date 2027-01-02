@@ -8,6 +8,7 @@ category: "AI Architecture"
 tags: ["gpt-6-astra", "ai-architecture", "llm-evaluation", "model-routing", "enterprise-ai"]
 image: "/research/astra/architecture-v1.svg"
 ogImage: "/api/og?title=GPT-6%20Astra%3A%20model%20economics%20and%20production%20architecture&subtitle=GPT-6%20Astra%20in%20practice%20%7C%20FrankX"
+thumbnailHook: "Production economics for GPT-6 Astra deployments"
 featured: false
 readingGoal: "Define a model-selection and promotion process that accounts for quality, latency, correction effort and operating cost."
 tldr: "Treat Astra as a candidate inside a workload-specific architecture. Select models using accepted-task cost, quality and end-to-end latency under comparable conditions. Preserve retrieval boundaries, durable tool execution and rollback. Deterministic checks establish objective correctness; an independent, human-calibrated judge can assess subjective quality. The hub's twelve synthetic cases are defined but unrun, so they establish an evaluation contract rather than production readiness."
