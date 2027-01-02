@@ -1,0 +1,279 @@
+---
+title: "Make a video from code"
+description: "The full code for a moving ocean in 125 lines, the script that records any web page as an MP4, and the brief to have Claude build your own."
+date: "2026-12-23"
+updated: "2026-12-23"
+author: "Frank"
+category: "Visual Creation"
+tags: ["claude-code", "creative-coding", "video", "founders"]
+keywords: ["make video from code", "record web page as mp4", "claude code animation", "webgl ocean shader", "seamless loop video"]
+faqs:
+  - question: "Do I need a graphics card?"
+    answer: "No. The recorder draws each frame on the processor and waits until it is finished. A slow computer takes longer and the video still plays smoothly."
+  - question: "Can I use the ocean in my own work?"
+    answer: "Yes. You can use, change and publish ocean.html and record.mjs, including in paid work. A credit is welcome and optional."
+  - question: "Can I record someone else's website or video this way?"
+    answer: "Only with the owner's permission. For a YouTube video, use YouTube's own embedded player on your page. YouTube's terms do not allow you to download the video and post it again without permission."
+---
+
+The ocean below is 125 lines of code. Nobody filmed it, and there is no image or video file behind it. Claude wrote it for one of my Instagram carousels, and here is everything you need to run it, record it and make your own.
+
+<video controls loop muted playsInline preload="none" poster="/downloads/video-from-code/ocean.jpg" width="1080" height="740" className="my-8 w-full rounded-xl" aria-label="Eight second loop of a green ocean at sunrise">
+  <source src="/downloads/video-from-code/ocean.mp4" type="video/mp4" />
+</video>
+
+## 1. Run the ocean
+
+1. Download <a href="/downloads/video-from-code/ocean.html" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">ocean.html</a>.
+2. Double-click the file. It opens in your browser and the water starts to move.
+
+It is one file and it loads nothing from the internet. You can put it on your own server, or place it behind a headline on a page. Phones have to work hard to draw it, so use the recorded video there.
+
+## 2. Record it as a video
+
+You need [Node](https://nodejs.org) and [ffmpeg](https://ffmpeg.org) on your computer. Put <a href="/downloads/video-from-code/record.mjs" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">record.mjs</a> in the same folder as the ocean, open a terminal there and run:
+
+```bash
+npm install playwright
+npx playwright install chromium
+node record.mjs ocean.html ocean.mp4 1080 1350
+```
+
+The last two numbers are the width and height. 1080 by 1350 fits an Instagram carousel, and 1080 by 1920 fits a Reel or a Short.
+
+Expect to wait. The recorder saves 240 separate pictures and then joins them. The ocean was recorded on a four-core cloud machine with no graphics card, and that took just under six minutes.
+
+## 3. Why it works
+
+Screen recording drops frames when a computer struggles. This recorder never watches the screen. The page has one function, `window.shot(t)`, that draws the picture for second `t`. Ask for second 3.7 and you always get the same picture, however long it takes to draw.
+
+The loop has no visible cut because every wave finishes a whole number of cycles in eight seconds. The picture at second 8 is the picture at second 0. This is the line that does it:
+
+```glsl
+float w=dot(p,d)*f+6.28318*T/D*floor(1.+fi*.42)+fi*4.7;
+```
+
+`floor` rounds the speed of each wave down to a whole number. Remove it and the video will jump every time it starts again.
+
+## 4. Change the light
+
+Open `ocean.html` in a text editor and replace three colors. Each one is a mix of red, green and blue from 0 to 1.
+
+| Find | Replace with | What it colors |
+| --- | --- | --- |
+| `vec3(.95,.52,.2)` | `vec3(.20,.34,.50)` | The sky near the horizon |
+| `vec3(1.,.62,.26)` | `vec3(.70,.85,1.)` | The sun |
+| `vec3(1.,.66,.32)` | `vec3(.70,.85,1.)` | The glints on the water |
+
+Save the file and refresh the browser. The sunrise becomes a cold, grey morning. Now find the color of the water yourself. It is on the line that starts with `vec3 deep`.
+
+<LiquidGlassImage src="/downloads/video-from-code/ocean-cold.jpg" alt="The same ocean in cold morning light after changing three colors" width="960" height="658" />
+
+## 5. Have Claude build a different scene
+
+Paste this into Claude Code and change the first line. The rest is what makes the result recordable.
+
+```text
+Build a calm ocean at sunrise as one HTML file. No libraries, no images.
+
+Rules:
+- Expose window.shot(t), where t is a time in seconds. It draws exactly that
+  moment. The same t must always give the same picture, so use no random
+  values and no clock inside it.
+- Set window.dur to 8. The picture at 8 seconds must match the picture at 0,
+  so every movement completes whole cycles.
+- Set window.ready = true when everything has loaded.
+- Play it live in the browser, except when the address contains ?rec.
+
+Before you show me anything:
+- Take screenshots at 0, 3 and 6 seconds with record sizes 1080x1350
+  and 1080x740.
+- Look at them. Name the three weakest things in the picture and fix them.
+- Compare the pictures at 0 and 8 seconds. They must be identical.
+```
+
+First lines for the other scenes in the carousel:
+
+- A record player on a dark table, turning at 33⅓ rpm, with my cover art standing behind it.
+- My song as a landscape of glowing lines, where each line is one moment of sound.
+- A breathing timer made of dots, four seconds in and six seconds out.
+
+## 6. Check the picture yourself
+
+My first record flashed from black to cream to teal as it turned. The code ran without an error, and a single screenshot looked close to right. The mistake was in the grooves: they all pointed the same way, so one lamp lit the whole disc at once. In the fifth version they run around the centre, and the light stays still while the record turns under it.
+
+That is why the brief asks for screenshots before anything else. Read the pictures the way a customer would: can you tell what it is in one second, on a phone?
+
+## The full ocean
+
+This is the same file as the download.
+
+```html
+<!doctype html>
+<meta charset="utf-8" />
+<title>Ocean</title>
+<style>
+  html,
+  body {
+    margin: 0;
+    background: #0a0a0b;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+  const c = document.getElementById("c");
+  c.width = innerWidth;
+  c.height = innerHeight;
+  const g = c.getContext("webgl2", { preserveDrawingBuffer: true });
+  const fs = `#version 300 es
+precision highp float;
+uniform vec2 R;
+uniform float T;
+out vec4 O;
+const float D = 8.;  // the loop, in seconds
+// every wave completes a whole number of cycles in D seconds, so the last frame meets the first
+float sea(vec2 p, int n){
+  float h=0., a=1., s=0., f=.55, r=0.;
+  for(int i=0;i<n;i++){
+    float fi=float(i);
+    r+=1.9;
+    vec2 d=vec2(sin(r+.4),cos(r*1.13));
+    float w=dot(p,d)*f+6.28318*T/D*floor(1.+fi*.42)+fi*4.7;
+    float e=exp(sin(w)-1.);
+    h+=e*a;
+    p-=d*e*cos(w)*a*.32;
+    s+=a;
+    a*=.8;
+    f*=1.24;
+  }
+  return h/s;
+}
+vec3 nrm(vec2 p,float e,int n){
+  float h=sea(p,n);
+  return normalize(vec3(h-sea(p+vec2(e,0),n),e*.62,h-sea(p+vec2(0,e),n)));
+}
+const vec3 L = normalize(vec3(.18,.055,1.));
+vec3 sky(vec3 d){
+  float y=max(d.y,0.), s=max(dot(d,L),0.);
+  vec3 c=mix(vec3(.10,.17,.2),vec3(.95,.52,.2),exp(-y*13.));
+  c=mix(c,vec3(.01,.016,.026),smoothstep(.02,.6,y));
+  c*=.25+.95*pow(s,5.);
+  return c+vec3(1.,.62,.26)*(pow(s,90.)*.55+pow(s,2400.)*9.);
+}
+void main(){
+  vec2 u=(gl_FragCoord.xy*2.-R)/R.x;
+  float a=6.28318*T/D;
+  vec3 ro=vec3(0.,1.55+.06*sin(a),0.), rd=normalize(vec3(u.x+.006*sin(a),u.y-.36,1.55));
+  vec3 col;
+  if(rd.y<-.004){
+    float t=ro.y/-rd.y, lo=(ro.y-.8)/-rd.y;
+    t=lo;
+    vec3 p;
+    for(int i=0;i<26;i++){
+      p=ro+rd*t;
+      float d=p.y-(sea(p.xz,9)*.8);
+      if(d<.004*t)break;
+      t+=max(d*.75,.004);
+      if(t>90.)break;
+    }
+    p=ro+rd*t;
+    vec3 n=nrm(p.xz,.006+.0025*t,t<12.?26:15);
+    n=normalize(mix(n,vec3(0,1,0),smoothstep(4.,70.,t)*.86));
+    float F=.02+.98*pow(1.-max(dot(n,-rd),0.),5.);
+    vec3 r=reflect(rd,n);
+    r.y=abs(r.y);
+    float h=sea(p.xz,9);
+    vec3 deep=mix(vec3(.002,.014,.017),vec3(.02,.20,.155),pow(h,2.2)*(.35+.65*max(dot(rd,L),0.)));
+    col=mix(deep,sky(r),F)+vec3(1.,.66,.32)*pow(max(dot(r,L),0.),420.)*2.2;
+    col=mix(col,sky(normalize(vec3(rd.x,.008,rd.z))),smoothstep(18.,90.,t)*.9);
+  }
+  else col=sky(rd);
+  col=1.-exp(-col*1.45);
+  col=pow(col,vec3(.4545*1.12));
+  float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  O=vec4(col+(n-.5)*.016,1.);
+}`;
+  const sh = (t, s) => {
+    const x = g.createShader(t);
+    g.shaderSource(x, s);
+    g.compileShader(x);
+    if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(x));
+    return x;
+  };
+  const P = g.createProgram();
+  g.attachShader(
+    P,
+    sh(
+      g.VERTEX_SHADER,
+      `#version 300 es
+void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0,1); }`,
+    ),
+  );
+  g.attachShader(P, sh(g.FRAGMENT_SHADER, fs));
+  g.linkProgram(P);
+  g.useProgram(P);
+  g.viewport(0, 0, c.width, c.height);
+  g.uniform2f(g.getUniformLocation(P, "R"), c.width, c.height);
+  const uT = g.getUniformLocation(P, "T");
+  // The scene is a function of time. Ask for second 3.7 and you always get the same picture.
+  window.dur = 8;
+  window.shot = (t) => {
+    g.uniform1f(uT, t % 8);
+    g.drawArrays(g.TRIANGLES, 0, 3);
+    g.finish();
+  };
+  window.ready = true;
+  if (!location.search.includes("rec")) requestAnimationFrame(function play(now) {
+    shot(now / 1000);
+    requestAnimationFrame(play);
+  });
+</script>
+```
+
+## The full recorder
+
+```js
+// node record.mjs ocean.html ocean.mp4 [width] [height]
+// Turns a page that has window.shot(t) and window.dur into an MP4.
+import { chromium } from "playwright";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+
+const [page = "ocean.html", out = "ocean.mp4", width = 1080, height = 1350] = process.argv.slice(2);
+const fps = 30;
+
+const browser = await chromium.launch({
+  // Draws WebGL on the processor, so this also works without a graphics card.
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+});
+const tab = await browser.newPage({ viewport: { width: +width, height: +height } });
+tab.on("pageerror", (e) => console.error("The page has an error:", e.message));
+await tab.goto(pathToFileURL(resolve(page)).href + "?rec");
+await tab.waitForFunction("window.ready", null, { timeout: 60000 });
+
+const frames = Math.round((await tab.evaluate("window.dur")) * fps);
+const folder = mkdtempSync("frames-");
+for (let i = 0; i < frames; i++) {
+  await tab.evaluate((t) => window.shot(t), i / fps);
+  await tab.screenshot({ path: `${folder}/${String(i).padStart(5, "0")}.jpg`, type: "jpeg", quality: 95 });
+  if (i % 30 === 0) console.log(`frame ${i} of ${frames}`);
+}
+await browser.close();
+
+execFileSync("ffmpeg", [
+  "-y", "-v", "error", "-framerate", String(fps), "-i", `${folder}/%05d.jpg`,
+  "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out,
+]);
+rmSync(folder, { recursive: true });
+console.log("Saved", out);
+```
+
+If you make something with this, send it to me on [Instagram](https://www.instagram.com/frank_riemer). I'd like to see it.
