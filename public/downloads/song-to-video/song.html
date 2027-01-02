@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Song to video</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; padding: 32px; background: #0a0a0b; color: #f4f4f2; font: 17px/1.5 Inter, system-ui, sans-serif; }
+  canvas { display: block; height: min(86vh, 900px); max-width: 100%; object-fit: contain; border-radius: 6px; }
+  form { width: 320px; display: grid; gap: 22px; }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  label, fieldset { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+  button, input { font: inherit; color: inherit; background: #17191a; border: 1px solid #3a4441; border-radius: 6px; padding: 10px 14px; min-height: 46px; width: 100%; }
+  button { cursor: pointer; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .looks button[aria-pressed="true"], #save { background: #6ee7b7; border-color: #6ee7b7; color: #06251a; }
+  :focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+  #say { min-height: 52px; margin: 0; color: #b3b3b8; }
+  body.rec { display: block; padding: 0; overflow: hidden; }
+  body.rec form { display: none; }
+  body.rec canvas { height: auto; max-width: none; border-radius: 0; }
+</style>
+<canvas id="c" width="1080" height="1350"></canvas>
+<form onsubmit="return false">
+  <h1>Your song as a video</h1>
+  <label>1. Choose a song <input id="file" type="file" accept="audio/*" /></label>
+  <label>2. Start at second <input id="from" type="number" min="0" step="0.1" value="30" /></label>
+  <fieldset>
+    3. Pick a look
+    <div class="looks">
+      <button type="button" data-look="lights">Lights</button>
+      <button type="button" data-look="rings">Rings</button>
+      <button type="button" data-look="town">Town</button>
+    </div>
+  </fieldset>
+  <button id="play" type="button" disabled>Play with sound</button>
+  <button id="save" type="button" disabled>Save the video</button>
+  <p id="say" role="status">The song stays on your computer.</p>
+</form>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const c = $("c"), x = c.getContext("2d"), q = new URLSearchParams(location.search);
+  const DUR = 10, FPS = 30, BANDS = 72, TAU = Math.PI * 2;
+  const MINT = [110, 231, 183], GOLD = [252, 211, 77], DEEP = [30, 98, 88];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  let W, H, song, table = [], best = [], from = 30, look = q.get("look") || "lights";
+
+  // 1. LISTEN. How loud is each of 72 pitches, 30 times a second?
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let b = n >> 1;
+      for (; j & b; b >>= 1) j ^= b;
+      j ^= b;
+      if (i < j) [re[i], re[j]] = [re[j], re[i]];
+    }
+    for (let s = 2; s <= n; s *= 2)
+      for (let k = 0; k < s / 2; k++) {
+        const wr = Math.cos((TAU * k) / s), wi = -Math.sin((TAU * k) / s);
+        for (let i = k; i < n; i += s) {
+          const j = i + s / 2, r = re[j] * wr - im[j] * wi, m = re[j] * wi + im[j] * wr;
+          re[j] = re[i] - r; im[j] = im[i] - m; re[i] += r; im[i] += m;
+        }
+      }
+  }
+  function listen() {
+    const n = 4096, sr = song.sampleRate, left = song.getChannelData(0), right = song.getChannelData(song.numberOfChannels - 1);
+    const edge = Array.from({ length: BANDS + 1 }, (_, i) => ((35 * (14000 / 35) ** (i / BANDS)) / sr) * n);
+    table = Array.from({ length: DUR * FPS + 1 }, (_, f) => {
+      const mid = Math.round((from + f / FPS) * sr), re = new Float64Array(n), im = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const k = mid - n / 2 + i;
+        re[i] = (((left[k] || 0) + (right[k] || 0)) / 2) * (0.5 - 0.5 * Math.cos((TAU * i) / n));
+      }
+      fft(re, im);
+      return Array.from({ length: BANDS }, (_, b) => {
+        let sum = 0, a = Math.floor(edge[b]), z = Math.max(a + 1, Math.ceil(edge[b + 1]));
+        for (let i = a; i < z; i++) sum += re[i] ** 2 + im[i] ** 2;
+        return Math.log10(Math.sqrt(sum / (z - a)) + 1e-3) + (0.9 * b) / BANDS;
+      });
+    });
+    // quiet parts become 0 and the loudest become 1, whatever the volume of the file
+    const all = table.flat().sort((a, b) => a - b), lo = all[(all.length * 0.3) | 0], hi = Math.max(lo + 0.1, all[(all.length * 0.996) | 0]);
+    table = table.map((r) => r.map((v) => clamp((v - lo) / (hi - lo))));
+    // a note may jump up at once, but it fades slowly, so nothing flickers
+    for (let f = 1; f < table.length; f++) table[f] = table[f].map((v, b) => Math.max(v, table[f - 1][b] * 0.88));
+    best = table[0].map((_, b) => Math.max(0.25, ...table.map((r) => r[b])));
+  }
+  function loud(t, band) {
+    if (t < 0 || !table.length) return 0;
+    const f = Math.min(t * FPS, table.length - 1.001), i = f | 0, k = f - i, b = clamp(band, 0, BANDS - 1.001), j = b | 0, m = b - j;
+    const row = (r) => r[j] * (1 - m) + r[j + 1] * m;
+    return row(table[i]) * (1 - k) + row(table[i + 1]) * k;
+  }
+  // every look starts and ends still, so the last frame meets the first
+  const swell = (t) => { const k = clamp(Math.min(t / 0.9, (DUR - t) / 1.2)); return k * k * (3 - 2 * k); };
+  // the same, but compared with that pitch's own loudest moment, because high notes are always quieter
+  const own = (t, band) => (best.length ? loud(t, band) / best[Math.round(clamp(band, 0, BANDS - 1))] : 0);
+  const bass = (t) => (loud(t, 5) + loud(t, 9) + loud(t, 13)) / 3;
+
+  // 2. DRAW. Three looks, each one a function of the time.
+  function sprite(w, h, paint) { const s = new OffscreenCanvas(w, h); paint(s.getContext("2d")); return s; }
+  const glow = (rgb) => sprite(128, 128, (g) => {
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, `rgba(${rgb},1)`); r.addColorStop(0.25, `rgba(${rgb},.35)`); r.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  });
+  const ray = (low, high) => sprite(1, 256, (g) => {
+    const r = g.createLinearGradient(0, 0, 0, 256);
+    r.addColorStop(0, `rgba(${high},0)`); r.addColorStop(0.4, `rgba(${high},.2)`); r.addColorStop(0.72, `rgba(${low},.7)`); r.addColorStop(0.84, `rgba(${low},1)`); r.addColorStop(0.92, `rgba(${low},.4)`); r.addColorStop(1, `rgba(${low},0)`);
+    g.fillStyle = r; g.fillRect(0, 0, 1, 256);
+  });
+  const goldGlow = glow(GOLD), whiteGlow = glow([235, 244, 240]);
+  const rays = [ray([86, 226, 168], [40, 120, 150]), ray(MINT, [90, 110, 190]), ray([214, 226, 120], [226, 140, 90])];
+  function sky(top, bottom) {
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, top); g.addColorStop(1, bottom);
+    x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  function stars(t, floor) {
+    for (let i = 0; i < 170; i++) {
+      const s = 3 + 7 * hash(i + 900) ** 4;
+      x.globalAlpha = 0.35 + 0.45 * hash(i + 300) + 0.2 * Math.sin(TAU * ((t / DUR) * (1 + (i % 3)) + hash(i)));
+      x.drawImage(whiteGlow, hash(i + 40) * W, hash(i + 70) * floor, s, s);
+    }
+  }
+  const looks = {
+    lights(t, up) {
+      const shore = H * 0.8;
+      sky("#050812", "#0c2a2c"); stars(t, shore);
+      x.globalCompositeOperation = "lighter";
+      [[0.5, 0.05, 0.6, 2], [0.66, 0.045, 0.8, 0], [0.79, 0.03, 1.1, 1]].forEach(([y, wave, size, tone], n) => {
+        for (let px = 0; px < W; px += 3) {
+          // low notes glow in the middle, high notes at the sides, and each moment runs outwards
+          const u = px / W, d = Math.abs(u - (0.36 + 0.14 * n)) * 1.5, v = loud(t - d * 0.7, 4 + d * 62) * up;
+          const fold = Math.sin(TAU * (u * (0.7 + n * 0.15) + t / DUR + n * 0.31)) + 0.3 * Math.sin(TAU * (u * 1.9 - t / DUR + n * 0.6));
+          const thread = 0.62 + 0.38 * Math.sin(px * 0.11 + 5 * Math.sin(px * 0.013 + n) + TAU * (t / DUR) * 2);
+          const tall = H * size * (0.2 + 0.5 * v), base = H * (y + wave * fold);
+          x.globalAlpha = clamp((0.12 + 0.95 * v) * thread);
+          x.drawImage(rays[tone], px, base - tall, 4, tall);
+        }
+      });
+      // the lake is the sky again, upside down
+      x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.fillStyle = "#04100f"; x.fillRect(0, shore, W, H - shore);
+      for (let y = 0; y < H - shore; y += 3) {
+        const far = y / (H - shore), shift = Math.sin(y * 0.35 + TAU * (t / DUR) * 4) * (1 + 7 * far);
+        x.globalAlpha = 0.62 * (1 - 0.6 * far);
+        x.drawImage(c, 0, shore - 4 - y * 2.6, W, 4, shift - 8, shore + y, W + 16, 3);
+      }
+      x.globalAlpha = 1; x.fillStyle = "#020706"; x.beginPath(); x.moveTo(0, shore + 6);
+      for (let px = 0; px <= W; px += 6) x.lineTo(px, shore - 16 - 26 * Math.sin(px * 0.006 + 1) - 14 * Math.sin(px * 0.017));
+      x.lineTo(W, shore + 6); x.fill();
+      for (let i = 0; i < 58; i++) {
+        const px = hash(i + 7) * W, tall = 34 + 62 * hash(i + 21) + 40 * Math.abs(px / W - 0.5), foot = shore + 5;
+        for (let k = 0; k < 4; k++) { const top = foot - tall + k * tall * 0.2, half = tall * (0.09 + k * 0.05); x.beginPath(); x.moveTo(px, top); x.lineTo(px + half, top + tall * 0.38); x.lineTo(px - half, top + tall * 0.38); x.fill(); }
+      }
+    },
+    rings(t, up) {
+      const cx = W / 2, cy = H / 2, step = Math.min(W, H) * 0.0108, RINGS = 44, drift = (t * 10) % 1;
+      sky("#0a0a0b", "#0a1413");
+      // sound starts in the middle and travels outwards, like a stone dropped in water
+      for (let r = RINGS; r >= 0; r--) {
+        const age = r + drift, R = step * (3 + age), fade = clamp((RINGS - age) / 16) * clamp(age / 1.5), path = new Path2D();
+        let peak = 0;
+        for (let i = 0; i <= 360; i++) {
+          const a = (i / 360) * TAU, side = Math.abs((i / 30) % 2 - 1), b = 5 + (1 - side) * 56, then = t - age / 10;
+          const v = ((own(then, b - 6) + 2 * own(then, b - 3) + 3 * own(then, b) + 2 * own(then, b + 3) + own(then, b + 6)) / 9) ** 2.6 * swell(then) * up * clamp(age / 9, 0.3);
+          const far = R + v * step * 9, px = cx + Math.sin(a) * far, py = cy - Math.cos(a) * far;
+          peak += v / 361; i ? path.lineTo(px, py) : path.moveTo(px, py);
+        }
+        x.globalAlpha = 0.86; x.fillStyle = "#0a0e0e"; x.fill(path);
+        x.globalAlpha = fade * (0.5 + 0.5 * clamp(peak * 3));
+        x.strokeStyle = `rgb(${peak > 0.2 ? mix(MINT, GOLD, clamp((peak - 0.2) * 5)) : mix(DEEP, MINT, peak * 5)})`;
+        x.lineWidth = 2.6; x.stroke(path);
+      }
+      x.globalCompositeOperation = "lighter"; x.globalAlpha = 0.25 + 0.75 * bass(t) * up;
+      const s = step * (14 + 16 * bass(t) * up); x.drawImage(goldGlow, cx - s / 2, cy - s / 2, s, s);
+    },
+    town(t, up) {
+      const street = H * 0.84;
+      sky("#070c1a", "#1b3440"); stars(t, H * 0.5);
+      const m = H * (0.3 + 0.12 * bass(t) * up); x.globalAlpha = 0.5; x.drawImage(whiteGlow, W * 0.72 - m / 2, H * 0.17 - m / 2, m, m);
+      x.globalAlpha = 1; x.fillStyle = "#eef3ea"; x.beginPath(); x.arc(W * 0.72, H * 0.17, H * 0.036, 0, TAU); x.fill();
+      // three streets of houses; every house listens to one pitch and lights its windows from the ground up
+      [[10, 0.6, "#17323d", 0.34], [9, 0.42, "#10232c", 0.18], [8, 0.25, "#0a161d", 0]].forEach(([size, high, wall, hid], row) => {
+        const n = Math.round((size * W) / H), w = W / (n - 0.5);
+        for (let i = 0; i < n; i++) {
+          const id = row * 20 + i, left = (i - 0.25 - 0.25 * (row % 2)) * w, tall = H * (hid + (high - hid) * (0.6 + 0.4 * hash(id + 5))), top = street - tall, roof = w * (0.2 + 0.25 * hash(id + 9));
+          x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.fillStyle = wall; x.fillRect(left, top, w + 1, tall);
+          x.beginPath(); x.moveTo(left - 5, top); x.lineTo(left + w * 0.5, top - roof); x.lineTo(left + w + 5, top); x.fill();
+          x.strokeStyle = "#dfe9e6"; x.lineWidth = 7; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(left - 5, top); x.lineTo(left + w * 0.5, top - roof); x.lineTo(left + w + 5, top); x.stroke();
+          const level = own(t, 4 + ((i * 3 + row) / (n * 3)) * 60) * up * 1.25, fh = w * 0.34, ground = street - H * hid, floors = Math.floor((ground - top) / fh);
+          for (let f = 0; f < floors; f++)
+            for (let k = 0; k < 3; k++) {
+              const on = clamp(level * (floors + 0.4) - f - 0.35 * hash(id * 9 + f * 3 + k)), px = left + w * (0.15 + k * 0.25), py = ground - (f + 0.86) * fh;
+              x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.fillStyle = `rgb(${mix([24, 42, 50], hash(id + f * 7 + k) > 0.86 ? MINT : [255, 205, 104], on)})`; x.fillRect(px, py, w * 0.15, fh * 0.52);
+              if (on > 0.05) { x.globalCompositeOperation = "lighter"; x.globalAlpha = 0.3 * on; x.drawImage(goldGlow, px - w * 0.15, py - fh * 0.3, w * 0.45, fh * 1.15); }
+            }
+        }
+      });
+      x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+      const g = x.createLinearGradient(0, street, 0, H); g.addColorStop(0, "#e2ebe8"); g.addColorStop(1, "#7f9c9f");
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W; px += 12) x.lineTo(px, street - 6 + 7 * Math.sin(px * 0.009)); x.lineTo(W, H); x.fill();
+      // each flake falls a whole number of times in ten seconds
+      for (let i = 0; i < 240; i++) {
+        const near = hash(i + 60), s = 5 + 13 * near, fall = (hash(i + 5) + (t / DUR) * (1 + Math.round(near * 2))) % 1;
+        x.globalAlpha = 0.45 + 0.5 * near; x.drawImage(whiteGlow, hash(i) * W + 18 * Math.sin(TAU * (t / DUR + hash(i + 9))), fall * (H + 40) - 20, s, s);
+      }
+    },
+  };
+  window.dur = DUR;
+  window.shot = (t) => { x.globalCompositeOperation = "source-over"; looks[look](t, swell(t)); x.globalAlpha = 1; };
+
+  // 3. PLAY AND SAVE. The browser records the picture and the sound together.
+  let audio, now, timer;
+  const say = (m) => ($("say").textContent = m);
+  const size = (w, h) => { W = c.width = w; H = c.height = h; };
+  function stop() { now?.stop(); now = null; cancelAnimationFrame(timer); $("play").textContent = "Play with sound"; }
+  function start(to) {
+    stop(); audio.resume();
+    const vol = audio.createGain(), t0 = audio.currentTime + 0.08; now = audio.createBufferSource(); now.buffer = song;
+    vol.gain.setValueAtTime(0, t0); vol.gain.linearRampToValueAtTime(1, t0 + 0.3); vol.gain.setValueAtTime(1, t0 + DUR - 0.7); vol.gain.linearRampToValueAtTime(0, t0 + DUR);
+    now.connect(vol); vol.connect(audio.destination); if (to) vol.connect(to); now.start(t0, from, DUR);
+    // the sound decides when it is over, because a browser stops drawing in a tab nobody can see
+    const mine = now;
+    return new Promise((done) => {
+      mine.onended = () => { if (now == mine) { stop(); shot(0); } done(); };
+      (function frame() { if (now != mine) return; shot(clamp(audio.currentTime - t0, 0, DUR)); timer = requestAnimationFrame(frame); })();
+    });
+  }
+  async function load(bytes, name) {
+    audio ||= new AudioContext(); say("Listening to the song.");
+    const next = await audio.decodeAudioData(bytes); if (next.duration < DUR) throw Error("short");
+    song = next; begin(); $("play").disabled = $("save").disabled = false; say(`${name} is ready.`);
+  }
+  function begin() { from = clamp(+$("from").value || 0, 0, song.duration - DUR); $("from").value = +from.toFixed(1); listen(); shot(3); }
+  const pick = (l) => { look = l; document.querySelectorAll("[data-look]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.look == l)); if (!now) shot(3); };
+  $("file").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; stop(); try { await load(await f.arrayBuffer(), f.name); } catch (err) { say(err.message == "short" ? "That song is shorter than ten seconds. Choose a longer one." : "This browser can't read that file. Try an MP3 or WAV."); if (song) $("say").textContent += " Your last song is still here."; } };
+  $("from").onchange = () => { if (song) { stop(); begin(); } };
+  document.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => pick(b.dataset.look)));
+  $("play").onclick = () => { if (now) { stop(); shot(3); } else { start(); $("play").textContent = "Stop"; } };
+  $("save").onclick = async () => {
+    const type = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.640028,opus", "video/mp4", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m));
+    const line = audio.createMediaStreamDestination(), film = c.captureStream(FPS); film.addTrack(line.stream.getAudioTracks()[0]);
+    const rec = new MediaRecorder(film, { mimeType: type, videoBitsPerSecond: 12e6 }), parts = [], all = document.querySelectorAll("button, input");
+    rec.ondataavailable = (e) => parts.push(e.data); const ended = new Promise((r) => (rec.onstop = r));
+    all.forEach((b) => (b.disabled = true)); say("Recording ten seconds. Keep this tab open."); shot(0);
+    let left = document.hidden; const leave = () => { if (document.hidden) { left = true; stop(); } };
+    document.addEventListener("visibilitychange", leave); rec.start(); if (!left) await start(line); document.removeEventListener("visibilitychange", leave); rec.stop(); await ended;
+    if (left) { all.forEach((b) => (b.disabled = false)); return say("Nothing was saved, because this tab was hidden while it recorded. Press save again and keep it open."); }
+    const end = type.startsWith("video/mp4") ? "mp4" : "webm", easy = type.includes("mp4a") || (type == "video/mp4" && rec.mimeType.includes("mp4a")), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(parts, { type })); a.download = `song-${look}.${end}`; a.click();
+    all.forEach((b) => (b.disabled = false)); say(`Saved song-${look}.${end}.` + (easy ? "" : " Some apps can't read this kind of file. If yours refuses it, try another browser."));
+  };
+  size(...(q.get("size") || "1080x1350").split("x").map(Number)); pick(look);
+  if (q.has("rec")) document.body.className = "rec";
+  if (q.has("song")) { $("from").value = q.get("from") || 0; await load(await (await fetch(q.get("song"))).arrayBuffer(), q.get("song")); shot(0); }
+  window.ready = true;
+</script>
+</html>

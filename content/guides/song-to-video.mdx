@@ -1,0 +1,119 @@
+---
+title: "Turn ten seconds of your song into a video"
+description: "One free page that listens to your song, draws it as northern lights, rings or a town at night, and saves a video with the sound."
+date: "2026-12-24"
+updated: "2026-12-24"
+author: "Frank"
+category: "Visual Creation"
+tags: ["music", "creative-coding", "video", "claude-code"]
+keywords: ["song to video", "music visualizer for instagram", "free audio visualizer", "make a video from an mp3", "claude code music visualizer"]
+faqs:
+  - question: "Is my song uploaded anywhere?"
+    answer: "No. The page reads the file inside your browser. It keeps working when you disconnect from the internet."
+  - question: "Can I use the page and the videos in my own work?"
+    answer: "Yes. You can use, change and publish song.html and every video you make with it, including in paid work. A credit is welcome and optional."
+  - question: "Can I use any song?"
+    answer: "Use a song you made or have permission to use. The page cannot give you rights to someone else's recording."
+  - question: "Why ten seconds?"
+    answer: "Each look begins and ends still, so ten seconds plays again without a visible cut. The length is the number after DUR in the file, and you can change it."
+---
+
+This is ten seconds of my song Star Show Us. The page that draws it listens to 72 pitches, 30 times a second, and turns each one into light. Claude wrote it. You can have the page and put your own song in.
+
+<video controls loop playsInline preload="none" poster="/downloads/song-to-video/lights.jpg" width="720" height="900" className="mx-auto my-8 w-full max-w-md rounded-xl" aria-label="Ten seconds of northern lights over a lake, moving with the song Star Show Us">
+  <source src="/downloads/song-to-video/lights.mp4" type="video/mp4" />
+</video>
+
+## 1. Open the page
+
+1. Download <a href="/downloads/song-to-video/song.html" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">song.html</a>.
+2. Double-click the file. It opens in your browser. A laptop works better than a phone here.
+3. Choose a song from your computer. MP3 and WAV both work.
+
+There is nothing to install and no account. Your song stays on your computer.
+
+<LiquidGlassImage src="/downloads/song-to-video/page.jpg" alt="The page with a town at night on the left and four controls on the right: choose a song, start at second, pick a look, save the video" width="1080" height="740" />
+
+## 2. Find your ten seconds
+
+Type the second where the video should start, then press Play with sound. Pick a moment where something changes: the voice comes in, the drums drop out, the chorus lands. Mine starts at second 62.2.
+
+If nothing much moves, the part is probably even from start to end. Try the bar before the chorus.
+
+## 3. Pick a look
+
+**Lights** puts low notes in the middle of the sky and high notes at the sides. Good for slow songs and voices.
+
+**Rings** starts every moment in the centre and pushes it outwards, so you can see the last few seconds travel to the edge.
+
+<video controls loop playsInline preload="none" poster="/downloads/song-to-video/rings.jpg" width="720" height="494" className="my-8 w-full rounded-xl" aria-label="Green and gold rings that ripple outwards with the song">
+  <source src="/downloads/song-to-video/rings.mp4" type="video/mp4" />
+</video>
+
+**Town** gives every house one pitch. The house lights its windows from the ground up when that pitch is loud.
+
+<video controls loop playsInline preload="none" poster="/downloads/song-to-video/town.jpg" width="720" height="494" className="my-8 w-full rounded-xl" aria-label="A snowy town at night whose windows light up with the song">
+  <source src="/downloads/song-to-video/town.mp4" type="video/mp4" />
+</video>
+
+## 4. Save the video
+
+Press Save the video and keep the tab open for ten seconds. The file is 1080 by 1350, which fits an Instagram carousel or a feed post, and the sound is in it.
+
+The page asks your browser for an MP4 with the most common kind of picture and sound. If your browser can't make one, the page saves what it can and tells you. Then try the same page in another browser. Saving was tested in Chromium on Linux.
+
+The browser records while it plays, so a busy computer can skip frames. Close other heavy tabs first.
+
+## 5. Add your own look
+
+Every look is one short function. This one draws 24 bars. Open `song.html` in a text editor and paste it right under the line `const looks = {`.
+
+```js
+    bars(t, up) {
+      sky("#0a0a0b", "#14231f");
+      for (let i = 0; i < 24; i++) {
+        const tall = H * (0.01 + 0.5 * own(t, 4 + i * 2.5) * up);
+        x.fillStyle = i % 6 ? "#6ee7b7" : "#fcd34d";
+        x.fillRect(W * (0.08 + i * 0.035), H * 0.75 - tall, W * 0.022, tall);
+      }
+    },
+```
+
+Then find the button for Town and add one more line under it:
+
+```html
+      <button type="button" data-look="bars">Bars</button>
+```
+
+Save the file and refresh the browser.
+
+<LiquidGlassImage src="/downloads/song-to-video/bars.jpg" alt="Twenty-four green and gold bars of different heights" width="960" height="658" />
+
+`own(t, 20)` is how loud pitch 20 is at second `t`, from 0 to 1. `up` rises from 0 at the start and returns to 0 at the end, which is why the video loops.
+
+## 6. Or have Claude draw it
+
+Put `song.html` in a folder, open Claude Code there and paste this. Change the first line.
+
+```text
+Add a look to song.html: a field of tall grass at dusk that bends with the song.
+
+- Write it as one function in the looks object, called with (t, up), and add
+  its button.
+- Use own(t, pitch) for how loud a pitch is, from 0 to 1. Pitch runs from
+  0 (low) to 71 (high).
+- Multiply every movement by up, so the first and last frame match.
+- The same t must always draw the same picture. No random values, no clock.
+- It has to work at 1080x1350 and 1080x740.
+
+Before you show me anything, take screenshots at 0, 4 and 7 seconds. Look at
+them. Name the three weakest things in the picture and fix them.
+```
+
+## What went wrong the first time
+
+Half the town stayed dark. High notes carry less energy than the bass in my song, so the houses that listen to them hardly lit a window. Now each house compares its pitch with that pitch's own loudest moment in the ten seconds, and the whole town joins in.
+
+The fix is one line, and it is the reason to use `own` in your look. `loud(t, pitch)` gives you the raw volume, and with that the bass wins.
+
+If you make a video of your song, send it to me on [Instagram](https://www.instagram.com/frank_riemer). I'd like to hear it.
