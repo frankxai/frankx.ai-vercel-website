@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, Github } from "lucide-react";
 import { createMetadata } from "@/lib/seo";
 import { X_DROP_TYPE_LABELS, getAllXDrops, getXDrop } from "@/lib/x-drops";
+import { xDropAgentPrompt, xDropMarkdownPath } from "@/lib/x-drops-markdown";
 import CopyButton from "@/components/x/copy-button";
 import XCircleCta from "@/components/x/circle-cta";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({
       noindex: true,
     });
   }
-  return createMetadata({
+  const metadata = createMetadata({
     title: `${drop.title} | Free Drop from X`,
     description: drop.summary,
     path: `/x/${drop.slug}`,
@@ -37,6 +38,13 @@ export async function generateMetadata({
     type: "article",
     publishedTime: drop.publishedDate,
   });
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      types: { "text/markdown": xDropMarkdownPath(drop.slug) },
+    },
+  };
 }
 
 function formatDate(iso: string) {
@@ -60,6 +68,7 @@ export default async function XDropPage({
   const related = getAllXDrops()
     .filter((item) => item.slug !== drop.slug)
     .slice(0, 2);
+  const agentPrompt = xDropAgentPrompt(drop);
   const shareUrl = `https://www.frankx.ai/x/${drop.slug}`;
 
   return (
@@ -122,6 +131,35 @@ export default async function XDropPage({
             </a>
             <CopyButton text={shareUrl} label="Copy drop link" />
           </div>
+
+          <section
+            aria-labelledby="x-agent"
+            className="mt-10 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2
+                id="x-agent"
+                className="font-display text-2xl font-semibold"
+              >
+                Let your agent set it up
+              </h2>
+              <CopyButton text={agentPrompt} label="Copy for your agent" />
+            </div>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Paste this into Claude Code, Codex or Cursor. It asks the agent to
+              show you each command before running it.
+            </p>
+            <p className="mt-4 break-words font-mono text-sm leading-relaxed text-emerald-100/90">
+              {agentPrompt}
+            </p>
+            <a
+              href={xDropMarkdownPath(drop.slug)}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            >
+              See what the agent reads
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+          </section>
 
           {drop.cheatCardImage ? (
             <figure className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0f13]">

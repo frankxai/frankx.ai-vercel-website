@@ -3,6 +3,7 @@ import { agentNotFoundResponse } from '@/lib/agent-not-found'
 import { getBlogPost } from '@/lib/blog'
 import { blogPostToMarkdown } from '@/lib/blog-markdown'
 import type { RouteIndex } from '@/lib/fuzzy-route-match'
+import { xMarkdownForPath } from '@/lib/x-drops-markdown'
 
 const typedIndex = routeIndex as RouteIndex
 
@@ -35,6 +36,19 @@ async function handle(request: Request) {
 
     const body = request.method === 'HEAD' ? null : blogPostToMarkdown(post)
     return new Response(body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'X-Robots-Tag': 'noindex',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    })
+  }
+
+  const xMarkdown = xMarkdownForPath(contentPath)
+  if (xMarkdown) {
+    return new Response(request.method === 'HEAD' ? null : xMarkdown, {
       status: 200,
       headers: {
         'Content-Type': 'text/markdown; charset=utf-8',

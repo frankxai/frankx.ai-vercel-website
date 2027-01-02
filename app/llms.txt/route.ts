@@ -9,6 +9,8 @@ import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
 import { buildServicesLlmsSection } from '@/lib/services-llms'
 import { askQuestions } from '@/data/ask-questions'
+import { getAllXDrops } from '@/lib/x-drops'
+import { xDropMarkdownPath } from '@/lib/x-drops-markdown'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
 import prototypesData from '@/data/ai-architecture/prototypes.json'
@@ -75,6 +77,10 @@ export async function GET() {
   // data/products.json; price and availability stay on each product page.
   const productLinks = getProductCards()
     .map((p) => `- [${p.name}](${SITE_URL}${productPublicPath(p.href.slice('/products/'.length))}): ${p.headline}`)
+    .join('\n')
+
+  const xDropLinks = getAllXDrops()
+    .map((drop) => `- [${drop.title}](${SITE_URL}${xDropMarkdownPath(drop.slug)}): ${drop.summary}`)
     .join('\n')
 
   const askLinks = askQuestions
@@ -163,6 +169,12 @@ ${galleryLinks}
 - [Builder stack](${SITE_URL}/resources/builder-stack): Design, publishing, and payment tools, with which programs are open or closed
 - [SEO and AEO workflow](${SITE_URL}/resources/seo-aeo): Turn search evidence into a reviewable website change; free evidence and measurement templates
 
+## Free drops from X (skills, guides, prompts)
+Each link is markdown with the source repository, license, commands, prompt and steps.
+- [All drops](${SITE_URL}/x): The library for people
+- [All drops as JSON](${SITE_URL}/x/drops.json): The same catalog for agents
+${xDropLinks}
+
 ## Operating Systems (the FrankX OS spine)
 ${osLinks}
 
@@ -235,7 +247,7 @@ ${journalLinks}
 - [MCP endpoint](${SITE_URL}/api/mcp): Read-only Model Context Protocol server (Streamable HTTP, no key). Tools: frankx_search_site, frankx_get_article, frankx_list_products, frankx_list_offers, frankx_recommend_offer, frankx_prepare_enquiry. The last one prepares a message for a person to send; no tool sends, books or pays. Anonymous POST is limited to 30 requests per minute per address; a 429 means wait and retry. Claude Code: \`claude mcp add --transport http frankx ${SITE_URL}/api/mcp\`
 - [MCP server card](${SITE_URL}/api/mcp/server-card): application/mcp-server-card+json. It names the transport. Tools stay on the live server.
 - [AI catalog (SEP-2127)](${SITE_URL}/.well-known/ai-catalog.json): Domain discovery entry pointing at that server card.
-- [Markdown export](${SITE_URL}/api/md?path=/blog/agentic-ai-roadmap-2025): Any article as plain markdown; replace the path with /blog/<slug>
+- [Markdown export](${SITE_URL}/api/md?path=/blog/agentic-ai-roadmap-2025): Any article as plain markdown; replace the path with /blog/<slug>, or /x/<slug> for a free drop
 
 ## Optional
 - [llms-full.txt](${SITE_URL}/llms-full.txt): Comprehensive site map with per-page tldrs (longer; ~50KB)

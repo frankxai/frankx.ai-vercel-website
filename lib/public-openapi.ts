@@ -184,9 +184,9 @@ export const publicOpenApi = {
       get: {
         operationId: 'exportBlogMarkdown',
         tags: ['content'],
-        summary: 'Blog article as markdown',
+        summary: 'Blog article or free drop as markdown',
         description:
-          'Returns one published blog article as markdown. path must be /blog/<slug>. A missing path is plain text with status 400. An unknown slug, or a path that is not a blog article, is plain text with status 404.',
+          'Returns one published blog article (/blog/<slug>), one free drop (/x/<slug>) or the drop list (/x) as markdown. A missing path is plain text with status 400. An unknown path, or a page without a markdown export, has status 404.',
         parameters: [
           {
             name: 'path',
