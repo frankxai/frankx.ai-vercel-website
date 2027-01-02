@@ -35,29 +35,9 @@ export default function HeroImage({
             className
           )}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-2xl md:rounded-t-3xl bg-gradient-to-b from-[#0a0a0b]/55 to-transparent"
-        />
-        {thumbnailHook ? (
-          <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6 z-10 max-w-[min(28rem,calc(100%-2rem))] rounded-2xl border border-white/15 bg-[#0a0a0b]/90 px-4 py-3 backdrop-blur-xl shadow-2xl">
-            {category && (
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-300">
-                {category}
-              </p>
-            )}
-            <p className="mt-1 text-sm sm:text-base font-semibold leading-snug tracking-tight text-white">
-              {thumbnailHook}
-            </p>
-          </div>
-        ) : category ? (
-          <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0a0b]/85 px-3 py-1 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white/85">
-              {category}
-            </span>
-          </div>
-        ) : null}
+        {thumbnailHook && thumbnailHook !== title && thumbnailHook !== subtitle && (
+          <p className="mt-3 text-base font-semibold text-emerald-200">{thumbnailHook}</p>
+        )}
       </div>
     )
   }
@@ -89,8 +69,8 @@ export default function HeroImage({
         }}
       />
       <div className="relative space-y-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-300/90">
-          FrankX Dispatch
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-emerald-300/90">
+          {category || 'FrankX'}
         </span>
         <p className="max-w-3xl font-display text-2xl font-semibold leading-tight tracking-tight text-white md:text-3xl">
           {title}

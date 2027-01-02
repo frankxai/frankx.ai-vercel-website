@@ -8,7 +8,7 @@ type Mark =
 
 const collections: Record<Collection, { eyebrow: string; marks: Mark[] }> = {
   'ai-work-surfaces': {
-    eyebrow: 'AI work surfaces named in this guide',
+    eyebrow: 'Tools for the comparison',
     marks: [
       { name: 'OpenAI', src: '/images/brands/openai.svg', width: 512, height: 126, status: 'verified-asset' },
       { name: 'Anthropic', src: '/images/brands/anthropic.svg', width: 512, height: 58, status: 'verified-asset' },
@@ -36,7 +36,7 @@ export default function PlatformMarkGrid({ collection }: { collection: Collectio
   return (
     <figure className="my-10 overflow-hidden rounded-2xl border border-white/10 bg-[#070a0f] shadow-[0_24px_70px_rgba(0,0,0,0.42)]">
       <div className="border-b border-white/10 px-5 py-4 sm:px-7">
-        <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300/75">
+        <p className="m-0 text-base font-semibold text-emerald-200">
           {group.eyebrow}
         </p>
       </div>
@@ -44,28 +44,26 @@ export default function PlatformMarkGrid({ collection }: { collection: Collectio
         {group.marks.map((mark) => (
           <div
             key={mark.name}
-            className="flex min-h-28 flex-col items-center justify-center gap-3 bg-[#0a0d13] px-5 py-6"
+            className="flex min-h-24 min-w-0 flex-col items-center justify-center gap-3 bg-[#0a0d13] px-3 py-5"
           >
             {mark.status === 'verified-asset' ? (
               <Image
                 src={mark.src}
-                alt={`${mark.name} logo`}
+                alt=""
                 width={mark.width}
                 height={mark.height}
                 unoptimized
-                className="h-9 w-auto max-w-[150px] object-contain"
+                className={`h-10 w-full max-w-[150px] object-contain ${mark.name === 'Meta' || mark.name === 'Google' ? 'rounded bg-white p-2' : ''}`}
               />
             ) : (
               <span className="text-xl font-semibold tracking-tight text-white">{mark.name}</span>
             )}
-            <span className="text-[10px] uppercase tracking-[0.16em] text-white/35">
-              {mark.status === 'verified-asset' ? 'Exact asset' : 'Name only'}
-            </span>
+            {mark.status === 'verified-asset' && <span className="text-sm text-white/75">{mark.name}</span>}
           </div>
         ))}
       </div>
-      <figcaption className="px-5 py-4 text-center text-xs leading-relaxed text-white/40 sm:px-7">
-        Marks identify platforms discussed editorially. They belong to their owners and do not imply sponsorship or endorsement. Names replace marks whose official source asset has not cleared the media ledger.
+      <figcaption className="px-5 py-4 text-center text-sm leading-relaxed text-white/75 sm:px-7">
+        Logos identify the tools in this guide. Their inclusion implies no endorsement.
       </figcaption>
     </figure>
   )

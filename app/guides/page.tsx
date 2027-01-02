@@ -1,4 +1,4 @@
-import { getAllGuides, type GuideDoc } from '@/lib/guides'
+import { getAllGuides } from '@/lib/guides'
 import { createMetadata } from '@/lib/seo'
 import JsonLd from '@/components/seo/JsonLd'
 import GuidesPageClient from './GuidesPageClient'
@@ -6,9 +6,9 @@ import LearnHubSection from '@/components/learn/LearnHubSection'
 import { MODEL_MAKER_PORTALS } from '@/lib/learn/related-portals'
 
 export const metadata = createMetadata({
-  title: 'Guides from the Work',
+  title: 'AI guides for creators and founders',
   description:
-    'Practical guides distilled from Frank Riemer’s research, experiments, and agent-assisted builds, with the decisions and next steps kept visible.',
+    'Try an AI support exercise, plan a product video or compare two voice takes. Each guide gives you a concrete task and a way to check the result.',
   keywords: [
     'ai guides for creators',
     'image generation guide',
@@ -23,12 +23,12 @@ export const metadata = createMetadata({
 })
 
 export default function GuidesPage() {
-  const guides = getAllGuides()
+  const guides = getAllGuides().map(({ slug, title, description, readingTime, image }) => ({ slug, title, description, readingTime, image }))
 
   const guideListSchema = {
     name: 'FrankX Creator Guides',
     description:
-      'Practical guides distilled from Frank Riemer’s research, experiments, and agent-assisted builds.',
+      'Practical exercises in AI architecture, publishing, film and sound.',
     numberOfItems: guides.length,
     itemListElement: guides.map((guide, index) => ({
       '@type': 'ListItem',
@@ -49,7 +49,7 @@ export default function GuidesPage() {
             relatedPortals={[...MODEL_MAKER_PORTALS]}
             eyebrow="Go deeper"
             heading="Curated learning portals"
-            blurb="When a guide needs deeper platform context, the Learn hub keeps the official documentation, useful demonstrations, and expert channels close at hand."
+            blurb="Compare the examples with the documentation and demonstrations from each model provider."
           />
         </div>
       </main>
