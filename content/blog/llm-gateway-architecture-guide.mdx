@@ -1,12 +1,13 @@
 ---
-title: "LLM Gateway Architecture Guide: Routing, Failover & Cost Control (2026)"
-description: "How to design and select a production LLM gateway across LiteLLM, Cloudflare AI Gateway, Kong, Portkey, and Helicone — with fallback configs, spend caps, and OpenTelemetry spans."
+title: "LLM gateway architecture: routing, failover, spend caps"
+description: "Design a production LLM gateway using LiteLLM, Cloudflare AI Gateway, Kong, Portkey, or Helicone with failover rules, spend caps, and tracing."
 date: "2026-11-02"
 lastUpdated: "2026-11-02"
 author: "FrankX"
 category: "AI Architecture"
 tags: ["llm-gateway", "ai-architecture", "observability", "cost-control", "multi-model"]
 image: "/images/blog/llm-gateway-architecture-guide-hero.svg"
+thumbnailHook: "Centralize routing, failover, and spend caps"
 featured: false
 readingGoal: "You will know when to introduce an LLM gateway, how LiteLLM, Cloudflare, Kong, Portkey, and Helicone compare on latency and governance, and how to wire fallback + budget rules."
 tldr: "An LLM gateway sits between your applications or coding harnesses and upstream model providers (Claude, Gemini, OpenAI, local vLLM) to centralize virtual API keys, automatic 429/529 failover, per-tenant USD spend limits, caching, and OpenTelemetry GenAI traces. Use LiteLLM or Kong for self-hosted control, Cloudflare AI Gateway for zero-hop edge caching, or Portkey for managed enterprise routing."

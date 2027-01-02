@@ -6,6 +6,10 @@ export interface IndexableBlogPost {
 }
 
 export const PREMIUM_VISUAL_SLUGS = [
+  'eval-driven-agent-harnesses-2027',
+  'context-engineering-memory-budgets-2027',
+  'cost-per-verified-outcome-multi-model-routing-2027',
+  'maker-checker-cross-vendor-agent-verification-2027',
   'agent-family-architecture',
   'multi-agent-orchestration-patterns-2026',
   'acos-enterprise-deployment-guide',

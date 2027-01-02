@@ -1,0 +1,21 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/optimized/ultimate-elevenlabs-workflow-2026-hero.webp",
+  "source_file": "production-agentic-ai-systems-premium-hero.png",
+  "source_sha256": "099d6e426191e191edf34a1bd8a3d1c9f779bd4218422170ebd9c01063bbc88e",
+  "rendition_sha256": "577439acdc3ce304602dbf8e80a67b919d1698fed7a46c01db97df37efa4d05e",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 184.3,
+  "transform": "distinct_crop_1600x900",
+  "characters": [
+    "studio"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "existing_repo_asset_optimized_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/production-agentic-ai-systems-premium-hero.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

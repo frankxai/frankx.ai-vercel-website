@@ -4,6 +4,8 @@
  * Add new entries when publishing articles that relate to research domains.
  */
 export const blogDomainMap: Record<string, string[]> = {
+  'eval-driven-agent-harnesses-2027': ['agentic-evals', 'agentic-evals-swe-bench-trajectories', 'multi-agent-orchestration-swarms', 'human-in-the-loop-governance'],
+  'context-engineering-memory-budgets-2027': ['agentic-memory-architectures', 'context-engineering-long-context', 'ai-inference-optimization-runtimes', 'quality-adjusted-ai-economics'],
   'cost-per-verified-outcome-multi-model-routing-2027': ['quality-adjusted-ai-economics', 'ai-model-strategy', 'agentic-evals', 'enterprise-ai-coe-operating-models'],
   'maker-checker-cross-vendor-agent-verification-2027': ['agentic-evals', 'multi-agent-orchestration-swarms', 'ai-security-threat-modeling-owasp', 'human-in-the-loop-governance'],
   'best-local-llm-2026': ['ai-model-strategy', 'ai-inference-optimization-runtimes'],
@@ -75,6 +77,8 @@ export function getRelatedDomainsForBlog(slug: string): string[] {
  */
 export const hubFeaturedBlogSlugs: Record<string, string[]> = {
   'agentic-systems': [
+    'eval-driven-agent-harnesses-2027',
+    'context-engineering-memory-budgets-2027',
     'maker-checker-cross-vendor-agent-verification-2027',
     'graph-engineering-ai-agents',
     'mcp-protocol-production-architecture-2026',
@@ -84,6 +88,7 @@ export const hubFeaturedBlogSlugs: Record<string, string[]> = {
   ],
   'frontier-ai': [
     'cost-per-verified-outcome-multi-model-routing-2027',
+    'eval-driven-agent-harnesses-2027',
     'build-fine-tune-or-buy-ai-model',
     'best-local-llm-2026',
     'gpt-6-astra-ai-architecture-model-economics',
@@ -100,12 +105,14 @@ export const hubFeaturedBlogSlugs: Record<string, string[]> = {
   'enterprise-governance': [
     'cost-per-verified-outcome-multi-model-routing-2027',
     'maker-checker-cross-vendor-agent-verification-2027',
+    'eval-driven-agent-harnesses-2027',
     'production-llm-agents-oci-part-1-architecture',
     'production-llm-agents-oci-part-2-agent-patterns',
     'production-llm-agents-oci-part-3-operating-model',
     'outcome-receipts-ai-agents-2026',
   ],
   'ai-infrastructure': [
+    'context-engineering-memory-budgets-2027',
     'ai-infrastructure-blackwell-lpu-ai-factories-2026',
     'llm-gateway-architecture-guide',
     'lpu-wafer-scale-inference-economics-2026',

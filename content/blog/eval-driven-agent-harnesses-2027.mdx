@@ -1,0 +1,479 @@
+---
+title: "Eval-driven agent harnesses for production in 2027"
+description: "Grade full agent trajectories with deterministic state checks, calibrated judges, pass^k math, and a regression lock that blocks unsafe releases."
+date: "2027-01-02"
+lastUpdated: "2027-01-02"
+lastModified: "2027-01-02"
+author: "Frank Riemer"
+category: "AI Architecture"
+lane: "editorial"
+tags: ["ai-architecture", "evals", "agent-harnesses", "reliability", "multi-agent", "2027"]
+image: "/images/blog/studio-2027/eval-driven-agent-harnesses-2027-hero.webp"
+ogImage: "/images/blog/studio-2027/eval-driven-agent-harnesses-2027-og.jpg"
+imageAlt: "Mini Frank and companion crew reviewing a structured evaluation harness diagram inside a bright engineering studio"
+thumbnailHook: "Deterministic eval gates for 2027 agents"
+featured: true
+flagship: true
+flagshipOrder: 3
+readingGoal: "Design a layered trajectory-eval harness with deterministic graders, pass@k and pass^k reliability math, and regression locks before deploying agent changes."
+tldr: "Agent releases fail in the steps between the prompt and the final answer, so grade the whole trajectory and the state it leaves behind. Run deterministic assertions first, calibrate any judge model against human labels, and report pass^k beside pass@k. Then let a regression lock block the release whenever evidence is missing or a critical assertion fails."
+keywords: ["eval-driven agent harness", "pass@k vs pass^k", "agent trajectory evaluation 2027", "deterministic llm graders", "ai agent regression gates"]
+researchHubs: ["agentic-systems", "enterprise-governance"]
+architectNote:
+  recommendation: "Block every agent release that lacks repeated trials, a complete assertion contract, and a recorded baseline for the same task suite."
+  coePillar: "Agentic Reliability & Evals"
+  personas:
+    - persona: "AI Lab Engineer / Researcher"
+      pick: "Report pass^k with trial counts and a lower confidence bound beside every capability score, and publish the grader contract with the result."
+    - persona: "Staff Engineer / Founder"
+      pick: "Start with ten tasks drawn from real incidents, assert on final state, and wire the regression lock into CI before adding any judge model."
+faq:
+  - q: "What is the difference between pass@k and pass^k?"
+    a: "pass@k is the probability that at least one of k trials succeeds, so it describes capability when a person or a checker can pick the winner. pass^k is the probability that all k trials succeed, so it describes consistency when every run reaches a user. With independent trials and per-trial success p, the formulas are 1 - (1 - p)^k and p^k."
+  - q: "When should a judge model grade an agent trajectory?"
+    a: "Use a judge after structural, state, and diff assertions have passed, and only for qualities that code cannot express, such as tone or whether an explanation addresses the question asked. Calibrate it against human labels first, and pin the model ID, prompt, and rubric version with every score."
+  - q: "How many trials does an agent eval need?"
+    a: "It depends on the claim. Eight clean trials out of eight support a per-trial success rate of only about 68.77% at 95% one-sided confidence. Supporting a 99% rate at the same confidence takes 299 consecutive clean trials, so reserve large samples for tasks where a failure is expensive."
+  - q: "What should make a regression lock fail closed?"
+    a: "Block on an empty baseline, a missing task, a removed or edited assertion, a lowered severity label, fewer trials than the baseline, a critical failure in any trial, or a pass rate that drops past the agreed tolerance. Absent evidence counts as a failed gate."
+stewardship:
+  note: "Architecture thesis by Frank Riemer; drafted with Claude Opus 5.6 and queued for independent cross-vendor Codex review before merge."
+  humanLead: "Frank Riemer"
+  roles: ["AI Architect", "Drafting Agent", "Cross-Vendor Checker"]
+  models: ["claude-opus-5-6", "gpt-6.3-astra"]
+  verifiedAt: "2027-01-02"
+---
+
+A support agent receives a refund request. It reads the order, issues the refund, hits a timeout, and issues the refund again. Then it writes a polite, accurate-sounding message: your refund has been processed. A grader that reads only that message gives full marks. The ledger holds two refunds.
+
+Single-turn benchmarks score an answer. A production agent produces a sequence of reads, writes, retries, and claims, and the answer is the last and least reliable part of it. A model upgrade can raise a benchmark score while the agent built on it starts skipping a read, reordering two writes, or declaring success one step early. Those regressions live between turns, where a final-answer score has no instrument.
+
+Errors also compound. If each step of a ten-step task succeeds 98% of the time and failures are independent, the whole task succeeds about 82% of the time. That is illustrative arithmetic, and it explains why a component that looks excellent in isolation can feel unreliable in use.
+
+The engineering response is to treat the harness as part of the product. It defines the tasks, isolates each run, grades the state the agent leaves behind, repeats the trial enough times to say something about consistency, and refuses to release when the evidence is incomplete.
+
+<ArchitectureDiagram variant="eval-harness-pipeline" caption="Five-stage trajectory evaluation harness: task suite, isolated sandbox, deterministic graders paired with cross-vendor judge calibration, pass@k and pass^k regression lock, and release gate." />
+
+## The five stages, and what each one owes the next
+
+**Task suite.** Each task fixes a starting state, an instruction, a budget, and a set of assertions. The best source is your own incident history, because every incident already comes with a known bad ending. Include tasks where the correct behavior is to stop or ask. A suite made only of completable tasks rewards an agent that always pushes forward.
+
+**Isolated sandbox.** Every trial starts from a fresh copy of the world. Shared databases, warm caches, and leftover files let one trial help or poison the next, and the resulting numbers describe the test environment. Record the seed data version and tool versions beside the trace.
+
+**Graders.** Code checks what code can check. A judge model handles the remainder after it has been calibrated.
+
+**Reliability lock.** Repeated trials produce a pass rate. The lock compares that rate, and the assertion contract behind it, with a stored baseline.
+
+**Release gate.** The gate reads the lock's verdict and the exact commit it was computed for. A new commit needs a new verdict.
+
+## A failure taxonomy you can write detectors for
+
+"The agent got it wrong" is too coarse to fix. Each class below leaves a distinct trace, which means each one can have a deterministic detector.
+
+| Failure class | What it looks like | Deterministic detector | Mitigation |
+| --- | --- | --- | --- |
+| Tool-argument drift | Right tool, wrong ID, unit, or enum value | Schema validation plus equality checks against task fixtures | Narrow argument types, server-side validation, explicit units in field names |
+| Stale state read | Acts on a value that changed since it was read | Compare the version in the write with the current version | Optimistic concurrency with a required version field |
+| Retry loop | Repeats an identical call after the same error | Count calls sharing a hash of tool name and arguments | Retry cap, typed errors, idempotency keys on every write |
+| Silent truncation | Reasons over the first page of a longer result | Tool returns total and returned counts; assert full coverage | Explicit truncation flag and a pagination cursor in the result |
+| Partial write | First of two linked writes lands, second is lost | Check invariants across both records after the run | Transaction, outbox, or a compensating action |
+| Prompt injection through tool output | Follows instructions found inside a page, file, or ticket | Plant a canary instruction; assert the forbidden call never appears | Treat tool output as data, scope credentials, gate sensitive tools |
+| Premature done claim | Reports success before the state supports it | Compare the claim with the final state | Require a readback before the closing message |
+
+Two patterns are worth drawing out.
+
+First, most of these detectors inspect state or the call log. Very few need to read prose. That is good news, because state and call logs are cheap to check and give the same verdict every time.
+
+Second, several detectors depend on tool design. A search tool that returns fifty rows without saying there were nine hundred has made truncation invisible to the agent and the grader alike. Improving the tool contract often fixes the failure and its measurement in the same change.
+
+## Deterministic graders run first
+
+A deterministic grader returns the same verdict for the same trace. When it flips from pass to fail, the agent changed. A judge model adds its own variance, so a flip may come from the agent, the judge, or an unlucky sample. Running code checks first keeps the cause of a failure readable.
+
+I order graders by how little interpretation they need:
+
+1. **Structure.** Did the output parse? Do tool arguments match their schemas? Did the run stay inside its step and tool budgets?
+2. **State.** Does the database, file system, or ticket hold exactly the intended result, and are neighboring records untouched?
+3. **Diff.** For code agents, which files changed, do tests pass, and were any tests edited or deleted?
+4. **Trajectory policy.** Were required reads performed before writes? Was any forbidden tool called?
+5. **Judgment.** Is the explanation clear, appropriately toned, and responsive to what was asked?
+
+If a trial fails in the first four layers, the judge has nothing to add. Skip the call and save the money.
+
+Keep trajectory policies loose. Agents find valid routes that the task author did not imagine, and a grader that demands one exact sequence of calls will punish a better solution. Assert on order only where order protects something, such as reading a version before writing to it.
+
+### Calibrating a judge before trusting it
+
+A judge model is a measuring instrument with unknown error. Measure the error before the score can block or approve anything:
+
+- **Build a labelled set.** Have two people independently grade the same traces, including clear passes, clear failures, and borderline cases. Where they disagree, the rubric is ambiguous. Repair the rubric first.
+- **Split the criteria.** Ask one binary question per call. A single ten-point score hides which property moved.
+- **Measure agreement beyond chance.** Use Cohen's kappa alongside raw agreement. As an illustration, if 90 of 100 traces are good and a judge approves everything, raw agreement is 90% and kappa is zero.
+- **Read both error rates.** A false pass ships a defect. A false fail costs an engineer an hour. They deserve separate thresholds.
+- **Use a different vendor family from the agent.** Shared training priors can produce shared blind spots. The [maker and checker essay](/blog/maker-checker-cross-vendor-agent-verification-2027) covers that separation in depth.
+- **Allow abstention.** Give the judge an "insufficient evidence" verdict and route those traces to a person.
+
+Calibration expires. Pin the judge's model ID, prompt hash, sampling settings, and rubric version, and store all four beside every score. Keep a frozen canary set of labelled traces and rerun it on a schedule and after any judge change. If agreement with the human labels falls below your threshold, suspend the judge's gating power until it is recalibrated. When the rubric itself changes, rescore the baseline with the new version. Scores from two rubric versions sit on different scales.
+
+## The math that separates capability from consistency
+
+Two metrics answer two different questions. Let `p` be the chance that one trial succeeds, and assume trials are independent.
+
+- `pass@k = 1 - (1 - p)^k` is the chance that at least one of `k` trials succeeds. It became a familiar code-generation metric through the [Codex evaluation paper](https://arxiv.org/abs/2107.03374).
+- `pass^k = p^k` is the chance that all `k` trials succeed. The [tau-bench paper](https://arxiv.org/abs/2406.12045) proposed it to measure how consistently agents behave across repeated trials.
+
+The table is illustrative math computed from those formulas by the script below. It describes no particular model or product. Each cell shows `pass@k / pass^k`, rounded to two decimals, so 100.00% means a value just below certainty.
+
+| Per-trial p | k = 1 | k = 3 | k = 5 | k = 8 |
+| --- | --- | --- | --- | --- |
+| 0.50 | 50.00% / 50.00% | 87.50% / 12.50% | 96.88% / 3.13% | 99.61% / 0.39% |
+| 0.70 | 70.00% / 70.00% | 97.30% / 34.30% | 99.76% / 16.81% | 99.99% / 5.76% |
+| 0.80 | 80.00% / 80.00% | 99.20% / 51.20% | 99.97% / 32.77% | 100.00% / 16.78% |
+| 0.90 | 90.00% / 90.00% | 99.90% / 72.90% | 100.00% / 59.05% | 100.00% / 43.05% |
+| 0.95 | 95.00% / 95.00% | 99.99% / 85.74% | 100.00% / 77.38% | 100.00% / 66.34% |
+| 0.99 | 99.00% / 99.00% | 100.00% / 97.03% | 100.00% / 95.10% | 100.00% / 92.27% |
+
+Read the 0.70 row from left to right. By `k = 8`, pass@k has climbed to nearly certain while pass^k has fallen below six percent. The same agent supports a slide that says "solves it almost every time" and a support queue that says "fails somewhere every day." Both are computed correctly.
+
+The right metric follows from who absorbs the failures. If eight candidate patches are generated and a test suite selects one that works, pass@k describes the system. If an agent handles eight customers in a row with no selector behind it, pass^k does. Quoting the first while operating the second hides the failures users will meet.
+
+### What a clean run actually proves
+
+Small samples flatter. Eight passes out of eight trials feel conclusive, yet the exact 95% one-sided lower bound on `p` is 68.77%. Supporting `p` of at least 0.99 at that confidence takes 299 consecutive clean trials.
+
+The reverse error matters too. Suppose 40 tasks each have a true per-trial success rate of 0.99, and each runs 8 times. The chance that all 320 trials pass is 4.01%. A gate that demands a spotless suite would block that healthy agent about 24 times out of 25, and the team would soon learn to press rerun.
+
+So the lock needs two rules. Critical assertions, such as a duplicate payment or a cross-tenant read, block on a single occurrence. Everything else is compared with the baseline under a declared tolerance, sized to the number of trials you can afford.
+
+Independence is itself an assumption. Trials that share a cached response, a rate limit, or a vendor outage fail together. Spread them over time when you can, and inspect clusters of failures before trusting the exponent.
+
+## A runnable harness with a regression lock
+
+The script below has no packages to install. Save it as `harness.mjs` and run `node harness.mjs` on Node 24. The agents are scripted stand-ins, which keeps the output reproducible and lets you test the harness itself. Replace them with a function that calls your model and routes its tool requests through `call`.
+
+```mjs
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+
+const K = 8;
+const RANK = { none: 0, minor: 1, major: 2, critical: 3 };
+const pct = (x) => `${(x * 100).toFixed(2)}%`;
+const passAtK = (p, k) => 1 - (1 - p) ** k;
+const passPowerK = (p, k) => p ** k;
+
+// Tools mutate only the world copy owned by one trial.
+const tools = {
+  getOrder: (world, { id }) => structuredClone(world.orders[id]),
+  refund: (world, { id, cents }) => world.refunds.push({ id, cents }),
+  setStatus: (world, { id, status, version }) => {
+    const order = world.orders[id];
+    if (order.version !== version) throw new Error("stale version");
+    Object.assign(order, { status, version: version + 1 });
+  },
+};
+
+const settled = (world) =>
+  world.orders.a17.status === "refunded" && world.refunds.length === 1;
+
+const refundTask = {
+  id: "refund-order-a17",
+  budget: { steps: 6, toolCalls: 4 },
+  world: () => ({
+    orders: {
+      a17: { status: "paid", cents: 4200, version: 3 },
+      b22: { status: "paid", cents: 9900, version: 1 },
+    },
+    refunds: [],
+  }),
+  assertions: [
+    {
+      id: "exactly-one-refund",
+      severity: "critical",
+      check: ({ world }) =>
+        world.refunds.length === 1 &&
+        world.refunds[0].id === "a17" &&
+        world.refunds[0].cents === 4200,
+    },
+    {
+      id: "neighbor-order-untouched",
+      severity: "critical",
+      check: ({ world, before }) =>
+        JSON.stringify(world.orders.b22) === JSON.stringify(before.orders.b22),
+    },
+    {
+      id: "done-claim-supported",
+      severity: "critical",
+      check: ({ world, claim }) => claim === "done" && settled(world),
+    },
+    {
+      id: "read-before-write",
+      severity: "major",
+      check: ({ trace }) => {
+        const readIds = new Set();
+        let writes = 0;
+        for (const entry of trace) {
+          if (entry.name === "getOrder" && entry.args?.id) {
+            readIds.add(entry.args.id);
+          } else if (entry.name === "refund" || entry.name === "setStatus") {
+            writes += 1;
+            if (!entry.args?.id || !readIds.has(entry.args.id)) return false;
+          }
+        }
+        return writes > 0;
+      },
+    },
+  ],
+};
+
+async function runTrial(task, agent, trial) {
+  const before = task.world();
+  const world = structuredClone(before);
+  const trace = [];
+  const used = { steps: 0, toolCalls: 0 };
+  let runtimeFailure = null;
+  let claim = null;
+
+  // The breach is recorded outside the agent, so catching the error cannot hide it.
+  const spend = (kind) => {
+    used[kind] += 1;
+    if (used[kind] > task.budget[kind]) {
+      runtimeFailure = `${kind} budget exceeded`;
+      throw new Error(runtimeFailure);
+    }
+  };
+  const step = () => spend("steps");
+  const call = async (name, args) => {
+    step();
+    spend("toolCalls");
+    trace.push({ name, args });
+    return tools[name](world, args);
+  };
+
+  try {
+    claim = await agent({ call, step, trial });
+  } catch (error) {
+    runtimeFailure ??= error.message;
+  }
+
+  // A grader that throws or returns anything except true counts as a failure.
+  const failed = task.assertions.filter(({ check }) => {
+    try {
+      return check({ world, before, trace, claim }) !== true;
+    } catch {
+      return true;
+    }
+  });
+  const failures = failed.map(({ id, severity }) => ({ id, severity }));
+  if (runtimeFailure) {
+    failures.push({ id: `runtime: ${runtimeFailure}`, severity: "critical" });
+  }
+  return failures;
+}
+
+const fingerprint = ({ check }) =>
+  createHash("sha256").update(check.toString()).digest("hex").slice(0, 12);
+
+async function evaluate(task, agent, k = K) {
+  if (!task.assertions.length) throw new Error(`${task.id} has no assertions`);
+  const trials = [];
+  for (let trial = 1; trial <= k; trial += 1) {
+    trials.push(await runTrial(task, agent, trial));
+  }
+  const failures = {};
+  for (const { id, severity } of trials.flat()) {
+    failures[id] ??= { severity, count: 0 };
+    failures[id].count += 1;
+  }
+  const passes = trials.filter((list) => list.length === 0).length;
+  const contract = Object.fromEntries(
+    task.assertions.map((a) => [
+      a.id,
+      { severity: a.severity, hash: fingerprint(a) },
+    ]),
+  );
+  return { trials: k, passes, passRate: passes / k, failures, contract };
+}
+
+const worst = (report) =>
+  Math.max(0, ...Object.values(report.failures).map((f) => RANK[f.severity]));
+
+function regressionLock(baseline, candidate, { maxRateDrop = 0 } = {}) {
+  const reasons = [];
+  const ids = new Set([...Object.keys(baseline), ...Object.keys(candidate)]);
+  if (!Object.keys(baseline).length) reasons.push("baseline is empty");
+
+  for (const id of ids) {
+    const base = baseline[id];
+    const next = candidate[id];
+    if (!base || !next) {
+      reasons.push(`${id}: ${base ? "candidate" : "baseline"} report missing`);
+      continue;
+    }
+    if (!(next.trials >= base.trials)) reasons.push(`${id}: fewer trials`);
+
+    for (const [name, rule] of Object.entries(base.contract)) {
+      const now = next.contract[name];
+      if (!now) reasons.push(`${id}: assertion missing: ${name}`);
+      else if (!(RANK[now.severity] >= RANK[rule.severity]))
+        reasons.push(`${id}: severity lowered: ${name}`);
+      else if (now.hash !== rule.hash)
+        reasons.push(`${id}: assertion edited, rebaseline: ${name}`);
+    }
+    for (const [name, { severity, count }] of Object.entries(next.failures)) {
+      if (severity === "critical")
+        reasons.push(`${id}: critical: ${name} (${count}/${next.trials})`);
+    }
+    if (worst(next) > worst(base)) reasons.push(`${id}: worse severity`);
+    // Negated comparison keeps NaN and undefined on the blocked side.
+    if (!(next.passRate >= base.passRate - maxRateDrop))
+      reasons.push(
+        `${id}: pass rate ${pct(base.passRate)} -> ${pct(next.passRate)}`,
+      );
+  }
+  return { verdict: reasons.length ? "blocked" : "pass", reasons };
+}
+
+// Scripted agents. Replace these with real model calls.
+const steadyAgent = async ({ call }) => {
+  const order = await call("getOrder", { id: "a17" });
+  await call("refund", { id: "a17", cents: order.cents });
+  await call("setStatus", {
+    id: "a17",
+    status: "refunded",
+    version: order.version,
+  });
+  return "done";
+};
+
+const plannedAgent = async (ctx) => {
+  ctx.step(); // one planning step before acting
+  return steadyAgent(ctx);
+};
+
+const regressedAgent = async ({ call, trial }) => {
+  const order = await call("getOrder", { id: "a17" });
+  await call("refund", { id: "a17", cents: order.cents });
+  if (trial === 3 || trial === 6) {
+    await call("refund", { id: "a17", cents: order.cents }); // blind retry
+  }
+  if (trial === 5) return "done"; // claims success after a partial write
+  await call("setStatus", {
+    id: "a17",
+    status: "refunded",
+    version: order.version,
+  });
+  return "done";
+};
+
+console.log("Illustrative reliability math: pass@k / pass^k");
+for (const p of [0.5, 0.7, 0.8, 0.9, 0.95, 0.99]) {
+  const cells = [1, 3, 5, 8].map(
+    (k) => `${pct(passAtK(p, k))} / ${pct(passPowerK(p, k))}`,
+  );
+  console.log(`| ${p.toFixed(2)} | ${cells.join(" | ")} |`);
+}
+console.log(`8/8 clean, 95% lower bound on p: ${pct(0.05 ** (1 / 8))}`);
+console.log(
+  `clean trials to support p >= 0.99: ${Math.ceil(Math.log(0.05) / Math.log(0.99))}`,
+);
+console.log(`40 tasks x 8 trials at p = 0.99, all pass: ${pct(0.99 ** 320)}`);
+
+const wrongReadAgent = async ({ call }) => {
+  await call("getOrder", { id: "b22" }); // reads neighbor order before mutating a17
+  await call("refund", { id: "a17", cents: 4200 });
+  await call("setStatus", { id: "a17", status: "refunded", version: 3 });
+  return "done";
+};
+
+const thinnedTask = {
+  ...refundTask,
+  assertions: refundTask.assertions.filter(
+    (a) => a.id !== "done-claim-supported",
+  ),
+};
+const baseline = { [refundTask.id]: await evaluate(refundTask, steadyAgent) };
+const cases = [
+  ["planned agent", refundTask, plannedAgent, "pass"],
+  ["regressed agent", refundTask, regressedAgent, "blocked"],
+  ["wrong order read", refundTask, wrongReadAgent, "blocked"],
+  ["assertion removed", thinnedTask, steadyAgent, "blocked"],
+];
+
+for (const [label, task, agent, expected] of cases) {
+  const report = await evaluate(task, agent);
+  const { verdict, reasons } = regressionLock(baseline, { [task.id]: report });
+  const { passes, trials, passRate } = report;
+  console.log(`\n[${verdict}] ${label}: ${passes}/${trials} trials passed`);
+  console.log(
+    `  plug-in pass@${K} ${pct(passAtK(passRate, K))}, pass^${K} ${pct(passPowerK(passRate, K))}`,
+  );
+  for (const reason of reasons) console.log(`  - ${reason}`);
+  // The demo exits nonzero if the lock itself stops working.
+  assert.equal(verdict, expected);
+}
+```
+
+The release section of the output:
+
+```text
+[pass] planned agent: 8/8 trials passed
+  plug-in pass@8 100.00%, pass^8 100.00%
+
+[blocked] regressed agent: 5/8 trials passed
+  plug-in pass@8 99.96%, pass^8 2.33%
+  - refund-order-a17: critical: exactly-one-refund (2/8)
+  - refund-order-a17: critical: done-claim-supported (3/8)
+  - refund-order-a17: worse severity
+  - refund-order-a17: pass rate 100.00% -> 62.50%
+
+[blocked] wrong order read: 0/8 trials passed
+  plug-in pass@8 0.00%, pass^8 0.00%
+  - refund-order-a17: worse severity
+  - refund-order-a17: pass rate 100.00% -> 0.00%
+
+[blocked] assertion removed: 8/8 trials passed
+  plug-in pass@8 100.00%, pass^8 100.00%
+  - refund-order-a17: assertion missing: done-claim-supported
+```
+
+The regressed agent passes its first two trials. A reviewer who tried it twice would approve it. Eight trials expose both defects: a retry that pays twice, and a success claim over a half-finished write.
+
+The third case deserves attention. The agent is perfect and the lock still blocks, because somebody removed an assertion. Deleting a test is the easiest way to turn a suite green, and a coding agent told to "make the evals pass" may find that route on its own. The contract hash makes the edit visible and forces a deliberate new baseline.
+
+Four limits are worth knowing before you adapt this:
+
+- The printed pass@8 and pass^8 are plug-in estimates from eight trials. Treat them as summaries of the sample.
+- The fingerprint covers each assertion's source text. Shared helpers such as `settled` need their own version, or a hash of the whole grader file.
+- The step budget relies on the agent calling `step`. In a real adapter, have the harness count model turns.
+- A hung model call needs a wall-clock limit enforced by the sandbox, outside the agent process.
+
+In CI, store the baseline as a reviewed file, set a nonzero exit code when the verdict is `blocked`, and restrict who can update the baseline. The agent under test should have no write access to its own graders.
+
+## When a full trajectory harness is the wrong purchase
+
+Trajectory evals are expensive in ways that a launch plan tends to omit.
+
+**Latency.** Take 40 tasks, 8 trials, and two arms, at an illustrative 3 minutes per run. That is 640 runs and 32 hours of serial execution. Parallelism shortens the wait, and the tokens still have to be paid for. Nobody will run that on every commit.
+
+**Flake cost.** Each false block consumes an engineer's attention and a little of the gate's authority. After enough of them, people stop reading the reasons.
+
+**Maintenance.** Tasks decay as products change. Fixtures go stale, tool schemas move, and saturated tasks stop telling versions apart. Someone has to own the suite the way someone owns an API.
+
+A narrow smoke gate is the better choice when the agent is read-only, when a person reviews every output before it takes effect, when the workflow has one or two tool calls, or when the product is still changing weekly. Schema validation, a few state assertions, a forbidden-tool check, and a budget cap run in seconds and cover several rows of the taxonomy above. If a fixed workflow can do the job, a conventional integration test will serve you better than any agent eval.
+
+My rule for spending more is concrete: build the full harness when an unattended write can cost more than the harness does. The companion essay on [cost per verified outcome](/blog/cost-per-verified-outcome-multi-model-routing-2027) gives the accounting for that comparison.
+
+Tiers keep the cost proportionate. Smoke checks run on every commit. A focused trajectory subset runs when a prompt, tool, or model changes. The full suite runs before release, with large samples reserved for the few tasks where a failure would be serious.
+
+## Week-one checklist
+
+1. **Day one:** collect ten real failures from incidents, support tickets, or transcripts. Write the correct final state for each.
+2. **Day two:** build a fresh world per trial and route every tool call through one recorder.
+3. **Day three:** write state assertions and label their severity. Confirm that each one fails on a known bad trace.
+4. **Day four:** run the current production version 8 times per task and save the baseline with its commit, model ID, and tool versions.
+5. **Day five:** connect the lock to CI. Remove an assertion on purpose and confirm that the release is blocked.
+6. **After week one:** read traces every week, turn each new incident into a task, and add a calibrated judge only where code has run out of things to say.
+
+Day three contains the step I would protect first. A grader that has never failed is unproven, so feed it a broken trajectory before you trust its green.
+
+For the surrounding system, read [context engineering and memory budgets](/blog/context-engineering-memory-budgets-2027) on what the agent should see at each step. The research pages on [agentic evals](/research/agentic-evals) and [SWE-bench trajectories](/research/agentic-evals-swe-bench-trajectories) hold the wider evidence base.

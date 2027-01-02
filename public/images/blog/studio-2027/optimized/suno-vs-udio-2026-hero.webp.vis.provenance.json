@@ -1,0 +1,21 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/optimized/suno-vs-udio-2026-hero.webp",
+  "source_file": "suno-prompt-engineering-complete-guide-premium-hero.png",
+  "source_sha256": "9612aa0ca10958979020d75957cdfbe51a44dd3f8d51b421b68dc35effa51e49",
+  "rendition_sha256": "af383df4a863eece6f5021a5eca5eb9ad5f209f85408560d9add4e31810245f1",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 173.3,
+  "transform": "pure_1600x900_y0.5",
+  "characters": [
+    "studio"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "existing_repo_asset_optimized_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/suno-prompt-engineering-complete-guide-premium-hero.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}
