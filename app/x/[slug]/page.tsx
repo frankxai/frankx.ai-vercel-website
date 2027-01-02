@@ -149,12 +149,12 @@ export default async function XDropPage({
               Paste this into Claude Code, Codex or Cursor. It asks the agent to
               show you each command before running it.
             </p>
-            <p className="mt-4 break-words font-mono text-sm leading-relaxed text-emerald-100/90">
+            <p className="mt-4 break-words font-mono text-base leading-relaxed text-emerald-100/90">
               {agentPrompt}
             </p>
             <a
               href={xDropMarkdownPath(drop.slug)}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             >
               See what the agent reads
               <ArrowRight className="h-4 w-4" aria-hidden />
