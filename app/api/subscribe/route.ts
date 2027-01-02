@@ -5,8 +5,9 @@ import { welcomeEmail1 } from '@/lib/email-templates-welcome'
 import { ikigaiBrandingEmail } from '@/lib/email-templates-ikigai'
 import { innerCircleWaitlistEmail } from '@/lib/email-templates-inner-circle'
 import { mvuRsvpConfirmation, mvuRsvpAlert } from '@/lib/email-templates-mvu'
-import { readAnswers, type ReviewAnswers } from '@/lib/ai-architect/decisions'
-import { deliverReview } from '@/lib/ai-architect/review-emails'
+import { readAnswers } from '@/lib/ai-architect/decisions'
+import { deliverReview, type SeriesDelivery } from '@/lib/ai-architect/review-emails'
+import { deliverGuide } from '@/lib/ai-team-guide/emails'
 import { FIELD_GUIDE } from '@/lib/field-guide'
 import { sanitizeIntent } from '@/lib/diagnostic/waitlist-intents'
 import { SIGNUP_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
@@ -59,6 +60,8 @@ const LIST_CONFIG: Record<string, { topics: string[] }> = {
   'reality-architect-vault-waitlist': { topics: [] },
   // The free review on /ai-architect. The form promises four emails and no newsletter.
   'architecture-review': { topics: [] },
+  // The free guide. Its form promises three emails, and the newsletter only to people who tick its box.
+  'ai-team-guide': { topics: [] },
   all: { topics: [TOPICS.newsletter, TOPICS['music-suno'], TOPICS['product-updates']] },
 }
 
@@ -73,6 +76,7 @@ const RESEND_ONLY_LISTS = new Set(['reality-architect-vault-waitlist'])
 // program, and `metadata.list_type` keeps the exact list.
 const GROWTH_PROGRAM: Record<string, string> = {
   'architecture-review': 'frankx-ai-architect',
+  'ai-team-guide': 'frankx-ai-architect',
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -311,13 +315,37 @@ async function sendEmail(payload: Record<string, unknown>) {
   return sent?.id ?? null
 }
 
-function sendReview(email: string, answers: ReviewAnswers | null, withFollowUps: boolean) {
-  return deliverReview({
+// Lists that answer with a first email and, for new contacts, a short scheduled series.
+const SERIES: Record<
+  string,
+  {
+    deliver: (delivery: SeriesDelivery, raw: Record<string, unknown>) => Promise<{ followUps: boolean }>
+    sent: string
+    limited: string
+    /** Keeps the daily limit of one list from using up another's. */
+    limitKey: string
+  }
+> = {
+  'architecture-review': {
+    deliver: (delivery, raw) =>
+      deliverReview({ ...delivery, answers: readAnswers(raw.review), paid: FIELD_GUIDE }),
+    sent: 'Your result is on its way.',
+    limited: 'Three results already went to this address today. Check your inbox and the spam folder.',
+    limitKey: '',
+  },
+  'ai-team-guide': {
+    deliver: (delivery) => deliverGuide(delivery),
+    sent: 'Your guide is on its way.',
+    limited: 'The guide already went to this address three times today. Check your inbox and the spam folder.',
+    limitKey: 'ai-team-guide:',
+  },
+}
+
+function seriesDelivery(email: string, withFollowUps: boolean): SeriesDelivery {
+  return {
     email,
-    answers,
     withFollowUps,
     secret: RESEND_API_KEY ?? '',
-    paid: FIELD_GUIDE,
     send: (message) => sendEmail({ ...message }),
     // Resend documents POST for this: https://resend.com/docs/api-reference/emails/cancel-email
     cancel: async (id) => {
@@ -327,10 +355,10 @@ function sendReview(email: string, answers: ReviewAnswers | null, withFollowUps:
       })
       if (!response.ok) throw new Error(`Cancel failed with status ${response.status}`)
     },
-  })
+  }
 }
 
-const REVIEW_NOT_SENT = 'The email could not be sent. Please try again in a few minutes.'
+const SERIES_NOT_SENT = 'The email could not be sent. Please try again in a few minutes.'
 
 async function sendWelcomeEmail(
   email: string,
@@ -597,6 +625,7 @@ export async function POST(request: NextRequest) {
     }
 
     const config = LIST_CONFIG[listType]
+    const series = SERIES[listType]
 
     // Source metadata describes the signup surface only. Topic subscriptions
     // live exclusively in Resend's native topic state.
@@ -645,21 +674,23 @@ export async function POST(request: NextRequest) {
     }
 
     if (resendResponse.status === 409) {
-      if (listType === 'architecture-review') {
+      if (series) {
         const addressDigest = createHash('sha256').update(email).digest('hex')
-        const { success: allowed } = await reviewResultRatelimit.limit(addressDigest)
+        const { success: allowed } = await reviewResultRatelimit.limit(
+          series.limitKey + addressDigest,
+        )
         if (!allowed) {
           return NextResponse.json(
-            { error: 'Three results already went to this address today. Check your inbox and the spam folder.' },
+            { error: series.limited },
             { status: 429 },
           )
         }
-        // They asked for this result, so send it. Nothing else about their emails changes.
+        // They asked for this email, so send it. Nothing else about their emails changes.
         try {
-          await sendReview(email, readAnswers(raw.review), false)
+          await series.deliver(seriesDelivery(email, false), raw)
         } catch (error) {
-          console.error('Review email error:', error)
-          return NextResponse.json({ error: REVIEW_NOT_SENT }, { status: 502 })
+          console.error('Series email error:', listType, error)
+          return NextResponse.json({ error: SERIES_NOT_SENT }, { status: 502 })
         }
         return NextResponse.json({
           success: true,
@@ -667,7 +698,7 @@ export async function POST(request: NextRequest) {
           updated: false,
           welcomeSent: true,
           followUps: false,
-          message: 'Your result is on its way.',
+          message: series.sent,
         })
       }
       return NextResponse.json({
@@ -691,8 +722,10 @@ export async function POST(request: NextRequest) {
 
     const data = await resendResponse.json().catch(() => ({}))
 
+    // The guide form has an unticked newsletter box. Only a literal `true` counts as a yes.
+    const newsletterTicked = listType === 'ai-team-guide' && raw.newsletter === true
     const configuredTopicKeys = Object.entries(TOPICS)
-      .filter(([, id]) => config.topics.includes(id))
+      .filter(([key, id]) => config.topics.includes(id) || (newsletterTicked && key === 'newsletter'))
       .map(([key]) => key as keyof typeof TOPICS)
     const topicResponse = await updateContactTopics(
       email,
@@ -707,20 +740,20 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    if (listType === 'architecture-review') {
+    if (series) {
       try {
-        const { followUps } = await sendReview(email, readAnswers(raw.review), true)
+        const { followUps } = await series.deliver(seriesDelivery(email, true), raw)
         return NextResponse.json({
           success: true,
-          message: 'Your result is on its way.',
+          message: series.sent,
           subscriber: data.id,
           updated: false,
           welcomeSent: true,
           followUps,
         })
       } catch (error) {
-        console.error('Review email error:', error)
-        return NextResponse.json({ error: REVIEW_NOT_SENT }, { status: 502 })
+        console.error('Series email error:', listType, error)
+        return NextResponse.json({ error: SERIES_NOT_SENT }, { status: 502 })
       }
     }
 

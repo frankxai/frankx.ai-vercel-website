@@ -218,6 +218,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/alchemy', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/resources', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },
+    { url: '/guides/build-your-first-ai-team', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/creators', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/students', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/music-lab', priority: 0.8, changeFrequency: 'weekly' as const },
