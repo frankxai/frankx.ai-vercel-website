@@ -13,8 +13,9 @@ test('every tool has a source, and every guide link resolves to a guide that lin
     const body = read(`content${tool.guide}.mdx`)
     if (tool.id === 'vercel') continue // older guide, outside this series
     assert.ok(body.includes(`<ToolFacts id="${tool.id}" />`), `${tool.id} fact box`)
-    assert.ok(body.includes(vibeStack.hub), `${tool.id} links to the hub`)
   }
+  // The fact box carries the hub link for every guide that renders it.
+  assert.ok(read('components/vibe-stack/ToolFacts.tsx').includes('href={vibeStack.hub}'))
 })
 
 test('rungs name known tools and their example totals are the ones quoted in the post', () => {

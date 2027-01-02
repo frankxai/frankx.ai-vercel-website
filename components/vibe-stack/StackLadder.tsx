@@ -11,7 +11,7 @@ export default function StackLadder({ linkTools = true }: { linkTools?: boolean 
         const total = monthlyTools(rung.preset)
         const last = index === vibeStack.rungs.length - 1
         return (
-          <li key={rung.id} className="relative pl-12 sm:pl-16">
+          <li key={rung.id} className={`relative pl-12 sm:pl-16 ${last ? '' : 'pb-8'}`}>
             {!last ? (
               <span aria-hidden="true" className="absolute bottom-0 left-[15px] top-8 w-px bg-gradient-to-b from-emerald-400/60 to-cyan-400/25 sm:left-[19px]" />
             ) : null}
@@ -23,23 +23,23 @@ export default function StackLadder({ linkTools = true }: { linkTools?: boolean 
             </span>
             <div className="grid gap-x-8 gap-y-4 pb-6 sm:grid-cols-[minmax(0,1fr)_11rem]">
               <div>
-                <p className="font-display text-2xl font-semibold leading-8 tracking-tight text-white sm:leading-10">{rung.name}</p>
+                <h3 className="font-display text-2xl font-semibold leading-8 tracking-tight text-white sm:leading-10">{rung.name}</h3>
                 <p className="mt-1 text-base leading-7 text-white/80">{rung.summary}</p>
                 <p className="mt-3 text-base leading-7 text-white/70">
                   <span className="font-semibold text-white">Proof: </span>
                   {rung.proof}
                 </p>
-                <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+                <ul className="mt-3 flex list-none flex-wrap gap-x-4 p-0">
                   {rung.tools.map((id) => {
                     const tool = getVibeTool(id)
                     return (
                       <li key={id} className="text-sm">
                         {linkTools && tool.guide ? (
-                          <Link href={tool.guide} className="inline-flex min-h-[32px] items-center text-emerald-300 underline decoration-emerald-400/30 underline-offset-4 hover:decoration-emerald-300">
+                          <Link href={tool.guide} className="inline-flex min-h-[44px] min-w-[44px] items-center text-emerald-300 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 underline decoration-emerald-400/30 underline-offset-4 hover:decoration-emerald-300">
                             {tool.name}
                           </Link>
                         ) : (
-                          <span className="inline-flex min-h-[32px] items-center text-white/70">{tool.name}</span>
+                          <span className="inline-flex min-h-[44px] items-center text-white/70">{tool.name}</span>
                         )}
                       </li>
                     )
@@ -51,14 +51,14 @@ export default function StackLadder({ linkTools = true }: { linkTools?: boolean 
                   ${total}
                   <span className="text-sm text-white/60"> / month</span>
                 </p>
-                <div aria-hidden="true" className="mt-2 flex h-1 overflow-hidden rounded-full bg-white/[0.07] sm:justify-end">
+                <div aria-hidden="true" className="mt-2 flex h-1 overflow-hidden rounded-full bg-white/[0.07]">
                   <div className="h-full rounded-full bg-emerald-400" style={{ width: `${(total / max) * 100}%` }} />
                 </div>
                 <p className="mt-2 text-sm leading-5 text-white/60">{rung.example}</p>
               </div>
             </div>
             {rung.moveWhen ? (
-              <p className="mb-8 border-l-2 border-cyan-400/50 pl-4 text-base leading-7 text-white/75">
+              <p className="border-l-2 border-cyan-400/50 pl-4 text-base leading-7 text-white/75">
                 <span className="font-semibold text-cyan-300">Move up when: </span>
                 {rung.moveWhen}
               </p>

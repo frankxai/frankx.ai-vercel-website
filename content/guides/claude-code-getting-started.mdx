@@ -1,6 +1,6 @@
 ---
-title: "Getting started with Claude Code in 2027"
-description: "Install Claude Code, give it a test to run, add one hook that always holds, and keep the monthly cost in view. Checked January 2027."
+title: "Claude Code: install it and make a change you can trust"
+description: "Install Claude Code, give it a test to run, add one hook that runs every time, and keep the monthly cost in view."
 date: "2025-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -42,7 +42,7 @@ It asks you to sign in the first time. You can also use `winget install Anthropi
 
 ## Your first change
 
-**Ask before you edit.** Press Shift+Tab until you reach plan mode. Claude can read everything and change nothing.
+**Ask before you edit.** Press Shift+Tab until you reach plan mode. Claude reads and proposes, and its file edits are blocked until you approve the plan. Shell commands can still run, so read what it asks for.
 
 ```text
 Explain how sign-in works in this project. Name the files.
@@ -102,15 +102,17 @@ It needs `jq` and Prettier. The [hooks guide](https://code.claude.com/docs/en/ho
 
 | Mode | Behaviour | Use it for |
 |---|---|---|
-| Default | Asks before edits and commands | Your first week |
+| Manual (`default` in the settings) | Asks before most edits and commands | Your first week |
 | Accept edits | Edits freely, asks before most commands | Work you are watching |
 | Plan | Reads and proposes | Starting anything large |
-| Auto | A classifier approves safe actions and blocks risky ones | Longer tasks |
+| Auto | A second model checks each action and blocks risky ones | Longer tasks |
 | Bypass permissions | Asks nothing | An isolated container, and nowhere else |
+
+New sessions [start in Auto](https://code.claude.com/docs/en/permission-modes). Press Shift+Tab until the status bar shows manual mode.
 
 ## Keep the cost in view
 
-Type `/usage` to see where you stand. Anthropic reports that enterprise developers average about [$13 per active day](https://code.claude.com/docs/en/costs), or $150 to $250 a month, when billed by use. On Pro and Max you hit a limit instead of a bill.
+Type `/usage` to see where you stand. Anthropic reports that enterprise developers average about [$13 per active day](https://code.claude.com/docs/en/costs), or $150 to $250 a month, when billed by use. On Pro and Max you hit a limit instead of a bill, unless you turn on usage credits.
 
 Start a fresh session for each task, because a long conversation is sent again with every message. For runs without you, set both limits:
 

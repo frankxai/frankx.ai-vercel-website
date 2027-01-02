@@ -9,11 +9,11 @@ import JsonLd from '@/components/seo/JsonLd'
 import StackCostCalculator from '@/components/vibe-stack/StackCostCalculator'
 import StackLadder from '@/components/vibe-stack/StackLadder'
 import { createMetadata, siteConfig } from '@/lib/seo'
-import { vibeStack } from '@/lib/vibe-coding-stack'
+import { readableDate, vibeStack } from '@/lib/vibe-coding-stack'
 
 const title = 'Vibe coding stack 2027: tools, prices and guides'
 const description =
-  'Pick your stage, see what thirteen vibe coding and agentic engineering tools cost in January 2027, and open a guide for each one.'
+  'Pick your stage, see what thirteen vibe coding and agentic engineering tools cost in January 2027, and open the guides.'
 
 export const metadata = createMetadata({
   title,
@@ -29,7 +29,7 @@ const starts = [
   { need: 'My app has real users', go: 'Supabase', href: '/guides/supabase', why: 'Check who can read whose data first.' },
   { need: 'I am afraid to change my app', go: 'Claude Code', href: '/guides/claude-code-getting-started', why: 'Give an agent the repository and a test.' },
   { need: 'I want to charge for it', go: 'Stripe', href: '/guides/stripe-vibe-coded-app', why: 'Handle repeated events before the first sale.' },
-  { need: 'I spend my day reviewing', go: 'gstack', href: '/guides/gstack', why: 'Read what its tests show before you install it.' },
+  { need: 'I want one routine from idea to release', go: 'gstack', href: '/guides/gstack', why: 'See what its own tests support before you install it.' },
 ]
 
 const further = [
@@ -40,7 +40,8 @@ const further = [
   { href: '/blog/claude-code-skills-2026-the-10-you-need', label: 'Ten Claude Code skills to start with' },
 ]
 
-const link = 'text-emerald-300 underline decoration-emerald-400/30 underline-offset-4 hover:decoration-emerald-300'
+const focus = 'rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300'
+const link = `${focus} text-emerald-300 underline decoration-emerald-400/30 underline-offset-4 hover:decoration-emerald-300`
 const h2 = 'font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl'
 const lead = 'mt-4 max-w-2xl text-lg leading-8 text-white/75'
 
@@ -69,7 +70,7 @@ export default function VibeCodingHubPage() {
           <div>
             <h1 className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl">Choose your vibe coding stack for 2027</h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-white/75">
-              Thirteen tools in four stages, from a first prompt to a team of agents. Prices come from each company&apos;s own page and were read on 2 January 2027.
+              Thirteen tools in four stages, from a first prompt to a team of agents. Prices come from each company&apos;s own page and were read on {readableDate(vibeStack.checkedOn)}.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <TrackedLink
@@ -117,8 +118,8 @@ export default function VibeCodingHubPage() {
       </section>
 
       <section aria-labelledby="tools" className="mx-auto max-w-6xl px-5 pt-16 sm:px-6">
-        <h2 id="tools" className={h2}>Every tool, its price and its guide</h2>
-        <p className={lead}>No company in this table pays FrankX for the link.</p>
+        <h2 id="tools" className={h2}>What each tool costs, and where to learn it</h2>
+        <p className={lead}>No company on this list pays FrankX for the link.</p>
         {vibeStack.rungs.map((rung, i) => (
           <section key={rung.id} aria-labelledby={`tools-${rung.id}`} className="mt-10">
             <h3 id={`tools-${rung.id}`} className="text-base font-semibold text-emerald-300">{i + 1}. {rung.name}</h3>
@@ -126,13 +127,13 @@ export default function VibeCodingHubPage() {
               {vibeStack.tools.filter((t) => t.rung === rung.id).map((t) => (
                 <li key={t.id} className="grid gap-x-8 gap-y-2 border-t border-white/10 py-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_9rem]">
                   <div>
-                    <a href={t.url} className="text-lg font-semibold text-white underline decoration-white/25 underline-offset-4 hover:decoration-white">{t.name}</a>
-                    <p className="mt-1 text-base leading-7 text-white/70">{t.job}</p>
+                    <a href={t.url} className={`inline-flex min-h-[44px] items-center text-lg font-semibold text-white underline decoration-white/25 underline-offset-4 hover:decoration-white ${focus}`}>{t.name}</a>
+                    <p className="text-base leading-7 text-white/70">{t.job}</p>
                   </div>
                   <p className="text-base leading-7 text-white"><span className="mr-2 text-sm text-white/65 md:mr-0 md:block">Paid</span>{t.price}</p>
                   <p className="text-base leading-7 text-white/75"><span className="mr-2 text-sm text-white/65 md:mr-0 md:block">Free</span>{t.free}</p>
-                  <p className="text-base leading-7 md:pt-6">
-                    {t.guide ? <Link href={t.guide} className={link}>{t.name} guide</Link> : <a href={t.sources[0]} className={link}>Official pricing</a>}
+                  <p className="text-base leading-7">
+                    {t.guide ? <Link href={t.guide} className={`inline-flex min-h-[44px] items-center ${link}`}>{t.name} guide</Link> : <a href={t.sources[0]} className={`inline-flex min-h-[44px] items-center ${link}`}>Official pricing</a>}
                   </p>
                 </li>
               ))}
@@ -148,7 +149,7 @@ export default function VibeCodingHubPage() {
       </section>
 
       <section aria-labelledby="agentic" className="mx-auto max-w-6xl px-5 pt-16 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
             <h2 id="agentic" className={h2}>From vibe coding to agentic engineering</h2>
             <p className={lead}>Andrej Karpathy named both. In this half-hour talk he explains what has to survive the move: the quality bar professional software already had.</p>
@@ -161,7 +162,7 @@ export default function VibeCodingHubPage() {
             <ul className="mt-4 list-none p-0">
               {further.map((f) => (
                 <li key={f.href} className="border-t border-white/10">
-                  <Link href={f.href} className="flex min-h-[56px] items-center py-3 text-base text-white/85 hover:text-emerald-300">{f.label}</Link>
+                  <Link href={f.href} className={`flex min-h-[56px] items-center py-3 text-base text-white/85 hover:text-emerald-300 ${focus}`}>{f.label}</Link>
                 </li>
               ))}
             </ul>
@@ -172,7 +173,7 @@ export default function VibeCodingHubPage() {
       <section aria-labelledby="beside" className="mx-auto max-w-6xl px-5 pt-24 sm:px-6">
         <h2 id="beside" className={h2}>Beside the stack</h2>
         <p className={lead}>
-          These do jobs the thirteen tools leave open. Disclosure: the three buttons below are affiliate links. If you subscribe through them I may earn a commission at no extra cost to you.
+          These do jobs the thirteen tools leave open.
         </p>
         <div className="max-w-3xl">
         <ArticleRecommendation affiliateId="wispr" article="vibe-coding-hub" title="Wispr Flow">

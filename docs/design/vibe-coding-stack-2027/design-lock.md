@@ -11,3 +11,7 @@ Prices and facts live in data/vibe-coding-stack.json. The hub, the post, the cal
 Change class: additive. New routes are /resources/vibe-coding, /blog/vibe-coding-stack-2027 and nine guides. /guides/claude-code-getting-started keeps its URL and gets new content. The homepage is untouched.
 
 Base revision: 1106135. Frontier Experience Constitution revision: e25fab4c5a0dac2ea8c7b91e9397972f5af4b454. Brand pack revision: 9a5c2897ca4f4117dd652c063f62a932410ca7f6. Screenshots at 390, 768 and 1440 px are in screens/; the pages these link from are in before/.
+
+Review record, 2 January 2027. Three reviewers who did not write the pages read the working tree. Facts: 25 findings, all high and medium ones fixed. Design: 82 of 100 before its fixes, not scored again. Editorial: 73, then 88 of 100 after the rewrite, and the seven remaining wording fixes were applied after that score. All reviewers came from the same provider as the author, so the repository's cross-provider review is still open.
+
+Left open: small text, contrast and breadcrumb wrapping in the shared blog and guide templates, which these pages inherit. Video thumbnails could not load in the build sandbox, so the screenshots show an empty poster frame.

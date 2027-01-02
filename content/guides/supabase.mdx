@@ -1,6 +1,6 @@
 ---
 title: "Supabase: check who can read your app's data"
-description: "Row level security in plain words, the rules to copy, a two-account test, and a prompt that makes your coding agent prove it. Read January 2027."
+description: "Copy the access rules, test them with two accounts, and have your coding agent prove that a stranger cannot read your data."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -10,16 +10,16 @@ keywords: ["Supabase guide", "Supabase row level security", "Supabase RLS vibe c
 ogImage: "/images/blog/vibe-coding-stack-2027/og-supabase.png"
 faqs:
   - question: "What does row level security do?"
-    answer: "It is a rule on a database table that decides which rows each account may read, add, change or delete. The database enforces it, so a mistake in the app cannot skip it."
+    answer: "It is a rule on a database table that decides which rows each account may read, add, change or delete. The database enforces it, so a mistake in the app cannot skip it as long as the app uses the public key."
   - question: "Is the Supabase free plan enough for a live app?"
     answer: "For a test, yes. For a product with users, plan for Pro, from $25 a month. A free project pauses after a week without use and has no backups."
   - question: "Is it safe to have the Supabase public key in my app?"
-    answer: "Yes, if every table it can reach has access rules. The public key is meant to be seen. The service role key skips the rules and must stay on the server."
+    answer: "Yes, if every table it can reach has access rules. The public key is meant to be seen. The secret key, called `service_role` in older projects, skips the rules and must stay on the server."
 ---
 
 Your app has a public key in it. Anyone can open the browser tools and copy it. That is normal, and it is safe as long as the database checks every request against a rule.
 
-Those rules are called row level security. This page is about getting them right, because it is the part of a generated app that can look perfect and be wide open.
+Those rules are called row level security. Without them, a generated app can look finished while anyone with that key reads every row.
 
 <ToolFacts id="supabase" />
 
@@ -53,11 +53,11 @@ create policy "delete own notes" on public.notes
 
 Read it aloud. Visitors who are not signed in (`anon`) get nothing. Signed-in people may act on a row only when the row carries their own id. The `with check` line stops someone from saving a note under another person's name.
 
-Two exceptions catch people. A view skips these rules by default. The `service_role` key skips them always, so it belongs on a server and never in the browser.
+Two exceptions catch people. A view skips these rules by default. The secret key skips them always, so it belongs on a server and never in the browser. Older projects call it the `service_role` key.
 
 ## Test it with two accounts
 
-Create a note as account A. As account B, in a private window, look for it in every list, open its address, then try to change and delete it. Ten minutes, no code.
+Create a note as account A. As account B, in a private window, look for it in every list, open its address, then try to change and delete it. That takes about ten minutes and no code. It checks your screens, which can hide rows the database would still return, so the next step checks the database itself.
 
 Then make the test permanent. Give this to your coding agent:
 
@@ -67,11 +67,13 @@ Use `supabase test new` and run them with `supabase test db`.
 For each table, prove that:
 1. a visitor who is not signed in can read nothing,
 2. account B cannot read, change or delete a row that belongs to account A,
-3. account B cannot add a row that carries account A's id.
-First remove one policy on a local copy and show me the test failing. Then put it back.
+3. account B cannot add a row that carries account A's id,
+4. account A can read and change its own row.
+Then, on a local copy only, replace one policy with `using (true)` and show me
+the account B test failing. Put the policy back.
 ```
 
-The last line matters most. A test you have never seen fail might be testing nothing.
+Watch the test fail once before you trust it. Loosening a rule is the way to do that. Deleting one blocks everybody, so the account B tests would still pass.
 
 <YouTubeEmbed id="PdEutzhsrws" title="Advanced Row Level Security policies, by Supabase (23 minutes, July 2024)" structuredData={false} className="my-10" />
 
@@ -83,13 +85,13 @@ Supabase also publishes instructions for agents. Install them with `npx skills a
 
 ## Before you launch
 
-Work through Supabase's own [production list](https://supabase.com/docs/guides/deployment/going-into-prod). Four items are easy to miss:
+Work through Supabase's [production list](https://supabase.com/docs/guides/deployment/going-into-prod) and its [security checklist](https://supabase.com/docs/guides/security/production-checklist). Four things are easy to miss:
 
 - Open the Security Advisor and clear what it finds.
-- Set up your own email sender. Even then, the starting limit is 30 messages an hour.
+- Set up your own email sender. The built-in one sends 2 messages an hour on every plan. Your own starts at 30 an hour.
 - Move to Pro before you have customers. It adds daily backups, kept for 7 days.
 - Leave the spend cap on. It is on by default.
 
-## When to add the next tool
+## Run these tests on every change
 
 When these tests exist, something should run them on every change. That is [stage three](/resources/vibe-coding): [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) working in your repository, with the tests deciding what gets in. If you take payments, read the [Stripe guide](/guides/stripe-vibe-coded-app) next.

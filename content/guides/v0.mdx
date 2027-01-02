@@ -1,6 +1,6 @@
 ---
 title: "v0: prompt an interface and ship it as a pull request"
-description: "Use v0 with GitHub so every change is a commit you can review, and avoid the preview variable that fails in production. Prices read January 2027."
+description: "Turn a prompt into commits and a pull request you can review, and avoid the variable that works in preview and fails in production."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -23,7 +23,7 @@ If pull requests are new to you, [Lovable](/guides/lovable) asks less on day one
 
 <ToolFacts id="v0" />
 
-## Your first hour
+## Import a repository and ask for one screen
 
 **Import a repository you know.** Starting from an existing Next.js project lets v0 use the components you have.
 
@@ -37,7 +37,7 @@ Each row opens the invoice. Keyboard users can do everything a mouse can.
 Use sample data for now and put it in one file, so I can swap it out.
 ```
 
-The four states are the useful part of that prompt. A screen with only the happy state has to be built twice.
+Keep all four states in the prompt. Otherwise a customer may be the first to see the empty or broken screen.
 
 **Open the branch menu.** It shows the preview, the changed lines, the pull request and the checks. Read the changed lines once, even if half of it is unfamiliar. Look for files you did not expect.
 
@@ -55,6 +55,6 @@ v0 writes the screen and the code behind it. You connect the database and the si
 
 On the free and Plus plans, check the setting for training on your content. Business is the plan that opts out by default.
 
-## When to add the next tool
+## Hand the work behind the screen to an agent
 
-Keep v0 for screens. Bring in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when the work moves behind them, to tests, background jobs and data. Both can work on the same repository, on their own branches. The [Vercel path](/guides/vercel) explains the hosting side, and the [vibe coding hub](/resources/vibe-coding) has the whole map.
+Keep v0 for screens. Bring in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when the work moves behind them, to tests, background jobs and data. Both can work on the same repository, on their own branches. Vercel's [Hobby plan page](https://vercel.com/docs/plans/hobby) lists what free hosting includes.

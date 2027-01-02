@@ -4606,7 +4606,7 @@
     },
     {
       "href": "/blog/vibe-coding-stack-2027",
-      "title": "The vibe coding stack for 2027, with real prices",
+      "title": "The vibe coding stack for 2027: 13 tools, priced by stage",
       "description": "Thirteen tools in four stages, from a first prompt to a team of coding agents, with January 2027 prices and a calculator for what each change costs.",
       "tags": [
         "Vibe Coding",
@@ -6552,7 +6552,7 @@
     {
       "href": "/guides/bolt",
       "title": "Bolt: a free first app with a database you can move out",
-      "description": "Start free with Bolt, keep token use under control, and check the access rules it writes for apps without sign-in. Prices read January 2027.",
+      "description": "Test an idea on the free plan, make your tokens last, and check the access rules Bolt writes when an app has no sign-in.",
       "tags": [
         "bolt",
         "vibe-coding",
@@ -6626,8 +6626,8 @@
     },
     {
       "href": "/guides/claude-code-getting-started",
-      "title": "Getting started with Claude Code in 2027",
-      "description": "Install Claude Code, give it a test to run, add one hook that always holds, and keep the monthly cost in view. Checked January 2027.",
+      "title": "Claude Code: install it and make a change you can trust",
+      "description": "Install Claude Code, give it a test to run, add one hook that runs every time, and keep the monthly cost in view.",
       "tags": [
         "claude-code",
         "claude",
@@ -6679,7 +6679,7 @@
     {
       "href": "/guides/codex",
       "title": "Codex: set up OpenAI's coding agent in one hour",
-      "description": "Install Codex, write a useful AGENTS.md, understand its default limits, and use it to review another agent's work. Prices read January 2027.",
+      "description": "Install Codex, write an AGENTS.md that helps, understand its default limits, and have it review another agent's work.",
       "tags": [
         "codex",
         "openai",
@@ -6799,7 +6799,7 @@
     {
       "href": "/guides/grok-build-cursor",
       "title": "Grok Build: what changed when Cursor was renamed",
-      "description": "Cursor became Grok Build on 30 November 2026. What moved, what the $8 and $30 plans include, and how to carry your rules over. Read January 2027.",
+      "description": "Cursor became Grok Build on 30 November 2026. See what moved, which plan you need, and how to carry your rules over.",
       "tags": [
         "grok-build",
         "cursor",
@@ -6961,7 +6961,7 @@
     {
       "href": "/guides/lovable",
       "title": "Lovable: build a first app and check who can read it",
-      "description": "Build a first app with Lovable, connect GitHub on the free plan, and test the access rules before you invite anyone. Prices read January 2027.",
+      "description": "Plan a first app, connect GitHub on the free plan, and find out what a stranger can read before you invite anyone.",
       "tags": [
         "lovable",
         "vibe-coding",
@@ -7066,7 +7066,7 @@
     {
       "href": "/guides/replit-agent",
       "title": "Replit Agent: a first app with a separate live database",
-      "description": "Use Replit Agent with separate development and production databases, plan the bill, and learn what a rollback leaves untouched. Read January 2027.",
+      "description": "Build on a test database, publish to a separate live one, keep the bill predictable, and learn what a rollback leaves untouched.",
       "tags": [
         "replit",
         "vibe-coding",
@@ -7090,7 +7090,7 @@
     {
       "href": "/guides/stripe-vibe-coded-app",
       "title": "Stripe: take payments in an app you built with AI",
-      "description": "Add Stripe to a generated app without granting access twice: sandbox keys, signed webhooks, a duplicate check and a test list. Read January 2027.",
+      "description": "Take payments without granting access twice: sandbox keys, signed webhooks, a duplicate check and seven tests to run first.",
       "tags": [
         "stripe",
         "payments",
@@ -7114,7 +7114,7 @@
     {
       "href": "/guides/supabase",
       "title": "Supabase: check who can read your app's data",
-      "description": "Row level security in plain words, the rules to copy, a two-account test, and a prompt that makes your coding agent prove it. Read January 2027.",
+      "description": "Copy the access rules, test them with two accounts, and have your coding agent prove that a stranger cannot read your data.",
       "tags": [
         "supabase",
         "row-level-security",
@@ -7140,7 +7140,7 @@
     {
       "href": "/guides/v0",
       "title": "v0: prompt an interface and ship it as a pull request",
-      "description": "Use v0 with GitHub so every change is a commit you can review, and avoid the preview variable that fails in production. Prices read January 2027.",
+      "description": "Turn a prompt into commits and a pull request you can review, and avoid the variable that works in preview and fails in production.",
       "tags": [
         "v0",
         "vercel",

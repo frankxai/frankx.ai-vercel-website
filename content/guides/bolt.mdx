@@ -1,6 +1,6 @@
 ---
 title: "Bolt: a free first app with a database you can move out"
-description: "Start free with Bolt, keep token use under control, and check the access rules it writes for apps without sign-in. Prices read January 2027."
+description: "Test an idea on the free plan, make your tokens last, and check the access rules Bolt writes when an app has no sign-in."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -12,7 +12,7 @@ faqs:
   - question: "How much does Bolt cost in 2027?"
     answer: "Pro starts at $25 a month with 10 million tokens. Teams is $30 a seat. The free plan has 300,000 tokens a day, up to 1 million a month, with Bolt branding. Prices were read on bolt.new on 2 January 2027."
   - question: "Can I move my Bolt database to my own Supabase account?"
-    answer: "Yes. Bolt Database runs on Supabase, and you can claim it into your own Supabase account. The move goes one way."
+    answer: "Yes, on a Pro or Teams plan. Bolt Database runs on Supabase, and you can claim it into your own Supabase account. The move goes one way."
   - question: "Why does Bolt use so many tokens?"
     answer: "Bolt reads your project files as well as your prompt, so a larger project costs more for each message. Plan first, remove unused files, and use the buttons for publishing and undoing, which cost no tokens."
 ---
@@ -21,7 +21,7 @@ Bolt is a good place to find out whether an idea is worth $25. The free plan has
 
 <ToolFacts id="bolt" />
 
-## Your first hour
+## Build it in three steps you can test
 
 **Start in Plan mode.** You can switch it on from the home page before the first prompt. It answers and plans without changing code, and it can read your database structure without touching it.
 
@@ -51,9 +51,9 @@ The full list is on Bolt's [token page](https://support.bolt.new/prompting/maxim
 
 ## The rule to look for
 
-Bolt switches on row level security for tables it creates, and new tables have been private by default since 14 December 2026. There is one case to check by hand. If your app has no sign-in, Bolt may write rules that let any visitor read, change or delete data, because that is the only way the app can work.
+Bolt switches on row level security for tables it creates, and new tables have been private by default since 14 December 2026. There is one case to check by hand. If your app has no sign-in, Bolt may write rules that let any visitor read, change or delete data, because it cannot tell one visitor from another.
 
-For a public poll that may be fine. For a contact form it is a leak. Ask:
+Open rules may be fine for a public poll. On a contact form, they let a visitor read everyone's messages. Ask for add-only rules there. To see what you have now, send this:
 
 ```text
 Which tables can a visitor who is not signed in read, change or delete?
@@ -62,6 +62,6 @@ Show me the rule for each. Do not change anything.
 
 Then open the Security page, which checks the database on every plan. Paid plans can also audit the whole project from the Publish menu, without using tokens. Leave the files in `supabase/migrations` alone. They are the record of how your database was built.
 
-## When to add the next tool
+## Move the database into your own account
 
-Claim the database into your own [Supabase](/guides/supabase) account when the data starts to matter. The move is one way, so do it on purpose. Bring in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when you want tests. The [vibe coding hub](/resources/vibe-coding) has the other builders side by side.
+Claim the database into your own [Supabase](/guides/supabase) account when the data starts to matter. That needs a Pro or Teams plan. The move is one way, so do it on purpose. Bring in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when you want tests.

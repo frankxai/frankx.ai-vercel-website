@@ -1,6 +1,6 @@
 ---
 title: "Codex: set up OpenAI's coding agent in one hour"
-description: "Install Codex, write a useful AGENTS.md, understand its default limits, and use it to review another agent's work. Prices read January 2027."
+description: "Install Codex, write an AGENTS.md that helps, understand its default limits, and have it review another agent's work."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -80,8 +80,6 @@ For each problem, give the file, the line, and the input that triggers it.
 If you cannot describe the input, leave it out.
 ```
 
-The last line removes most of the noise.
-
-## When to add the next tool
+## Run Codex without a person watching
 
 `codex exec` runs without a person, so it can work in your automated checks. Before you start several agents at once, read [stage four on the hub](/resources/vibe-coding) and decide who checks whom. [gstack](/guides/gstack) gives Codex a fixed review routine, and [this article](/blog/maker-checker-cross-vendor-agent-verification-2027) covers the two-vendor setup.

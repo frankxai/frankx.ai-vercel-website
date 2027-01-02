@@ -1,6 +1,6 @@
 ---
 title: "Replit Agent: a first app with a separate live database"
-description: "Use Replit Agent with separate development and production databases, plan the bill, and learn what a rollback leaves untouched. Read January 2027."
+description: "Build on a test database, publish to a separate live one, keep the bill predictable, and learn what a rollback leaves untouched."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -14,16 +14,16 @@ faqs:
   - question: "Can Replit Agent delete my production data?"
     answer: "Replit documents that the agent has read-only access to the production database. Structure changes go live when you publish, after you review them. Keep your own backup all the same."
   - question: "Does a Replit rollback restore my live data?"
-    answer: "No. Rolling back to a checkpoint restores files and chat context, and optionally the development database. The production database is separate and uses point-in-time recovery."
+    answer: "No. Rolling back to a checkpoint restores files and chat context. If the checkpoint has a restore point, it restores the development database too. The production database is separate and uses point-in-time recovery."
 ---
 
-Most app builders give you one database, and you test on the same data your customers use. Replit gives you two by default. The agent works on the development copy, and it can only read the production one.
+Replit keeps two databases. The agent works on the development copy. Publishing creates a separate production one, which the agent can only read.
 
 That one design choice is my reason to pick it for anything that will hold records you cannot lose.
 
 <ToolFacts id="replit" />
 
-## Your first hour
+## Plan, build one piece, publish early
 
 **Start with `/plan`.** It gives you a plan to correct before the agent starts on files.
 
@@ -37,7 +37,7 @@ Tell me which part you expect to be hardest, and build that part first.
 
 **Build one piece, then look for the checkpoint.** Replit saves one as the agent works. It holds your files and the chat, and it can hold a restore point for the development database.
 
-**Publish early, with nothing important in it.** When you publish, Replit compares the two databases and shows the structure changes it is about to make. Read that list the first time, while it is short. Later it is the most useful screen in the product.
+**Publish early, with nothing important in it.** When you publish, Replit compares the two databases and shows the structure changes it is about to make. Read that list the first time, while it is short. Later it is your last chance to catch a deleted column before customers do.
 
 <YouTubeEmbed id="IPQxZ42omZY" title="Your first app on Replit, full walkthrough, by Matt Palmer (15 minutes, July 2025)" structuredData={false} className="my-10" />
 
@@ -55,13 +55,13 @@ Name the file or screen. Say what must stay as it is. Say what done looks like. 
 |---|---|
 | Files | Restored |
 | Chat context | Restored |
-| Development database | Restored if you choose it |
+| Development database | Restored too, if the checkpoint has a restore point. Later changes to it are lost. |
 | Production database | Untouched. Use point-in-time recovery. |
 
 Replit documents this on its [checkpoint page](https://docs.replit.com/core-concepts/agent/checkpoints-and-rollbacks). Try it once on purpose: add a row to the live database, roll back, and see that the row is still there. You want to learn that on a quiet day.
 
-## When to add the next tool
+## Bring in GitHub and a second agent
 
 Connect GitHub when a second person joins, or when you want another agent to read the code. Replit can import a repository and push to one. From there, [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) can write the tests that Replit Agent did not.
 
-Run the two-account test from the [Supabase guide](/guides/supabase) before you invite anyone. It works on any app with sign-in. The [vibe coding hub](/resources/vibe-coding) compares Replit with the other builders.
+Run the two-account test from the [Supabase guide](/guides/supabase) before you invite anyone. It works on any app with sign-in.

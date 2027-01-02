@@ -1,9 +1,14 @@
 import Link from 'next/link'
-import { getVibeTool, vibeStack } from '@/lib/vibe-coding-stack'
+import { getVibeTool, readableDate, vibeStack } from '@/lib/vibe-coding-stack'
 
-const checked = new Date(`${vibeStack.checkedOn}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-})
+const checked = readableDate(vibeStack.checkedOn)
+
+/** Names a source by its page, so two pages on one site do not read the same. */
+function pageName(source: string) {
+  const { hostname, pathname } = new URL(source)
+  const page = pathname.split('/').filter(Boolean).pop()?.replace(/-/g, ' ')
+  return `${hostname.replace('www.', '')}${page ? ` (${page})` : ''}`
+}
 
 /** The same facts in the same order on every tool guide: price, where things live, what breaks first. */
 export default function ToolFacts({ id }: { id: string }) {
@@ -51,7 +56,7 @@ export default function ToolFacts({ id }: { id: string }) {
         {tool.sources.map((source, i) => (
           <span key={source}>
             {i > 0 ? (i === tool.sources.length - 1 ? ' and ' : ', ') : ''}
-            <a href={source} className="text-white/80 underline underline-offset-4">{new URL(source).hostname.replace('www.', '')}</a>
+            <a href={source} className="text-white/80 underline underline-offset-4">{pageName(source)}</a>
           </span>
         ))}
         . No affiliate link.

@@ -3,6 +3,11 @@ import data from '../data/vibe-coding-stack.json' with { type: 'json' }
 // Every price on the hub, the calculator, the flagship post and the tool guides' fact boxes comes from this one file.
 export const vibeStack = data
 
+/** "2 January 2027", for every place that shows when prices were read. */
+export function readableDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+}
+
 export type VibeTool = (typeof data.tools)[number]
 export type VibeRung = (typeof data.rungs)[number]
 export type LineItem = 'builder' | 'agent' | 'second' | 'database' | 'hosting' | 'monitoring'

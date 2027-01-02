@@ -81,7 +81,7 @@
       "job": "Full-stack prototypes with a database on every plan",
       "price": "$25 a month", "free": "300,000 tokens a day, 1 million a month",
       "code": "In Bolt, with GitHub sync on every change",
-      "data": "Bolt Database, which you can move to your own Supabase",
+      "data": "Bolt Database, which you can move to your own Supabase on a paid plan",
       "hosting": "Bolt or Netlify",
       "breaksFirst": "Tokens. Bolt reads the project before it changes it, so a bigger project costs more per prompt.",
       "sources": ["https://bolt.new/pricing", "https://support.bolt.new/bolt-cloud/database", "https://support.bolt.new/prompting/maximizing-token-efficiency"]
@@ -121,7 +121,7 @@
       "sources": ["https://developers.openai.com/codex/pricing", "https://developers.openai.com/codex/agent-approvals-security"]
     },
     {
-      "id": "grok-build", "name": "Grok Build", "maker": "SpaceXSI, formerly Cursor", "rung": "engineer", "guide": "/guides/grok-build-cursor", "url": "https://cursor.com",
+      "id": "grok-build", "name": "Grok Build", "maker": "SpaceX, which bought Cursor's maker in August 2026", "rung": "engineer", "guide": "/guides/grok-build-cursor", "url": "https://cursor.com",
       "job": "The editor formerly called Cursor, plus a terminal agent",
       "price": "$30 a month for Premium", "free": "Limited use",
       "code": "Your repository", "data": "Whatever your project connects to", "hosting": "Wherever you deploy",
@@ -131,9 +131,9 @@
     {
       "id": "vercel", "name": "Vercel", "maker": "Vercel", "rung": "engineer", "guide": "/guides/vercel", "url": "https://vercel.com",
       "job": "Hosting with a preview link for every pull request",
-      "price": "$25 a month for Pro", "free": "Hobby, with fixed monthly limits",
+      "price": "$25 a month for Pro", "free": "Hobby, for personal or non-commercial use only",
       "code": "Connects to your repository", "data": "Whatever your project connects to", "hosting": "Vercel",
-      "breaksFirst": "Limits. Going over a Hobby limit can pause the project for 30 days.",
+      "breaksFirst": "The free plan. Hobby is for non-commercial use, and going over a limit can pause your whole team.",
       "sources": ["https://vercel.com/pricing", "https://vercel.com/docs/plans/hobby"]
     },
     {

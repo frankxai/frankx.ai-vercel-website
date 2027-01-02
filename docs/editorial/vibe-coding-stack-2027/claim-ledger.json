@@ -254,14 +254,14 @@
   },
   {
     "id": "C24",
-    "claim": "Vercel: paid $25 a month for Pro; free Hobby, with fixed monthly limits",
+    "claim": "Vercel: paid $25 a month for Pro; free Hobby, for personal or non-commercial use only",
     "location": "hub table, ToolFacts, guide",
     "source_url": "https://vercel.com/pricing",
     "source_type": "primary",
     "verified_at": "2027-01-02T00:00:00Z",
-    "status": "verified",
+    "status": "corrected",
     "evidence_quote": "",
-    "correction": ""
+    "correction": "Independent review asked about commercial use. The terms limit Hobby to personal or non-commercial use."
   },
   {
     "id": "C25",
@@ -402,9 +402,9 @@
     "source_url": "https://github.com/garrytan/gstack",
     "source_type": "primary",
     "verified_at": "2027-01-01T00:00:00Z",
-    "status": "verified",
+    "status": "corrected",
     "evidence_quote": "",
-    "correction": ""
+    "correction": "The 27 runs were releases that went wrong. 23 against 21 is too close to tell apart."
   },
   {
     "id": "C38",
@@ -486,12 +486,122 @@
   {
     "id": "C45",
     "claim": "Managed Payments 3.5% is charged on top of card fees",
-    "location": "not published",
-    "source_url": "https://docs.stripe.com/payments/managed-payments",
+    "location": "content/guides/stripe-vibe-coded-app.mdx",
+    "source_url": "https://stripe.com/managed-payments/pricing",
     "source_type": "primary",
     "verified_at": "2027-01-02T00:00:00Z",
-    "status": "open",
+    "status": "corrected",
     "evidence_quote": "",
-    "correction": "Not confirmed, so the guide states only the listed 3.5%."
+    "correction": "Draft listed 3.5% as if it stood alone. It is charged on top of standard card fees, so 6.4% + $0.30."
+  },
+  {
+    "id": "C46",
+    "claim": "Stripe can send two different events for one object",
+    "location": "content/guides/stripe-vibe-coded-app.mdx",
+    "source_url": "https://docs.stripe.com/webhooks",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": "The draft only covered the same event id twice, and removed the id on failure. Now one transaction and a repeatable grant."
+  },
+  {
+    "id": "C47",
+    "claim": "With row level security on and no policy, no data is accessible",
+    "location": "content/guides/supabase.mdx",
+    "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": "The draft removed a policy to make the test fail, which cannot fail it. Now it loosens one."
+  },
+  {
+    "id": "C48",
+    "claim": "Lovable has no one-step move to your own Supabase",
+    "location": "content/guides/lovable.mdx",
+    "source_url": "https://docs.lovable.dev/features/cloud",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": ""
+  },
+  {
+    "id": "C49",
+    "claim": "Claiming a Bolt database needs a Pro or Teams plan",
+    "location": "content/guides/bolt.mdx",
+    "source_url": "https://support.bolt.new/integrations/supabase",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": ""
+  },
+  {
+    "id": "C50",
+    "claim": "A Replit rollback also restores the development database when the checkpoint has a restore point",
+    "location": "content/guides/replit-agent.mdx",
+    "source_url": "https://docs.replit.com/core-concepts/agent/checkpoints-and-rollbacks",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": "The draft called it optional."
+  },
+  {
+    "id": "C51",
+    "claim": "gstack: 151 serious bugs left by /review against 177 by plain Claude on 30 pull requests, lead not proven",
+    "location": "content/guides/gstack.mdx",
+    "source_url": "https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-29-capy-review-new-pull-requests-results/README.md",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": ""
+  },
+  {
+    "id": "C52",
+    "claim": "gstack removed five commands",
+    "location": "content/guides/gstack.mdx",
+    "source_url": "https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": "The draft said two."
+  },
+  {
+    "id": "C53",
+    "claim": "Claude Code sessions start in Auto; plan mode blocks file edits but not shell commands",
+    "location": "content/guides/claude-code-getting-started.mdx",
+    "source_url": "https://code.claude.com/docs/en/permission-modes",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": ""
+  },
+  {
+    "id": "C54",
+    "claim": "SpaceX bought Anysphere, the maker of Cursor",
+    "location": "data/vibe-coding-stack.json",
+    "source_url": "https://cursor.com/blog/joining-spacex",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "corrected",
+    "evidence_quote": "",
+    "correction": "The draft said \"formerly Cursor\"."
+  },
+  {
+    "id": "C55",
+    "claim": "CI workflow, December 2026, pull_request runs on agent/, claude/ and codex/ branches: 393 success, 71 failure, 281 cancelled, 2 action_required. First failed step was the dependency audit in 57 of 71",
+    "location": "content/blog/vibe-coding-stack-2027.mdx",
+    "source_url": "https://github.com/frankxai/frankx.ai-vercel-website/actions/workflows/ci.yml",
+    "source_type": "primary",
+    "verified_at": "2027-01-02T00:00:00Z",
+    "status": "verified",
+    "evidence_quote": "",
+    "correction": "Counted through the GitHub API on 2 January 2027. Cancelled runs are left out of the 464."
   }
 ]

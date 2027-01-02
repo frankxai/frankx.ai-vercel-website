@@ -12,36 +12,39 @@ faqs:
   - question: "What is gstack?"
     answer: "A free, MIT-licensed set of skills for Claude Code, Codex and other coding agents, written by Garry Tan, President and CEO of Y Combinator. It adds commands for questioning an idea, planning, reviewing code and opening a pull request."
   - question: "Does gstack make a coding agent better?"
-    answer: "For some jobs. Its published tests support the deploy command. The review command beat one plain review and trailed four plain reviews. For several planning commands the results are mixed or unclear."
+    answer: "For some jobs. Its published tests show a clear benefit for one command, /land-and-deploy, and only when a release goes wrong. The review command has a small, unproven lead over a plain review. For several planning commands the results are mixed or unclear."
   - question: "Does gstack send usage data?"
-    answer: "New installs count usage by default, and in Europe it asks first. Run gstack-config set telemetry off to stop it."
+    answer: "New installs count usage by default, and in Europe it asks first. Run ~/.claude/skills/gstack/bin/gstack-config set telemetry off to stop it."
 ---
 
-Most agent toolkits tell you they work. gstack publishes its tests, including the ones where plain Claude did as well or better, and it removed two commands after losing. That makes it the easiest toolkit to judge before you install it.
+gstack publishes its tests, including the ones where plain Claude did as well or better, and it has removed [five commands](https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md) that did not beat a plain request or cost more for the same result. You can judge it before you install it.
 
 Everything here is from the project's [README](https://github.com/garrytan/gstack) for version 1.117.0.0, read on 1 January 2027. I have not run the tests again.
 
 <ToolFacts id="gstack" />
 
-## The three commands to start with
+## Four commands, and what the tests say
 
 | Command | What it does | What the tests say |
 |---|---|---|
+| `/land-and-deploy` | Merges a change and releases it | Of 27 releases that went wrong, 23 ended well. Without it, 9 did. With two plain sentences of instruction, 21 did, which is too close to call. |
 | `/office-hours` | Questions your idea and writes a design document | 4 good results of 8, against 5 of 8 without it |
-| `/review` | Looks for serious bugs and fixes those it can prove. It does not commit. | Better than one plain review, behind four |
-| `/gstack-ship` | Runs tests, scans for keys, opens a pull request | No benefit shown yet |
+| `/review` | Looks for serious bugs and fixes those it can prove. It does not commit. | A small lead over one plain review, not proven. Against four plain reviews, unclear. |
+| `/gstack-ship` | Runs tests, scans for keys, opens a pull request | No benefit shown. Plain Claude did too well for the comparison to be worth running. |
 
 In Codex the commands start with `$` instead of `/`.
 
-The strongest result belongs to a fourth. With `/land-and-deploy`, 23 of 27 releases ended well, against 9 without it. Two plain sentences of instruction got 21. That is worth remembering whenever you are about to install something.
+Use `/review` if you want problems found and repaired in one run. If an agent releases for you, try the two plain sentences before `/land-and-deploy`. I would skip the other two until the tests show a gain.
 
 ## What a review costs
 
 <ReviewCostChart />
 
-The README calls the result against four plain reviews unclear. It also says `/review` repaired 29 of its 35 problems and that none of those came back. If you want problems found and fixed in one step, that repair is the reason to choose it. If you only want them found, ask for plain reviews.
+These numbers are from version 1.116.2.0. In a [newer test on 30 pull requests](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-29-capy-review-new-pull-requests-results/README.md), `/review` left 151 serious bugs and plain Claude left 177 at about the same cost. The project calls that lead small and not proven. It calls the result against four plain reviews unclear.
 
-An earlier test had both catch the same 7 bugs on 11 pull requests, at $9.36 for that version of `/review` and $0.58 for the plain one. Costs have moved a lot between versions, so read the current README before you decide.
+The README also says `/review` repaired 29 of its 35 problems and that none of those came back. If you want problems found and fixed in one step, that repair is the reason to choose it. If you only want them found, ask for plain reviews.
+
+An earlier test had both catch the same 7 bugs on 11 pull requests, at $9.36 each for that version of `/review` and $0.58 each for the plain one. Costs have moved a lot between versions, so read the current README before you decide.
 
 <YouTubeEmbed id="wkv2ifxPpF8" title="How to make Claude Code your AI engineering team, by Y Combinator (22 minutes)" structuredData={false} className="my-10" />
 
@@ -61,16 +64,16 @@ For Codex, clone it to `~/gstack` and run `./setup --host codex`.
 Read `setup` before you run it. It is a script from the internet with access to your machine, and that habit matters more than this one tool. Then decide on usage data:
 
 ```bash
-gstack-config set telemetry off
+~/.claude/skills/gstack/bin/gstack-config set telemetry off
 ```
 
 One more thing to know: `/review` may send your code to a second agent, Codex or Claude Code, under your own login. For client work, check that you are allowed to.
 
 ## A one-week trial
 
-Choose ten pull requests you would have reviewed anyway. Give five a plain review and five `/review`. For each, write down the cost, the real problems found, and the minutes you spent reading. Divide cost and minutes by the problems you fixed.
+Run both reviews on the same five pull requests, each from a clean copy. Write down the cost, the real problems found and your minutes. Price your minutes at your hourly rate, add the cost, and divide by the real problems found. Five is a small sample, so treat a close result as a tie.
 
-Keep gstack if your number is better. This costs a few dollars, and it beats any opinion, including mine.
+Keep gstack if its number is clearly better. At the published prices, both reviews on five pull requests cost about $9.
 
 ## When to use something else
 

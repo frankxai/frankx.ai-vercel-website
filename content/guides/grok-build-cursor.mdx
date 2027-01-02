@@ -1,6 +1,6 @@
 ---
 title: "Grok Build: what changed when Cursor was renamed"
-description: "Cursor became Grok Build on 30 November 2026. What moved, what the $8 and $30 plans include, and how to carry your rules over. Read January 2027."
+description: "Cursor became Grok Build on 30 November 2026. See what moved, which plan you need, and how to carry your rules over."
 date: "2027-01-02"
 updated: "2027-01-02"
 author: "FrankX"
@@ -17,7 +17,7 @@ faqs:
     answer: "In the desktop app, .mdc files in .cursor/rules work as before. The terminal version also reads that folder, along with .grok/rules and .claude/rules. AGENTS.md works in both."
 ---
 
-Half the tool lists you will read this year still say Cursor. The product is alive and has a new name. On 30 November 2026 [Cursor became Grok Build](https://grok.com/news/cursor-is-now-grok-build), after its maker was acquired in August.
+If a tool list recommends Cursor, look for Grok Build. It is the same product under a new name. On 30 November 2026 [Cursor became Grok Build](https://grok.com/news/cursor-is-now-grok-build), after SpaceX bought its maker, Anysphere, in August.
 
 Here is what changed for someone with a project open.
 
@@ -37,11 +37,11 @@ Two commands help if you use more than one agent. `/resume-claude` and `/resume-
 
 ## Choose the plan by the models you need
 
-Plus costs $8 a month and runs only the company's own models. It leaves out cloud agents, automations, the Bugbot reviewer and your own API keys. Premium costs $30, adds all of those, and opens models from other labs at their list price, paid from prepaid credit.
+Plus costs $8 a month and runs only the company's own models. It leaves out cloud agents, automations, the Bugbot reviewer and your own API keys. Premium costs $30, adds cloud agents, automations and Bugbot, and opens models from other labs at their list price, paid from prepaid credit.
 
 So the question is whether you want Claude or GPT models inside the editor. If you do, the real price is $30 plus what they use. Super at $100 and Ultra at $200 raise the limits.
 
-## Your first hour
+## Set up the terminal version and your rules
 
 **Install the terminal version beside the editor.**
 
@@ -71,14 +71,16 @@ _Recorded under the old name. It explains why each cloud agent gets its own comp
 
 ## Check the sandbox
 
-In the desktop app, Auto-review is the default. It sandboxes commands when it can and blocks network access until your settings open it. In the terminal, the sandbox is a separate setting, and its default is off. Turn it on for a project:
+In the desktop app, Auto-review is the default. It sandboxes commands when it can and blocks network access until your settings open it. In the terminal, the sandbox is a separate setting, and its default is off. Turn it on for one session:
 
 ```bash
 grok --sandbox workspace
 ```
 
+To keep it on, set the profile under `[sandbox]` in your own `config.toml`. The [settings reference](https://docs.grok.com/build/settings/reference) has the format.
+
 The `.cursorignore` file hides files from the agent. The documentation says it is not a security boundary, so keep real secrets out of the folder.
 
-## When to add the next tool
+## Stay, or try the same task elsewhere
 
-If you loved Cursor for the editor, stay. If you now do most of your work by handing over whole tasks, try the same task in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex), which start at $20, and compare the pull requests. The [vibe coding hub](/resources/vibe-coding) has all three in one table.
+If you loved Cursor for the editor, stay. If you now do most of your work by handing over whole tasks, try the same task in [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex), which start at $20, and compare the pull requests.
