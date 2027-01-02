@@ -97,6 +97,17 @@ export async function GET() {
 
 The site combines enterprise-grade AI architecture (multi-agent orchestration, MCP, agentic SDLC) with creative practice (AI music production, content systems, practical creator workflows). Frank translates lessons from enterprise-scale AI/cloud work into free, personal-scale tooling for creators, individuals, and families. Independent project. Not affiliated with, endorsed by, or sponsored by Oracle.
 
+## Start here (routing index)
+The eight links most questions resolve to. Everything below this section is the full map, including the AI Architecture & Blueprints index.
+- [For AI architects](${SITE_URL}/for/architects): Multi-agent production topologies, progressive disclosure retrieval and cross-harness verification
+- [Agent teams](${SITE_URL}/playbooks): Build order from a first agent to a crew that runs in production
+- [MCP quick connect](${SITE_URL}/mcp): Connect an agent to this site; read-only endpoint, copyable snippets for Claude Code, Codex, OpenCode, Hermes, Cursor, Grok and Antigravity
+- [Agent studio](${SITE_URL}/agent-studio): A scripted AG-UI run with a human approval gate; no model is called
+- [Skills](${SITE_URL}/skills): Reusable SKILL.md modules for Claude Code and other agents
+- [Books](${SITE_URL}/books): Frank Riemer's books, free to read online
+- [Music](${SITE_URL}/music): Songs and releases
+- [Work with Frank](${SITE_URL}/build): The product ladder; each page states its own price and availability
+
 ## Work with Frank
 ${buildServicesLlmsSection(SITE_URL)}
 
@@ -233,7 +244,9 @@ ${journalLinks}
 - [API catalog (RFC 9727)](${SITE_URL}/.well-known/api-catalog): Linkset (application/linkset+json) of those same reads.
 - Unknown /api paths return application/problem+json (RFC 9457). The code is api_route_not_found. The resolution points at the RFC 9727 catalog.
 - [MCP endpoint](${SITE_URL}/api/mcp): Read-only Model Context Protocol server (Streamable HTTP, no key). Tools: frankx_search_site, frankx_get_article, frankx_list_products, frankx_list_offers, frankx_recommend_offer, frankx_prepare_enquiry. The last one prepares a message for a person to send; no tool sends, books or pays. Anonymous POST is limited to 30 requests per minute per address; a 429 means wait and retry. Claude Code: \`claude mcp add --transport http frankx ${SITE_URL}/api/mcp\`
-- [MCP server card](${SITE_URL}/api/mcp/server-card): application/mcp-server-card+json. It names the transport. Tools stay on the live server.
+- [MCP quick connect](${SITE_URL}/mcp): Human page with the endpoint, a connect snippet per client, the tool list and the protocol revisions answered (2026-07-28 through server/discover; 2025-11-25, 2025-06-18 and 2025-03-26 through initialize).
+- [MCP server card](${SITE_URL}/.well-known/mcp/server-card.json): application/mcp-server-card+json, also served at ${SITE_URL}/api/mcp/server-card. It names the transport. Tools stay on the live server.
+- [Agent studio event stream](${SITE_URL}/api/agent/agui): POST a scenario id for a scripted AG-UI run over server-sent events. Sample mode only; no model is called.
 - [AI catalog (SEP-2127)](${SITE_URL}/.well-known/ai-catalog.json): Domain discovery entry pointing at that server card.
 - [Markdown export](${SITE_URL}/api/md?path=/blog/agentic-ai-roadmap-2025): Any article as plain markdown; replace the path with /blog/<slug>
 
