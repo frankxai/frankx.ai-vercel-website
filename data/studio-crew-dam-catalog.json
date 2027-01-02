@@ -1,0 +1,168 @@
+{
+  "schema": "studio-crew-dam-catalog.v1",
+  "updatedAt": "2027-01-02",
+  "brand": "frankx",
+  "gdriveDamRoot": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/",
+  "gdriveSyncStatus": {
+    "state": "blocked_oauth_scope",
+    "detail": "rclone Google Drive write returned HTTP 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT; Frank-owned OAuth scope renewal required before automated push.",
+    "owner": "frank"
+  },
+  "palette": {
+    "obsidian": "#0a0a0b",
+    "panel": "#0c0d11",
+    "emerald": "#10b981",
+    "cyan": "#06b6d4",
+    "amber": "#f59e0b",
+    "violet": "#a78bfa"
+  },
+  "twoLayerRule": "Raster studio plates carry mood, likeness, and spatial lighting; technical labels, metrics, and routing arrows live strictly in sentence-case inline SVG components/blog/ArchitectureDiagram.tsx.",
+  "assets": [
+    {
+      "id": "sunrise-spaceport-robot-expedition",
+      "sourceFilename": "Sunrise Spaceport Robot Expedition-1.png",
+      "role": "flagship-hero-plate",
+      "characters": ["mini-frank", "core-cast", "expedition-bots"],
+      "derivative": "/images/blog/studio-2027/spaceport-expedition-hero.webp",
+      "infoGeniusRecipe": "Wide sunrise depth, cool horizon + warm deck highlights; pair with eval or roadmap SVG overlay.",
+      "assignedUsage": "Multi-agent roadmap and autonomous field-guide headers"
+    },
+    {
+      "id": "coastal-innovation-promenade",
+      "sourceFilename": "Futuristic Coastal Innovation Promenade-4.png",
+      "role": "editorial-hero-plate",
+      "characters": ["mini-frank", "collaborators"],
+      "derivative": "/images/blog/studio-2027/coastal-innovation-promenade-hero.webp",
+      "infoGeniusRecipe": "Airy daylight architectural line; keep title hook crisp in bottom-left dark glass pill.",
+      "assignedUsage": "Creator architecture, studio economics, and European AI builder essays"
+    },
+    {
+      "id": "mars-dome-library-lounge",
+      "sourceFilename": "Mars Dome Library Lounge-3.png",
+      "role": "editorial-hero-plate",
+      "characters": ["mini-frank", "library-bots"],
+      "derivative": "/images/blog/studio-2027/mars-dome-library-hero.webp",
+      "infoGeniusRecipe": "Warm dome interior + orbital contrast; ideal for knowledge systems, RAG, and research essays.",
+      "assignedUsage": "Research hub features, memory systems, and long-horizon knowledge architecture"
+    },
+    {
+      "id": "holographic-spaceship-lab-workshop",
+      "sourceFilename": "Holographic Spaceship Lab Workshop-2.png",
+      "role": "flagship-hero-plate",
+      "characters": ["mini-frank", "core-cast", "collaborators"],
+      "derivative": "/images/blog/studio-2027/holographic-lab-workshop-hero.webp",
+      "infoGeniusRecipe": "Signature dark-meets-hologram lighting; pair with routing-economics SVG diagram.",
+      "assignedUsage": "Flagship 1: /blog/cost-per-verified-outcome-multi-model-routing-2027"
+    },
+    {
+      "id": "frankx-archive-10",
+      "sourceFilename": "FrankX-Archive-10.png",
+      "role": "archive-series-plate",
+      "characters": ["mini-frank"],
+      "derivative": null,
+      "infoGeniusRecipe": "Curated archival visual reserve for Wave 3 series headers; encode via scripts/blog-visual-pipeline.mjs.",
+      "assignedUsage": "Reserve master plate"
+    },
+    {
+      "id": "frankx-archive-14",
+      "sourceFilename": "FrankX-Archive-14.png",
+      "role": "archive-series-plate",
+      "characters": ["mini-frank"],
+      "derivative": null,
+      "infoGeniusRecipe": "Curated archival visual reserve for Wave 3 series headers; encode via scripts/blog-visual-pipeline.mjs.",
+      "assignedUsage": "Reserve master plate"
+    },
+    {
+      "id": "frankx-archive-15",
+      "sourceFilename": "FrankX-Archive-15.png",
+      "role": "archive-series-plate",
+      "characters": ["mini-frank"],
+      "derivative": null,
+      "infoGeniusRecipe": "Curated archival visual reserve for Wave 3 series headers; encode via scripts/blog-visual-pipeline.mjs.",
+      "assignedUsage": "Reserve master plate"
+    },
+    {
+      "id": "frankx-archive-17",
+      "sourceFilename": "FrankX-Archive-17.png",
+      "role": "archive-series-plate",
+      "characters": ["mini-frank"],
+      "derivative": null,
+      "infoGeniusRecipe": "Curated archival visual reserve for Wave 3 series headers; encode via scripts/blog-visual-pipeline.mjs.",
+      "assignedUsage": "Reserve master plate"
+    },
+    {
+      "id": "study-core-2026-10-09",
+      "sourceFilename": "study-core-2026-10-09-v1.png",
+      "role": "materials-study-reference",
+      "characters": ["core-cast"],
+      "derivative": "/images/blog/studio-2027/core-crew-materials-study-hero.webp",
+      "infoGeniusRecipe": "Lighting/material benchmark for consistent brushed-alloy, ceramic, and warm-key lighting across crew renders.",
+      "assignedUsage": "Core crew material reference and studio editorial headers"
+    },
+    {
+      "id": "study-external-2026-10-09",
+      "sourceFilename": "study-external-2026-10-09-v1.png",
+      "role": "external-lookdev-reference",
+      "characters": ["collaborators"],
+      "derivative": null,
+      "infoGeniusRecipe": "Look-dev benchmark comparing exterior atmosphere and depth separation.",
+      "assignedUsage": "Look-dev reference plate (not directly published)"
+    },
+    {
+      "id": "meaningful-creation-studio-concept",
+      "sourceFilename": "FrankX-Meaningful-Creation-Studio-Concept.png",
+      "role": "flagship-hero-plate",
+      "characters": ["mini-frank", "core-cast"],
+      "derivative": "/images/blog/studio-2027/frankx-studio-architect-workbench-hero.webp",
+      "infoGeniusRecipe": "Night workbench + Amsterdam canal glow; pair with maker-checker-loop SVG diagram.",
+      "assignedUsage": "Flagship 2: /blog/maker-checker-cross-vendor-agent-verification-2027"
+    },
+    {
+      "id": "studio-motion-clip-20261118",
+      "sourceFilename": "hf_20261118_234921_c2f30d0f-2a3f-461f-84f6-fdeb0ea4133d.mp4",
+      "role": "motion-broll-source",
+      "characters": ["mini-frank", "core-cast"],
+      "derivative": null,
+      "infoGeniusRecipe": "Short motion clip for social teaser cuts and poster frame extraction via scripts/blog-visual-pipeline.mjs --ingest.",
+      "assignedUsage": "Motion teaser asset & poster-frame source"
+    },
+    {
+      "id": "mini-frank-canonical-likeness",
+      "sourceFilename": "Mini-Frank-Canonical-Likeness.png",
+      "userAlias": "Mini-Frank-Canonical-Likeness (1).png",
+      "role": "canonical-identity-sheet",
+      "characters": ["mini-frank"],
+      "derivative": "/images/blog/studio-2027/crew/mini-frank-canonical-likeness.webp",
+      "infoGeniusRecipe": "Locked face, hair, glasses, and wardrobe proportions reference for every future image/video generation.",
+      "assignedUsage": "Canonical Mini-Frank likeness reference"
+    },
+    {
+      "id": "mini-frank-core-cast",
+      "sourceFilename": "Mini-Frank-Core-Cast.png",
+      "userAlias": "Mini-Frank-Core-Cast (2).png",
+      "role": "canonical-cast-sheet",
+      "characters": ["mini-frank", "ceramic-bot", "copper-bot", "coral-lobster"],
+      "derivative": "/images/blog/studio-2027/crew/mini-frank-core-cast.webp",
+      "infoGeniusRecipe": "Locked ensemble silhouettes and material cues (ceramic matte, brushed copper, coral shell) for thumbnails and series art.",
+      "assignedUsage": "Canonical ensemble cast reference"
+    },
+    {
+      "id": "mini-frank-studio-story-reference",
+      "sourceFilename": "Mini-Frank-Studio-Story-Reference.png",
+      "role": "flagship-hero-plate",
+      "characters": ["mini-frank", "core-cast"],
+      "derivative": "/images/blog/studio-2027/eval-driven-agent-harnesses-2027-hero.webp",
+      "infoGeniusRecipe": "Bright engineering studio framing; pair with eval-harness-pipeline SVG diagram.",
+      "assignedUsage": "Flagship 3: /blog/eval-driven-agent-harnesses-2027"
+    },
+    {
+      "id": "holographic-teamwork-at-sunset",
+      "sourceFilename": "Holographic Teamwork at Sunset.png",
+      "role": "flagship-hero-plate",
+      "characters": ["mini-frank", "core-cast", "collaborators"],
+      "derivative": "/images/blog/studio-2027/context-engineering-memory-budgets-2027-hero.webp",
+      "infoGeniusRecipe": "Warm sunset glow with translucent layered workspace; pair with context-budget-layers SVG diagram.",
+      "assignedUsage": "Flagship 4: /blog/context-engineering-memory-budgets-2027"
+    }
+  ]
+}
