@@ -20,6 +20,13 @@ export interface OutboundLink {
 
 export const outboundLinks: OutboundLink[] = [
   {
+    slug: 'openart',
+    destination: 'https://openart.ai',
+    label: 'OpenArt',
+    category: 'tool',
+    description: 'Official fallback. Issued Tolt affiliate destination lives only in data/affiliate/programs.json.',
+  },
+  {
     slug: 'circle',
     destination: 'https://circle.so/pricing',
     label: 'Circle',

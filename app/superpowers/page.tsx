@@ -44,7 +44,7 @@ import {
 
 import superpowersData from '@/data/tools/superpowers.json'
 import programsData from '@/data/affiliate/programs.json'
-import { programToRecord, sponsorDecision } from '@/lib/tools/record'
+import { programToRecord, sponsorDecision, toolSlug } from '@/lib/tools/record'
 
 const categoryIcons: Record<string, any> = {
   'content-creation': FileText,
@@ -566,6 +566,11 @@ export default function SuperpowersPage() {
                     <tbody className="divide-y divide-slate-800/50 text-slate-300">
                       {payingPrograms.map((p: any, idx: number) => {
                         const decision = sponsorDecision(programToRecord(p))
+                        const linkHref = decision.sponsored
+                          ? p.useHop
+                            ? `/go/${toolSlug(p.tool)}`
+                            : decision.href
+                          : undefined
                         return (
                         <tr key={idx} className="hover:bg-slate-900/10 transition-colors">
                           <td className="px-6 py-4 font-semibold text-white">{p.tool}</td>
@@ -574,9 +579,9 @@ export default function SuperpowersPage() {
                           <td className="px-6 py-4 font-mono text-xs">{p.recurring}</td>
                           <td className="px-6 py-4 text-xs">{p.network}</td>
                           <td className="px-6 py-4">
-                            {decision.sponsored && decision.href ? (
+                            {linkHref ? (
                               <a
-                                href={decision.href}
+                                href={linkHref}
                                 target="_blank"
                                 rel={decision.rel}
                                 className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 font-semibold"

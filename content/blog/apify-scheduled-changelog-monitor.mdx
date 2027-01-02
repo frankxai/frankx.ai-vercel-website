@@ -59,3 +59,7 @@ Read the exact dataset for each completed run. Record its run ID before processi
 Test three changes against your first snapshot before enabling the schedule. Add one entry, edit a previously seen entry and simulate an empty output. You should see one new release, one correction and one collection issue. Reprocess the same run ID and confirm it yields the same stored comparison without a duplicate review item.
 
 The first week needs very little machinery. Keep one task, one baseline and one place where someone can inspect the result. For more control over how jobs are launched, recovered or exposed to an agent, see [Apify MCP vs the Actor API](/blog/apify-mcp-vs-actor-api).
+
+<ArticleRecommendation affiliateId="apify" article="apify-scheduled-changelog-monitor" title="Schedule a weekly Apify changelog task">
+Start with one approved public changelog, keep the first verified dataset as your baseline, and alert on empty runs separately from quiet weeks.
+</ArticleRecommendation>

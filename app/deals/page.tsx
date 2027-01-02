@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Info, ShieldCheck } from 'lucide-react'
 import programs from '@/data/affiliate/programs.json'
 import weeklyDeals from '@/data/affiliate/weekly-deals.json'
-import { resolveProgramDestination } from '@/lib/affiliates/resolve-destination'
+import { resolveDealLink } from '@/lib/affiliates/deal-link'
 import { getCommercialBlogPosts } from '@/lib/blog'
 import { createMetadata } from '@/lib/seo'
 
@@ -27,26 +27,7 @@ export const metadata = createMetadata({
 export default function DealsPage() {
   const buyerGuides = getCommercialBlogPosts()
   const resolvedPartners = weeklyDeals.partners.map((partner) => {
-    const resolved = resolveProgramDestination(partner.id, programs.programs, {
-      name: partner.partner,
-      url: partner.officialUrl,
-    })
-    const isSponsored = Boolean(resolved?.sponsored)
-    const targetHref = isSponsored && resolved ? resolved.href : partner.officialUrl
-    const isExternal = targetHref.startsWith('http')
-    const rel = isSponsored
-      ? isExternal
-        ? 'sponsored noopener noreferrer'
-        : 'sponsored'
-      : 'noopener noreferrer'
-
-    return {
-      partner,
-      isSponsored,
-      targetHref,
-      isExternal,
-      rel,
-    }
+    return { partner, ...resolveDealLink(partner, programs.programs) }
   })
 
   const activeAffiliateCount = resolvedPartners.filter((item) => item.isSponsored).length
@@ -106,7 +87,7 @@ export default function DealsPage() {
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {resolvedPartners.map(({ partner, isSponsored, targetHref, isExternal, rel }) => (
+          {resolvedPartners.map(({ partner, isSponsored, targetHref, isExternal, rel, disclosure }) => (
             <article
               key={partner.id}
               className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-emerald-500/30"
@@ -139,9 +120,7 @@ export default function DealsPage() {
                   {partner.verifiedPricingNote}
                 </p>
                 <p className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-white/45">
-                  {isSponsored
-                    ? partner.affiliateDisclosure
-                    : 'Editorial link: referral verification exceeded the 45-day check window, so this link currently goes directly to the vendor site without affiliate attribution.'}
+                  {disclosure}
                 </p>
               </div>
 

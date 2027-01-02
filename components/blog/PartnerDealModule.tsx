@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight, CheckCircle2, Clock, Info } from 'lucide-react'
 import programs from '@/data/affiliate/programs.json'
 import weeklyDeals from '@/data/affiliate/weekly-deals.json'
-import { resolveProgramDestination } from '@/lib/affiliates/resolve-destination'
+import { resolveDealLink } from '@/lib/affiliates/deal-link'
 
 interface PartnerDealModuleProps {
   partnerId: string
@@ -13,24 +13,15 @@ export function PartnerDealModule({ partnerId, note }: PartnerDealModuleProps) {
   const partner = weeklyDeals.partners.find((p) => p.id === partnerId)
   if (!partner) return null
 
-  const resolved = resolveProgramDestination(partner.id, programs.programs, {
-    name: partner.partner,
-    url: partner.officialUrl,
-  })
-  const isSponsored = Boolean(resolved?.sponsored)
-  const targetHref = isSponsored && resolved ? resolved.href : partner.officialUrl
-  const isExternal = targetHref.startsWith('http')
-  const rel = isSponsored
-    ? isExternal
-      ? 'sponsored noopener noreferrer'
-      : 'sponsored'
-    : 'noopener noreferrer'
+  const { isSponsored, targetHref, isExternal, rel, disclosure, checkDue } = resolveDealLink(partner, programs.programs)
 
   const statusLabel = isSponsored
     ? partner.currentOfferStatus === 'active'
       ? 'Partner program active'
       : 'Affiliate link active'
-    : 'Editorial link · check due'
+    : checkDue
+      ? 'Editorial link · check due'
+      : 'Plain vendor link'
 
   return (
     <aside className="my-8 rounded-2xl border border-white/[0.1] bg-[#111216] p-6">
@@ -74,9 +65,7 @@ export function PartnerDealModule({ partnerId, note }: PartnerDealModuleProps) {
         {partner.verifiedPricingNote}
       </p>
       <p className="mt-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[11px] leading-relaxed text-white/55">
-        {isSponsored
-          ? partner.affiliateDisclosure
-          : 'Editorial link: referral verification exceeded the 45-day check window, so this link currently goes directly to the vendor site without affiliate attribution.'}
+        {disclosure}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
