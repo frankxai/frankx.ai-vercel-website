@@ -1,6 +1,7 @@
 import { htmlToMarkdown, resolveAgentTarget } from '@/lib/agent-ready'
 import { agentNotFoundResponse } from '@/lib/agent-not-found'
 import { isProtectedRoute, isSelfGatedPage } from '@/lib/agent-ready/protected'
+import { xMarkdownForPath } from '@/lib/x-drops-markdown'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,6 +48,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       404,
     )
   }
+
+  // Drop pages are written from the catalog, so an agent gets the commands and
+  // the prompt without the site navigation. Deep links (?drop=, ?post=) still
+  // go through the page, which resolves them.
+  const xMarkdown = target.search ? null : xMarkdownForPath(path)
+  if (xMarkdown) return markdown(xMarkdown, 200, 'public, max-age=300')
 
   const res = await fetch(target, {
     headers: { accept: 'text/html', 'user-agent': 'StarlightMarkdown/1.0' },

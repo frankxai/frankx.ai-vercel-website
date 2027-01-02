@@ -141,3 +141,53 @@ test('/api/md distinguishes existing routes from unknown routes', async () => {
   const bodyExisting = await resExisting.text()
   assert.match(bodyExisting, /Content type not supported for markdown export/)
 })
+
+test('/x drops are complete for agents: markdown, negotiated page, JSON and route index', async () => {
+  const { GET, HEAD } = await import('../../app/api/md/route.ts')
+  const { GET: getPageMarkdown } = await import('../../app/agent-md/[[...slug]]/route.ts')
+  const { GET: getJson } = await import('../../app/x/drops.json/route.ts')
+  const { X_DROPS } = await import('../../data/x-drops.ts')
+  const { enumerateRoutes } = await import('../../lib/route-enumeration.mjs')
+  const hrefs = new Set(enumerateRoutes().map((route) => route.href))
+
+  const catalog = await getJson().json()
+  assert.equal(catalog.count, X_DROPS.length)
+  const hub = await (await GET(new Request('https://www.frankx.ai/api/md?path=/x'))).text()
+
+  for (const drop of X_DROPS) {
+    const res = await GET(new Request(`https://www.frankx.ai/api/md?path=/x/${drop.slug}`))
+    assert.equal(res.status, 200, drop.slug)
+    assert.equal(res.headers.get('content-type'), 'text/markdown; charset=utf-8')
+    const body = await res.text()
+    assert.ok(body.startsWith(`# ${drop.title}\n`), drop.slug)
+    for (const part of [drop.githubUrl, drop.copyablePrompt, drop.installCommand ?? '', ...drop.guideSteps]) {
+      assert.ok(body.includes(part), `${drop.slug}: markdown is missing ${part.slice(0, 60)}`)
+    }
+
+    const negotiated = await getPageMarkdown(new Request(`https://www.frankx.ai/agent-md/x/${drop.slug}`), {
+      params: Promise.resolve({ slug: ['x', drop.slug] }),
+    })
+    assert.equal(await negotiated.text(), body, `${drop.slug}: both markdown addresses must agree`)
+
+    const entry = catalog.drops.find((item) => item.slug === drop.slug)
+    assert.equal(entry.prompt, drop.copyablePrompt)
+    assert.ok(hub.includes(entry.markdownUrl), `${drop.slug}: missing from the markdown list`)
+    assert.ok(hrefs.has(`/x/${drop.slug}`), `${drop.slug}: missing from sitemap and site search`)
+  }
+
+  const head = await HEAD(new Request(`https://www.frankx.ai/api/md?path=/x/${X_DROPS[0].slug}`, { method: 'HEAD' }))
+  assert.equal(head.status, 200)
+  assert.equal(await head.text(), '')
+  const missing = await GET(new Request('https://www.frankx.ai/api/md?path=/x/not-a-drop'))
+  assert.equal(missing.status, 404)
+})
+
+test('/x install commands name their agent and run without a prompt', async () => {
+  const { X_DROPS } = await import('../../data/x-drops.ts')
+  for (const { slug, installCommand } of X_DROPS) {
+    if (!installCommand?.includes('skills add')) continue
+    assert.match(installCommand, / -a \S+/, `${slug}: name the agent, or an agent without a terminal hangs`)
+    assert.match(installCommand, / -y$/, `${slug}: needs -y to finish without a prompt`)
+    assert.doesNotMatch(installCommand, /--list/, `${slug}: --list installs nothing`)
+  }
+})
