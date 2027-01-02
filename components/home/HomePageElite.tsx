@@ -21,6 +21,7 @@ import { FounderStory } from '@/components/home/FounderStory'
 import { MindPalaceAtlas } from '@/components/home/MindPalaceAtlas'
 import { SignalRouteSelector } from '@/components/home/SignalRouteSelector'
 import { FeaturedTrackPlayer } from '@/components/home/FeaturedTrackPlayer'
+import { InvitationLayer } from '@/components/home/InvitationLayer'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
 
 // ============================================================================
@@ -532,6 +533,15 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                 <span className="text-balance">Meet the projects</span>
               </Link>
             </div>
+
+            <Link
+              href="#invitation"
+              onClick={() => trackEvent('hero_cta_click', { type: 'invitation' })}
+              className="inline-flex w-fit items-center gap-2 rounded-md text-base font-medium text-white/80 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-emerald-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50"
+            >
+              Have a project in mind? Work with me
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
 
             <p className="max-w-xl text-[11px] leading-5 text-white/70">
               Independent project by former Oracle AI architect Frank Riemer. Not affiliated with,
@@ -1597,6 +1607,9 @@ export default function HomePageElite({
       <div className="relative z-10 overflow-x-hidden">
         {/* 1-3. Hero with featured track */}
         <Hero featuredTrack={featuredTrack} />
+
+        {/* 3b. Invitation layer: three ways to work with Frank (Direction A) */}
+        <InvitationLayer />
 
         {/* 4. Authority bar */}
         <AuthorityBar />
