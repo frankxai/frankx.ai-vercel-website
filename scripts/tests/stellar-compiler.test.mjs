@@ -217,6 +217,25 @@ test('link: validity windows drop facts that do not hold at the compile instant'
   assert.equal(dropReason(before, 'vault.refund-policy-2027'), 'not-yet-valid')
 })
 
+test('link: a validity bound that is present but unreadable drops the atom', () => {
+  const packet = compile([
+    atom('open'),
+    atom('null-bounds', { validFrom: null, validTo: null }),
+    atom('bad-to', { validTo: 'not-a-date' }),
+    atom('bad-from', { validFrom: 'soon' }),
+    atom('empty-to', { validTo: '' }),
+    atom('numeric-to', { validTo: 1_830_000_000_000 }),
+  ])
+  // An absent bound means "no bound". A broken one must not be read the same way, or a
+  // dated fact would ship as a permanent one.
+  assert.deepEqual(ids(packet.included), ['null-bounds', 'open'])
+  for (const id of ['bad-to', 'bad-from', 'empty-to', 'numeric-to']) {
+    assert.equal(dropReason(packet, id), 'invalid', id)
+  }
+  assert.match(packet.dropped.find((entry) => entry.id === 'bad-to').detail, /validTo is not a date/)
+  assert.match(packet.dropped.find((entry) => entry.id === 'bad-from').detail, /validFrom is not a date/)
+})
+
 // ------------------------------------------------------------------ tier and evict
 
 test('budget: used tokens never exceed the ceiling and every atom is accounted for once', () => {
@@ -233,9 +252,15 @@ test('budget: used tokens never exceed the ceiling and every atom is accounted f
         const label = `${preset.id}/${boundary}/${budgetTokens}`
         assert.ok(packet.usedTokens <= budgetTokens, label)
         assert.equal(packet.remainingTokens, budgetTokens - packet.usedTokens, label)
-        assert.equal(packet.usedTokens, packet.included.reduce((sum, entry) => sum + entry.tokens, 0), label)
+        const atomTokens = packet.included.reduce((sum, entry) => sum + entry.tokens, 0)
+        assert.equal(packet.usedTokens, atomTokens + packet.separatorTokens, label)
         assert.equal(
-          packet.usedTokens,
+          packet.separatorTokens,
+          Math.ceil((Math.max(0, packet.included.length - 1) * 2) / 4),
+          `${label}: one blank line between neighbours, two bytes each`,
+        )
+        assert.equal(
+          atomTokens,
           MEMORY_TIERS.reduce((sum, tier) => sum + packet.perTier[tier].tokens, 0),
           label,
         )
@@ -256,17 +281,48 @@ test('budget: used tokens never exceed the ceiling and every atom is accounted f
 })
 
 test('budget: the ceiling is exact, one token under it evicts', () => {
+  // 40 + 60 tokens of atoms, plus one token for the blank line between them.
   const atoms = [atom('a', { tokens: 40 }), atom('b', { tokens: 60 })]
-  const exact = compile(atoms, { budgetTokens: 100 })
-  assert.equal(exact.usedTokens, 100)
+  const exact = compile(atoms, { budgetTokens: 101 })
+  assert.equal(exact.usedTokens, 101)
+  assert.equal(exact.separatorTokens, 1)
   assert.equal(exact.remainingTokens, 0)
   assert.equal(exact.dropped.length, 0)
-  const under = compile(atoms, { budgetTokens: 99 })
+  const under = compile(atoms, { budgetTokens: 100 })
   assert.equal(under.included.length, 1)
+  assert.equal(under.separatorTokens, 0)
   assert.equal(under.dropped[0].reason, 'over-budget')
-  assert.ok(under.usedTokens <= 99)
+  assert.ok(under.usedTokens <= 100)
   // A fractional budget is floored, never rounded up.
   assert.equal(compile(atoms, { budgetTokens: 99.9 }).budgetTokens, 99)
+})
+
+test('budget: the packet body, blank lines included, fits the ceiling under the same estimate', () => {
+  // Three one-token atoms do not fit a budget of three: the two blank lines between
+  // them are four more bytes, which is a fourth token.
+  const atoms = [atom('a', { text: 'abcd' }), atom('b', { text: 'efgh' }), atom('c', { text: 'ijkl' })]
+  const tight = compile(atoms, { budgetTokens: 3 })
+  assert.equal(tight.included.length, 2)
+  assert.equal(tight.separatorTokens, 1)
+  assert.equal(tight.usedTokens, 3)
+  assert.ok(estimateTokens(tight.text) <= 3)
+  assert.equal(tight.dropped.length, 1)
+  assert.equal(tight.dropped[0].reason, 'over-budget')
+
+  const roomy = compile(atoms, { budgetTokens: 4 })
+  assert.equal(roomy.included.length, 3)
+  assert.equal(roomy.usedTokens, 4)
+  assert.equal(estimateTokens(roomy.text), 4)
+
+  // Holds at every budget for atoms of uneven length, not only at the worked example.
+  const uneven = Array.from({ length: 12 }, (_, index) =>
+    atom(`m${index}`, { text: 'x'.repeat(1 + ((index * 5) % 11)), salience: (index % 7) / 10 }),
+  )
+  for (let budgetTokens = 0; budgetTokens <= 40; budgetTokens += 1) {
+    const packet = compile(uneven, { budgetTokens })
+    assert.ok(estimateTokens(packet.text) <= packet.usedTokens, `budget ${budgetTokens}: body within its own account`)
+    assert.ok(packet.usedTokens <= budgetTokens, `budget ${budgetTokens}: account within the ceiling`)
+  }
 })
 
 test('evict: higher score wins the budget, and a smaller atom may still fit after a skip', () => {

@@ -127,7 +127,10 @@ export interface CompiledStellarPacket {
   version: 1
   targetBoundary: TargetBoundary
   budgetTokens: number
+  /** Every included atom's tokens plus `separatorTokens`. Never more than `budgetTokens`. */
   usedTokens: number
+  /** What the blank lines between included atoms cost. Zero for a packet of one atom or none. */
+  separatorTokens: number
   remainingTokens: number
   spineLimitBytes: number
   spineBytes: number
@@ -182,6 +185,17 @@ export function utf8Bytes(text: string): number {
  */
 export function estimateTokens(text: string): number {
   return Math.ceil(utf8Bytes(text) / 4)
+}
+
+/** Included atoms are joined by one blank line. */
+const PACKET_SEPARATOR = '\n\n'
+
+/**
+ * The blank lines between atoms are bytes the model reads, so the budget pays for them.
+ * Charged for the whole packet at once: n atoms have n - 1 separators.
+ */
+function separatorTokensFor(atomCount: number): number {
+  return atomCount > 1 ? Math.ceil(((atomCount - 1) * utf8Bytes(PACKET_SEPARATOR)) / 4) : 0
 }
 
 export function isPrivacyAllowed(privacy: PrivacyClass, boundary: TargetBoundary): boolean {
@@ -327,6 +341,13 @@ function invalidReason(atom: MemoryAtom): string | null {
     return 'salience must be between 0 and 1'
   }
   if (parseInstant(atom.recordedAt) === null) return 'recordedAt is not a date'
+  // A bound that is present must be readable. Treating a broken `validTo` as "no end"
+  // would turn a dated fact into a permanent one.
+  for (const key of ['validFrom', 'validTo'] as const) {
+    const bound: unknown = atom[key]
+    if (bound === undefined || bound === null) continue
+    if (typeof bound !== 'string' || parseInstant(bound) === null) return `${key} is not a date`
+  }
   return null
 }
 
@@ -537,13 +558,17 @@ export function compileStellarPacket(
   const candidates = cleared.map((atom) => prepare(atom, terms, nowMs, halfLifeDays, weights))
 
   const included: IncludedAtom[] = []
-  let usedTokens = 0
+  let atomTokens = 0
   let spineBytes = 0
+
+  // What the next atom may cost: the budget, less the atoms already in, less the blank
+  // lines the packet will hold once that atom joins it.
+  const roomForNext = (): number => budget - atomTokens - separatorTokensFor(included.length + 1)
 
   const admit = (candidate: Candidate, form: 'passage' | 'index'): void => {
     const rendered = form === 'passage' ? candidate.passage : (candidate.index as string)
     const tokens = form === 'passage' ? candidate.passageTokens : candidate.indexTokens
-    usedTokens += tokens
+    atomTokens += tokens
     included.push({
       id: candidate.atom.id,
       tier: candidate.atom.tier,
@@ -571,11 +596,12 @@ export function compileStellarPacket(
       })
       continue
     }
-    if (usedTokens + candidate.passageTokens > budget) {
+    const room = roomForNext()
+    if (candidate.passageTokens > room) {
       dropped.push({
         id: candidate.atom.id,
         reason: 'over-budget',
-        detail: `needs ${candidate.passageTokens} tokens, ${budget - usedTokens} left`,
+        detail: `needs ${candidate.passageTokens} tokens, ${Math.max(0, room)} left`,
       })
       continue
     }
@@ -586,19 +612,22 @@ export function compileStellarPacket(
   // 6. evict: best score first; a passage that does not fit may still leave its index line
   const rest = candidates.filter((candidate) => candidate.atom.tier !== 'L0').sort(byScore)
   for (const candidate of rest) {
-    const remaining = budget - usedTokens
-    if (candidate.passageTokens <= remaining) {
+    const room = roomForNext()
+    if (candidate.passageTokens <= room) {
       admit(candidate, 'passage')
-    } else if (candidate.index !== null && candidate.indexTokens <= remaining) {
+    } else if (candidate.index !== null && candidate.indexTokens <= room) {
       admit(candidate, 'index')
     } else {
       dropped.push({
         id: candidate.atom.id,
         reason: 'over-budget',
-        detail: `needs ${candidate.passageTokens} tokens, ${remaining} left`,
+        detail: `needs ${candidate.passageTokens} tokens, ${Math.max(0, room)} left`,
       })
     }
   }
+
+  const separatorTokens = separatorTokensFor(included.length)
+  const usedTokens = atomTokens + separatorTokens
 
   included.sort((left, right) => {
     const tierOrder = MEMORY_TIERS.indexOf(left.tier) - MEMORY_TIERS.indexOf(right.tier)
@@ -634,6 +663,7 @@ export function compileStellarPacket(
     targetBoundary,
     budgetTokens: budget,
     usedTokens,
+    separatorTokens,
     remainingTokens: budget - usedTokens,
     spineLimitBytes,
     spineBytes,
@@ -641,7 +671,7 @@ export function compileStellarPacket(
     included,
     dropped,
     perTier,
-    text: included.map((atom) => atom.rendered).join('\n\n'),
+    text: included.map((atom) => atom.rendered).join(PACKET_SEPARATOR),
     packetHash,
   }
 }

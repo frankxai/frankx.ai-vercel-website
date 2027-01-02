@@ -205,7 +205,7 @@ export default function StellarSimulator() {
           role="img"
           aria-label={`Token use by tier. ${MEMORY_TIERS.map(
             (tier) => `${TIER_LABEL[tier]} ${formatNumber(packet.perTier[tier].tokens)} tokens`,
-          ).join(', ')}. ${formatNumber(packet.remainingTokens)} tokens unused.`}
+          ).join(', ')}. Blank lines between atoms ${formatNumber(packet.separatorTokens)} tokens. ${formatNumber(packet.remainingTokens)} tokens unused.`}
           className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-white/10"
         >
           {MEMORY_TIERS.map((tier) => (
@@ -227,6 +227,11 @@ export default function StellarSimulator() {
               <span className="font-mono text-white/90">{formatNumber(packet.perTier[tier].tokens)}</span>
             </li>
           ))}
+          {/* The blank lines between atoms are charged too, so the tiers and this line add up to the total. */}
+          <li className="flex items-center gap-2">
+            Blank lines between atoms
+            <span className="font-mono text-white/90">{formatNumber(packet.separatorTokens)}</span>
+          </li>
         </ul>
       </div>
 
