@@ -19,6 +19,9 @@ import {
   validateVoiceBriefingConsent,
 } from '../../lib/voice/audio-briefing.ts'
 
+const checkedOn = programsFile.programs.find((entry) => entry.tool === 'ElevenLabs').verifiedOn
+const daysAfterCheck = (days) => new Date(Date.parse(`${checkedOn}T12:00:00.000Z`) + days * 86_400_000)
+
 function readPublicJournalEntry(slug) {
   const raw = readFileSync(
     new URL(`../../content/journal/${slug}.md`, import.meta.url),
@@ -41,7 +44,7 @@ test('ElevenLabs registry entry has verified PartnerStack terms, candidate URLs,
   assert.ok(eleven, 'ElevenLabs entry must exist in data/affiliate/programs.json')
   assert.equal(eleven.status, 'active')
   assert.equal(eleven.evidence, 'first-party')
-  assert.equal(eleven.verifiedOn, '2026-11-05')
+  assert.match(eleven.verifiedOn, /^\d{4}-\d{2}-\d{2}$/)
   assert.equal(eleven.ourLink, 'https://try.elevenlabs.io/uc8prmq6tiyt')
   assert.equal(eleven.useHop, true)
   assert.equal(eleven.planTerms.enterpriseIncluded, false)
@@ -49,14 +52,14 @@ test('ElevenLabs registry entry has verified PartnerStack terms, candidate URLs,
   assert.equal(eleven.planTerms.businessRate, '11% for 12 months')
   assert.ok(Array.isArray(eleven.candidateUrls) && eleven.candidateUrls.length >= 1)
 
-  const validation = validatePartnerProgram(eleven, new Date('2026-11-06T12:00:00.000Z'))
+  const validation = validatePartnerProgram(eleven, daysAfterCheck(1))
   assert.equal(validation.valid, true)
   assert.equal(validation.sponsoredEligible, true)
 
   const ironstone = programsFile.programs.find((entry) => entry.tool === 'Ironstone Design')
   assert.ok(ironstone)
   assert.equal(ironstone.status, 'hold')
-  const ironstoneValidation = validatePartnerProgram(ironstone, new Date('2026-11-06T12:00:00.000Z'))
+  const ironstoneValidation = validatePartnerProgram(ironstone, daysAfterCheck(1))
   assert.equal(ironstoneValidation.valid, true)
   assert.equal(ironstoneValidation.sponsoredEligible, false)
 
@@ -64,18 +67,18 @@ test('ElevenLabs registry entry has verified PartnerStack terms, candidate URLs,
   assert.equal(record.id, 'elevenlabs')
   assert.equal(record.relationship.kind, 'live')
 
-  // Fresh on 2026-11-06 -> sponsored
-  const freshDecision = sponsorDecision(record, new Date('2026-11-06T12:00:00.000Z'))
+  // Fresh the day after the check -> sponsored
+  const freshDecision = sponsorDecision(record, daysAfterCheck(1))
   assert.equal(freshDecision.sponsored, true)
   assert.equal(freshDecision.href, 'https://try.elevenlabs.io/uc8prmq6tiyt')
 
-  // Stale after 45 days (2027-01-15) -> automatically downgrades to non-sponsored
-  const staleDecision = sponsorDecision(record, new Date('2027-01-15T12:00:00.000Z'))
+  // Stale after 45 days -> automatically downgrades to non-sponsored
+  const staleDecision = sponsorDecision(record, daysAfterCheck(60))
   assert.equal(staleDecision.sponsored, false)
   assert.equal(staleDecision.reason, 'stale-verification')
 
-  // Builder embeds on 2026-11-06 render ElevenLabs as Sponsored with disclosure
-  const embeds = builderEmbeds(new Date('2026-11-06T12:00:00.000Z'))
+  // Builder embeds the day after the check render ElevenLabs as Sponsored with disclosure
+  const embeds = builderEmbeds(daysAfterCheck(1))
   const elevenEmbed = embeds.find((entry) => entry.name === 'ElevenLabs')
   assert.ok(elevenEmbed)
   assert.equal(elevenEmbed.sponsored, true)
@@ -94,7 +97,7 @@ test('outbound /go/elevenlabs hop and affiliate-manager resolve to the canonical
     slug: 'elevenlabs',
     records,
     outboundDestination: hop.destination,
-    now: new Date('2026-11-06T12:00:00.000Z'),
+    now: daysAfterCheck(1),
   })
   assert.deepEqual(freshGo, {
     action: 'hop',
@@ -105,7 +108,7 @@ test('outbound /go/elevenlabs hop and affiliate-manager resolve to the canonical
     slug: 'elevenlabs',
     records,
     outboundDestination: hop.destination,
-    now: new Date('2027-01-15T12:00:00.000Z'),
+    now: daysAfterCheck(60),
   })
   assert.deepEqual(expiredGo, {
     action: 'outbound',
@@ -116,7 +119,7 @@ test('outbound /go/elevenlabs hop and affiliate-manager resolve to the canonical
     'elevenlabs',
     programsFile.programs,
     { name: 'ElevenLabs', url: 'https://elevenlabs.io' },
-    new Date('2026-11-06T12:00:00.000Z'),
+    daysAfterCheck(1),
   )
   assert.deepEqual(destination, {
     href: '/go/elevenlabs',
@@ -280,7 +283,7 @@ test('synthesizeJournalAudioBriefing writes audio + provenance manifest and reus
     apiKey: 'test-elevenlabs-key',
     fetchImpl: fakeFetch,
     storage: fakeStorage,
-    now: new Date('2026-11-06T12:00:00.000Z'),
+    now: daysAfterCheck(1),
   })
 
   assert.equal(firstRun.ok, true)

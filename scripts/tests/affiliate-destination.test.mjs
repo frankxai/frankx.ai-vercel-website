@@ -29,9 +29,9 @@ test('cached Higgsfield recommendations keep the hop route before and after expi
   const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
   const fallback = { name: 'Higgsfield', url: 'https://higgsfield.ai' }
   for (const id of ['higgsfield', 'Higgsfield']) {
-    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-10-10T12:00:00Z')),
+    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2027-01-03T12:00:00Z')),
       { href: '/go/higgsfield', sponsored: true })
-    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2026-12-01T12:00:00Z')),
+    assert.deepEqual(resolveProgramDestination(id, programs, fallback, new Date('2027-03-01T12:00:00Z')),
       { href: '/go/higgsfield', sponsored: false })
   }
 })
@@ -43,9 +43,9 @@ test('Apify, Riverside and OpenArt referrals preserve issued URLs and expire to 
   const { programs } = JSON.parse(readFileSync(new URL('../../data/affiliate/programs.json', import.meta.url), 'utf8'))
   const records = recordsFromPrograms(programs)
   for (const [slug, issued, officialUrl, freshDate, expiredDate] of [
-    ['apify', 'https://www.apify.com?fpr=vzmwk5', 'https://apify.com', '2027-01-01T12:00:00Z', '2027-03-01T12:00:00Z'],
-    ['riverside', 'https://affiliate.riverside.com/ib1bb4b5kgal', 'https://riverside.com', '2026-11-17T12:00:00Z', '2027-02-01T12:00:00Z'],
-    ['openart', 'https://tolt.link/frankx', 'https://openart.ai', '2026-12-09T12:00:00Z', '2027-02-01T12:00:00Z'],
+    ['apify', 'https://www.apify.com?fpr=vzmwk5', 'https://apify.com', '2027-01-03T12:00:00Z', '2027-03-01T12:00:00Z'],
+    ['riverside', 'https://affiliate.riverside.com/ib1bb4b5kgal', 'https://riverside.com', '2027-01-03T12:00:00Z', '2027-03-01T12:00:00Z'],
+    ['openart', 'https://tolt.link/frankx', 'https://openart.ai', '2027-01-03T12:00:00Z', '2027-03-01T12:00:00Z'],
   ]) {
     const outboundDestination = getOutboundLink(slug)?.destination
     assert.equal(outboundDestination, officialUrl)
