@@ -1,3 +1,4 @@
+import { readBodyWithinBytes } from '@/lib/agent-studio/feedback'
 import { liveGate } from '@/lib/agent-studio/live-gate'
 import { buildSampleRun, isScenarioId, SCENARIO_IDS, toEventStream } from '@/lib/agent-studio/sample-run'
 import { getClientIdentifier, mcpRatelimit } from '@/lib/ratelimit'
@@ -26,12 +27,12 @@ export async function POST(request: Request): Promise<Response> {
     return problem(429, 'rate_limited', 'Too many runs. Try again in a minute.')
   }
 
-  const raw = await request.text()
-  if (raw.length > MAX_BODY_BYTES) return problem(413, 'body_too_large', 'Send only a scenario id.')
+  const read = await readBodyWithinBytes(request, MAX_BODY_BYTES)
+  if (!read.ok) return problem(413, 'body_too_large', 'Send only a scenario id.')
 
   let body: unknown
   try {
-    body = JSON.parse(raw)
+    body = JSON.parse(read.text)
   } catch {
     return problem(400, 'invalid_json', 'Send a JSON object with a scenario id.')
   }

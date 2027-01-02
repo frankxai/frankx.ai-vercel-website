@@ -20,6 +20,60 @@ export const NOTE_MAX = 500
 export const MAX_REASONS = 3
 export const MAX_BODY_BYTES = 4096
 
+export type ReadBodyResult =
+  | { ok: true; text: string; bytes: number }
+  | { ok: false; code: 'body_too_large' }
+
+/**
+ * Reads a request body while enforcing a strict UTF-8 byte cap during streaming
+ * (plus a Content-Length pre-check), never counting UTF-16 code units after buffering.
+ */
+export async function readBodyWithinBytes(request: Request, maxBytes: number): Promise<ReadBodyResult> {
+  const declaredRaw = request.headers.get('content-length')
+  if (declaredRaw !== null) {
+    const declared = Number(declaredRaw)
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, code: 'body_too_large' }
+    }
+  }
+
+  if (!request.body) {
+    const text = await request.text()
+    const bytes = Buffer.byteLength(text, 'utf8')
+    return bytes > maxBytes ? { ok: false, code: 'body_too_large' } : { ok: true, text, bytes }
+  }
+
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value) continue
+      totalBytes += value.byteLength
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => undefined)
+        return { ok: false, code: 'body_too_large' }
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const combined = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    combined.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  const text = new TextDecoder('utf-8').decode(combined)
+  const verifiedBytes = Buffer.byteLength(text, 'utf8')
+  if (verifiedBytes > maxBytes) return { ok: false, code: 'body_too_large' }
+  return { ok: true, text, bytes: verifiedBytes }
+}
+
 export type Feedback = {
   runId: string
   rating: (typeof RATINGS)[number]
@@ -33,6 +87,61 @@ export type FeedbackIssue = { field: string; message: string }
 export type FeedbackResult =
   | { ok: true; feedback: Feedback }
   | { ok: false; code: 'invalid_feedback' | 'credential_like_text'; issues: FeedbackIssue[] }
+
+export type FeedbackOutcome =
+  | { kind: 'idle' }
+  | { kind: 'sending' }
+  | { kind: 'checked'; reason: string }
+  | { kind: 'refused'; messages: string[] }
+  | { kind: 'failed' }
+
+export type FeedbackRequestTracker = {
+  seqRef: { current: number }
+  abortRef: { current: AbortController | null }
+}
+
+/** Cancels and invalidates any in-flight feedback submission. */
+export function cancelPendingFeedback(tracker: FeedbackRequestTracker): void {
+  tracker.seqRef.current += 1
+  tracker.abortRef.current?.abort()
+  tracker.abortRef.current = null
+}
+
+/**
+ * Submits one correction guarded by a monotonic sequence number and AbortController so
+ * an out-of-order earlier response, an edit, a close, a run switch or unmount can never
+ * overwrite newer drawer state.
+ */
+export async function submitFeedbackRequest(
+  tracker: FeedbackRequestTracker,
+  payload: { runId: string; rating: string; scope: 'run'; reasons: string[]; note: string },
+  onOutcome: (outcome: FeedbackOutcome) => void,
+  send: (url: string, init: RequestInit) => Promise<Response>,
+): Promise<void> {
+  const seq = ++tracker.seqRef.current
+  tracker.abortRef.current?.abort()
+  const controller = new AbortController()
+  tracker.abortRef.current = controller
+  onOutcome({ kind: 'sending' })
+  try {
+    const response = await send('/api/agent/learning-feedback', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    })
+    if (seq !== tracker.seqRef.current) return
+    const body = (await response.json()) as { accepted?: boolean; reason?: string; issues?: Array<{ message: string }> }
+    if (seq !== tracker.seqRef.current) return
+    if (response.ok && body.accepted) onOutcome({ kind: 'checked', reason: body.reason ?? 'Checked.' })
+    else onOutcome({ kind: 'refused', messages: body.issues?.map((issue) => issue.message) ?? ['The correction was refused.'] })
+  } catch {
+    if (seq !== tracker.seqRef.current || controller.signal.aborted) return
+    onOutcome({ kind: 'failed' })
+  } finally {
+    if (tracker.abortRef.current === controller) tracker.abortRef.current = null
+  }
+}
 
 // Only sample runs exist, so only their ids are accepted.
 const RUN_ID = /^sample_[a-f0-9]{12}$/

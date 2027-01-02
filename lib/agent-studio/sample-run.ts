@@ -13,7 +13,10 @@ export type RiskClass = 'read' | 'external-send' | 'money'
 
 export type ApprovalRequest = {
   approvalId: string
-  /** Spent by the server on the first decision; a second use of the same value is refused. */
+  /**
+   * Illustrative sample nonce in scripted mode; the server does not store or consume it here.
+   * Production enforcement issues a server-side single-use nonce and consumes it atomically before dispatch.
+   */
   nonce: string
   toolCallId: string
   toolName: string
@@ -202,4 +205,195 @@ export function buildSampleRun(scenarioId: ScenarioId): AgUiEvent[] {
 /** Server-sent events framing AG-UI uses over HTTP: one JSON event per `data:` line. */
 export function toEventStream(events: AgUiEvent[]): string {
   return events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join('')
+}
+
+let previewNonceSeq = 0
+
+/**
+ * Generates a fresh illustrative nonce for each browser preview mount or reset.
+ * Never reused across previews; production enforcement issues and atomically consumes
+ * nonces on the server before dispatch.
+ */
+export function createPreviewNonce(): string {
+  previewNonceSeq += 1
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return `preview_nonce_${globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`
+  }
+  return `preview_nonce_${Date.now().toString(16)}_${previewNonceSeq}`
+}
+
+export type RunPhase = 'idle' | 'connecting' | 'streaming' | 'paused' | 'finished' | 'failed' | 'cancelled' | 'cut-off'
+
+export type TranscriptItem =
+  | { kind: 'text'; id: string; text: string; done: boolean }
+  | { kind: 'tool'; id: string; name: string; args: string; ended: boolean; result: string | null }
+
+export type RunState = {
+  /** Monotonic generation of the current run, used to key preview controls and ignore stale events. */
+  generation: number
+  phase: RunPhase
+  runId: string | null
+  /** Read from the stream, never assumed by the page. */
+  mode: 'sample' | 'unconfirmed'
+  currentStep: string | null
+  steps: Array<{ name: string; done: boolean }>
+  items: TranscriptItem[]
+  interrupts: ApprovalRequest[]
+  events: Array<{ type: string; bytes: number }>
+  error: string | null
+}
+
+export const INITIAL_RUN_STATE: RunState = {
+  generation: 0,
+  phase: 'idle',
+  runId: null,
+  mode: 'unconfirmed',
+  currentStep: null,
+  steps: [],
+  items: [],
+  interrupts: [],
+  events: [],
+  error: null,
+}
+
+export type RunAction =
+  | { type: 'start'; generation: number }
+  | { type: 'reset'; generation: number }
+  | { type: 'event'; generation: number; event: AgUiEvent; bytes: number }
+  | { type: 'settle'; generation: number; phase: 'failed' | 'cancelled' | 'cut-off'; error?: string }
+
+function applyRunEvent(state: RunState, event: AgUiEvent): RunState {
+  switch (event.type) {
+    case 'RUN_STARTED':
+      return { ...state, phase: 'streaming', runId: event.runId }
+    case 'CUSTOM':
+      return event.name === 'starlight.model' && event.value.mode === 'sample' ? { ...state, mode: 'sample' } : state
+    case 'STEP_STARTED':
+      return { ...state, currentStep: event.stepName, steps: [...state.steps, { name: event.stepName, done: false }] }
+    case 'STEP_FINISHED':
+      return {
+        ...state,
+        currentStep: null,
+        steps: state.steps.map((step) => (step.name === event.stepName ? { ...step, done: true } : step)),
+      }
+    case 'TEXT_MESSAGE_START':
+      return { ...state, items: [...state.items, { kind: 'text', id: event.messageId, text: '', done: false }] }
+    case 'TEXT_MESSAGE_CONTENT':
+      return {
+        ...state,
+        items: state.items.map((item) => (item.kind === 'text' && item.id === event.messageId ? { ...item, text: item.text + event.delta } : item)),
+      }
+    case 'TEXT_MESSAGE_END':
+      return { ...state, items: state.items.map((item) => (item.kind === 'text' && item.id === event.messageId ? { ...item, done: true } : item)) }
+    case 'TOOL_CALL_START':
+      return { ...state, items: [...state.items, { kind: 'tool', id: event.toolCallId, name: event.toolCallName, args: '', ended: false, result: null }] }
+    case 'TOOL_CALL_ARGS':
+      return {
+        ...state,
+        items: state.items.map((item) => (item.kind === 'tool' && item.id === event.toolCallId ? { ...item, args: item.args + event.delta } : item)),
+      }
+    case 'TOOL_CALL_END':
+      return { ...state, items: state.items.map((item) => (item.kind === 'tool' && item.id === event.toolCallId ? { ...item, ended: true } : item)) }
+    case 'TOOL_CALL_RESULT':
+      return {
+        ...state,
+        items: state.items.map((item) => (item.kind === 'tool' && item.id === event.toolCallId ? { ...item, result: event.content } : item)),
+      }
+    case 'RUN_FINISHED':
+      return { ...state, phase: event.interrupts.length ? 'paused' : 'finished', interrupts: event.interrupts, currentStep: null }
+  }
+}
+
+export function runReducer(state: RunState, action: RunAction): RunState {
+  if (action.type === 'start') return { ...INITIAL_RUN_STATE, generation: action.generation, phase: 'connecting' }
+  if (action.type === 'reset') return { ...INITIAL_RUN_STATE, generation: action.generation }
+  if (action.generation !== state.generation) return state
+  if (action.type === 'settle') return { ...state, phase: action.phase, error: action.error ?? null, currentStep: null }
+  const next = applyRunEvent(state, action.event)
+  return { ...next, events: [...state.events, { type: action.event.type, bytes: action.bytes }] }
+}
+
+/** Splits a server-sent event buffer into complete `data:` frames and the unfinished remainder. */
+function takeSseFrames(buffer: string): { frames: string[]; rest: string } {
+  const parts = buffer.split('\n\n')
+  const rest = parts.pop() ?? ''
+  return { frames: parts.filter((part) => part.startsWith('data: ')).map((part) => part.slice(6)), rest }
+}
+
+export type RunControllerRefs = {
+  runSeqRef: { current: number }
+  controllerRef: { current: AbortController | null }
+}
+
+/**
+ * Starts one scenario run bound to a monotonic generation so aborting a superseded run
+ * never dispatches `cancelled`, `failed`, or late events into its replacement, and
+ * pacing stops immediately at `RUN_FINISHED`.
+ */
+export async function executeAgentRun(options: {
+  refs: RunControllerRefs
+  scenario: ScenarioId
+  dispatch: (action: RunAction) => void
+  paceMs: number
+  send: (url: string, init: RequestInit) => Promise<Response>
+}): Promise<void> {
+  const { refs, scenario, dispatch, paceMs, send } = options
+  const seq = ++refs.runSeqRef.current
+  refs.controllerRef.current?.abort()
+  const abort = new AbortController()
+  refs.controllerRef.current = abort
+  dispatch({ type: 'start', generation: seq })
+  let closed = false
+
+  const isCurrent = () => seq === refs.runSeqRef.current
+
+  try {
+    const response = await send('/api/agent/agui', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream' },
+      body: JSON.stringify({ scenario }),
+      signal: abort.signal,
+    })
+    if (!isCurrent()) return
+    if (!response.ok || !response.body) {
+      const detail = await response.json().then((body: { detail?: string }) => body.detail).catch(() => undefined)
+      if (!isCurrent()) return
+      dispatch({ type: 'settle', generation: seq, phase: 'failed', error: detail ?? `The studio answered ${response.status}.` })
+      return
+    }
+
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+    try {
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (!isCurrent()) return
+        buffer += decoder.decode(value, { stream: !done })
+        const { frames, rest } = takeSseFrames(done ? `${buffer}\n\n` : buffer)
+        buffer = rest
+        for (const frame of frames) {
+          if (!isCurrent() || abort.signal.aborted) return
+          const event = JSON.parse(frame) as AgUiEvent
+          dispatch({ type: 'event', generation: seq, event, bytes: frame.length })
+          if (event.type === 'RUN_FINISHED') {
+            closed = true
+            break
+          }
+          if (paceMs > 0) await new Promise((resolve) => setTimeout(resolve, paceMs))
+          if (!isCurrent() || abort.signal.aborted) return
+        }
+        if (closed || done) break
+      }
+    } finally {
+      reader.releaseLock()
+    }
+    if (!closed && isCurrent()) dispatch({ type: 'settle', generation: seq, phase: 'cut-off' })
+  } catch (error) {
+    if (!isCurrent()) return
+    if (abort.signal.aborted) dispatch({ type: 'settle', generation: seq, phase: 'cancelled' })
+    else dispatch({ type: 'settle', generation: seq, phase: 'failed', error: error instanceof Error ? error.message : 'The run could not start.' })
+  } finally {
+    if (refs.controllerRef.current === abort) refs.controllerRef.current = null
+  }
 }

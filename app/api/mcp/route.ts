@@ -1,6 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { createFrankxMcpServer } from '@/lib/mcp/frankx-server'
-import { planRequest, SDK_BRIDGE_VERSION, stampResultType, SUPPORTED_PROTOCOL_VERSIONS } from '@/lib/mcp/protocol-versions'
+import { planRequest, SDK_BRIDGE_VERSION, stampModernResult, SUPPORTED_PROTOCOL_VERSIONS } from '@/lib/mcp/protocol-versions'
 import { getClientIdentifier, mcpRatelimit } from '@/lib/ratelimit'
 
 export const runtime = 'nodejs'
@@ -72,6 +72,8 @@ async function handle(request: Request): Promise<Response> {
     body,
     headerVersion: request.headers.get('mcp-protocol-version'),
     headerMethod: request.headers.get('mcp-method'),
+    headerName: request.headers.get('mcp-name'),
+    headerToolName: request.headers.get('mcp-tool-name'),
   })
   if (plan.kind === 'respond') {
     return Response.json(plan.body, { status: plan.status, headers: { 'cache-control': 'no-store' } })
@@ -83,19 +85,20 @@ async function handle(request: Request): Promise<Response> {
     enableJsonResponse: true,
   })
   await server.connect(transport)
-  if (plan.kind === 'modern') return bridgeModern(request, transport, body)
+  if (plan.kind === 'modern') return bridgeModern(request, transport, body, plan.method)
   return body === undefined ? transport.handleRequest(request) : transport.handleRequest(request, { parsedBody: body })
 }
 
 /**
  * A 2026-07-28 request: the SDK transport only knows older revisions and would answer 400 to the
- * header, so it is told the newest revision it has. The result then gets the `resultType` field
- * that revision requires.
+ * header, so it is told the newest revision it has. The result then gets the `resultType` (and
+ * `ttlMs` / `cacheScope` for `tools/list`) that revision requires.
  */
 async function bridgeModern(
   request: Request,
   transport: WebStandardStreamableHTTPServerTransport,
   body: unknown,
+  method: string,
 ): Promise<Response> {
   const headers = new Headers(request.headers)
   headers.set('mcp-protocol-version', SDK_BRIDGE_VERSION)
@@ -105,7 +108,7 @@ async function bridgeModern(
   const payload: unknown = await response.json()
   const outHeaders = new Headers(response.headers)
   outHeaders.delete('content-length')
-  return Response.json(stampResultType(payload), { status: response.status, headers: outHeaders })
+  return Response.json(stampModernResult(payload, method), { status: response.status, headers: outHeaders })
 }
 
 // Next.js would otherwise build Allow from every exported handler and advertise GET and DELETE.

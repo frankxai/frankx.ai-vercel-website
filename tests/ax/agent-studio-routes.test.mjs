@@ -4,9 +4,9 @@ import { register } from 'node:module'
 import test from 'node:test'
 
 register('../../scripts/tests/support/app-module-hooks.mjs', import.meta.url)
-const { argsHash, buildSampleRun, SCENARIO_IDS, toEventStream } = await import('../../lib/agent-studio/sample-run.ts')
+const { argsHash, buildSampleRun, createPreviewNonce, executeAgentRun, INITIAL_RUN_STATE, runReducer, SCENARIO_IDS, toEventStream } = await import('../../lib/agent-studio/sample-run.ts')
 const { LIVE_FLAG, SPEND_CAP, liveGate } = await import('../../lib/agent-studio/live-gate.ts')
-const { credentialShape, NOTE_MAX, validateFeedback } = await import('../../lib/agent-studio/feedback.ts')
+const { cancelPendingFeedback, credentialShape, MAX_BODY_BYTES, NOTE_MAX, submitFeedbackRequest, validateFeedback } = await import('../../lib/agent-studio/feedback.ts')
 const agui = await import('../../app/api/agent/agui/route.ts')
 const feedback = await import('../../app/api/agent/learning-feedback/route.ts')
 
@@ -224,4 +224,192 @@ test('both studio routes are rate limited per address', async () => {
   const send = () => feedback.POST(new Request('https://www.frankx.ai/api/agent/learning-feedback', { method: 'POST', headers, body: JSON.stringify(valid) }))
   for (let i = 0; i < 30; i++) assert.equal((await send()).status, 200, `feedback ${i + 1}`)
   assert.equal((await send()).status, 429)
+})
+
+function deferred() {
+  let resolve
+  let reject
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej })
+  return { promise, resolve, reject }
+}
+
+test('feedback submission ignores an out-of-order earlier response when a newer submission resolves first', async () => {
+  const tracker = { seqRef: { current: 0 }, abortRef: { current: null } }
+  const outcomes = []
+  const signals = []
+  const first = deferred()
+  const second = deferred()
+  let call = 0
+  const send = (_url, init) => {
+    signals.push(init.signal)
+    return (call += 1) === 1 ? first.promise : second.promise
+  }
+
+  const reqA = submitFeedbackRequest(tracker, { ...valid, note: 'first' }, (o) => outcomes.push(o), send)
+  const reqB = submitFeedbackRequest(tracker, { ...valid, note: 'second' }, (o) => outcomes.push(o), send)
+
+  assert.equal(signals[0].aborted, true, 'starting request B aborts request A')
+  assert.equal(signals[1].aborted, false)
+
+  // Resolve B first, then resolve A afterwards even though its signal was aborted.
+  second.resolve(Response.json({ accepted: true, persisted: false, reason: 'Checked B.' }, { status: 200 }))
+  await reqB
+  first.resolve(Response.json({ accepted: true, persisted: false, reason: 'Stale A.' }, { status: 200 }))
+  await reqA
+
+  assert.deepEqual(outcomes.at(-1), { kind: 'checked', reason: 'Checked B.' })
+  assert.equal(outcomes.some((o) => o.kind === 'checked' && o.reason === 'Stale A.'), false)
+})
+
+test('cancelling pending feedback on edit, close, run switch or unmount prevents late settlement', async () => {
+  const tracker = { seqRef: { current: 0 }, abortRef: { current: null } }
+  const outcomes = []
+  let capturedSignal = null
+  const pending = deferred()
+  const send = (_url, init) => { capturedSignal = init.signal; return pending.promise }
+
+  const req = submitFeedbackRequest(tracker, valid, (o) => outcomes.push(o), send)
+  cancelPendingFeedback(tracker)
+  assert.equal(capturedSignal.aborted, true)
+  pending.resolve(Response.json({ accepted: true, persisted: false, reason: 'Late response.' }, { status: 200 }))
+  await req
+
+  assert.deepEqual(outcomes, [{ kind: 'sending' }])
+  const drawerSource = read('components/agent-studio/FeedbackDrawer.tsx')
+  assert.match(drawerSource, /requestSeqRef = useRef\(0\)/)
+  assert.match(drawerSource, /abortRef = useRef<AbortController \| null>\(null\)/)
+  assert.match(drawerSource, /cancelPendingFeedback/)
+})
+
+test('starting a replacement agent run during pacing or streaming never cancels the replacement', async () => {
+  const refs = { runSeqRef: { current: 0 }, controllerRef: { current: null } }
+  let state = INITIAL_RUN_STATE
+  const phases = []
+  const dispatch = (action) => {
+    state = runReducer(state, action)
+    phases.push(state.phase)
+  }
+
+  const encoder = new TextEncoder()
+  const run1Events = buildSampleRun('research-brief')
+  const run2Pending = deferred()
+  let call = 0
+  const fetchImpl = (_url, init) => {
+    call += 1
+    if (call === 1) {
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(toEventStream(run1Events)))
+          controller.close()
+        },
+      })
+      return Promise.resolve(new Response(stream, { status: 200, headers: { 'content-type': 'text/event-stream' } }))
+    }
+    return run2Pending.promise.then((res) => {
+      if (init?.signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+      return res
+    })
+  }
+
+  const run1 = executeAgentRun({ refs, scenario: 'research-brief', dispatch, paceMs: 30, send: fetchImpl })
+  // Wait long enough for run 1 to emit RUN_STARTED and enter a pacing pause, then supersede it.
+  await new Promise((resolve) => setTimeout(resolve, 15))
+  const run2 = executeAgentRun({ refs, scenario: 'send-follow-up', dispatch, paceMs: 0, send: fetchImpl })
+  await run1
+
+  // While run 2 is still pending, run 1 must NEVER have dispatched `cancelled`.
+  assert.equal(state.phase, 'connecting')
+  assert.equal(phases.includes('cancelled'), false, `unexpected cancelled in ${JSON.stringify(phases)}`)
+
+  run2Pending.resolve(new Response(toEventStream(buildSampleRun('send-follow-up')), {
+    status: 200,
+    headers: { 'content-type': 'text/event-stream' },
+  }))
+  await run2
+  assert.equal(state.phase, 'paused')
+  assert.equal(state.generation, 2)
+})
+
+test('RUN_FINISHED ends pacing immediately instead of sleeping after the terminal event', async () => {
+  const refs = { runSeqRef: { current: 0 }, controllerRef: { current: null } }
+  let state = INITIAL_RUN_STATE
+  const dispatch = (action) => { state = runReducer(state, action) }
+  const terminalOnly = [
+    { type: 'RUN_FINISHED', threadId: 'sample_thread_1', runId: 'sample_0123456789ab', outcome: 'success', interrupts: [] },
+  ]
+  const startedAt = Date.now()
+  await executeAgentRun({
+    refs,
+    scenario: 'research-brief',
+    dispatch,
+    paceMs: 5000,
+    send: async () => new Response(toEventStream(terminalOnly), { status: 200, headers: { 'content-type': 'text/event-stream' } }),
+  })
+  assert.equal(state.phase, 'finished')
+  assert.ok(Date.now() - startedAt < 500, 'terminal event must not wait for paceMs')
+  assert.match(read('components/agent-studio/AgentStudio.tsx'), /function selectScenario[\s\S]*reset\(\)/)
+})
+
+test('approval preview generates a fresh unique nonce and states browser-only preview semantics honestly', () => {
+  const nonces = new Set(Array.from({ length: 10 }, () => createPreviewNonce()))
+  assert.equal(nonces.size, 10, 'each preview mount gets a unique nonce')
+  for (const nonce of nonces) assert.match(nonce, /^preview_nonce_[a-f0-9_]+$/)
+
+  const gateSource = read('components/agent-studio/ApprovalGate.tsx')
+  assert.match(gateSource, /createPreviewNonce/)
+  assert.match(gateSource, /Illustrative preview nonce/)
+  assert.match(gateSource, /local browser state only/)
+  assert.match(gateSource, /atomically consumes/)
+})
+
+test('POST /api/agent/learning-feedback enforces the 4096-byte cap in UTF-8 bytes (4375-byte multi-byte payload -> 413)', async () => {
+  // Construct valid JSON whose UTF-16 `.length` is < 4096 but whose UTF-8 byte length is exactly 4375.
+  const baseObj = { ...valid, note: '' }
+  const overhead = Buffer.byteLength(JSON.stringify(baseObj), 'utf8')
+  const euroCount = Math.floor((4375 - overhead) / 3)
+  const remainder = 4375 - overhead - euroCount * 3
+  const payload = JSON.stringify({ ...valid, note: `${'€'.repeat(euroCount)}${'a'.repeat(remainder)}` })
+  assert.equal(Buffer.byteLength(payload, 'utf8'), 4375)
+  assert.ok(payload.length < MAX_BODY_BYTES, `UTF-16 length ${payload.length} is under ${MAX_BODY_BYTES}`)
+
+  // Without Content-Length (streaming byte cap check)
+  const streamBody = new ReadableStream({
+    start(controller) {
+      const bytes = new TextEncoder().encode(payload)
+      controller.enqueue(bytes.subarray(0, 2000))
+      controller.enqueue(bytes.subarray(2000))
+      controller.close()
+    },
+  })
+  const streamed = await feedback.POST(new Request('https://www.frankx.ai/api/agent/learning-feedback', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': nextAddress() },
+    body: streamBody,
+    duplex: 'half',
+  }))
+  assert.equal(streamed.status, 413)
+  const streamedBody = await streamed.json()
+  assert.equal(streamedBody.code, 'body_too_large')
+  assert.equal(streamedBody.persisted, false)
+
+  // With Content-Length pre-check
+  const declared = await feedback.POST(new Request('https://www.frankx.ai/api/agent/learning-feedback', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'content-length': String(Buffer.byteLength(payload, 'utf8')),
+      'x-forwarded-for': nextAddress(),
+    },
+    body: payload,
+  }))
+  assert.equal(declared.status, 413)
+  assert.equal((await declared.json()).code, 'body_too_large')
+
+  // AG-UI route also enforces UTF-8 bytes rather than UTF-16 code units (1024-byte cap).
+  const aguiMultiByte = JSON.stringify({ scenario: 'research-brief', pad: '€'.repeat(400) })
+  assert.ok(aguiMultiByte.length < 1024)
+  assert.ok(Buffer.byteLength(aguiMultiByte, 'utf8') > 1024)
+  const aguiRes = await post(agui.POST, '/api/agent/agui', null, aguiMultiByte)
+  assert.equal(aguiRes.status, 413)
+  assert.equal((await aguiRes.json()).code, 'body_too_large')
 })

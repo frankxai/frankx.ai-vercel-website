@@ -4,13 +4,17 @@ import test from 'node:test'
 
 register('../../scripts/tests/support/app-module-hooks.mjs', import.meta.url)
 const {
+  CACHE_SCOPE,
+  CACHE_TTL_MS,
   HEADER_MISMATCH,
   LEGACY_PROTOCOL_VERSIONS,
   META_PROTOCOL_VERSION,
+  METHOD_NOT_FOUND,
   MODERN_PROTOCOL_VERSION,
   SUPPORTED_PROTOCOL_VERSIONS,
   UNSUPPORTED_VERSION,
   planRequest,
+  stampModernResult,
   stampResultType,
 } = await import('../../lib/mcp/protocol-versions.ts')
 const { frankxMcpServerInfo } = await import('../../lib/mcp/server-identity.ts')
@@ -52,7 +56,7 @@ test('server/discover answers without a handshake and names the live server', as
   assert.deepEqual(Object.keys(result.capabilities), ['tools'], 'only tools exist on this server')
 })
 
-test('a 2026-07-28 tools/list is no longer rejected and carries resultType', async () => {
+test('a 2026-07-28 tools/list is no longer rejected and carries resultType, ttlMs and cacheScope', async () => {
   const response = await post(
     { jsonrpc: '2.0', id: 2, method: 'tools/list', params: { _meta: modernMeta } },
     { 'mcp-method': 'tools/list', 'mcp-protocol-version': MODERN_PROTOCOL_VERSION },
@@ -61,7 +65,18 @@ test('a 2026-07-28 tools/list is no longer rejected and carries resultType', asy
   const body = await response.json()
   assert.equal(body.error, undefined, JSON.stringify(body.error))
   assert.equal(body.result.resultType, 'complete')
+  assert.equal(body.result.ttlMs, CACHE_TTL_MS)
+  assert.equal(body.result.cacheScope, CACHE_SCOPE)
   assert.equal(body.result.tools.length, 6)
+
+  // Legacy tools/list responses stay untouched (no modern caching fields injected).
+  const legacy = await (await post(
+    { jsonrpc: '2.0', id: 22, method: 'tools/list', params: {} },
+    { 'mcp-protocol-version': LEGACY_PROTOCOL_VERSIONS[0] },
+  )).json()
+  assert.equal(legacy.result.resultType, undefined)
+  assert.equal(legacy.result.ttlMs, undefined)
+  assert.equal(legacy.result.cacheScope, undefined)
 })
 
 test('a 2026-07-28 tools/call returns the same structured result as a legacy call', async () => {
@@ -127,14 +142,106 @@ test('revisions the SDK still speaks but the site does not advertise keep workin
   assert.equal(response.status, 200)
 })
 
-test('legacy-only methods are refused at 2026-07-28 instead of half-working', () => {
+test('legacy-only methods are refused at 2026-07-28 with HTTP 404 and -32601', () => {
   const plan = planRequest({
     body: { jsonrpc: '2.0', id: 11, method: 'initialize', params: { _meta: modernMeta } },
     headerVersion: null,
     headerMethod: null,
   })
   assert.equal(plan.kind, 'respond')
-  assert.equal(plan.body.error.code, -32601)
+  assert.equal(plan.status, 404)
+  assert.equal(plan.body.error.code, METHOD_NOT_FOUND)
+})
+
+test('unknown modern 2026-07-28 methods return HTTP 404 with -32601', async () => {
+  for (const method of ['resources/list', 'prompts/list', 'unknown/method']) {
+    const response = await post(
+      { jsonrpc: '2.0', id: 12, method, params: { _meta: modernMeta } },
+      { 'mcp-protocol-version': MODERN_PROTOCOL_VERSION, 'mcp-method': method },
+    )
+    assert.equal(response.status, 404, method)
+    assert.equal((await response.json()).error.code, METHOD_NOT_FOUND, method)
+  }
+})
+
+test('conflicting MCP-Protocol-Version headers on server/discover, modern calls, and initialize return 400/-32020', async () => {
+  // Modern discover with legacy header + modern _meta
+  const discoverWithMetaConflict = await post(
+    { jsonrpc: '2.0', id: 13, method: 'server/discover', params: { _meta: modernMeta } },
+    { 'mcp-protocol-version': LEGACY_PROTOCOL_VERSIONS[0], 'mcp-method': 'server/discover' },
+  )
+  assert.equal(discoverWithMetaConflict.status, 400)
+  assert.equal((await discoverWithMetaConflict.json()).error.code, HEADER_MISMATCH)
+
+  // Modern discover with legacy header and no _meta
+  const discoverLegacyHeader = await post(
+    { jsonrpc: '2.0', id: 14, method: 'server/discover' },
+    { 'mcp-protocol-version': LEGACY_PROTOCOL_VERSIONS[0], 'mcp-method': 'server/discover' },
+  )
+  assert.equal(discoverLegacyHeader.status, 400)
+  assert.equal((await discoverLegacyHeader.json()).error.code, HEADER_MISMATCH)
+
+  // Modern tools/list with conflicting legacy header vs _meta
+  const listConflict = await post(
+    { jsonrpc: '2.0', id: 15, method: 'tools/list', params: { _meta: modernMeta } },
+    { 'mcp-protocol-version': LEGACY_PROTOCOL_VERSIONS[0], 'mcp-method': 'tools/list' },
+  )
+  assert.equal(listConflict.status, 400)
+  assert.equal((await listConflict.json()).error.code, HEADER_MISMATCH)
+
+  // initialize with conflicting MCP-Protocol-Version header vs params.protocolVersion
+  const initConflict = await post(
+    {
+      jsonrpc: '2.0',
+      id: 16,
+      method: 'initialize',
+      params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'ax-test', version: '0' } },
+    },
+    { 'mcp-protocol-version': '2025-06-18' },
+  )
+  assert.equal(initConflict.status, 400)
+  assert.equal((await initConflict.json()).error.code, HEADER_MISMATCH)
+
+  // initialize with unsupported MCP-Protocol-Version header
+  const initUnsupported = await post(
+    {
+      jsonrpc: '2.0',
+      id: 17,
+      method: 'initialize',
+      params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'ax-test', version: '0' } },
+    },
+    { 'mcp-protocol-version': '1999-01-01' },
+  )
+  assert.equal(initUnsupported.status, 400)
+  assert.equal((await initUnsupported.json()).error.code, UNSUPPORTED_VERSION)
+})
+
+test('Mcp-Name and Mcp-Tool-Name headers must match tools/call params.name', async () => {
+  const ok = await post(
+    { jsonrpc: '2.0', id: 18, method: 'tools/call', params: { name: 'frankx_list_products', _meta: modernMeta } },
+    { 'mcp-protocol-version': MODERN_PROTOCOL_VERSION, 'mcp-method': 'tools/call', 'mcp-name': 'frankx_list_products' },
+  )
+  assert.equal(ok.status, 200)
+  assert.equal((await ok.json()).result.resultType, 'complete')
+
+  for (const [headerKey, headerVal] of [
+    ['mcp-name', 'frankx_search_site'],
+    ['mcp-tool-name', 'frankx_search_site'],
+  ]) {
+    const mismatch = await post(
+      { jsonrpc: '2.0', id: 19, method: 'tools/call', params: { name: 'frankx_list_products', _meta: modernMeta } },
+      { 'mcp-protocol-version': MODERN_PROTOCOL_VERSION, 'mcp-method': 'tools/call', [headerKey]: headerVal },
+    )
+    assert.equal(mismatch.status, 400, headerKey)
+    assert.equal((await mismatch.json()).error.code, HEADER_MISMATCH, headerKey)
+  }
+
+  const wrongMethod = await post(
+    { jsonrpc: '2.0', id: 20, method: 'tools/list', params: { _meta: modernMeta } },
+    { 'mcp-protocol-version': MODERN_PROTOCOL_VERSION, 'mcp-method': 'tools/list', 'mcp-name': 'frankx_list_products' },
+  )
+  assert.equal(wrongMethod.status, 400)
+  assert.equal((await wrongMethod.json()).error.code, HEADER_MISMATCH)
 })
 
 test('batches and unparsed bodies stay with the SDK', () => {
@@ -143,11 +250,13 @@ test('batches and unparsed bodies stay with the SDK', () => {
   }
 })
 
-test('stampResultType leaves errors and existing values alone', () => {
+test('stampResultType and stampModernResult leave errors and existing values alone', () => {
   const failure = { jsonrpc: '2.0', id: 1, error: { code: -1, message: 'x' } }
   assert.equal(stampResultType(failure), failure)
   const waiting = { jsonrpc: '2.0', id: 1, result: { resultType: 'input_required' } }
   assert.equal(stampResultType(waiting), waiting)
+  const stampedList = stampModernResult({ jsonrpc: '2.0', id: 2, result: { tools: [] } }, 'tools/list')
+  assert.deepEqual(stampedList.result, { tools: [], resultType: 'complete', ttlMs: CACHE_TTL_MS, cacheScope: CACHE_SCOPE })
 })
 
 test('the GET catalog lists the same revisions and points at the human page and the card', async () => {

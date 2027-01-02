@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 import { Banknote, Send, ShieldAlert } from 'lucide-react'
-import type { ApprovalRequest } from '@/lib/agent-studio/sample-run'
+import { createPreviewNonce, type ApprovalRequest } from '@/lib/agent-studio/sample-run'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]'
@@ -13,14 +13,16 @@ const APPROVE_LABEL: Record<ApprovalRequest['riskClass'], string> = {
 }
 
 /**
- * One request, one action. The approval is a server record bound to the run, the tool call and
- * the hash of the exact arguments shown, and its nonce is spent on the first decision. In this
- * sample nothing is connected, so the approving control is disabled and says why.
+ * One request, one action. In production, the approval is a server record bound to the run,
+ * the tool call and the SHA-256 hash of the exact arguments shown, with atomic single-use
+ * server-side consumption before dispatch. In this interactive preview nothing is connected:
+ * Reject updates local browser state only, and the approving control is disabled.
  */
 export function ApprovalGate({ request }: { request: ApprovalRequest }) {
   const titleId = useId()
   const riskId = useId()
   const [rejected, setRejected] = useState(false)
+  const [previewNonce] = useState<string>(() => createPreviewNonce())
   const RiskIcon = request.riskClass === 'money' ? Banknote : Send
 
   return (
@@ -74,20 +76,22 @@ export function ApprovalGate({ request }: { request: ApprovalRequest }) {
             <dd className="font-mono text-sm text-slate-100" title={request.argsHash}>{request.argsHash.slice(0, 12)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-400">Single-use nonce</dt>
-            <dd className="break-all font-mono text-sm text-slate-100">{request.nonce}</dd>
+            <dt className="text-sm text-slate-400">Illustrative preview nonce (browser only)</dt>
+            <dd className="break-all font-mono text-sm text-slate-100">{previewNonce}</dd>
           </div>
         </div>
       </dl>
 
       <p className="mt-4 text-sm leading-relaxed text-slate-300">
-        The server recomputes the hash before it acts and refuses if one argument changed. The nonce is deleted on the
-        first decision, so the same approval cannot be replayed. {request.expiry}
+        In production, the server recomputes the arguments hash before dispatch and atomically consumes a server-issued
+        single-use nonce on the first decision, so any change or replay is refused. In this interactive preview, the
+        nonce is illustrative and Reject updates local browser state only; the server does not store or consume it.{' '}
+        {request.expiry}
       </p>
 
       {rejected ? (
         <p role="status" className="mt-5 rounded-xl border border-white/15 px-4 py-3 text-base text-white">
-          Rejected. Nothing was sent.
+          Rejected in this browser preview only. Nothing was sent and no server approval record was consumed.
         </p>
       ) : (
         <div className="mt-5 flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">

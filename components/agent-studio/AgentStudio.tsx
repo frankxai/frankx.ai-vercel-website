@@ -72,13 +72,20 @@ function Transcript({ items, gated }: { items: TranscriptItem[]; gated: Readonly
 }
 
 export function AgentStudio({ scenarios }: { scenarios: Scenario[] }) {
-  const { state, start, stop } = useAgentRun()
+  const { state, start, stop, reset } = useAgentRun()
   const [selected, setSelected] = useState<ScenarioId>(scenarios[0].id)
   const [inspectorOpen, setInspectorOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const scenario = scenarios.find((item) => item.id === selected) ?? scenarios[0]
   const busy = BUSY.includes(state.phase)
   const gated = new Set(state.interrupts.map((request) => request.toolCallId))
+
+  function selectScenario(nextId: ScenarioId) {
+    if (nextId === selected) return
+    setSelected(nextId)
+    setDrawerOpen(false)
+    reset()
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -91,7 +98,7 @@ export function AgentStudio({ scenarios }: { scenarios: Scenario[] }) {
                 key={item.id}
                 type="button"
                 aria-pressed={item.id === selected}
-                onClick={() => setSelected(item.id)}
+                onClick={() => selectScenario(item.id)}
                 className={`min-h-[44px] rounded-full border px-4 text-sm transition-colors disabled:opacity-60 ${focusRing} ${
                   item.id === selected ? 'border-white bg-white font-semibold text-slate-950' : 'border-white/20 text-slate-200 hover:border-white/40'
                 }`}
@@ -150,7 +157,7 @@ export function AgentStudio({ scenarios }: { scenarios: Scenario[] }) {
               <Transcript items={state.items} gated={gated} />
             )}
             {state.phase === 'cut-off' && <p className="text-base text-amber-200">Incomplete. The stream ended without a closing event.</p>}
-            {state.interrupts.map((request) => <ApprovalGate key={request.approvalId} request={request} />)}
+            {state.interrupts.map((request) => <ApprovalGate key={`${state.generation}-${request.approvalId}`} request={request} />)}
             {SETTLED.includes(state.phase) && state.runId && (
               <button
                 type="button"

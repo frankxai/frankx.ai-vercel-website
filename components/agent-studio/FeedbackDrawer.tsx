@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
+import { cancelPendingFeedback, submitFeedbackRequest, type FeedbackOutcome } from '@/lib/agent-studio/feedback'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]'
@@ -26,12 +27,6 @@ const REASONS = {
 } as const
 
 type Rating = keyof typeof REASONS
-type Outcome =
-  | { kind: 'idle' }
-  | { kind: 'sending' }
-  | { kind: 'checked'; reason: string }
-  | { kind: 'refused'; messages: string[] }
-  | { kind: 'failed' }
 
 /**
  * A correction on a finished run. Nothing leaves the browser until "Send correction" is pressed,
@@ -39,29 +34,52 @@ type Outcome =
  */
 export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const requestSeqRef = useRef(0)
+  const abortRef = useRef<AbortController | null>(null)
   const titleId = useId()
   const noteId = useId()
   const [rating, setRating] = useState<Rating>('missed')
   const [reasons, setReasons] = useState<string[]>([])
   const [note, setNote] = useState('')
-  const [outcome, setOutcome] = useState<Outcome>({ kind: 'idle' })
+  const [outcome, setOutcome] = useState<FeedbackOutcome>({ kind: 'idle' })
+
+  const invalidatePending = useCallback(() => {
+    cancelPendingFeedback({ seqRef: requestSeqRef, abortRef })
+  }, [])
 
   useEffect(() => {
     const node = dialog.current
     if (!node) return
     if (open && !node.open) node.showModal()
-    if (!open && node.open) node.close()
-  }, [open])
+    if (!open) {
+      invalidatePending()
+      if (node.open) node.close()
+    }
+  }, [open, invalidatePending])
+
+  useEffect(() => {
+    invalidatePending()
+    setOutcome({ kind: 'idle' })
+  }, [runId, invalidatePending])
+
+  useEffect(() => () => { invalidatePending() }, [invalidatePending])
 
   const payload = { runId, rating, scope: 'run' as const, reasons, note }
 
+  function handleClose() {
+    invalidatePending()
+    onClose()
+  }
+
   function chooseRating(next: Rating) {
+    invalidatePending()
     setRating(next)
     setReasons([])
     setOutcome({ kind: 'idle' })
   }
 
   function toggleReason(id: string) {
+    invalidatePending()
     setOutcome({ kind: 'idle' })
     setReasons((current) =>
       current.includes(id) ? current.filter((reason) => reason !== id) : current.length < MAX_REASONS ? [...current, id] : current,
@@ -70,19 +88,7 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    setOutcome({ kind: 'sending' })
-    try {
-      const response = await fetch('/api/agent/learning-feedback', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const body = (await response.json()) as { accepted?: boolean; reason?: string; issues?: Array<{ message: string }> }
-      if (response.ok && body.accepted) setOutcome({ kind: 'checked', reason: body.reason ?? 'Checked.' })
-      else setOutcome({ kind: 'refused', messages: body.issues?.map((issue) => issue.message) ?? ['The correction was refused.'] })
-    } catch {
-      setOutcome({ kind: 'failed' })
-    }
+    await submitFeedbackRequest({ seqRef: requestSeqRef, abortRef }, payload, setOutcome, fetch)
   }
 
   const chip = (selected: boolean) =>
@@ -94,7 +100,7 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      onClose={onClose}
+      onClose={handleClose}
       className="m-0 ml-auto h-dvh max-h-none w-full max-w-md border-l border-white/10 bg-[#0d0d0f] p-0 text-white backdrop:bg-black/70"
     >
       <form onSubmit={submit} className="flex h-full flex-col">
@@ -105,7 +111,7 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close the correction drawer"
             className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 hover:bg-white/[0.08] ${focusRing}`}
           >
@@ -144,7 +150,7 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
               value={note}
               maxLength={NOTE_MAX}
               rows={4}
-              onChange={(event) => { setNote(event.target.value); setOutcome({ kind: 'idle' }) }}
+              onChange={(event) => { invalidatePending(); setNote(event.target.value); setOutcome({ kind: 'idle' }) }}
               aria-describedby={`${noteId}-help`}
               className={`mt-2 w-full rounded-xl border border-white/20 bg-black/40 p-3 text-base text-white placeholder:text-slate-500 ${focusRing}`}
             />

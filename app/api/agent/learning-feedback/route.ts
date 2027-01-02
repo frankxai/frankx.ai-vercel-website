@@ -1,4 +1,4 @@
-import { MAX_BODY_BYTES, validateFeedback } from '@/lib/agent-studio/feedback'
+import { MAX_BODY_BYTES, readBodyWithinBytes, validateFeedback } from '@/lib/agent-studio/feedback'
 import { getClientIdentifier, mcpRatelimit } from '@/lib/ratelimit'
 
 export const runtime = 'nodejs'
@@ -22,14 +22,14 @@ export async function POST(request: Request): Promise<Response> {
     return refuse(429, 'rate_limited', [{ field: 'body', message: 'Too many requests. Try again in a minute.' }])
   }
 
-  const raw = await request.text()
-  if (raw.length > MAX_BODY_BYTES) {
+  const read = await readBodyWithinBytes(request, MAX_BODY_BYTES)
+  if (!read.ok) {
     return refuse(413, 'body_too_large', [{ field: 'body', message: 'The request is larger than a correction needs.' }])
   }
 
   let body: unknown
   try {
-    body = JSON.parse(raw)
+    body = JSON.parse(read.text)
   } catch {
     return refuse(400, 'invalid_json', [{ field: 'body', message: 'Send a JSON object.' }])
   }
