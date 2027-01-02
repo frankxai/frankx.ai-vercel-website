@@ -17,9 +17,10 @@ import {
 } from '@/lib/blog'
 import EstateCrossLink from '@/components/blog/EstateCrossLink'
 import { contentLicense, createMetadata, siteConfig } from '@/lib/seo'
-import { socialLinks } from '@/lib/social-links'
-import JsonLd from '@/components/seo/JsonLd'
+import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import BodyFaqSchema from '@/components/blog/BodyFaqSchema'
+import { articleAuthorJsonLd, canonicalAuthorName } from '@/lib/frank-person'
+import { normalizeFaqItems, postHasBodyFaq } from '@/lib/blog-faq'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import HeroImage from '@/components/ui/HeroImage'
 import RelatedQualities from '@/components/qualities/RelatedQualities'
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteConfig.ogImage,
     publishedTime: post.date,
     updatedTime: post.lastUpdated || undefined,
-    authors: [post.author],
+    authors: [canonicalAuthorName(post.author)],
     keywords: post.keywords || undefined,
     canonical: post.canonical || undefined,
     noindex: Boolean(post.noindex),
@@ -122,25 +123,7 @@ export default async function BlogPostPage({
     headline: post.title,
     description: post.description,
     image: [imageUrl],
-    author: {
-      '@type': 'Person',
-      name: post.author,
-      url: siteConfig.url,
-      jobTitle: 'AI Architect',
-      description:
-        'Former Oracle AI architect and independent FrankX builder focused on agentic AI systems and creator operating systems.',
-      alumniOf: {
-        '@type': 'Organization',
-        name: 'Oracle',
-      },
-      sameAs: [
-        socialLinks.x,
-        socialLinks.linkedin,
-        socialLinks.github,
-        socialLinks.youtube,
-        socialLinks.instagram,
-      ],
-    },
+    author: articleAuthorJsonLd(siteConfig.url),
     publisher: {
       '@type': 'Organization',
       name: siteConfig.name,
@@ -173,6 +156,8 @@ export default async function BlogPostPage({
         <BodyFaqSchema source={post.content} id="blog-faq-vercel-ship-2026" />
       ) : post.faqSource === 'body' && post.content ? (
         <BodyFaqSchema source={post.content} id={`blog-faq-${post.slug}`} />
+      ) : normalizeFaqItems(post.faq).length > 0 ? (
+        <FAQPageJsonLd faqs={normalizeFaqItems(post.faq)} id={`blog-faq-${post.slug}`} />
       ) : null}
 
       {/* Aurora Background Effect */}
@@ -247,7 +232,7 @@ export default async function BlogPostPage({
               <div className="flex items-center gap-4">
                 <Image src="/images/portraits/frankx-magical-forest.png" alt="Frank Riemer" width={48} height={48} className="rounded-full shadow-lg shadow-emerald-500/20 object-cover border border-emerald-500/30" />
                 <div>
-                  <div className="text-base font-semibold text-white">{post.author || 'Frank'}</div>
+                  <div className="text-base font-semibold text-white">{canonicalAuthorName(post.author)}</div>
                   <div className="text-xs font-medium text-emerald-400">AI Architect & Independent Creator</div>
                   <div className="text-xs text-white/40">
                     Ex-Oracle AI Architect · Starlight & ACOS Systems
@@ -329,6 +314,22 @@ export default async function BlogPostPage({
               <div className="article-prose">
                 <MDXContent source={post.content} />
               </div>
+
+              {normalizeFaqItems(post.faq).length > 0 && !postHasBodyFaq(post.content || '') ? (
+                <section className="mt-16" aria-labelledby={`faq-heading-${post.slug}`}>
+                  <h2 id={`faq-heading-${post.slug}`} className="text-2xl font-semibold text-white">
+                    Questions
+                  </h2>
+                  <dl className="mt-6 space-y-6">
+                    {normalizeFaqItems(post.faq).map((faq) => (
+                      <div key={faq.question}>
+                        <dt className="text-base font-medium text-white">{faq.question}</dt>
+                        <dd className="mt-2 text-sm leading-relaxed text-white/70">{faq.answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
 
               {/* Transparent AI studio team provenance */}
               {post.stewardship && (

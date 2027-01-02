@@ -12,11 +12,12 @@ import fs from 'fs/promises'
 import path from 'path'
 import { pathToFileURL } from 'url'
 
-const SITE_URL = 'https://frankx.ai'
+const SITE_URL = 'https://www.frankx.ai'
 const SITE_NAME = 'FrankX.AI'
-const SITE_LOGO = 'https://frankx.ai/logo.png'
-const AUTHOR_NAME = 'Frank Villanueva'
-const AUTHOR_URL = 'https://frankx.ai/about'
+const SITE_LOGO = 'https://www.frankx.ai/logo.png'
+const AUTHOR_NAME = 'Frank Riemer'
+const AUTHOR_URL = 'https://www.frankx.ai/frank-riemer'
+const AUTHOR_ID = 'https://www.frankx.ai/#frank-riemer'
 
 function parseFrontmatter(content) {
   const match = content.match(/^---\n([\s\S]*?)\n---/)
@@ -105,7 +106,7 @@ function buildArticleSchema(frontmatter, slug) {
     url: SITE_URL + '/blog/' + slug,
     datePublished: frontmatter.date,
     dateModified: frontmatter.lastUpdated || frontmatter.date,
-    author: { '@type': 'Person', name: frontmatter.author || AUTHOR_NAME, url: AUTHOR_URL },
+    author: { '@type': 'Person', '@id': AUTHOR_ID, name: AUTHOR_NAME, url: AUTHOR_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: SITE_LOGO } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': SITE_URL + '/blog/' + slug },
   }

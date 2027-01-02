@@ -32,6 +32,9 @@ yarn-error.log*
 pnpm-debug.log*
 *.log
 
+# Local content-pipeline dry-run output
+.content-pipeline/
+
 # Environment
 .env
 .env.local

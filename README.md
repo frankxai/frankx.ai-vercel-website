@@ -67,6 +67,29 @@ Run a production build with:
 pnpm run build
 ```
 
+## Daily content pipeline
+
+The daily publishing job lives in `workers/content-pipeline` and `scripts/content-pipeline`. Git stays the source of truth: a passing post is committed as MDX under `content/blog/`. Supabase holds the topic queue, draft status, sources, quality-gate results, and metrics. This repository change does not apply migrations or deploy the Worker.
+
+Local dry-run, which writes one gated MDX file and does not publish:
+
+```bash
+node scripts/content-pipeline/write-seed.mjs
+node scripts/content-pipeline/dry-run.mjs
+```
+
+### Setup checklist
+
+1. Create a Supabase project. Apply `supabase/migrations/20270102000000_content_pipeline.sql`, then `supabase/seed/content_pipeline_30_day.sql`. Do not apply these from CI.
+2. Create an R2 bucket named `frankx-content-heroes` and bind it as `HERO_BUCKET`.
+3. Deploy the Worker only after secrets exist: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AI_GATEWAY_API_KEY`, `GITHUB_TOKEN`, `INDEXNOW_KEY`. Optional: `AI_GATEWAY_BASE_URL`, `CONTENT_PIPELINE_MODEL`.
+4. Keep `AUTO_PUBLISH=false` and `DRY_RUN=true` until a held draft has been reviewed. `AUTO_PUBLISH=true` is the kill switch that allows a GitHub commit.
+5. Cron is `0 5 * * *` UTC, which is 06:00 in Amsterdam during winter time.
+6. In Vercel, set the apex domain `frankx.ai` to redirect to `www.frankx.ai` with a permanent redirect (308). The live apex currently answers 307 from Vercel, which this repo cannot change.
+7. Confirm the Google Search Console property `sc-domain:frankx.ai`.
+
+Owner steps that stay outside this pull request: Vercel domain redirect, DNS, Supabase apply, Cloudflare deploy, and Search Console.
+
 ## Contributing
 
 Public [bug reports](https://github.com/frankxai/frankx.ai-vercel-website/issues/new?template=bug.yml)

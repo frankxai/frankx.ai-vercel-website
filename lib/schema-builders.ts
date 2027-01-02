@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   url: siteConfig.url,
   author: {
     name: 'Frank Riemer',
-    url: `${siteConfig.url}/about`,
+    url: `${siteConfig.url}/frank-riemer`,
     jobTitle: 'AI Architect & Creator',
     sameAs: [
       socialLinks.linkedin,
@@ -53,8 +53,9 @@ export function buildArticleSchema(data: {
     dateModified: data.dateModified || data.datePublished,
     author: {
       '@type': 'Person',
-      name: data.author || SITE_CONFIG.author.name,
-      url: SITE_CONFIG.author.url,
+      '@id': `${SITE_CONFIG.url}/#frank-riemer`,
+      name: 'Frank Riemer',
+      url: `${SITE_CONFIG.url}/frank-riemer`,
     },
     publisher: {
       '@type': 'Organization',

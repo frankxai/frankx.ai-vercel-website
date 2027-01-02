@@ -22,6 +22,8 @@
     "test:viewer": "node --experimental-strip-types --test scripts/tests/viewer-contract.test.mjs",
     "test:search-plane": "node --test scripts/tests/search-plane.test.mjs",
     "search:indexnow": "node scripts/search/indexnow.mjs",
+    "content-pipeline:dry-run": "node scripts/content-pipeline/dry-run.mjs",
+    "test:seo-aeo-week1": "node --experimental-strip-types --test scripts/tests/seo-aeo-week1.test.mjs scripts/tests/content-pipeline.test.mjs",
     "search:gsc": "node scripts/search/gsc.mjs",
     "test:site-search": "node --experimental-strip-types --test scripts/tests/site-search-relevance.test.mjs scripts/tests/services-llms.test.mjs",
     "test:navigation-completeness": "node --experimental-strip-types --test scripts/tests/navigation-completeness.test.mjs scripts/tests/public-claims.test.mjs scripts/tests/music-inventory-header.test.mjs scripts/tests/blog-footer-cta-drops.test.mjs scripts/tests/music-inner-circle-drop.test.mjs scripts/tests/soulbook-free-offer.test.mjs scripts/tests/golden-age-and-about-claims.test.mjs",

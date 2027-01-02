@@ -1,0 +1,28 @@
+{
+  "name": "frankx-content-pipeline",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-03",
+  "triggers": {
+    "crons": ["0 5 * * *"]
+  },
+  "workflows": [
+    {
+      "name": "frankx-daily-content",
+      "binding": "CONTENT_PIPELINE",
+      "class_name": "ContentPipelineWorkflow"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "HERO_BUCKET",
+      "bucket_name": "frankx-content-heroes"
+    }
+  ],
+  "vars": {
+    "AUTO_PUBLISH": "false",
+    "DRY_RUN": "true",
+    "GITHUB_OWNER": "frankxai",
+    "GITHUB_REPO": "frankx.ai-vercel-website",
+    "SITE_ORIGIN": "https://www.frankx.ai"
+  }
+}

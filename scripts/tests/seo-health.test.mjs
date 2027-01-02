@@ -13,6 +13,7 @@ test('robots.ts configures AI search crawlers and sitemap URL', async () => {
   assert.match(robotsSrc, /ClaudeBot/)
   assert.match(robotsSrc, /PerplexityBot/)
   assert.match(robotsSrc, /Google-Extended/)
+  assert.match(robotsSrc, /OAI-SearchBot/)
   assert.match(robotsSrc, /sitemap:/)
 })
 

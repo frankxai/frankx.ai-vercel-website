@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
-  authors: [{ name: 'Frank' }],
+  authors: [{ name: 'Frank Riemer', url: `${siteConfig.url}/frank-riemer` }],
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
