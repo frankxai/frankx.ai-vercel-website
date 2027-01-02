@@ -1,0 +1,57 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:662e360c8fff4eb9",
+    "version_id": "v3",
+    "media_type": "image",
+    "sha256": "662e360c8fff4eb9e831d15582387e7c6b7e40d62cffc2eb48ba6f3ddf587809",
+    "local_path": "public/images/blog/visionaries-of-2027-og.png",
+    "relative_path": "public/images/blog/visionaries-of-2027-og.png"
+  },
+  "generation": {
+    "provider": "pillow + ffmpeg",
+    "model": "deterministic composite over the v2 coastal promenade hero (no new image generation)",
+    "prompt": "1200x630 share card from early-is-a-head-start-hero.webp. Left radial scrim; headline 'To the visionaries of 2027' stacked on three lines (Poppins 600 56px) clear of every character; emerald rule; subtitle 'Early is a head start' (Inter 22px); eyebrow and frankx.ai in JetBrains Mono. 256-colour PNG, no dither.",
+    "negative_prompt": "invented logos, cropped subject, darkened faces, dither speckle, clutter",
+    "seed": null,
+    "settings": {
+      "brand": "frankx",
+      "dimensions": "1200x630",
+      "aspect_ratio": "1.91:1",
+      "safe_margin_px": 54,
+      "source_hero_sha256": "b43d7e18084c70529ac959b14a18909dac9bffa1f37f889ef2a2ae7868bddc02",
+      "fonts": [
+        "public/education/fonts/poppins-600.woff2",
+        "public/education/fonts/inter.woff2",
+        "public/education/fonts/jetbrains-mono.woff2"
+      ],
+      "baked_text": {
+        "eyebrow": "FRANKX / FOUNDER FIELD NOTES",
+        "title": "To the visionaries of 2027",
+        "subtitle": "Early is a head start",
+        "url": "frankx.ai"
+      },
+      "compression": "ffmpeg palettegen=max_colors=256:stats_mode=full + paletteuse=dither=none"
+    },
+    "output_paths": [
+      "public/images/blog/visionaries-of-2027-og.png"
+    ],
+    "created_at": "2027-01-02T04:50:54Z"
+  },
+  "agent": {
+    "coding_agent": "Claude Code (claude-opus-5-6)",
+    "repo": "frankxai/frankx.ai-vercel-website",
+    "summary": "New share card for the retitled essay. New filename so social caches fetch it; the previous card stays for links already shared."
+  },
+  "evaluation": {
+    "brand": "frankx",
+    "status": "inspected-by-maker",
+    "review_state": "awaiting-independent-review",
+    "notes": "Inspected at full size: characters unobstructed, headline and URL readable."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}
