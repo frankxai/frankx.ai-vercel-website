@@ -1,0 +1,269 @@
+---
+title: "Context engineering and memory budgets in 2027"
+description: "How to split an agent context window into a stable cached prefix and bounded memory tiers, with compaction checks you can run in Node 24."
+date: "2027-01-02"
+lastUpdated: "2027-01-02"
+lastModified: "2027-01-02"
+author: "Frank Riemer"
+category: "AI Architecture"
+lane: "editorial"
+tags: ["ai-architecture", "context-engineering", "kv-cache", "memory", "inference", "2027"]
+image: "/images/blog/studio-2027/context-engineering-memory-budgets-2027-hero.webp"
+ogImage: "/images/blog/studio-2027/context-engineering-memory-budgets-2027-og.jpg"
+imageAlt: "Mini Frank and engineering crew collaborating around layered holographic context architecture diagrams at sunset"
+thumbnailHook: "KV-cache and memory budgets for 2027"
+featured: true
+flagship: true
+flagshipOrder: 4
+readingGoal: "Partition agent context windows into stable KV-cache prefixes and bounded memory tiers with deterministic compaction invariant checks."
+tldr: "A long-running agent needs an explicit budget for every region of its context window. Keep the front of the prompt byte-stable and append-only so the KV-cache can reuse it, cap each volatile tier, and reject any compaction summary that loses a mandatory fact."
+keywords: ["context engineering 2027", "kv-cache economics", "agent memory budgets", "prompt caching architecture", "context compaction drift"]
+researchHubs: ["agentic-systems", "ai-infrastructure"]
+architectNote:
+  recommendation: "Hash your static prefix on every request and fail the build when it changes without a deliberate version bump."
+  coePillar: "Context & Inference Economics"
+  personas:
+    - persona: "AI Lab Systems / Inference Engineer"
+      pick: "Log cached and uncached input tokens per turn and treat an unexplained drop in the cached share as a regression."
+    - persona: "Staff Engineer / Founder"
+      pick: "Write the constraint ledger and tier budgets before adding a vector store, then measure whether retrieval changes any task outcome."
+faq:
+  - q: "Do large context windows remove the need for memory budgets?"
+    a: "A large window raises the ceiling on what fits. Every token still has to be prefilled or read from cache, and it competes for the model's attention, so an explicit budget remains useful."
+  - q: "What usually breaks a KV-cache prefix?"
+    a: "Timestamps or session identifiers placed near the top, tool definitions that change order between requests, non-deterministic JSON serialization, and edits to earlier turns."
+  - q: "How should an agent check a compaction summary?"
+    a: "Keep mandatory facts in a structured ledger outside the transcript, then confirm in code that each constraint, open test failure and live file path appears in the summary before it replaces history."
+  - q: "When is a stateless re-read better than a memory store?"
+    a: "When the task is short, the source of truth is small enough to read again, and it changes often enough that stored copies would go stale."
+stewardship:
+  note: "Architecture thesis by Frank Riemer; drafted with Claude Sonnet 5.6 and queued for independent cross-vendor Codex review before merge."
+  humanLead: "Frank Riemer"
+  roles: ["AI Architect", "Drafting Agent", "Cross-Vendor Checker"]
+  models: ["claude-sonnet-5-6", "gpt-6.3-astra"]
+  verifiedAt: "2027-01-02"
+---
+
+A coding agent that has worked for two hours carries a heavy history: file dumps, test logs, three abandoned approaches, a tool schema list and the one sentence in which you told it to leave the public API alone. With windows of 200K to 1M tokens, the easy choice is to send all of it on every turn.
+
+That choice has three costs, and a low token price removes only part of the first. You pay for input on every call. Time to first token grows with the number of tokens the server has to prefill. And quality can fall: work such as [Lost in the Middle](https://arxiv.org/abs/2307.03172) showed that models of its period used information placed mid-context less reliably than information at the edges. Newer models are better at this, so measure it on your own tasks. The safe assumption for design is that a stale log and a live constraint compete with each other.
+
+My position, from designing AI systems as an architect, is that context is a budgeted resource with an owner. Each region of the window gets a ceiling, an eviction rule and a failure mode you can name. Memory is whatever your code chooses to place in those regions on the next turn.
+
+<ArchitectureDiagram variant="context-budget-layers" caption="Five-layer context budget architecture: immutable cached prefix, budgeted retrieved memory, rolling working window, compaction invariant checker, and cache-hit telemetry." />
+
+The five layers have different jobs. The cached prefix holds what should be identical across calls. Retrieved memory holds facts pulled in for this step. The working window holds recent turns and tool results. The invariant checker guards the moment history gets summarized. Telemetry tells you whether the other four behave as designed.
+
+## Keep the front of the prompt still
+
+Prefix caching reuses the key and value tensors computed for tokens the server has already processed. The reuse works from the start of the request forward. At the first token that differs, everything after it has to be computed again. Providers differ in minimum lengths, lifetimes, breakpoint controls and billing, so check the current documentation for yours. The ordering discipline carries across them.
+
+Order content from most stable to most volatile:
+
+1. The system contract: role, permissions, output rules, stop conditions.
+2. Tool schemas, in a fixed order with deterministic serialization.
+3. A canonical repository digest: layout, build commands, conventions.
+4. The append-only conversation and tool history.
+5. Volatile material: retrieved chunks, current time, session identifiers, this turn's request.
+
+Your API decides how some of this is serialized. Claude's API, for example, places tool definitions ahead of the system prompt, which means a changed tool list invalidates the system text behind it. Read your provider's ordering and hash what is actually sent.
+
+The bugs that break caching are ordinary code, and they pass review because the output still looks correct:
+
+- A system prompt that begins with "Current time:" followed by a value accurate to the second. Every request is new from the first line.
+- A request or session identifier interpolated into the contract "for tracing". Put it in request metadata.
+- Tools collected from several servers in whatever order they connected. One slow server reshuffles the list.
+- A JSON serializer that emits object keys in insertion order, fed by code paths that build the object differently.
+- A repository digest regenerated on every turn, with file modification times in it.
+- Feature flags that add or remove one tool halfway through a session.
+- A cleanup pass that trims old tool outputs in place. It saves tokens and rewrites the middle of the prefix, so everything after the first edit is computed again.
+
+The last item is the trade to think about. Editing history is sometimes worth it, because a 40K log that no longer matters costs you on every later turn. Do it at a deliberate boundary, once, in a batch, and accept one cold request. Small continuous edits give you the cost of cache writes with little of the benefit.
+
+The practical control is a hash. Serialize the static segments exactly as you send them, compute SHA-256, and store it with the session. If the value changes and you did not intend a new prefix version, something upstream moved. A unit test that builds the request twice with different clocks and session identifiers, then compares hashes, catches most of the list above before it ships.
+
+Static material is usually a modest share of a long session. If the contract, tools and digest total 24K of an 80K request, caching them alone caps the cached share at 30 percent. Reaching much higher requires the history to stay append-only too, so that each turn reuses what the previous turn already computed.
+
+## Give every region a ceiling
+
+The numbers below are an illustrative starting partition for a 96K working budget: 80K of input and 16K held back for the reply. They are a design example to tune, with no measured workload behind them. A model with a 1M window can still run under this budget.
+
+| Region | Illustrative ceiling | Eviction order | Failure if unbounded |
+|---|---|---|---|
+| System contract | 4K | Never evicted; shrink by editing and versioning | Rules pile up and contradict each other |
+| Tool schemas | 8K | Change only between sessions or phases | Selection errors rise and every call pays for unused tools |
+| Repository digest | 12K | Regenerate at phase boundaries | Drifts from the code and breaks the prefix on each rebuild |
+| Retrieved memory | 12K | First to go, lowest relevance first | Old or marginal facts crowd out the current task |
+| Working turn scratchpad | 28K | Compact oldest turns after invariant checks | Dead ends get revisited as if they were open |
+| Tool output ceiling | 16K | Truncate at the source, keep a pointer to the full log | One verbose test run consumes the window |
+| Reserved output headroom | 16K | Never lent to input | Replies and patches get cut off mid-edit |
+
+Two rules make the table work. First, clip at admission. Decide how much of a tool result enters context when it arrives, because shortening it later rewrites history. Keep the head and tail of a log, the failing assertion and a path to the full file. The agent can read more if it needs it.
+
+Second, make overflow an error for mandatory content. If the system contract or a required constraint does not fit its ceiling, the request should fail loudly. Silently trimming a permissions paragraph is the worst available outcome. Optional content, such as a fourth retrieved note, can be dropped with a log line.
+
+Retrieved memory deserves the most suspicion. A retrieval system returns something for almost any query, and similarity is a weak proxy for usefulness. Admit items with a source, a date and a reason, and prefer a pointer the agent can follow over a pasted document. The survey of [agentic memory architectures](/research/agentic-memory-architectures) covers the store designs; the budget decides how much of any store reaches the model.
+
+## Compaction is a lossy write
+
+When the working window fills, something has to summarize it. That summary becomes the agent's only account of what happened, so treat it like a database migration: validate before you commit.
+
+Four kinds of drift matter most in coding and research work.
+
+**Entity dropping.** The summary says "updated the auth handlers" and loses the third handler that still needs the change. Names of functions, tables, tickets and people tend to disappear when a model compresses for readability.
+
+**Inverted constraints.** "Do not change the public response shape" becomes "discussed changes to the response shape". The negation vanishes or the instruction turns into a topic. The agent then does the forbidden thing with full confidence.
+
+**Lost test failures.** Four tests failed, two were fixed, and the summary reports that the failures were addressed. The remaining two now exist only in a log the agent no longer reads.
+
+**Stale file paths.** A module was renamed at turn 9, and the summary still cites the old path from turn 3. The agent recreates the old file, and the repository now has two versions of the truth.
+
+The defence is to keep mandatory facts outside the transcript, in a small structured ledger that code maintains: active constraints as exact strings, open test identifiers, files currently in play, and decisions with their reasons. After the model writes a summary, plain code checks that each ledger entry is present and that every path it cites exists. If a check fails, discard the summary and keep the original history, or append the ledger verbatim and check again.
+
+Exact string matching is strict on purpose. A paraphrased constraint might be equivalent, and deciding that requires another model judgment, which reintroduces the uncertainty you were trying to remove. Asking the summarizer to copy constraints character for character costs a few hundred tokens and gives you a test that cannot be talked around.
+
+These checks prove presence. They cannot prove the summary is good, or that a sentence elsewhere in it does not contradict a copied constraint. For that, replay real sessions with and without compaction and compare task outcomes, as described in [eval-driven agent harnesses](/blog/eval-driven-agent-harnesses-2027).
+
+## What a cache hit rate is worth
+
+Here is a worked example with every assumption visible. It is illustrative arithmetic, with no telemetry or vendor price list behind it.
+
+- A coding session of 12 turns, each sending 80,000 input tokens, for 960,000 input tokens in total.
+- An uncached input token costs 1 unit. A cache read costs 0.1 units. A cache write on turn 1 costs 1.25 units.
+- The hit rate is the share of each request on turns 2 through 12 that is served from cache. On turn 1 that same share is written to cache.
+- Simplifications: later incremental cache writes are ignored, the cache never expires between turns, and output tokens are excluded.
+
+| Prefix cache hit rate | Prefill tokens computed | Billed input units | Effective input rate | Saving against no cache |
+|---|---|---|---|---|
+| 0% | 960,000 | 960,000 | 1.000x | 0.0% |
+| 40% | 608,000 | 651,200 | 0.678x | 32.2% |
+| 70% | 344,000 | 419,600 | 0.437x | 56.3% |
+| 90% | 168,000 | 265,200 | 0.276x | 72.4% |
+
+Read the second column as a latency indicator. It counts tokens the server must process fresh, and it falls from 960,000 to 168,000 between the first and last rows. Actual time to first token also depends on hardware, batching and queueing, so I make no millisecond claim.
+
+The write premium pays back quickly under these assumptions. Writing and then reading a token once costs 1.35 units against 2 units uncached. It does not pay back for a prefix that is written and never read again, which happens with one-shot calls or when turns arrive after the cache lifetime has expired. Human review gaps matter here: an agent waiting twenty minutes for approval may restart cold.
+
+A cheaper input token can still belong to an expensive task. If aggressive history retention makes the agent confused and it needs six extra turns, the discount is gone. Judge the whole thing by [cost per verified outcome](/blog/cost-per-verified-outcome-multi-model-routing-2027), and note that switching models mid-session usually means starting with a cold cache.
+
+## A runnable allocator and checker
+
+The script below has no dependencies and runs on Node 24. Save it as a file, or pipe it to `node --input-type=module`. It detects prefix invalidation, clips optional content by priority tier, fails closed on a dropped constraint and computes the table above. Token counts are supplied as inputs; in production, use your provider's token counter.
+
+```mjs
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+
+// Stable serialization: sort object keys, keep array order.
+const stable = (v) => Array.isArray(v)
+  ? '[' + v.map(stable).join(',') + ']'
+  : v && typeof v === 'object'
+    ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}'
+    : JSON.stringify(v);
+
+const prefixHash = ({ contract, tools, digest }) => {
+  const ordered = [...tools].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  return createHash('sha256').update(stable([contract, ordered, digest])).digest('hex');
+};
+
+// Lower tier number means higher priority. Tier 0 is mandatory.
+function allocate(items, budget) {
+  let left = budget;
+  const admitted = [];
+  const clipped = [];
+  for (const item of [...items].sort((a, b) => a.tier - b.tier)) {
+    const grant = Math.min(item.tokens, left);
+    if (item.tier === 0 && grant < item.tokens) throw new Error('mandatory overflow: ' + item.id);
+    if (grant < item.tokens) clipped.push({ id: item.id, dropped: item.tokens - grant });
+    if (grant > 0) admitted.push({ id: item.id, tokens: grant });
+    left -= grant;
+  }
+  return { admitted, clipped, unused: left };
+}
+
+// Presence and path checks on a compaction summary. Any failure rejects it.
+function checkSummary(summary, ledger, repoFiles) {
+  const failures = [];
+  for (const kind of ['constraints', 'failingTests', 'activeFiles']) {
+    for (const fact of ledger[kind]) {
+      if (!summary.includes(fact)) failures.push(kind + ' missing: ' + fact);
+    }
+  }
+  for (const path of summary.match(/\bsrc\/[\w./-]*\.ts\b/g) ?? []) {
+    if (!repoFiles.has(path)) failures.push('stale path: ' + path);
+  }
+  return { accepted: failures.length === 0, failures };
+}
+
+// Illustrative model: write once on turn 1, read on later turns.
+function row(hit, turns = 12, input = 80_000, read = 0.1, write = 1.25) {
+  const cached = Math.round(input * hit);
+  const fresh = input - cached;
+  const computed = input + (turns - 1) * fresh;
+  const first = fresh + cached * (hit > 0 ? write : 1);
+  const billed = Math.round(first + (turns - 1) * (fresh + cached * read));
+  const rate = billed / (turns * input);
+  return { computed, billed, rate };
+}
+
+// 1. Prefix stability
+const base = {
+  contract: 'Keep the public API unchanged.',
+  tools: [{ name: 'read_file', args: { path: 'string' } }, { name: 'run_tests', args: {} }],
+  digest: 'src/api.ts, src/auth.ts',
+};
+const reordered = { ...base, tools: [...base.tools].reverse() };
+const stamped = { ...base, contract: 'Time 09:14:07. ' + base.contract };
+assert.equal(prefixHash(base), prefixHash(reordered));
+assert.notEqual(prefixHash(base), prefixHash(stamped));
+console.log('prefix: reorder is stable, timestamp invalidates');
+
+// 2. Budget clipping by tier
+const plan = allocate([
+  { id: 'retrieved-notes', tier: 3, tokens: 9_000 },
+  { id: 'contract', tier: 0, tokens: 4_000 },
+  { id: 'recent-turns', tier: 1, tokens: 20_000 },
+  { id: 'old-logs', tier: 2, tokens: 15_000 },
+], 40_000);
+console.log('clipped: ' + JSON.stringify(plan.clipped));
+assert.throws(() => allocate([{ id: 'contract', tier: 0, tokens: 4_000 }], 3_000), /mandatory overflow/);
+console.log('mandatory overflow: rejected');
+
+// 3. Compaction invariants
+const ledger = {
+  constraints: ['Keep the public API unchanged.'],
+  failingTests: ['auth.refresh_rotates_token'],
+  activeFiles: ['src/auth.ts'],
+};
+const files = new Set(['src/api.ts', 'src/auth.ts']);
+const good = 'Keep the public API unchanged. Open: auth.refresh_rotates_token in src/auth.ts.';
+const bad = 'Discussed the API. Fixed the token tests in src/session.ts.';
+assert.equal(checkSummary(good, ledger, files).accepted, true);
+const verdict = checkSummary(bad, ledger, files);
+assert.equal(verdict.accepted, false);
+console.log('compaction rejected:');
+for (const failure of verdict.failures) console.log('  ' + failure);
+
+// 4. Table rows
+const fmt = (n) => n.toLocaleString('en-US');
+for (const hit of [0, 0.4, 0.7, 0.9]) {
+  const r = row(hit);
+  console.log(`| ${hit * 100}% | ${fmt(r.computed)} | ${fmt(r.billed)} | ${r.rate.toFixed(3)}x | ${((1 - r.rate) * 100).toFixed(1)}% |`);
+}
+```
+
+Extend it in the direction your failures point. If stale paths are your common bug, check the summary against the real file tree. If constraints get lost, render the ledger into the prompt after compaction so the summary is never the only copy. A second model can review what code cannot check, and it should come from a different vendor than the one that wrote the summary, for the reasons in [maker-checker verification](/blog/maker-checker-cross-vendor-agent-verification-2027).
+
+## When the simple approach wins
+
+There is a fair case against all of this. A hierarchical memory system adds a store, a retrieval step, a compactor, a ledger and several ways to be wrong quietly. Many tasks do not need any of it.
+
+If a task fits in one call, write one good prompt. If a fix touches three files, read those three files again on each attempt. A fresh read is current by construction, while a stored summary of a file can be out of date one commit later. Stateless calls are also easier to debug: the request is the whole state, so you can replay it and get a fair comparison. And short sessions see little compaction drift because they never compact.
+
+Restarting is an underrated memory strategy. At a phase boundary, have the agent write a short handover file with the goal, constraints, open failures and next step, then start a new session that reads it. You get a clean window, a stable new prefix and an artifact a person can inspect.
+
+I would add machinery in response to an observed failure. Repeated re-reading of the same large files suggests a digest. Forgotten instructions suggest a ledger. Sessions that overflow suggest admission clipping first and compaction second. A vector store comes last, after you can show that the agent needed a fact that was nowhere it could cheaply look.
+
+## Where to start this week
+
+Add three measurements to one agent you already run: the static prefix hash, cached versus uncached input tokens per turn, and the size of each region at send time. Then fix the largest surprise. The further background on window behaviour is collected in [long-context engineering](/research/context-engineering-long-context). The budget table can wait until you have numbers of your own to put in it.
