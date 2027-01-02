@@ -1,211 +1,229 @@
-﻿'use client'
+﻿import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowUpRight, BadgeCheck, ClipboardCheck, ShieldCheck } from 'lucide-react'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search, Zap, Brain, Code, Palette, BarChart3, ArrowRight } from 'lucide-react'
+import PartnerWorkflows from '@/components/affiliates/PartnerWorkflows'
+import { createMetadata } from '@/lib/seo'
 
-import { StaggerContainer, StaggerItem } from '@/components/ui/AdvancedAnimations'
-import GlassmorphicCard from '@/components/ui/GlassmorphicCard'
+export const metadata = createMetadata({
+  title: 'Affiliates and partner links',
+  description:
+    'How FrankX handles affiliate links: every referral routes through a tracked /go/ hop, gets re-checked at click time, and falls back to the vendor homepage when verification is older than 45 days. The disclosure, the rules, and the partner workflows.',
+  path: '/affiliates',
+})
 
-// Resource categories with smart tagging
-const resourceCategories = [
+const stackHero = '/images/frontier-stack/stack-architecture-20270102.jpg'
+
+const disclosureRules = [
   {
-    id: 'ai-intelligence',
-    name: 'AI Intelligence',
-    icon: Brain,
-    description: 'Frontier models and agentic systems',
-    color: 'from-purple-500 to-indigo-600'
+    icon: BadgeCheck,
+    title: 'Referral links are marked, at the link',
+    body: 'Any link that can earn a commission says "Affiliate link" right beside it. Unmarked links are editorial: they go to the official page and no commission changes hands.',
   },
   {
-    id: 'development',
-    name: 'Development',
-    icon: Code,
-    description: 'Infrastructure and deployment tools',
-    color: 'from-blue-500 to-cyan-600'
+    icon: ClipboardCheck,
+    title: 'Verification expires after 45 days',
+    body: 'Every referral routes through a /go/ short link that re-checks the partner record at click time. When a partner\u2019s verification date is older than 45 days, the /go/ link falls back to the vendor\u2019s official homepage and tracks nothing.',
   },
   {
-    id: 'design-creative',
-    name: 'Design & Creative',
-    icon: Palette,
-    description: 'Visual and creative intelligence tools',
-    color: 'from-pink-500 to-rose-600'
+    icon: ShieldCheck,
+    title: 'No "official partner" claims',
+    body: 'No tool on this site is an official partner or endorsed placement. Tools without affiliate programs, including Anthropic, OpenAI, and Google, are recommended on merit alone.',
   },
-  {
-    id: 'analytics',
-    name: 'Analytics',
-    icon: BarChart3,
-    description: 'Intelligence metrics and optimization',
-    color: 'from-emerald-500 to-teal-600'
-  }
 ]
 
-// Additional direct links
-const intelligenceArsenal = [
+// Direct editorial links. No referral routes exist for these tools; the URLs
+// are the official public pages, preserved from the previous version of this page.
+const directTools = [
   {
     id: 'claude',
     name: 'Claude by Anthropic',
-    category: 'ai-intelligence',
     description: 'Constitutional AI system for strategic thinking and complex reasoning workflows.',
     url: 'https://claude.ai',
-    expertNote: 'I use Claude Code as my daily build harness.'
+    expertNote: 'I use Claude Code as my daily build harness.',
   },
   {
     id: 'railway',
     name: 'Railway',
-    category: 'development',
     description: 'Zero-config infrastructure platform for rapid deployment and scaling.',
     url: 'https://railway.app',
-    expertNote: 'Use a small service to check deploy logs and rollback before moving a larger app.'
+    expertNote: 'Use a small service to check deploy logs and rollback before moving a larger app.',
   },
   {
     id: 'vercel',
     name: 'Vercel',
-    category: 'development',
     description: 'Frontend platform optimized for Next.js and edge computing.',
     url: 'https://vercel.com',
-    expertNote: 'Check a preview deployment on mobile before promoting it.'
+    expertNote: 'Check a preview deployment on mobile before promoting it.',
   },
   {
     id: 'figma',
     name: 'Figma',
-    category: 'design-creative',
     description: 'Collaborative design platform with AI-powered features.',
     url: 'https://figma.com',
-    expertNote: 'Design and prototyping tool.'
+    expertNote: 'Design and prototyping tool.',
   },
   {
     id: 'plausible',
     name: 'Plausible Analytics',
-    category: 'analytics',
     description: 'Privacy-first analytics without compromising intelligence insights.',
     url: 'https://plausible.io',
-    expertNote: 'Privacy-focused web analytics.'
-  }
+    expertNote: 'Privacy-focused web analytics.',
+  },
 ]
 
-export default function IntelligenceArsenal() {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
-
-  const filteredResources = intelligenceArsenal.filter((resource) => {
-    const matchesSearch = resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         resource.description.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesCategory = selectedCategory === 'all' || resource.category === selectedCategory
-    return matchesSearch && matchesCategory
-  })
-
+export default function AffiliatesPage() {
   return (
-    <div className="min-h-screen bg-slate-950 pb-16 pt-4 text-slate-100">
-      <div className="mx-auto max-w-7xl px-4">
-        <StaggerContainer>
-          <h2 className="mb-8 text-center text-2xl font-semibold text-white">More tools with direct links</h2>
-
-          {/* Category Filters */}
-          <StaggerItem>
-            <div className="mb-12 flex flex-wrap justify-center gap-4">
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`rounded-full px-6 py-3 text-sm font-semibold transition-all ${
-                  selectedCategory === 'all'
-                    ? 'bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg'
-                    : 'border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700/50'
-                }`}
-              >
-                All Resources
-              </button>
-              {resourceCategories.map((category) => {
-                const IconComponent = category.icon
-                return (
-                  <button
-                    key={category.id}
-                    onClick={() => setSelectedCategory(category.id)}
-                    className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all ${
-                      selectedCategory === category.id
-                        ? `bg-gradient-to-r ${category.color} text-white shadow-lg`
-                        : 'border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700/50'
-                    }`}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                    {category.name}
-                  </button>
-                )
-              })}
-            </div>
-          </StaggerItem>
-
-          {/* Search */}
-          <StaggerItem>
-            <GlassmorphicCard variant="premium" className="mb-12 p-8">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  aria-label="Search more tools"
-                  placeholder="Search more tools"
-                  value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  className="w-full rounded-xl border border-slate-700/50 bg-slate-800/50 py-3 pl-11 pr-4 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
-                />
-              </div>
-            </GlassmorphicCard>
-          </StaggerItem>
-
-          {/* Resource Grid */}
-          <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-            {filteredResources.length === 0 && <p role="status">No matches. Try a different name or category.</p>}
-            {filteredResources.map((resource, index) => {
-              const category = resourceCategories.find(cat => cat.id === resource.category)
-              const IconComponent = category?.icon || Zap
-
-              return (
-                <StaggerItem key={resource.id}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.08 }}
-                  >
-                    <GlassmorphicCard variant="luxury" className="group h-full cursor-pointer transition-all hover:scale-[1.02]">
-                      <div className="p-6">
-                        {/* Header */}
-                        <div className="mb-4 flex items-start justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className={`rounded-xl bg-gradient-to-br ${category?.color || 'from-slate-500 to-slate-600'} p-2`}>
-                              <IconComponent className="h-5 w-5 text-white" />
-                            </div>
-                            <div>
-                              <h3 className="text-lg font-semibold text-white">{resource.name}</h3>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Description */}
-                        <p className="mb-4 text-sm text-slate-300">{resource.description}</p>
-
-                        {/* Expert Note */}
-                        <div className="mb-6 rounded-lg bg-slate-800/50 p-3 border-l-2 border-purple-500/50">
-                          <p className="text-sm text-slate-300">{resource.expertNote}</p>
-                        </div>
-
-                        {/* CTA */}
-                        <a
-                          href={resource.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:from-purple-600 hover:to-indigo-700 group-hover:shadow-lg"
-                        >
-                          Open {resource.name}
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </a>
-                      </div>
-                    </GlassmorphicCard>
-                  </motion.div>
-                </StaggerItem>
-              )
-            })}
+    <main className="relative min-h-screen bg-[#070a0d] text-white">
+      {/* ── Hero ── */}
+      <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden">
+        <Image
+          src={stackHero}
+          alt="Dark macro photograph of an obsidian glass and anodized slate monolith with emerald and cyan optical channels."
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        {/* Scrim for readable contrast over the plate */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0d] via-[#070a0d]/60 to-[#070a0d]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070a0d]/75 via-transparent to-transparent"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-40 sm:pb-20">
+          <p className="text-sm font-medium text-emerald-300/90">
+            Affiliate disclosure and partner verification
+          </p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Affiliate links, verified and disclosed
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Every referral on this site routes through a tracked <code className="rounded bg-white/10 px-1.5 py-0.5 text-sm text-emerald-200">/go/</code> hop and is
+            re-checked at click time. If a partner&rsquo;s verification lapses, the link quietly
+            becomes a plain link to the official homepage. You always land in the right place;
+            the commission is the part that expires, never the destination.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/stack"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-5 py-2 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+            >
+              See the eight-layer stack <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <a
+              href="#disclosure"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Read the disclosure
+            </a>
           </div>
-        </StaggerContainer>
+        </div>
+      </section>
 
+      {/* ── Disclosure and verification note ── */}
+      <section
+        id="disclosure"
+        aria-labelledby="disclosure-heading"
+        className="mx-auto max-w-6xl scroll-mt-8 px-6 py-16 sm:py-24"
+      >
+        <h2 id="disclosure-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Affiliate disclosure and verification note
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/80">
+          Some links on frankx.ai are affiliate links. If you buy through one, FrankX may earn a
+          commission at no extra cost to you. That is the whole arrangement, and these three rules
+          are how it is enforced in code rather than in good intentions.
+        </p>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {disclosureRules.map((rule) => {
+            const Icon = rule.icon
+            return (
+              <div
+                key={rule.title}
+                className="rounded-2xl border border-white/[0.07] bg-[#0d1218]/80 p-6 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.05)]"
+              >
+                <Icon aria-hidden="true" className="h-5 w-5 text-emerald-300" strokeWidth={1.5} />
+                <h3 className="mt-4 text-base font-semibold text-white">{rule.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{rule.body}</p>
+              </div>
+            )
+          })}
+        </div>
+        <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/70">
+          The partner catalog, verification dates, and issued referral URLs live in one reviewed
+          data file. When a program closes, its link falls back; when a program pays, the rate is
+          disclosed next to the link that earns it. Nothing on this page claims a relationship the
+          data file cannot show.
+        </p>
+      </section>
+
+      {/* ── Partner workflows ── */}
+      <div className="border-t border-white/[0.06]">
+        <PartnerWorkflows />
       </div>
-    </div>
+
+      {/* ── Direct editorial links ── */}
+      <section
+        aria-labelledby="direct-links-heading"
+        className="mx-auto max-w-6xl px-6 py-16 sm:py-24"
+      >
+        <h2 id="direct-links-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Tools linked editorially
+        </h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/70">
+          These have no referral route on this site. The links go to the official pages, and the
+          note under each is the honest state of how I use them.
+        </p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {directTools.map((tool) => (
+            <article
+              key={tool.id}
+              id={tool.id}
+              className="flex h-full scroll-mt-28 flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#0d1218]/80 p-6 transition-colors hover:border-white/[0.14] [box-shadow:inset_0_1px_0_rgba(255,255,255,0.05)]"
+            >
+              <div>
+                <h3 className="text-base font-semibold text-white">{tool.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{tool.description}</p>
+              </div>
+              <div className="rounded-xl border-l-2 border-emerald-400/50 bg-white/[0.03] p-3">
+                <p className="text-sm leading-relaxed text-white/70">{tool.expertNote}</p>
+              </div>
+              <a
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-5 py-2 text-sm font-semibold text-white/90 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+              >
+                Open {tool.name}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Stack CTA ── */}
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="rounded-2xl border border-white/[0.07] bg-[#0d1218]/80 p-8 sm:p-10">
+          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            The architecture behind these picks
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/70">
+            The eight-layer frontier stack maps every tool on this site to the job it does, with
+            the trade-off written next to each entry.
+          </p>
+          <Link
+            href="/stack"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-5 py-2 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+          >
+            Open the FrankX stack <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </main>
   )
 }
