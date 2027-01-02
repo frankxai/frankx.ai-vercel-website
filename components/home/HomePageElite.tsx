@@ -78,6 +78,8 @@ interface HomePageEliteProps {
   featuredTrack?: FeaturedTrackData
   books?: BookData[]
   libraryBooks?: LibraryBookData[]
+  /** Dates of the Orchestrator Lab while it can still be joined. Leave out to hide the invitation. */
+  labDates?: string
 }
 
 // ============================================================================
@@ -179,8 +181,10 @@ const heroTails = [
 const heroOutcome = 'Songs, stories and experiments from Amsterdam.'
 
 // Serif italic on a two-stop emerald→cyan wash is the premium tell.
+// The gradient only paints inside this box, so it needs the same descender
+// padding as the mask below or the "g" is cut off.
 const heroVerbClassName =
-  'bg-gradient-to-r from-emerald-200 to-cyan-200 bg-clip-text font-serif italic font-normal tracking-[-0.02em] text-transparent'
+  'bg-gradient-to-r from-emerald-200 to-cyan-200 bg-clip-text -mb-[0.15em] pb-[0.15em] font-serif italic font-normal tracking-[-0.02em] text-transparent'
 
 // pb/-mb extends the clip box below the 1.02 line box without shifting layout —
 // every verb ends in "g" and the Playfair descender would otherwise be cut. This
@@ -367,7 +371,7 @@ function SplitFlipLine({
   )
 }
 
-function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
+function Hero({ featuredTrack, labDates }: { featuredTrack?: FeaturedTrackData; labDates?: string }) {
   const heroRef = useRef<HTMLElement>(null)
   const [isHeadlinePaused, setIsHeadlinePaused] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
@@ -499,6 +503,27 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
                   )}
                 </button>
               </div>
+
+              {labDates && (
+                <Link
+                  href="/orchestrator-lab"
+                  onClick={() => trackEvent('hero_cta_click', { type: 'orchestrator_lab' })}
+                  className="group flex max-w-xl items-center justify-between gap-4 rounded-2xl border border-emerald-300/25 bg-emerald-400/[0.06] px-4 py-3 transition-colors hover:border-emerald-300/50 hover:bg-emerald-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] sm:px-5 sm:py-4"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-base font-medium leading-6 text-white">
+                      Build an AI system for one real job in your company
+                    </span>
+                    <span className="mt-1 block text-sm leading-5 text-white/70">
+                      Orchestrator Lab, six live weeks. {labDates}.
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="h-5 w-5 shrink-0 text-emerald-300 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              )}
 
               <p className="max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
                 I write music with friends, publish books, and architect production AI systems.
@@ -1589,6 +1614,7 @@ export default function HomePageElite({
   featuredTrack,
   books = [],
   libraryBooks = [],
+  labDates,
 }: HomePageEliteProps) {
   return (
     <main className="relative min-h-screen text-white overflow-x-hidden">
@@ -1596,7 +1622,7 @@ export default function HomePageElite({
 
       <div className="relative z-10 overflow-x-hidden">
         {/* 1-3. Hero with featured track */}
-        <Hero featuredTrack={featuredTrack} />
+        <Hero featuredTrack={featuredTrack} labDates={labDates} />
 
         {/* 4. Authority bar */}
         <AuthorityBar />

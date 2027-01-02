@@ -3,6 +3,7 @@ import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import { bookReviews } from '@/data/book-reviews'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
+import { LAB } from '@/data/orchestrator-lab'
 import { getAllBlogPosts } from '@/lib/blog'
 import { createMetadata, siteConfig } from '@/lib/seo'
 import { socialLinks } from '@/lib/social-links'
@@ -132,6 +133,9 @@ const homepageFAQs = [
   },
 ]
 
+// Evaluated when the page is built, so the first build after the start drops the invitation.
+const labDates = Date.now() < Date.parse('2027-02-01T00:00:00+01:00') ? LAB.dates : undefined
+
 export default function Page() {
   const latestPosts = getAllBlogPosts()
     .slice(0, 6)
@@ -177,6 +181,7 @@ export default function Page() {
         books={books}
         libraryBooks={libraryBooks}
         featuredTrack={homepageFeaturedRelease}
+        labDates={labDates}
       />
       <JsonLd type="WebSite" data={websiteSchema} />
       <JsonLd type="Person" data={personSchema} />
