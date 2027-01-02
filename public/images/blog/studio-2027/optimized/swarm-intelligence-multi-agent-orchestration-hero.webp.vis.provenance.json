@@ -1,0 +1,21 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/optimized/swarm-intelligence-multi-agent-orchestration-hero.webp",
+  "source_file": "production-agentic-ai-systems-premium-hero.png",
+  "source_sha256": "099d6e426191e191edf34a1bd8a3d1c9f779bd4218422170ebd9c01063bbc88e",
+  "rendition_sha256": "2791e42d5b8b72e019cb71de11491f64376201fcaf35ff2aa9d8b9659f8435b4",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 176.9,
+  "transform": "pure_1600x900_y0.42",
+  "characters": [
+    "studio"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "existing_repo_asset_optimized_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/production-agentic-ai-systems-premium-hero.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

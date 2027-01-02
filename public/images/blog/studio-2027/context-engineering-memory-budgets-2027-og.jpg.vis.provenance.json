@@ -1,0 +1,23 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/context-engineering-memory-budgets-2027-og.jpg",
+  "source_file": "Holographic Teamwork at Sunset.png",
+  "source_sha256": "ff0baab60a7e58cf082997fcd9f23383c1c1a78ca2a597cc34bd992e23eb3345",
+  "rendition_sha256": "da602047cde209b49cb7a591cf5e1e4ad560aac9fdfdb5d2110f6a5cfe8b9329",
+  "format": "jpg",
+  "dimensions": "1200x630",
+  "size_kb": 104.9,
+  "transform": "og_1200x630_y0.45",
+  "characters": [
+    "mini-frank",
+    "core-cast",
+    "collaborators"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/Holographic Teamwork at Sunset.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

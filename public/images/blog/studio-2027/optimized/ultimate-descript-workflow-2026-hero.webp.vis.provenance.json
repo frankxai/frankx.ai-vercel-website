@@ -1,0 +1,21 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/optimized/ultimate-descript-workflow-2026-hero.webp",
+  "source_file": "ai-image-video-generation-playbook-2026-premium-hero.png",
+  "source_sha256": "506b2c368f038022c5be3927382572301b80dc5118bb6978d9ec821577d5832c",
+  "rendition_sha256": "76ffa7fd3f1a353e38412e64851f1c4dcf8120b2b1821961a27d713ed2164b68",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 161.4,
+  "transform": "distinct_crop_1600x900",
+  "characters": [
+    "studio"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "existing_repo_asset_optimized_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/ai-image-video-generation-playbook-2026-premium-hero.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

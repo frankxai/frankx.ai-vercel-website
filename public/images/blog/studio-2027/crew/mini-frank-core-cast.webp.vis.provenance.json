@@ -1,0 +1,24 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/crew/mini-frank-core-cast.webp",
+  "source_file": "Mini-Frank-Core-Cast.png",
+  "source_sha256": "09bb733175c5f1f2f37f88698f8e56e48ca16ad8536d70eafc1408cd82b99fb5",
+  "rendition_sha256": "255c15e0e6a61f8f75604b6e7d30dec4aaab6aec3b8c0b9c00f2e80c86ec0330",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 167.9,
+  "transform": "contain_pad_1600x900",
+  "characters": [
+    "mini-frank",
+    "ceramic-bot",
+    "copper-bot",
+    "coral-lobster"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/Mini-Frank-Core-Cast.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}
