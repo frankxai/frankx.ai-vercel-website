@@ -1,0 +1,57 @@
+{
+  "week": "2026-W53",
+  "generatedAt": "2026-12-28T07:11:31Z",
+  "projectId": "prj_NHVIKZtglNidOE1FJiq6eYx5QjIL",
+  "windowDays": 7,
+  "windowStart": "2026-12-21T07:10:28Z",
+  "windowEnd": "2026-12-28T07:11:31Z",
+  "pagesFetched": 3,
+  "paginationNote": "list_deployments with since=1797837028000, limit=100: pages of 100+100+30 (page 1 had one item with truncated fields, re-fetched individually: READY preview). 230 items, complete result set (last page had no pagination.next).",
+  "metrics": {
+    "count_total": 230,
+    "count_production": 24,
+    "count_preview": 206,
+    "count_skipped": 109,
+    "count_error": 2,
+    "count_ready": 119,
+    "count_other": 0,
+    "state_note": "109 CANCELED + 119 READY + 2 ERROR = 230. Production 24 (all READY); preview 206 (95 READY, 109 CANCELED, 2 ERROR).",
+    "duration_p50_seconds": 117,
+    "duration_p95_seconds": 208,
+    "duration_max_seconds": 236,
+    "total_build_minutes": 269,
+    "total_build_minutes_basis": "READY deploys only (119 of 230). Sample mean 135.5s x 119 / 60 = 269 min.",
+    "duration_method": "readyAt_minus_buildingAt_sampled",
+    "ready_deploys_sampled": 8,
+    "ready_deploys_total": 119,
+    "duration_note": "8/119 READY deploys sampled via get_deployment (ready - buildingAt), random sample. Sorted durations (s): 104.5, 115.1, 116.1, 116.3, 117.6, 122.5, 156.3, 235.7. p50=(116.3+117.6)/2=117. p95 by linear interpolation at idx 6.65 = 207.9. max is the largest of the 8 sampled values. Small sample: treat p95/max as indicative.",
+    "sampled_deploys": [
+      {"uid": "dpl_3anRUHqizSKG1MiKfC7LuMNQYS9w", "target": "production", "durationSeconds": 104.5},
+      {"uid": "dpl_GT7yJMYXWsJ9woJYj1BwSrds3GAN", "target": "production", "durationSeconds": 116.1},
+      {"uid": "dpl_GF5oPAfZnBTK89nCyvxZocFJLytj", "target": "production", "durationSeconds": 116.3},
+      {"uid": "dpl_993JfQeBT3PK6f6ftcmFwGoRHtoT", "target": "preview", "durationSeconds": 115.1},
+      {"uid": "dpl_2xaGxyUqWux8pJXENvdxMLtmTqQF", "target": "preview", "durationSeconds": 117.6},
+      {"uid": "dpl_AVY52SnKveViNcHGejAwuwipNQRB", "target": "preview", "durationSeconds": 156.3},
+      {"uid": "dpl_6BQmTrzNEobxzFbFKa8TxLjUVx4W", "target": "production", "durationSeconds": 235.7},
+      {"uid": "dpl_84SteexHcmwxnG5M15SZgZtxDChr", "target": "preview", "durationSeconds": 122.5}
+    ],
+    "error_deploys": [
+      {"uid": "dpl_F1WvETozFsvQ2Pye3VAPaJK1LCBL", "target": "preview", "created": "2026-12-26"},
+      {"uid": "dpl_BnaZz1skAU1c5ZQ9xDHSr76Rc19m", "target": "preview", "created": "2026-12-22"}
+    ]
+  },
+  "deltas_vs_prior_week": {
+    "prior_week": "2026-W52",
+    "prior_week_note": "No W52 snapshot exists in data/observability/vercel-cost/ (latest is 2026-W50; W51 also absent). Deltas are baseline. Informal comparison vs W50: count_total 236 -> 230 (-6), p50 185s -> 117s (-68s), total_build_minutes 398 -> 269 (-129), count_error 0 -> 2.",
+    "duration_p50_seconds": "baseline",
+    "count_total": "baseline",
+    "total_build_minutes": "baseline"
+  },
+  "verdict": "RED",
+  "alerts": [
+    "RED: count_error=2 (>=2 threshold). Preview deploys dpl_F1WvETozFsvQ2Pye3VAPaJK1LCBL (2026-12-26) and dpl_BnaZz1skAU1c5ZQ9xDHSr76Rc19m (2026-12-22) ended in ERROR. Causes not investigated (read-only run).",
+    "YELLOW: count_total=230 is in the 201-300 band; volume has stayed at ~230-236/week since W49. 109 of 230 (47%) were CANCELED by ignoreCommand.",
+    "GREEN: build duration p50=117s, well under the 270s threshold; total_build_minutes=269 under 1500. 24 production deploys.",
+    "Data gap: no W51 or W52 snapshots, so week-over-week deltas could not be computed. Durations come from an 8-deploy sample."
+  ]
+}
