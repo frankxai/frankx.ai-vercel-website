@@ -15,3 +15,5 @@ Base revision: 1106135. Frontier Experience Constitution revision: e25fab4c5a0da
 Review record, 2 January 2027. Three reviewers who did not write the pages read the working tree. Facts: 25 findings, all high and medium ones fixed. Design: 82 of 100 before its fixes, not scored again. Editorial: 73, then 88 of 100 after the rewrite, and the seven remaining wording fixes were applied after that score. All reviewers came from the same provider as the author, so the repository's cross-provider review is still open.
 
 Left open: small text, contrast and breadcrumb wrapping in the shared blog and guide templates, which these pages inherit. Video thumbnails could not load in the build sandbox, so the screenshots show an empty poster frame.
+
+Release record, pull request 1605. The production build, type-check, lint, language, claims and link checks passed on the final content. Before merging, open the pages on the preview to check the video posters, and read the prices again on the day of release.
