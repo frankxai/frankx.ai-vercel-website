@@ -166,5 +166,7 @@ test('a stack decision lands on an anchor of the existing /stack page, not a mis
   assert.doesNotMatch(route, /\/stack\/\$\{/)
   assert.match(route, /stackHref\(decision\.id\)/)
   const gallery = readFileSync(new URL('../../app/stack/StackGalleryClient.tsx', import.meta.url), 'utf8')
-  assert.match(gallery, /id=\{item\.id\}/)
+  assert.match(gallery, /new Set\(register\.map\(\(entry\) => entry\.id\)\)/)
+  assert.match(gallery, /register\.map\(\(entry\) => \(\s*<li\s+key=\{entry\.id\}\s+id=\{entry\.id\}/)
+  assert.match(gallery, /id=\{registerIds\.has\(item\.id\) \? `bench-\$\{item\.id\}` : item\.id\}/)
 })

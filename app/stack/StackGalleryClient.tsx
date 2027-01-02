@@ -1,28 +1,31 @@
 'use client'
 
 import { useMemo, useState, type ReactNode } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import {
-  ArrowUpRight,
-  Bot,
-  Box,
-  Cloud,
-  Cpu,
-  Database,
-  LayoutTemplate,
-  Network,
-  Server,
-  Sparkles,
-  Terminal,
-  Wrench,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react'
-import { GlowCard, type GlowColor } from '@/components/ui/glow-card'
-import { containerVariants, itemVariants, fadeUp, fadeUpHero } from '@/lib/motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 
-/* ── Types ── */
+import {
+  frontierStack,
+  frontierStackTotals,
+  type FrontierLayerId,
+  type FrontierLayer,
+  type FrontierTool,
+} from '@/components/affiliates/frontier-stack'
+
+const stackHero = '/images/frontier-stack/stack-architecture-20270102.jpg'
+
+/** Fine-grain film noise over the page plate; static, subtle, GPU-cheap. */
+const NOISE_BACKGROUND = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")`
+
+export interface PartnerRegisterEntry {
+  id: string
+  name: string
+  status: string
+}
+
+/* ── Legacy curated bench (pre-eight-layer picks, kept for link stability) ── */
 
 type CategoryId =
   | 'templates'
@@ -32,67 +35,63 @@ type CategoryId =
   | 'devtools'
   | 'selfhost'
 
-interface StackItem {
+interface BenchItem {
   id: string
   title: string
   description: string
   category: CategoryId
   url: string
   tags: string[]
-  glowColor: GlowColor
-  icon: LucideIcon
 }
 
-interface CategoryMeta {
+interface BenchCategoryMeta {
   id: CategoryId
   label: string
   title: string
   tagline: string
 }
 
-/* ── Data ── */
-
-const categories: CategoryMeta[] = [
+const benchCategories: BenchCategoryMeta[] = [
   {
     id: 'templates',
-    label: 'AI App Templates',
+    label: 'AI app templates',
     title: 'Starters worth cloning',
     tagline: 'Starter repositories I would clone first.',
   },
   {
     id: 'agents',
-    label: 'Agent Frameworks',
+    label: 'Agent frameworks',
     title: 'Orchestration primitives',
     tagline: 'The frameworks I reach for when building autonomous systems.',
   },
   {
     id: 'infra',
-    label: 'Infrastructure & Hosting',
+    label: 'Infrastructure and hosting',
     title: 'Where it runs',
     tagline: 'From edge functions to GPU clusters — the boring stuff that matters.',
   },
   {
     id: 'databases',
-    label: 'Databases & Memory',
+    label: 'Databases and memory',
     title: 'State and recall',
     tagline: 'Vectors, rows, caches, and everything agents need to remember.',
   },
   {
     id: 'devtools',
-    label: 'Developer Tools',
+    label: 'Developer tools',
     title: 'Daily drivers',
     tagline: 'The editors and CLIs that ship my code.',
   },
   {
     id: 'selfhost',
-    label: 'OSS & Self-Host',
+    label: 'OSS and self-host',
     title: 'Run it yourself',
     tagline: 'Open-source stacks when you want full control.',
   },
 ]
 
-const items: StackItem[] = [
-  // ── AI App Templates ──
+const benchItems: BenchItem[] = [
+  // ── AI app templates ──
   {
     id: 'vercel-ai-chatbot',
     title: 'Vercel AI Chatbot',
@@ -100,8 +99,6 @@ const items: StackItem[] = [
     category: 'templates',
     url: 'https://vercel.com/templates/ai/nextjs-ai-chatbot?utm_source=frankxai',
     tags: ['Next.js', 'Vercel AI SDK', 'Free'],
-    glowColor: 'teal',
-    icon: LayoutTemplate,
   },
   {
     id: 'v0',
@@ -110,8 +107,6 @@ const items: StackItem[] = [
     category: 'templates',
     url: 'https://v0.dev?utm_source=frankxai',
     tags: ['AI UI', 'Free tier'],
-    glowColor: 'cyan',
-    icon: Sparkles,
   },
   {
     id: 'supabase-rag',
@@ -120,8 +115,6 @@ const items: StackItem[] = [
     category: 'templates',
     url: 'https://github.com/supabase-community/nextjs-openai-doc-search?utm_source=frankxai',
     tags: ['Supabase', 'RAG', 'Open source'],
-    glowColor: 'emerald',
-    icon: Database,
   },
   {
     id: 'claude-artifacts',
@@ -130,8 +123,6 @@ const items: StackItem[] = [
     category: 'templates',
     url: 'https://github.com/anthropics/claude-artifacts-example?utm_source=frankxai',
     tags: ['Anthropic', 'Open source'],
-    glowColor: 'orange',
-    icon: Box,
   },
   {
     id: 'langchain-templates',
@@ -140,11 +131,9 @@ const items: StackItem[] = [
     category: 'templates',
     url: 'https://templates.langchain.com?utm_source=frankxai',
     tags: ['LangChain', 'Multi-agent'],
-    glowColor: 'violet',
-    icon: Network,
   },
 
-  // ── Agent Frameworks ──
+  // ── Agent frameworks ──
   {
     id: 'claude-agent-sdk',
     title: 'Claude Agent SDK',
@@ -152,8 +141,6 @@ const items: StackItem[] = [
     category: 'agents',
     url: 'https://docs.anthropic.com/en/docs/agent-sdk?utm_source=frankxai',
     tags: ['Anthropic', 'Production'],
-    glowColor: 'orange',
-    icon: Bot,
   },
   {
     id: 'mastra',
@@ -162,8 +149,6 @@ const items: StackItem[] = [
     category: 'agents',
     url: 'https://mastra.ai?utm_source=frankxai',
     tags: ['TypeScript', 'Open source'],
-    glowColor: 'blue',
-    icon: Cpu,
   },
   {
     id: 'openai-agents',
@@ -172,8 +157,6 @@ const items: StackItem[] = [
     category: 'agents',
     url: 'https://github.com/openai/openai-agents-python?utm_source=frankxai',
     tags: ['OpenAI', 'Python'],
-    glowColor: 'emerald',
-    icon: Bot,
   },
   {
     id: 'langgraph',
@@ -182,8 +165,6 @@ const items: StackItem[] = [
     category: 'agents',
     url: 'https://langchain-ai.github.io/langgraph/?utm_source=frankxai',
     tags: ['LangChain', 'Graph'],
-    glowColor: 'violet',
-    icon: Network,
   },
   {
     id: 'crewai',
@@ -192,11 +173,9 @@ const items: StackItem[] = [
     category: 'agents',
     url: 'https://crewai.com?utm_source=frankxai',
     tags: ['Multi-agent', 'Python'],
-    glowColor: 'rose',
-    icon: Bot,
   },
 
-  // ── Infrastructure & Hosting ──
+  // ── Infrastructure and hosting ──
   {
     id: 'railway',
     title: 'Railway',
@@ -204,8 +183,6 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://railway.app?utm_source=frankxai',
     tags: ['Deploy', 'PaaS'],
-    glowColor: 'purple',
-    icon: Cloud,
   },
   {
     id: 'vercel',
@@ -214,8 +191,6 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://vercel.com?utm_source=frankxai',
     tags: ['Edge', 'Free tier'],
-    glowColor: 'white',
-    icon: Zap,
   },
   {
     id: 'cloudflare-workers',
@@ -224,8 +199,6 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://workers.cloudflare.com?utm_source=frankxai',
     tags: ['Edge', 'Free tier'],
-    glowColor: 'amber',
-    icon: Zap,
   },
   {
     id: 'modal',
@@ -234,8 +207,6 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://modal.com?utm_source=frankxai',
     tags: ['GPU', 'Serverless'],
-    glowColor: 'violet',
-    icon: Cpu,
   },
   {
     id: 'runpod',
@@ -244,8 +215,6 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://runpod.io?utm_source=frankxai',
     tags: ['GPU', 'Cloud'],
-    glowColor: 'rose',
-    icon: Cpu,
   },
   {
     id: 'hetzner',
@@ -254,11 +223,9 @@ const items: StackItem[] = [
     category: 'infra',
     url: 'https://hetzner.com?utm_source=frankxai',
     tags: ['Budget', 'EU'],
-    glowColor: 'blue',
-    icon: Server,
   },
 
-  // ── Databases & Memory ──
+  // ── Databases and memory ──
   {
     id: 'supabase',
     title: 'Supabase',
@@ -266,8 +233,6 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://supabase.com?utm_source=frankxai',
     tags: ['Open source', 'Postgres'],
-    glowColor: 'emerald',
-    icon: Database,
   },
   {
     id: 'neon',
@@ -276,8 +241,6 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://neon.tech?utm_source=frankxai',
     tags: ['Serverless', 'Postgres'],
-    glowColor: 'teal',
-    icon: Database,
   },
   {
     id: 'turso',
@@ -286,8 +249,6 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://turso.tech?utm_source=frankxai',
     tags: ['Edge', 'SQLite'],
-    glowColor: 'cyan',
-    icon: Database,
   },
   {
     id: 'upstash',
@@ -296,8 +257,6 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://upstash.com?utm_source=frankxai',
     tags: ['Serverless', 'Cache'],
-    glowColor: 'rose',
-    icon: Zap,
   },
   {
     id: 'pinecone',
@@ -306,8 +265,6 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://pinecone.io?utm_source=frankxai',
     tags: ['Vector', 'Managed'],
-    glowColor: 'indigo',
-    icon: Network,
   },
   {
     id: 'mem0',
@@ -316,11 +273,9 @@ const items: StackItem[] = [
     category: 'databases',
     url: 'https://mem0.ai?utm_source=frankxai',
     tags: ['Open source', 'Agent memory'],
-    glowColor: 'violet',
-    icon: Cpu,
   },
 
-  // ── Developer Tools ──
+  // ── Developer tools ──
   {
     id: 'cursor',
     title: 'Cursor',
@@ -328,8 +283,6 @@ const items: StackItem[] = [
     category: 'devtools',
     url: 'https://cursor.com?utm_source=frankxai',
     tags: ['Editor', 'AI'],
-    glowColor: 'white',
-    icon: Terminal,
   },
   {
     id: 'claude-code',
@@ -338,8 +291,6 @@ const items: StackItem[] = [
     category: 'devtools',
     url: 'https://claude.com/claude-code?utm_source=frankxai',
     tags: ['Anthropic', 'Terminal'],
-    glowColor: 'orange',
-    icon: Terminal,
   },
   {
     id: 'continue',
@@ -348,8 +299,6 @@ const items: StackItem[] = [
     category: 'devtools',
     url: 'https://continue.dev?utm_source=frankxai',
     tags: ['Open source', 'Editor'],
-    glowColor: 'blue',
-    icon: Wrench,
   },
   {
     id: 'cline',
@@ -358,8 +307,6 @@ const items: StackItem[] = [
     category: 'devtools',
     url: 'https://github.com/cline/cline?utm_source=frankxai',
     tags: ['VS Code', 'Open source'],
-    glowColor: 'cyan',
-    icon: Bot,
   },
   {
     id: 'bolt-diy',
@@ -368,11 +315,9 @@ const items: StackItem[] = [
     category: 'devtools',
     url: 'https://bolt.diy?utm_source=frankxai',
     tags: ['Open source', 'Web builder'],
-    glowColor: 'amber',
-    icon: LayoutTemplate,
   },
 
-  // ── OSS & Self-Host ──
+  // ── OSS and self-host ──
   {
     id: 'ollama',
     title: 'Ollama',
@@ -380,8 +325,6 @@ const items: StackItem[] = [
     category: 'selfhost',
     url: 'https://ollama.com?utm_source=frankxai',
     tags: ['Local', 'Open source'],
-    glowColor: 'teal',
-    icon: Server,
   },
   {
     id: 'openwebui',
@@ -390,8 +333,6 @@ const items: StackItem[] = [
     category: 'selfhost',
     url: 'https://openwebui.com?utm_source=frankxai',
     tags: ['Self-host', 'Open source'],
-    glowColor: 'emerald',
-    icon: LayoutTemplate,
   },
   {
     id: 'librechat',
@@ -400,8 +341,6 @@ const items: StackItem[] = [
     category: 'selfhost',
     url: 'https://librechat.ai?utm_source=frankxai',
     tags: ['Self-host', 'Team'],
-    glowColor: 'indigo',
-    icon: Network,
   },
   {
     id: 'dify',
@@ -410,8 +349,6 @@ const items: StackItem[] = [
     category: 'selfhost',
     url: 'https://dify.ai?utm_source=frankxai',
     tags: ['Visual', 'Open source'],
-    glowColor: 'violet',
-    icon: Wrench,
   },
   {
     id: 'n8n',
@@ -420,238 +357,419 @@ const items: StackItem[] = [
     category: 'selfhost',
     url: 'https://n8n.io?utm_source=frankxai',
     tags: ['Workflow', 'Open source'],
-    glowColor: 'rose',
-    icon: Network,
   },
 ]
 
-/* ── Filter tabs ── */
+/* ── Layer card ── */
 
-const filterTabs: { id: 'all' | CategoryId; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'templates', label: 'Templates' },
-  { id: 'agents', label: 'AI Tools' },
-  { id: 'infra', label: 'Infrastructure' },
-  { id: 'devtools', label: 'Developer Tools' },
-  { id: 'databases', label: 'Databases' },
-]
+function LayerToolCard({ tool, layer }: { tool: FrontierTool; layer: FrontierLayer }) {
+  const hop = tool.referral.kind === 'hop' ? tool.referral : null
 
-/* ── Card ── */
-
-function StackCardContent({ item }: { item: StackItem }) {
-  const Icon = item.icon
   return (
-    <div className="flex h-full flex-col gap-5 p-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
-          <Icon className="h-5 w-5 text-white/70" strokeWidth={1.5} />
+    <article
+      id={`stack-layer-${tool.id}`}
+      className="group relative flex h-full scroll-mt-32 flex-col gap-5 rounded-2xl border border-white/[0.07] bg-[#0d1218]/80 p-6 transition-[border-color] duration-300 hover:border-white/[0.16] [box-shadow:inset_0_1px_0_rgba(255,255,255,0.05)]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-500/[0.08] text-xs font-semibold text-cyan-300"
+          >
+            {layer.index}
+          </span>
+          <h3 className="text-base font-semibold tracking-tight text-white">{tool.name}</h3>
         </div>
         <ArrowUpRight
-          className="h-4 w-4 text-white/70 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+          aria-hidden="true"
+          className="mt-1 h-4 w-4 shrink-0 text-white/50 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
           strokeWidth={1.5}
         />
       </div>
-      <div className="flex-1">
-        <h3 className="text-base font-semibold tracking-tight text-white">{item.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-white/70">{item.description}</p>
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5">
-        {item.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-white/[0.06] bg-white/[0.03] px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-white/50"
+
+      <dl className="flex flex-1 flex-col gap-3">
+        <div>
+          <dt className="text-xs font-semibold text-emerald-300/90">Why it earns the slot</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-white/75">{tool.why}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold text-cyan-300/90">Trade-off</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-white/75">{tool.tradeoff}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold text-white/45">In the Starlight estate</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-white/60">{tool.integration}</dd>
+        </div>
+      </dl>
+
+      <div className="mt-auto flex flex-col gap-2">
+        {hop ? (
+          <>
+            <a
+              href={hop.route}
+              target="_blank"
+              rel="sponsored noopener"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-2 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+            >
+              Open {tool.name} (referral)
+            </a>
+            <p className="text-xs leading-relaxed text-white/55">{hop.note}</p>
+          </>
+        ) : (
+          <a
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-5 py-2 text-sm font-semibold text-white/90 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
           >
-            {tag}
-          </span>
-        ))}
+            Official site
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        )}
       </div>
-      <div className="flex items-center gap-1.5 text-xs font-medium text-white/60 transition-colors duration-300 group-hover:text-white">
-        <span>Explore</span>
-        <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-          {'\u2192'}
-        </span>
-      </div>
+    </article>
+  )
+}
+
+/* ── Main client ── */
+
+export default function StackGalleryClient({
+  children,
+  register = [],
+}: {
+  children?: ReactNode
+  register?: readonly PartnerRegisterEntry[]
+}) {
+  const [activeLayer, setActiveLayer] = useState<'all' | FrontierLayerId>('all')
+  const reduceMotion = useReducedMotion() ?? false
+  const registerIds = useMemo(() => new Set(register.map((entry) => entry.id)), [register])
+
+  const visibleLayers = useMemo(
+    () =>
+      activeLayer === 'all'
+        ? frontierStack
+        : frontierStack.filter((layer) => layer.id === activeLayer),
+    [activeLayer],
+  )
+
+  const gallery = (
+    <div id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-8 pt-16">
+      {visibleLayers.map((layer) => (
+        <section
+          key={layer.id}
+          aria-labelledby={`layer-${layer.id}-heading`}
+          className="pb-20 last:pb-0"
+        >
+          <div className="mb-8 max-w-2xl">
+            <p className="text-sm font-medium text-emerald-300/90">Layer {layer.index}</p>
+            <h2
+              id={`layer-${layer.id}-heading`}
+              className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            >
+              {layer.name}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-white/70">{layer.summary}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {layer.tools.map((tool) => (
+              <LayerToolCard key={tool.id} tool={tool} layer={layer} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   )
-}
-
-function StackCard({ item }: { item: StackItem }) {
-  return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block h-full focus:outline-none"
-    >
-      <GlowCard color={item.glowColor} className="h-full">
-        <StackCardContent item={item} />
-      </GlowCard>
-    </a>
-  )
-}
-
-/* ── Main Client ── */
-
-export default function StackGalleryClient({ children }: { children?: ReactNode }) {
-  const [activeFilter, setActiveFilter] = useState<'all' | CategoryId>('all')
-
-  const visibleCategories = useMemo(() => {
-    if (activeFilter === 'all') return categories
-    return categories.filter((c) => c.id === activeFilter)
-  }, [activeFilter])
-
-  const filteredItems = useMemo(() => {
-    if (activeFilter === 'all') return items
-    return items.filter((i) => i.category === activeFilter)
-  }, [activeFilter])
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#09090b]">
-      {/* Ambient gradients */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(212,175,55,0.08),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(6,182,212,0.05),transparent_45%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_85%,rgba(139,92,246,0.05),transparent_40%)]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#070a0d] text-white">
+      {/* Ambient light + fine noise */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(16,185,129,0.06),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_72%,rgba(6,182,212,0.045),transparent_45%)]" />
+        <div
+          className="absolute inset-0 opacity-[0.035] mix-blend-overlay"
+          style={{ backgroundImage: NOISE_BACKGROUND }}
+        />
       </div>
 
       <div className="relative z-10">
         {/* ── Hero ── */}
-        <section className="flex flex-col items-center justify-center px-6 pt-32 pb-16 text-center">
-          <motion.div {...fadeUpHero} initial={false} className="mx-auto max-w-3xl">
-            <span className="mb-6 inline-block rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/[0.08] px-4 py-1.5 text-[11px] font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
-              Curated Stack
-            </span>
-            <h1 className="font-serif text-5xl font-bold tracking-tight text-white sm:text-7xl">
-              The FrankX Stack
+        <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden">
+          <Image
+            src={stackHero}
+            alt="Dark macro photograph of an obsidian glass and anodized slate monolith in eight tiers, with emerald and cyan optical channels and one gold accent edge."
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0d] via-[#070a0d]/60 to-[#070a0d]/15"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070a0d]/75 via-transparent to-transparent"
+          />
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-40 sm:pb-20">
+            <p className="text-sm font-medium text-emerald-300/90">
+              Reference architecture · January 2027
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl">
+              The FrankX stack in eight layers
             </h1>
-            <p className="mt-6 text-xl leading-relaxed text-white/55 sm:text-2xl">
-              Tools I actually use and recommend.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+              {frontierStackTotals.layers} layers, {frontierStackTotals.tools} tools, and the
+              trade-off written next to every entry. Each card links to the official page; the
+              single referral route on this page is marked where it appears.
             </p>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70">
-              I mark affiliate links so you can see where I may earn a commission.
-            </p>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/70">
-              Looking for the instruments built here {'\u2014'} calculators, canvases, decision atlases?{' '}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+              Looking for the instruments built here: calculators, canvases, decision atlases?{' '}
               <Link
                 href="/tools"
-                className="text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+                className="text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
               >
                 They live at /tools
               </Link>
               .
             </p>
-          </motion.div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#gallery"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-5 py-2 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+              >
+                Browse the layers
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <Link
+                href="/affiliates"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Affiliate disclosure
+              </Link>
+            </div>
+          </div>
+        </section>
 
-          {/* Filter tabs */}
-          <motion.div
-            {...fadeUp}
-            initial={false}
-            className="mt-12 flex flex-wrap items-center justify-center gap-2"
+        {/* ── Layer filter tabs ── */}
+        <div className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#070a0d]/90 backdrop-blur-md">
+          <div
+            role="group"
+            aria-label="Filter the stack by layer"
+            className="mx-auto flex max-w-6xl flex-wrap gap-2 px-6 py-3"
           >
-            {filterTabs.map((tab) => {
-              const isActive = activeFilter === tab.id
+            {[
+              { id: 'all' as const, label: `All ${frontierStackTotals.tools}` },
+              ...frontierStack.map((layer) => ({
+                id: layer.id as FrontierLayerId,
+                label: `${layer.index}. ${layer.name}`,
+              })),
+            ].map((tab) => {
+              const isActive = activeLayer === tab.id
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-all duration-300 ${
+                  aria-pressed={isActive}
+                  onClick={() => setActiveLayer(tab.id)}
+                  className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 ${
                     isActive
-                      ? 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]'
-                      : 'border-white/[0.08] bg-white/[0.03] text-white/50 hover:border-white/[0.15] hover:text-white/80'
+                      ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+                      : 'border-white/[0.08] bg-white/[0.03] text-white/60 hover:border-white/[0.18] hover:text-white/90'
                   }`}
                 >
                   {tab.label}
                 </button>
               )
             })}
-          </motion.div>
+          </div>
+        </div>
+
+        {/* ── Gallery (motion-gated by prefers-reduced-motion) ── */}
+        {reduceMotion ? (
+          gallery
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeLayer}
+              initial={false}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              {gallery}
+            </motion.div>
+          </AnimatePresence>
+        )}
+
+        {/* ── Partner workflows ── */}
+        <div className="border-t border-white/[0.06]">{children}</div>
+
+        {/* ── Partner register ── */}
+        {register.length > 0 && (
+          <section
+            aria-labelledby="partner-register-heading"
+            className="mx-auto max-w-6xl border-t border-white/[0.06] px-6 py-16"
+          >
+            <h2
+              id="partner-register-heading"
+              className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            >
+              Partner register
+            </h2>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/70">
+              These tools have a program on record, but no verified referral route is live. A
+              /go/ link to any of them resolves to this register: the recommendation stands, the
+              commission does not.
+            </p>
+            <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              {register.map((entry) => (
+                <li
+                  key={entry.id}
+                  id={entry.id}
+                  className="scroll-mt-32 border-l border-white/[0.08] pl-4"
+                >
+                  <p className="text-sm font-semibold text-white/85">{entry.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white/55">{entry.status}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* ── Curated bench ── */}
+        <section
+          aria-labelledby="curated-bench-heading"
+          className="mx-auto max-w-6xl border-t border-white/[0.06] px-6 py-16"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="curated-bench-heading"
+              className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            >
+              Curated before the eight-layer map
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-white/70">
+              These picks predate the layer architecture above. They stay listed so old links and
+              /go/ fallbacks keep landing somewhere honest.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-x-10 lg:grid-cols-2">
+            {benchCategories.map((category) => {
+              const categoryItems = benchItems.filter((item) => item.category === category.id)
+              if (categoryItems.length === 0) return null
+              return (
+                <section
+                  key={category.id}
+                  aria-labelledby={`bench-${category.id}-heading`}
+                  className="border-t border-white/[0.06] py-8 first:border-t-0 lg:col-span-1 lg:first:border-t-0"
+                >
+                  <p className="text-sm font-medium text-cyan-300/80">{category.label}</p>
+                  <h3
+                    id={`bench-${category.id}-heading`}
+                    className="mt-1.5 text-lg font-semibold tracking-tight text-white"
+                  >
+                    {category.title}
+                  </h3>
+                  <ul>
+                    {categoryItems.map((item) => (
+                      <li
+                        key={item.id}
+                        id={registerIds.has(item.id) ? `bench-${item.id}` : item.id}
+                        className="scroll-mt-32 py-4"
+                      >
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-baseline gap-1.5 text-base font-semibold text-white/90 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                        >
+                          {item.title}
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-4 w-4 self-center text-white/45 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                            strokeWidth={1.5}
+                          />
+                        </a>
+                        <p className="mt-1 text-sm leading-relaxed text-white/60">
+                          {item.description}
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full border border-white/[0.06] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-white/50"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
+          </div>
         </section>
 
-        {(activeFilter === 'all' || activeFilter === 'agents') && children}
-
+        {/* ── Workstation Lab ── */}
         <section aria-labelledby="workstation-lab-heading" className="mx-auto max-w-6xl px-6 pb-2">
-          <div className="flex flex-col gap-6 border-t border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 border-t border-white/[0.06] py-7 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <h2 id="workstation-lab-heading" className="font-serif text-2xl text-white sm:text-3xl">Workstation Lab</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/65">
-                Compare the exact hardware, delivered cost and upgrade options for local AI and creative work.
+              <h2 id="workstation-lab-heading" className="text-2xl font-semibold text-white">
+                Workstation Lab
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-white/65">
+                Compare the exact hardware, delivered cost and upgrade options for local AI and
+                creative work.
               </p>
             </div>
-            <Link href="/workstation-lab" className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start border border-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#D4AF37]/60 hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto">
+            <Link
+              href="/workstation-lab"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-xl border border-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-emerald-400/60 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto"
+            >
               Compare workstations <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
         </section>
 
+        {/* ── XR device guide ── */}
         <section aria-label="XR device guide" className="mx-auto max-w-6xl px-6 pb-2">
-          <div className="flex flex-col gap-6 border-y border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 border-y border-white/[0.06] py-7 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-medium tracking-[0.16em] text-[#D4AF37] uppercase">XR hardware guide</p>
-              <h2 className="mt-2 font-serif text-2xl text-white sm:text-3xl">Choose glasses for the work you do.</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/65">
-                Starlight compares VR headsets, display glasses and camera glasses by workflow. Each choice includes its source, setup and a reason to wait.
+              <p className="text-sm font-medium text-cyan-300/80">XR hardware guide</p>
+              <h2 className="mt-2 text-2xl font-semibold text-white">
+                Choose glasses for the work you do.
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-white/65">
+                Starlight compares VR headsets, display glasses and camera glasses by workflow.
+                Each choice includes its source, setup and a reason to wait.
               </p>
             </div>
-            <a href="https://starlight.technology/xr" className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start border border-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#D4AF37]/60 hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto">
+            <a
+              href="https://starlight.technology/xr"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-xl border border-white/20 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-emerald-400/60 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-auto"
+            >
               Compare XR devices <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
         </section>
 
-        {/* ── Category sections ── */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeFilter}
-            initial={false}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="mx-auto max-w-6xl px-6 pb-32"
-          >
-            {visibleCategories.map((category) => {
-              const categoryItems = filteredItems.filter((i) => i.category === category.id)
-              if (categoryItems.length === 0) return null
-
-              return (
-                <section key={category.id} className="pt-20">
-                  <motion.div {...fadeUp} initial={false} className="mb-8 max-w-2xl">
-                    <span className="mb-3 inline-block text-[11px] font-medium tracking-[0.2em] text-[#D4AF37]/80 uppercase">
-                      {category.label}
-                    </span>
-                    <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                      {category.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-white/70">
-                      {category.tagline}
-                    </p>
-                  </motion.div>
-
-                  <motion.div
-                    variants={containerVariants}
-                    initial={false}
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.05 }}
-                    className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                  >
-                    {categoryItems.map((item) => (
-                      <motion.div key={item.id} id={item.id} variants={itemVariants} className="h-full scroll-mt-24">
-                        <StackCard item={item} />
-                      </motion.div>
-                    ))}
-                  </motion.div>
-                </section>
-              )
-            })}
-
-            {/* ── Footer note ── */}
-            <motion.div {...fadeUp} initial={false} className="mt-32 text-center">
-              <p className="text-xs text-white/70">
-                Built by Frank {'\u00b7'} Some links pay a referral fee; marked on each card.
-              </p>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
+        {/* ── Footer note ── */}
+        <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 text-center">
+          <p className="text-sm text-white/60">
+            Built by Frank. Referral links are marked where they exist; everything else links
+            editorially. Full disclosure lives on{' '}
+            <Link
+              href="/affiliates"
+              className="text-emerald-300 underline underline-offset-4 transition-colors hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+            >
+              the affiliates page
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </main>
   )
