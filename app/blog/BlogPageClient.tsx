@@ -25,6 +25,7 @@ interface BlogPost {
   category: string
   tags: string[]
   image?: string
+  thumbnailHook?: string
   readingTime: string
   content?: string
   featured?: boolean

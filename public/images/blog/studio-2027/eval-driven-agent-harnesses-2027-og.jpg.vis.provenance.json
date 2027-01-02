@@ -1,0 +1,24 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/eval-driven-agent-harnesses-2027-og.jpg",
+  "source_file": "Mini-Frank-Studio-Story-Reference.png",
+  "source_sha256": "6ac72b7f0cdbe8a2da643d56c1ab514594d8f3ac5b3292034f8dea59fb696c85",
+  "rendition_sha256": "e434b5aa237e972725f2f7299b8c7329bd85cecfc1ab8d8ad2c01aa5d86bdad7",
+  "format": "jpg",
+  "dimensions": "1200x630",
+  "size_kb": 107.6,
+  "transform": "quadrant_top_right_single_frame_1200x630",
+  "characters": [
+    "mini-frank",
+    "core-cast",
+    "blue-bot",
+    "cube-bot"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "owner_supplied_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/Mini-Frank-Studio-Story-Reference.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

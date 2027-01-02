@@ -46,7 +46,7 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
         'transition-all duration-500',
         // Hover: lift + deeper shadow + emerald tint
         'hover:border-white/[0.18]',
-        'hover:-translate-y-1.5',
+        'hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         'hover:[box-shadow:0_24px_64px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(16,185,129,0.10),inset_0_1px_0_rgba(255,255,255,0.10)]',
         // Accessibility
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50',
@@ -76,15 +76,15 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
             src={post.image!}
             alt={post.title}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
             onError={() => setImgError(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b]/92 via-[#0a0a0b]/22 to-transparent" />
 
           {/* Category badge - proper padding/margin */}
           <div className="absolute top-4 left-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#0a0a0b]/75 text-emerald-300 border border-emerald-500/35 backdrop-blur-md">
               <Sparkles className="w-3 h-3" />
               {post.category || 'Article'}
             </span>
@@ -92,8 +92,16 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
 
           {featured && (
             <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-white/95 text-black backdrop-blur-sm">
+              <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-black backdrop-blur-sm">
                 Featured
+              </span>
+            </div>
+          )}
+
+          {post.thumbnailHook && (
+            <div className="pointer-events-none absolute bottom-3 left-4 right-4">
+              <span className="inline-flex max-w-full items-center truncate rounded-xl border border-white/15 bg-[#0a0a0b]/82 px-3 py-1.5 text-xs font-medium leading-tight tracking-tight text-white/95 backdrop-blur-md">
+                {post.thumbnailHook}
               </span>
             </div>
           )}
@@ -108,13 +116,13 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
               <Sparkles className="w-3 h-3" />
               {post.category || 'Article'}
             </span>
-            <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+            <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,transform] duration-300 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
           </div>
         )}
 
         {showImage && (
           <div className="flex items-center justify-end mb-3">
-            <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+            <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-emerald-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-[color,transform] duration-300 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
           </div>
         )}
 

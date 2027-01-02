@@ -1,0 +1,21 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/optimized/best-no-code-ai-agent-builders-2026-hero.webp",
+  "source_file": "best-no-code-ai-agent-builders-2026-premium-hero.png",
+  "source_sha256": "e9d3b77bcbdbd6c6c213fbfd70be49342de1d3e36da18f6608d3b04799b05373",
+  "rendition_sha256": "822ee7eb15e134aa91511c84248f4dc89d52779aecfced348f13d9681f8e7b35",
+  "format": "webp",
+  "dimensions": "1600x900",
+  "size_kb": 146.7,
+  "transform": "pure_1600x900_y0.5",
+  "characters": [
+    "studio"
+  ],
+  "license": "frankx-owned",
+  "rights_state": "existing_repo_asset_optimized_2027_01_02",
+  "publication_state": "approved_editorial_master",
+  "dam_target": "gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/best-no-code-ai-agent-builders-2026-premium-hero.png",
+  "created_at": "2027-01-02",
+  "tool": "ffmpeg-libwebp-pipeline"
+}

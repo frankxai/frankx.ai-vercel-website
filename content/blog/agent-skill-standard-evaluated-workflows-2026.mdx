@@ -1,6 +1,6 @@
 ---
-title: "The Agent Skill Standard: Evaluated Workflows in Production"
-description: "A guide to authoring testable AI skills under the Agent Skill Standard. Move from brittle prompt templates to reproducible code-grade operating knowledge."
+title: "Agent Skill Standard: evaluated workflows in production"
+description: "Package AI operating procedures as versioned skill directories with typed schemas, deterministic scripts, CI evals, and rollback gates."
 date: "2026-08-18"
 category: "AI Architecture"
 tags:
@@ -10,14 +10,16 @@ tags:
   - "evaluation"
   - "software-architecture"
 image: "/images/blog/generated/agent-skill-standard-evaluated-workflows-2026.jpg"
+thumbnailHook: "Package repeatable workflows as tested skills"
 featured: false
 flagship: true
 flagshipOrder: 5
-readingGoal: "Learn how to structure, version-control, evaluate, and publish production-grade AI skills that autonomous agents and human developers can execute reliably."
-tldr: "The Agent Skill Standard treats AI operational knowledge like software packages: structured directories containing trigger schemas, step-by-step workflow instructions, deterministic verification scripts, and automated evaluation suites. Standardized skills eliminate agent improvisation and enforce enterprise quality bars."
-architectNote: "Treat skills as immutable packages in git. Every skill must include explicit trigger boundaries, typed input/output interfaces, deterministic bash/node evaluation scripts, and a human-gated rollback path."
+readingGoal: "Structure, version-control, evaluate, and govern production AI skills that autonomous agents and human engineers execute reproducibly."
+tldr: "The Agent Skill Standard treats operational AI knowledge like software packages: versioned directories combining trigger metadata, step-by-step instructions, typed schemas, deterministic scripts, and automated evaluation fixtures. Standardized skills reduce improvisation, keep context windows lean through progressive disclosure, and turn fragile prompts into reviewable artifacts."
+architectNote: "Store skills in git alongside repository code. Move every invariant check out of prose into deterministic scripts, keep descriptions narrow to prevent accidental triggering, and gate production promotion behind golden test trajectories."
 publishedAt: "2026-08-18"
-lastUpdated: "2026-08-18"
+lastUpdated: "2027-01-02"
+lastModified: "2027-01-02"
 author: "Frank Riemer"
 series:
   slug: "agentic-hierarchy-2026"
@@ -26,139 +28,158 @@ series:
   total: 5
 lane: "editorial"
 ---
-In software engineering, teams do not allow developers to copy-paste unstructured snippets across repositories without version control, unit tests, or linting. Yet in AI engineering, organizations routinely run mission-critical workflows by copying ad-hoc natural language prompts into chat boxes or embedding loose text strings inside agent orchestrators.
+
+Engineering teams rarely let developers ship mission-critical services by pasting unversioned code snippets out of chat threads without tests, reviews, or linting. Yet many AI deployments still run important operational workflows by embedding sprawling natural-language prompts straight inside orchestrators or copying instructions across laptops.
+
+The **Agent Skill Standard** solves that drift by treating operational AI knowledge as a versioned software package. Instead of rewriting procedures on the fly during every run, agents load tested skill directories that pair concise workflow guidance with deterministic scripts and explicit pass/fail evaluations.
 
 ## What is the Agent Skill Standard?
 
-The Agent Skill Standard treats operational AI knowledge as a software package. A conforming skill is a directory holding a `SKILL.md` specification, typed input and output schemas, deterministic scripts for steps that must not vary, and an evaluation suite. The standard exists so a workflow can be versioned, tested and rolled back like any other code.
+The Agent Skill Standard is a packaging pattern for repeatable agent workflows. A compliant skill lives in its own version-controlled directory containing a `SKILL.md` entry specification, optional typed input/output contracts, deterministic scripts for steps that must stay exact, reference docs loaded only on demand, and an evaluation suite that records pass rates across updates.
 
-The **Agent Skill Standard (ASS)** establishes a formal engineering specification for packaging operational AI knowledge into version-controlled, evaluated, and composable modules.
+![The 3-Tier Skill Evaluation Pipeline: Draft, Deterministic Validation, and Production CI Certification](/images/blog/generated/infographic-skill-standard-evals.jpg)
+
+## Evidence boundary and scope
+
+Directory layouts, lifecycle tiers, and evaluation rules in this guide reflect practical multi-harness production conventions rather than a single vendor-mandated binary format. Reliability equations shown below use **illustrative probability math** to demonstrate why raising per-step determinism matters across chained agent calls. Always validate pass rates against your own task corpus and repository constraints.
+
+Explore related framework levels inside the [agent skills frameworks L0 to L5 research hub](/research/agent-skills-frameworks-l0-l5) and the [agentic evals hub](/research/agentic-evals).
+
+## Anatomy of a production skill directory
+
+A clean skill separates static rules, executable code, and long reference material so agents never waste context tokens loading everything at once:
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                     THE AGENT SKILL DIRECTORY TOPOLOGY                      │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  skills/production-deploy-gate/                                             │
-│  ├── SKILL.md                 # Metadata, trigger conditions, workflow spec │
-│  ├── schema.json              # Typed JSON input and output contracts       │
-│  ├── scripts/                 # Deterministic local execution scripts       │
-│  │   ├── preflight-check.mjs  # Lint, type-check, and integrity validator   │
-│  │   └── deploy-webhook.mjs   # Production deployment trigger               │
-│  ├── evals/                   # Golden test trajectories and assertions     │
-│  │   ├── test-cases.json      # Evaluation scenarios and expected state     │
-│  │   └── run-eval.mjs         # Automated grading runner                    │
-│  └── references/              # Architecture docs, policies, brand guides   │
-└─────────────────────────────────────────────────────────────────────────────┘
+skills/production-deploy-gate/
+|-- SKILL.md                  # Trigger metadata, boundaries, ordered workflow
+|-- schema.json               # Optional typed input and output contracts
+|-- scripts/
+|   |-- preflight-check.mjs   # Deterministic lint, frontmatter, and link checks
+|   `-- emit-receipt.mjs      # Writes SHA-bound verification artifact
+|-- evals/
+|   |-- cases.json            # Golden scenarios and failure fixtures
+|   `-- run-eval.mjs          # Repeatable grading runner for CI
+`-- references/
+    `-- policy-notes.md       # Loaded progressively only when a step needs it
 ```
 
----
+### Progressive disclosure protects context budgets
 
-## 1. Anatomy of a Production `SKILL.md`
+A common failure in large agent repos occurs when dozens of skill guides get stuffed into the system prompt simultaneously. Under progressive disclosure, a supervisor initially sees only each skill's name, concise description, and trigger boundary. The full `SKILL.md` enters working memory only when a task matches; files inside `references/` load only when a specific branch requires them. That keeps baseline context consumption tiny and matches the principles in [Context engineering and memory budgets for 2027](/blog/context-engineering-memory-budgets-2027).
 
-Every compliant skill requires a root `SKILL.md` file formatted with structured YAML frontmatter followed by deterministic execution steps:
+## Example `SKILL.md` contract
 
 ```markdown
 ---
 name: production-deploy-gate
 version: 2.1.0
-description: "Pre-deploy validation gate enforcing TypeScript checks, strict AI-slop refusal, route indexing, and Vercel sync."
-author: "Frank Riemer"
+description: "Run pre-deploy checks enforcing TypeScript safety, content hygiene, route indexing, and manifest validation."
 triggers:
-  - "deploy to production"
-  - "ship release"
-  - "pre-flight gate check"
+  - "pre-deploy gate"
+  - "verify release candidate"
 inputs:
   targetRepo: string
   branch: string
 outputs:
   gateStatus: "PASS" | "WARN" | "FAIL"
   auditReceipt: string
-tools:
-  - bash
-  - git
 ---
 
-# Production Deploy Gate
+# Production deploy gate
 
-## 1. Pre-Execution Constraints
-- NEVER bypass the TypeScript compiler (`tsc --noEmit`).
-- Verify zero hits against the strict language refusal list (`audit-ai-slop.mjs`).
+## Pre-execution boundaries
+- Do not bypass `tsc --noEmit` or suppress failing hygiene checks.
+- Do not execute destructive deletes or production merges automatically.
 
-## 2. Execution Sequence
-1. Run local validation: `node scripts/validate-blog-frontmatter.js`
-2. Run integrity audit: `node scripts/audit-ai-slop.mjs --strict`
-3. Execute compiler gate: `pnpm run type-check`
-4. If all pass, emit cryptographic deployment receipt.
+## Ordered steps
+1. Run frontmatter and hygiene audit: `node scripts/audit-blog-hygiene.mjs`
+2. Run typecheck: `pnpm run type-check`
+3. Run targeted contract tests against touched modules.
+4. Emit structured receipt containing exact commit SHA and check outcomes.
 ```
 
----
+## Comparing prompts, scripts, skills, and autonomous agents
 
-## 2. The 3-Tier Skill Evaluation Lifecycle
+Teams frequently blur these four primitives. Assigning each job to the right layer keeps systems predictable and affordable.
 
-A raw skill draft is not ready for production swarms. Under the standard, every skill progresses through three maturity tiers:
+| Primitive | Best suited for | Determinism | Maintenance owner | Context cost |
+| --- | --- | --- | --- | --- |
+| Ad-hoc prompt | One-off exploration, quick brainstorming | Low | Individual operator | Small per run; high duplication over time |
+| Deterministic script | Validation, parsing, formatting, math, git checks | Exact | Engineering repo CI | Zero prose tokens; only concise stdout returns |
+| Evaluated skill package | Repeatable multi-step procedures mixing judgment and checks | High (scripts anchor invariants) | Versioned repo owners | Loaded lazily via metadata trigger |
+| Supervisor or autonomous agent | Routing ambiguous goals, coordinating multiple skills and reviews | Bounded by gates | Platform architecture team | Highest; benefits from strict handoff schemas |
 
-| Tier | What it contains | What verifies it |
-|---|---|---|
-| Draft | Markdown instructions authored from an expert trajectory | Manual operator runs and edge-case discovery |
-| Validated | The draft plus shell scripts for every deterministic step | Golden test trajectories run with zero regressions |
-| Production certified | The validated skill wired into CI and bound to a supervisor agent | The automated eval runner, executed in CI |
+For the broader architectural stack, read [Skills vs agents vs prompts vs MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp).
 
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           SKILL MATURITY PIPELINE                           │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  Tier 1: DRAFT                                                              │
-│  • Initial markdown instructions authored from expert trajectory.           │
-│  • Manual operator execution and edge-case discovery.                      │
-│       │                                                                     │
-│       ▼                                                                     │
-│  Tier 2: VALIDATED                                                          │
-│  • Deterministic shell scripts added for deterministic steps.               │
-│  • 10+ golden test trajectories verified with zero regressions.             │
-│       │                                                                     │
-│       ▼                                                                     │
-│  Tier 3: PRODUCTION CERTIFIED                                               │
-│  • Automated CI eval runner attached (`npm test`).                          │
-│  • Bound to supervisor agents as an autonomous execution unit.              │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+## The 3-tier skill maturity lifecycle
 
-![The 3-Tier Skill Evaluation Pipeline: Draft, Deterministic Validation, and Production CI Certification](/images/blog/generated/infographic-skill-standard-evals.jpg)
+Promoting an untested markdown file straight into autonomous workflows invites quiet regressions. Treat skills like library releases moving across three explicit tiers:
 
+| Tier | Required contents | Verification oracle | Allowed execution mode |
+| --- | --- | --- | --- |
+| Tier 1: Draft | Concise `SKILL.md` authored from real operator trajectories | Manual runs and documented edge cases | Human-in-the-loop only |
+| Tier 2: Validated | Draft plus deterministic scripts for invariant steps and negative test cases | Golden fixtures executed locally with reproducible logs | Supervised subagent runs |
+| Tier 3: Production certified | Validated skill bound to CI regression checks, version tag, and rollback note | Automated eval runner executed in CI plus independent cross-vendor review | Eligible for supervisor dispatch |
 
----
+### Why high per-step reliability compounds across chains
 
-## 3. Why Skills Precede Agents in System Design
+Consider an **illustrative independence model** for a 10-step sequential chain:
 
-When organizations build autonomous multi-agent systems, the primary cause of hallucination is lack of operational boundaries. When an agent is told *"refactor our authentication system,"* it must invent every sub-step on the fly.
+- At 0.85 per-step success: `0.85^10` is roughly **0.20** (one clean run in five).
+- At 0.95 per-step success: `0.95^10` is roughly **0.60**.
+- At 0.99 per-step success: `0.99^10` is roughly **0.90**.
 
-> **Evaluated skill.** A skill is *evaluated* when every step that must not vary is a deterministic script, and the whole workflow is graded by a test suite whose pass rate is recorded. The pass rate is the contract: it tells a supervisor agent what reliability it can assume before it delegates.
+Moving formatting, schema validation, and file integrity checks out of prose instructions into deterministic Node or shell scripts pushes individual step reliability closer to 1.00. Model reasoning handles ambiguity; scripts enforce invariants. Read more about harness-level grading in [Eval-driven agent harnesses for 2027](/blog/eval-driven-agent-harnesses-2027) and cross-vendor signoffs in [Maker != Checker: cross-vendor agent verification](/blog/maker-checker-cross-vendor-agent-verification-2027).
 
-That contract is one layer of a larger structure. [The four-way distinction between skills, agents, prompts and MCP](/blog/skills-vs-agents-vs-prompts-vs-mcp) explains why the skill is the fixed point of the stack and the agent layers on top of it.
+## Trade-offs of strict skill governance in 2027
 
-When provided with a certified `refactor-auth-module` skill, the agent's job collapses from **inventing the workflow** to **executing the verified pipeline**:
+Standardization carries overhead. Over-specifying exploratory research skills creates brittle checklists that prevent agents from adapting to unexpected evidence. Under-specifying release or migration skills exposes production repositories to silent corruption.
 
-```text
-Agent Reliability = 1 - (1 - Skill Pass Rate)^N
-```
+Match rigor to blast radius:
 
-By raising individual skill pass rates to **99%+ via deterministic scripts**, multi-turn agent chains achieve enterprise-grade reliability over hundreds of consecutive executions.
+- **Low blast radius (internal notes, rough drafts):** Keep skills short, declarative, and focused on output format and factuality rules.
+- **Medium blast radius (content sweeps, refactoring batches):** Require deterministic dry-run previews, allowlists, and post-edit verification scripts.
+- **High blast radius (auth, billing, infrastructure, public releases):** Lock actions behind fail-closed scripts, explicit human approval gates, and exact-SHA review receipts.
 
----
+Also budget skill token costs. Run routine formatting skills on economy Flash-class models and reserve frontier models for authoring new skills or resolving ambiguous edge cases. That division aligns directly with [Cost per verified outcome: multi-model routing for 2027](/blog/cost-per-verified-outcome-multi-model-routing-2027).
 
-## Frequently Asked Questions
+## Operational failure modes and mitigation checklist
 
-### Where do skills live in a monorepo?
-Skills live in a top-level `.claude/skills/` or `skills/` directory at the repository root, checked directly into git alongside application source code.
+Production skill libraries accumulate subtle bugs unless actively pruned:
 
-### How do agents find which skill to run?
-Supervisor agents read the `description` and `triggers` fields in each skill's frontmatter. When user intent matches a skill description, the agent binds that skill into its context window dynamically.
+- **Failure mode: Trigger collisions between overlapping skills.** Broad descriptions like "helps with code or writing" cause agents to load the wrong skill or inject conflicting rules.
+  - *Mitigation:* Write narrow, mutually exclusive trigger descriptions stating both when to load a skill and when to skip it.
+- **Failure mode: Prose instructions drift from repo tooling.** Scripts get renamed or CLI flags change while `SKILL.md` keeps instructing agents to run deprecated commands.
+  - *Mitigation:* Execute skill smoke tests in CI whenever referenced scripts or directories change.
+- **Failure mode: Overgrown monolithic `SKILL.md` files.** Dumping 1,500 lines of edge cases into one entry file degrades instruction following and wastes context budget.
+  - *Mitigation:* Split rare scenarios into `references/` files and keep the root `SKILL.md` concise and scannable.
+- **Failure mode: No rollback or negative-case evals.** Skills are tested only on happy-path inputs and break silently on malformed data or missing env vars.
+  - *Mitigation:* Include fail-closed negative test cases in `evals/cases.json` verifying clean exits when preconditions fail.
+- **Failure mode: Silent unreviewed edits to shared skills.** One contributor modifies a critical policy sentence without checking downstream agents that rely on it.
+  - *Mitigation:* Require pull-request review and version bumps for Tier 3 skills.
 
----
+### Pre-promotion checklist for a new skill
 
-## Next Steps in the Hierarchy Series
+- Verify trigger description is narrow and distinct from existing skills in the repo.
+- Extract repeatable parsing, counting, and linting steps into zero-dependency scripts where feasible.
+- Confirm negative cases fail closed with actionable error messages.
+- Record golden eval results and tie them to the git commit SHA.
+- Document rollback steps and human-gated boundaries explicitly.
+
+## Frequently asked questions
+
+### Where should skills live inside a multi-agent monorepo?
+
+Keep skills inside a tracked directory such as `.agents/skills/` or `skills/` at the repository root so changes flow through the same code review, CI checks, and branch history as application source code.
+
+### How does an agent pick which skill applies to a request?
+
+Supervisors inspect only the lightweight frontmatter (`name`, `description`, and `triggers`) across available skills first, then load the full body of the matching skill into working context on demand.
+
+## Next steps in the hierarchy series
 
 - [Part 1: Skills vs Agents vs Prompts vs MCP: The 2026 Agentic Hierarchy](/blog/skills-vs-agents-vs-prompts-vs-mcp)
-- [Part 3: MCP in Production: Building Zero-Trust Tool Meshes](/blog/mcp-protocol-production-architecture-2026)
-- [Part 4: Subagent Swarm Orchestration & FSM State Machines](/blog/subagent-swarm-orchestration-fsm-2026)
+- [Part 3: MCP in production: zero-trust tool meshes](/blog/mcp-protocol-production-architecture-2026)
+- [Part 4: Subagent swarms and FSMs](/blog/subagent-swarm-orchestration-fsm-2026)
+- [Part 5: Context compression and memory vaults](/blog/context-compression-memory-vault-systems)
 - [Download the Agent Skill Standard Starter Pack](/downloads)
