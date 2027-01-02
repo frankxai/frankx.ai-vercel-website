@@ -1,5 +1,5 @@
 ---
-title: "Modern Agentic Systems Architecture: From ReAct Loops to Trajectory Evals"
+title: "Modern agentic architecture: loops to trajectory evals"
 description: "A comprehensive teardown of production multi-agent systems, Model Context Protocol standards, context compression, and trajectory evaluation gates."
 date: "2026-08-18"
 category: "AI Architecture"
@@ -11,6 +11,7 @@ tags:
   - "trajectory-learning"
   - "context-engineering"
 image: "/images/blog/generated/modern-agentic-systems.jpg"
+thumbnailHook: "Move agent loops toward trajectory evals"
 readingGoal: "Understand the transition from fragile ReAct loops to deterministic multi-agent operating systems with structured memory and trajectory evaluation."
 tldr: "Simple ReAct loops degrade after 5 turns. Production agentic systems require state-machine orchestration, Model Context Protocol (MCP) standards, Headroom-style context compression, and episodic-to-semantic memory consolidation."
 architectNote: "Never allow agents to execute arbitrary unconstrained loops. Enforce circuit breakers, max tool call limits, and state machines with explicit transition invariants."
