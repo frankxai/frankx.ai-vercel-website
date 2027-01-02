@@ -19,11 +19,13 @@ export type ArchitectIntake = {
   start?: boolean
 }
 
-export function saveIntake(intake: ArchitectIntake) {
+/** Returns false when the browser refuses storage, so the caller can keep the visitor's words on screen. */
+export function saveIntake(intake: ArchitectIntake): boolean {
   try {
     window.sessionStorage.setItem(INTAKE_KEY, JSON.stringify(intake))
+    return true
   } catch {
-    /* Private browsing can refuse storage. The Architect then starts with an empty box. */
+    return false
   }
 }
 
