@@ -1,0 +1,77 @@
+---
+title: "Ask Claude about a folder of contracts"
+description: "Claude found all 14 notice deadlines in forty invented contracts, twice. Copy the request, see both answers and practise on the same files."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "Frank"
+category: "AI Skills"
+tags: ["claude", "contracts", "documents", "claude-code"]
+keywords: ["claude contract review", "find contract notice period with ai", "claude read multiple documents", "contract renewal deadline", "claude folder of files"]
+faqs:
+  - question: "Are the contracts real?"
+    answer: "No. We wrote all forty files for a clinic that does not exist, and we hid the deadlines and traps in them."
+  - question: "Which Claude did you use?"
+    answer: "Claude Sonnet 5.6 in Claude Code, two runs, on 2 January 2027. Both runs were told that today is 4 January 2027."
+  - question: "Can I rely on the dates?"
+    answer: "Open the contract and check every date you act on. When one day decides a lot, ask a lawyer."
+---
+
+A contract that renews by itself has a date that matters more than its end date: the last day your notice can arrive. In our practice folder, one contract ends on 30 September and the notice has to be there by the end of March.
+
+We made up forty contracts for a clinic and asked Claude which ones needed notice by 30 April. It found all 14 in both runs, in 78 seconds on average.
+
+<LiquidGlassImage src="/downloads/claude-tests/folder.jpg" alt="Result of two runs: 14 of 14 deadlines found twice, notes on what to check both times, about 73 cents. Six months before 30 September was 30 March for Claude and 31 March for our own program. The rule is to take the earlier day and send the notice a week before." width="1080" height="1350" />
+
+## Copy the request
+
+Put the files in one folder and open it in Claude Code. Fill in the square brackets and paste this.
+
+```text
+Read every file in this folder to the last page. We are the [customer].
+
+Which contracts need our notice by [date]? For each, give the last day it
+can arrive, when the current period ends, and the sentence that says so,
+word for word.
+
+If the wording allows two days, take the earlier one and tell me.
+
+Then list what I must check myself: files you couldn't read, clauses that
+contradict each other, drafts, and contracts that say nothing about
+renewal.
+
+Finish with how many files there are and how many you read.
+```
+
+Our own request in the test was shorter. We added the quotes, the rule for two days and the file count afterwards, and we have not tested this exact wording yet.
+
+## Read the open points first
+
+Both answers ended with a list of things Claude could not settle. File 31 was a scan with no text. Contract 08 said "sixty (90) days", so Claude used 90, the earlier date, and told us to get the wording corrected. File 40 was a draft that nobody had signed.
+
+Start with that list. A table of dates looks finished even when a file is missing from it.
+
+## When two days are possible
+
+What is six months before 30 September? Claude said 30 March in both runs. The program we had written to count the dates said 31 March.
+
+Both can be argued. If the supplier counts to the 30th, a letter that arrives on the 31st is late, and that contract runs for three more years.
+
+Claude was not always the careful one. On the phone contract, its first run said 30 January and its second said 31 January.
+
+Our rule now: take the earlier day, and send the notice a week before it. We changed our program so that it does the first part by itself.
+
+## Practise on the same files
+
+<a href="/downloads/claude-tests/folder-kit.zip" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">Download the kit</a>. It has the request, both answers, the forty contracts and the answer key.
+
+1. Move the answer key out of the folder, so Claude can't read it.
+2. Say that today is 4 January 2027 and use 30 April 2027 as the date.
+3. Compare the answer with the key. Then open your own contracts.
+
+Before you use real contracts, check that you are allowed to share them with Claude.
+
+## What this does not show
+
+These were forty short files and two runs. That is too little to say how often Claude misses a contract, or what happens with hundreds of long ones.
+
+If it finds a date you had forgotten, tell me on [Instagram](https://www.instagram.com/frank_riemer).

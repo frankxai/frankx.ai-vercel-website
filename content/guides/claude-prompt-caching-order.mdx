@@ -1,0 +1,83 @@
+---
+title: "Put what changes last: the order that cut our Claude bill by 72%"
+description: "We moved one line from the top of a prompt to the end. Five calls went from 25.0 to 7.1 cents. The order to copy, a small checker and every call."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "Frank"
+category: "AI Development"
+tags: ["claude-api", "prompt-caching", "cost", "developers"]
+keywords: ["claude prompt caching", "cache_read_input_tokens zero", "prompt caching order", "reduce claude api cost", "cache_control example"]
+faqs:
+  - question: "Why is cache_read_input_tokens zero?"
+    answer: "Something near the top of your prompt changes between calls, the prompt is too short to be stored, the stored copy has expired, or caching is not switched on. The checker in the kit finds the first line that changes."
+  - question: "Can caching make a call more expensive?"
+    answer: "Yes. Storing costs more than normal input: 1.25 times for five minutes and double for an hour, as of 2 January 2027. If you never reuse what you stored, you pay extra for nothing."
+  - question: "Which Claude did you use?"
+    answer: "Claude Sonnet 5.6, two rounds of five calls for each order, on 30 December 2026."
+---
+
+We asked Claude five questions about one manual of about 11,000 tokens. Every call sent the whole manual again, with a request id and the time on the first line. Five calls cost 25.0 cents.
+
+Then we moved that one line to the end. The same five questions cost 7.1 cents.
+
+<LiquidGlassImage src="/downloads/claude-tests/cache.jpg" alt="Two prompts side by side. With the id, date and time on top, five calls cost 25.0 cents. With it at the end, 7.1 cents. With caching switched off it would be about 12.6 cents." width="1080" height="1350" />
+
+## Why one line matters
+
+With prompt caching, Claude stores the start of your prompt and reuses it in the next call at a fraction of the price. It compares from the top and stops at the first thing that changed. A new time on line one means that nothing below it can be reused.
+
+We stored for one hour, which costs double the normal input price. With the time on top we paid that five times and never reused anything. By the price list, the same calls with caching switched off would have cost about 12.6 cents, so the wrong order was worse than no caching.
+
+Stored for five minutes, the good order would have cost about 4.7 cents. We worked that out from the price list and did not measure it.
+
+## The order to copy
+
+1. Tools
+2. Rules and role
+3. Documents and examples, with `cache_control` on the last block that never changes
+4. The conversation so far
+5. Today's question
+6. Ids, dates and times
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()
+
+def ask(question, request_id):
+    r = client.messages.create(
+        model="claude-sonnet-5-6",
+        max_tokens=500,
+        system=[
+            {"type": "text", "text": RULES},
+            {"type": "text", "text": MANUAL,
+             "cache_control": {"type": "ephemeral"}},
+        ],
+        messages=[
+            {"role": "user", "content": f"{question}\n\n{request_id}"},
+        ],
+    )
+    print("stored", r.usage.cache_creation_input_tokens,
+          "reused", r.usage.cache_read_input_tokens)
+    return r
+```
+
+`RULES` and `MANUAL` are your own texts.
+
+## Check yours on the second call
+
+Send two calls, one after the other, and read `cache_read_input_tokens` in the second answer. In our test it was 11,483 with the line at the end and 0 with the line on top.
+
+If yours is zero, save the full prompt of both calls as text files and run the checker. It works on your own machine and sends nothing anywhere.
+
+```bash
+python3 find_change.py first.txt second.txt
+```
+
+It prints the first line that differs and how much of the prompt stands above it. <a href="/downloads/claude-tests/find_change.py" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">Download the checker</a>, or <a href="/downloads/claude-tests/cache-kit.zip" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">the whole kit</a> with the script we ran and every call.
+
+## What this does not show
+
+All answers were right in both orders, and the speed did not clearly change. Your saving depends on how long your fixed part is, how often you call and how long you store it. A prompt you send once a day gets more expensive with caching.
+
+Prices change. Check the [current price list](https://platform.claude.com/docs/en/about-claude/pricing) before you plan with these numbers.
