@@ -1,0 +1,290 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-23T20:00:00Z",
+  "brand": {
+    "id": "frankx",
+    "name": "FrankX",
+    "description": "Frank Riemer's independent Amsterdam studio for AI architecture, music, books and field guides for people making things with AI.",
+    "audience": ["founders", "creators", "AI builders", "professionals choosing tools and systems"],
+    "domains": ["www.frankx.ai", "frankx.ai"],
+    "sameAs": [
+      "https://www.linkedin.com/in/frank-x-riemer/",
+      "https://github.com/frankxai",
+      "https://x.com/frankx_ai",
+      "https://www.youtube.com/@frankxai",
+      "https://www.instagram.com/frank_riemer/",
+      "https://suno.com/@frankx"
+    ],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Starlight Intelligence is the protocol and research project. Link to it for SIP and SIS; do not present its roadmap as a FrankX offer."
+      },
+      {
+        "id": "arcanea",
+        "relation": "sibling",
+        "boundary": "Arcanea is the fictional universe and worldbuilding platform. Keep its mythology (Guardians, Gates, Realms) and mythic voice out of FrankX copy."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "One alert person speaking to another: direct, technical, results first, warm. Say what was made or learned, then show the proof.",
+    "traits": ["direct", "technical", "warm", "humble"],
+    "rules": [
+      "Lead with the result, then how it works.",
+      "Use concrete nouns and active verbs.",
+      "Make one claim per sentence and put the proof next to it.",
+      "Use first person only when the judgment comes from Frank's own work.",
+      "Name prices, trade-offs, failures and current decisions when known.",
+      "Write calls to action as human choices: reply, compare, try, inspect, meet.",
+      "Write labels in sentence case. No emoji.",
+      "Refer to Oracle only as past employment, and never imply endorsement or partnership.",
+      "Treat performance and recovery topics as personal practice, never as medical advice."
+    ],
+    "lexicon": {
+      "prefer": [
+        { "use": "AI Architect", "insteadOf": "AI Systems Architect" },
+        { "use": "AI Architect", "insteadOf": "Senior AI Architect" }
+      ],
+      "avoid": [
+        "delve",
+        "dive into",
+        "it's worth noting",
+        "unleash",
+        "unlock the power",
+        "unlock your potential",
+        "harness the power",
+        "revolutionary",
+        "game-changing",
+        "navigate the landscape",
+        "empower your team",
+        "to the next level",
+        "the infrastructure already exists",
+        "a sovereign agent fleet"
+      ],
+      "protected": ["FrankX", "Agentic Creator OS", "ACOS", "Founder's Circle", "Vibe OS"]
+    },
+    "examples": [
+      {
+        "context": "Opening a personal note",
+        "good": "You turned a live audience question into a usable method in under three minutes. I built a small working kit around that move.",
+        "bad": "Transform your future with a next-generation intelligence substrate."
+      },
+      {
+        "context": "Products that are not ready",
+        "good": "These kits are planned and cannot be bought yet. Join one launch list and I will write when something is ready.",
+        "bad": "Get instant access to our game-changing kits today."
+      }
+    ],
+    "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/66816b36392583b5a054f0910e66a38bed9e894b/brand-packs/frankx/COPY.md"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": [
+      "Oracle partner",
+      "endorsed by Oracle",
+      "guaranteed results",
+      "guaranteed income",
+      "passive income",
+      "clinically proven"
+    ],
+    "registry": [
+      {
+        "id": "independent-project",
+        "statement": "FrankX is an independent project. It is not affiliated with, endorsed by, or sponsored by Oracle.",
+        "state": "verified_live",
+        "evidence": ["https://www.frankx.ai/media-kit"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "acos-open-source",
+        "statement": "Agentic Creator OS is free to clone and its original software is licensed under Apache-2.0.",
+        "state": "verified_live",
+        "evidence": ["https://github.com/frankxai/agentic-creator-os", "https://www.frankx.ai/acos"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Quote skill and command counts from the repository README with their date, never from memory."
+      },
+      {
+        "id": "books-free-online",
+        "statement": "Twenty FrankX books can be opened online for free, without an account.",
+        "state": "verified_live",
+        "evidence": ["https://www.frankx.ai/books", "https://www.frankx.ai/products"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Some books are still in progress; the shelf labels each one."
+      },
+      {
+        "id": "read-only-mcp",
+        "statement": "FrankX runs a public read-only MCP server for site search, articles and the product list.",
+        "state": "verified_live",
+        "evidence": ["https://www.frankx.ai/api/mcp/server-card", "https://www.frankx.ai/llms.txt"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "paid-kits-planned",
+        "statement": "FrankX is preparing paid kits, including the Agentic Creator OS Creator Kit and Pro System.",
+        "state": "in_development",
+        "evidence": ["https://www.frankx.ai/products", "https://www.frankx.ai/acos"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Planned. These kits cannot be bought yet."
+      },
+      {
+        "id": "solution-design-count",
+        "statement": "Frank Riemer has contributed to more than 110 solution designs.",
+        "state": "unknown",
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Self-reported. No public source is linked."
+      },
+      {
+        "id": "client-outcomes",
+        "statement": "FrankX advisory work has produced measured results for clients.",
+        "state": "unknown",
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "No client results have been published."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Drafted with AI; reviewed by FrankX."
+    },
+    "contentSignals": {
+      "search": "yes",
+      "ai-input": "yes"
+    },
+    "escalation": "https://www.frankx.ai/contact"
+  },
+  "design": {
+    "core": {
+      "colors": {
+        "void": "#0a0a0b",
+        "emerald": "#10b981",
+        "cyan": "#06b6d4",
+        "amber": "#f59e0b"
+      },
+      "fonts": {
+        "sans": "Inter",
+        "display": "Poppins",
+        "accent": "Playfair Display",
+        "mono": "JetBrains Mono"
+      }
+    },
+    "rules": [
+      "Dark first, on the void color rather than pure black.",
+      "Use emerald for technical work or amber for personal and creative work, one per view.",
+      "One primary call to action per view.",
+      "Keep Playfair Display italic for a rare accent."
+    ],
+    "forbidden": [
+      "Stock photography",
+      "Gradients without a purpose",
+      "Animated text",
+      "Fake urgency"
+    ]
+  },
+  "assets": [
+    {
+      "id": "logo-full",
+      "kind": "logo",
+      "href": "/images/brand/logo-full.png",
+      "approval": "unknown",
+      "provenance": "Named as the organization logo in the site's structured data. Owner approval for reuse is not recorded."
+    },
+    {
+      "id": "press-portrait",
+      "kind": "image",
+      "href": "/images/portraits/frank-presenting-oracle-2025.jpg",
+      "approval": "approved",
+      "license": "https://www.frankx.ai/licensing",
+      "provenance": "Offered as the press portrait on /media-kit."
+    }
+  ],
+  "offers": [
+    {
+      "id": "agentic-creator-os",
+      "name": "Agentic Creator OS",
+      "summary": "Open-source skills, agents and commands for Claude Code.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "USD", "period": "once" },
+      "url": "https://www.frankx.ai/acos"
+    },
+    {
+      "id": "books",
+      "name": "FrankX books",
+      "summary": "Books to read online, with no account.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "USD", "period": "once" },
+      "url": "https://www.frankx.ai/books"
+    },
+    {
+      "id": "architecture-assessment",
+      "name": "AI Architecture Assessment",
+      "summary": "One to two days: current state, gaps and a prioritized roadmap.",
+      "tier": "core",
+      "state": "verified_live",
+      "price": { "amount": 3000, "currency": "EUR", "period": "engagement", "from": true },
+      "url": "https://www.frankx.ai/work-with-me"
+    },
+    {
+      "id": "architecture-sprint",
+      "name": "Architecture Sprint",
+      "summary": "One to two weeks: a solution architecture for one AI use case.",
+      "tier": "core",
+      "state": "verified_live",
+      "price": { "amount": 8000, "currency": "EUR", "period": "engagement", "from": true },
+      "url": "https://www.frankx.ai/work-with-me"
+    },
+    {
+      "id": "founders-circle",
+      "name": "Founder's Circle",
+      "summary": "Four hours of Frank's time per quarter, a written brief and direct email. EUR 2,997 per quarter, by application.",
+      "tier": "premium",
+      "audience": "Founders and senior decision-makers",
+      "state": "verified_live",
+      "url": "https://www.frankx.ai/founders-circle"
+    },
+    {
+      "id": "foundry",
+      "name": "FrankX Foundry",
+      "summary": "A guided install of the open-source Agentic Business OS, by application. Price follows the fit call.",
+      "tier": "custom",
+      "state": "verified_live",
+      "url": "https://www.frankx.ai/foundry"
+    },
+    {
+      "id": "acos-creator-kit",
+      "name": "Agentic Creator OS Creator Kit",
+      "summary": "Planned templates, video walkthroughs and support. Waitlist only.",
+      "tier": "entry",
+      "state": "in_development",
+      "url": "https://www.frankx.ai/acos"
+    }
+  ],
+  "capabilities": {
+    "llmsTxt": "/llms.txt",
+    "aiCatalog": "/.well-known/ai-catalog.json",
+    "mcpServers": [
+      {
+        "url": "https://www.frankx.ai/api/mcp",
+        "card": "https://www.frankx.ai/api/mcp/server-card",
+        "purpose": "Search the site, read an article and list public products. Read only, no key."
+      }
+    ]
+  },
+  "contact": {
+    "humans": "https://www.frankx.ai/contact",
+    "security": "/.well-known/security.txt"
+  }
+}

@@ -159,6 +159,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <link rel="brand-context" type="application/json" href="/.well-known/brand-context.json" />
         {aisSchemaGraph && (
           <Script
             id="ais-schema-graph"
