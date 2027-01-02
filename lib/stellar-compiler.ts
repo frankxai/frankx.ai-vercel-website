@@ -313,14 +313,17 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value)
 }
 
-const ISO_DATE_PREFIX = /^(\d{4})-(\d{2})-(\d{2})(?:$|[Tt])/
+const ISO_INSTANT_PATTERN =
+  /^(\d{4})-(\d{2})-(\d{2})(?:$|[Tt]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:[Zz]|[+-]\d{2}:\d{2})$)/
 
 /**
- * Date.parse normalises impossible days (2027-02-30 becomes March 2), so the calendar
- * date is checked first by round-tripping the input components through UTC.
+ * Date.parse normalises impossible days (2027-02-30 becomes March 2) and interprets
+ * timezone-free datetimes in the host's local timezone. Require either a date-only
+ * ISO string (always UTC midnight) or an explicit UTC/offset suffix, and verify the
+ * calendar date by round-tripping through UTC.
  */
 function hasValidCalendarDate(value: string): boolean {
-  const match = ISO_DATE_PREFIX.exec(value)
+  const match = ISO_INSTANT_PATTERN.exec(value)
   if (match === null) return false
   const year = Number(match[1])
   const month = Number(match[2])

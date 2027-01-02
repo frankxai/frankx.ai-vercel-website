@@ -761,6 +761,46 @@ test('surfaces: the cleaned /ai-ops notes stay free of former-employer framing',
   assert.ok(!read('app/ai-ops/page.tsx').includes('/ai-ops/accelerator-packs'), 'the hub no longer links the archived page')
 })
 
+test('edges: timezone-free datetimes are rejected so host timezone cannot alter replay', () => {
+  const atoms = [
+    atom('old', { text: 'v1' }),
+    atom('next', { text: 'v2', supersedes: 'old', validFrom: '2027-02-01T00:00:00Z' }),
+  ]
+  assert.throws(
+    () => compileStellarPacket(atoms, { budgetTokens: 16_000, targetBoundary: 'local', now: '2027-02-01T00:30:00' }),
+    RangeError,
+  )
+  // Explicit UTC and numeric offsets remain deterministic across hosts.
+  const utcPacket = compileStellarPacket(atoms, {
+    budgetTokens: 16_000,
+    targetBoundary: 'local',
+    now: '2027-02-01T00:30:00Z',
+  })
+  assert.deepEqual(ids(utcPacket.included), ['next'])
+  const offsetPacket = compileStellarPacket(atoms, {
+    budgetTokens: 16_000,
+    targetBoundary: 'local',
+    now: '2027-02-01T00:30:00+01:00',
+  })
+  assert.deepEqual(ids(offsetPacket.included), ['old'])
+  // Timezone-free bounds on atoms are rejected as invalid.
+  const badAtom = compile([
+    atom('bad-rec', { recordedAt: '2027-01-02T09:00:00' }),
+    atom('bad-from', { validFrom: '2027-01-01T00:00:00' }),
+    atom('bad-to', { validTo: '2027-02-01T00:00:00' }),
+    atom('good-date-only', { validFrom: '2027-01-01', validTo: '2027-12-31' }),
+  ])
+  assert.deepEqual(ids(badAtom.included), ['good-date-only'])
+  assert.deepEqual(
+    badAtom.dropped.map((d) => [d.id, d.reason]),
+    [
+      ['bad-rec', 'invalid'],
+      ['bad-from', 'invalid'],
+      ['bad-to', 'invalid'],
+    ],
+  )
+})
+
 test('surfaces: the test count stated on /starlight is the number of tests in this file', () => {
   const count = read('scripts/tests/stellar-compiler.test.mjs').match(/^test\(/gm).length
   const stated = Number(read('app/starlight/page.tsx').match(/const TEST_COUNT = (\d+)/)[1])
