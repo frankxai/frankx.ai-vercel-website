@@ -49,12 +49,13 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
 
   useEffect(() => {
     const node = dialog.current
-    if (!node) return
-    if (open && !node.open) node.showModal()
     if (!open) {
       invalidatePending()
-      if (node.open) node.close()
+      setOutcome((current) => (current.kind === 'sending' ? { kind: 'idle' } : current))
+      if (node?.open) node.close()
+      return
     }
+    if (node && !node.open) node.showModal()
   }, [open, invalidatePending])
 
   useEffect(() => {
@@ -68,6 +69,7 @@ export function FeedbackDrawer({ runId, open, onClose }: { runId: string; open: 
 
   function handleClose() {
     invalidatePending()
+    setOutcome((current) => (current.kind === 'sending' ? { kind: 'idle' } : current))
     onClose()
   }
 

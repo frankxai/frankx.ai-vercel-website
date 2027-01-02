@@ -281,6 +281,54 @@ test('cancelling pending feedback on edit, close, run switch or unmount prevents
   assert.match(drawerSource, /cancelPendingFeedback/)
 })
 
+test('closing the feedback drawer mid-submission resets sending to idle so reopening the same run can submit again', async () => {
+  const tracker = { seqRef: { current: 0 }, abortRef: { current: null } }
+  let outcome = { kind: 'idle' }
+  const setOutcome = (next) => { outcome = typeof next === 'function' ? next(outcome) : next }
+  const first = deferred()
+  const second = deferred()
+  const signals = []
+  let call = 0
+  const send = (_url, init) => {
+    signals.push(init.signal)
+    return (call += 1) === 1 ? first.promise : second.promise
+  }
+
+  // 1. Start submission on runId -> enters 'sending' (submit disabled).
+  const req1 = submitFeedbackRequest(tracker, valid, setOutcome, send)
+  assert.equal(outcome.kind, 'sending')
+
+  // 2. Close drawer mid-submission -> cancels in-flight request and resets 'sending' to 'idle'.
+  const onCloseReset = () => {
+    cancelPendingFeedback(tracker)
+    setOutcome((current) => (current.kind === 'sending' ? { kind: 'idle' } : current))
+  }
+  onCloseReset()
+  assert.equal(signals[0].aborted, true)
+  assert.equal(outcome.kind, 'idle', 'reopening the same runId must have submit re-enabled')
+
+  // 3. Even if the cancelled request resolves late, it does not mutate outcome.
+  first.resolve(Response.json({ accepted: true, persisted: false, reason: 'Late response.' }, { status: 200 }))
+  await req1
+  assert.equal(outcome.kind, 'idle')
+
+  // 4. Reopen same runId and submit again -> completes cleanly.
+  const req2 = submitFeedbackRequest(tracker, valid, setOutcome, send)
+  assert.equal(outcome.kind, 'sending')
+  second.resolve(Response.json({ accepted: true, persisted: false, reason: 'Checked after reopen.' }, { status: 200 }))
+  await req2
+  assert.deepEqual(outcome, { kind: 'checked', reason: 'Checked after reopen.' })
+
+  // 5. Closing after a settled outcome preserves it (only 'sending' resets to 'idle').
+  onCloseReset()
+  assert.deepEqual(outcome, { kind: 'checked', reason: 'Checked after reopen.' })
+
+  // 6. Both the !open effect and handleClose() in FeedbackDrawer.tsx perform the exact reset.
+  const drawerSource = read('components/agent-studio/FeedbackDrawer.tsx')
+  const resetMatches = drawerSource.match(/setOutcome\(\(current\) => \(current\.kind === 'sending' \? \{ kind: 'idle' \} : current\)\)/g) ?? []
+  assert.equal(resetMatches.length, 2, 'both the !open effect and handleClose() must reset sending to idle')
+})
+
 test('starting a replacement agent run during pacing or streaming never cancels the replacement', async () => {
   const refs = { runSeqRef: { current: 0 }, controllerRef: { current: null } }
   let state = INITIAL_RUN_STATE
