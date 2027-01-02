@@ -13,7 +13,7 @@
  *   official page and no commission is tracked.
  * - The `/go/` handler re-checks partner verification at click time; when a
  *   verification date is older than 45 days the hop falls back to the plain
- *   vendor homepage. That fallback is disclosed in the UI, not hidden.
+ *   vendor homepage. The UI discloses the fallback.
  */
 
 export type FrontierReferral =
@@ -257,7 +257,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         name: 'Cursor',
         url: 'https://cursor.com',
         why: 'The AI-first editor, where whole-file rewrites and multi-file edits feel trivial.',
-        tradeoff: 'Fast AI output blurs what actually changed, so review discipline matters more, not less.',
+        tradeoff: 'Fast AI output blurs what actually changed, so reviewers need the full diff and a checklist.',
         integration: 'The fast-iteration editor lane in the reference stack.',
         referral: editorial,
       },
@@ -266,7 +266,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         name: 'Starlight Kernel',
         url: 'https://www.frankx.ai',
         why: "The estate's own doctrine layer: gates, lanes, and nucleus rules that keep a swarm of harnesses from silently overwriting each other.",
-        tradeoff: 'It is ours, not an industry product; you can read the method, but it does not install from a registry.',
+        tradeoff: 'In-house and source-readable; there is no registry package to install.',
         integration: 'Every harness above loads the same kernel rules through AGENTS.md and the nucleus.',
         referral: editorial,
       },
@@ -311,7 +311,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         name: 'Supabase',
         url: 'https://supabase.com',
         why: 'Postgres with pgvector, auth, storage, and realtime in one project.',
-        tradeoff: 'It is a platform, not a database; leaving it later is a migration, not an export.',
+        tradeoff: 'Supabase bundles Postgres with a hosted platform; leaving later means migrating the bundled services along with the database.',
         integration: 'The reference Postgres for product surfaces that want auth and vectors on day one.',
         referral: editorial,
       },
@@ -355,7 +355,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         id: 'graphiti',
         name: 'Graphiti',
         url: 'https://github.com/getzep/graphiti',
-        why: 'Temporal knowledge graphs for agents: memory that records when a fact became true, not just that it is.',
+        why: 'Temporal knowledge graphs for agents: memory that records when a fact became true and when it stopped being true.',
         tradeoff: 'Graph infrastructure has a real learning curve, and the payoff arrives only with bi-temporal queries.',
         integration: 'The reference graph memory for relationship-heavy recall work.',
         referral: editorial,
@@ -446,7 +446,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         name: 'Next.js 16',
         url: 'https://nextjs.org',
         why: 'The App Router, server components, and streaming are the default for serious product surfaces.',
-        tradeoff: 'The framework moves fast, and major upgrades are real engineering work, not a version bump.',
+        tradeoff: 'The framework moves fast, and major upgrades need a migration plan plus real engineering time.',
         integration: 'This site and most estate surfaces are Next.js deployed on Vercel.',
         referral: editorial,
       },
@@ -481,7 +481,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         id: 'motion',
         name: 'Motion',
         url: 'https://motion.dev',
-        why: 'Spring-based animation with layout primitives and reduced-motion handled by the library, not by hope.',
+        why: 'Spring-based animation with layout primitives and built-in reduced-motion support.',
         tradeoff: 'JavaScript animation costs bundle weight in every place a CSS transition would do.',
         integration: 'The interaction-motion layer of estate surfaces, gated behind reduced-motion checks.',
         referral: editorial,
@@ -566,7 +566,7 @@ export const frontierStack: readonly FrontierLayer[] = [
         id: 'fal',
         name: 'Fal.ai',
         url: 'https://fal.ai',
-        why: 'Hosted diffusion and video models behind an API built for pipelines, not for a playground.',
+        why: 'Hosted diffusion and video models behind an API designed for batch pipelines.',
         tradeoff: 'Costs meter per generation; batch sizes need watching.',
         integration: 'The batch generation lane when a catalog needs fifty variants by morning.',
         referral: editorial,
