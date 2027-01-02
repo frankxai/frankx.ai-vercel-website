@@ -11,6 +11,7 @@
  *
  * Exit 1 when a partner is not earning, or its link no longer carries our referral id.
  */
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { programToRecord, SPONSOR_MAX_AGE_DAYS, sponsorDecision, toolSlug } from '../lib/tools/record.ts'
@@ -40,6 +41,7 @@ export function registryHealth(programs, { now = new Date(), warnDays = 10 } = {
         slug: toolSlug(program.tool),
         ourLink: program.ourLink,
         marker: program.attributionMarker ?? null,
+        sha256: program.attributionSha256 ?? null,
         state,
         daysLeft: left,
         reason: decision.reason,
@@ -47,9 +49,22 @@ export function registryHealth(programs, { now = new Date(), warnDays = 10 } = {
     })
 }
 
+/**
+ * Is this our referral id, and not somebody else's? A marker is either `name=our-id`, or `name=` with the
+ * SHA-256 of our id, for networks whose id we keep out of a public repository.
+ */
+export function carriesOurId(href, marker, sha256 = null) {
+  if (!marker) return false
+  if (!sha256) return href.includes(marker)
+  const value = new URL(href).searchParams.get(marker.replace(/=$/, ''))
+  return Boolean(value) && createHash('sha256').update(value).digest('hex') === sha256
+}
+
 /** Follow redirects by hand, because the referral id can sit on any hop and not only on the last one. */
-export async function followIssuedLink(href, marker, fetcher = fetch) {
+export async function followIssuedLink(href, marker, { fetcher = fetch, sha256 = null } = {}) {
   let current = href
+  // A vendor may set its cookie on one hop and then clean the address. Our own issued link never counts as proof.
+  let seenOnRedirect = false
   for (let hop = 0; hop < MAX_REDIRECTS; hop += 1) {
     const response = await fetcher(current, {
       redirect: 'manual',
@@ -60,14 +75,16 @@ export async function followIssuedLink(href, marker, fetcher = fetch) {
     const location = response.headers.get('location')
     if (response.status >= 300 && response.status < 400 && location) {
       current = new URL(location, current).href
+      seenOnRedirect ||= carriesOurId(current, marker, sha256)
       continue
     }
     const host = new URL(current).origin
-    const refused = BOT_REFUSALS.has(response.status) && marker && current.includes(marker)
+    const attributed = seenOnRedirect || carriesOurId(current, marker, sha256)
+    const refused = BOT_REFUSALS.has(response.status) && attributed
     if (refused) return { ok: true, detail: `reaches ${host} with the referral id; the page refused this check (HTTP ${response.status})` }
     if (!response.ok) return { ok: false, detail: `HTTP ${response.status} at ${host}` }
     if (!marker) return { ok: false, detail: 'no attributionMarker in the registry, cannot confirm the referral id' }
-    return current.includes(marker)
+    return attributed
       ? { ok: true, detail: `lands on ${host} with the referral id` }
       : { ok: false, detail: `lands on ${host} without the referral id` }
   }
@@ -98,7 +115,7 @@ async function main(argv) {
   const results = argv.includes('--live')
     ? await Promise.all(rows.map(async row => {
         const [issued, production] = await Promise.all([
-          settle(followIssuedLink(row.ourLink, row.marker)),
+          settle(followIssuedLink(row.ourLink, row.marker, { sha256: row.sha256 })),
           settle(productionHop(site, row)),
         ])
         return { ...row, issued, production }

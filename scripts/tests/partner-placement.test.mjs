@@ -1,8 +1,9 @@
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { resolveDealLink } from '../../lib/affiliates/deal-link.ts'
-import { daysLeft, followIssuedLink, registryHealth } from '../partner-link-health.mjs'
+import { carriesOurId, daysLeft, followIssuedLink, registryHealth } from '../partner-link-health.mjs'
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
 const { programs } = JSON.parse(read('data/affiliate/programs.json'))
@@ -63,7 +64,10 @@ test('an article with a Wispr referral link names no competing product', () => {
 
 test('every live partner declares how its referral id is recognised', () => {
   for (const entry of programs.filter(item => item.useHop && item.ourLink)) {
-    assert.ok(entry.attributionMarker, `${entry.tool} needs an attributionMarker`)
+    // A bare parameter name would also match somebody else's id.
+    const named = /=.+/.test(entry.attributionMarker ?? '')
+    const fingerprinted = /^[a-z_]+=$/.test(entry.attributionMarker ?? '') && /^[0-9a-f]{64}$/.test(entry.attributionSha256 ?? '')
+    assert.ok(named || fingerprinted, `${entry.tool} needs an attributionMarker that identifies us`)
   }
 })
 
@@ -80,11 +84,32 @@ test('link check follows redirects and fails when the referral id is lost', asyn
   const site = (finalUrl, status = 200) => async url => url === 'https://go.example/me'
     ? new Response(null, { status: 302, headers: { location: finalUrl } })
     : new Response('ok', { status })
-  const check = (...args) => followIssuedLink('https://go.example/me', 'via=me', site(...args))
+  const check = (...args) => followIssuedLink('https://go.example/me', 'via=me', { fetcher: site(...args) })
   assert.equal((await check('https://vendor.example/?via=me')).ok, true)
   assert.equal((await check('https://vendor.example/')).ok, false)
   assert.equal((await check('https://vendor.example/?via=me', 404)).ok, false)
   assert.equal((await check('https://vendor.example/?via=me', 503)).ok, true)
   assert.equal((await check('https://vendor.example/', 503)).ok, false)
-  assert.equal((await followIssuedLink('https://go.example/me', null, site('https://vendor.example/'))).ok, false)
+  assert.equal((await check('https://vendor.example/?via=someone-else')).ok, false)
+  assert.equal((await followIssuedLink('https://go.example/me', null, { fetcher: site('https://vendor.example/') })).ok, false)
+})
+
+test('link check accepts a referral id that a vendor reads on one hop and then removes', async () => {
+  const hops = {
+    'https://go.example/me': 'https://vendor.example/?via=me',
+    'https://vendor.example/?via=me': 'https://vendor.example/welcome',
+  }
+  const fetcher = finalStatus => async url => hops[url]
+    ? new Response(null, { status: 302, headers: { location: hops[url] } })
+    : new Response('ok', { status: finalStatus })
+  assert.equal((await followIssuedLink('https://go.example/me', 'via=me', { fetcher: fetcher(200) })).ok, true)
+  assert.equal((await followIssuedLink('https://go.example/me', 'via=me', { fetcher: fetcher(404) })).ok, false)
+})
+
+test('a fingerprinted id matches our value only', () => {
+  const sha256 = createHash('sha256').update('ours').digest('hex')
+  assert.equal(carriesOurId('https://vendor.example/?partner=ours', 'partner=', sha256), true)
+  assert.equal(carriesOurId('https://vendor.example/?partner=theirs', 'partner=', sha256), false)
+  assert.equal(carriesOurId('https://vendor.example/?partner=', 'partner=', sha256), false)
+  assert.equal(carriesOurId('https://vendor.example/', 'partner=', sha256), false)
 })
