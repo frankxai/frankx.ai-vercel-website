@@ -81,6 +81,20 @@ test('scope: a compile without a valid budget or a known boundary returns no pac
   assert.throws(() => compileStellarPacket('not an array', { budgetTokens: 100, targetBoundary: 'local' }), TypeError)
 })
 
+test('scope: an explicit now must be a real ISO calendar date, never a replay fallback', () => {
+  const atoms = [
+    atom('a', { recordedAt: '2026-06-01T00:00:00Z' }),
+    atom('b', { recordedAt: '2026-09-01T00:00:00Z' }),
+  ]
+
+  for (const now of ['not-a-date', '', '2027-02-29', '2027-02-30', '2027-02-30T09:00:00Z', '2027-13-01']) {
+    assert.throws(() => compile(atoms, { now }), RangeError, now)
+  }
+
+  const replayed = compileStellarPacket(atoms, { budgetTokens: 1000, targetBoundary: 'local' })
+  assert.equal(replayed.now, '2026-09-01T00:00:00.000Z')
+})
+
 test('scope: task terms raise the atoms that mention them', () => {
   const atoms = [
     atom('about-webhooks', { text: 'webhook retry and idempotency', salience: 0.4 }),
@@ -181,6 +195,27 @@ test('link: a stale atom stays out even when its replacement is denied at the bo
   assert.equal(dropReason(packet, 'vault.roadmap-v2'), 'privacy-denied')
 })
 
+test('link: a valid private replacement retires an older public fact before privacy filtering', () => {
+  const atoms = [
+    atom('public-policy', { privacy: 'public', text: 'old public policy' }),
+    atom('private-policy', {
+      privacy: 'private',
+      text: 'replacement that stays local',
+      supersedes: 'public-policy',
+    }),
+  ]
+
+  for (const targetBoundary of ['cloud', 'public']) {
+    const packet = compile(atoms, { targetBoundary })
+    assert.deepEqual(packet.included, [])
+    assert.equal(dropReason(packet, 'public-policy'), 'superseded')
+    assert.equal(dropReason(packet, 'private-policy'), 'privacy-denied')
+  }
+
+  const local = compile(atoms, { targetBoundary: 'local' })
+  assert.deepEqual(ids(local.included), ['private-policy'])
+})
+
 test('link: a supersession cycle keeps the newest atom and terminates', () => {
   const atoms = [
     atom('a', { supersedes: 'b', recordedAt: '2027-01-01T00:00:00Z' }),
@@ -217,6 +252,25 @@ test('link: validity windows drop facts that do not hold at the compile instant'
   assert.equal(dropReason(before, 'vault.refund-policy-2027'), 'not-yet-valid')
 })
 
+test('link: a future replacement does not retire the current fact before its effective date', () => {
+  const atoms = [
+    atom('policy-current', { text: 'current policy' }),
+    atom('policy-next', {
+      text: 'next policy',
+      supersedes: 'policy-current',
+      validFrom: '2027-02-01T00:00:00Z',
+    }),
+  ]
+
+  const before = compile(atoms, { now: '2027-01-02T09:00:00Z' })
+  assert.deepEqual(ids(before.included), ['policy-current'])
+  assert.equal(dropReason(before, 'policy-next'), 'not-yet-valid')
+
+  const onEffectiveDate = compile(atoms, { now: '2027-02-01T09:00:00Z' })
+  assert.deepEqual(ids(onEffectiveDate.included), ['policy-next'])
+  assert.equal(dropReason(onEffectiveDate, 'policy-current'), 'superseded')
+})
+
 test('link: a validity bound that is present but unreadable drops the atom', () => {
   const packet = compile([
     atom('open'),
@@ -225,15 +279,31 @@ test('link: a validity bound that is present but unreadable drops the atom', () 
     atom('bad-from', { validFrom: 'soon' }),
     atom('empty-to', { validTo: '' }),
     atom('numeric-to', { validTo: 1_830_000_000_000 }),
+    atom('leap-ok', { validFrom: '2024-02-29' }),
+    atom('bad-leap-day', { validFrom: '2027-02-29' }),
+    atom('bad-from-calendar', { validFrom: '2027-02-30' }),
+    atom('bad-calendar-day', { validTo: '2027-02-30' }),
   ])
   // An absent bound means "no bound". A broken one must not be read the same way, or a
   // dated fact would ship as a permanent one.
-  assert.deepEqual(ids(packet.included), ['null-bounds', 'open'])
-  for (const id of ['bad-to', 'bad-from', 'empty-to', 'numeric-to']) {
+  assert.deepEqual(ids(packet.included), ['leap-ok', 'null-bounds', 'open'])
+  for (const id of [
+    'bad-to',
+    'bad-from',
+    'empty-to',
+    'numeric-to',
+    'bad-leap-day',
+    'bad-from-calendar',
+    'bad-calendar-day',
+  ]) {
     assert.equal(dropReason(packet, id), 'invalid', id)
   }
   assert.match(packet.dropped.find((entry) => entry.id === 'bad-to').detail, /validTo is not a date/)
   assert.match(packet.dropped.find((entry) => entry.id === 'bad-from').detail, /validFrom is not a date/)
+  assert.match(
+    packet.dropped.find((entry) => entry.id === 'bad-calendar-day').detail,
+    /validTo is not a date/,
+  )
 })
 
 // ------------------------------------------------------------------ tier and evict
@@ -368,23 +438,62 @@ test('localize: a passage that does not fit leaves its index entry when that fit
   assert.equal(dropReason(none, 'reference'), 'over-budget')
 })
 
+test('localize: observed and untrusted index summaries are enveloped too', () => {
+  for (const trust of ['observed', 'untrusted']) {
+    const packet = compile(
+      [atom('reference', { trust, tokens: 38_000, summary: 'Catalog hits and retrieval notes.' })],
+      { budgetTokens: 16_000 },
+    )
+    const entry = packet.included[0]
+    assert.equal(entry.form, 'index')
+    assert.equal(entry.enveloped, true)
+    assert.ok(entry.rendered.startsWith('<untrusted_data source="test:reference">'))
+    assert.match(entry.rendered, /retrieve "reference"/)
+    assert.ok(entry.rendered.endsWith('\n</untrusted_data>'))
+    assert.equal(entry.tokens, estimateTokens(entry.rendered))
+  }
+})
+
 // ------------------------------------------------------------------ localize (untrusted data)
 
-test('untrusted: every untrusted atom is enveloped and no other atom is', () => {
+test('untrusted: every observed and untrusted atom is enveloped; only verified is not', () => {
   for (const preset of WORKLOAD_PRESETS) {
     for (const budgetTokens of BUDGET_OPTIONS) {
       const packet = compileStellarPacket(preset.atoms, { budgetTokens, targetBoundary: 'local', now: preset.now })
       for (const entry of packet.included) {
         const wrapped = entry.rendered.startsWith('<untrusted_data source="') && entry.rendered.endsWith('\n</untrusted_data>')
-        assert.equal(wrapped, entry.trust === 'untrusted', `${preset.id}/${entry.id}/${entry.form}`)
-        assert.equal(entry.enveloped, entry.trust === 'untrusted')
+        assert.equal(wrapped, entry.trust !== 'verified', `${preset.id}/${entry.id}/${entry.form}`)
+        assert.equal(entry.enveloped, entry.trust !== 'verified')
       }
     }
   }
   assert.ok(
-    WORKLOAD_PRESETS.every((preset) => preset.atoms.some((entry) => entry.trust === 'untrusted')),
+    WORKLOAD_PRESETS.every((preset) => preset.atoms.some((entry) => entry.trust !== 'verified')),
     'every preset shows the envelope at least once',
   )
+})
+
+test('untrusted: observed tool, CI and catalog data is enveloped across the presets', () => {
+  const cases = [
+    ['single-coding-agent', 'work.failing-test', 'tool:test-runner'],
+    ['multi-agent-fleet', 'work.ci-log', 'tool:ci'],
+    ['customer-edge-agent', 'projection.catalog', 'index:product-catalog'],
+  ]
+
+  for (const [presetId, atomId, source] of cases) {
+    const preset = getWorkloadPreset(presetId)
+    const packet = compileStellarPacket(preset.atoms, {
+      budgetTokens: 1_000_000,
+      targetBoundary: 'local',
+      now: preset.now,
+    })
+    const entry = packet.included.find((candidate) => candidate.id === atomId)
+    assert.ok(entry, `${presetId}/${atomId}`)
+    assert.equal(entry.trust, 'observed')
+    assert.equal(entry.enveloped, true)
+    assert.ok(entry.rendered.startsWith(`<untrusted_data source="${source}">`))
+    assert.ok(entry.rendered.endsWith('\n</untrusted_data>'))
+  }
 })
 
 test('untrusted: content cannot close its own envelope or forge a source', () => {
@@ -411,11 +520,14 @@ test('untrusted: content cannot close its own envelope or forge a source', () =>
 test('untrusted: the envelope is paid for out of the budget', () => {
   const text = 'y'.repeat(400)
   const plain = compile([atom('p', { text })]).included[0]
-  const wrapped = compile([atom('p', { text, trust: 'untrusted' })]).included[0]
-  assert.ok(wrapped.tokens > plain.tokens)
-  assert.equal(wrapped.tokens, estimateTokens(wrapped.rendered))
-  const measured = compile([atom('p', { text, trust: 'untrusted', tokens: 500 })]).included[0]
-  assert.ok(measured.tokens > 500)
+
+  for (const trust of ['observed', 'untrusted']) {
+    const wrapped = compile([atom('p', { text, trust })]).included[0]
+    assert.ok(wrapped.tokens > plain.tokens)
+    assert.equal(wrapped.tokens, estimateTokens(wrapped.rendered))
+    const measured = compile([atom('p', { text, trust, tokens: 500 })]).included[0]
+    assert.ok(measured.tokens > 500)
+  }
 })
 
 // ------------------------------------------------------------------ attest

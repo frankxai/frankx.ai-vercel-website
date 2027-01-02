@@ -86,7 +86,6 @@ const related = [
 ] as const
 
 const earlierNotes = [
-  { href: '/ai-ops/architecture', label: 'Reference architectures' },
   { href: '/ai-ops/patterns', label: 'Implementation patterns' },
   { href: '/ai-ops/maturity', label: 'Maturity model' },
   { href: '/ai-ops/agi-ready', label: 'Memory hierarchies' },
@@ -287,7 +286,7 @@ export default function AiOpsPage() {
 
           <h2 className="mt-16 font-display text-2xl font-semibold tracking-tight">Earlier notes, February 2026</h2>
           <p className="mt-3 text-base leading-relaxed text-white/70">
-            Four older pages from this hub. They predate the six-layer model and are kept for reference.
+            Three older pages from this hub. They predate the six-layer model and are kept for reference.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-base">
             {earlierNotes.map((note) => (

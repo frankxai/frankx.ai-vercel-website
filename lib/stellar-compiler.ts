@@ -12,13 +12,15 @@
  *
  * Order of operations, and why it is this order:
  *   1. validate    malformed atoms are dropped, never guessed at
- *   2. link        superseded and out-of-validity atoms leave before anything else,
- *                  so a stale fact cannot ship because its replacement was denied
- *   3. privacy     the boundary decides what may leave; unknown values are denied
- *   4. localize    untrusted text is wrapped so it reads as data, never as instruction
- *   5. tier        the L0 spine is admitted first, under its own byte ceiling
- *   6. evict       everything else competes on score for the remaining budget
- *   7. attest      the packet is hashed over exactly what was included
+ *   2. validity    expired and future atoms leave before links are resolved, so a
+ *                  replacement that does not hold yet cannot suppress a current fact
+ *   3. link        supersession is resolved among the temporally valid atoms, even
+ *                  when the surviving replacement is later denied by privacy
+ *   4. privacy     the boundary decides what may leave; unknown values are denied
+ *   5. localize    observed and untrusted text is wrapped as data, never instruction
+ *   6. tier        the L0 spine is admitted first, under its own byte ceiling
+ *   7. evict       everything else competes on score for the remaining budget
+ *   8. attest      the packet is hashed over exactly what was included
  */
 
 export type PrivacyClass = 'public' | 'internal' | 'private' | 'secret'
@@ -311,8 +313,30 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value)
 }
 
+const ISO_DATE_PREFIX = /^(\d{4})-(\d{2})-(\d{2})(?:$|[Tt])/
+
+/**
+ * Date.parse normalises impossible days (2027-02-30 becomes March 2), so the calendar
+ * date is checked first by round-tripping the input components through UTC.
+ */
+function hasValidCalendarDate(value: string): boolean {
+  const match = ISO_DATE_PREFIX.exec(value)
+  if (match === null) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const date = new Date(0)
+  date.setUTCHours(0, 0, 0, 0)
+  date.setUTCFullYear(year, month - 1, day)
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  )
+}
+
 function parseInstant(value: string | undefined): number | null {
-  if (typeof value !== 'string' || value.length === 0) return null
+  if (typeof value !== 'string' || value.length === 0 || !hasValidCalendarDate(value)) return null
   const ms = Date.parse(value)
   return Number.isFinite(ms) ? ms : null
 }
@@ -413,7 +437,9 @@ function prepare(
   halfLifeDays: number,
   weights: ScoreWeights,
 ): Candidate {
-  const enveloped = atom.trust === 'untrusted'
+  // Only operator-verified text stays outside the envelope. Tool output, retrieval
+  // results and fetched passages are all data the model must not read as instructions.
+  const enveloped = atom.trust !== 'verified'
   const passage = enveloped ? wrapUntrusted(atom.text, atom.source) : atom.text
   const measured = isFiniteNumber(atom.tokens) && atom.tokens > 0 ? Math.ceil(atom.tokens) : null
   const envelopeTokens = enveloped ? estimateTokens(passage) - estimateTokens(atom.text) : 0
@@ -512,21 +538,20 @@ export function compileStellarPacket(
     valid.push(atom)
   })
 
-  const explicitNow = parseInstant(options.now)
+  const explicitNow = options.now === undefined ? null : parseInstant(options.now)
+  if (options.now !== undefined && explicitNow === null) {
+    throw new RangeError('now must be a valid ISO 8601 calendar date and time')
+  }
+  // The replay clock is a default for an omitted `now` only. An explicit but malformed
+  // instant must never silently replay a different packet.
   const nowMs =
     explicitNow !== null
       ? explicitNow
       : valid.reduce((latest, atom) => Math.max(latest, parseInstant(atom.recordedAt) ?? 0), 0)
 
-  // 2. link
-  const supersededBy = resolveSupersession(valid)
-  const current: MemoryAtom[] = []
+  // 2. validity: only atoms that hold at the compile instant may participate in links.
+  const temporallyValid: MemoryAtom[] = []
   for (const atom of valid) {
-    const successor = supersededBy.get(atom.id)
-    if (successor !== undefined) {
-      dropped.push({ id: atom.id, reason: 'superseded', detail: `replaced by "${successor}"` })
-      continue
-    }
     const validFrom = parseInstant(atom.validFrom)
     if (validFrom !== null && validFrom > nowMs) {
       dropped.push({ id: atom.id, reason: 'not-yet-valid', detail: `holds from ${atom.validFrom}` })
@@ -537,10 +562,23 @@ export function compileStellarPacket(
       dropped.push({ id: atom.id, reason: 'expired', detail: `stopped holding at ${atom.validTo}` })
       continue
     }
+    temporallyValid.push(atom)
+  }
+
+  // 3. link: privacy runs after this, so a valid private replacement still retires an
+  // older public fact instead of letting it ship when the replacement is denied.
+  const supersededBy = resolveSupersession(temporallyValid)
+  const current: MemoryAtom[] = []
+  for (const atom of temporallyValid) {
+    const successor = supersededBy.get(atom.id)
+    if (successor !== undefined) {
+      dropped.push({ id: atom.id, reason: 'superseded', detail: `replaced by "${successor}"` })
+      continue
+    }
     current.push(atom)
   }
 
-  // 3. privacy
+  // 4. privacy
   const cleared: MemoryAtom[] = []
   for (const atom of current) {
     if (!PRIVACY_CLASSES.includes(atom.privacy) || !isPrivacyAllowed(atom.privacy, targetBoundary)) {
@@ -554,7 +592,7 @@ export function compileStellarPacket(
     cleared.push(atom)
   }
 
-  // 4. localize and score
+  // 5. localize and score
   const candidates = cleared.map((atom) => prepare(atom, terms, nowMs, halfLifeDays, weights))
 
   const included: IncludedAtom[] = []
@@ -584,7 +622,7 @@ export function compileStellarPacket(
     })
   }
 
-  // 5. tier: the spine goes first and answers to two ceilings
+  // 6. tier: the spine goes first and answers to two ceilings
   const spine = candidates.filter((candidate) => candidate.atom.tier === 'L0').sort(byScore)
   for (const candidate of spine) {
     const bytes = utf8Bytes(candidate.passage)
@@ -609,7 +647,7 @@ export function compileStellarPacket(
     admit(candidate, 'passage')
   }
 
-  // 6. evict: best score first; a passage that does not fit may still leave its index line
+  // 7. evict: best score first; a passage that does not fit may still leave its index line
   const rest = candidates.filter((candidate) => candidate.atom.tier !== 'L0').sort(byScore)
   for (const candidate of rest) {
     const room = roomForNext()
@@ -648,7 +686,7 @@ export function compileStellarPacket(
     perTier[atom.tier].bytes += atom.bytes
   }
 
-  // 7. attest
+  // 8. attest
   const packetHash = `sha256:${sha256Hex(
     JSON.stringify({
       v: 1,

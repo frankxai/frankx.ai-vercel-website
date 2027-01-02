@@ -18,7 +18,7 @@ const contractUrl =
   'https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/docs/memory-provider/ADAPTER_CONTRACT.md'
 
 // Checked against the test file by its own last test, so this number cannot drift.
-const TEST_COUNT = 35
+const TEST_COUNT = 40
 
 const description =
   'Seven stages decide what an AI agent knows on each call: scope, tier, evict, link, localize, attest and route. Includes a dependency-free context compiler that runs in the page.'

@@ -81,8 +81,9 @@ export const STELLAR_STAGES: readonly StellarStage[] = [
     name: 'Localize',
     does: 'Sends the index first and the passage on demand, and marks everything fetched as data.',
     mechanism:
-      'Disclosure is one level deep: index entry, then passage. Text that did not come from the operator is wrapped in an `untrusted_data` envelope, and any envelope tag inside it is defused first.',
-    invariant: 'No untrusted text appears outside an envelope, and a passage cannot close its own envelope.',
+      'Disclosure is one level deep: index entry, then passage. Observed tool or index output and untrusted web or customer text are wrapped in an `untrusted_data` envelope, and any envelope tag inside is defused first. Only verified text stays unwrapped.',
+    invariant:
+      'No observed or untrusted text appears outside an envelope, and a passage cannot close its own envelope.',
     prevents: 'Prompt injection through a fetched page, a customer message or a tool result.',
   },
   {
