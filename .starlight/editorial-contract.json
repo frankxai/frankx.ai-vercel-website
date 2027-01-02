@@ -3,9 +3,9 @@
   "brand_id": "frankx",
   "source": {
     "repository": "Starlight-Intelligence/starlight-design-intelligence",
-    "ref": "851a11be31a0640df64baabcf2b1fc1afb9ce849",
+    "ref": "384c39b4b87c4d75aa98894471edc97c42470da7",
     "profile": "brand-packs/frankx/COPY.md",
-    "profile_sha256": "ad44b7b54aa949d23c81e83aa648ec3ec0d83dcac3a0cc19fd12df71b4f127bb"
+    "profile_sha256": "d724340f25a73dace16b24ffdd9a78123f4f3d590b4fa528f731341a5d6e9f60"
   },
   "content_roots": [
     "app",
