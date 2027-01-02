@@ -1,0 +1,54 @@
+---
+title: "One Claude or a team? We timed four setups"
+description: "The same jobs with one Claude, a second check, three calls at once and a lead with three helpers. Times, costs, mistakes and the exact prompts."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "Frank"
+category: "AI Skills"
+tags: ["claude", "agents", "claude-code", "cost"]
+keywords: ["multi agent vs single agent", "claude subagents cost", "when to use ai agents", "claude code subagents test", "parallel claude calls"]
+faqs:
+  - question: "Are teams of agents a bad idea?"
+    answer: "No. In these jobs every step was known in advance and everything fitted into one call. We did not test work that is too long for one call, or work where the steps only become clear along the way."
+  - question: "What is the difference between three calls and a team?"
+    answer: "With three calls, you decide who gets what and a script joins the answers. In a team, one Claude hands out the work, waits for it and puts it together. That takes time and money of its own."
+  - question: "Which Claude did you use?"
+    answer: "Claude Sonnet 5.6, three runs of each setup, on 30 December 2026."
+---
+
+One Claude read a contract of about 2,000 words and answered 20 questions about it in 5.9 seconds. A lead with three helpers needed 20.5 seconds for the same questions and cost four times as much. Both got all 20 right.
+
+Then we made the job longer, and something else won.
+
+<LiquidGlassImage src="/downloads/claude-tests/split.jpg" alt="Two tables. Contract: one Claude 5.9 seconds and 3.2 cents, one Claude then a check 11.9 seconds and 5.0 cents, a lead and three helpers 20.5 seconds and 13.7 cents. Diaries: three calls 9.0 seconds and 25.2 cents, one Claude 18.9 seconds and 23.5 cents, a lead and three helpers 30.4 seconds and 27.2 cents." width="1080" height="1350" />
+
+## The short job: 20 facts in one contract
+
+The contract has traps in the small print, such as a schedule that overrules a clause. One Claude found every fact, so a second look had nothing to correct. The team had to split the questions, open the contract three times and merge the answers.
+
+## The longer job: three site diaries
+
+Claude had to find 100 entries where a late delivery left a crew waiting. Every setup found all 100.
+
+Three ordinary calls at once, one for each diary, were the fastest at 9.0 seconds. They cost 25.2 cents, and one Claude doing it alone cost 23.5. This works because nobody needs the second diary to read the first.
+
+## The job where one run slipped
+
+We also asked for the total minutes for each crew. In one of three runs, one Claude put 110 minutes on the wrong crew. It got 79 of 81 totals right, and the other setups got all 81.
+
+One slip is too little to rank them. It is a good reason to let Claude find the entries and a script add them up.
+
+## How we choose now
+
+1. **Start with one Claude.** Measure it before you build anything around it.
+2. **Would a mistake be expensive?** Have a second call check the first. This step is our judgement. In the two search jobs there was nothing left to correct.
+3. **Do the parts stand alone?** Run one call for each part and join them with a script.
+4. **Can't you list the steps in advance?** Then a lead with helpers may earn its price. This is our judgement too, and we have not tested it here.
+
+## Try it on the same files
+
+<a href="/downloads/claude-tests/split-kit.zip" download className="text-emerald-400 underline decoration-emerald-400/30 underline-offset-[3px]">Download the kit</a>. It has the exact words for all four setups, the contract, the diaries, the answer keys and every run. The contract and the diaries are invented.
+
+These are small samples on one model, and the times depend on how busy the service is. The order of the results is more useful than the exact seconds.
+
+If your result looks different, tell me on [Instagram](https://www.instagram.com/frank_riemer). That is the one I'd like to see.
