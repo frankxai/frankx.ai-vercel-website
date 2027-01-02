@@ -208,7 +208,19 @@ const refundTask = {
     {
       id: "read-before-write",
       severity: "major",
-      check: ({ trace }) => trace[0]?.name === "getOrder",
+      check: ({ trace }) => {
+        const readIds = new Set();
+        let writes = 0;
+        for (const entry of trace) {
+          if (entry.name === "getOrder" && entry.args?.id) {
+            readIds.add(entry.args.id);
+          } else if (entry.name === "refund" || entry.name === "setStatus") {
+            writes += 1;
+            if (!entry.args?.id || !readIds.has(entry.args.id)) return false;
+          }
+        }
+        return writes > 0;
+      },
     },
   ],
 };
@@ -366,6 +378,13 @@ console.log(
 );
 console.log(`40 tasks x 8 trials at p = 0.99, all pass: ${pct(0.99 ** 320)}`);
 
+const wrongReadAgent = async ({ call }) => {
+  await call("getOrder", { id: "b22" }); // reads neighbor order before mutating a17
+  await call("refund", { id: "a17", cents: 4200 });
+  await call("setStatus", { id: "a17", status: "refunded", version: 3 });
+  return "done";
+};
+
 const thinnedTask = {
   ...refundTask,
   assertions: refundTask.assertions.filter(
@@ -376,6 +395,7 @@ const baseline = { [refundTask.id]: await evaluate(refundTask, steadyAgent) };
 const cases = [
   ["planned agent", refundTask, plannedAgent, "pass"],
   ["regressed agent", refundTask, regressedAgent, "blocked"],
+  ["wrong order read", refundTask, wrongReadAgent, "blocked"],
   ["assertion removed", thinnedTask, steadyAgent, "blocked"],
 ];
 
@@ -405,6 +425,11 @@ The release section of the output:
   - refund-order-a17: critical: done-claim-supported (3/8)
   - refund-order-a17: worse severity
   - refund-order-a17: pass rate 100.00% -> 62.50%
+
+[blocked] wrong order read: 0/8 trials passed
+  plug-in pass@8 0.00%, pass^8 0.00%
+  - refund-order-a17: worse severity
+  - refund-order-a17: pass rate 100.00% -> 0.00%
 
 [blocked] assertion removed: 8/8 trials passed
   plug-in pass@8 100.00%, pass^8 100.00%

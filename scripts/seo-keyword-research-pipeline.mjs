@@ -606,7 +606,13 @@ function runDataForSeoJson(jsonPath) {
   } else if (Array.isArray(payload.keywords)) {
     for (const item of payload.keywords) pushKeyword(item)
   } else if (Array.isArray(payload.tasks)) {
+    if (payload.status_code !== undefined && payload.status_code !== 20000) {
+      throw new Error(`DataForSEO JSON error ${payload.status_code}: ${payload.status_message || 'unknown API error'}`)
+    }
     for (const task of payload.tasks) {
+      if (task?.status_code !== undefined && task.status_code !== 20000) {
+        throw new Error(`DataForSEO task error ${task.status_code}: ${task.status_message || 'unknown task error'}`)
+      }
       const results = Array.isArray(task.result) ? task.result : []
       for (const res of results) {
         if (res.keyword && res.search_volume !== undefined) pushKeyword(res)
@@ -678,8 +684,20 @@ async function runLiveDataForSeo(query, args) {
     throw new Error(`DataForSEO API returned HTTP ${response.status}`)
   }
   const data = await response.json()
-  const task = data?.tasks?.[0]
-  const items = task?.result?.[0]?.items || []
+  if (data?.status_code !== 20000) {
+    throw new Error(`DataForSEO API error ${data?.status_code ?? 'unknown'}: ${data?.status_message || 'request failed'}`)
+  }
+  if (!Array.isArray(data?.tasks) || data.tasks.length === 0) {
+    throw new Error('DataForSEO API returned no tasks in response')
+  }
+  const task = data.tasks[0]
+  if (task?.status_code !== 20000) {
+    throw new Error(`DataForSEO task error ${task?.status_code ?? 'unknown'}: ${task?.status_message || 'task failed'}`)
+  }
+  if (!Array.isArray(task?.result)) {
+    throw new Error(`DataForSEO task ${task?.id || '(unknown)'} returned no result array`)
+  }
+  const items = task.result[0]?.items || []
   const organic = items
     .filter((i) => i.type === 'organic')
     .slice(0, 15)

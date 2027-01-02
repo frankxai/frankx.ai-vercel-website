@@ -45,7 +45,7 @@ function ensureDir(filePath) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true })
 }
 
-function encodeWebp({ src, out, width = 1600, height = 900, cropY = 0.5, maxKb = 220, startQuality = 82, isVideo = false, seekSec = 1 }) {
+function encodeWebp({ src, out, width = 1600, height = 900, cropY = 0.5, maxKb = 220, startQuality = 82, isVideo = false, seekSec = 1, allowOverBudget = false }) {
   ensureDir(out)
   const yExpr = `max(0\\,(ih-oh)*${cropY.toFixed(2)})`
   const vf = `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}:(iw-ow)/2:${yExpr},setsar=1`
@@ -62,16 +62,19 @@ function encodeWebp({ src, out, width = 1600, height = 900, cropY = 0.5, maxKb =
     if (sizeKb <= maxKb) break
     q -= 6
   }
+  if (sizeKb > maxKb && !allowOverBudget) {
+    throw new Error(`WebP exceeded budget for ${out}: ${sizeKb} KB > ${maxKb} KB (pass --allow-over-budget to override)`)
+  }
   return { sizeKb, quality: q, dimensions: `${width}x${height}`, transform: `pure_${width}x${height}_y${cropY}` }
 }
 
-function encodeOgJpg({ src, out, width = 1200, height = 630, cropY = 0.5, maxKb = 110, isVideo = false, seekSec = 1 }) {
+function encodeOgJpg({ src, out, width = 1200, height = 630, cropY = 0.5, maxKb = 110, isVideo = false, seekSec = 1, allowOverBudget = false }) {
   ensureDir(out)
   const yExpr = `max(0\\,(ih-oh)*${cropY.toFixed(2)})`
   const vf = `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}:(iw-ow)/2:${yExpr},setsar=1`
   let qscale = 4
   let sizeKb = Infinity
-  while (qscale <= 12) {
+  while (qscale <= 18) {
     const ffArgs = ['-y', '-loglevel', 'error']
     if (isVideo) ffArgs.push('-ss', String(seekSec))
     ffArgs.push('-i', src)
@@ -82,10 +85,13 @@ function encodeOgJpg({ src, out, width = 1200, height = 630, cropY = 0.5, maxKb 
     if (sizeKb <= maxKb) break
     qscale += 1
   }
+  if (sizeKb > maxKb && !allowOverBudget) {
+    throw new Error(`OG JPG exceeded budget for ${out}: ${sizeKb} KB > ${maxKb} KB (pass --allow-over-budget to override)`)
+  }
   return { sizeKb, qscale, dimensions: `${width}x${height}`, transform: `og_${width}x${height}_y${cropY}` }
 }
 
-function writeProvenance({ out, asset, src, format, dimensions, sizeKb, transform, characters, rightsState, damTarget, publicationState }) {
+function writeProvenance({ out, asset, src, format, dimensions, sizeKb, transform, characters, license, rightsState, damTarget, publicationState }) {
   const sidecar = {
     schema: 'vis.provenance.v1',
     brand: 'frankx',
@@ -98,7 +104,7 @@ function writeProvenance({ out, asset, src, format, dimensions, sizeKb, transfor
     size_kb: sizeKb,
     transform,
     characters,
-    license: 'frankx-owned',
+    license,
     rights_state: rightsState,
     publication_state: publicationState,
     dam_target: damTarget,
@@ -124,14 +130,20 @@ function runIngest(args) {
   const isVideo = /\.(mp4|mov|webm)$/i.test(src)
   const cropY = args['crop-y'] ? Number(args['crop-y']) : 0.5
   const maxKb = args['max-kb'] ? Number(args['max-kb']) : 220
+  const allowOverBudget = Boolean(args['allow-over-budget'])
   const characters = args.characters ? String(args.characters).split(',').map((s) => s.trim()).filter(Boolean) : ['mini-frank']
-  const rightsState = args.rights || 'owner_supplied_2027_01_02'
-  const publicationState = args['pub-state'] || 'approved_editorial_master'
+  const license = args.license ? String(args.license).trim() : 'unverified'
+  const rightsState = args.rights ? String(args.rights).trim() : 'unverified_import'
+  const publicationState = args['pub-state'] ? String(args['pub-state']).trim() : 'staging_unapproved'
+  if (publicationState === 'approved_editorial_master' && (license === 'unverified' || rightsState === 'unverified_import')) {
+    console.error('Refusing approved_editorial_master without explicit --license and --rights provenance.')
+    process.exit(1)
+  }
   const damTarget =
     args['dam-target'] ||
     `gdrive:04 — Brands, Products & Media Engine/DAM/02_APPROVED_MASTERS/blog-2027/${path.basename(src)}`
 
-  const heroMeta = encodeWebp({ src, out, cropY, maxKb, isVideo })
+  const heroMeta = encodeWebp({ src, out, cropY, maxKb, isVideo, allowOverBudget })
   writeProvenance({
     out,
     asset,
@@ -141,6 +153,7 @@ function runIngest(args) {
     sizeKb: heroMeta.sizeKb,
     transform: heroMeta.transform,
     characters,
+    license,
     rightsState,
     damTarget,
     publicationState,
@@ -148,7 +161,7 @@ function runIngest(args) {
   console.log(`HERO OK: ${out} (${heroMeta.sizeKb} KB, q=${heroMeta.quality})`)
 
   if (args.og && args['og-asset']) {
-    const ogMeta = encodeOgJpg({ src, out: args.og, cropY, isVideo })
+    const ogMeta = encodeOgJpg({ src, out: args.og, cropY, isVideo, allowOverBudget })
     writeProvenance({
       out: args.og,
       asset: args['og-asset'],
@@ -158,6 +171,7 @@ function runIngest(args) {
       sizeKb: ogMeta.sizeKb,
       transform: ogMeta.transform,
       characters,
+      license,
       rightsState,
       damTarget,
       publicationState,

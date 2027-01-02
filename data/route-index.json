@@ -1,15 +1,15 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1159,
+    "total": 1156,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 467,
+      "section": 466,
       "community": 17,
       "tool": 91,
       "static": 15,
-      "blog": 311,
+      "blog": 309,
       "research": 23,
       "guide": 57,
       "library": 89,
@@ -955,7 +955,7 @@
     },
     {
       "href": "/blog/acos-v11-visual-intelligence-site-integrity",
-      "title": "ACOS v11: visual checks and site integrity updates",
+      "title": "ACOS v11: Visual Intelligence and Site Integrity — What Changed and Why",
       "description": "How 8 broken AI-generated images led to a 5-layer quality enforcement system, a 302-page site integrity audit, and a better way to create at scale.",
       "tags": [
         "ACOS",
@@ -1019,7 +1019,7 @@
     },
     {
       "href": "/blog/agent-feed-privacy-first-ai-transparency",
-      "title": "Privacy-first AI transparency: agent feed architecture",
+      "title": "Building Privacy-First AI Transparency: The Agent Feed Architecture",
       "description": "Architecture for transparent, privacy-first agent logging: how to monitor autonomous agents without exposing confidential customer data.",
       "tags": [
         "ai-agents",
@@ -1032,8 +1032,8 @@
     },
     {
       "href": "/blog/agent-skill-standard-evaluated-workflows-2026",
-      "title": "Agent Skill Standard: evaluated workflows in production",
-      "description": "Package AI operating procedures as versioned skill directories with typed schemas, deterministic scripts, CI evals, and rollback gates.",
+      "title": "The Agent Skill Standard: Evaluated Workflows in Production",
+      "description": "A guide to authoring testable AI skills under the Agent Skill Standard. Move from brittle prompt templates to reproducible code-grade operating knowledge.",
       "tags": [
         "ai-skills",
         "agent-skill-standard",
@@ -1172,7 +1172,7 @@
     {
       "href": "/blog/ai-agent-swarms-for-founders",
       "title": "AI agent swarms for founders",
-      "description": "Compare Google Antigravity /swarm, Replit Missions, and Vercel Board across task ownership, review overhead, and safe founder delegation workflows.",
+      "description": "Google Antigravity /swarm, Replit Missions, and Vercel Board offer three ways to delegate work. Compare what each owns, what it costs to review, and where to start.",
       "tags": [
         "agent-orchestration",
         "founders",
@@ -1370,8 +1370,8 @@
     },
     {
       "href": "/blog/ai-infrastructure-blackwell-lpu-ai-factories-2026",
-      "title": "AI infrastructure: Blackwell, LPUs, and AI factories",
-      "description": "Explore megawatt datacenter power, liquid cooling manifolds, GB200 NVL72 racks, Groq LPUs, Cerebras WSE-3, and multi-cloud AI compute economics.",
+      "title": "AI Infrastructure Economics: Blackwell, LPUs & Sovereign AI Factories",
+      "description": "Datacenter power scaling, liquid cooling manifolds, GB200 NVL72 clusters, Groq LPUs, Cerebras WSE-3, and multi-cloud hyperscaler compute economics across AWS, GCP, Azure, and CoreWeave.",
       "tags": [
         "ai-infrastructure",
         "blackwell-b200",
@@ -1385,7 +1385,7 @@
     },
     {
       "href": "/blog/ai-model-routing-guide",
-      "title": "AI model routing guide: picking models for agents",
+      "title": "The AI Model Routing Guide: Which Model for Which Agent (Q2 2026 Edition)",
       "description": "Architectural guide to dynamic model routing: balancing latency, token economics, and reasoning depth across production AI applications.",
       "tags": [
         "frontier-models",
@@ -1596,8 +1596,8 @@
     },
     {
       "href": "/blog/best-ai-coding-tools-for-beginners-2026",
-      "title": "Best AI coding tools 2026: Cursor, Copilot, Replit",
-      "description": "Compare Cursor, GitHub Copilot, and Replit Agent for new builders across learning curve, free tiers, pricing, and shipping your first live web app.",
+      "title": "Best AI Coding Tool for Beginners 2026: Cursor vs GitHub Copilot vs Replit Agent",
+      "description": "An honest comparison of Cursor, GitHub Copilot, and Replit Agent for people learning to code or shipping their first app — learning curve, free tiers, real prices, and which one a non-c...",
       "tags": [
         "AI coding tools",
         "beginners",
@@ -1609,8 +1609,8 @@
     },
     {
       "href": "/blog/best-ai-headshot-generator-2026",
-      "title": "Best AI headshot generators 2026: Aragon vs rivals",
-      "description": "Compare Aragon AI, HeadshotPro, BetterPic, and Photo AI on facial realism, turnaround time, privacy terms, and pricing for LinkedIn and team profiles.",
+      "title": "Best AI Headshot Generator 2026: Aragon vs HeadshotPro vs The Photo AI (Tested)",
+      "description": "I tested Aragon AI, HeadshotPro, BetterPic, Photo AI, and the DIY route on realism, price, turnaround, and privacy. Here's the honest pick for LinkedIn, teams, and dating.",
       "tags": [
         "AI Headshots",
         "Aragon AI",
@@ -1622,7 +1622,7 @@
     },
     {
       "href": "/blog/best-ai-image-generators-2026",
-      "title": "Best AI image generators 2026: GPT Image, Midjourney, FLUX",
+      "title": "Best AI Image Generators in 2026: GPT Image 2, Nano Banana, Midjourney, FLUX",
       "description": "Every major AI image tool compared — quality, text rendering, pricing, and which to use for photorealism, design, and in-pipeline automation.",
       "tags": [
         "AI Image Generation",
@@ -1664,8 +1664,8 @@
     },
     {
       "href": "/blog/best-ai-note-taking-tools-2026",
-      "title": "Best AI note-taking tools 2026: Notion, Mem, Obsidian",
-      "description": "Compare Notion AI, Mem, Reflect, Obsidian, Granola, and Otter on capture speed, local privacy, meeting summaries, and long-term retrieval quality.",
+      "title": "Best AI Note-Taking and Second-Brain Tools 2026: Notion AI vs Mem vs Reflect ...",
+      "description": "A results-first comparison of the best AI note-taking and second-brain tools in June 2026 — Notion AI, Mem, Reflect, Obsidian, and meeting tools Granola and Otter — scored on AI quality...",
       "tags": [
         "second brain",
         "AI note-taking",
@@ -1678,7 +1678,7 @@
     {
       "href": "/blog/best-ai-presentation-maker-2026",
       "title": "Best AI Presentation Maker 2026",
-      "description": "Compare Gamma, Canva, Beautiful.ai, Plus AI, NotebookLM, and Presentations.ai on deck quality, editability, PPT export, and pricing for teams.",
+      "description": "Gamma, Canva, Beautiful.ai, Plus AI, NotebookLM, and Presentations.ai compared on quality, editability, PPT/Slides export, and price — plus the Tome shutdown most guides still get wrong.",
       "tags": [
         "AI Presentations",
         "Gamma",
@@ -1690,8 +1690,8 @@
     },
     {
       "href": "/blog/best-ai-product-photography-2026",
-      "title": "Best AI product photography tools 2026 for ecommerce",
-      "description": "Compare Photoroom, Pebblely, and Flair for ecommerce product photos across studio realism, batch exports, brand consistency, and monthly cost.",
+      "title": "Best AI Product Photography Tools 2026 for Amazon and Shopify Sellers",
+      "description": "A results-first comparison of the best AI product photography tools in 2026 — Photoroom, Pebblely, Flair.",
       "tags": [
         "AI product photography",
         "ecommerce",
@@ -1705,7 +1705,7 @@
     },
     {
       "href": "/blog/best-ai-resume-builder-2026",
-      "title": "Best AI resume builders 2026: Teal, Rezi, Kickresume",
+      "title": "Best AI Resume Builder 2026: Teal vs Rezi vs Kickresume vs Just Using Claude",
       "description": "An honest comparison of the top AI resume builders in 2026 — Teal, Rezi, Kickresume, Enhancv — against the $0 Claude-plus-template route.",
       "tags": [
         "AI resume builder",
@@ -1720,7 +1720,7 @@
     {
       "href": "/blog/best-ai-shorts-tiktok-tools-2026",
       "title": "Best AI Tool for YouTube Shorts and TikTok 2026",
-      "description": "Compare Opus Clip, AutoShorts, Faceless.so, Submagic, and CapCut for YouTube Shorts and TikTok clipping, captions, scheduling, and monthly cost.",
+      "description": "The best AI tools for automated YouTube Shorts and TikTok in 2026 — Opus Clip, AutoShorts, Faceless.so, Submagic, and CapCut compared on automation, quality, scheduling, and price.",
       "tags": [
         "AI Video",
         "YouTube Shorts",
@@ -1732,8 +1732,8 @@
     },
     {
       "href": "/blog/best-ai-superpowers-stack-2026",
-      "title": "AI creator stack 2026: top tools and MCP servers",
-      "description": "Map one recommended AI tool and MCP server to each creator job covering writing, websites, research, images, video, music, automation, and code.",
+      "title": "The AI Superpowers Stack 2026: The Best Tool and MCP for Every Creator Job",
+      "description": "A curated stack — the single best AI tool and the MCP server that gives an agent that power — for content, websites, research, image, video, music, automation, coding, and voice.",
       "tags": [
         "AI Tools",
         "MCP",
@@ -1759,8 +1759,8 @@
     },
     {
       "href": "/blog/best-ai-video-editor-2026",
-      "title": "Best AI video editors 2026: CapCut, Descript, Runway",
-      "description": "Compare CapCut, Descript, Premiere with Firefly, and Runway across short-form clips, talking-head edits, pro long-form work, and AI video pipelines.",
+      "title": "Best AI Video Editor 2026: CapCut vs Descript vs Premiere AI vs Runway",
+      "description": "The honest June 2026 comparison of the four AI video editors that matter — CapCut for short-form, Descript for talking-head and podcast video, Premiere with Firefly for pro long-form, R...",
       "tags": [
         "intelligence-dispatches",
         "ai-systems",
@@ -1783,8 +1783,8 @@
     },
     {
       "href": "/blog/best-ai-writing-tools-vs-claude-2026",
-      "title": "Best AI writing tools 2026 vs using Claude directly",
-      "description": "Compare Copy.ai, Writesonic, Rytr, and Surfer against using Claude or ChatGPT directly so solo writers pay only for workflows that save real time.",
+      "title": "Best AI Writing Tools 2026: When You Actually Need One vs Just Using Claude",
+      "description": "An honest comparison of Copy.ai, Writesonic, Rytr, and Surfer against raw Claude and ChatGPT. For most solo writers, the frontier model wins. Here's when a dedicated tool's workflow earns its price.",
       "tags": [
         "AI Writing Tools",
         "Claude",
@@ -1796,7 +1796,7 @@
     },
     {
       "href": "/blog/best-cheap-ai-music-generator-2026",
-      "title": "Best cheap AI music generators 2026: free tiers",
+      "title": "Best Cheap AI Music Generator 2026: Free Tiers and Commercial Rights Compared",
       "description": "A creator compares the cheapest AI music generators in 2026 — Suno, Udio, AIVA, Riffusion, Soundraw, Mubert — on price, free-tier limits, and commercial rights.",
       "tags": [
         "AI Music",
@@ -1822,8 +1822,8 @@
     },
     {
       "href": "/blog/best-local-llm-2026",
-      "title": "Best local LLMs 2026 by RAM: 8GB, 16GB, and 32GB",
-      "description": "Match open-weight models from Qwen, Gemma, Llama, and DeepSeek to 8GB, 16GB, and 32GB machines with quantization limits, VRAM math, and runner picks.",
+      "title": "Best Local LLM to Run on Your Own Machine in 2026 (by RAM: 8GB / 16GB / 32GB)",
+      "description": "Pick the right open model for your RAM. Verified params, quant levels, and VRAM for Qwen3, Gemma 3, Llama, and DeepSeek distills across 8GB, 16GB, and 32GB machines — plus the runner to use.",
       "tags": [
         "local-llm",
         "open-models",
@@ -1835,8 +1835,8 @@
     },
     {
       "href": "/blog/best-no-code-ai-agent-builders-2026",
-      "title": "Best no-code AI agent builders 2026: n8n vs Make",
-      "description": "Compare n8n, Lindy, Relay.app, Make, Zapier, and Gumloop across visual workflows, self-hosting options, MCP support, reliability, and plan pricing.",
+      "title": "Best No-Code AI Agent Builders 2026: n8n vs Lindy vs Relay vs Make",
+      "description": "A hands-on comparison of the top no-code AI agent builders in 2026 — n8n, Lindy, Relay.app, Make, Zapier, Gumloop — judged on ease, power, self-hosting, MCP support, and price.",
       "tags": [
         "AI agents",
         "no-code",
@@ -1849,7 +1849,7 @@
     {
       "href": "/blog/best-open-local-llms-2026",
       "title": "The Best Open & Local LLMs in 2026: A Self-Host Field Guide",
-      "description": "Compare Gemma 4, gpt-oss, Phi-4, Mistral Large 3, Llama 4, DeepSeek V4, and Kimi K2.6 across VRAM needs, open licenses, and local deployment fit.",
+      "description": "Which open-weight model for which hardware — Gemma 4, gpt-oss, Phi-4, Mistral Large 3, Llama 4, DeepSeek V4, and Kimi K2.6 compared by VRAM, license, and use case.",
       "tags": [
         "open-source",
         "local-llm",
@@ -1875,7 +1875,7 @@
     {
       "href": "/blog/black-friday-2026-higgsfield-elevenlabs-ai-stack",
       "title": "Higgsfield and ElevenLabs Black Friday 2026 deals",
-      "description": "Archived November 2026 Higgsfield and ElevenLabs deal breakdown (promos ended), kept for ongoing cost-per-output math and renewal review checklists.",
+      "description": "Archived November 2026 Black Friday breakdown for Higgsfield and ElevenLabs (promos ended Nov 28 and Dec 1). Includes ongoing cost-per-output math, calculator, and renewal checklist.",
       "tags": [
         "Black Friday",
         "Higgsfield",
@@ -2029,8 +2029,8 @@
     },
     {
       "href": "/blog/cheapest-frontier-model-access-2026",
-      "title": "Cheapest frontier AI access 2026: plans vs API",
-      "description": "Compare subscription plans, direct API billing, and model gateways for frontier coding and reasoning models with break-even math per usage tier.",
+      "title": "Cheapest Way to Access GPT-5.5, Claude Opus 4.8 and Gemini 3.1 in 2026 (Subscription vs API vs Gateway)",
+      "description": "Verified June-2026 pricing for every route to GPT-5.5, Claude Opus 4.8 and Gemini 3.1 Pro — subscriptions, raw APIs, and gateways. The cheapest path per use case, with the exact break-even math.",
       "tags": [
         "AI pricing",
         "GPT-5.5",
@@ -2043,7 +2043,7 @@
     },
     {
       "href": "/blog/claude-agent-sdk-credit-pause-agent-stack-2026",
-      "title": "Claude Agent SDK credit pause: what builders should do",
+      "title": "Anthropic Paused the Claude Agent SDK Credit Change. Here's What Builders Sho...",
       "description": "Anthropic paused the Claude Agent SDK credit change. What it means for claude -p, OpenClaw, OpenCode, Codex, and agent pricing.",
       "tags": [
         "Claude",
@@ -2083,7 +2083,7 @@
     {
       "href": "/blog/claude-code-pricing-explained-2026",
       "title": "Claude Code Pricing Explained 2026",
-      "description": "Break down Claude Code Pro, Max 5x, Max 20x, and API billing tiers with usage-limit mechanics and a practical table for selecting the right plan.",
+      "description": "A verified 2026 breakdown of Claude Code pricing — Pro ($20), Max 5x ($100), Max 20x ($200), and pure API — with the usage-limit mechanics and a decision table for which plan wins at your usage level.",
       "tags": [
         "Claude Code",
         "AI pricing",
@@ -2229,8 +2229,8 @@
     },
     {
       "href": "/blog/context-compression-memory-vault-systems",
-      "title": "Context compression and memory vaults for long agents",
-      "description": "Scale long-horizon agents with four-tier memory hierarchies, observation eviction, KV-cache prefix locking, and plain-markdown knowledge vaults.",
+      "title": "Context Compression & Memory Vaults: Scaling Long-Horizon AI Agents",
+      "description": "How Netflix Headroom, episodic-to-semantic compaction, and multi-tier memory vault hierarchies prevent context rot and allow autonomous agents to operate over weeks without memory degradation.",
       "tags": [
         "context-compression",
         "headroom",
@@ -2241,23 +2241,9 @@
       "type": "blog"
     },
     {
-      "href": "/blog/context-engineering-memory-budgets-2027",
-      "title": "Context engineering and memory budgets in 2027",
-      "description": "How to split an agent context window into a stable cached prefix and bounded memory tiers, with compaction checks you can run in Node 24.",
-      "tags": [
-        "ai-architecture",
-        "context-engineering",
-        "kv-cache",
-        "memory",
-        "inference",
-        "2027"
-      ],
-      "type": "blog"
-    },
-    {
       "href": "/blog/cost-per-verified-outcome-infrastructure-roi",
       "title": "The Cost-Per-Verified-Outcome: Enterprise AI Hardware TCO & ROI",
-      "description": "Replace raw hourly GPU comparisons with outcome-based infrastructure math incorporating decode latency, retry multipliers, and verification pass rates.",
+      "description": "Why hourly GPU rental rates are a misleading financial metric. How to calculate true AI infrastructure ROI using latency, verification pass rates, and outcome-based token economics.",
       "tags": [
         "hardware-economics",
         "roi",
@@ -2361,7 +2347,7 @@
     },
     {
       "href": "/blog/deepseek-v4-analysis-2026",
-      "title": "DeepSeek V4: open-weight reasoning economics analysis",
+      "title": "DeepSeek V4: Open-Weight Frontier Reasoning at One-Sixth the Price",
       "description": "DeepSeek shipped V4-Pro (1.6T/49B active) and V4-Flash (284B/13B active) on April 24, 2026 under MIT license, open weights, 1M context. SWE-bench Verified 80.",
       "tags": [
         "deepseek",
@@ -2464,20 +2450,6 @@
       "type": "blog"
     },
     {
-      "href": "/blog/eval-driven-agent-harnesses-2027",
-      "title": "Eval-driven agent harnesses for production in 2027",
-      "description": "Grade full agent trajectories with deterministic state checks, calibrated judges, pass^k math, and a regression lock that blocks unsafe releases.",
-      "tags": [
-        "ai-architecture",
-        "evals",
-        "agent-harnesses",
-        "reliability",
-        "multi-agent",
-        "2027"
-      ],
-      "type": "blog"
-    },
-    {
       "href": "/blog/evals-are-the-experiment",
       "title": "Evals Are the Experiment",
       "description": "An agent system without a measurement protocol is literature. How to apply the scientific method to agentic loops: hypothesis, instrument, run, ratify, ledger.",
@@ -2492,8 +2464,8 @@
     },
     {
       "href": "/blog/faceless-youtube-ai-tools-2026",
-      "title": "Faceless YouTube AI stack 2026 under $60 a month",
-      "description": "Build a faceless YouTube workflow under $60 a month combining voice synthesis, scripting, Shorts clipping, music, and thumbnails with clear cost math.",
+      "title": "Best AI Tools for a Faceless YouTube Channel in 2026 (Full Stack Under $60/mo)",
+      "description": "The 2026 AI stack for a faceless YouTube channel — free and $5 voiceovers, avatar, script, Shorts clipping, music, and thumbnails — with a budget table under $60/month at June 2026 prices.",
       "tags": [
         "intelligence-dispatches",
         "ai-systems",
@@ -2584,7 +2556,7 @@
     },
     {
       "href": "/blog/frontier-model-convergence-reasoning-wave-2026",
-      "title": "Frontier model convergence and test-time compute",
+      "title": "Frontier Model Convergence: Test-Time Compute and the Reasoning Wave",
       "description": "Architectural breakdown of inference-time search scaling, Process Reward Models, RLVR, and model routing across Claude 3.7, o3, Gemini 2.5, and DeepSeek R1.",
       "tags": [
         "frontier-models",
@@ -2652,8 +2624,8 @@
     },
     {
       "href": "/blog/gemini-4-argon-analysis-2026",
-      "title": "Gemini 4 Argon: 1M multimodal economics and notes",
-      "description": "Analyze Gemini 4 Argon multimodal context sizing, caching economics, and Starlight Proving Ground evaluation notes for long-horizon agent workflows.",
+      "title": "Gemini 4 Argon: 1M Multimodal Economics and Round 6 Arena Receipts",
+      "description": "Google DeepMind shipped Gemini 4 Argon in October 2026 with a 1,048,576-token native multimodal window and $2/$10 ($0.10 cached) pricing. Here is what our Round 6 Starlight Proving Ground receipt actually measured.",
       "tags": [
         "google-deepmind",
         "gemini",
@@ -2925,7 +2897,7 @@
     {
       "href": "/blog/grok-4-6-analysis-2026",
       "title": "Grok 4.6: Same Scale, Stronger Agents",
-      "description": "Review Grok 4.6 long-running agent performance while separating published vendor figures from independent Starlight Model Arena test observations.",
+      "description": "xAI shipped Grok 4.6 on 12 August 2026 with large gains in long-running agent work. A rigorous brief separating vendor numbers from independent Starlight Model Arena measurements.",
       "tags": [
         "xai",
         "grok",
@@ -2965,8 +2937,8 @@
     },
     {
       "href": "/blog/heygen-vs-synthesia-vs-argil-2026",
-      "title": "HeyGen vs Argil vs Synthesia 2026: AI avatars",
-      "description": "Compare HeyGen, Argil, and Synthesia for custom AI avatars across lip-sync quality, short-form templates, corporate training, dubbing, and API cost.",
+      "title": "HeyGen vs Argil vs Synthesia (2026): Best Custom AI Avatar of Yourself",
+      "description": "Argil vs HeyGen for custom avatar quality: HeyGen makes the most realistic clone from a 15-second selfie, Argil is built for daily faceless short-form, Synthesia wins corporate training. Pricing, dubbing, and API compared.",
       "tags": [
         "AI avatars",
         "HeyGen",
@@ -3006,8 +2978,8 @@
     },
     {
       "href": "/blog/hyperscaler-ai-cloud-matrix-2026",
-      "title": "Hyperscaler AI cloud matrix: AWS, GCP, Azure, CoreWeave",
-      "description": "Evaluate AWS Trainium2, GCP TPU v6e, Azure Maia, CoreWeave, and sovereign private pods across interconnects, residency, and portability.",
+      "title": "Hyperscaler AI Cloud Matrix: AWS vs. GCP vs. Azure vs. CoreWeave",
+      "description": "A comprehensive technical comparison of the 2026 AI cloud landscape. Evaluating AWS Trainium2, Google TPU v6e, Azure Maia, CoreWeave InfiniBand fabrics, and sovereign on-premise AI deployments.",
       "tags": [
         "cloud-infrastructure",
         "aws-trainium",
@@ -3127,8 +3099,8 @@
     },
     {
       "href": "/blog/liquid-cooling-power-thermodynamics-ai-factories",
-      "title": "Liquid cooling and power design for 140kW AI racks",
-      "description": "Analyze direct-to-chip manifolds, CDU redundancy, immersion trade-offs, and high-voltage DC buses for megawatt AI factories in 2027.",
+      "title": "Datacenter Thermodynamics: Liquid Cooling Manifolds & 140kW Racks",
+      "description": "The physics of megawatt AI factories. Analyzing Direct-to-Chip cooling manifolds, CDUs, dielectric immersion, and high-voltage DC power distribution.",
       "tags": [
         "liquid-cooling",
         "datacenter-thermodynamics",
@@ -3168,8 +3140,8 @@
     },
     {
       "href": "/blog/llm-gateway-architecture-guide",
-      "title": "LLM gateway architecture: routing, failover, spend caps",
-      "description": "Design a production LLM gateway using LiteLLM, Cloudflare AI Gateway, Kong, Portkey, or Helicone with failover rules, spend caps, and tracing.",
+      "title": "LLM Gateway Architecture Guide: Routing, Failover & Cost Control (2026)",
+      "description": "How to design and select a production LLM gateway across LiteLLM, Cloudflare AI Gateway, Kong, Portkey, and Helicone — with fallback configs, spend caps, and OpenTelemetry spans.",
       "tags": [
         "llm-gateway",
         "ai-architecture",
@@ -3181,8 +3153,8 @@
     },
     {
       "href": "/blog/lpu-wafer-scale-inference-economics-2026",
-      "title": "LPU and wafer-scale inference economics for fast agents",
-      "description": "Compare on-chip SRAM LPUs, Cerebras WSE-3, and HBM3e GPUs for low-latency agent loops, compiler scheduling, and retry-adjusted inference budgets.",
+      "title": "LPU & Wafer-Scale Economics: Why SRAM Beats HBM3e for Sub-10ms Agent Loops",
+      "description": "A silicon and architectural analysis of Groq LPUs, Cerebras WSE-3, and SRAM computing. How spatial compute and deterministic bandwidth break the memory wall for real-time swarms.",
       "tags": [
         "groq-lpus",
         "cerebras-wse3",
@@ -3223,7 +3195,7 @@
     {
       "href": "/blog/managed-ai-agent-team-cost-2026",
       "title": "What managed AI agent teams cost in 2026",
-      "description": "Evaluate managed AI agent retainers ($200 to $5,000 monthly) and setup fees, listing what vendor quotes cover and which operational gaps remain yours.",
+      "description": "Published prices for managed AI agent services run from $200 to $5,000 a month at entry, with setup fees from $2,500 to $37,500. Here is what the money buys and what a quote leaves out.",
       "tags": [
         "managed-ai-agents",
         "ai-pricing",
@@ -3271,8 +3243,8 @@
     },
     {
       "href": "/blog/mcp-protocol-production-architecture-2026",
-      "title": "MCP in production: zero-trust tool meshes for agents",
-      "description": "Build secure Model Context Protocol servers using JSON-RPC, stdio or HTTP transports, strict schema validation, OAuth boundaries, and audit logs.",
+      "title": "MCP in Production: Zero-Trust Tool Meshes for AI Agents",
+      "description": "An architectural analysis of the Model Context Protocol (MCP). How to build, secure, and scale production-grade MCP servers with JSON-RPC streaming, OAuth tokens, and strict schema validation.",
       "tags": [
         "mcp",
         "model-context-protocol",
@@ -3389,7 +3361,7 @@
     },
     {
       "href": "/blog/modern-agentic-systems-architecture-2026",
-      "title": "Modern agentic architecture: loops to trajectory evals",
+      "title": "Modern Agentic Systems Architecture: From ReAct Loops to Trajectory Evals",
       "description": "A comprehensive teardown of production multi-agent systems, Model Context Protocol standards, context compression, and trajectory evaluation gates.",
       "tags": [
         "agentic-systems",
@@ -3611,7 +3583,7 @@
     {
       "href": "/blog/ollama-vs-lm-studio-vs-jan-2026",
       "title": "Ollama vs LM Studio vs Jan 2026: The Best Way to Run AI Locally",
-      "description": "Compare Ollama, LM Studio, and Jan across local model setup, GUI and CLI workflows, OpenAI-compatible servers, GPU acceleration, and privacy controls.",
+      "description": "A tested comparison of the three local-LLM runners in June 2026 — Ollama, LM Studio, and Jan — on ease of use, model library, GUI vs CLI, OpenAI-compatible API, hardware support, and privacy.",
       "tags": [
         "local LLM",
         "Ollama",
@@ -3653,7 +3625,7 @@
     {
       "href": "/blog/outcome-receipts-ai-agents-2026",
       "title": "Outcome receipts for AI agents: what a buyer can verify",
-      "description": "Define verifiable outcome receipts for AI agent jobs linking each result to buyer-controlled records, state diffs, and full input provenance trails.",
+      "description": "A receipt for agent work should tie each outcome to a record the buyer controls, show whether the record changed and account for every input. Here is the draft specification and the questions it gives buyers.",
       "tags": [
         "ai-agents",
         "verification",
@@ -3691,7 +3663,7 @@
     },
     {
       "href": "/blog/personal-ai-coe-under-100-2026",
-      "title": "Build a personal AI CoE under $100 a month (2026)",
+      "title": "How to Build a Personal AI Center of Excellence for Under $100 a Month (2026)",
       "description": "Build a personal AI Center of Excellence with six pillars, a daily review ritual, and a budget worksheet that uses current vendor quotes.",
       "tags": [
         "AI Center of Excellence",
@@ -3732,7 +3704,7 @@
     {
       "href": "/blog/privacy-first-analytics-cloudflare-2026",
       "title": "Privacy-first analytics on Cloudflare behind a DNT/GPC gate",
-      "description": "Configure cookieless Cloudflare Web Analytics on production hosts gated behind Do Not Track and Global Privacy Control signals in Next.js apps.",
+      "description": "How frankx.ai added Cloudflare Web Analytics without cookies, loading the beacon only when Do Not Track and Global Privacy Control allow measurement and only on production hosts.",
       "tags": [
         "privacy",
         "cloudflare",
@@ -3763,8 +3735,8 @@
     },
     {
       "href": "/blog/production-agentic-ai-systems",
-      "title": "Enterprise agentic architecture for production teams",
-      "description": "Move agentic systems past fragile demos using clear task boundaries, deterministic tool checks, rollback paths, and explicit production ownership.",
+      "title": "Enterprise Agentic Architecture: Decision Framework for Production",
+      "description": "Most agentic AI projects stall at demo because teams optimize for the wrong things. This architectural decision framework separates shipped products from abandoned experiments.",
       "tags": [
         "agentic-ai",
         "enterprise-architecture",
@@ -4024,7 +3996,7 @@
     {
       "href": "/blog/six-primitives-ai-agent",
       "title": "The six primitives of an AI agent",
-      "description": "Understand every AI agent through six primitives: model, tool, memory, loop, spec, and deploy so switching frameworks stays fast and predictable.",
+      "description": "Every AI agent is made of six primitives — model, tool, memory, loop, spec, and deploy. Learn them once and every new framework becomes a 30-minute exercise, not a month-long investment.",
       "tags": [
         "AI Agents",
         "Vercel AI SDK",
@@ -4063,7 +4035,7 @@
     {
       "href": "/blog/skills-vs-agents-vs-prompts-vs-mcp",
       "title": "Skills vs Agents vs Prompts vs MCP: The 2026 Agentic Hierarchy",
-      "description": "Map the four-layer agentic hierarchy across prompts, skills, autonomous agents, and MCP servers so teams pick the simplest reliable primitive first.",
+      "description": "An architectural breakdown of the 4-layer 2026 agentic hierarchy: prompts, skills, autonomous agents, and MCP. Why they compose into a sovereign stack and how to pick the right primitive.",
       "tags": [
         "ai-skills",
         "agents",
@@ -4088,8 +4060,8 @@
     },
     {
       "href": "/blog/sovereign-ai-founder-infrastructure-guide-2026",
-      "title": "Sovereign AI founder stack and startup credits (2026)",
-      "description": "Combine non-dilutive startup credits with portable Hetzner, OVHcloud, and Scaleway hosting plus open model routing to avoid year-two bill shock.",
+      "title": "The sovereign AI founder infrastructure & startup credits playbook (2026)",
+      "description": "How bootstrapped and funded AI founders combine non-dilutive startup credits, portable Hetzner/OVHcloud/Scaleway infrastructure, OpenAI-compatible routing, and agentic factories without Year-2 bill shock.",
       "tags": [
         "ai-architecture",
         "startup-credits",
@@ -4141,7 +4113,7 @@
     },
     {
       "href": "/blog/stanford-cs329z-engineering-ai-agents",
-      "title": "Stanford CS329Z engineering AI agents roadmap",
+      "title": "Stanford CS329Z Engineering AI Agents: The Course Roadmap, Explained",
       "description": "A fact-checked architect’s roadmap to Stanford CS329Z: agent loops, compound systems, evaluation, safety and production adoption.",
       "tags": [
         "Stanford CS329Z",
@@ -4202,8 +4174,8 @@
     },
     {
       "href": "/blog/subagent-swarm-orchestration-fsm-2026",
-      "title": "Subagent swarms and FSMs: preventing state divergence",
-      "description": "Replace unbounded multi-agent chat loops with finite state machines, typed delegation contracts, retry caps, and independent verification gates.",
+      "title": "Subagent Swarms & FSMs: Defeating State Divergence in Multi-Agent AI",
+      "description": "Why unbounded multi-agent chat loops fail and how Finite State Machine (FSM) supervisors, typed handoff schemas, and deterministic state graphs create resilient enterprise swarms.",
       "tags": [
         "subagents",
         "swarm-orchestration",
@@ -4279,7 +4251,7 @@
     },
     {
       "href": "/blog/suno-vs-udio-2026",
-      "title": "Suno vs Udio 2026: commercial AI music rights",
+      "title": "Suno vs Udio 2026: Which AI Music Tool Is Safe to Release Commercially",
       "description": "Here's the honest 2026 verdict on Suno vs Udio — and the licensing change that makes one of them risky to release commercially right now.",
       "tags": [
         "Suno",
@@ -4306,7 +4278,7 @@
     },
     {
       "href": "/blog/terminal-first-ai-workflow-claude-code",
-      "title": "Terminal-first AI workflows with Claude Code",
+      "title": "Terminal-First AI Development: Drop VS Code Tabs, Keep Your Laptop Alive",
       "description": "How to run Claude Code without 5 VS Code tabs killing your machine. glow + tmux + GitHub browser replaces the whole GUI stack.",
       "tags": [
         "ai-architecture",
@@ -4448,7 +4420,7 @@
     {
       "href": "/blog/ultimate-capcut-workflow-2026",
       "title": "The Ultimate CapCut Workflow in 2026",
-      "description": "Run a repeatable CapCut workflow covering auto-captions, reframe, script-to-video, batch repurposing, and plan comparisons for short-form channels.",
+      "description": "The verified CapCut workflow for June 2026 — AI captions, auto-reframe, script-to-video, voiceover, and templates — plus the fast faceless pipeline, batch repurposing, and a plan table ...",
       "tags": [
         "intelligence-dispatches",
         "ai-systems",
@@ -4458,8 +4430,8 @@
     },
     {
       "href": "/blog/ultimate-descript-workflow-2026",
-      "title": "Descript workflow 2026: text-based video editing",
-      "description": "Edit podcasts and talking-head videos faster in Descript using transcript editing, Studio Sound, filler cleanup, and multi-channel clip exports.",
+      "title": "The Ultimate Descript Workflow in 2026: Edit Video and Audio by Editing Text",
+      "description": "The complete Descript workflow for 2026 — text-based editing, voice cloning, Studio Sound, one-click filler removal, and the repurposing pipeline that turns one recording into a week of content.",
       "tags": [
         "Descript",
         "video editing",
@@ -4485,8 +4457,8 @@
     },
     {
       "href": "/blog/ultimate-gamma-workflow-2026",
-      "title": "Gamma workflow 2026: prompt to pitch deck guide",
-      "description": "Turn outlines and technical docs into editable slide decks with Gamma using brand-locked templates, export checks, and realistic time comparisons.",
+      "title": "The Ultimate Gamma Workflow in 2026: From Prompt to Investor-Ready Deck",
+      "description": "A results-first workflow for Gamma in 2026 — prompt-to-pitch-deck, doc-to-deck, edit-by-chat refinement, and brand-locked templates, plus the real ROI vs. hiring a designer.",
       "tags": [
         "Gamma",
         "AI presentations",
@@ -4514,7 +4486,7 @@
     {
       "href": "/blog/ultimate-heygen-workflow-2026",
       "title": "The Ultimate HeyGen Workflow in 2026",
-      "description": "Set up repeatable HeyGen video workflows with custom avatars, multilingual dubbing, script templates, and API automation for product updates.",
+      "description": "The complete 2026 HeyGen workflow — clone yourself from a 15-second selfie with Avatar V, localize into 175+ languages, automate sales video at scale via the API, and run a faceless channel.",
       "tags": [
         "HeyGen",
         "AI avatars",
@@ -4528,7 +4500,7 @@
     },
     {
       "href": "/blog/ultimate-higgsfield-workflow-2026",
-      "title": "Higgsfield MCP setup for Claude and controlled video",
+      "title": "Higgsfield MCP setup: Claude, ChatGPT and a controlled video workflow",
       "description": "Connect Higgsfield to Claude or ChatGPT, verify the tool connection, budget generation jobs and reuse references without duplicate renders.",
       "tags": [
         "Higgsfield",
@@ -4543,7 +4515,7 @@
     {
       "href": "/blog/ultimate-n8n-workflow-2026",
       "title": "The Ultimate n8n Workflow in 2026",
-      "description": "Build n8n agent workflows comparing self-hosted and cloud plans, AI Agent nodes, MCP triggers, RAG pipelines, and webhook reliability controls.",
+      "description": "The complete 2026 guide to building production n8n workflows: self-host vs cloud, the AI Agent node, MCP Server Trigger and Client Tool, content repurposing, RAG, and wiring n8n as the ...",
       "tags": [
         "n8n",
         "AI agents",
@@ -4557,8 +4529,8 @@
     },
     {
       "href": "/blog/ultimate-opus-clip-workflow-2026",
-      "title": "Opus Clip workflow 2026: long video to shorts",
-      "description": "Repurpose long recordings into short clips with Opus Clip using scored highlight triage, caption styling, and weekly multi-platform scheduling.",
+      "title": "The Ultimate Opus Clip Workflow in 2026: Long Video to Viral Shorts on Autopilot",
+      "description": "A results-first Opus Clip workflow for 2026: turn one podcast or long video into 10 scored shorts, run the virality-score curation loop, and batch-schedule to TikTok, Reels, and Shorts.",
       "tags": [
         "Opus Clip",
         "video repurposing",
@@ -4597,7 +4569,7 @@
     {
       "href": "/blog/vercel-ai-sdk-first-agent-stack",
       "title": "Why Vercel AI SDK is the right first-agent stack in 2026",
-      "description": "Compare Vercel AI SDK, Claude Agent SDK, OpenAI Agents SDK, and Google ADK to pick a clean, portable starting point for shipping your first agent.",
+      "description": "A straight comparison of Vercel AI SDK, Claude Agent SDK, OpenAI Agents SDK, Google ADK, and no-code options. The central path for your first agent — and why it isn't a Vercel ad.",
       "tags": [
         "Vercel AI SDK",
         "AI Agents",
@@ -5778,16 +5750,6 @@
       ],
       "type": "section",
       "sitemap": false
-    },
-    {
-      "href": "/design-lab/sdk",
-      "title": "Sdk",
-      "tags": [
-        "design",
-        "lab",
-        "sdk"
-      ],
-      "type": "section"
     },
     {
       "href": "/design-lab/strategy",
