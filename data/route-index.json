@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1156,
+    "total": 1169,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 466,
+      "section": 467,
       "community": 17,
       "tool": 91,
       "static": 15,
       "blog": 309,
       "research": 23,
-      "guide": 57,
+      "guide": 69,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -5750,6 +5750,16 @@
       ],
       "type": "section",
       "sitemap": false
+    },
+    {
+      "href": "/design-lab/sdk",
+      "title": "Sdk",
+      "tags": [
+        "design",
+        "lab",
+        "sdk"
+      ],
+      "type": "section"
     },
     {
       "href": "/design-lab/strategy",
@@ -11737,6 +11747,129 @@
       "title": "X",
       "tags": [],
       "type": "section"
+    },
+    {
+      "href": "/x/acos-quick-start",
+      "title": "Agentic Creator OS Quick Start",
+      "tags": [
+        "acos",
+        "quick",
+        "start"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/ai-architect-academy",
+      "title": "AI Architect Academy",
+      "tags": [
+        "ai",
+        "architect",
+        "academy"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/arcanean-prompt-language",
+      "title": "Arcanean Prompt Language: Spark, Shape, Sharpen",
+      "tags": [
+        "arcanean",
+        "prompt",
+        "language"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/claude-opus-5-6-prompt-sheet",
+      "title": "Claude Opus 5.6 prompt sheet and harness config",
+      "tags": [
+        "claude",
+        "opus",
+        "prompt",
+        "sheet"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/claude-skills-library",
+      "title": "Claude Skills Library & Eval Kit",
+      "tags": [
+        "claude",
+        "skills",
+        "library"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/creator-skills",
+      "title": "Creator Skills Pipeline Pack",
+      "tags": [
+        "creator",
+        "skills"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/glm-5-4-prompt-sheet",
+      "title": "GLM-5.4 prompt sheet and Generalized Coding config",
+      "tags": [
+        "glm",
+        "prompt",
+        "sheet"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/kimi-k3-2-flash-prompt-sheet",
+      "title": "Kimi K3.2 Flash prompt sheet and AGENTS.md lock",
+      "tags": [
+        "kimi",
+        "k3",
+        "flash",
+        "prompt",
+        "sheet"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/motion-design-agent-skills",
+      "title": "Motion Design Agent Skills",
+      "tags": [
+        "motion",
+        "design",
+        "agent",
+        "skills"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/second-brain-os",
+      "title": "Second Brain OS (Two-Vault Obsidian Setup)",
+      "tags": [
+        "second",
+        "brain",
+        "os"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/starlight-architect-skills",
+      "title": "Starlight Skills for AI Architects",
+      "tags": [
+        "starlight",
+        "architect",
+        "skills"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/x/suno-mcp-server",
+      "title": "Songcraft & Suno MCP Server",
+      "tags": [
+        "suno",
+        "mcp",
+        "server"
+      ],
+      "type": "guide"
     },
     {
       "href": "/year-of-the-fire-horse",
