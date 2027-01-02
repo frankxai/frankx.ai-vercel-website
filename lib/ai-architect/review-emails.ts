@@ -25,7 +25,7 @@ const SENDER = [
 
 const ASKED = `You asked for this at ${SITE}/ai-architect.`
 
-function footer(stopUrl: string | null, last: string) {
+export function seriesFooter(stopUrl: string | null, last: string) {
   return [...SENDER, stopUrl ? `Stop the remaining emails: ${stopUrl}` : last].join('\n')
 }
 
@@ -76,7 +76,7 @@ export function reviewResultEmail(
       'Frank',
       '',
       ASKED,
-      footer(stopUrl, 'This is the only email you get for this request.'),
+      seriesFooter(stopUrl, 'This is the only email you get for this request.'),
     ].join('\n'),
   }
 }
@@ -113,7 +113,7 @@ export function reviewFollowUps(paid: PaidStep): FollowUp[] {
           'Frank',
           '',
           ASKED,
-          footer(stopUrl, ''),
+          seriesFooter(stopUrl, ''),
         ].join('\n'),
       }),
     },
@@ -138,7 +138,7 @@ export function reviewFollowUps(paid: PaidStep): FollowUp[] {
           'Frank',
           '',
           ASKED,
-          footer(stopUrl, ''),
+          seriesFooter(stopUrl, ''),
         ].join('\n'),
       }),
     },
@@ -178,7 +178,7 @@ export function reviewFollowUps(paid: PaidStep): FollowUp[] {
           'Frank',
           '',
           ASKED,
-          footer(stopUrl, 'No more emails follow for this request.'),
+          seriesFooter(stopUrl, 'No more emails follow for this request.'),
         ].join('\n'),
       }),
     },
@@ -221,25 +221,41 @@ export interface OutgoingEmail extends ReviewEmail {
   headers?: Record<string, string>
 }
 
-interface DeliveryInput {
+export interface SeriesDelivery {
   email: string
-  answers: ReviewAnswers | null
-  /** False for somebody already on file: they get the result and nothing else. */
+  /** False for somebody already on file: they get the first email and nothing else. */
   withFollowUps: boolean
   secret: string
-  paid: PaidStep
   now?: number
   send: (email: OutgoingEmail) => Promise<string | null>
   cancel: (id: string) => Promise<unknown>
 }
 
+interface SeriesInput extends SeriesDelivery {
+  steps: FollowUp[]
+  first: (followUps: boolean, stopUrl: string | null) => ReviewEmail
+}
+
+interface DeliveryInput extends SeriesDelivery {
+  answers: ReviewAnswers | null
+  paid: PaidStep
+}
+
+export function deliverReview({ answers, paid, ...delivery }: DeliveryInput) {
+  return deliverSeries({
+    ...delivery,
+    steps: reviewFollowUps(paid),
+    first: (followUps, stopUrl) => reviewResultEmail(answers, followUps, stopUrl),
+  })
+}
+
 /**
- * Sends the result and schedules the follow-ups. The last follow-up is scheduled first, so each
+ * Sends the first email and schedules the follow-ups. The last follow-up is scheduled first, so each
  * earlier email can carry a link that stops all later ones. The series is all or nothing: if one
- * follow-up cannot be scheduled, the others are cancelled and the result goes out alone. If a
- * cancellation fails too, the result says so and carries the stop link.
+ * follow-up cannot be scheduled, the others are cancelled and the first email goes out alone. If a
+ * cancellation fails too, the first email says so and carries the stop link.
  */
-export async function deliverReview(input: DeliveryInput): Promise<{ followUps: boolean }> {
+export async function deliverSeries(input: SeriesInput): Promise<{ followUps: boolean }> {
   const { email, secret, send, cancel } = input
   const now = input.now ?? Date.now()
   let ids: string[] = []
@@ -258,18 +274,18 @@ export async function deliverReview(input: DeliveryInput): Promise<{ followUps: 
         }
       : {}),
   })
-  // Keeps the ids that could not be cancelled, so the result can still carry a link that stops them.
+  // Keeps the ids that could not be cancelled, so the first email can still carry a link that stops them.
   const cancelAll = async () => {
     for (let attempt = 0; attempt < 2 && ids.length; attempt += 1) {
       const results = await Promise.allSettled(ids.map(cancel))
       ids = ids.filter((_, i) => results[i].status === 'rejected')
     }
-    if (ids.length) console.error('Review follow-ups still scheduled, cancel them in Resend:', ids.join(', '))
+    if (ids.length) console.error('Follow-ups still scheduled, cancel them in Resend:', ids.join(', '))
   }
 
   if (input.withFollowUps) {
     try {
-      for (const step of reviewFollowUps(input.paid).reverse()) {
+      for (const step of [...input.steps].reverse()) {
         const stopUrl = buildStopUrl(ids, secret)
         const id = await send({
           ...outgoing(step.build(stopUrl), stopUrl),
@@ -279,7 +295,7 @@ export async function deliverReview(input: DeliveryInput): Promise<{ followUps: 
         ids = [id, ...ids]
       }
     } catch (error) {
-      console.error('Review follow-ups not scheduled:', error)
+      console.error('Follow-ups not scheduled:', error)
       followUps = false
       await cancelAll()
     }
@@ -287,7 +303,7 @@ export async function deliverReview(input: DeliveryInput): Promise<{ followUps: 
 
   const stopUrl = buildStopUrl(ids, secret)
   try {
-    await send(outgoing(reviewResultEmail(input.answers, followUps, stopUrl), stopUrl))
+    await send(outgoing(input.first(followUps, stopUrl), stopUrl))
   } catch (error) {
     await cancelAll()
     throw error

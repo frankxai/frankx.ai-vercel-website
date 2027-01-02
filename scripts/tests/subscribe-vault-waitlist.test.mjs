@@ -35,6 +35,7 @@ function loadSubscribeRoute(fetchStub) {
     },
     '@/lib/ai-architect/decisions': { readAnswers: () => null },
     '@/lib/ai-architect/review-emails': { deliverReview: async () => ({ followUps: false }) },
+    '@/lib/ai-team-guide/emails': { deliverGuide: async () => ({ followUps: false }) },
     '@/lib/field-guide': { FIELD_GUIDE: { checkoutUrl: null } },
     '@/lib/diagnostic/waitlist-intents': { sanitizeIntent: () => undefined },
     '@/lib/ratelimit': {

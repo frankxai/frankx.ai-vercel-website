@@ -22,7 +22,7 @@ function page(title: string, body: string, status = 200) {
 }
 
 const BY_HAND =
-  '<p>Write to <a href="mailto:frank@frankx.ai?subject=Stop%20the%20review%20emails">frank@frankx.ai</a> and I will stop them by hand.</p>'
+  '<p>Write to <a href="mailto:frank@frankx.ai?subject=Stop%20the%20emails">frank@frankx.ai</a> and I will stop them by hand.</p>'
 
 function idsFrom(request: NextRequest) {
   const params = new URL(request.url).searchParams
@@ -33,8 +33,8 @@ function idsFrom(request: NextRequest) {
 export async function GET(request: NextRequest) {
   if (!idsFrom(request)) return page('This link does not work', BY_HAND, 400)
   return page(
-    'Stop the review emails?',
-    '<p>You will not get the remaining emails about your architecture review.</p><form method="post"><button type="submit">Stop the emails</button></form>',
+    'Stop the remaining emails?',
+    '<p>You will not get the remaining emails in this series. Your other choices stay as they are.</p><form method="post"><button type="submit">Stop the emails</button></form>',
   )
 }
 
@@ -60,8 +60,8 @@ export async function POST(request: NextRequest) {
     if (!ok) stopped = false
   }
   if (!stopped) {
-    console.error('Review follow-up emails could not all be cancelled')
+    console.error('Follow-up emails could not all be cancelled')
     return page('That did not work', BY_HAND, 502)
   }
-  return page('The emails have stopped', '<p>You will not get any more emails about your architecture review.</p>')
+  return page('The emails have stopped', '<p>You will not get any more emails in this series.</p>')
 }

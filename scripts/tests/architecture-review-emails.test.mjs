@@ -27,6 +27,7 @@ function load(path, fetchStub, { reviewAllowed = true } = {}) {
     'next/server': NEXT,
     '@/lib/ai-architect/decisions': decisions,
     '@/lib/ai-architect/review-emails': emails,
+    '@/lib/ai-team-guide/emails': {},
     '@/lib/intake-spam-check': spamCheck,
     '@/lib/field-guide': { FIELD_GUIDE: PAID_OFF },
     '@/lib/email-templates': {},
