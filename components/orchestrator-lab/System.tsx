@@ -10,7 +10,7 @@ import { Blueprint } from './Blueprint'
 
 /**
  * The first two screens share one drawing. It stays in place while the text moves from what the Lab is
- * to what happens when a part is missing.
+ * to what the ablation study measured when a layer is removed.
  */
 export function System({ intro, title, note }: { intro: ReactNode; title: ReactNode; note: ReactNode }): ReactElement {
   const [picked, setPicked] = useState(0)
@@ -40,13 +40,13 @@ export function System({ intro, title, note }: { intro: ReactNode; title: ReactN
 
       <div id="blueprint" className="scroll-mt-16 pb-20 pt-12 max-lg:scroll-mt-[calc(46svh+4rem)] lg:flex lg:min-h-[min(100svh,60rem)] lg:flex-col lg:justify-center lg:py-24">
         {title}
-        <p className="mt-6 max-w-[33rem] text-pretty text-lg leading-relaxed text-white/85">The system chased unpaid invoices on six different Mondays, three times each.</p>
+        <p className="mt-6 max-w-[35rem] text-pretty text-lg leading-relaxed text-white/85">We ran an ablation study on the reference system you start from: remove one layer, repeat the same work, compare the results. The task is weekly accounts receivable, with six test cases and three runs each, graded by code.</p>
         <div aria-live="polite" className="mt-9 min-h-[11rem] lg:min-h-[9rem]">
           <p className="text-balance text-[2.1rem] font-medium leading-[1.05] tracking-[-0.04em] lg:text-[3rem]">{trial.says}</p>
           <p className="mt-4 max-w-[33rem] text-pretty text-lg leading-relaxed text-white/85">{trial.text}</p>
         </div>
         <fieldset className="mt-7 max-w-[35rem] border-b border-white/20">
-          <legend className="sr-only">Choose a setup</legend>
+          <legend className="sr-only">Choose a configuration</legend>
           {TRIALS.map((t, i) => (
             <label key={t.id} className="flex min-h-[52px] cursor-pointer items-center gap-4 border-t border-white/20 text-lg transition-colors duration-150 hover:text-white has-[:checked]:font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white">
               <input type="radio" name="trial" checked={i === picked} onChange={() => setPicked(i)} className="peer sr-only" />

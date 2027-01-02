@@ -153,7 +153,7 @@ export function Blueprint({ trial }: { trial: Trial }): ReactElement {
                 <span aria-hidden className="h-px w-3 bg-current opacity-60 sm:w-7" />
                 <span className={p.id === 'you' ? 'text-[color:var(--you)]' : ''}>
                   <span className={`block text-[15px] font-medium leading-tight sm:text-lg ${gone ? 'line-through' : ''}`}>{p.name}</span>
-                  <span className="hidden text-[15px] leading-snug text-white/75 xl:block">{gone ? 'taken out' : p.spec}</span>
+                  <span className="hidden text-[15px] leading-snug text-white/75 xl:block">{gone ? 'removed' : p.spec}</span>
                 </span>
               </li>
             )
