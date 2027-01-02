@@ -200,6 +200,7 @@ ${productsSection}
 
 - [Resources](${SITE_URL}/resources): Templates, playbooks, affiliate programs, and GitHub repo maps
 - [Templates](${SITE_URL}/resources/templates): Downloadable AI implementation and governance templates
+- [Vibe coding stack 2027](${SITE_URL}/resources/vibe-coding): Thirteen tools from first prompt to agentic engineering, with January 2027 prices, a cost calculator and a guide for each tool
 - [Builder stack](${SITE_URL}/resources/builder-stack): Design, publishing, and payment tools, with which programs are open or closed
 - [SEO and AEO workflow](${SITE_URL}/resources/seo-aeo): Turn search evidence into a reviewable website change; free evidence and measurement templates
 

@@ -1,0 +1,66 @@
+---
+title: "Lovable: build a first app and check who can read it"
+description: "Build a first app with Lovable, connect GitHub on the free plan, and test the access rules before you invite anyone. Prices read January 2027."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["lovable", "vibe-coding", "supabase", "app-builder"]
+keywords: ["Lovable guide", "Lovable pricing 2027", "Lovable security", "Lovable GitHub", "Lovable credits"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-lovable.png"
+faqs:
+  - question: "How much does Lovable cost in 2027?"
+    answer: "Pro is $25 a month with 100 credits, and Business is $50 a month with 100 credits. The free plan gives 5 credits a day, up to 30 a month. Paying yearly takes two months off. Prices were read on lovable.dev on 2 January 2027."
+  - question: "Can I take my code out of Lovable?"
+    answer: "Yes. Two-way GitHub sync is available on every plan, including the free one. One branch syncs at a time. Downloading the code directly needs a paid plan."
+  - question: "Is a Lovable app secure by default?"
+    answer: "Lovable runs automatic checks after each change and before you publish, and its own documentation says you are still responsible for the security of your app. Test it with two accounts before you invite anyone."
+---
+
+Lovable turns a description into a web app, and the database, sign-in and file storage come with it. That makes it the shortest path I know from an idea to something a second person can log in to. It also means you can have real users before you have looked at a single access rule.
+
+<ToolFacts id="lovable" />
+
+## Your first hour
+
+**Write four answers before you open it.** What is it, who is it for, why would they use it, and what is the one thing they do? Lovable's [best practice page](https://docs.lovable.dev/tips-tricks/best-practice) suggests fifteen minutes on this, and a first version with one user, one action and one outcome.
+
+**Use Plan mode for the first message.** It costs one credit and changes no code. Ask to be interviewed:
+
+```text
+I want a booking page for a dance teacher.
+Students open it to reserve one of her weekly classes. That is the only action.
+Ask me five questions before you plan anything.
+Then list the screens, the tables, and who can read and change each table.
+```
+
+**Build one screen, then connect GitHub.** Do it the same day, while the project is small. The sync runs both ways, so a change you make in the repository shows up in Lovable too. Keep to one branch, because only the active branch syncs.
+
+<YouTubeEmbed id="mLbPAKHkD-s" title="Build a CRM in Lovable in 23 minutes, by Lovable" structuredData={false} className="my-10" />
+
+## What a credit buys
+
+Lovable prices work by size. Its own examples put a button style at 0.50 credits, sign-in at 1.20, and a landing page with images at 1.70. At those rates 100 credits is somewhere between 60 and 200 changes.
+
+Three habits keep the number down. Plan anything larger than a tweak. Ask for one change per message. When the same fix fails twice, go back to the last good version and describe the problem from there.
+
+## Before you invite anyone
+
+Make two accounts, A and B. Create something as A. Then try to find it, open it by its address, change it and delete it as B. Then send this:
+
+```text
+List every table in this project.
+For each one, tell me who can read, add, change and delete rows, and the rule that decides it.
+Mark any table that a signed-in stranger can read.
+Do not change anything yet.
+```
+
+Compare the answer with what account B could do. If they disagree, believe account B.
+
+This matters because it has gone wrong before. [CVE-2025-48757](https://nvd.nist.gov/vuln/detail/CVE-2025-48757) records missing access rules in sites generated up to 15 April 2025. Lovable disputes the entry and has since added automatic checks. Its [security page](https://docs.lovable.dev/features/security) still says the responsibility is yours.
+
+## When to add the next tool
+
+Stay in Lovable while it is the fastest way to change the app. Add [Supabase](/guides/supabase) in your own account when other people's data matters to you. Add [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) when you want tests, or when a change keeps breaking something else. The code is already on GitHub, so none of this means starting again.
+
+The [vibe coding hub](/resources/vibe-coding) shows where Lovable sits among the other tools.

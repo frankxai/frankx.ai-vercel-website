@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       noindex: true,
     })
   }
-  const ogImage = resolveAbsoluteUrl(guide.image, siteConfig.ogImage) ?? `${SITE_URL}${siteConfig.ogImage}`
+  const ogImage = resolveAbsoluteUrl(guide.ogImage || guide.image, siteConfig.ogImage) ?? `${SITE_URL}${siteConfig.ogImage}`
   return createMetadata({
     title: guide.title,
     description: guide.description,
@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = getGuide(slug)
   if (!guide) return notFound()
   const canonicalUrl = `${SITE_URL}/guides/${guide.slug}`
-  const schemaImage = resolveAbsoluteUrl(guide.image)
+  const schemaImage = resolveAbsoluteUrl(guide.image || guide.ogImage)
   const articleSchema = {
     headline: guide.title,
     description: guide.description,

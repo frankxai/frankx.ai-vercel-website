@@ -15,6 +15,8 @@ export interface GuideDoc {
   tags?: string[]
   keywords?: string[]
   image?: string
+  /** Social card only. `image` also renders as the page hero. */
+  ogImage?: string
   updated?: string
   faqs?: Array<{ question: string; answer: string }>
   video?: GuideVideo
@@ -94,6 +96,7 @@ function guideFromFrontmatter(slug: string, data: GuideFrontmatter, content: str
     tags: stringArray(data.tags),
     keywords: stringArray(data.keywords),
     image: textValue(data.image),
+    ogImage: textValue(data.ogImage),
     updated: textValue(data.updated, date),
     faqs,
     video: guideVideo(data.video),

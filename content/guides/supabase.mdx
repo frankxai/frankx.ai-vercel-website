@@ -1,0 +1,95 @@
+---
+title: "Supabase: check who can read your app's data"
+description: "Row level security in plain words, the rules to copy, a two-account test, and a prompt that makes your coding agent prove it. Read January 2027."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["supabase", "row-level-security", "vibe-coding", "databases"]
+keywords: ["Supabase guide", "Supabase row level security", "Supabase RLS vibe coding", "Supabase pricing 2027"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-supabase.png"
+faqs:
+  - question: "What does row level security do?"
+    answer: "It is a rule on a database table that decides which rows each account may read, add, change or delete. The database enforces it, so a mistake in the app cannot skip it."
+  - question: "Is the Supabase free plan enough for a live app?"
+    answer: "For a test, yes. For a product with users, plan for Pro, from $25 a month. A free project pauses after a week without use and has no backups."
+  - question: "Is it safe to have the Supabase public key in my app?"
+    answer: "Yes, if every table it can reach has access rules. The public key is meant to be seen. The service role key skips the rules and must stay on the server."
+---
+
+Your app has a public key in it. Anyone can open the browser tools and copy it. That is normal, and it is safe as long as the database checks every request against a rule.
+
+Those rules are called row level security. This page is about getting them right, because it is the part of a generated app that can look perfect and be wide open.
+
+<ToolFacts id="supabase" />
+
+## The rule, in one table
+
+Suppose the app stores notes, and each note belongs to one person. This is the whole set:
+
+```sql
+alter table public.notes enable row level security;
+
+revoke all on public.notes from anon, authenticated;
+grant select, insert, update, delete on public.notes to authenticated;
+
+create policy "read own notes" on public.notes
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "add own notes" on public.notes
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "change own notes" on public.notes
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "delete own notes" on public.notes
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+```
+
+Read it aloud. Visitors who are not signed in (`anon`) get nothing. Signed-in people may act on a row only when the row carries their own id. The `with check` line stops someone from saving a note under another person's name.
+
+Two exceptions catch people. A view skips these rules by default. The `service_role` key skips them always, so it belongs on a server and never in the browser.
+
+## Test it with two accounts
+
+Create a note as account A. As account B, in a private window, look for it in every list, open its address, then try to change and delete it. Ten minutes, no code.
+
+Then make the test permanent. Give this to your coding agent:
+
+```text
+Write database tests for row level security on every table in the public schema.
+Use `supabase test new` and run them with `supabase test db`.
+For each table, prove that:
+1. a visitor who is not signed in can read nothing,
+2. account B cannot read, change or delete a row that belongs to account A,
+3. account B cannot add a row that carries account A's id.
+First remove one policy on a local copy and show me the test failing. Then put it back.
+```
+
+The last line matters most. A test you have never seen fail might be testing nothing.
+
+<YouTubeEmbed id="PdEutzhsrws" title="Advanced Row Level Security policies, by Supabase (23 minutes, July 2024)" structuredData={false} className="my-10" />
+
+## Letting an agent near the database
+
+Supabase has a [connection for coding agents](https://supabase.com/docs/guides/getting-started/mcp). Its page warns about the risks and offers two settings. Use both: limit it to one project, and make it read-only. Point it at a development project. An agent that reads customer records can also be steered by text a customer typed into one.
+
+Supabase also publishes instructions for agents. Install them with `npx skills add supabase/agent-skills`.
+
+## Before you launch
+
+Work through Supabase's own [production list](https://supabase.com/docs/guides/deployment/going-into-prod). Four items are easy to miss:
+
+- Open the Security Advisor and clear what it finds.
+- Set up your own email sender. Even then, the starting limit is 30 messages an hour.
+- Move to Pro before you have customers. It adds daily backups, kept for 7 days.
+- Leave the spend cap on. It is on by default.
+
+## When to add the next tool
+
+When these tests exist, something should run them on every change. That is [stage three](/resources/vibe-coding): [Claude Code](/guides/claude-code-getting-started) or [Codex](/guides/codex) working in your repository, with the tests deciding what gets in. If you take payments, read the [Stripe guide](/guides/stripe-vibe-coded-app) next.

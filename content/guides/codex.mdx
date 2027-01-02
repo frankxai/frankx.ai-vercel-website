@@ -1,0 +1,87 @@
+---
+title: "Codex: set up OpenAI's coding agent in one hour"
+description: "Install Codex, write a useful AGENTS.md, understand its default limits, and use it to review another agent's work. Prices read January 2027."
+date: "2027-01-02"
+updated: "2027-01-02"
+author: "FrankX"
+category: "AI Architecture"
+tags: ["codex", "openai", "coding-agents", "agentic-engineering"]
+keywords: ["Codex guide", "OpenAI Codex setup", "Codex pricing 2027", "AGENTS.md", "Codex vs Claude Code"]
+ogImage: "/images/blog/vibe-coding-stack-2027/og-codex.png"
+faqs:
+  - question: "How much does Codex cost in 2027?"
+    answer: "Codex is included in ChatGPT Plus at $20 a month. Pro comes at $100, $200 and $500 a month with higher limits. Business is $25 per user monthly, or $20 billed yearly, for two or more users. Prices were read on OpenAI's pages on 2 January 2027."
+  - question: "Why can Codex not install packages?"
+    answer: "Network access is off by default for commands it runs. Approve the install when it asks, or allow network access for that project."
+  - question: "Should I use Codex or Claude Code?"
+    answer: "Use the one you already pay for and learn it well. Add the other as a reviewer when a change touches money, sign-in or personal data."
+---
+
+If you pay for ChatGPT Plus, you already have a coding agent that works in the terminal, in your editor, in the cloud and on your pull requests. This is a first hour that gets real work out of it.
+
+<ToolFacts id="codex" />
+
+## Your first hour
+
+**Install it and open a project.**
+
+```bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+cd your-project
+codex
+```
+
+**Run `/init`.** It writes an `AGENTS.md`, the file Codex reads first in every session. Then make it shorter. Keep what the code cannot tell it:
+
+```markdown
+# AGENTS.md
+Test with `npm test`. Build with `npm run build`. Run both before you finish.
+Ask before changing `supabase/migrations`.
+Prices live in `data/prices.json`. Never type a price into a page.
+
+## Code review
+Block a change that edits a test and the code it covers without saying why.
+```
+
+Codex reads a global file first, then the ones from the top of the repository down to your folder. Everything together stops at 32 KiB by default, so length costs you.
+
+**Give it a small job with a finish line.**
+
+```text
+The sign-up form accepts an email without an @.
+Write a test that fails because of this. Show me that it fails.
+Then fix the form, run all tests, and show me the result.
+```
+
+Use `/review` before you commit, `/status` for what the session is using, and `/permissions` for what it may do.
+
+<YouTubeEmbed id="px7XlbYgk7I" title="Getting started with Codex, by OpenAI (53 minutes)" structuredData={false} className="my-10" />
+
+## The limits it starts with
+
+By default Codex can write only inside your project, and the commands it runs have no network access. That surprises people when the first package install fails. It is also why you can let it work while you do something else.
+
+| Mode | What it may do | Use it for |
+|---|---|---|
+| `read-only` | Read and answer | A first look at someone else's code |
+| `workspace-write` | Write in the project | Daily work |
+| `danger-full-access` | Anything your account can do | A throwaway machine |
+
+If it asks too often, resist the third one. OpenAI's documentation offers [automatic review](https://developers.openai.com/codex/sandboxing/auto-review), where a separate agent looks at each request in your place.
+
+## Codex as the second reader
+
+This is the use I would pay for even with another agent doing the writing. A model from a different company does not share the first one's habits. Ask it to look for failures and to prove them:
+
+```text
+Review the changes on this branch against main.
+Look for lost data, broken access rules, and payments counted twice.
+For each problem, give the file, the line, and the input that triggers it.
+If you cannot describe the input, leave it out.
+```
+
+The last line removes most of the noise.
+
+## When to add the next tool
+
+`codex exec` runs without a person, so it can work in your automated checks. Before you start several agents at once, read [stage four on the hub](/resources/vibe-coding) and decide who checks whom. [gstack](/guides/gstack) gives Codex a fixed review routine, and [this article](/blog/maker-checker-cross-vendor-agent-verification-2027) covers the two-vendor setup.

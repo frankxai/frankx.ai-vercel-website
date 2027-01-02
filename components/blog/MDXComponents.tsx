@@ -25,6 +25,10 @@ import PlatformMarkGrid from '@/components/blog/PlatformMarkGrid'
 import HiggsfieldWorkbench from '@/components/guides/HiggsfieldWorkbench'
 import ElevenLabsAudioBriefingWorkbench from '@/components/guides/ElevenLabsAudioBriefingWorkbench'
 import CreatorStackCostCalculator from '@/components/blog/CreatorStackCostCalculator'
+import StackLadder from '@/components/vibe-stack/StackLadder'
+import StackCostCalculator from '@/components/vibe-stack/StackCostCalculator'
+import ReviewCostChart from '@/components/vibe-stack/ReviewCostChart'
+import ToolFacts from '@/components/vibe-stack/ToolFacts'
 import { GuideSkill, GuideSkillMap } from '@/components/guides/GuideSkillMap'
 import {
   VoiceArchitectureChoice,
@@ -361,6 +365,10 @@ export const mdxComponents: MDXComponents = {
   ApifyResearchWorkbench,
   ApifyResearchArchitecture,
   CreatorStackCostCalculator,
+  StackLadder,
+  StackCostCalculator,
+  ReviewCostChart,
+  ToolFacts,
   LivingArchitectureEmbed,
   N8nWorkflowEmbed,
   GuideSkillMap,

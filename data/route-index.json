@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "stats": {
-    "total": 1156,
+    "total": 1168,
     "aliases": 61,
     "byType": {
       "core": 24,
-      "section": 466,
+      "section": 468,
       "community": 17,
       "tool": 91,
       "static": 15,
-      "blog": 309,
+      "blog": 310,
       "research": 23,
-      "guide": 57,
+      "guide": 66,
       "library": 89,
       "newsletter": 1,
       "os": 11,
@@ -4605,6 +4605,21 @@
       "type": "blog"
     },
     {
+      "href": "/blog/vibe-coding-stack-2027",
+      "title": "The vibe coding stack for 2027, with real prices",
+      "description": "Thirteen tools in four stages, from a first prompt to a team of coding agents, with January 2027 prices and a calculator for what each change costs.",
+      "tags": [
+        "Vibe Coding",
+        "Agentic Engineering",
+        "Claude Code",
+        "Codex",
+        "Lovable",
+        "Supabase",
+        "gstack"
+      ],
+      "type": "blog"
+    },
+    {
       "href": "/blog/vibe-os-creative-soul",
       "title": "Vibe OS: Engineering Neuro-State with the RPM Model",
       "description": "Stop treating AI audio like a slot machine. Use the RPM Model to engineer the biological state of your users. Here is specific code for your prompt strategy.",
@@ -5752,6 +5767,16 @@
       "sitemap": false
     },
     {
+      "href": "/design-lab/sdk",
+      "title": "Sdk",
+      "tags": [
+        "design",
+        "lab",
+        "sdk"
+      ],
+      "type": "section"
+    },
+    {
       "href": "/design-lab/strategy",
       "title": "Strategy",
       "tags": [
@@ -6525,6 +6550,18 @@
       "type": "guide"
     },
     {
+      "href": "/guides/bolt",
+      "title": "Bolt: a free first app with a database you can move out",
+      "description": "Start free with Bolt, keep token use under control, and check the access rules it writes for apps without sign-in. Prices read January 2027.",
+      "tags": [
+        "bolt",
+        "vibe-coding",
+        "app-builder",
+        "supabase"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/canva-mcp-for-founders",
       "title": "Canva MCP for Founders: Build a Governed Creative Operating System",
       "description": "A practical architecture guide to Canva's official remote MCP server: setup, permissions, human approval gates, reliability, and a production-ready founder workflow.",
@@ -6589,13 +6626,13 @@
     },
     {
       "href": "/guides/claude-code-getting-started",
-      "title": "Getting Started with Claude Code",
-      "description": "A practical introduction to Anthropic's CLI tool for AI-assisted development",
+      "title": "Getting started with Claude Code in 2027",
+      "description": "Install Claude Code, give it a test to run, add one hook that always holds, and keep the monthly cost in view. Checked January 2027.",
       "tags": [
-        "Claude",
-        "Claude Code",
-        "Development",
-        "AI Coding"
+        "claude-code",
+        "claude",
+        "coding-agents",
+        "agentic-engineering"
       ],
       "type": "guide"
     },
@@ -6636,6 +6673,18 @@
         "Claude Code",
         "Agent Harnesses",
         "Anthropic"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/codex",
+      "title": "Codex: set up OpenAI's coding agent in one hour",
+      "description": "Install Codex, write a useful AGENTS.md, understand its default limits, and use it to review another agent's work. Prices read January 2027.",
+      "tags": [
+        "codex",
+        "openai",
+        "coding-agents",
+        "agentic-engineering"
       ],
       "type": "guide"
     },
@@ -6744,6 +6793,30 @@
         "Loop Transformer",
         "Generalized Coding",
         "3D Codegen"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/grok-build-cursor",
+      "title": "Grok Build: what changed when Cursor was renamed",
+      "description": "Cursor became Grok Build on 30 November 2026. What moved, what the $8 and $30 plans include, and how to carry your rules over. Read January 2027.",
+      "tags": [
+        "grok-build",
+        "cursor",
+        "coding-agents",
+        "agentic-engineering"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/gstack",
+      "title": "gstack: install it, and what its own tests show",
+      "description": "Garry Tan's free skills for Claude Code and Codex: what each command does, what the published tests support, and the setting to change first.",
+      "tags": [
+        "gstack",
+        "claude-code",
+        "codex",
+        "agentic-engineering"
       ],
       "type": "guide"
     },
@@ -6886,6 +6959,18 @@
       "type": "guide"
     },
     {
+      "href": "/guides/lovable",
+      "title": "Lovable: build a first app and check who can read it",
+      "description": "Build a first app with Lovable, connect GitHub on the free plan, and test the access rules before you invite anyone. Prices read January 2027.",
+      "tags": [
+        "lovable",
+        "vibe-coding",
+        "supabase",
+        "app-builder"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/mcp-servers-claude-code-business",
       "title": "Best MCP Servers for Claude Code, Sales & Marketing Workflows (2026)",
       "description": "Curated production MCP servers for Claude Code engineering, analytics, CRM, and publishing workflows — with .mcp.json configs, security scopes, and token-budget discipline.",
@@ -6979,6 +7064,18 @@
       "type": "guide"
     },
     {
+      "href": "/guides/replit-agent",
+      "title": "Replit Agent: a first app with a separate live database",
+      "description": "Use Replit Agent with separate development and production databases, plan the bill, and learn what a rollback leaves untouched. Read January 2027.",
+      "tags": [
+        "replit",
+        "vibe-coding",
+        "app-builder",
+        "databases"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/skills-library-playbook",
       "title": "Skills Library Playbook",
       "description": "How to activate the FrankX skill stack for faster execution and better creative outcomes.",
@@ -6987,6 +7084,18 @@
         "AI",
         "Operations",
         "Guides"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/stripe-vibe-coded-app",
+      "title": "Stripe: take payments in an app you built with AI",
+      "description": "Add Stripe to a generated app without granting access twice: sandbox keys, signed webhooks, a duplicate check and a test list. Read January 2027.",
+      "tags": [
+        "stripe",
+        "payments",
+        "vibe-coding",
+        "webhooks"
       ],
       "type": "guide"
     },
@@ -7003,6 +7112,18 @@
       "type": "guide"
     },
     {
+      "href": "/guides/supabase",
+      "title": "Supabase: check who can read your app's data",
+      "description": "Row level security in plain words, the rules to copy, a two-account test, and a prompt that makes your coding agent prove it. Read January 2027.",
+      "tags": [
+        "supabase",
+        "row-level-security",
+        "vibe-coding",
+        "databases"
+      ],
+      "type": "guide"
+    },
+    {
       "href": "/guides/top-50-ai-prompts",
       "title": "Top 50 AI Prompts Collection",
       "description": "Battle-tested prompts for ChatGPT, Claude, Midjourney, and Suno across all creative domains",
@@ -7013,6 +7134,18 @@
         "Midjourney",
         "Suno",
         "Productivity"
+      ],
+      "type": "guide"
+    },
+    {
+      "href": "/guides/v0",
+      "title": "v0: prompt an interface and ship it as a pull request",
+      "description": "Use v0 with GitHub so every change is a commit you can review, and avoid the preview variable that fails in production. Prices read January 2027.",
+      "tags": [
+        "v0",
+        "vercel",
+        "nextjs",
+        "vibe-coding"
       ],
       "type": "guide"
     },
@@ -10882,6 +11015,16 @@
       "href": "/resources/templates",
       "title": "Resource Templates",
       "type": "static"
+    },
+    {
+      "href": "/resources/vibe-coding",
+      "title": "Vibe Coding",
+      "tags": [
+        "resources",
+        "vibe",
+        "coding"
+      ],
+      "type": "section"
     },
     {
       "href": "/rituals",
