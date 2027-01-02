@@ -16,6 +16,14 @@ import { socialLinks } from "@/lib/social-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/blog/intelligence-revolution-2025` },
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
   title: "The Intelligence Revolution Playbook 2025",
   description:
     "A systems-first guide to orchestrating conscious AI across products, teams, and experiences. Transform your organization for the intelligence age.",

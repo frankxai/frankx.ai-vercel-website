@@ -14,8 +14,8 @@ ogImage: "/images/blog/apify-scheduled-changelog-v1.webp"
 readingGoal: "Design a weekly Actor task that distinguishes real changelog updates from collection failures."
 tldr: "Schedule a tested Apify task against one approved changelog, then compare each valid dataset with the last accepted snapshot. Report collection failures separately and keep a person in charge of the published note."
 schema: ["Article"]
+lane: "editorial"
 ---
-
 A weekly changelog watch should tell you what shipped and take you straight to the original entry. It also needs to tell you when it lost sight of the source. A selector returning an empty page on Monday morning can otherwise look like a quiet week.
 
 Start with one permitted public changelog and one decision it feeds. For a founder tracking an API dependency, that might be whether a release warrants an upgrade this week. Apify can handle the schedule and collection. Your comparison code gets to decide whether a run produced enough evidence to make the call. The worked example below uses fictional releases and URLs.

@@ -6,6 +6,7 @@ import { osModules } from '@/data/os-modules'
 import { researchDomains } from '@/lib/research/domains'
 import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
+import { buildServicesLlmsSection } from '@/lib/services-llms'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import type { ArchitecturePrototype } from '@/types/ai-architecture'
 
@@ -136,6 +137,9 @@ The site combines enterprise-grade AI architecture (multi-agent orchestration, M
 - **Position:** Bridge between enterprise AI and personal creator tooling
 - **Refusal list:** stock-photo people on laptops, generic SaaS hero language ("empower your team", "unlock your potential", "next-level"), spinning loaders >400ms, two equal CTAs, AI-slop phrases ("delve into", "dive deep", "unleash", "harness", "in conclusion")
 
+## Work with Frank
+${buildServicesLlmsSection(SITE_URL)}
+
 ## Foundations
 - [Homepage](${SITE_URL}/): Hub with recent work and primary funnels
 - [Frank Riemer](${SITE_URL}/frank-riemer): Canonical founder/entity page for Frank Riemer and FrankX
@@ -169,13 +173,12 @@ Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
 - [Founder Stack](${SITE_URL}/founder-stack): Diagnose the current constraint across State, Signal, Systems, Scale, and Stewardship
 - [Foundry](${SITE_URL}/foundry): Apply for an evaluated operating-system install adapted to the founder's business
 - [Founder's Circle](${SITE_URL}/founders-circle): Application-only quarterly strategic AI retainer for consequential decisions
+- [Orchestrator Lab](${SITE_URL}/orchestrator-lab): Six live weeks for founders to design, test and run an agent system for one real job. Ten seats, 1 February to 12 March 2027, €1,490 plus VAT, business buyers only
 - [Human Layer](${SITE_URL}/human-layer): Evidence-aware founder statecraft governed by established, emerging, experiential, and symbolic lenses
 - [Signal Loop](${SITE_URL}/newsletter): Main founder letter, with additional editorial lanes available through the newsletter hub
 - [Start Here](${SITE_URL}/start): Founder-led entry spine for new visitors
 - [Peak State Systems](${SITE_URL}/peak-performance): Evidence-led attention, energy, recovery, environment, and review loops; educational, see page disclosures
 - [Build with Me](${SITE_URL}/build): Product ladder: see /build; prices on each product page.
-- [Coaching](${SITE_URL}/coaching): 1:1 advisory across AI architecture, creator strategy, music production
-- [Work With Me](${SITE_URL}/work-with-me): Studio engagements
 
 ## Books
 

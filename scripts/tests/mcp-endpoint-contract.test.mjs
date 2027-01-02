@@ -13,7 +13,10 @@ const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), '
 const server = read('lib/mcp/frankx-server.ts')
 const route = read('app/api/mcp/route.ts')
 const mdRoute = read('app/api/md/route.ts')
-const TOOLS = ['frankx_get_article', 'frankx_list_products', 'frankx_search_site']
+const TOOLS = [
+  'frankx_get_article', 'frankx_list_offers', 'frankx_list_products',
+  'frankx_prepare_enquiry', 'frankx_recommend_offer', 'frankx_search_site',
+]
 
 async function withClient(fn) {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
@@ -37,7 +40,7 @@ function structured(result) {
   return result.structuredContent
 }
 
-test('the MCP endpoint serves exactly three read-only, frankx_-prefixed tools', () => withClient(async (client) => {
+test('the MCP endpoint serves exactly six read-only, frankx_-prefixed tools', () => withClient(async (client) => {
   const { tools } = await client.listTools()
   assert.deepEqual(tools.map((tool) => tool.name).sort(), TOOLS)
   for (const tool of tools) {
@@ -200,6 +203,49 @@ test('products carry name, headline and URL only, and honour the limit', () => w
   assert.equal(two.products.length, 2)
   assert.equal(two.total, all.total)
 }))
+
+test('offers carry the price and page of data/offers.ts, and freeOnly returns only free ones', () => withClient(async (client) => {
+  const { OFFERS } = await import('../../data/offers.ts')
+  const { offers } = structured(await client.callTool({ name: 'frankx_list_offers', arguments: {} }))
+  assert.ok(offers.length >= 7)
+  for (const offer of offers) {
+    assert.equal(offer.price, OFFERS[offer.id].price)
+    assert.equal(offer.url, `https://frankx.ai${OFFERS[offer.id].href}`)
+  }
+  const free = structured(await client.callTool({ name: 'frankx_list_offers', arguments: { freeOnly: true } })).offers
+  assert.ok(free.length > 0 && free.every((offer) => offer.price.startsWith('Free')))
+}))
+
+test('the published manifest offers the same choices as the live tools', () => withClient(async (client) => {
+  const manifest = read('lib/agent-ready/config.ts')
+  const listed = (name, field) => JSON.parse(manifest.split(`"name": "${name}"`)[1].match(new RegExp(`"${field}": \\{[^}]*"enum": (\\[[^\\]]*\\])`))[1])
+  const { tools } = await client.listTools()
+  const live = (name, field) => tools.find((tool) => tool.name === name).inputSchema.properties[field].enum
+  assert.deepEqual(listed('frankx_recommend_offer', 'answer').sort(), [...live('frankx_recommend_offer', 'answer')].sort())
+  assert.deepEqual(listed('frankx_prepare_enquiry', 'offer').sort(), [...live('frankx_prepare_enquiry', 'offer')].sort())
+}))
+
+test('a recommendation is free when free is enough, and an unknown answer is refused', () => withClient(async (client) => {
+  const own = structured(await client.callTool({ name: 'frankx_recommend_offer', arguments: { answer: 'only-me' } }))
+  assert.equal(own.offer.price, 'Free')
+  const team = structured(await client.callTool({ name: 'frankx_recommend_offer', arguments: { answer: 'new' } }))
+  assert.equal(team.offer.id, 'sprint')
+  assert.equal((await client.callTool({ name: 'frankx_recommend_offer', arguments: { answer: 'rich' } })).isError, true)
+}))
+
+test('an enquiry is prepared for the person and never sent', async (t) => {
+  const outbound = t.mock.method(globalThis, 'fetch', async () => { throw new Error('no network') })
+  await withClient(async (client) => {
+    const job = 'We answer 40 client emails a day by hand and want drafts.'
+    const ready = structured(await client.callTool({ name: 'frankx_prepare_enquiry', arguments: { offer: 'sprint', job } }))
+    assert.equal(ready.url, 'https://frankx.ai/work-with-me?offer=sprint#contact')
+    assert.equal(ready.message, `About: Architecture Sprint\n\n${job}`)
+    assert.equal(ready.sent, false)
+    assert.ok(!ready.url.includes('client'), 'the words of the person never go into a URL')
+    assert.equal((await client.callTool({ name: 'frankx_prepare_enquiry', arguments: { offer: 'sprint', job: 'short' } })).isError, true)
+  })
+  assert.equal(outbound.mock.callCount(), 0)
+})
 
 test('it never calls a model, writes files or reads secrets', () => {
   for (const forbidden of [/@anthropic-ai|openai|@ai-sdk|from 'ai'/, /writeFile|appendFile|mkdir/, /process\.env/]) {

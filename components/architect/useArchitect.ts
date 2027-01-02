@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { trackEvent } from '@/lib/analytics'
-import { INTAKE_KEY, intakeText } from '@/lib/architect/intake'
+import { INTAKE_KEY, intakeStarts, intakeText } from '@/lib/architect/intake'
 import type { ResolvedOffer } from '@/lib/architect/offers'
 import type { Draft, Entry, Question } from '@/lib/architect/schema'
 import type { TurnEvent } from '@/lib/architect/turn'
@@ -37,6 +37,7 @@ export function useArchitect() {
   const [problem, setProblem] = useState<Problem | null>(null)
   const [cleared, setCleared] = useState<Session | null>(null)
   const request = useRef<AbortController | null>(null)
+  const sendIntake = useRef<(message: string) => void>(() => {})
 
   // Storage exists only in the browser, so the saved desk is laid out after the first paint.
   useEffect(() => {
@@ -44,11 +45,13 @@ export function useArchitect() {
       try {
         const saved = window.sessionStorage.getItem(SESSION_KEY)
         if (saved) setSession(JSON.parse(saved) as Session)
-        const intake = intakeText(window.sessionStorage.getItem(INTAKE_KEY))
+        const raw = window.sessionStorage.getItem(INTAKE_KEY)
+        const intake = intakeText(raw)
         window.sessionStorage.removeItem(INTAKE_KEY)
         if (intake) {
           setSession(EMPTY)
           setText(intake)
+          if (intakeStarts(raw)) sendIntake.current(intake)
         }
       } catch {
         /* No storage: start with an empty desk. */
@@ -130,6 +133,11 @@ export function useArchitect() {
       }
     }
   }, [busy, keep, session])
+
+  // The first render's `send` still holds the empty session, which is the one a new plan starts from.
+  useEffect(() => {
+    sendIntake.current = send
+  }, [send])
 
   const startOver = useCallback(() => {
     request.current?.abort()

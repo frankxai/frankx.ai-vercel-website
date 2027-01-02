@@ -1,0 +1,13 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "frankx",
+  "asset": "/images/blog/studio-2027/cost-per-verified-outcome-2027-og.jpg",
+  "source_file": "Holographic Spaceship Lab Workshop-2.png",
+  "source_sha256": "23a149a3d99ce1d7a0dda162126dbe00129acbe022eb11c6ba864679e03ca2f2",
+  "rendition_sha256": "172007c26e7b27e55f390b3395d7558fcb5c61ec59f48f840ddc2c0b74c6e535",
+  "format": "jpeg",
+  "dimensions": "1200x630",
+  "size_kb": 132.5,
+  "license": "frankx-owned",
+  "created_at": "2026-12-26"
+}

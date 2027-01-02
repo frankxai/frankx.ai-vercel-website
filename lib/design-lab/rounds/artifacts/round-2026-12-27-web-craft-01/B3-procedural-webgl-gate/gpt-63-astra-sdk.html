@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>The harmonic gate · Harmonic studies</title>
+<meta name="description" content="Tune the rings of Arcanea and watch the star field bend around them.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The harmonic gate","description":"Tune the rings of Arcanea and watch the star field bend around them."}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:rgba(255,255,255,0.08);--accent:#10b981;--dim:#a1a1aa;--mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+body{margin:0;background:#09090b;color:#f4f4f5;font:16px/1.6 system-ui,sans-serif;min-height: 100dvh;padding:env(safe-area-inset-top) max(5vw,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+header,main{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:86px;gap:12px}
+strong{font-size:20px;letter-spacing:-.04em}strong:before{content:'✳';color:var(--accent);margin-right:10px;font:26px Georgia;vertical-align:-2px}
+small,.meta{font:14px/1.5 var(--mono);color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:clamp(42px,6vw,86px);letter-spacing:-.064em;line-height:1.04;font-weight:550;text-wrap:balance}
+p{color:#babac2;max-width:53ch}
+button,input,select{font:inherit;font-size:16px;min-height:46px;color:inherit;background:#111114;border:1px solid #39393e;border-radius:8px;padding:10px 16px;min-width:0}
+button,select{cursor:pointer}button{font-weight:550;transition:transform 140ms,opacity 140ms}
+button:active{transform:scale(.975)}
+:focus-visible{outline: 2px solid var(--accent);outline-offset: 3px}
+@media (hover: hover) and (pointer: fine){button:hover,select:hover{border-color:var(--accent)}}
+@media(max-width:600px){header{min-height:68px}header small{font-size:12px}}
+
+:root{--accent:#f59e0b}
+header strong{font:26px Georgia,serif}
+main{display:grid;grid-template-columns:38% 62%;align-items:center;min-height:calc(100dvh - 112px)}
+section{position:relative;z-index:1}
+h1{font:clamp(64px,7vw,112px)/.95 Georgia,serif;letter-spacing:-.055em;color:#fff4db;margin:22px 0}
+p{font-size:19px;max-width:33ch}
+figure{margin:0;position:relative;aspect-ratio:1;width:100%}
+canvas{width:100%;height:100%;position:absolute;inset:0;mask-image:radial-gradient(circle,#000 61%,transparent 71%)}
+label{display:block;color:#ecd5a7;margin:34px 0 8px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+select{flex:1;max-width:245px}button{min-width:110px;background:#ffcd76;border-color:transparent;color:#261a08}
+button:disabled{cursor:default}
+#tier{display:block;margin-top:16px;min-height:44px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding-top:30px;min-height:0}figure{grid-row:1;width:min(100%,48dvh);margin:auto}h1{font-size:clamp(42px,8vw,64px);margin:10px 0 16px}label{margin-top:20px}p{font-size:17px}section{max-width:510px;margin:auto}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important}}
+</style></head>
+<body><header><strong>Arcanea</strong><small>Harmonic studies</small></header>
+<main>
+<section><small>Arcanea · Interactive study</small><h1>The harmonic gate</h1><p>Tune the rings of Arcanea and watch the star field bend around them.</p>
+<label for="frequency">Harmonic frequency</label>
+<div class="controls"><select id="frequency"><option value="3">Third harmonic</option><option value="5" selected>Fifth harmonic</option><option value="8">Eighth harmonic</option></select>
+<button id="pause">Pause</button></div><small role="status" id="tier">Preparing the gate</small></section>
+<figure id="field" role="img" aria-label="Golden rings and fine harmonic curves surround a dark aperture in a field of stars."><canvas id="gpu"></canvas><canvas id="cpu" hidden></canvas></figure>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+const field=$('field'),gpu=$('gpu'),cpu=$('cpu'),ctx=cpu.getContext('2d'),
+motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
+let gl,program,tier,paused=false,visible=true,frame=0,last=0,time=0,harmonic=5,tx=0,ty=0,x=0,y=0,slow=false;
+const samples=[];
+const vertex=`#version 300 es
+void main(){
+ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
+ gl_Position=vec4(p,0.,1.);
+}`;
+const fragment=`#version 300 es
+precision highp float;
+uniform float size,t,h;
+uniform vec2 tilt;
+out vec4 color;
+float hash(vec2 p){return fract(sin(dot(p,vec2(71.3,217.9)))*4375.5);}
+float thread(float d,float w){return exp(-abs(d)/w);}
+void main(){
+ vec2 p=(gl_FragCoord.xy/size-.5)*2.;
+ float px=1.6/size;
+ vec2 q=p+tilt*.045;
+ float r=length(q),a=atan(q.y,q.x);
+ vec3 gold=vec3(1.,.51,.115),light=vec3(1.,.85,.54);
+ vec3 c=vec3(.035,.035,.043);
+ vec2 sky=p*95.+tilt*1.6+normalize(q+.0001)*.9/max(.15,r);
+ float seed=hash(floor(sky));
+ c+=light*step(.928,seed)*thread(length(fract(sky)-.5),.081)*(.6+seed);
+ float dust=.5+.5*cos(a*3.+r*15.-t*.15);
+ c+=gold*(.045+.08*dust)*thread(r-.64,.19)*(.4+hash(floor(p*480.)));
+ for(int i=0;i<3;i++){
+ float k=float(i);
+ vec3 n=normalize(vec3(tilt*.3+vec2(.21*sin(t*.17+k*2.),.25*cos(t*.13+k*2.)),1.));
+ vec3 ray=vec3(p,-3.);
+ vec3 pos=vec3(0.,0.,3.)+ray*(3.*n.z/dot(-ray,n));
+ float radius=length(pos),ang=atan(pos.y,pos.x)+t*(.09-k*.075);
+ float d=radius-(.49+.152*k);
+ float marks=abs(fract(ang*30.55775)-.5);
+ float ring=thread(d,px)+.48*thread(abs(d)-.018,px);
+ ring+=step(marks,.065)*step(abs(d),.013);
+ ring+=step(abs(fract(ang*3.81972)-.5),.029)*step(abs(d),.039);
+ c+=mix(gold,light,.45+.45*cos(ang*4.))*ring+gold*.17*thread(d,.021);
+ }
+ for(int j=0;j<20;j++){
+ float u=float(j)/19.;
+ float wave=.59+.137*cos(h*a+t*.35+u*1.9)+.026*sin(2.*h*a-t*.28)+.095*(u-.5);
+ c+=mix(gold,light,u)*thread(r-wave,px*.72)*(.25+.35*u);
+ }
+ float filament=.327+.023*cos(a*h-t*.45);
+ c+=gold*(thread(r-filament,.028)*.47+thread(r-filament,px)*1.6);
+ c+=light*thread(r-.31,px)*.69;
+ c+=gold*.33*thread(q.y,.003)*thread(r-.33,.12);
+ c+=light*thread(length(q),.012);
+ color=vec4(c,1.);
+}`;
+function setup(){
+ try{
+ gl=gpu.getContext('webgl2',{alpha:false,antialias:false});if(!gl)return false;
+ program=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+ const shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);
+ if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return false;
+ gl.attachShader(program,shader)}
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return false;
+ gl.useProgram(program);return true;
+ }catch{return false}
+}
+function drawLite(){
+ const s=cpu.width;
+ ctx.setTransform(s/2,0,0,s/2,s/2,s/2);
+ ctx.clearRect(-1,-1,2,2);
+ const haze=ctx.createRadialGradient(0,0,.2,0,0,.98);
+ haze.addColorStop(0,'#09090b');haze.addColorStop(.58,'#362312');haze.addColorStop(1,'#09090b');
+ ctx.fillStyle=haze;ctx.fillRect(-1,-1,2,2);
+ ctx.fillStyle='#ffe2a8';
+ for(let i=1;i<510;i++){ctx.globalAlpha=(i%11)/12;ctx.fillRect(Math.sin(i*139.4)+x*.02,Math.cos(i*77.1)+y*.02,.004,.004)}
+ ctx.translate(.04*x,.04*y);ctx.scale(1-.07*x,1+.07*y);
+ ctx.lineWidth=2/s;ctx.strokeStyle='#ffcb74';
+ for(let j=0;j<19;j++){
+ ctx.globalAlpha=.23+j*.032;ctx.beginPath();
+ for(let i=0;i<=320;i++){
+ const a=i*Math.PI/160,r=.59+.135*Math.cos(harmonic*a+time*.35+j*.094)+.025*Math.sin(2*harmonic*a-time*.28)+.005*(j-9);
+ ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}
+ ctx.stroke()}
+ for(const r of [.31,.49,.64,.79]){
+ ctx.globalAlpha=.92;ctx.beginPath();
+ for(const offset of [-.017,0,.017]){ctx.moveTo(r+offset,0);ctx.arc(0,0,r+offset,0,Math.PI*2)}
+ for(let i=0;i<144;i++){
+ const a=i*Math.PI/72+time*(r-.56),l=i%6?.011:.035;
+ ctx.moveTo((r-l)*Math.cos(a),(r-l)*Math.sin(a));ctx.lineTo((r+l)*Math.cos(a),(r+l)*Math.sin(a))}
+ ctx.stroke()}
+}
+function draw(){
+ if(tier!=='full'){drawLite();return}
+ gl.viewport(0,0,gpu.width,gpu.height);
+ for(const [key,value] of [['size',gpu.width],['t',time],['h',harmonic]])gl.uniform1f(gl.getUniformLocation(program,key),value);
+ gl.uniform2f(gl.getUniformLocation(program,'tilt'),x,y);
+ gl.drawArrays(gl.TRIANGLES,0,3)
+}
+function resize(){
+ const target=tier==='full'?gpu:cpu;
+ const s=Math.max(1,Math.min(tier==='lite'?720:1300,Math.round(field.clientWidth*Math.min(devicePixelRatio,2))));
+ if(target.width!==s)target.width=target.height=s;
+ if(visible&&!document.hidden)draw()
+}
+function tick(now){
+ const dt=last?now-last:0;
+ if(tier==='lite'&&last&&dt<32){frame=requestAnimationFrame(tick);return}
+ if(tier==='full'&&last){
+ samples.push(Math.min(dt,60));if(samples.length>36)samples.shift();
+ if(samples.length===36&&samples.reduce((a,b)=>a+b,0)/36>24){slow=true;resolveTier();return}}
+ last=now;time+=Math.min(dt,60)/1000;x+=(tx-x)*.075;y+=(ty-y)*.075;draw();
+ frame=requestAnimationFrame(tick)
+}
+function sync(){
+ cancelAnimationFrame(frame);frame=0;last=0;samples.length=0;
+ const rest=tier==='static';
+ $('pause').disabled=rest;$('pause').textContent=rest?'Still frame':paused?'Resume':'Pause';
+ $('tier').textContent=tier+' · '+harmonic+'× · '+(rest?'Reduced motion':paused?'Paused':!visible||document.hidden?'Suspended':'Playing');
+ if(!visible||document.hidden)return;
+ resize();if(!rest&&!paused)frame=requestAnimationFrame(tick)
+}
+function resolveTier(){
+ const low=navigator.connection?.saveData||navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2;
+ tier=motion.matches?'static':low||slow?'lite':program||setup()?'full':'lite';
+ if(tier==='lite'&&!low)slow=true;
+ if(tier==='static')tx=ty=x=y=0;
+ gpu.hidden=tier!=='full';cpu.hidden=!gpu.hidden;sync()
+}
+gpu.addEventListener('webglcontextlost',e=>{e.preventDefault();slow=true;resolveTier()});
+$('frequency').onchange=e=>{harmonic=Number(e.target.value);sync()};
+$('pause').onclick=()=>{paused=!paused;sync()};
+field.onpointermove=e=>{
+ if(!fine.matches||motion.matches||paused||e.pointerType==='touch')return;
+ const b=field.getBoundingClientRect();tx=2*(e.clientX-b.left)/b.width-1;ty=1-2*(e.clientY-b.top)/b.height
+};
+field.onpointerleave=()=>{tx=ty=0};
+motion.onchange=resolveTier;navigator.connection?.addEventListener('change',resolveTier);
+document.addEventListener('visibilitychange',sync);
+resolveTier();
+new ResizeObserver(resize).observe(field);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(field);
+
+</script></body></html>

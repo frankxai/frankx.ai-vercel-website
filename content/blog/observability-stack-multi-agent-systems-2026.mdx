@@ -12,11 +12,8 @@ readingGoal: "You'll master production agent observability, OpenTelemetry GenAI 
 tldr: "Production multi-agent systems require four observability layers: metrics, distributed traces, decision logs, and automated evaluations. LangSmith fits LangGraph stacks, W&B Weave handles multi-agent trace graphs, Langfuse provides MIT-friendly self-hosting, and OpenTelemetry GenAI conventions prevent vendor lock-in."
 keywords: ["ai observability", "llm observability", "multi-agent observability", "opentelemetry genai", "langfuse vs langsmith", "ai architecture"]
 schema: ["Article", "FAQPage"]
+lane: "editorial"
 ---
-**TL;DR**: Production multi-agent systems require four observability layers covering metrics, distributed traces, structured decision logs, and continuous evaluations. LangSmith fits LangGraph teams, W&B Weave visualizes multi-agent handoffs, Langfuse offers open-source self-hosting, and OpenTelemetry `gen_ai.*` spans keep telemetry portable. According to Gartner, 60% of AI agent deployments risk failure by 2027 without production-grade observability.
-
----
-
 ## Why Observability is Non-Negotiable in 2026
 
 Moving from single-turn chat endpoints to multi-step autonomous agents introduces compounding failure modes. Debugging one LLM request takes seconds; diagnosing a five-agent workflow that looped through $40 of retries at 3 AM requires structured distributed traces.

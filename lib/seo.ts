@@ -70,10 +70,12 @@ type CreateMetadataOptions = {
    */
   canonical?: string
   /**
-   * When true, emits robots: { index: false, follow: false }
-   * — used for draft pages, unlisted proposals, internal-only surfaces.
+   * When true, emits robots: { index: false, follow: robotsFollow }
+   * — used for draft pages, unlisted proposals, internal-only surfaces,
+   * and archived blog posts that should keep passing internal link equity.
    */
   noindex?: boolean
+  robotsFollow?: boolean
 }
 
 export function createMetadata({
@@ -88,6 +90,7 @@ export function createMetadata({
   authors,
   canonical,
   noindex = false,
+  robotsFollow = false,
 }: CreateMetadataOptions): Metadata {
   const url = new URL(path, siteConfig.url).toString()
   const canonicalUrl = canonical ?? url
@@ -105,8 +108,8 @@ export function createMetadata({
       ? {
           robots: {
             index: false,
-            follow: false,
-            googleBot: { index: false, follow: false },
+            follow: robotsFollow,
+            googleBot: { index: false, follow: robotsFollow },
           },
         }
       : {}),

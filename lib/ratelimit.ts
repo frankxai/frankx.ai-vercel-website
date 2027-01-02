@@ -47,6 +47,15 @@ export const emailRatelimit = resilient(new Ratelimit({
   prefix: 'ratelimit:email'
 }), 5, 10 * 60_000)
 
+// Architecture review results to one address already on file. Anybody can type that address, so a
+// day allows three.
+export const reviewResultRatelimit = resilient(new Ratelimit({
+  redis: kv,
+  limiter: Ratelimit.slidingWindow(3, '1 d'),
+  analytics: true,
+  prefix: 'ratelimit:review-result'
+}), 3, 24 * 60 * 60_000)
+
 // QR rendering rate limit - keeps uncached raster requests bounded
 export const qrRatelimit = resilient(new Ratelimit({
   redis: kv,

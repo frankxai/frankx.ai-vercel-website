@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import { processIntake } from '@/lib/contact-intake'
+import { FORM_SPAM_CHECK_MESSAGE, SPAM_CHECK_CODE } from '@/lib/intake-spam-check'
 import { getClientIdentifier, leadRatelimit } from '@/lib/ratelimit'
 
 const VALID_STAGES = ['idea', 'pre-launch', 'revenue', 'scaling'] as const
@@ -40,7 +41,10 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json()
     if (typeof body.website === 'string' && body.website.trim() !== '') {
-      return NextResponse.json({ success: true, message: 'Application received.' })
+      return NextResponse.json(
+        { error: FORM_SPAM_CHECK_MESSAGE, code: SPAM_CHECK_CODE },
+        { status: 422 },
+      )
     }
 
     const rawInput = {

@@ -12,9 +12,10 @@ import { InlineLeadMagnet } from '@/components/conversion/InlineLeadMagnet'
 import { ArticleHeaderActions } from '@/components/blog/ArticleHeaderActions'
 import {
   getAllBlogPostSummaries,
-  getAllBlogPosts,
+  getAllStaticBlogSlugs,
   getBlogPost,
 } from '@/lib/blog'
+import EstateCrossLink from '@/components/blog/EstateCrossLink'
 import { contentLicense, createMetadata, siteConfig } from '@/lib/seo'
 import { socialLinks } from '@/lib/social-links'
 import JsonLd from '@/components/seo/JsonLd'
@@ -28,8 +29,7 @@ import { ArticleStewardship } from '@/components/blog/ArticleStewardship'
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  const posts = getAllBlogPosts()
-  return posts.map((post) => ({ slug: post.slug }))
+  return getAllStaticBlogSlugs().map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -58,6 +58,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     authors: [post.author],
     keywords: post.keywords || undefined,
     canonical: post.canonical || undefined,
+    noindex: Boolean(post.noindex),
+    robotsFollow: Boolean(post.noindex),
   })
 }
 
@@ -287,7 +289,10 @@ export default async function BlogPostPage({
             {/* Main Reading Column */}
             <div className="min-w-0 max-w-3xl xl:max-w-none">
               {/* AI Architect Recommendation — the signature routing box */}
-              {post.architectNote && (
+              {(() => {
+                const noteText = post.architectNote?.recommendation?.trim()
+                if (!noteText) return null
+                return (
                 <div className="mb-10 rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-cyan-500/5 to-transparent p-6">
                   <div className="flex items-start gap-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/20">
@@ -298,7 +303,7 @@ export default async function BlogPostPage({
                     <div className="flex-1">
                       <span className="text-xs font-semibold uppercase tracking-[0.12em] text-cyan-400">AI Architect Recommendation</span>
                       <p className="mt-2 text-sm leading-relaxed text-white/70">
-                        {typeof post.architectNote === 'string' ? post.architectNote : post.architectNote.recommendation}
+                        {noteText}
                       </p>
                       {typeof post.architectNote === 'object' && post.architectNote?.coePillar && (
                         <p className="mt-3 text-xs text-white/40">
@@ -317,7 +322,8 @@ export default async function BlogPostPage({
                     </div>
                   </div>
                 </div>
-              )}
+                )
+              })()}
 
               {/* MDX Body */}
               <div className="article-prose">
@@ -359,6 +365,11 @@ export default async function BlogPostPage({
               )}
 
               <RelatedResearch blogSlug={slug} />
+              <EstateCrossLink
+                slug={post.slug}
+                category={post.category}
+                explicitLinks={post.estateLinks}
+              />
               <RelatedQualities href={`/blog/${post.slug}`} />
 
               {/* Editorial imprint footer */}

@@ -7,6 +7,7 @@ import { osModules } from '@/data/os-modules'
 import { researchDomains } from '@/lib/research/domains'
 import { contentLicense, siteConfig } from '@/lib/seo'
 import { getProductCards, productPublicPath } from '@/lib/products'
+import { buildServicesLlmsSection } from '@/lib/services-llms'
 import { askQuestions } from '@/data/ask-questions'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
 import { galleryCollections, getCollectionItems } from '@/lib/gallery/catalog'
@@ -96,6 +97,9 @@ export async function GET() {
 
 The site combines enterprise-grade AI architecture (multi-agent orchestration, MCP, agentic SDLC) with creative practice (AI music production, content systems, practical creator workflows). Frank translates lessons from enterprise-scale AI/cloud work into free, personal-scale tooling for creators, individuals, and families. Independent project. Not affiliated with, endorsed by, or sponsored by Oracle.
 
+## Work with Frank
+${buildServicesLlmsSection(SITE_URL)}
+
 ## Foundations
 - [Homepage](${SITE_URL}/): Hub with recent work and primary funnels
 - [Frank Riemer](${SITE_URL}/frank-riemer): Canonical founder/entity page for Frank Riemer and FrankX
@@ -138,6 +142,7 @@ Founder Stack → Foundry or Founder's Circle → Human Layer and Signal Loop.
 - [Founder Stack](${SITE_URL}/founder-stack): Diagnose the current constraint across State, Signal, Systems, Scale, and Stewardship
 - [Foundry](${SITE_URL}/foundry): Apply for an evaluated operating-system install adapted to the founder's business
 - [Founder's Circle](${SITE_URL}/founders-circle): Application-only quarterly strategic AI retainer for consequential decisions
+- [Orchestrator Lab](${SITE_URL}/orchestrator-lab): Six live weeks for founders to design, test and run an agent system for one real job. Ten seats, 1 February to 12 March 2027, €1,490 plus VAT, business buyers only
 - [Human Layer](${SITE_URL}/human-layer): Evidence-aware founder statecraft governed by established, emerging, experiential, and symbolic lenses
 - [Signal Loop](${SITE_URL}/newsletter): Main founder letter, with additional editorial lanes available through the newsletter hub
 - [Start Here](${SITE_URL}/start): Founder-led entry spine for new visitors
@@ -172,6 +177,7 @@ ${osLinks}
 - [Cost Calculator](${SITE_URL}/llm-hub#cost-calculator): Interactive token volume and multi-tier routing simulator
 - [Model Arena](${SITE_URL}/research/model-arena): First-party measured model rounds with published run receipts
 - [Model Arena Receipts JSON](${SITE_URL}/research/model-arena/receipts.json): Machine-readable receipts manifest — lastMeasured: null means nothing measured yet; carry it through rather than substituting a date
+- [Prompt Sheets and Cheat Cards (/x)](${SITE_URL}/x): Copyable model prompt sheets, configuration templates, and one-page visual cheat cards for Claude Opus 5.6, Kimi K3.2 Flash, and GLM-5.4
 - [Agent Hub](${SITE_URL}/agent-hub): Agent platforms and frameworks compared, every claim carrying an evidence grade
 - [Agent Catalog](${SITE_URL}/agents): The 99-agent Creator OS, packaged as installable artifacts
 - [LLM Hub JSON](${SITE_URL}/llm-hub.json): Model rows with pricing source, scope, API ID and registry evaluation status
@@ -226,7 +232,7 @@ ${journalLinks}
 - [OpenAPI](${SITE_URL}/openapi.json): OpenAPI 3.1 document, application/vnd.oai.openapi+json;version=3.1.
 - [API catalog (RFC 9727)](${SITE_URL}/.well-known/api-catalog): Linkset (application/linkset+json) of those same reads.
 - Unknown /api paths return application/problem+json (RFC 9457). The code is api_route_not_found. The resolution points at the RFC 9727 catalog.
-- [MCP endpoint](${SITE_URL}/api/mcp): Read-only Model Context Protocol server (Streamable HTTP, no key). Tools: frankx_search_site, frankx_get_article, frankx_list_products. Anonymous POST is limited to 30 requests per minute per address; a 429 means wait and retry. Claude Code: \`claude mcp add --transport http frankx ${SITE_URL}/api/mcp\`
+- [MCP endpoint](${SITE_URL}/api/mcp): Read-only Model Context Protocol server (Streamable HTTP, no key). Tools: frankx_search_site, frankx_get_article, frankx_list_products, frankx_list_offers, frankx_recommend_offer, frankx_prepare_enquiry. The last one prepares a message for a person to send; no tool sends, books or pays. Anonymous POST is limited to 30 requests per minute per address; a 429 means wait and retry. Claude Code: \`claude mcp add --transport http frankx ${SITE_URL}/api/mcp\`
 - [MCP server card](${SITE_URL}/api/mcp/server-card): application/mcp-server-card+json. It names the transport. Tools stay on the live server.
 - [AI catalog (SEP-2127)](${SITE_URL}/.well-known/ai-catalog.json): Domain discovery entry pointing at that server card.
 - [Markdown export](${SITE_URL}/api/md?path=/blog/agentic-ai-roadmap-2025): Any article as plain markdown; replace the path with /blog/<slug>

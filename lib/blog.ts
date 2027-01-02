@@ -65,6 +65,12 @@ export interface BlogPost {
   flagship?: boolean
   flagshipOrder?: number
   canonical?: string // Override canonical URL (point a duplicate at its primary)
+  noindex?: boolean // Emit robots noindex, follow and exclude from sitemap + /blog index
+  unlisted?: boolean // Hide from default /blog AI-Architect showcase (keeps live URL)
+  draft?: boolean // Exclude from public build/sitemap/index
+  lane?: 'editorial' | 'buyer-guide' | 'deals' | 'archive'
+  researchHubs?: string[]
+  estateLinks?: Array<{ site: string; label: string; url: string; reason?: string }>
 
   // AI-First Content Fields
   tldr?: string // 50-word summary for AI extraction
@@ -183,10 +189,11 @@ function buildBlogPost(slug: string, data: Record<string, any>, content: string)
 // Development deliberately bypasses this cache so MDX edits remain visible.
 let productionBlogPosts: BlogPost[] | undefined
 let productionBlogPostSummaries: BlogPostSummary[] | undefined
+let productionAllCanonicalPosts: BlogPost[] | undefined
 
-export function getAllBlogPosts(): BlogPost[] {
-  if (process.env.NODE_ENV === 'production' && productionBlogPosts) {
-    return productionBlogPosts
+function loadAllCanonicalPosts(): BlogPost[] {
+  if (process.env.NODE_ENV === 'production' && productionAllCanonicalPosts) {
+    return productionAllCanonicalPosts
   }
 
   const fileNames = fs.readdirSync(blogDirectory)
@@ -203,9 +210,52 @@ export function getAllBlogPosts(): BlogPost[] {
 
   const sortedPosts = allPostsData.sort((a, b) => (new Date(a.date) > new Date(b.date) ? -1 : 1))
   if (process.env.NODE_ENV === 'production') {
-    productionBlogPosts = sortedPosts
+    productionAllCanonicalPosts = sortedPosts
   }
   return sortedPosts
+}
+
+/**
+ * Returns every canonical non-draft slug (including unlisted/noindex archive
+ * entries) so generateStaticParams preserves 100% of working URLs at HTTP 200.
+ */
+export function getAllStaticBlogSlugs(): string[] {
+  return loadAllCanonicalPosts()
+    .filter((post) => post.draft !== true)
+    .map((post) => post.slug)
+}
+
+/**
+ * Returns indexed commercial buyer-guide and partner-deal posts for /deals.
+ */
+export function getCommercialBlogPosts(): BlogPostSummary[] {
+  return loadAllCanonicalPosts()
+    .filter(
+      (post) =>
+        post.draft !== true &&
+        post.noindex !== true &&
+        (post.lane === 'buyer-guide' || post.lane === 'deals')
+    )
+    .map(({ content: _content, ...post }) => post)
+}
+
+/**
+ * Returns public, listed, indexable editorial posts for /blog and related rails.
+ * Keeps archived/unlisted/noindexed posts live at /blog/[slug] without diluting
+ * the primary AI Architect showcase.
+ */
+export function getAllBlogPosts(): BlogPost[] {
+  if (process.env.NODE_ENV === 'production' && productionBlogPosts) {
+    return productionBlogPosts
+  }
+
+  const listedPosts = loadAllCanonicalPosts().filter(
+    (post) => post.draft !== true && post.noindex !== true && post.unlisted !== true
+  )
+  if (process.env.NODE_ENV === 'production') {
+    productionBlogPosts = listedPosts
+  }
+  return listedPosts
 }
 
 export function getAllBlogPostSummaries(): BlogPostSummary[] {

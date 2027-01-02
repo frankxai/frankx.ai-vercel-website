@@ -269,3 +269,9 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
 ]
 
 export const AUGUST_WAVE_NOTE = 'August 2026 orientation entries are compiled from public vendor reports where no harness receipt exists. Gemini 4 Argon graduated to a full first-party measured receipt in Round 6 (2026-10-14).'
+
+export {
+  WAVE_1_ARENA_SCORECARDS,
+  type BenchmarkReceiptSlot,
+  type ModelArenaScorecard,
+} from '@/data/model-arena'

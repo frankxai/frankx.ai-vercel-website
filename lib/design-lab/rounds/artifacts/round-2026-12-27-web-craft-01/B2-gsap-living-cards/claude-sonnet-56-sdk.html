@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<title>Starlight living cards: context ledger, PR gate, design contract</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Three rules that keep agent work honest","description":"Open a card to inspect the Context Ledger, the Cross-Provider PR Gate and the Living Design Contract, three Starlight capabilities."}
+</script>
+<style>
+:root{--bg:#09090b;--surface:#111114;--raise:#17171b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);--ink:#f4f4f5;--dim:#a1a1aa;--em:#10b981;--am:#f59e0b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+main{max-width:72rem;margin:0 auto;padding:max(2rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left))}
+h1{font:400 clamp(2rem,5.5vw,3.5rem)/1.08 var(--serif);letter-spacing:-.02em;max-width:18ch}
+h2{font:400 1.55rem/1.2 var(--serif)}
+h3{font-size:1rem}
+.intro{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:end;margin-bottom:2rem}
+.intro p{color:var(--dim);margin-top:.75rem;max-width:36rem}
+button{font:600 1rem/1.2 system-ui,sans-serif;min-height:44px;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--line2);background:var(--raise);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button[aria-pressed="true"]{border-color:var(--am);color:var(--am)}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+#motion-status{color:var(--dim);min-height:1.6em;margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+@media(min-width:54rem){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--hue:var(--em);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .14s var(--ease);animation:rise .38s var(--ease) both}
+.card:nth-child(2){animation-delay:.07s;--hue:var(--am)}.card:nth-child(3){animation-delay:.14s;--hue:#93c5fd}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card:has(:focus-visible){outline:2px solid var(--em);outline-offset:3px}
+.card p{color:var(--dim)}
+.fig{height:8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:.9rem;font:400 .875rem/1.9 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden}
+.fig b{font-weight:400;color:var(--hue)}
+.sheen{position:absolute;z-index:-1;width:26rem;height:26rem;left:0;top:0;margin:-13rem;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.09),transparent);opacity:0;pointer-events:none;transform:translate(var(--mx),var(--my));transition:opacity .15s}
+.open{margin-top:auto;align-self:start}
+.open::after{content:"";position:absolute;inset:0}
+.open:focus-visible{outline:none}
+dialog{margin:auto;width:min(44rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);border:0;padding:0;background:transparent;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(3,3,5,.78)}
+.panel{position:relative;max-height:calc(100dvh - 1.5rem)}
+.shell{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line2);border-radius:18px;transform-origin:0 0}
+.body{position:relative;overflow:auto;max-height:calc(100dvh - 1.5rem);padding:1.5rem}
+.body header{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:1rem}
+.body h2{margin:0}
+.body p{color:var(--dim);margin-bottom:1rem}
+.body h3{margin:1.25rem 0 .6rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+ul.log{list-style:none;font:400 .9rem/1.5 var(--mono);border-top:1px solid var(--line)}
+ul.log li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.out{border-left:3px solid var(--am);padding:.6rem .9rem;background:var(--bg)}
+.out.pass{border-color:var(--em)}
+label.check{display:flex;gap:.75rem;align-items:center;min-height:44px}
+label.check input{width:1.25rem;height:1.25rem;accent-color:var(--em)}
+@media(hover:hover) and (pointer:fine){button:hover{background:#222228}.card:hover{border-color:var(--line2)}.card:hover .sheen{opacity:1}}
+@media(prefers-reduced-motion:reduce){.card{transform:none!important;animation:none!important;transition:none!important}.sheen{display:none}}
+.still .card{transform:none!important;animation:none!important;transition:none!important}
+.still .sheen{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <div><h1>Three rules that keep agent work honest</h1><p>Open a card to inspect it and try the rule with example data.</p></div>
+    <button type="button" id="motion" aria-pressed="false">Preview reduced motion</button>
+  </div>
+  <p id="motion-status" role="status"></p>
+  <div class="grid">
+    <article class="card"><span class="sheen" aria-hidden="true"></span>
+      <h2>Context Ledger</h2>
+      <p>Decisions and claims live in a file every agent reads, so a new session starts from the record.</p>
+      <div class="fig" aria-hidden="true"><b>ruled</b> &nbsp;&nbsp;&nbsp;waitlist first<br><b>measured</b> 12 tests pass<br><b>open</b> &nbsp;&nbsp;&nbsp;&nbsp;price</div>
+      <button type="button" class="open" data-key="ledger" aria-haspopup="dialog" aria-expanded="false">Inspect the ledger</button>
+    </article>
+    <article class="card"><span class="sheen" aria-hidden="true"></span>
+      <h2>Cross-Provider PR Gate</h2>
+      <p>A pull request merges only after a different provider has reviewed the exact commit.</p>
+      <div class="fig" aria-hidden="true">author &nbsp;&nbsp;provider A<br>reviewer provider B<br>commit &nbsp;&nbsp;<b>same as reviewed</b></div>
+      <button type="button" class="open" data-key="gate" aria-haspopup="dialog" aria-expanded="false">Try the gate</button>
+    </article>
+    <article class="card"><span class="sheen" aria-hidden="true"></span>
+      <h2>Living Design Contract</h2>
+      <p>Interface rules written as checks an agent can run before a person looks at the page.</p>
+      <div class="fig" aria-hidden="true">body text <b>16px or more</b><br>targets &nbsp;&nbsp;<b>44px or more</b><br>motion &nbsp;&nbsp;&nbsp;<b>can be still</b></div>
+      <button type="button" class="open" data-key="design" aria-haspopup="dialog" aria-expanded="false">Check a design</button>
+    </article>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="panel"><div class="shell" id="shell"></div>
+    <div class="body" id="body">
+      <header><h2 id="dlg-title">Card details</h2><button type="button" id="close">Close</button></header>
+      <div id="content"></div>
+    </div>
+  </div>
+</dialog>
+<template id="t-ledger">
+  <p>Each line says where it came from: ruled by the owner, measured by a command, or still open. Open items stay open until someone answers them.</p>
+  <h3>Filter the example record</h3>
+  <div class="row" role="group" aria-label="Filter entries">
+    <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ruled" aria-pressed="false">Ruled</button><button type="button" data-filter="measured" aria-pressed="false">Measured</button><button type="button" data-filter="open" aria-pressed="false">Open</button>
+  </div>
+  <ul class="log">
+    <li data-tag="ruled">Ruled: publish a waitlist before any checkout</li>
+    <li data-tag="measured">Measured: test run attached, 12 of 12 pass</li>
+    <li data-tag="ruled">Ruled: one branch per agent</li>
+    <li data-tag="open">Open: price of the paid tier</li>
+  </ul>
+  <p role="status" data-out>Showing 4 of 4 entries.</p>
+</template>
+<template id="t-gate">
+  <p>Provider A wrote this example change at commit 4f1c. Pick who reviews it, or push again.</p>
+  <div class="row">
+    <button type="button" data-gate="self">Review as provider A</button><button type="button" data-gate="other">Review as provider B</button><button type="button" data-gate="push">Push a new commit</button>
+  </div>
+  <p class="out" role="status" data-out>Blocked: no review yet.</p>
+</template>
+<template id="t-design">
+  <p>Tick what an example page satisfies. The contract passes only when every check holds.</p>
+  <label class="check"><input type="checkbox"> Body text is at least 16px</label>
+  <label class="check"><input type="checkbox"> Every control is at least 44px tall</label>
+  <label class="check"><input type="checkbox"> Keyboard focus is visible</label>
+  <label class="check"><input type="checkbox"> A still version exists for reduced motion</label>
+  <p class="out" role="status" data-out>Not passing: 0 of 4 checks hold.</p>
+</template>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement,dlg=$('dlg'),shell=$('shell'),body=$('body'),content=$('content');
+var media=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
+var preview=false,trigger=null,closing=false,anims=[];
+function still(){return preview||media.matches}
+function describe(){$('motion-status').textContent=media.matches?'Reduced motion is on in your system settings. Cards open instantly.':preview?'Reduced motion preview is on. Cards open instantly, without sheen or tilt.':'Live motion is on.'}
+$('motion').addEventListener('click',function(){
+  preview=!preview;this.setAttribute('aria-pressed',preview);root.classList.toggle('still',preview);describe();
+});
+media.addEventListener('change',describe);describe();
+
+/* FLIP: the shell starts at the card's rectangle and travels to its own; only transform and opacity move. */
+function flip(card,reverse){
+  anims.forEach(function(a){a.cancel()});anims=[];
+  if(still()||!shell.animate)return null;
+  var a=card.getBoundingClientRect(),b=shell.getBoundingClientRect();
+  var from='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+  var frames=[{transform:from},{transform:'none'}],fade=[{opacity:0},{opacity:0,offset:.45},{opacity:1}];
+  var opt={duration:reverse?240:340,easing:'cubic-bezier(.2,.8,.2,1)',direction:reverse?'reverse':'normal',fill:'both'};
+  anims=[shell.animate(frames,opt),body.animate(fade,opt)];
+  return anims[0];
+}
+function open(btn){
+  trigger=btn;closing=false;
+  var card=btn.closest('.card');
+  $('dlg-title').textContent=card.querySelector('h2').textContent;
+  content.replaceChildren($('t-'+btn.dataset.key).content.cloneNode(true));
+  btn.setAttribute('aria-expanded','true');
+  dlg.showModal();body.scrollTop=0;$('close').focus();
+  flip(card,false);
+}
+function finish(){
+  dlg.close();anims.forEach(function(a){a.cancel()});anims=[];closing=false;
+  trigger.setAttribute('aria-expanded','false');trigger.focus();
+}
+function close(){
+  if(closing||!dlg.open)return;closing=true;
+  var a=flip(trigger.closest('.card'),true);
+  if(a)a.finished.then(finish,function(){});else finish();
+}
+document.querySelectorAll('.open').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+$('close').addEventListener('click',close);
+dlg.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close()}});
+dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+
+var reviewed=false;
+content.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var out=content.querySelector('[data-out]');
+  if(b.dataset.filter){
+    var f=b.dataset.filter,n=0,items=content.querySelectorAll('li');
+    items.forEach(function(li){li.hidden=f!=='all'&&li.dataset.tag!==f;if(!li.hidden)n++});
+    content.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    out.textContent='Showing '+n+' of '+items.length+' entries.';
+  }else if(b.dataset.gate){
+    var g=b.dataset.gate,msg;
+    if(g==='self'){reviewed=false;msg='Blocked: the author cannot review their own change.'}
+    else if(g==='other'){reviewed=true;msg='Passed: provider B reviewed this commit. It can merge.'}
+    else{msg=reviewed?'Blocked: a new commit voided the earlier review.':'Blocked: the new commit has no review.';reviewed=false}
+    out.textContent=msg;out.classList.toggle('pass',reviewed);
+  }
+});
+content.addEventListener('change',function(){
+  var boxes=content.querySelectorAll('input'),n=content.querySelectorAll('input:checked').length,out=content.querySelector('[data-out]');
+  out.textContent=(n===boxes.length?'Passing: ':'Not passing: ')+n+' of '+boxes.length+' checks hold.';
+  out.classList.toggle('pass',n===boxes.length);
+});
+
+document.querySelectorAll('.card').forEach(function(card){
+  var sheen=card.querySelector('.sheen');
+  card.addEventListener('animationend',function(){card.style.animation='none'});
+  card.addEventListener('pointermove',function(e){
+    if(!fine.matches||still())return;
+    var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    sheen.style.setProperty('--mx',x+'px');sheen.style.setProperty('--my',y+'px');
+    card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+    card.style.setProperty('--ry',((x/r.width-.5)*4).toFixed(2)+'deg');
+    card.style.setProperty('--rx',((.5-y/r.height)*4).toFixed(2)+'deg');
+  });
+  card.addEventListener('pointerleave',function(){card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+});
+})();
+</script>
+</body>
+</html>
