@@ -170,13 +170,13 @@ function FeaturedTrack({ track }: { track: FeaturedTrackData }) {
 // pairing aloud before changing them.
 const heroVerbs = ['Build', 'Design', 'Architect']
 const heroTails = [
-  'a world you can hear.',
+  'intelligence that compounds.',
   'a studio for late nights.',
   'a home for your stories.',
   'a room for a loud idea.',
 ]
 
-const heroOutcome = 'Songs, stories and experiments from Amsterdam.'
+const heroOutcome = 'Explore your highest-leverage AI move.'
 
 // Serif italic on a two-stop emerald→cyan wash is the premium tell.
 const heroVerbClassName =
@@ -457,7 +457,7 @@ function Hero({ featuredTrack }: { featuredTrack?: FeaturedTrackData }) {
 
               <h1
                 className="max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-6xl"
-                aria-label="Build a world you can hear."
+                aria-label="Build intelligence that compounds."
               >
                 <SplitFlipLine
                   text={heroVerbs[phraseIndex % heroVerbs.length]}

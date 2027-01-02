@@ -114,11 +114,11 @@ export function homepageMarkdown(): string {
 
   return `# FrankX
 
-Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.
+Frank Riemer is an AI Architect in Amsterdam. The same studio publishes music, books, and field guides for people making things with AI.
 
-Build a world you can hear.
+Build intelligence that compounds.
 
-Songs, stories and experiments from Amsterdam.
+Explore your highest-leverage AI move.
 
 Frank makes music with friends, writes books and imagines worlds like Arcanea. Listen to Star Show Us or explore his work in architecture. He previously worked at Oracle. FrankX is a personal project and is not affiliated with Oracle.
 

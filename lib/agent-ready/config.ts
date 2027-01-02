@@ -12,7 +12,7 @@ const config: SiteConfig = {
   "id": "frankx",
   "name": "FrankX",
   "canonical": "https://www.frankx.ai",
-  "summary": "Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.",
+  "summary": "Frank Riemer is an AI Architect in Amsterdam. The same studio publishes music, books, and field guides for people making things with AI.",
   "summarySource": "measured:meta-description",
   "audience": "AI architects, ambitious creators, founders, and agentic operators",
   "status": "live",
