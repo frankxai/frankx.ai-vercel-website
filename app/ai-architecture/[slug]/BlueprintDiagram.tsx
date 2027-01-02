@@ -18,6 +18,7 @@ import {
   BackgroundVariant,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { withFlowHandles, withoutLoops } from '@/components/ai-architecture/edge-handles'
 import { cn } from '@/lib/utils'
 import {
   Database,
@@ -198,11 +199,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
       {/* Connection Handles */}
       <Handle
         type="target"
+        id="top"
         position={Position.Top}
         className="!bg-white/40 !border-white/60 !w-3 !h-3 !-top-1.5 transition-all hover:!scale-125 hover:!bg-white/80"
       />
       <Handle
         type="target"
+        id="left"
         position={Position.Left}
         className="!bg-white/40 !border-white/60 !w-3 !h-3 !-left-1.5 transition-all hover:!scale-125 hover:!bg-white/80"
       />
@@ -253,11 +256,13 @@ function ArchitectureNode({ data, selected }: NodeProps<Node<ArchitectureNodeDat
 
       <Handle
         type="source"
+        id="bottom"
         position={Position.Bottom}
         className="!bg-white/40 !border-white/60 !w-3 !h-3 !-bottom-1.5 transition-all hover:!scale-125 hover:!bg-white/80"
       />
       <Handle
         type="source"
+        id="right"
         position={Position.Right}
         className="!bg-white/40 !border-white/60 !w-3 !h-3 !-right-1.5 transition-all hover:!scale-125 hover:!bg-white/80"
       />
@@ -280,7 +285,7 @@ function calculateNodePositions(components: BlueprintComponent[], flows: Bluepri
     outgoing[c.id] = []
   })
 
-  flows.forEach(f => {
+  withoutLoops(flows).forEach(f => {
     if (outgoing[f.from]) outgoing[f.from].push(f.to)
     if (incoming[f.to]) incoming[f.to].push(f.from)
   })
@@ -512,7 +517,7 @@ export function BlueprintDiagram({ components, flows, title, className }: Bluepr
       }
     }
 
-    return { initialNodes, initialEdges, flowPath }
+    return { initialNodes, initialEdges: withFlowHandles(initialEdges, initialNodes), flowPath }
   }, [components, flows])
 
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes)
