@@ -36,6 +36,14 @@ export default function OrganizationJsonLd() {
           '@type': 'Organization',
           '@id': `${siteConfig.url}/#organization`
         },
+        about: {
+          '@id': `${siteConfig.url}/#frank-riemer`
+        },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${siteConfig.url}/search?q={search_term_string}`,
+          'query-input': 'required name=search_term_string'
+        },
         inLanguage: 'en-US'
       }
     ]

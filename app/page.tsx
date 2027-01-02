@@ -1,16 +1,15 @@
 import HomePageElite from '@/components/home/HomePageElite'
 import { getPublishedBooks } from '@/app/books/lib/books-registry'
-import JsonLd, { FAQPageJsonLd } from '@/components/seo/JsonLd'
+import { FAQPageJsonLd } from '@/components/seo/JsonLd'
 import { bookReviews } from '@/data/book-reviews'
 import { homepageFeaturedRelease } from '@/data/homepage-featured-release'
 import { getAllBlogPosts } from '@/lib/blog'
-import { createMetadata, siteConfig } from '@/lib/seo'
-import { socialLinks } from '@/lib/social-links'
+import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'FrankX · Music, books and imagined worlds by Frank Riemer',
+  title: 'Frank Riemer, AI Architect',
   description:
-    "Frank Riemer's Amsterdam studio for music, books, illustrated worlds and field guides for people making things with AI.",
+    "Frank Riemer is an AI Architect in Amsterdam. The same studio publishes music, books, and field guides for people making things with AI.",
   keywords: [
     'Frank Riemer',
     'FrankX',
@@ -34,70 +33,6 @@ export const metadata = createMetadata({
   ],
   path: '/',
 })
-
-const siteUrl = siteConfig.url
-
-const websiteSchema = {
-  '@id': `${siteUrl}/#website`,
-  name: 'FrankX',
-  alternateName: ['FrankX.AI', 'Frank Riemer'],
-  url: siteUrl,
-  description:
-    'Frank Riemer’s independent studio in Amsterdam, home to original music, books, illustrated worlds and field guides.',
-  publisher: {
-    '@id': `${siteUrl}/#organization`,
-  },
-  about: {
-    '@id': `${siteUrl}/#frank-riemer`,
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${siteUrl}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-}
-const personSchema = {
-  '@id': `${siteUrl}/#frank-riemer`,
-  name: 'Frank Riemer',
-  jobTitle: 'AI Architect and Creator',
-  url: `${siteUrl}/frank-riemer`,
-  image: `${siteUrl}/images/portraits/frank-presenting-oracle-2025.jpg`,
-  mainEntityOfPage: {
-    '@id': `${siteUrl}/frank-riemer`,
-  },
-  alumniOf: {
-    '@type': 'Organization',
-    name: 'Oracle',
-  },
-  brand: {
-    '@id': `${siteUrl}/#organization`,
-  },
-  sameAs: [socialLinks.linkedin, socialLinks.github, socialLinks.suno, socialLinks.twitter],
-  knowsAbout: [
-    'AI Architecture',
-    'Personal AI Operating Systems',
-    'AI Creator Systems',
-    'AI Music Creation',
-    'Agentic Workflows',
-    'Multi-Agent Systems',
-    'Creator Education',
-    'Creative Technology',
-  ],
-}
-
-const organizationSchema = {
-  '@id': `${siteUrl}/#organization`,
-  name: 'FrankX',
-  alternateName: 'FrankX.AI',
-  url: siteUrl,
-  logo: `${siteUrl}/images/brand/logo-full.png`,
-  founder: {
-    '@id': `${siteUrl}/#frank-riemer`,
-  },
-  sameAs: [socialLinks.linkedin, socialLinks.github, socialLinks.suno],
-  description:
-    'Frank Riemer shares original music, books, storyboards and practical field guides from Amsterdam.',
-}
 
 const homepageFAQs = [
   {
@@ -178,9 +113,6 @@ export default function Page() {
         libraryBooks={libraryBooks}
         featuredTrack={homepageFeaturedRelease}
       />
-      <JsonLd type="WebSite" data={websiteSchema} />
-      <JsonLd type="Person" data={personSchema} />
-      <JsonLd type="Organization" data={organizationSchema} />
       <FAQPageJsonLd faqs={homepageFAQs} id="homepage-faq" />
     </>
   )
