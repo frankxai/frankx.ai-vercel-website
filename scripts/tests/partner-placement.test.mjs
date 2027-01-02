@@ -106,6 +106,12 @@ test('link check accepts a referral id that a vendor reads on one hop and then r
   assert.equal((await followIssuedLink('https://go.example/me', 'via=me', { fetcher: fetcher(404) })).ok, false)
 })
 
+test('a readable id matches our whole value only', () => {
+  assert.equal(carriesOurId('https://vendor.example/?a=1&via=me', 'via=me'), true)
+  assert.equal(carriesOurId('https://vendor.example/?via=me2', 'via=me'), false)
+  assert.equal(carriesOurId('https://vendor.example/?not_via=me', 'via=me'), false)
+})
+
 test('a fingerprinted id matches our value only', () => {
   const sha256 = createHash('sha256').update('ours').digest('hex')
   assert.equal(carriesOurId('https://vendor.example/?partner=ours', 'partner=', sha256), true)

@@ -55,9 +55,10 @@ export function registryHealth(programs, { now = new Date(), warnDays = 10 } = {
  */
 export function carriesOurId(href, marker, sha256 = null) {
   if (!marker) return false
-  if (!sha256) return href.includes(marker)
-  const value = new URL(href).searchParams.get(marker.replace(/=$/, ''))
-  return Boolean(value) && createHash('sha256').update(value).digest('hex') === sha256
+  const [name, ownId] = marker.split('=')
+  const value = new URL(href).searchParams.get(name)
+  if (!value) return false
+  return sha256 ? createHash('sha256').update(value).digest('hex') === sha256 : value === ownId
 }
 
 /** Follow redirects by hand, because the referral id can sit on any hop and not only on the last one. */
