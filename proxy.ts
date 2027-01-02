@@ -11,6 +11,16 @@ const deAvailablePages = ['/valentines-day']
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Apex host, when it reaches the app, permanently consolidates on www.
+  // Live 307s today are issued by the Vercel domain setting, which this
+  // branch cannot change. See docs/seo-aeo-week1.md.
+  if (request.nextUrl.hostname === 'frankx.ai') {
+    const url = request.nextUrl.clone()
+    url.hostname = 'www.frankx.ai'
+    url.protocol = 'https:'
+    return NextResponse.redirect(url, 308)
+  }
+
   const varyByAccept = (response: NextResponse): NextResponse => {
     const vary = response.headers.get('vary')
     if (!vary) response.headers.set('vary', 'Accept')

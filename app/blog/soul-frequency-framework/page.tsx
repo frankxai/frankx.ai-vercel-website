@@ -13,7 +13,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { contentLicense, defaultOpenGraphImages, siteConfig } from "@/lib/seo";
-import { socialLinks } from "@/lib/social-links";
+import { articleAuthorJsonLd } from "@/lib/frank-person";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/blog/soul-frequency-framework` },
@@ -104,25 +104,7 @@ export default function SoulFrequencyFramework() {
     description:
       "Map the creative signature AI should amplify across your brand, family, and leadership. A conscious approach to AI that honors human values and creativity.",
     image: [`${siteConfig.url}${siteConfig.ogImage}`],
-    author: {
-      "@type": "Person",
-      name: "Frank Riemer",
-      url: siteConfig.url,
-      jobTitle: "AI Architect",
-      description:
-        "Former Oracle AI architect and independent FrankX builder focused on agentic AI systems and creator operating systems.",
-      alumniOf: {
-        "@type": "Organization",
-        name: "Oracle",
-      },
-      sameAs: [
-        socialLinks.x,
-        socialLinks.linkedin,
-        socialLinks.github,
-        socialLinks.youtube,
-        socialLinks.instagram,
-      ],
-    },
+    author: articleAuthorJsonLd(siteConfig.url),
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
