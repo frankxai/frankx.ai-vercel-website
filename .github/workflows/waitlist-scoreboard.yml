@@ -1,11 +1,19 @@
 name: waitlist-scoreboard
 # Daily read-only count of operator lab signups, posted to the run summary.
-# Needs repository secrets KV_REST_API_URL and KV_REST_API_READ_ONLY_TOKEN (Frank adds them).
-# No addresses are printed: only counts by day, source, campaign, price band and urgency.
+# Calls GET /api/waitlist/scoreboard on the deployed site with the dedicated
+# WAITLIST_SCOREBOARD_TOKEN repository secret. The Upstash database token stays
+# in the app's Vercel environment and is never copied into GitHub.
+# No addresses are printed. Below the product's publicCountThreshold the route
+# withholds counts and breakdowns, so a public run log never exposes a small count.
 on:
   schedule:
     - cron: '15 7 * * *'
   workflow_dispatch:
+    inputs:
+      productId:
+        description: Product to count
+        required: false
+        default: starlight-academy-operator-lab
 permissions:
   contents: read
 jobs:
@@ -13,14 +21,46 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.repository == 'frankxai/frankx.ai-vercel-website' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: '22'
       - name: Scoreboard
         env:
-          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
-          KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
-        run: node scripts/waitlist/scoreboard.mjs starlight-academy-operator-lab
+          SCOREBOARD_TOKEN: ${{ secrets.WAITLIST_SCOREBOARD_TOKEN }}
+          PRODUCT_ID: ${{ inputs.productId || 'starlight-academy-operator-lab' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SCOREBOARD_TOKEN" ]; then
+            echo "waitlist-scoreboard: repository secret WAITLIST_SCOREBOARD_TOKEN is not set. Nothing was read." >&2
+            exit 2
+          fi
+          if ! [[ "$PRODUCT_ID" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]]; then
+            echo "waitlist-scoreboard: invalid productId '$PRODUCT_ID'." >&2
+            exit 2
+          fi
+          body_file="$RUNNER_TEMP/scoreboard.md"
+          status=$(curl -sS -o "$body_file" -w '%{http_code}' \
+            -H "Authorization: Bearer $SCOREBOARD_TOKEN" \
+            -H 'Accept: text/markdown' \
+            --max-time 30 \
+            "https://www.frankx.ai/api/waitlist/scoreboard?productId=$PRODUCT_ID")
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "waitlist-scoreboard: route answered HTTP $status. No numbers reported." >&2
+            printf 'waitlist-scoreboard: response: ' >&2
+            head -c 200 "$body_file" | tr '\r\n' '  ' >&2 || true
+            echo >&2
+            exit 1
+          fi
+          if ! grep -q '^## Waitlist scoreboard: ' "$body_file"; then
+            echo "waitlist-scoreboard: response did not look like a scoreboard. No numbers reported." >&2
+            exit 1
+          fi
+          # The route escapes visitor-controlled source and UTM text; stopping workflow
+          # command parsing around the print is a second layer so nothing in the body
+          # can be read as a runner annotation or log command.
+          stop_token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$stop_token"
+          cat "$body_file"
+          echo
+          echo "::$stop_token::"
+          {
+            echo
+            cat "$body_file"
+          } >> "$GITHUB_STEP_SUMMARY"
