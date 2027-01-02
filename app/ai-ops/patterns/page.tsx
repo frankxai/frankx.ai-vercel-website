@@ -9,7 +9,7 @@ const patterns = [
     num: 1,
     name: 'Unified LLM Gateway',
     desc: 'Route all LLM calls through a single gateway for cost control, rate limiting, and provider failover.',
-    tools: 'LiteLLM, Portkey, Martian, OCI GenAI',
+    tools: 'LiteLLM, Portkey, Martian, Cloudflare AI Gateway',
     icon: Shield,
     color: '#f59e0b',
     code: `# LiteLLM proxy config
@@ -20,7 +20,7 @@ model_list:
   - model_name: command-a
     litellm_params:
       model: cohere/command-a
-      api_base: https://genai.oci.example.com`,
+      api_base: https://gateway.example.com`,
   },
   {
     num: 2,
@@ -43,7 +43,7 @@ def route(query):
     num: 3,
     name: 'Memory-Augmented Agents',
     desc: 'Persistent memory across sessions using vector storage and knowledge graphs.',
-    tools: 'Mem0, Graphiti, Oracle AI DB 26ai',
+    tools: 'Mem0, Graphiti, pgvector',
     icon: Database,
     color: '#3b82f6',
     code: `# Mem0 integration
@@ -57,7 +57,7 @@ m.add("User prefers RAG over fine-tuning",
     num: 4,
     name: 'Observability Pipeline',
     desc: 'End-to-end tracing from user query through retrieval, generation, and response.',
-    tools: 'Langfuse, LangSmith, Arize, OCI Monitoring',
+    tools: 'Langfuse, LangSmith, Arize, OpenTelemetry',
     icon: Eye,
     color: '#a855f7',
     code: `# Langfuse trace
@@ -73,9 +73,9 @@ gen = trace.generation(
     num: 5,
     name: 'Multi-Agent Orchestration',
     desc: 'Coordinate specialized agents with structured communication and shared context.',
-    tools: 'LangGraph, CrewAI, Oracle ADK, Agent Spec',
+    tools: 'LangGraph, CrewAI, A2A',
     icon: Cpu,
-    color: '#C74634',
+    color: '#10b981',
     code: `# LangGraph state machine
 from langgraph.graph import StateGraph
 graph = StateGraph(AgentState)
@@ -89,17 +89,17 @@ graph.add_edge("writer", "reviewer")`,
     num: 6,
     name: 'Production RAG Pipeline',
     desc: 'Enterprise RAG with hybrid search, reranking, and quality evaluation.',
-    tools: 'Cohere Embed 4, Rerank 3.5, AI DB 26ai',
+    tools: 'Cohere Embed 4, Rerank 3.5, Postgres with pgvector',
     icon: Zap,
     color: '#06b6d4',
-    code: `-- Oracle AI Database 26ai Hybrid Search
+    code: `-- Postgres hybrid search: pgvector plus full-text
 SELECT id, title,
-  (0.7 * (1 - VECTOR_DISTANCE(emb, :qvec, COSINE))
-   + 0.3 * SCORE(1)) AS hybrid_score
+  (0.7 * (1 - (emb <=> :qvec))
+   + 0.3 * ts_rank(tsv, plainto_tsquery(:kw))) AS hybrid_score
 FROM documents
-WHERE CONTAINS(content, :kw, 1) > 0
+WHERE tsv @@ plainto_tsquery(:kw)
 ORDER BY hybrid_score DESC
-FETCH FIRST 10 ROWS ONLY;`,
+LIMIT 10;`,
   },
 ]
 

@@ -1,0 +1,22 @@
+{
+  "schema": "vis.provenance.v1",
+  "brand": "sis",
+  "asset": "/images/starlight-uplevel/stellar-context-architecture-20270102.jpg",
+  "surface": "frankx.ai/starlight",
+  "sha256": "2cf63bf8f0e427ddb82a1a00000bb6c0d8c15378e0623ff321c7d86abd84e9eb",
+  "bytes": 455347,
+  "format": "jpeg",
+  "dimensions": "1344x756",
+  "prompt": "16:9 sculptural editorial photograph of seven vertically aligned smoked-glass and crystal orbital plates in deep cosmic slate gallery, cool starlight vertical shaft with cyan/sapphire refractions, subtle grain, zero text, dark left negative space.",
+  "negative_prompt": null,
+  "provider": "antigravity",
+  "model": "Nano Banana (antigravity/image-generator)",
+  "seed": null,
+  "settings": { "aspect_ratio": "16:9" },
+  "generated_at": "2027-01-02T05:00:38.8891809Z",
+  "agent": { "coding_agent": "antigravity", "session_ref": null },
+  "evaluation": { "visual_score": "29/30 (inspected by planner)", "appearance_approved": false },
+  "rights_status": "generated-owned",
+  "ledger_ref": "starlight/logs/image-generation-ledger.jsonl, assetId stellar-context-architecture-20270102",
+  "notes": "Sidecar written by Claude (claude-fable-5-2) on 2027-01-02 from the existing ledger row; the file hash was checked against it. Seed, negative prompt and session were not recorded at generation time. Zero baked-in text; typography is set in HTML."
+}

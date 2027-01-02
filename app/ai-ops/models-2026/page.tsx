@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Globe, ExternalLink, TrendingUp, DollarSign, Cpu, Zap, Crown, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ExternalLink, TrendingUp, DollarSign, Cpu, Zap, Crown, ArrowUpRight } from 'lucide-react'
 
 const frontierModels = [
   {
@@ -161,19 +161,6 @@ const externalResources = [
   { name: 'SWE-bench Verified', url: 'https://www.swebench.com/', description: 'Real-world software engineering task evaluation' },
   { name: 'Artificial Analysis', url: 'https://artificialanalysis.ai/', description: 'Independent speed, quality, and pricing benchmarks' },
   { name: 'SEAL Leaderboards', url: 'https://scale.com/leaderboard', description: 'Scale AI expert evaluations across enterprise tasks' },
-]
-
-const ociModels = [
-  { name: 'Cohere Command A Reasoning', provider: 'Cohere', context: '256K', useCase: 'Complex reasoning', eu: true },
-  { name: 'Cohere Command A Vision', provider: 'Cohere', context: '256K', useCase: 'Multimodal', eu: true },
-  { name: 'Cohere Embed 4', provider: 'Cohere', context: '-', useCase: 'Multimodal embeddings', eu: true },
-  { name: 'Cohere Rerank 3.5', provider: 'Cohere', context: '-', useCase: 'Search relevance', eu: true },
-  { name: 'Llama 4 Maverick', provider: 'Meta', context: '256K', useCase: 'Agentic, MoE', eu: false },
-  { name: 'Llama 4 Scout', provider: 'Meta', context: '10M', useCase: 'Efficient agentic', eu: false },
-  { name: 'Grok 4.1 Fast', provider: 'xAI', context: '2M', useCase: 'Long context, agentic', eu: false },
-  { name: 'Grok Code Fast 1', provider: 'xAI', context: '-', useCase: 'Coding specialist', eu: false },
-  { name: 'Gemini 2.5 Pro', provider: 'Google', context: '1M', useCase: 'Complex multimodal', eu: false },
-  { name: 'Gemini 2.5 Flash-Lite', provider: 'Google', context: '-', useCase: 'Budget, high-volume', eu: false },
 ]
 
 export default function Models2026Page() {
@@ -426,41 +413,6 @@ export default function Models2026Page() {
                 </motion.a>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* OCI GenAI Catalog */}
-        <section className="py-16 px-6 border-t border-white/5">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold mb-2">OCI GenAI Model Catalog</h2>
-            <p className="text-white/40 text-sm mb-8">Available via Oracle Cloud GenAI Service for enterprise deployment</p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="border-b border-white/10">
-                    <th className="pb-4 pr-6 text-sm font-medium text-white/50">Model</th>
-                    <th className="pb-4 pr-6 text-sm font-medium text-white/50">Provider</th>
-                    <th className="pb-4 pr-6 text-sm font-medium text-white/50">Context</th>
-                    <th className="pb-4 pr-6 text-sm font-medium text-white/50">Primary Use Case</th>
-                    <th className="pb-4 text-sm font-medium text-white/50">EU</th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  {ociModels.map(m => (
-                    <tr key={m.name} className="border-b border-white/5">
-                      <td className="py-3 pr-6 font-medium text-white">{m.name}</td>
-                      <td className="py-3 pr-6 text-white/60">{m.provider}</td>
-                      <td className="py-3 pr-6 text-white/40 font-mono">{m.context}</td>
-                      <td className="py-3 pr-6 text-white/40">{m.useCase}</td>
-                      <td className="py-3">{m.eu ? <Globe className="w-4 h-4 text-[#10b981]" /> : <span className="text-white/20">-</span>}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-xs text-white/20">
-              Verify current model availability at docs.oracle.com/iaas/Content/generative-ai/pretrained-models.htm
-            </p>
           </div>
         </section>
 
