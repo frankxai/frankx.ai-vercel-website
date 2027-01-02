@@ -6,11 +6,11 @@ import Link from 'next/link'
 import { ArrowLeft, Monitor, GitBranch, Database, Eye, Shield } from 'lucide-react'
 
 const layers = [
-  { num: 5, name: 'Interface', desc: 'User interaction layer', tools: 'Open WebUI, LibreChat, Custom Apps', icon: Monitor, color: '#C74634' },
-  { num: 4, name: 'Orchestration', desc: 'Agent coordination and routing', tools: 'LangGraph, CrewAI, AutoGen, Oracle ADK', icon: GitBranch, color: '#a855f7' },
-  { num: 3, name: 'Memory', desc: 'Knowledge persistence and retrieval', tools: 'Mem0, Graphiti, Qdrant, Oracle AI DB 26ai', icon: Database, color: '#3b82f6' },
-  { num: 2, name: 'Observability', desc: 'Monitoring, traces, and evaluation', tools: 'Langfuse, LangSmith, Arize, OCI Monitoring', icon: Eye, color: '#10b981' },
-  { num: 1, name: 'Gateway', desc: 'Unified API routing and cost control', tools: 'LiteLLM, Portkey, Martian, OCI GenAI', icon: Shield, color: '#f59e0b' },
+  { num: 5, name: 'Interface', desc: 'User interaction layer', tools: 'Open WebUI, LibreChat, Custom Apps', icon: Monitor, color: '#10b981' },
+  { num: 4, name: 'Orchestration', desc: 'Agent coordination and routing', tools: 'LangGraph, CrewAI, AutoGen, A2A', icon: GitBranch, color: '#a855f7' },
+  { num: 3, name: 'Memory', desc: 'Knowledge persistence and retrieval', tools: 'Mem0, Graphiti, Qdrant, pgvector', icon: Database, color: '#3b82f6' },
+  { num: 2, name: 'Observability', desc: 'Monitoring, traces, and evaluation', tools: 'Langfuse, LangSmith, Arize, OpenTelemetry', icon: Eye, color: '#10b981' },
+  { num: 1, name: 'Gateway', desc: 'Unified API routing and cost control', tools: 'LiteLLM, Portkey, Martian, Cloudflare AI Gateway', icon: Shield, color: '#f59e0b' },
 ]
 
 const architectures = [
@@ -29,13 +29,13 @@ const architectures = [
   {
     name: 'Enterprise Stack',
     desc: 'For organizations with compliance requirements',
-    components: ['OCI GenAI (managed)', 'Oracle AI DB 26ai (vectors)', 'OCI AI Blueprints (inference)', 'OCI Monitoring (observability)'],
+    components: ['Managed models from your cloud provider', 'Postgres with pgvector (vectors)', 'vLLM on Kubernetes (inference)', 'OpenTelemetry (observability)'],
     cost: '$500 - $50K/mo',
   },
   {
     name: 'Sovereign Stack',
     desc: 'For regulated industries and governments',
-    components: ['Dedicated AI Clusters (private)', 'Air-gapped OCI region', 'Self-hosted vLLM', 'Enterprise audit logging'],
+    components: ['Dedicated AI Clusters (private)', 'Air-gapped region or own hardware', 'Self-hosted vLLM', 'Enterprise audit logging'],
     cost: '$10K - $500K/mo',
   },
 ]
@@ -123,7 +123,7 @@ export default function ArchitecturePage() {
                   <ul className="space-y-2 mb-4">
                     {arch.components.map(c => (
                       <li key={c} className="flex items-center gap-2 text-sm text-white/60">
-                        <span className="w-1 h-1 rounded-full bg-[#C74634]" /> {c}
+                        <span className="w-1 h-1 rounded-full bg-[#10b981]" /> {c}
                       </li>
                     ))}
                   </ul>

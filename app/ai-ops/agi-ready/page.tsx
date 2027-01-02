@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, Brain, Database, Zap, Clock, Cpu, Sparkles } from 'lucide-react'
 
 const memoryLayers = [
-  { name: 'Working Memory', purpose: 'Active task context', retention: 'Seconds-minutes', speed: 'O(1)', icon: Zap, color: '#C74634' },
+  { name: 'Working Memory', purpose: 'Active task context', retention: 'Seconds-minutes', speed: 'O(1)', icon: Zap, color: '#10b981' },
   { name: 'Episodic Memory', purpose: 'Specific experiences', retention: 'Days-months', speed: 'O(log n)', icon: Clock, color: '#f59e0b' },
   { name: 'Semantic Memory', purpose: 'General knowledge', retention: 'Permanent', speed: 'O(log n)', icon: Database, color: '#3b82f6' },
   { name: 'Procedural Memory', purpose: 'Skills & methods', retention: 'Permanent', speed: 'O(1)', icon: Cpu, color: '#10b981' },
@@ -17,7 +17,7 @@ const timeline = [
   { year: '2026', milestone: 'Memory Systems', capability: 'Persistent context, learning, temporal knowledge graphs', color: '#10b981' },
   { year: '2027', milestone: 'Self-Improvement', capability: 'Automated prompt optimization, architecture search', color: '#3b82f6' },
   { year: '2028', milestone: 'Multi-Agent Ecosystems', capability: 'Coordinated intelligence, emergent specialization', color: '#a855f7' },
-  { year: '2030', milestone: 'Proto-AGI', capability: 'Domain-general reasoning, transfer learning across fields', color: '#C74634' },
+  { year: '2030', milestone: 'Proto-AGI', capability: 'Domain-general reasoning, transfer learning across fields', color: '#10b981' },
 ]
 
 const papers = [
@@ -46,7 +46,7 @@ export default function AGIReadyPage() {
         <section className="pt-8 pb-16 px-6">
           <div className="max-w-6xl mx-auto">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <p className="text-[#C74634] font-mono text-sm mb-4 tracking-wider uppercase">AGI-Ready Systems</p>
+              <p className="text-[#10b981] font-mono text-sm mb-4 tracking-wider uppercase">AGI-Ready Systems</p>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">The Path to AGI</h1>
               <p className="text-white/50 text-lg max-w-2xl">
                 Memory hierarchies, self-improvement loops, and the architecture patterns
