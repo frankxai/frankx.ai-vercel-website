@@ -115,10 +115,21 @@ function writeProvenance({ out, asset, src, format, dimensions, sizeKb, transfor
   return sidecar
 }
 
+function stringArg(val, fallback) {
+  return typeof val === 'string' && val.trim() ? val.trim() : fallback
+}
+
 function runIngest(args) {
-  const src = args.ingest
-  const out = args.out
-  const asset = args.asset
+  const stringFlags = ['ingest', 'out', 'asset', 'og', 'og-asset', 'characters', 'license', 'rights', 'pub-state', 'dam-target']
+  for (const flag of stringFlags) {
+    if (args[flag] === true) {
+      console.error(`Flag --${flag} requires a non-empty string value.`)
+      process.exit(1)
+    }
+  }
+  const src = stringArg(args.ingest, '')
+  const out = stringArg(args.out, '')
+  const asset = stringArg(args.asset, '')
   if (!src || !out || !asset) {
     console.error('Usage: --ingest <src> --out <webp> --asset </images/...>')
     process.exit(1)
@@ -128,13 +139,16 @@ function runIngest(args) {
     process.exit(1)
   }
   const isVideo = /\.(mp4|mov|webm)$/i.test(src)
-  const cropY = args['crop-y'] ? Number(args['crop-y']) : 0.5
-  const maxKb = args['max-kb'] ? Number(args['max-kb']) : 220
+  const cropY = typeof args['crop-y'] === 'string' ? Number(args['crop-y']) : 0.5
+  const maxKb = typeof args['max-kb'] === 'string' ? Number(args['max-kb']) : 220
   const allowOverBudget = Boolean(args['allow-over-budget'])
-  const characters = args.characters ? String(args.characters).split(',').map((s) => s.trim()).filter(Boolean) : ['mini-frank']
-  const license = args.license ? String(args.license).trim() : 'unverified'
-  const rightsState = args.rights ? String(args.rights).trim() : 'unverified_import'
-  const publicationState = args['pub-state'] ? String(args['pub-state']).trim() : 'staging_unapproved'
+  const characters = stringArg(args.characters, 'mini-frank')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  const license = stringArg(args.license, 'unverified')
+  const rightsState = stringArg(args.rights, 'unverified_import')
+  const publicationState = stringArg(args['pub-state'], 'staging_unapproved')
   if (publicationState === 'approved_editorial_master' && (license === 'unverified' || rightsState === 'unverified_import')) {
     console.error('Refusing approved_editorial_master without explicit --license and --rights provenance.')
     process.exit(1)
